@@ -81,7 +81,7 @@ LINES = {
          "moves along the band."),
     "Where its crest falls says which color.":
         ("Where its crest falls says which color.",
-         "The pointer is under blue on the band, and the dot on the row above is painting blue."),
+         "The pointer is between magenta and blue on the band, and the dot on the row above is painting that purple."),
     "The color bars again: each bar's ripple has its own size and its own timing.":
         ("Back to the color bars. Each bar's ripple has its own size, and its own timing.",
          "The bars return. In the close-up the amber ripple jumps to a new size and a new place for each bar."),

@@ -73,7 +73,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from avlib import color, ntsc, overlay, production, scene  # noqa: E402
+from avlib import color, overlay, production, scene  # noqa: E402
 from avlib import color_panels as cp  # noqa: E402
 from avlib.color import BARS, FLAT, STRENGTH, WHEEL, ColorSignal, SimpleSeparator  # noqa: E402
 from avlib.production import QUALITIES, join  # noqa: E402
@@ -195,28 +195,40 @@ class Capstone(ActScene):
 
 
 class Hook(ActScene):
-    """Color bars at full speed, in black and white; then the color comes in, on the same one wire."""
+    """Color bars being painted by part 1's dot, in black and white; then the color comes in, on the same one wire.
+
+    The screen runs slowly enough for the dot to be seen at work (at full speed a steady picture is a still
+    picture, and nothing on screen would move), and fast enough that the dot's trips back to the top, a line and
+    a bit with nothing lit, are over before they can be taken for a pause.
+    """
 
     act = "hook"
+    SPEED = 8.0                   # lines a second, unless --hz asks for more
+    GLOW = 0.8                    # of a row's light is left when the dot comes round again: a steady picture, gently swept
     EASE = 1.4                    # seconds for the color to come in
+    DOT_AT = 0.6                  # stills are taken with the dot this far through a line, and lit
+    WHERE = "A color picture travels on the same one wire. Where does the color fit?"
 
     def construct(self):
-        fast = ntsc.FH_HZ
-        self.signal = signal = ColorSignal.raster(self.s.lines, BARS, self.s.ripples, afterglow=AFTERGLOW)
+        speed = max(self.s.hz, self.SPEED)
+        self.signal = signal = ColorSignal.raster(self.s.lines, BARS, self.s.ripples, afterglow=self.GLOW)
         signal.fade_in(math.inf, 1.0)                           # no color until it is announced
         self.stage_of(cp.hook_stage(signal, VIDEO_TITLE, VIDEO_SUBTITLE), period=signal.scan.period, clock=1.0)
-        self.set_speed(fast)
+        self.set_speed(speed)
+        lit = lambda tau: bool(signal.scan.beam_on(tau))        # noqa: E731
         self.open()
         self.say("Parts 1 to 3 sent one number down the wire at each moment: how bright.")
-        self.watch()
+        self.watch(phase=self.DOT_AT, every=1.0, ok=lit)
         self.beat("how bright")
-        at = self.moment_after(self.NOTICE)
-        signal.fade_in(at, self.EASE * fast)
-        self.say("A color picture travels on the same one wire. Where does the color fit?")
-        self.watch(until=at + (self.EASE + 0.6) * fast)
+        self.color_at = at = self.moment_after(self.NOTICE)
+        self.color_in = at + self.EASE * speed
+        signal.fade_in(at, self.EASE * speed)
+        self.say(self.WHERE)
+        # On until every row has been painted again since the color was all there.
+        self.watch(phase=self.DOT_AT, every=1.0, ok=lit, until=self.color_in + signal.scan.period)
         self.beat("color on the same wire")
         self.say("It rides on top, as a fast ripple. And its timing says which color.")
-        self.watch()
+        self.watch(phase=self.DOT_AT, every=1.0, ok=lit)
         self.beat("a ripple")
         self.close()
 

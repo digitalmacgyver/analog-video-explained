@@ -189,6 +189,24 @@ def test_every_act_is_lint_clean_and_every_caption_can_be_read(lines, hz, pace, 
         beat = by_act[act][landmark]
         return beat["clock"] + (seconds - beat["seconds"]) * hz
 
+    # The opening: slow enough for the dot to be seen painting (a picture at full speed is a still picture), gray
+    # first; the words arrive, the color comes in, and by the still every row has been painted again in full color.
+    hook, beats0 = kept["hook"], by_act["hook"]
+    scan = hook.signal.scan
+    picture = scan.period
+    assert hz <= hook.speed <= 2 * picture                                      # two pictures a second at the very most
+    dark = "".join("-" if not on else "+" for on in scan.beam_on(np.arange(0.0, 2 * picture, 0.01)))
+    longest = max(len(run) for run in dark.split("+")) * 0.01                   # lines with nothing lit, at the worst
+    assert 1.0 < longest < 1.3 and longest / hook.speed < 0.2                   # too short to be taken for a pause
+    assert float(hook.signal.gain(beats0["how bright"]["clock"])) == 0.0
+    assert float(hook.signal.gain(hook.color_at)) == 0.0 and float(hook.signal.gain(hook.color_in)) == 1.0
+    asked = said["hook"][cli.Hook.WHERE]["start"]
+    told = beats0["color on the same wire"]
+    assert hook.color_at >= told["clock"] + (asked - told["seconds"]) * hook.speed + 0.3 * hook.speed
+    assert told["clock"] >= hook.color_in + picture
+    for name, beat in beats0.items():       # and the dot is lit in every still
+        assert bool(hook.signal.scan.beam_on(beat["clock"])), name
+
     # Act 1: the brightness is there first; the words about the ripple arrive, and then the color comes in.
     act1, beats1 = kept["1"], by_act["1"]
     signal = act1.signal
