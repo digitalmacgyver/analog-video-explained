@@ -164,3 +164,56 @@ blogs/rf_broadcast/          article.md, build_script.py, script.md, media -> th
 - Two pictures of the same thing (a wave against time, and marks along a dial) is the hard step of the subject. Act 2 makes the step once, with the three waves still on screen as the dial arrives.
 - Act 3's map is the densest frame. It is built up one item at a time, and it carries only two numbers.
 - Wave polylines are long; four of them on stage at once may make the 1080p60 render slow. Measured at draft before the final render.
+
+## As built
+
+**The story.** Hook and four acts, in the brief's order. Nothing was moved. The tuner is introduced in act 2, where it is what makes a slot matter, and is used again in act 4. 29 captions and one card; 4:55.6 at the default pace (hook 27 s; acts 62, 61, 62 and 83 s), 17,733 frames at 60 a second.
+
+**Words.** Three captions differ from the brief's wording on purpose. The brief put the picture carrier "near the bottom edge" of the channel, the color "a fixed distance up" and the sound "4.5 MHz above". The dial on screen runs left to right, slower to faster, so the captions say "near the slow end of the slot", "near the fast end of that band" and "4.5 megahertz faster than the picture's". The card that compares the toy with a real channel 2 carries the brief's "slowed down enormously". "MHz" appears only on the two brackets of the map, with a standing note beside it: "MHz is megahertz: millions of waves each second". A test holds the list of engineering words that must not appear on captions or labels.
+
+**What the article has that the video does not.** Why the picture is sent upside down (one paragraph, from a 1941 patent, with the common "it protects sync" claim explicitly not made); why the line rate is 15,734 a second (a footnote section); the engineering names, once each; how a real tuner differs from a sliding window.
+
+**The model** (`avlib/rf.py`). As designed, with these differences:
+- There is no `ChannelPlan` class. The channel table is a handful of module functions (`channel_edges`, `picture_carrier`, `color_carrier`, `sound_carrier`, `channel_at`, `waves_per_line`, `toy_cycles`), and `Tuner(stations, channel)` takes no plan.
+- `Carrier(..., following=False)` with `follow_from(at, over)` is how act 1 starts with a plain wave; `Station.switch_on(at, ramp)` is how the recorder comes on the air in act 4.
+- `PlainRaster` is part 1's miniature without the colorburst. Every signal in this appendix is one: a toy carrier of 30 waves to a line is slower than the burst would be, and a carrier cannot carry something faster than itself. Said in the article.
+- `town()` and `recorder()` build the toy's three stations (channels 2, 4 and 5, with three different pictures) and the recorder on channel 3. `Sound`, `Sway` and `Heard` are the toy sound: what is sent, how far it nudges its carrier, and what a set tuned to a station hears.
+- A tuner between two slots lets a little of each neighbor through (a triangle, one slot wide each side) and counts as "on" a station once it is at least half way onto it. Sliding from 2 to 5 therefore shows a glimpse of channel 4 going by. Kept: it is what a real dial did.
+
+**Panels and layout** (`avlib/rf_panels.py`, `avlib/rf_layout.py`). As sketched, except:
+- The dial's heading is "The dial", not "The air, as a dial".
+- The map's axis runs from 2.4 MHz below the slot to 0.6 above it. The lower side of the uncut picture band runs off the map's left edge; that is the point of the beat ("both will not fit").
+- Each carrier's mark on the dial and on the map rises and falls with the carrier's strength, to tie the dial back to act 1. A toy liberty, said in the article.
+- The screens use part 1's afterglow (0.03 of the glow left after one picture), not a longer one: a newly tuned picture has to replace the old one within a field.
+- `BandMap` is general (slots, bands, carriers, brackets, each shown or hidden by key, each able to move with the clock) and `rf.Morph.move` moves a band along it; the dial and the channel map are two uses of it. That is what the color-under appendix was asked to be given.
+
+**The acts** (`viz/rf_broadcast.py`).
+- `sweep()` is the usual landmark: let the caption be read, then run on until the line being drawn is 85% done. It passes over lines that are all vertical sync, so that every still shows an ordinary line of picture next to the plots' moving head. That costs time, so each act may choose the line of the picture it opens on (`opens_on`): act 2 opens on line 2 and act 4 on line 4, which between them took 10 s off the default cut. The choice is tuned for the default settings only; at others the acts are a little longer than they need be, never wrong.
+- `swap()` takes one set of panels out before bringing another in where they stood. The first draft cross-faded them and for half a second two headings were drawn on top of each other (found in frames pulled from the draft render).
+- The brief's one door out was two sentences; on screen it is one caption, to keep the cut under five minutes.
+- Changes that a caption announces (the signal taking hold of the carrier, the window sliding, the side being cut, the recorder coming on) are scheduled with `moment_after`, so the words arrive first, and each `sweep` runs until the change is over plus a whole line (or half a picture, where the television has to repaint).
+
+**Command line.** As designed. `--cycles` (8 to 60, default 30) and `--swing` (up to 0.3 MHz, default 0.1, four times life size) appear in file names when not the default.
+
+**Knowledge base.** `web_rf_broadcast`: 8 source files and the six regulation sections as fetched under `/wintmp/analog_video/docs/web_sources/web_rf_broadcast/`; `summary.md`, `facts.json` (25 facts) and `manifest.json` under `/wintmp/analog_video/docs/_index/docs/web_rf_broadcast/`. A script cut every quotation from the text as fetched and a second one checked them: 32 of 32 found. The patent could not be downloaded (HTTP 503) and was read through a fetch tool that returns short quotations; its four quotations are marked "medium".
+
+**Checks on the finished video** (2026-12-22).
+- `ffprobe`: 1920x1080, 60 frames a second, 17,733 frames, 295.55 s; the timing file says 295.55 s.
+- No layout problem at any of the 29 beats.
+- `tools/qa/stalls.py`: three still stretches, all behind the full-screen card of act 1 (78.8 s to 87.7 s). Nothing else stands still.
+- All 29 beat stills read at half size (contact sheets) and a sample of each act at full size. That reading found the "sound carrier" label crossed by the slot's edge; fixed, a test added, act 3 rendered again and the video rejoined.
+- Frames pulled from the draft across every change (the signal taking hold, the swaps, both slides, the cut, the recorder coming on) and looked at.
+
+## Known loose ends
+
+- **The patent's wording is not certified.** No raw copy could be kept; the words came through a fetch tool, twice, from machine-read text. It supports one paragraph of the article and nothing on screen.
+- **47 CFR 73.699 Figure 5 was not read** (it is an image). The shape of the transmitted band comes from Ennes pp. 58 to 61 and the RCA review p. 77.
+- **`INDEX.md` has no row for `web_rf_broadcast`.** This work was not allowed to edit existing files of the index. `tools/docs_index/build_index.py` should be run, or a row added by hand, when the branches are merged.
+- **Game consoles and home computers** also reached the set on channel 3 or 4. No source in the index says so, so the article speaks only of video recorders.
+- **All the toy's stations keep the same line timing**, so a picture is steady the instant it is tuned. A real set has to fall into step. Showing that would need a television that can lose and find sync, which chapter 3's model has and this one does not use.
+- **The toy stations are black and white.** Act 3's map shows where color goes; nothing in the video shows color being carried.
+- **The band shapes are schematic**: straight sloping ends, a color band wider than life, and the sound's sway four times life size.
+- **`opens_on` is tuned for the default settings.** At other `--lines` or `--hz` an act may wait a line or two longer for an ordinary line.
+- **With `--lines 5`** two lines in five are vertical sync, so stills are further apart and acts run long.
+- **The capstone** is the receiver stage tuning round the dial; it has had less attention than the acts.
+- **Tests written with their code, not before it:** the last four model tests (toy town, plain raster, sound heard) and the check that the narration covers the default cut (the final render had the processors when it was written).
