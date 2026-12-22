@@ -1,0 +1,108 @@
+PROMPT FOR APPENDIX B: COLOR IN THE COMPOSITE SIGNAL
+====================================================
+
+This file records what was asked for. The design that answers it is
+viz/ntsc_color_project_plan.md.
+
+1. From the author, 2026-12-22 (verbatim, typo included; the whole message,
+   which also asks for chapter 3 and the other appendices, is in
+   viz/series_prompt_2026-12-22.txt)
+-------------------------------------------------------------------------
+
+"Also add an appendix video companion on basic color encoding in the CVBS/NTSC
+system and introduce the problemn of Y/C separation."
+
+2. From the original brief (INITIAL_VIZ_PROMPT.txt), still governing
+--------------------------------------------------------------------
+
+The audience has no signal theory, communications or electronics background.
+Explain the big ideas visually, at the level of a public-television programme
+on how a dam makes electricity.
+
+On color, part 1 was told to hand-wave: "color informatino is cleverly encoded
+as a high frequency signal whose hue informatino derives from phase difference
+with the colorburst in the blanking interval" was "more than enough detail"
+there. This appendix is where that sentence is unpacked, for the viewer who
+wants it, and still without formulas.
+
+3. From the author, 2026-12-21, on how these videos should move
+----------------------------------------------------------------
+
+Animations keep going whenever they are on screen. The pace of presentation
+is set by --pace (default 1.5) and the speed of the model by --hz (default
+half a line a second). Faults are slowed down and exaggerated until they can
+be seen.
+
+4. The brief this video was built from (2026-12-22)
+----------------------------------------------------
+
+The video is Appendix B of the series: "color in the composite signal, and
+the problem of getting it back out". What the viewer must be left with:
+
+ 1. Parts 1 to 3 carried one number at each moment: how bright. A color
+    picture needs more. NTSC kept the black-and-white signal exactly as it
+    was, so old sets still worked, and added the color as a small fast ripple
+    riding on top of it.
+ 2. How big the ripple is says how strong the color is. When its crests fall,
+    measured against a reference, says which color. The reference is the
+    colorburst: the short band the viewer has seen after every sync pulse
+    since part 1.
+ 3. So brightness and color share one wire and the same range of fast
+    wiggles. Fine detail looks just like color ripple, and color ripple looks
+    like fine detail. Pulling the two apart again inside the television is
+    the Y/C separation problem. Both ways it goes wrong are to be shown:
+    false color shimmering on fine detail, and crawling dots where colors
+    meet.
+ 4. Doors out, one caption each: a simple filter throws detail away with the
+    color; comb filters do better (Appendix C); never mixing them in the
+    first place is S-Video (Appendix D). And one link back to the main
+    chapters: because the color is told by timing, a timing error of a few
+    billionths of a second is a wrong color, which is why tape and color were
+    so hard to put together.
+
+Constraints given with it:
+
+ - No formulas, and none of "quadrature", "I and Q", "vector", "heterodyne"
+   or "spectrum" on screen. Words a newcomer already has: ripple, bigger,
+   smaller, earlier, later, in step. The article may name the engineering
+   terms once, in an aside.
+ - Use the series' miniature: the toy line from part 1, with a handful of fat
+   ripple cycles per line in place of the real 227.5, and say that it is
+   exaggerated. Color bars are the natural test picture.
+ - One clock; shared axes share one mapping object; nothing positioned by
+   eye; the clock never stops while the stage can be seen; Noto Sans, font
+   size 18 or more; labels never ride on moving marks; captions that do not
+   fit are reworded; American spelling.
+ - This is the first video in the series to show hues. Every color added to
+   the palette must stay readable on the dark background, and anything told
+   apart by hue alone needs a second cue (a label, a position).
+ - About three to five minutes at the default pace: a hook and four or five
+   short acts, each adding one idea. --pace and --hz as in the other chapters.
+ - Screen title "Color on one wire" (a working title); subtitle exactly
+   "Analog video from the ground up · Appendix B".
+ - Numbers on screen or in the article come from the reference index, cited
+   to document and PDF page.
+ - Appendices C (comb filters) and D (S-Video) will be built on this video's
+   model by someone else, so the model must be clear, tested functions:
+   encode a picture line to brightness plus ripple; the burst; a naive
+   separator that shows the two failures; ideally the hooks a line comb needs.
+ - Other people are working in the same repository at the same time: add new
+   files, do not edit existing ones.
+
+5. How it was read
+-------------------
+
+ - "Basic color encoding" is read as three ideas and no more: the ripple
+   rides on the brightness; its size is the strength of the color; its timing
+   against the colorburst is which color. The two color-difference signals,
+   their names and their bandwidths are left to the article's aside.
+ - "Introduce the problem of Y/C separation" is read as: show a television
+   that separates in the simplest way there is (the smooth part is
+   brightness, the fast part is color), on a picture chosen to defeat it, and
+   show what it paints. The cures are named, not explained.
+ - The link back to tape is shown, not only said: the toy's ripple is made a
+   tenth of a cycle late and the color on screen changes, while the timing
+   error itself is far too small to see as a bend in the picture.
+ - The toy is exaggerated in two declared ways: 36 and a half ripples to a
+   line in place of 227 and a half, and a colorburst of 2 ripples in place
+   of 9. Both are said on screen (one caption) and in the article's table.
