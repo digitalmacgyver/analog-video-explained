@@ -45,6 +45,11 @@ from .layout import AxisMap, Box
 
 LEFT, RIGHT = bl.LEFT, bl.RIGHT
 
+# ---- the opening: beside the big screen, the tape's two lamps and under them the store's gauge
+HOOK_TAPE_GAP = 0.16                 # between the two lamps
+HOOK_TAPE = Box(tl.SOURCE.left, tl.SOURCE.right, -1.45, 0.35)
+HOOK_GAUGE = Box(tl.SOURCE.left, tl.SOURCE.right, -2.47, -2.23)     # the slot; its heading sits above, its words below
+
 # ---- the store stage, as chapter 3's, with one more gauge
 MACHINE_SPEED = tl.TAPE_SPEED        # the slot; its heading sits above, its words below
 

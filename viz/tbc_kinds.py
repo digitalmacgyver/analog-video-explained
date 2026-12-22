@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Kinds of time base corrector: what part 3's box cannot do, and the three ways round it (Manim).
+"""Kinds of time base corrector: what part 3's corrector cannot do, and the three ways round it (Manim).
 
 Appendix A of the series. Part 3's corrector is a store and a steady beat,
 and it copes with a tape that slips and catches up. Here the tape keeps
@@ -86,6 +86,7 @@ from avlib import tape_panels as tp  # noqa: E402
 from avlib import tbc_kinds_layout as kl  # noqa: E402
 from avlib import tbc_kinds_panels as kp  # noqa: E402
 from avlib import tbc_layout as bl  # noqa: E402
+from avlib import tbc_panels as bp  # noqa: E402
 from avlib.crt import CRTScreen  # noqa: E402
 from avlib.production import QUALITIES, join  # noqa: E402
 from avlib.raster import POST, LineLoop, MiniRaster  # noqa: E402
@@ -313,7 +314,12 @@ class Capstone(ActScene):
 
 
 class Hook(ActScene):
-    """Part 3's corrector at full speed: steady, until the tape begins to lose time; then the store is dry and the picture tears."""
+    """Part 3's corrector at full speed: steady, until the tape begins to lose time; then the store is dry and the picture tears.
+
+    Beside the screen is the store's gauge. At full speed the everyday
+    wobble makes its marker tremble about half full; when the tape slows
+    it drops to empty and stays there.
+    """
 
     act = "hook"
     STEADY = 3.0                  # seconds of steady picture at the least; the pace stretches it
@@ -332,12 +338,12 @@ class Hook(ActScene):
         self.store = Store(self.machine, self.s.store)
         self.tv = tv = SteadyTV(raster, self.store, recording=LineLoop(picture=POST))
         self.drift_at = math.inf                                # when the machine begins to run slow
-        tape = tp.ChipColumn("tape", tl.SOURCE, "The tape", self.TAPES,
-                             lambda tau: "loses" if tau >= self.drift_at else "keeps", heading_y=tl.SOURCE.top + 0.31,
-                             pitch=tp.ChipColumn.CHIP_HEIGHT + 0.28)
+        tape = tp.ChipColumn("tape", kl.HOOK_TAPE, "The tape", self.TAPES,
+                             lambda tau: "loses" if tau >= self.drift_at else "keeps", heading_y=kl.HOOK_TAPE.top + 0.31,
+                             pitch=tp.ChipColumn.CHIP_HEIGHT + kl.HOOK_TAPE_GAP)
         self.stage_of({"crt": CRTScreen(tv, layout.X_AXIS, layout.row_axis(tv.rows), -math.inf),
-                       "video_title": overlay.VideoTitle(VIDEO_TITLE, VIDEO_SUBTITLE), "tape": tape},
-                      period=raster.period, clock=1.0)
+                       "video_title": overlay.VideoTitle(VIDEO_TITLE, VIDEO_SUBTITLE), "tape": tape,
+                       "gauge": bp.store_gauge(self.store, kl.HOOK_GAUGE)}, period=raster.period, clock=1.0)
         self.set_speed(fast)
         self.open()
         self.say("Part 3's time base corrector: a store, a steady beat, and the picture holds still.")
@@ -349,7 +355,7 @@ class Hook(ActScene):
         self.say(self.SLOW)
         self.watch(until=start + (self.EASE + self.TORN) * fast)
         self.beat("torn")
-        self.say("There are three ways out. They are the three kinds of time base corrector.")
+        self.say("There are three ways out, and each is a kind of time base corrector.")
         self.watch()
         self.beat("three ways out")
         self.close()
@@ -458,11 +464,11 @@ class Act3(ActScene):
     GAP = 2.6                     # pictures the signal is lost for, at the least
     GAP_SHOWN = 2.0               # pictures of the sweep on show, at the least, in the still of the signal lost
     REFILLED = 0.4                # of a picture: the store holds more than this in the still of it full again
-    FIRST = "Some sources take no orders. For those, the box stores whole pictures."
+    FIRST = "Some sources take no orders. For those, the corrector stores whole pictures."
     SLOW = "Now the tape runs slow. Pictures arrive slower than they leave: the store drains."
-    TWICE = "With nothing new ready, the box sends the last whole picture a second time."
+    TWICE = "With nothing new ready, it sends the last whole picture a second time."
     FAST = "A source that runs fast fills the store instead. Then one picture is left out."
-    STOPS = "If the signal stops, the box keeps sending the last good picture."
+    STOPS = "If the signal stops, the corrector keeps sending the last good picture."
 
     def construct(self):
         stage = self.pictures_stage(self.FIRST, hidden=("sent", "level", "gauge"), slow=False)
@@ -489,7 +495,7 @@ class Act3(ActScene):
         self.say(self.TWICE)
         self.run_to((slot + self.SHOWN) * size)
         self.beat("sent twice")
-        # A picture is a thirtieth of a second: SMPTE 170M-2004 p.7 (59.94 fields a second, two to a picture).
+        # A picture is a thirtieth of a second: SMPTE 170M-2004, Table 3, p.13 (frame period 33.3667 ms).
         self.say("That refills the store. The cost: one picture shown twice, a thirtieth of a second.")
         self.watch(phase=self.SHOWN * size, every=size, ok=lambda tau: float(store.waiting(tau)) > self.REFILLED * size)
         self.beat("full again")
@@ -592,14 +598,18 @@ class Act4(ActScene):
         self.say("It can, because it knows where the next line starts before it draws this one.")
         self.redrawing()
         self.beat("looking ahead")
-        self.say("Here the store is the whole recording. Software for videotape works like this.")
+        self.say("The store is the whole recording. No television is waiting, so it cannot run dry.")
         self.redrawing()
         self.beat("software")
         self.close()
 
 
 class Act5(ActScene):
-    """The ladder: the kinds of corrector side by side, smallest store first; and where "line, 2D, 3D, adaptive" belong."""
+    """The ladder: the kinds of corrector side by side, smallest store first; and where "line, 2D, 3D, adaptive" belong.
+
+    Before the card and after it, part 3's corrector is at work with its
+    machine in step: the store and the beat that every rung has.
+    """
 
     act = "5"
     title = "5 \u00b7 The ladder"
@@ -610,14 +620,10 @@ class Act5(ActScene):
     LOOK = 2.0                    # seconds the whole ladder stays up once its last words have been read
 
     def construct(self):
-        raster = MiniRaster(self.s.lines, picture=POST, afterglow=AFTERGLOW)
-        self.tv = tv = SteadyTV(raster, self.deck)              # a tape that keeps time: the picture every kind is after
-        self.stage_of({"crt": CRTScreen(tv, layout.X_AXIS, layout.row_axis(tv.rows), -math.inf),
-                       "video_title": overlay.VideoTitle(VIDEO_TITLE, VIDEO_SUBTITLE)}, period=raster.period, clock=1.0)
-        self.set_speed(ntsc.FH_HZ)
+        self.store_stage(clock=2 * bl.LINES - self.lead_in)
         self.open()
         self.say("Every one of them is part 3's idea: a store, and a steady beat.")
-        self.watch()
+        self.look()
         self.beat("a store and a beat")
         card = kp.LadderCard()
         self.card_in(card)
@@ -630,7 +636,7 @@ class Act5(ActScene):
         self.linger(self.LOOK)
         self.card_out()
         self.say("\u201cLine\u201d, \u201c2D\u201d, \u201c3D\u201d, \u201cadaptive\u201d: those are ways of separating color. See Appendix C.")
-        self.watch()
+        self.look()
         self.beat("appendix c")
         self.close()
 

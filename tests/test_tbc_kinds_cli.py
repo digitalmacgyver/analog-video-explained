@@ -18,6 +18,17 @@ BANNED = {"buffer", "memory", "tbc", "tv", "vcr", "beam", "jitter", "clock", "tr
           "pll", "genlock"}
 
 
+def narration_script():
+    """The module that builds the narration script, which lives beside the article."""
+    import importlib.util
+    from pathlib import Path
+    path = Path(cli.__file__).resolve().parents[1] / "blogs" / "tbc_kinds" / "build_script.py"
+    spec = importlib.util.spec_from_file_location("tbc_kinds_build_script", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def run(argv, capsys):
     """Call main, returning (exit status, stdout, stderr) whether it returns or exits."""
     try:
@@ -239,6 +250,8 @@ def test_every_act_is_lint_clean_readable_and_never_still(lines, hz, pace, sizes
     assert sum("time base corrector" in text for text in captions) >= 2
     assert sum("frame synchronizer" in text for text in captions) >= 1 and any("Appendix C" in text for text in captions)
     assert not any(("2D" in text or "3D" in text) and "Appendix C" not in text for text in captions)
+    if default:                                                                 # the narration script covers the default cut
+        assert narration_script().build(record)[1] == []
 
     by_act = {act["act"]: {b["name"]: b for b in act["beats"]} for act in record["acts"]}
     said = {act["act"]: {c["text"]: c for c in act["captions"]} for act in record["acts"]}
@@ -325,6 +338,19 @@ def test_every_act_is_lint_clean_readable_and_never_still(lines, hz, pace, sizes
         assert program.step(tau) == "redraw" and program.grid(tau) - program.first_line(tau) >= 1.5 - 1e-4, name
         found = program.found(tau)                                              # the pulse that ends the stretch is on show
         assert len(found) >= program.lines + 1 and found[program.lines] < program.window(tau)[1] - 0.05, name
+
+    # The opening shows the store as well as the picture: trembling about half full, then dry.
+    hook, hook_beats = kept["hook"], by_act["hook"]
+    assert "gauge" in hook.stage.panels
+    assert not bool(hook.store.dry(hook_beats["steady"]["clock"])) and bool(hook.store.dry(hook_beats["torn"]["clock"]))
+
+    # Act 5: part 3's corrector at work, in step, before the card and after it.
+    act5, beats5 = kept["5"], by_act["5"]
+    for name in ("a store and a beat", "appendix c"):
+        tau = beats5[name]["clock"]
+        assert not bool(act5.store.dry(tau)) and float(act5.machine.drum.at(tau)) == pytest.approx(1.0)
+        assert float(act5.store.lag(tau)) == 0.0
+    assert beats5["appendix c"]["clock"] > beats5["a store and a beat"]["clock"]
 
     # Act 5: the card comes a rung at a time, and the last words point to appendix C.
     assert [name for name in by_act["5"] if name.startswith("rung")] == ["rung 1", "rung 2", "rung 3", "rung 4"]

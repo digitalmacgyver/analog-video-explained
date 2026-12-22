@@ -10,6 +10,7 @@ from avlib import tape_layout as tl
 from avlib import tbc_kinds_layout as kl
 from avlib import tbc_kinds_panels as kp
 from avlib import tbc_layout as bl
+from avlib import tape_panels as tp
 from avlib import tbc_panels as bp
 from avlib.raster import POST, LineLoop, MiniRaster
 from avlib.tape import SteadyTV
@@ -69,6 +70,16 @@ def test_every_stage_s_boxes_are_in_the_frame_and_clear_of_each_other():
     assert kl.SENT.bottom > kl.LEGEND_Y + 0.3                   # room for the legend's words under it
     for heading_y, above, below in ((kl.LEVEL_HEADING_Y, kl.CAME, kl.LEVEL), (kl.SENT_HEADING_Y, kl.LEVEL, kl.SENT)):
         assert below.top + 0.15 < heading_y < above.bottom - 0.35        # a heading has its own clear band
+
+
+def test_the_opening_has_room_for_the_tape_s_lamps_and_the_store_s_gauge_beside_the_screen():
+    lamps, gauge = kl.HOOK_TAPE, kl.HOOK_GAUGE
+    for box in (lamps, gauge):
+        assert layout.CRT.right + 0.3 < box.left < box.right <= layout.SAFE_X
+    assert lamps.height == pytest.approx(2 * tp.ChipColumn.CHIP_HEIGHT + kl.HOOK_TAPE_GAP)       # two lamps, exactly
+    assert lamps.top + 0.31 + 0.3 < 1.35 - 0.1                  # the lamps' heading is clear of the line under the title
+    assert gauge.top + tl.GAUGE_HEADING_UP + 0.3 < lamps.bottom # the gauge's heading is clear of the lamps
+    assert gauge.bottom - tl.GAUGE_FIGURES_DOWN - 0.1 > layout.CAPTION_BAND.top     # and its words of the caption
 
 
 def test_panels_that_share_an_axis_share_one_mapping_object():
