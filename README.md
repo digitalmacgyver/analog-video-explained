@@ -12,6 +12,7 @@ are made with [Manim Community Edition](https://www.manim.community/).
 | 1 | How a television draws a picture: the video signal, the two sweeps, interlace | `simple_cvbs_signals/crt_illustration.mp4` | [article](blogs/simple_cvbs_signals/article.md) | [script](blogs/simple_cvbs_signals/script.md) | [`viz/crt_illustration.py`](viz/crt_illustration.py) | [plan](viz/crt_illustration_project_plan.md) |
 | 2 | Why videotape wobbles: spinning heads, slanted stripes, and how speed and stretch become timing errors | `helical_scan_timing/helical_scan.mp4` | [article](blogs/helical_scan_timing/article.md) | [script](blogs/helical_scan_timing/script.md) | [`viz/helical_scan.py`](viz/helical_scan.py) | [plan](viz/helical_scan_project_plan.md) |
 | 3 | The time base corrector: make every line wait in a store, then let each one go on a steady beat; why the size of the store matters; how it patches a gap where the tape lost the signal | `time_base_correction/time_base_corrector.mp4` | [article](blogs/time_base_correction/article.md) | [script](blogs/time_base_correction/script.md) | [`viz/time_base_corrector.py`](viz/time_base_corrector.py) | [plan](viz/time_base_corrector_project_plan.md) |
+| A | Kinds of time base corrector: a tape that keeps losing time drains any small store, and the three ways out. Steer the machine (the studio corrector), store a whole picture (the frame synchronizer), or record first and correct afterwards (software); a ladder by how much each stores | `tbc_kinds/tbc_kinds.mp4` | [article](blogs/tbc_kinds/article.md) | [script](blogs/tbc_kinds/script.md) | [`viz/tbc_kinds.py`](viz/tbc_kinds.py) | [plan](viz/tbc_kinds_project_plan.md) |
 | B | Color on one wire: color rides on the black-and-white signal as a small fast ripple (its size is how strong, its timing is which color), and why a television has trouble pulling the two apart again | `ntsc_color/ntsc_color.mp4` | [article](blogs/ntsc_color/article.md) | [script](blogs/ntsc_color/script.md) | [`viz/ntsc_color.py`](viz/ntsc_color.py) | [plan](viz/ntsc_color_project_plan.md) |
 | E | Sending the picture through the air: the picture signal sets the strength of a much faster wave, every station has a slot of the dial, what is inside one slot, and how a tuner picks one | `rf_broadcast/rf_broadcast.mp4` | [article](blogs/rf_broadcast/article.md) | [script](blogs/rf_broadcast/script.md) | [`viz/rf_broadcast.py`](viz/rf_broadcast.py) | [plan](viz/rf_broadcast_project_plan.md) |
 
@@ -24,6 +25,7 @@ topic folder there:
 ln -s /wintmp/analog_video/blog/simple_cvbs_signals blogs/simple_cvbs_signals/media
 ln -s /wintmp/analog_video/blog/helical_scan_timing blogs/helical_scan_timing/media
 ln -s /wintmp/analog_video/blog/time_base_correction blogs/time_base_correction/media
+ln -s /wintmp/analog_video/blog/tbc_kinds blogs/tbc_kinds/media
 ln -s /wintmp/analog_video/blog/ntsc_color blogs/ntsc_color/media
 ln -s /wintmp/analog_video/blog/rf_broadcast blogs/rf_broadcast/media
 ```
@@ -52,7 +54,7 @@ each is finished:
 
 | | Appendix | Status |
 |---|---|---|
-| A | Kinds of time base corrector, by the size of the store: a sliver of a line, a few lines, a whole field or frame, and software that corrects a whole capture after the fact | being built |
+| A | Kinds of time base corrector, by the size of the store: a sliver of a line, a few lines, a whole field or frame, and software that corrects a whole capture after the fact | done |
 | B | Color in the composite signal, and the problem of getting it back out (Y/C separation) | done |
 | C | Comb filters: separating color from brightness with one line, with neighboring lines (2D), with neighboring frames (3D), and adaptively | being built, on B |
 | D | S-Video: keeping brightness and color on separate wires | being built, on B |

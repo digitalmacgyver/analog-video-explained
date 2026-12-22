@@ -12,8 +12,9 @@ Three chapters: 1, how a television draws a picture (`viz/crt_illustration.py`,
 done); 2, why videotape wobbles (`viz/helical_scan.py`, done); 3, the time base
 corrector (`viz/time_base_corrector.py`, done). Appendices A to F go further
 (kinds of corrector, color, comb filters, S-Video, broadcasting, color-under);
-the author's request for them is `viz/series_prompt_2026-12-22.txt`. B
-(`viz/ntsc_color.py`) and E (`viz/rf_broadcast.py`) are done. The README's
+the author's request for them is `viz/series_prompt_2026-12-22.txt`. A
+(`viz/tbc_kinds.py`), B (`viz/ntsc_color.py`) and E (`viz/rf_broadcast.py`)
+are done. The README's
 index and roadmap say where each stands.
 
 **The audience rule governs everything.** Viewers have no signal theory, no
@@ -78,6 +79,8 @@ Always run from the repo root with the venv's interpreter.
 ./venv/bin/python viz/time_base_corrector.py --help # chapter 3: the same options, plus --store --bigger --slip --wobble
 ./venv/bin/python viz/time_base_corrector.py --act 3 --stills-only --quality medium --out /wintmp/analog_video/blog/time_base_correction/drafts
 ./venv/bin/python viz/time_base_corrector.py --jobs 3   # final 1080p60 to the share
+./venv/bin/python viz/tbc_kinds.py --help           # appendix A: the same options, plus --store --drift --wobble
+./venv/bin/python viz/tbc_kinds.py --jobs 2         # final 1080p60 to the share, about 15 minutes
 ./venv/bin/python viz/ntsc_color.py --help          # appendix B: the same options, plus --ripples --slip
 ./venv/bin/python viz/ntsc_color.py --jobs 2        # final 1080p60 to the share, about 14 minutes
 ./venv/bin/python viz/rf_broadcast.py --help        # appendix E: the same options, plus --cycles --swing
@@ -144,6 +147,18 @@ Always run from the repo root with the venv's interpreter.
   over)`, a slip that ends back in step; `Deck.calm(at)` stills the wobble
   (the picture a coping corrector gives). Its panels are in
   `avlib/tbc_panels.py` on the grid in `avlib/tbc_layout.py`.
+- Appendix A's machine is `avlib/tbc_kinds.py`: `Machine(Deck)` (`drift` for
+  good, `behind`, `dry_from`, `steer`), `PictureStore` (stands where a `Deck`
+  stands for `SteadyTV`; call `forget()` after giving its machine a new
+  change of speed), `Capture` and `Program` (record, find, redraw). Its
+  panels are in `avlib/tbc_kinds_panels.py` on the grid in
+  `avlib/tbc_kinds_layout.py`.
+- A class that stands where a `Deck` stands must not use the names `lost` or
+  `patched_spans` for anything else: `OffTape` looks them up and paints black
+  where `lost` is true.
+- At full speed, start a fault in one step (within one picture), not over a
+  ramp: a ramp tears every video frame differently, which flashes.
+- Pass a shared panel's heading outright if its words matter; defaults change.
 - What the two tape chapters' scripts share is `avlib/tape_scene.py`: an
   `ActScene` built round one deck, the everyday wobble (`wobble_parts`) and
   the television's stage (`screen_panels`). A new video about tape starts from
