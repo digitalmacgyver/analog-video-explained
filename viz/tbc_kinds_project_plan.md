@@ -132,7 +132,7 @@ Everything above was written before the build. These are the places where the fi
 
 **Tests**
 
-- Three files: `tests/test_tbc_kinds.py` (23 tests, the models), `tests/test_tbc_kinds_panels.py` (29, layout and panels), `tests/test_tbc_kinds_cli.py` (28, the command line and every act at three settings). All 80 also pass against the main checkout's shared modules as they stood on 2026-12-22 (a scratch copy with these files laid over it), which is how the clash over `lost` was found. The whole suite, once, at the end: 602 passed, none failed or skipped, in 17 minutes 10 seconds on a machine three other jobs were using.
+- Three files: `tests/test_tbc_kinds.py` (23 tests, the models), `tests/test_tbc_kinds_panels.py` (29, layout and panels), `tests/test_tbc_kinds_cli.py` (28, the command line and every act at three settings). All 80 also pass against the main checkout's shared modules (a scratch copy of them with these files laid over it), run twice on 2026-12-22: once when part 3 gained its act on patching gaps, which is how the clash over `lost` was found, and again at the end, by when `crt.py`, `scene.py`, `draw.py` and `tape_panels.py` had changed there as well. The whole suite, once, at the end: 602 passed, none failed or skipped, in 17 minutes 10 seconds on a machine three other jobs were using.
 - Not every test was seen to fail first. `Program.start`, the sliding recording, the rename to `behind`, the strip's heading and the opening's one-step slow-down were; `steer(gain=)`, `forget()`, `Program(before=)`, `gaps`, the hook's layout test and the hook-gauge and act 5 assertions were written in the same edit as their code.
 - The six acts were written in one sitting and committed together.
 
