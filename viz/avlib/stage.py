@@ -57,6 +57,7 @@ class Stage:
         self.model, self.hz, self.t_start = model, float(hz), t_start
         self.clock = ValueTracker(t_start if clock is None else clock)
         self.exposure = ValueTracker(0.0)
+        self.speed = 0.0                      # line periods a second the clock is running at; every panel is told
         self.x_map = layout.X_AXIS
         self.y_map = layout.row_axis(model.rows)
         x_extent, y_extent = (0.0, 1.0), (-0.5, model.rows - 0.5)
@@ -140,11 +141,13 @@ class Stage:
     def refresh(self) -> None:
         tau = self.clock.get_value()
         for name, panel in self.panels.items():
+            panel.speed = self.speed
             if name == "crt":
                 panel.refresh(tau, exposure=self.exposure.get_value())
             else:
                 panel.refresh(tau)
         for extra in self.extras:
+            extra.speed = self.speed
             extra.refresh(tau)
         if self.guides:
             x, y, _ = self.crt.spot.get_center()

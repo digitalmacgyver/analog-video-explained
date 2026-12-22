@@ -624,6 +624,14 @@ class Writing:
         """How strongly a wiggle written at `tau` is recorded, 0 to 1: full when its marks are long, nothing when too short."""
         return np.exp(-(self.LIMIT / self.wavelength(tau)) ** 2)
 
+    def passing(self, length, tau):
+        """How many marks a line period are carried past a fixed point at `tau`, for the marks at `length` along the tape.
+
+        A mark keeps the length it was written with; the tape's speed now
+        says how often such marks go by.
+        """
+        return self.tape.at(tau) / self.wavelength(self.written_at(length))
+
     def mark(self, length):
         """What is recorded at `length` along the tape, -1 to 1."""
         when = self.written_at(length)
