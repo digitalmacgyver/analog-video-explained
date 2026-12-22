@@ -160,6 +160,11 @@ def test_up_close_the_two_ripples_are_mirror_images_and_their_sum_is_flat():
     assert np.allclose(mine - level, -(other - level), atol=1e-6)            # upside down about their brightness
     assert (mine.max() - mine.min()) / kl.MIRROR_IRE.scale == pytest.approx(81.9253, abs=0.5)
     assert np.allclose(total, level, atol=1e-6)                              # so half their sum is the brightness alone
+    assert mirror.total.get_stroke_opacity() == pytest.approx(0.9)
+    mirror.show_total(0.0)                                                   # (a scene brings the sum in when it comes to adding)
+    stage.refresh()
+    assert mirror.total.get_stroke_opacity() == 0.0 and mirror.mine.get_stroke_opacity() == 1.0
+    mirror.show_total(1.0)
     assert np.allclose(mirror.mine.points[:, 0], mirror.other.points[:, 0])
     assert kl.MIRROR.left < mirror.mine.points[:, 0].min() and mirror.mine.points[:, 0].max() < kl.MIRROR.right
     # It stands still while the dot crosses a patch of one color: drawn against the television's own ripple.
@@ -282,9 +287,9 @@ def test_a_screen_that_is_hidden_does_no_work_and_shows_nothing():
 def test_the_map_paints_which_way_was_used_at_each_spot_in_the_key_s_colors():
     signal = film(lean=comb.LEAN, path=comb.slide())
     apart = AdaptiveComb(signal)
-    panels = kp.pair_panels(signal, kp.map_paint(signal, apart), apart.rgb, "Which way was used at each spot",
-                            "Choosing spot by spot", key=True)
-    paint = panels["left"].paint
+    panels = {**kp.map_panels(signal, apart), **kp.pair_panels(signal, FrameComb(signal).rgb, apart.rgb, "A", "B")}
+    assert set(panels) == {"map", "key", "left", "right"}
+    paint = panels["map"].paint
     assert paint(np.array([0.5])).tolist() == [[0.0, 0.0, 0.0]]              # nothing while the dot is off
     t = np.arange(round(signal.repeat * 1168)) / 1168
     t = t[signal.scan.beam_on(t)]
@@ -294,8 +299,11 @@ def test_the_map_paints_which_way_was_used_at_each_spot_in_the_key_s_colors():
         assert mostly.mean() > 0.005, way
         assert np.allclose(painted[mostly], unit(kl.WAYS[way]), atol=2e-3), way
     # The key names the three, each beside a patch of its color, under the map.
-    stage = staged(panels, tau=3.0 * L)
+    stage = staged(panels, tau=3.0 * L, hidden=("left",))
     key = stage.key
+    assert stage.map.glass.get_center() == pytest.approx(stage.left.glass.get_center())      # in the left-hand screen's place
+    heading = next(item.mobject for item in stage.map.lint_items() if item.name == "map:heading0")
+    assert heading.original_text == "Which way it used at each spot"
     assert [words.original_text for words in key.words] == ["the picture before", "the lines above and below", "the simple way"]
     for swatch, words, way in zip(key.swatches, key.words, ("picture", "lines", "simple")):
         assert swatch.get_fill_color().to_hex().upper() == kl.WAYS[way]
@@ -303,7 +311,7 @@ def test_the_map_paints_which_way_was_used_at_each_spot_in_the_key_s_colors():
         assert kl.LEFT.left <= swatch.get_left()[0] and words.get_right()[0] <= kl.LEFT.right
         assert words.get_top()[1] < kl.LEFT.bottom
     assert qa.lint(stage.lint_items()) == []
-    still = pixel(stage.left, 0.2, 1)                                        # stripes nothing has crossed: the picture before
+    still = pixel(stage.map, 0.2, 1)                                         # stripes nothing has crossed: the picture before
     assert np.argmax(still) == 2 and still[2] > 0.25
 
 
@@ -311,9 +319,9 @@ def test_the_map_paints_which_way_was_used_at_each_spot_in_the_key_s_colors():
 def test_the_pair_stage_is_lint_clean_while_it_runs(speed):
     signal = film(lean=comb.LEAN, path=comb.slide())
     apart = AdaptiveComb(signal)
-    panels = kp.pair_panels(signal, kp.map_paint(signal, apart), apart.rgb, "Which way was used at each spot",
-                            "Choosing spot by spot", key=True)
-    stage = scene.PanelStage(panels, period=L, clock=0.0)
+    panels = {**kp.map_panels(signal, apart), **kp.pair_panels(signal, FrameComb(signal).rgb, apart.rgb, "A 3D comb",
+                                                               "Choosing spot by spot")}
+    stage = scene.PanelStage(panels, period=L, clock=0.0, hidden=("left",))
     stage.lines_per_second = speed
     stage.exposure.set_value(scene.exposure_for(speed / 60))
     for tau in np.arange(0.0, 2.0 * L, 1.7):

@@ -158,13 +158,13 @@ blogs/comb_filters/          article.md, build_script.py, script.md, media -> th
 **Files:** Create `viz/comb_filters.py`. Test: `tests/test_comb_filters_cli.py`.
 
 - [ ] Step 1: Tests first (mirroring `tests/test_ntsc_color_cli.py`, kept lean), red: `--help` is the header and names every option; defaults; bad arguments refused with a reason; file names; a tiny real render has the promised length and format; every act lint-clean with every caption readable at three settings; forbidden words never appear in a caption and the engineers' names come after the thing; the clock never stands still; stills of a fault are taken on the line that shows it; every fast run passes the flash check (`flashes.flashing`, as `tests/test_flash_safety.py` does it).
-- [ ] Step 2: Write the acts. For each: `--act N --stills-only --quality medium`, look at the stills, fix. Commit as each act runs clean.
-  - [ ] hook
-  - [ ] act 1
-  - [ ] act 2
-  - [ ] act 3
-  - [ ] act 4
-  - [ ] act 5
+- [x] Step 2: Write the acts. For each: `--act N --stills-only --quality medium`, look at the stills, fix. Commit as each act runs clean.
+  - [x] hook
+  - [x] act 1
+  - [x] act 2
+  - [x] act 3
+  - [x] act 4
+  - [x] act 5
 - [ ] Step 3: Draft render of the acts that run at speed; look at frames around each change.
 
 ### Task 4: Final render and checks

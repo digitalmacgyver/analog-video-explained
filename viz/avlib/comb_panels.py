@@ -6,7 +6,8 @@ time, on the grid in `avlib/comb_layout.py`. They are appendix B's panels
 
     comb_panels     this line over the line it is compared with, and the two parts the comb takes them for
     sent_screen     the picture sent, with a ring on the line compared with
-    pair_panels     two large screens side by side, for what two televisions paint (or a map and a picture)
+    pair_panels     two large screens side by side, for what two televisions paint
+    map_panels      a map, in the left-hand screen's place, of what a comb leaned on at each spot, and its key
     hook_stage      the opening: chapter 1's screen, and two lamps for the way in use
 
 Several sets of `comb_panels` can sit in the same boxes; a scene shows one
@@ -129,6 +130,11 @@ class Mirror(Panel):
         self.total = path(cl.BRIGHT_PART, 2.2) if total else None
         self.dynamic.add(self.other, self.mine, *([self.total] if total else []))
         self._resting = False
+        self._total_shown = 1.0
+
+    def show_total(self, shown: float) -> None:
+        """How much of half the sum to draw, 0 to 1: a scene brings it in when it comes to adding the two."""
+        self._total_shown = float(shown)
 
     def _wave(self, level: float, size: float, late: float) -> np.ndarray:
         return level + size * np.cos(2 * np.pi * (self._c - late))
@@ -158,7 +164,7 @@ class Mirror(Panel):
         self.other.set_stroke(opacity=0.9 * alpha)
         if self.total is not None:
             set_polyline(self.total, x, kl.MIRROR_IRE((mine + other) / 2.0))
-            self.total.set_stroke(opacity=0.9 * alpha)
+            self.total.set_stroke(opacity=0.9 * alpha * self._total_shown)
 
 
 class Screen(ColorScreen):
@@ -283,13 +289,15 @@ def sent_screen(signal: ColorSignal, echo=None) -> Screen:
     return Screen("sent", signal.scan, signal.rgb, cl.SENT, cl.SENT_PICTURE, "Picture sent", echo=echo)
 
 
-def pair_panels(signal: ColorSignal, left_paint, right_paint, left_heading: str, right_heading: str, key: bool = False) -> dict:
-    """Two large screens side by side on one scan, each painting what its `paint` says; and, if asked for, a map's key."""
-    panels = {"left": Screen("left", signal.scan, left_paint, kl.LEFT, kl.LEFT_PICTURE, left_heading),
-              "right": Screen("right", signal.scan, right_paint, kl.RIGHT, kl.RIGHT_PICTURE, right_heading)}
-    if key:
-        panels["key"] = Key()
-    return panels
+def pair_panels(signal: ColorSignal, left_paint, right_paint, left_heading: str, right_heading: str) -> dict:
+    """Two large screens side by side on one scan, each painting what its `paint` says."""
+    return {"left": Screen("left", signal.scan, left_paint, kl.LEFT, kl.LEFT_PICTURE, left_heading),
+            "right": Screen("right", signal.scan, right_paint, kl.RIGHT, kl.RIGHT_PICTURE, right_heading)}
+
+
+def map_panels(signal: ColorSignal, apart: Comb, heading: str = "Which way it used at each spot") -> dict:
+    """A map of what a comb leaned on at each spot, in the left-hand screen's place, and the key to its colors."""
+    return {"map": Screen("map", signal.scan, map_paint(signal, apart), kl.LEFT, kl.LEFT_PICTURE, heading), "key": Key()}
 
 
 def hook_stage(signal: ColorSignal, simple: Separator, comb: Separator, switch: Moment, title: str, subtitle: str) -> dict:
