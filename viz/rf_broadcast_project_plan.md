@@ -126,8 +126,8 @@ blogs/rf_broadcast/          article.md, build_script.py, script.md, media -> th
 
 **Files:** Create `viz/avlib/rf.py`. Test: `tests/test_rf.py`.
 
-- [ ] Tests first, red: strength at sync, blanking, white and zero carrier; `level_of` undoes `strength`; a carrier's outline is the signal upside down, vertex for vertex, and `recovered` is the signal; a carrier that does not yet follow is steady; the wave never exceeds its outline and touches it once a cycle; the channel table's exact edges (2, 4, 5, 6, 7, 13, 14, 37, 69) and the gap between 4 and 5; carriers inside a channel (channel 3: 61.25, 64.83, 65.75); waves per line; toy speeds in proportion; the air is the sum; the tuner on a slot lets exactly that station through and nothing between slots; `tune` slides and locks; the television paints the tuned station's picture; `Band` and `Morph` (change, move, ends exactly); the channel's bands (5.75 of 6 MHz used, both sides would need more than the slot); `Sway` stays within its amount; bad arguments refused.
-- [ ] Implement. Run green. Commit.
+- [x] Tests first, red: strength at sync, blanking, white and zero carrier; `level_of` undoes `strength`; a carrier's outline is the signal upside down, vertex for vertex, and `recovered` is the signal; a carrier that does not yet follow is steady; the wave never exceeds its outline and touches it once a cycle; the channel table's exact edges (2, 4, 5, 6, 7, 13, 14, 37, 69) and the gap between 4 and 5; carriers inside a channel (channel 3: 61.25, 64.83, 65.75); waves per line; toy speeds in proportion; the air is the sum; the tuner on a slot lets exactly that station through and nothing between slots; `tune` slides and locks; the television paints the tuned station's picture; `Band` and `Morph` (change, move, ends exactly); the channel's bands (5.75 of 6 MHz used, both sides would need more than the slot); `Sway` stays within its amount; bad arguments refused.
+- [x] Implement. Run green. Commit.
 
 ### Task 2: Layout and panels
 
