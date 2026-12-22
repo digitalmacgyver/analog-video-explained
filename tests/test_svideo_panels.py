@@ -231,22 +231,34 @@ def test_in_flight_the_two_copies_show_before_the_lane_has_been_brought_in():
     mix.join(at=20.4, over=4.0)
     stage = refresh(panels, 19.7, hidden=ACT_1_START)
     one = panels["one"]
-    assert one.presence == 0.0 and one.trace.get_stroke_opacity() == 0.0 and one.under.get_stroke_opacity() == 0.0
+    curves = (one.trace, one.under, one.old_trace, one.old_under)
+    assert one.presence == 0.0 and all(curve.get_stroke_opacity() == 0.0 for curve in curves)
     stage.seek(22.4)                        # in flight: the curves cross open ground, with no frame or heading in their way
     assert one.trace.get_stroke_opacity() == 1.0 and one.under.get_stroke_opacity() == pytest.approx(0.75)
     assert one.dot.get_fill_opacity() == 0.0 and one.head.get_stroke_opacity() == 0.0        # the lane's own pen is not there yet
-    assert one.old_trace.get_stroke_opacity() == 0.0
+    # Ahead of the pen, what is left of the sweep before is in flight too, dimmed as it is in every lane: a whole
+    # line's width of each copy is on its way at every moment, however little the pen has written since it turned.
+    assert one.old_trace.get_stroke_opacity() == pytest.approx(0.32)
+    assert one.old_under.get_stroke_opacity() == pytest.approx(0.32 * 0.75)
+    x, y_color, y_bright = one.slide(22.4 + one.GAP - 1.0, 22.0, 21.0, 0.5)
+    assert np.allclose(corners(one.old_trace), np.column_stack([x, y_color]))
+    assert np.allclose(corners(one.old_under), np.column_stack([x, y_bright]))
+    assert x.min() > float(sl.LANE_AXIS(0.4)) and sl.LANE_MID.top < y_bright.max() < sl.LANE_TOP.top
     assert qa.lint(stage.lint_items()) == []
     shown = []
-    for tau in np.linspace(20.4, 24.4, 81):                       # and they never jump in or out of sight on the way
-        stage.seek(float(tau))
-        shown.append(one.trace.get_stroke_opacity() if one.amount > 0 else 1.0)       # (apart, they lie hidden on the originals)
-    assert np.abs(np.diff(shown)).max() < 0.2 and shown[40] == 1.0
+    for tau in np.linspace(20.0, 24.4, 89):                       # and they never jump in or out of sight on the way:
+        stage.seek(float(tau))                                    # they come into view as they lift off the originals
+        shown.append([curve.get_stroke_opacity() for curve in curves])
+    shown = np.array(shown)
+    assert not shown[:9].any() and shown[48] == pytest.approx([1.0, 0.75, 0.32, 0.24])
+    assert np.abs(np.diff(shown, axis=0)).max() < 0.2
     stage.seek(24.6)                        # landed: from here on they show as much as the lane itself does
-    assert one.amount == 1.0 and one.trace.get_stroke_opacity() == 0.0
+    assert one.amount == 1.0 and all(curve.get_stroke_opacity() == 0.0 for curve in curves)
     one.set_presence(1.0)
     stage.refresh()
     assert one.trace.get_stroke_opacity() == 1.0 and one.dot.get_fill_opacity() == 1.0 and one.head.get_stroke_opacity() > 0.5
+    assert one.old_trace.get_stroke_opacity() == pytest.approx(0.32)
+    assert one.old_under.get_stroke_opacity() == 0.0              # at rest the lane is appendix B's plot: no thin line ahead of the pen
 
 
 def test_a_television_s_guess_is_drawn_over_a_thin_line_of_what_was_sent():

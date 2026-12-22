@@ -171,19 +171,21 @@ class ActScene(color_scene.ActScene):
     def lit(self, tau: float) -> bool:
         return bool(self.signal.scan.beam_on(tau))
 
-    def wires(self, hidden, joined: bool = True, two_wires: bool = False, **names) -> scene.PanelStage:
+    def wires(self, hidden, joined: bool = True, two_wires: bool = False, first: int | None = None,
+              **names) -> scene.PanelStage:
         """Put the wires stage on, the television fed by one wire (the simple way) or by two.
 
         The clock starts so that the plots begin a sweep of a whole line as
         the act's first caption arrives, with every row of the screens
-        already painted.
+        already painted. `first` is which line of the picture that is: unless
+        told, the second field's first whole line.
         """
         lines, signal = self.s.lines, self.picture()
         self.pair_of_signals = Pair(signal)
         self.mix = Mix(self.pair_of_signals, joined=joined)
         self.feed = Feed(TwoWires(signal) if two_wires else SimpleSeparator(signal), "two" if two_wires else "one")
         self.speed = self.calm(self.s.hz)
-        first = lines // 2 + 2                                  # the second field's first whole line
+        first = lines // 2 + 2 if first is None else first
         stage = self.stage_of(sp.wires_stage(signal, self.feed, self.mix, **names), period=lines,
                               clock=2 * lines + first - self.lead_in, hidden=hidden)
         self.set_speed(self.calm(self.s.hz))
@@ -198,12 +200,23 @@ class ActScene(color_scene.ActScene):
         self.set_speed(self.calm(max(self.s.hz, lines / self.s.picture)))
         return stage
 
-    def whole_line(self, earliest: float) -> float:
-        """The first line at or after `earliest` that paints a whole row."""
-        at = float(math.ceil(earliest - 1e-9))
-        while not self.full_line(at):
-            at += 1.0
-        return at
+    def whole_lines(self, earliest: float, run: int = 1) -> float:
+        """The first line at or after `earliest` to begin `run` lines in a row that each paint a whole row.
+
+        A picture with no run that long gives the start of the longest it has.
+        """
+        first = math.ceil(earliest - 1e-9)
+        for want in range(run, 0, -1):
+            for at in range(first, first + self.s.lines):
+                if all(self.full_line(at + n) for n in range(want)):
+                    return float(at)
+        raise ValueError("no line of this picture paints a whole row")
+
+    def hold_until(self, at: float) -> None:
+        """Keep the caption that is up until its successor would arrive just in time to announce a change at `at`."""
+        due = at - (scene.CAPTION_OUT + scene.CAPTION_IN + self.NOTICE) * self.speed
+        if due > self.clock:
+            self.run_to(due)
 
     def look(self, until: float | None = None, *changes) -> float:
         """Let the caption be read over the screens, then run on until the dot is lit and part of the way along a line."""
@@ -223,7 +236,7 @@ class Capstone(ActScene):
 
 
 class Hook(ActScene):
-    """Where appendix B ended: a television painting color that was never sent. Then the same picture, down the other cable.
+    """What appendix B showed: a television painting color that was never sent. Then the same picture, down the other cable.
 
     The screen runs slowly enough for the dot to be seen at work (at full
     speed a steady picture is a still picture, and nothing on screen would
@@ -242,7 +255,7 @@ class Hook(ActScene):
         self.stage_of(sp.hook_stage(signal, feed, VIDEO_TITLE, VIDEO_SUBTITLE), period=signal.scan.period, clock=1.0)
         self.set_speed(self.calm(max(self.s.hz, self.SPEED)))
         self.open()
-        self.say("Appendix B ended here: a television painting color that was never sent.")
+        self.say("Appendix B showed this: a television painting color that was never sent.")
         self.look()
         self.beat("false color")
         self.change_at = at = self.moment_after(self.NOTICE)
@@ -266,23 +279,29 @@ class Act1(ActScene):
     ARRIVING = (0.35, 0.75)       # of the way through the slide: when the middle lane's frame starts and ends coming in
 
     def construct(self):
-        stage = self.wires(hidden=("painted", "taken_bright", "taken_col", "plug", "one"), joined=False)
+        # The plots begin on the picture's last line: at the default settings that brings the third caption up just
+        # as a run of whole lines is about to begin, so nothing has to be held for the slide.
+        stage = self.wires(hidden=("painted", "taken_bright", "taken_col", "plug", "one", "col"), joined=False,
+                           first=self.s.lines - 1)
         mix, full = self.mix, self.full_line
         self.open()
         self.say("A color picture starts out as two signals. One says how bright.")
         self.sweep(ok=full)
         self.beat("how bright")
         self.say("The other is the color: a ripple, with a short burst to time it by.")
-        self.sweep(ok=full)
+        self.sweep(self.fade(stage.col), ok=full)
         self.beat("the color")
+        # The slide is over whole lines, and so is the line written after it, wherever the picture has that many in
+        # a row: two signals sliding together across a line of vertical sync would be no picture of anything.
         over = max(2.0, self.SLIDE * self.speed)
-        at = self.whole_line(self.moment_after(self.NOTICE))
+        at = self.whole_lines(self.moment_after(self.NOTICE), math.ceil(over) + 1)
+        self.hold_until(at)
         mix.join(at, over)
         self.say(self.ADDED)
         start, end = self.ARRIVING                              # the lane is all there before the two have landed in it
         self.run_to(at + start * over)
         arriving = self.fade(stage.one, seconds=(end - start) * over / self.speed)
-        self.sweep(arriving, until=mix.done + 1.0, ok=full)     # a whole line written since the two became one
+        self.sweep(arriving, until=mix.done, ok=full)           # most of a line written since the two became one
         self.beat("added together")
         # "The same as the modulated chrominance signal of the composite video signal": IEC 60933-5:1992, abstract.
         self.say("That sum is the signal of parts 1 to 3 and Appendix B: composite video.")
@@ -323,6 +342,7 @@ class Act3(ActScene):
     act = "3"
     title = "3 \u00b7 Two wires"
     NEVER = "A cable between two boxes has room for two wires. So never add them."
+    GOING = 0.6                   # seconds the sum and the guesses take to go, ending as the cable changes
 
     def construct(self):
         stage = self.wires(hidden=("bright", "col", "plug"), top=sp.WIRE_1, low=sp.WIRE_2)
@@ -331,10 +351,13 @@ class Act3(ActScene):
         self.say("The two were only added to fit on one wire, or one channel on the air.")
         self.sweep(ok=full)
         self.beat("only for the one wire")
-        self.change_at = at = self.whole_line(self.moment_after(self.NOTICE))
+        self.change_at = at = self.whole_lines(self.moment_after(self.NOTICE))
         feed.change(at, TwoWires(signal), "two")
         self.say(self.NEVER)
-        self.run_to(at, *(self.fade(panel, 0.0) for panel in (stage.one, stage.taken_bright, stage.taken_col)))
+        # The sum and the guesses go as the change arrives, and the two wires come in its place: no empty stage between.
+        going = [self.fade(panel, 0.0, self.GOING) for panel in (stage.one, stage.taken_bright, stage.taken_col)]
+        self.run_to(max(self.clock, at - self.GOING * self.speed))
+        self.run_to(at, *going)
         self.sweep(self.fade(stage.bright), self.fade(stage.col), ok=full)
         self.beat("two wires")
         # "Y: luminance + blanking + sync", and the color signal with its burst: IEC 60933-5:1992, abstract; Sony

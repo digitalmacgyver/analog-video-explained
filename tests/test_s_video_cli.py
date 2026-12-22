@@ -240,7 +240,15 @@ def test_every_act_is_lint_clean_and_shows_what_the_model_says(lines, hz, pace, 
     assert float(act1.mix.amount(beats1["the color"]["clock"])) == 0.0
     assert float(act1.mix.amount(beats1["added together"]["clock"])) == 1.0
     assert act1.mix.at >= clock_at("1", said["1"][cli.Act1.ADDED]["start"], "added together") + 0.3 * act1.speed
-    assert act1.mix.over >= 1.0 and act1.mix.over / act1.speed >= 2.0           # slow enough to follow: two seconds at least
+    assert act1.mix.over >= 2.0 and act1.mix.over / act1.speed >= 2.0           # slow enough to follow: two seconds at least
+    # The words are up no more than a second before it begins. And it begins with a line that paints a whole row:
+    # where the picture has enough of them in a row, every line it takes and the one after are such lines, so the
+    # two are never seen sliding together over a line of vertical sync.
+    assert act1.mix.at <= clock_at("1", said["1"][cli.Act1.ADDED]["start"], "added together") + 1.0 * act1.speed
+    run = 3 if (lines, hz) == (9, 0.5) else 1
+    assert act1.mix.over == (2.0 if run == 3 else 3.0 * hz)
+    assert all(act1.full_line(act1.mix.at + n) for n in range(run))
+    assert beats1["added together"]["clock"] >= act1.mix.done                   # the still: a line written since they were one
     assert act1.stage.one.presence == 1.0 and act1.stage.one.amount == 1.0 and act1.stage.painted.presence == 0.0
 
     # Act 2: the television has only the sum, and what it paints is the simple separator's guess at it.

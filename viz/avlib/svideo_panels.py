@@ -25,7 +25,7 @@ from . import layout, style, svideo
 from . import svideo_layout as sl
 from .color import ColorSignal, Separator
 from .crt import BEZEL
-from .draw import Panel, frame, set_polyline, stroke
+from .draw import Panel, frame, path, set_polyline, stroke
 from .overlay import VideoTitle
 from .svideo import Feed, Mix
 from .tape_panels import ChipColumn
@@ -89,10 +89,15 @@ class MixPlot(cp.WavePlot):
 
     In flight the two copies are drawn whether or not the lane itself has
     been brought in: a scene lets them cross open ground and brings the
-    lane's frame and heading in round them as they arrive.
+    lane's frame and heading in round them as they arrive. What is left of
+    the sweep before, ahead of the pen, is in flight with them, dimmed as it
+    is in every lane, so that a whole line's width of each copy is on its
+    way however little the pen has written since it last turned.
     """
 
-    LANDING = 0.1                 # the last of the way in, over which the copies come to show only as much as the lane does
+    LIFTOFF = 0.05                # the first of the way in, over which the copies come into view as they leave the originals
+    LANDING = 0.1                 # the last of the way in, over which they come to show only as much as the lane does
+    DIM = 0.32                    # how strongly what is left of the sweep before shows, as in `WavePlot`
 
     def __init__(self, name: str, mix: Mix, heading: str = ONE_WIRE):
         pair = mix.pair
@@ -103,6 +108,8 @@ class MixPlot(cp.WavePlot):
         self.heading = _heading(self)
         self.amount = 0.0
         self._apart, self._added = ManimColor(cl.COLOR_PART), ManimColor(style.SIGNAL)
+        self.old_under = path(style.TEXT, 1.6)                # the brightness's copy ahead of the pen: seen only in flight
+        self.dynamic.submobjects = [self.old_under, *self.dynamic.submobjects]
 
     def slide(self, t0: float, t1: float, origin: float, amount: float):
         """(x, y of the color's copy, y of the brightness's copy) for the signal from `t0` to `t1`, `amount` of the way in."""
@@ -126,19 +133,22 @@ class MixPlot(cp.WavePlot):
             self.under.clear_points()
         b, before = max(tau + self.GAP - self.window, self.t_start), start - self.window
         if start > b:                                         # what is left of the previous sweep, ahead of the pen
-            x, y_color, _ = self.slide(b, start, before, amount)
+            x, y_color, y_bright = self.slide(b, start, before, amount)
             set_polyline(self.old_trace, x, y_color)
+            set_polyline(self.old_under, x, y_bright)
         else:
             self.old_trace.clear_points()
+            self.old_under.clear_points()
         x = float(self.time_axis(tau - start))
         set_polyline(self.head, [x, x], [self.box.bottom, self.box.top])
         self.dot.move_to([x, float(self.value_axis(float(self.level(tau)))), 0])
         shade = interpolate_color(self._apart, self._added, amount)
-        flight = min(1.0, (1.0 - amount) / self.LANDING) if amount > 0.0 else 0.0
+        flight = min(1.0, amount / self.LIFTOFF, (1.0 - amount) / self.LANDING)       # 0 apart and landed, 1 on the way
         shown = max(alpha, flight)
         self.trace.set_stroke(color=shade, opacity=shown)
-        self.old_trace.set_stroke(color=shade, opacity=0.32 * alpha)
+        self.old_trace.set_stroke(color=shade, opacity=self.DIM * shown)
         self.under.set_stroke(opacity=0.75 * shown)
+        self.old_under.set_stroke(opacity=self.DIM * 0.75 * flight)
         self.head.set_stroke(opacity=0.55 * alpha)
         self.dot.set_fill(opacity=amount * alpha).set_stroke(opacity=amount * alpha)        # no dot until there is a sum to ride
 
