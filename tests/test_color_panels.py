@@ -14,8 +14,8 @@ from avlib.raster import AE, AS, phase_of_x
 C = color.CYCLES
 
 
-def refresh(panels, tau, exposure=0.0):
-    stage = scene.PanelStage(panels, period=1.0, clock=tau)
+def refresh(panels, tau, exposure=0.0, hidden=()):
+    stage = scene.PanelStage(panels, period=1.0, clock=tau, hidden=hidden)
     stage.exposure.set_value(exposure)
     stage.refresh()
     return stage
@@ -221,7 +221,7 @@ def test_the_three_plots_share_one_axis():
     assert panels["wire"].color == style.SIGNAL and panels["bright"].color == cl.BRIGHT_PART
     assert panels["part"].color == cl.COLOR_PART
     tau = 3.6
-    refresh(panels, tau)
+    refresh(panels, tau, hidden=("big",))
     pens = [panels[name].dot.get_center()[0] for name in ("wire", "bright", "part")]
     assert pens == pytest.approx([cl.SEP_AXIS(0.6)] * 3)
     assert panels["bright"].dot.get_center()[1] == pytest.approx(cl.ire_axis(cl.BRIGHT)(float(apart.brightness(tau))))
@@ -231,7 +231,7 @@ def test_the_three_plots_share_one_axis():
 def test_the_two_screens_paint_what_was_sent_and_what_the_television_made_of_it():
     signal, apart = separation()
     panels = cp.separation_stage(signal, apart)
-    refresh(panels, 3.0 * 18 + 8.99, exposure=0.0)
+    refresh(panels, 3.0 * 18 + 8.99, exposure=0.0, hidden=("big",))
     sent, painted = panels["sent"], panels["painted"]
     assert sent.image.pixel_array.shape == painted.image.pixel_array.shape
     (s0, s1, _), (g0, g1, _), (m0, m1, _) = signal.picture_at(0.0).names
@@ -255,8 +255,22 @@ def test_the_separation_stage_is_lint_clean_while_it_runs(lines):
     signal, apart = separation(lines)
     panels = cp.separation_stage(signal, apart)
     for tau, exposure in ((0.0, 0.0), (1.3, 0.0), (lines / 2 + 0.7, 0.0), (lines + 2.5, 0.0), (40.2, 0.75)):
-        stage = refresh(panels, tau, exposure)
+        stage = refresh(panels, tau, exposure, hidden=("big",))
         assert qa.lint(stage.lint_items()) == [], tau
+    stage = refresh(cp.separation_stage(signal, apart), 40.2, 0.75, hidden=("wire", "bright", "part"))
+    assert qa.lint(stage.lint_items()) == []                      # at speed the large screen takes the plots' place
+
+
+def test_the_large_screen_paints_what_the_small_one_does():
+    signal, apart = separation()
+    panels = cp.separation_stage(signal, apart)
+    refresh(panels, 62.4, exposure=0.75, hidden=("wire", "bright", "part"))
+    big, small = panels["big"], panels["painted"]
+    assert cl.BIG.contains(cl.BIG_PICTURE) and cl.BIG_PICTURE.width / cl.BIG_PICTURE.height == pytest.approx(4 / 3, abs=0.01)
+    assert not cl.BIG.overlaps(cl.SENT) and not cl.BIG.overlaps(cl.PAINTED) and cl.BIG.right <= layout.SAFE_X
+    assert big.paint == small.paint == apart.rgb
+    for x in (0.1, 0.2, 0.3, 0.5, 0.65, 0.85):
+        assert pixel(big, x, 5) == pytest.approx(pixel(small, x, 5), abs=0.06)
 
 
 # ------------------------------------------------------------- the opening

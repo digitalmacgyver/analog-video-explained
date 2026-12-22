@@ -228,8 +228,10 @@ class CloseUp(Panel):
         step = band.width / self.STEPS
         for k in range(self.STEPS):
             shade = "#%02X%02X%02X" % tuple(int(round(255 * v)) for v in self.band_color((k + 0.5) / self.STEPS))
-            piece = Rectangle(width=step * 1.04, height=band.height, fill_color=shade, fill_opacity=1.0, stroke_width=0)
-            self.static.add(piece.move_to([band.left + (k + 0.5) * step, band.cy, 0]))
+            # Each piece runs on under the next, so no hairline of background shows between two of them.
+            width = step * (2.0 if k < self.STEPS - 1 else 1.0)
+            piece = Rectangle(width=width, height=band.height, fill_color=shade, fill_opacity=1.0, stroke_width=0)
+            self.static.add(piece.move_to([band.left + k * step + width / 2, band.cy, 0]))
         self.names = []
         for name, rgb in self.NAMED:
             late = float(color.late_of(color.encode(rgb)[2]))
@@ -316,11 +318,18 @@ def line_stage(signal: ColorSignal, below: str = "mono", names=True) -> dict:
 
 
 def separation_stage(signal: ColorSignal, apart: Separator) -> dict:
-    """The picture sent and the picture a television paints from it; the signal, and the two parts it is taken for."""
+    """The picture sent and the picture a television paints from it; the signal, and the two parts it is taken for.
+
+    "big" is the painted picture again, large, where the three plots are: a
+    scene shows either it or them, never both.
+    """
     scan = signal.scan
     sent_x, sent_y = cl.screen_axes(cl.SENT_PICTURE, scan.rows)
     painted_x, painted_y = cl.screen_axes(cl.PAINTED_PICTURE, scan.rows)
+    big_x, big_y = cl.screen_axes(cl.BIG_PICTURE, scan.rows)
     return {
+        "big": ColorScreen("big", scan, apart.rgb, big_x, big_y, cl.BIG, cl.BIG_PICTURE, heading="Picture painted, larger",
+                           heading_at=(cl.BIG.left, layout.HEADING_Y)),
         "sent": ColorScreen("sent", scan, signal.rgb, sent_x, sent_y, cl.SENT, cl.SENT_PICTURE, heading="Picture sent",
                             heading_at=(cl.SENT.left, layout.HEADING_Y)),
         "painted": ColorScreen("painted", scan, apart.rgb, painted_x, painted_y, cl.PAINTED, cl.PAINTED_PICTURE,

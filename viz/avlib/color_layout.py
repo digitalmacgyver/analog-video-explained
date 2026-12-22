@@ -16,7 +16,8 @@ Same frame, margins, title and caption band as chapters 1 to 3.
           or   "The ripple, up close"   legend                              +------------------------+
        +----------------------------------------------+                    | PART                   |
        | CLOSE  names, a band of color, two ripples    |                    +------------------------+
-       +----------------------------------------------+                     (all three on SEP_AXIS)
+       +----------------------------------------------+                     (all three on SEP_AXIS; BIG, the painted
+                                                                             picture again, takes their place at speed)
     y -3.45  caption                                       caption
 
 The opening uses chapter 1's screen box and title block, with a pair of
@@ -100,6 +101,11 @@ BRIGHT = Box(SEP_LEFT, SAFE_X, WIRE.bottom - HEAD_ROOM - PLOT_H, WIRE.bottom - H
 PART = Box(SEP_LEFT, SAFE_X, BOTTOM, BOTTOM + PLOT_H)
 SEP_AXIS = time_axis(WIRE, 1.0)                  # line periods into the sweep -> scene x, for all three
 SEP_LABEL_X = SEP_LEFT - 0.14
+
+# The painted picture again, large, in the plots' place: for when the clock runs too fast for a plot to be read.
+_BIG_W = (TOP - BOTTOM - 2 * GLASS_Y) * 4 / 3 + 2 * GLASS_X
+BIG = Box((SEP_LEFT + SAFE_X - _BIG_W) / 2, (SEP_LEFT + SAFE_X + _BIG_W) / 2, BOTTOM, TOP)
+BIG_PICTURE = Box(BIG.left + GLASS_X, BIG.right - GLASS_X, BIG.bottom + GLASS_Y, BIG.top - GLASS_Y)
 
 
 def screen_axes(picture: Box, rows: int) -> tuple[AxisMap, AxisMap]:
