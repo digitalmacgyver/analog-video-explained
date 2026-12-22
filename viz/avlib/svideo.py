@@ -226,8 +226,8 @@ class Feed:
     def rgb(self, tau):
         """What the television paints, (..., 3); black while the dot is off."""
         tau = np.asarray(tau, dtype=float)
-        if tau.ndim == 0 or tau.size == 0:
-            return self._each("rgb", tau) if tau.ndim == 0 else np.zeros(tau.shape + (3,))
+        if tau.size == 0:
+            return np.zeros(tau.shape + (3,))                 # no moments asked for: no colors, but still colors
         return self._each("rgb", tau)
 
     def brightness(self, tau):

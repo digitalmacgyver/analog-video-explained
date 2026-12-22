@@ -83,7 +83,7 @@ Not confirmed in a primary source, and so not said on screen: the year and maker
 - `Mix(pair)`: the adding as something that can be watched. `join(at, over)` schedules it. `amount(tau)` runs from 0 (apart) to 1 (added). `partly(tau, amount)` is the color with that share of the brightness under it: the color alone at 0, exactly the one-wire signal at 1.
 - `Feed(first)`: what a television is being handed, as a function of the clock: one `Separator` until `change(at, way)`, another after. `rgb`, `brightness`, `color_part`, `vertices`, `name_at`.
 - `Rewired(first)`: a picture that was on one wire, was taken apart by `first`, and was only then put on two wires. A `Separator` whose two parts are `first`'s two outputs; a two-wire television paints from them exactly what `first` would have painted.
-- `damage(way, signal, tau)`: how far what a television paints is from the picture sent, for tests and for the article's numbers. `changes(signal)`: the moments in one repeat where the picture sent changes.
+- `damage(way, tau)`: how far what a television paints is from the picture sent, for tests.
 
 ### Layout (`avlib/svideo_layout.py`; frame, margins, title and caption band as appendix B)
 
@@ -111,14 +111,14 @@ Not confirmed in a primary source, and so not said on screen: the year and maker
 
 ### Command line (`viz/s_video.py`)
 
-`--lines` (odd, 5 to 63, default 9), `--hz` (0.5), `--pace` (1.5), `--ripples F` (34.5 to 60.5, default 36.5), `--act` (all, hook, 1 to 5, capstone), `--frames K` (pictures in the capstone, default 2), `--quality`, `--out` (default `/wintmp/analog_video/blog/s_video`), `--media-dir`, `--jobs`, `--stills-only`. The capstone is the side-by-side stage running with no captions.
+`--lines` (odd, 5 to 63, default 9), `--hz` (0.5), `--pace` (1.5), `--ripples F` (34.5 to 60.5, default 36.5), `--picture F` (seconds the two large screens of act 5 take over one picture, 0.5 to 60, default 4), `--act` (all, hook, 1 to 5, capstone), `--frames K` (pictures in the capstone, default 2), `--quality`, `--out` (default `/wintmp/analog_video/blog/s_video`), `--media-dir`, `--jobs`, `--stills-only`. The capstone is the side-by-side stage running with no captions. No screen is run at more than two pictures a second, whatever `--hz` or `--picture` asks for (`svideo_panels.FASTEST`).
 
 ## File structure
 
 ```
-viz/avlib/svideo.py           Pair, Mix, Feed, Rewired, damage, changes
+viz/avlib/svideo.py           Pair, Mix, Feed, Rewired, damage, volts
 viz/avlib/svideo_layout.py    the lanes, the large screens, the plug's place
-viz/avlib/svideo_panels.py    LanePlot, MixPlot, Plug, Sizes, and the three stages
+viz/avlib/svideo_panels.py    LanePlot, MixPlot, Plug, Words, Names, and the three stages
 viz/s_video.py                the acts and the command line
 tests/test_svideo.py  tests/test_svideo_panels.py  tests/test_s_video_cli.py
 blogs/s_video/                article.md, build_script.py, script.md, media -> the share
@@ -161,7 +161,7 @@ blogs/s_video/                article.md, build_script.py, script.md, media -> t
 - [x] Step 5: Act 3. Stills, look, fix. Commit.
 - [x] Step 6: Act 4. Stills, look, fix. Commit.
 - [x] Step 7: Act 5 and the capstone. Stills, look, fix. Commit.
-- [ ] Step 8: Draft render of the whole video; look at frames around each change.
+- [x] Step 8: Draft render of the whole video; look at frames around each change.
 
 ### Task 4: Final render and review
 
