@@ -94,13 +94,13 @@ def test_a_stage_tells_every_panel_how_fast_the_clock_is_running():
             self._add_text("word", style.put(style.label("stub"), 0.0, 0.0))
 
         def refresh(self, tau):
-            self.at = self.speed
+            self.at = self.lines_per_second
 
-    assert Panel.speed == 0.0                                     # a panel nobody has told draws as it always did
+    assert Panel.lines_per_second == 0.0                                     # a panel nobody has told draws as it always did
     stub = Stub()
     stage = scene.PanelStage({"stub": stub}, period=9.0)
-    assert stage.speed == 0.0 and stub.at == 0.0
-    stage.speed = 30.0
+    assert stage.lines_per_second == 0.0 and stub.at == 0.0
+    stage.lines_per_second = 30.0
     stage.seek(1.0)
     assert stub.at == 30.0
 
@@ -114,7 +114,7 @@ def test_a_television_slowing_down_and_speeding_up_never_flashes(flashes, lines)
     for speed_from, speed_to in ((15734.0, 0.5), (0.5, 15734.0)):                # the opening, then the finale
         start = clock
         for gone, speed in sliding(speed_from, speed_to, 6.0):
-            stage.speed = speed
+            stage.lines_per_second = speed
             stage.exposure.set_value(exposure_for(speed / FPS))
             stage.seek(start + gone)
             frames.append(small(stage.crt.image.pixel_array))
@@ -138,7 +138,7 @@ def test_false_color_run_fast_shimmers_without_flashing(flashes):
     fast = 5.0 * lines                                                           # five pictures a second, as act 4 runs it
     frames, start = [], stage.clock.get_value()
     for gone, speed in sliding(0.5, fast, 3.75):
-        stage.speed = speed
+        stage.lines_per_second = speed
         stage.exposure.set_value(exposure_for(speed / FPS))
         stage.seek(start + gone)
         frames.append(small(big.image.pixel_array))
@@ -183,7 +183,7 @@ def test_marks_racing_past_too_fast_to_be_safe_are_drawn_blurred_away(flashes):
     hz = 0.5
     writing, tape_from, tape_done = act_one_writing(hz)
     strip = tp.WritingStrip(writing)
-    strip.speed = hz
+    strip.lines_per_second = hz
     frames = []
     for n in range(round((tape_done + 3.0 * hz) / hz * FPS)):                    # the whole of both speed-ups, and after
         strip.refresh(n * hz / FPS)
@@ -213,5 +213,27 @@ def test_slow_marks_are_drawn_exactly_as_before():
     strip = tp.WritingStrip(writing)
     lengths = np.linspace(0.0, 3.0, 50)
     for speed in (0.0, 0.5):                                                     # told nothing, or the usual half a line a second
-        strip.speed = speed
+        strip.lines_per_second = speed
         assert np.array_equal(strip.drawn(lengths, 20.0), writing.mark(lengths))
+
+
+def test_a_panel_may_still_be_called_speed():
+    # Parts 2 and 3 put their speed scale on stage under that name; what the stage tells its panels must not take it.
+    class Scale(Panel):
+        name = "speed"
+
+        def __init__(self):
+            super().__init__()
+            self._add_text("word", style.put(style.label("scale"), 0.0, 0.0))
+
+        def refresh(self, tau):
+            self.told = self.lines_per_second
+
+    scale = Scale()
+    stage = scene.PanelStage({"speed": scale}, period=9.0)
+    assert stage.speed is scale
+    stage.lines_per_second = 12.0
+    stage.seek(2.0)
+    assert scale.told == 12.0 and stage.speed is scale
+    with pytest.raises(ValueError, match="cannot be called 'lines_per_second'"):
+        scene.PanelStage({"lines_per_second": Scale()}, period=9.0)

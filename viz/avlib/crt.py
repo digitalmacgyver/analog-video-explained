@@ -89,7 +89,7 @@ class CRTScreen(Panel):
 
     def shutter(self, exposure: float) -> float:
         """The shutter time the glow is averaged over: the camera's, or longer where the screen would flash (`held`)."""
-        return held(exposure, self.speed, self.model.period)
+        return held(exposure, self.lines_per_second, self.model.period)
 
     def refresh(self, tau: float, exposure: float = 0.0) -> None:
         model, alpha = self.model, self.alpha.get_value()

@@ -610,9 +610,9 @@ class WritingStrip(Panel):
     def drawn(self, length, tau: float):
         """What is drawn for the tape at `length` along: what it holds, less whatever is racing past too fast to be watched."""
         marks = self.writing.mark(length)
-        if self.speed <= 0:
+        if self.lines_per_second <= 0:
             return marks
-        rate = self.writing.passing(length, tau) * self.speed                 # marks a second past a fixed point
+        rate = self.writing.passing(length, tau) * self.lines_per_second      # marks a second past a fixed point
         a = np.clip((rate - self.SAFE) / (self.BLURRED - self.SAFE), 0.0, 1.0)
         return marks * (1.0 - a * a * (3.0 - 2.0 * a))
 
