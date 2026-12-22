@@ -555,10 +555,14 @@ class WritingStrip(Panel):
     full width of the frame and moves to the right; the head sits on it, and
     the marks it leaves are carried away. The plot over the tape shows what
     the tape holds, each point directly above its place on the tape. Marks
-    that would be too short to make are simply not there.
+    that would be too short to make are simply not there. Marks carried past
+    faster than `SAFE` a second would flash faster than is safe to watch
+    (WCAG 2.x, criterion 2.3.1), so they are drawn as an eye sees them: a
+    blur, gone altogether by `BLURRED` a second.
     """
 
     name = "writing"
+    SAFE, BLURRED = 3.0, 3.2    # marks a second past a point: drawn in full up to the first, not at all from the second
     SCALE = 2.0                 # scene units for one length of tape
     TICK = 0.25                 # tape lengths between the ticks along its edges
     DARK, BRIGHT = "#241B13", "#D2A86A"
@@ -603,17 +607,26 @@ class WritingStrip(Panel):
         """Where the point of tape that passed the head when `length` of tape had gone by is now."""
         return tl.WRITE_HEAD_X + self.SCALE * (float(self.writing.gone(tau)) - length)
 
+    def drawn(self, length, tau: float):
+        """What is drawn for the tape at `length` along: what it holds, less whatever is racing past too fast to be watched."""
+        marks = self.writing.mark(length)
+        if self.speed <= 0:
+            return marks
+        rate = self.writing.passing(length, tau) * self.speed                 # marks a second past a fixed point
+        a = np.clip((rate - self.SAFE) / (self.BLURRED - self.SAFE), 0.0, 1.0)
+        return marks * (1.0 - a * a * (3.0 - 2.0 * a))
+
     def refresh(self, tau: float) -> None:
         alpha, writing, tape = self.alpha.get_value(), self.writing, tl.WRITE_TAPE
         gone = float(writing.gone(tau))
-        set_polyline(self.trace, self._xs, self.level_axis(writing.mark(gone - (self._xs - tl.WRITE_HEAD_X) / self.SCALE)))
+        set_polyline(self.trace, self._xs, self.level_axis(self.drawn(gone - (self._xs - tl.WRITE_HEAD_X) / self.SCALE, tau)))
         self.trace.set_stroke(opacity=alpha)
         level = self.level_axis(float(writing.signal(tau)))
         self.pen.move_to([tl.WRITE_LEVEL.cx, level, 0]).set_fill(opacity=alpha).set_stroke(opacity=alpha)
         set_polyline(self.link, [tl.WRITE_LEVEL.right, tl.WRITE_PLOT.left], [level, level])
         self.link.set_stroke(opacity=0.45 * alpha)
 
-        marks = np.where(self._pixel_x >= tl.WRITE_HEAD_X, writing.mark(gone - (self._pixel_x - tl.WRITE_HEAD_X) / self.SCALE), 0.0)
+        marks = np.where(self._pixel_x >= tl.WRITE_HEAD_X, self.drawn(gone - (self._pixel_x - tl.WRITE_HEAD_X) / self.SCALE, tau), 0.0)
         pixels = np.empty((2, self._w, 4), dtype=np.uint8)
         dark, bright = _rgb(self.DARK), _rgb(self.BRIGHT)
         pixels[..., :3] = (dark + (bright - dark) * (0.5 + 0.5 * marks[:, None]))[None, :, :]
