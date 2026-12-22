@@ -78,8 +78,8 @@ Part 3's grid (`tbc_layout`): narrow left column, wide right column with three b
 - [x] Implement; green. Commit. (17 tests. The recording's wobble is one slow swing a picture long: a smooth curve through the line starts then leaves nothing more than a hundredth of a line out; through part 3's quick wobble it left 0.03.)
 
 ### Task 2: Layout and panels
-- [ ] Tests first, red (`tests/test_tbc_kinds_panels.py`): boxes in the frame and clear of each other; shared axes are one object; a picture's box off the tape starts and ends where the model says; a sent picture's box sits exactly on its slot; a wait bar runs from one to the other; repeated pictures are marked; the recording's marks sit under its sync pulses; each line's join runs from its stretch of the recording to its grid slot; the redrawn signal's sync pulses sit on grid lines; the card fits; every stage lint-clean while it runs.
-- [ ] Implement; green; one still of each stage looked at. Commit.
+- [x] Tests first, red (`tests/test_tbc_kinds_panels.py`): boxes in the frame and clear of each other; shared axes are one object; a picture's box off the tape starts and ends where the model says; a sent picture's box sits exactly on its slot; a wait bar runs from one to the other; repeated pictures are marked; the recording's marks sit under its sync pulses; each line's join runs from its stretch of the recording to its grid slot; the redrawn signal's sync pulses sit on grid lines; the card fits; every stage lint-clean while it runs.
+- [x] Implement; green; one still of each stage looked at. Commit. (20 panel tests; the stills moved the picture store's gauge to the lower slot, clear of the level plot's "empty", and showed its level running off the gauge after a gap, now bounded in the model.)
 
 ### Task 3: The acts and the command line
 - [ ] Tests first, red (`tests/test_tbc_kinds_cli.py`): help, defaults, bad arguments, file names, a tiny real render; every act lint-clean and every caption readable at two settings; the clock never stands still; act facts (act 1 dry for good at its still, act 2 ends half full, act 3's stills fall where the captions say, act 4's grid).

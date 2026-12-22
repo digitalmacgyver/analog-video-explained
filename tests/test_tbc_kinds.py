@@ -183,6 +183,9 @@ def test_with_no_signal_the_picture_store_keeps_sending_the_last_good_picture():
     assert float(store.written(71.0)) == pytest.approx(74.0)
     t = np.linspace(20.0, 100.0, 801)
     assert np.all(deck.time_of(store.tape_time(t)) <= t + 1e-9)
+    waiting = store.waiting(t)                              # the store never holds more than it has room for
+    assert waiting.min() >= 0.0 and waiting.max() <= store.room
+    assert float(store.waiting(75.0)) == pytest.approx(78.0 - (3 * P + 3.0) - 4 * P)     # 3 into slot 8, still sending picture 3: four written over
     with pytest.raises(ValueError, match="after the last"):
         store.lose(60.0, 80.0)
 
@@ -254,10 +257,31 @@ def test_the_program_finds_the_sync_pulses_of_a_stretch_and_then_redraws_its_lin
     assert program.window(52.0) == pytest.approx((start, start + 5.5))
     assert program.scan_at(50.25) == pytest.approx(start + 5.5 / 4) and program.scan_at(53.0) == pytest.approx(start + 5.5)
     found = program.found(53.0)                             # every pulse in the stretch, the later ones too
-    assert found == pytest.approx(capture.starts(np.arange(40, 45)))
+    assert len(found) >= 5 and found == pytest.approx(capture.starts(np.arange(40, 40 + len(found))))
     so_far = int(np.searchsorted(found, program.scan_at(50.25), side="right"))    # the scan has only got so far
     assert 1 <= so_far <= 2 and program.found(50.25) == pytest.approx(found[:so_far]) and len(program.found(50.0)) == 1
     assert program.read_at(52.25) == pytest.approx(float(capture.read_from(41.25)))
     assert found[1] < program.read_at(52.25) < found[2] < found[4] < start + 5.5   # the pulse two lines on is already found
     with pytest.raises(ValueError, match="too narrow"):
         Program(capture, lines=4, scan=1.0, width=4.0)      # four slow lines do not fit in four line periods of recording
+
+
+def test_the_stretch_on_show_can_begin_a_little_before_its_first_line():
+    capture = Capture(drifting(0.2, wobble=SWING))
+    program = Program(capture, lines=4, scan=1.0, width=6.25, before=0.2)
+    start = float(capture.starts(40))
+    assert program.window(52.0) == pytest.approx((start - 0.2, start + 6.05))
+    assert len(program.found(50.0)) == 0 and len(program.found(50.2)) == 1     # the scan has to reach the first pulse
+    for stretch in range(8, 40):                            # whatever the swing is doing, the pulse that ends the stretch is on show
+        tau = stretch * program.period + 3.0
+        found = program.found(tau)
+        assert len(found) >= 5 and found[4] < program.window(tau)[1] - 0.1, stretch
+    with pytest.raises(ValueError, match="too narrow"):
+        Program(capture, lines=4, scan=1.0, width=5.1, before=0.2)
+
+
+def test_the_gaps_in_a_picture_store_s_signal_can_be_read_back():
+    store = PictureStore(Machine(F, lead=3.0), picture=P)
+    assert store.gaps == []
+    store.lose(40.0, 70.0)
+    assert store.gaps == [(40.0, 70.0)]

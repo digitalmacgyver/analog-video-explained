@@ -139,6 +139,11 @@ class PictureStore:
         self._gaps.append((float(start), float(end)))
         self._sent.clear()
 
+    @property
+    def gaps(self) -> list[tuple[float, float]]:
+        """The stretches of playback time in which no signal arrived, in order."""
+        return list(self._gaps)
+
     # -- picture by picture
 
     def span(self, j: int) -> tuple[float, float]:
@@ -224,8 +229,16 @@ class PictureStore:
         return out
 
     def waiting(self, tau):
-        """How far the signal going out is behind the signal coming in, in lines: what the store is holding."""
-        return self.written(tau) - self.tape_time(tau)
+        """How much the store is holding, in lines: how far the signal going out is behind the signal coming in.
+
+        The store has room for no more than `room` lines. When the signal
+        coming in gets further ahead than that (it does after a gap, until
+        a whole good picture has arrived to be sent), the oldest pictures
+        in the store have been written over: whole pictures are taken off
+        until what is left fits.
+        """
+        behind = self.written(tau) - self.tape_time(tau)
+        return behind - self.picture * np.ceil(np.maximum(behind - self.room, 0.0) / self.picture)
 
 
 class Capture:
@@ -287,16 +300,23 @@ class Capture:
     def lag(self, g):
         return -self.off(g)
 
+    def grid_of(self, c):
+        """The grid position that is filled from the place `c` in the recording: the inverse of `read_from`."""
+        c = np.asarray(c, dtype=float)
+        lo = int(np.floor(np.min(self.deck.tape_time(c)))) - 2
+        hi = int(np.ceil(np.max(self.deck.tape_time(c)))) + 2
+        table = self._table(lo, hi)
+        k = np.clip(np.searchsorted(table, c, side="right") - 1, 0, len(table) - 2) + lo     # the line `c` lies in
+        low, high = np.zeros(c.shape), np.ones(c.shape)
+        for _ in range(48):                                 # the curve climbs all the way: halve the search each time
+            mid = (low + high) / 2
+            below = self.read_from(k + mid) < c
+            low, high = np.where(below, mid, low), np.where(below, high, mid)
+        return k + (low + high) / 2
+
     def time_of(self, sigma, slip: float = 0.0):
         """The grid position at which recorded moment `sigma` ends up."""
-        sigma = np.asarray(sigma, dtype=float)
-        lo = np.floor(sigma)
-        hi = lo + 1.0
-        for _ in range(50):
-            mid = (lo + hi) / 2
-            below = self.tape_time(mid) < sigma
-            lo, hi = np.where(below, mid, lo), np.where(below, hi, mid)
-        return (lo + hi) / 2
+        return self.grid_of(self.deck.time_of(np.asarray(sigma, dtype=float)))
 
     # -- for drawing
 
@@ -316,17 +336,20 @@ class Program:
 
     It takes the recording a stretch of `lines` lines at a time. For the
     first `scan` line periods of the clock it finds the sync pulses of the
-    stretch: a mark crosses the `width` line periods of recording on show.
+    stretch: a mark crosses the `width` line periods of recording on show,
+    which begin `before` line periods ahead of the stretch's first line.
     Then it redraws the lines, one each line period of the clock.
     """
 
-    def __init__(self, capture: Capture, lines: int = 4, scan: float = 1.0, width: float | None = None):
+    def __init__(self, capture: Capture, lines: int = 4, scan: float = 1.0, width: float | None = None,
+                 before: float = 0.0):
         speed = float(capture.deck.drum.at(capture.deck.drum.end))
-        width = lines / speed + 0.5 if width is None else width
-        if not width > lines / speed:
+        width = lines / speed + before + 0.5 if width is None else width
+        if not width > lines / speed + before:
             raise ValueError(f"{width:g} line periods of recording is too narrow a stretch to hold {lines} lines "
                              f"that came off the tape at {speed:g} of full speed")
         self.capture, self.lines, self.scan, self.width = capture, int(lines), float(scan), float(width)
+        self.before = float(before)
         self.period = self.scan + self.lines
 
     def _into(self, tau: float) -> float:
@@ -345,8 +368,8 @@ class Program:
         return self.first_line(tau) + float(np.clip(self._into(tau) - self.scan, 0.0, self.lines))
 
     def window(self, tau: float) -> tuple[float, float]:
-        """The stretch of the recording on show: it begins where the stretch's first line starts."""
-        start = float(self.capture.starts(self.first_line(tau)))
+        """The stretch of the recording on show: it begins `before` ahead of where the stretch's first line starts."""
+        start = float(self.capture.starts(self.first_line(tau))) - self.before
         return start, start + self.width
 
     def scan_at(self, tau: float) -> float:
@@ -355,7 +378,7 @@ class Program:
         return start + (end - start) * min(self._into(tau) / self.scan, 1.0)
 
     def found(self, tau: float) -> np.ndarray:
-        """Where the sync pulses found so far in this stretch are, in the recording."""
+        """Where the sync pulses found so far in this stretch are, in the recording: its lines', then any that follow."""
         reach, out, k = self.scan_at(tau), [], self.first_line(tau)
         while float(self.capture.starts(k)) <= reach:
             out.append(float(self.capture.starts(k)))
