@@ -154,13 +154,13 @@ blogs/s_video/                article.md, build_script.py, script.md, media -> t
 
 **Files:** Create `viz/s_video.py`. Test: `tests/test_s_video_cli.py`.
 
-- [ ] Step 1: Tests first, red (mirroring `tests/test_ntsc_color_cli.py`, kept lean): `--help` is the header and names every option; defaults; bad arguments refused; file names; a tiny real render; every act lint-clean with every caption readable at more than one setting; forbidden words never in a caption, "Y", "C", "composite" given once; the clock never stands still; each announced change after its words.
-- [ ] Step 2: Hook. Stills, look, fix. Commit.
-- [ ] Step 3: Act 1. Stills, look, fix. Commit.
-- [ ] Step 4: Act 2. Stills, look, fix. Commit.
-- [ ] Step 5: Act 3. Stills, look, fix. Commit.
-- [ ] Step 6: Act 4. Stills, look, fix. Commit.
-- [ ] Step 7: Act 5 and the capstone. Stills, look, fix. Commit.
+- [x] Step 1: Tests first, red (mirroring `tests/test_ntsc_color_cli.py`, kept lean): `--help` is the header and names every option; defaults; bad arguments refused; file names; a tiny real render; every act lint-clean with every caption readable at more than one setting; forbidden words never in a caption, "Y", "C", "composite" given once; the clock never stands still; each announced change after its words.
+- [x] Step 2: Hook. Stills, look, fix. Commit.
+- [x] Step 3: Act 1. Stills, look, fix. Commit.
+- [x] Step 4: Act 2. Stills, look, fix. Commit.
+- [x] Step 5: Act 3. Stills, look, fix. Commit.
+- [x] Step 6: Act 4. Stills, look, fix. Commit.
+- [x] Step 7: Act 5 and the capstone. Stills, look, fix. Commit.
 - [ ] Step 8: Draft render of the whole video; look at frames around each change.
 
 ### Task 4: Final render and review
@@ -181,7 +181,7 @@ blogs/s_video/                article.md, build_script.py, script.md, media -> t
 |---|---|
 | `tests/test_svideo.py` | 31 passed (3 s) |
 | `tests/test_svideo_panels.py` | 45 passed (70 s) |
-| `tests/test_s_video_cli.py` | not yet run |
+| `tests/test_s_video_cli.py` | 22 passed (80 s) |
 | The shared tests named in task 6 | not yet run |
 | Layout lint on every beat | not yet run |
 | `tools/qa/stalls.py` on the final video | not yet run |
