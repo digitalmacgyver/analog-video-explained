@@ -136,3 +136,24 @@ Design calls approved with the plan (the author may veto any):
 14. Stretch goals, only if everything else is clean: a finale that speeds up
     until the picture holds steady, and a short "what if the timing wobbles?"
     teaser for the tape episode.
+
+Feedback on the first cut (2026-12-21), in the author's words, and how it was
+acted on. The verdict: "This is quite good, minor tweaks but a very strong
+foundation."
+
+15. "At various transition points where new text appears the animations stop,
+    this is disorienting, they should keep going whenever they are on screen."
+    Acted on: the clock now runs whenever the stage can be seen. Captions,
+    cards and the fades between acts come and go over a running picture. The
+    clock waits only while a full-screen card hides the stage.
+16. "The overall pace of presentation is a bit fast, I'd slow it down by maybe
+    50%, e.g. just put up new screens, new sentences, new concepts on the
+    storyboard maybe 50% longer than they are being presented todyay. Ideally
+    this would be parametertized in the generation script so we can A/B test
+    different paces."
+    Acted on: --pace F (default 1.5) multiplies how long each sentence, card
+    and idea stays up. The file name carries the pace, so cuts can be compared.
+17. "The 1 Hz pace is a bit too frenetic - we want people to be able to see a
+    line and _anticipate_ what will happen next, e.g. a VBI, a retrace, etc. -
+    let's try slowing it down to 1/2 a Hz."
+    Acted on: --hz now defaults to 0.5 (the original request above said 1).

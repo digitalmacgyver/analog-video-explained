@@ -26,8 +26,8 @@ LINES = {
     "This is a television picture. A tiny one, drawn very fast.":
         ("This is a television picture. A very small one, drawn very fast.",
          "The toy screen alone, showing a steady picture of eight stripes. The speed scale sits at 15,734."),
-    "Slow it down about 16,000 times...":
-        ("Let's slow it down. Not a little: about sixteen thousand times. Watch the steady picture start to flicker, then roll.",
+    "Slow it down about 31,000 times...":
+        ("Let's slow it down. Not a little: about thirty-one thousand times. Watch the steady picture start to flicker, then roll.",
          "The marker slides down the speed scale. The stripes flicker, break into rolling bands, then a single dot appears."),
     "...and it turns out to be one moving dot.":
         ("And there it is. The whole picture was one moving dot.",
@@ -43,7 +43,7 @@ LINES = {
          "The 100 and 0 labels on the plot brighten."),
     "Now sweep the dot from left to right while the voltage climbs.":
         ("Now sweep the dot from left to right while the voltage climbs.",
-         "The dot crosses the screen once a second. A gauge above the screen shows its sideways position."),
+         "The dot crosses the screen once every two seconds. A gauge above the screen shows its sideways position."),
     "The screen keeps glowing briefly where the dot has been.":
         ("The screen glows briefly wherever the dot has been, leaving a stripe.",
          "The stripe: dark at the left, bright at the right, fading before the dot returns."),
@@ -61,7 +61,7 @@ LINES = {
          "A dip to -40 appears at the start of every line in the signal plot."),
     "The dot is switched off for the trip back, so nothing is drawn.":
         ("The dot is switched off for the trip back, so nothing is drawn.",
-         "Everything freezes for two seconds with the dot part-way back, dark, while the signal sits at the bottom of the dip."),
+         "Each time the dot snaps back it shows only as a hollow ring, while the signal sits at the bottom of the dip."),
     "Now look closely at the gap between one line and the next.":
         ("Look closely at the gap between one line and the next.",
          "A small ripple has joined the dip. A box marks the gap in the signal plot, then the view changes to an enlargement of it."),
@@ -76,16 +76,16 @@ LINES = {
          "Back to the screen. The plot above it becomes the horizontal sweep history, scrolling upward."),
     "One stripe is not a picture. A second, slower sweep moves the dot down.":
         ("One stripe is not a picture. A second, slower sweep moves the dot down.",
-         "A vertical gauge and its history appear at the left. The dot steps down two rows after each line."),
+         "A vertical gauge and its history appear at the left. The dot steps down two rows after each line, returns to the top, and starts again."),
     "Each line of signal becomes one row of the picture. Notice the gaps.":
         ("Each line of signal becomes one row of the picture. Notice the gaps.",
-         "The Lines table appears: one small copy of the signal per row, level with the row it painted."),
+         "The Lines table appears: one small copy of the signal per row, level with the row it painted. The same rows are drawn again and again; the rows between stay dark."),
     "At the bottom a much longer dip arrives: vertical sync. Back to the top.":
         ("At the bottom, a much longer dip arrives. Vertical sync: back to the top.",
-         "The long pulse in the signal plot; the dot, switched off, glides back up."),
+         "The pass ends, the long pulse arrives in the signal plot, and the dot, switched off, glides back up."),
     "The first pass skipped every other row. The second pass fills them in.":
         ("That first pass skipped every other row. The second pass fills them in.",
-         "The dot starts half-way along the top row, then paints rows 3, 5 and 7."),
+         "The first pass finishes. After the long pulse the dot starts half-way along the top row, then paints rows 3, 5 and 7."),
     "Each pass is called a field. Two fields make one complete picture.":
         ("Each pass is called a field. Two fields make one complete picture.",
          "The Right now column appears and the row numbers take the two fields' colors."),
@@ -135,7 +135,9 @@ def build(record: dict) -> tuple[str, list[str]]:
         "`media/beats/crt_illustration.json`, which the renderer writes. After changing either, run",
         "`./venv/bin/python blogs/simple_cvbs_signals/build_script.py`.",
         "",
-        f"- Length: {clock(record['seconds'])}. Default settings: 9 lines, 1 line per second, 1080p60.",
+        f"- Length: {clock(record['seconds'])}. Default settings: 9 lines, one line every two seconds, pace 1.5, 1080p60.",
+        "- The picture never pauses. Captions change while it keeps running, so a line may be started a little early or",
+        "  finished a little late without anything on screen waiting for it.",
         f"- Each narration line fits the time its caption is on screen at an unhurried {WORDS_PER_SECOND} words a second.",
         "- The caption column is the text on screen; the narration says the same thing in a speaking voice.",
         "- Say IRE as three letters. Say NTSC as four letters.",

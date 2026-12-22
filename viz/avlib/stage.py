@@ -44,7 +44,7 @@ class Stage:
     def __init__(self, model: ScanModel, hz: float = 1.0, panels: Iterable[str] = ALL_PANELS,
                  t_start: float = 0.0, color_by_field: bool = True, h_span: float = 3.0,
                  hidden: Iterable[str] = (), extras: Iterable[Panel] = (), signal_window: float | None = None,
-                 clock: float | None = None):
+                 clock: float | None = None, v_span: float | None = None):
         if not hz > 0:
             raise ValueError(f"hz must be greater than zero (got {hz!r})")
         panels, hidden, extras = tuple(panels), tuple(hidden), tuple(extras)
@@ -73,8 +73,10 @@ class Stage:
         if "v_gauge" in panels:
             self.v_gauge = DeflectionGauge("v_gauge", layout.V_GAUGE, self.y_map, "y", style.VDEF, model.beam_y, y_extent)
         if "v_history" in panels:
+            if v_span is None:                              # one field and a line more
+                v_span = max(model.period / 2 + 1.0, 4.0)
             self.v_history = StripChart("v_history", layout.V_HISTORY, model, self.y_map, "y", style.VDEF,
-                                        max(model.period / 2 + 1.0, 4.0), y_extent, t_start)
+                                        v_span, y_extent, t_start)
         if "signal" in panels:
             if signal_window is None:                       # two lines side by side, the left one over the table
                 self.signal = ScopeTrace(layout.SIGNAL_PLOT, model, layout.TIME_AXIS, layout.IRE_AXIS, t_start=t_start)

@@ -16,7 +16,8 @@ actually says, and why its **timing** matters so much. That last point is what
 the rest of this series is about.
 
 The toy is a shrunken copy of the American broadcast system, called NTSC. It
-has 9 lines instead of 525, and draws one line per second instead of 15,734.
+has 9 lines instead of 525, and draws one line every two seconds instead of
+15,734 lines a second.
 The proportions inside each line are the real ones.
 
 ## One moving dot
@@ -26,7 +27,7 @@ The proportions inside each line are the real ones.
 At full speed the toy's picture looks steady: eight stripes, each fading from
 black on the left to white on the right. The top and bottom stripes are only
 half as long as the rest. That is not a mistake; real television does the same,
-and "Two passes" below explains why. Slow it down about 16,000 times and
+and "Two passes" below explains why. Slow it down about 31,000 times and
 the stripes start to flicker, then roll, and finally you can see what is really
 there: a single dot, sweeping from left to right, leaving a glowing trail that
 fades behind it.
@@ -115,6 +116,10 @@ picture. The table on the right of the animation keeps a copy of each line of
 signal, level with the row it painted. Notice that the rows are drawn with
 gaps between them. We will come back to that.
 
+In this part of the animation the same pass down the screen is drawn again and
+again, so you can watch the rows appear, see the gaps stay empty, and learn to
+expect what comes at the bottom.
+
 At the bottom, a much longer dip arrives: **vertical sync**. It is the same
 idea as the sync pulse at the start of a line, only longer, and it means "back
 to the top".
@@ -162,9 +167,9 @@ A real television does exactly this, with more lines and far faster:
 | Lines in one complete picture | 9 | 525 |
 | Lines with no picture in them | 2 | 40 |
 | Lines in each field | 4½ | 262½ |
-| Lines drawn each second | 1 | 15,734 |
-| Time to draw one line | 1 second | 63.6 millionths of a second |
-| Time for one field | 4½ seconds | 1/59.94 of a second |
+| Lines drawn each second | 0.5 | 15,734 |
+| Time to draw one line | 2 seconds | 63.6 millionths of a second |
+| Time for one field | 9 seconds | 1/59.94 of a second |
 
 Count the rows on the toy's screen and you will find eight, not nine. One line
 of each field is spent on vertical sync and carries no picture. That leaves
@@ -192,9 +197,14 @@ picks up.
 The animation is a faithful miniature, but a miniature all the same. Here is
 what it leaves out or changes.
 
-- **Far fewer lines, far slower.** 9 lines and 1 line per second, against 525
-  and 15,734. The "16,000 times slower" in the opening compares line rates
-  only.
+- **Far fewer lines, far slower.** 9 lines and one line every two seconds,
+  against 525 lines and 15,734 lines a second. The "31,000 times slower" in
+  the opening compares line rates only.
+- **The first pass on repeat.** While "Stacking lines" is explained, the
+  animation draws the first pass over and over, with half a line of nothing
+  added so that each repeat lands on the same rows. A real signal goes
+  straight on to the second pass, as the animation does from "Two passes"
+  onward.
 - **Rows are flat.** The toy moves the dot down in steps, so each row is
   level. On a real screen the dot sinks steadily, so real rows slope very
   slightly. The aside in "Two passes" shows the true path.
@@ -246,9 +256,13 @@ text and the figures behind each of these.
 ./venv/bin/python viz/crt_illustration.py --help
 ./venv/bin/python viz/crt_illustration.py --quality draft        # a quick look at the whole video
 ./venv/bin/python viz/crt_illustration.py --jobs 3               # the full 1080p video
-./venv/bin/python viz/crt_illustration.py --act capstone --lines 13 --hz 0.5
+./venv/bin/python viz/crt_illustration.py --pace 1 --quality medium   # a brisker cut, to compare
+./venv/bin/python viz/crt_illustration.py --act capstone --lines 13 --hz 0.25
 ```
 
-`--lines` sets the number of lines in the toy (any odd number from 5 to 63) and
-`--hz` how many lines it draws per second. The narration script for the video
-is in [`script.md`](script.md).
+`--lines` sets the number of lines in the toy (any odd number from 5 to 63),
+`--hz` how many lines it draws per second (0.5 unless you say otherwise), and
+`--pace` how long each sentence stays on screen (1.5 is the default; 1.0 is
+brisk, 2.0 leisurely). The picture never pauses: captions change while it
+keeps running. The narration script for the video is in
+[`script.md`](script.md).

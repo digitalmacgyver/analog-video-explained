@@ -358,6 +358,60 @@ def test_switched_model_changes_the_signal_at_a_set_time():
         Switched([(0.0, plain)])                                   # the first variant must cover all earlier time
 
 
+def test_switched_model_can_be_given_its_next_signal_while_it_runs():
+    from avlib.raster import LineLoop, Switched
+    plain, synced, full = LineLoop(sync=False, burst=False), LineLoop(burst=False), LineLoop()
+    m = Switched([(-np.inf, plain)])
+    assert m.level(7.03) == ntsc.IRE_BLANK
+    m.add(6.0, synced)                                             # from line 6 on, lines begin with a sync pulse
+    assert m.level(5.03) == ntsc.IRE_BLANK and m.level(7.03) == ntsc.IRE_SYNC and m.burst_amp(7.1) == 0.0
+    m.add(9.0, full)                                               # and from line 9 on they carry the colorburst too
+    assert m.burst_amp(8.1) == 0.0 and m.burst_amp(9.1) == ntsc.IRE_BURST_PEAK
+    assert m.burst_spans(4.0, 11.0) == full.burst_spans(9.0, 11.0)
+    t = np.linspace(4, 11, 701)
+    assert np.array_equal(m.beam_x(t), plain.beam_x(t)) and np.array_equal(m.beam_on(t), plain.beam_on(t))
+    with pytest.raises(ValueError):
+        m.add(8.0, plain)                                          # a change can only come after the last one
+
+
+def test_field_loop_draws_the_first_field_over_and_over():
+    from avlib.raster import FieldLoop
+    for n in SIZES:
+        full, loop = MiniRaster(n), FieldLoop(n)
+        first = [s for s in full.row_spans() if s.field == 1]
+        assert loop.period == n // 2 + 1 and loop.rows == full.rows
+        assert loop.row_spans() == first                           # the very same lines at the very same times...
+        t = np.linspace(0, n / 2, 3001, endpoint=False)
+        assert np.array_equal(loop.level(t), full.level(t))        # ...carrying the very same signal,
+        assert np.array_equal(loop.burst_amp(t), full.burst_amp(t))
+        assert np.array_equal(loop.beam_y(t[t >= 1.0]), full.beam_y(t[t >= 1.0]))
+        pad = np.linspace(n / 2, loop.period, 200, endpoint=False)  # then half a line of nothing,
+        assert np.all(loop.level(pad) == ntsc.IRE_BLANK) and not loop.beam_on(pad).any()
+        later = t + 3 * loop.period                                # and then the same rows again, every time
+        assert np.array_equal(loop.beam_on(later), loop.beam_on(t)) and np.allclose(loop.beam_y(later), loop.beam_y(t))
+        assert np.all(loop.field(later) == 1)
+        assert loop.vsync_spans(0.5, 2 * loop.period - EPS) == [(0.0, 1.0), (loop.period, loop.period + 1.0)]
+        assert loop.beam_y(0.0) == first[-1].row and loop.beam_y(1.0) == first[0].row       # vertical sync: bottom to top
+        assert np.all(loop.level(np.arange(0, 3 * loop.period)) == ntsc.IRE_SYNC)           # every line starts on a sync edge
+        gaps = sorted(set(range(loop.rows)) - {s.row for s in first})
+        assert gaps and not loop.phosphor(7.3 * loop.period, 40, t_start=-1e9)[gaps].any()  # the rows between stay dark
+        assert loop.decay(loop.period) == pytest.approx(0.03)      # a row has faded by the time it is drawn again
+    with pytest.raises(ValueError):
+        FieldLoop(8)
+
+
+def test_parked_dot_cycle_can_be_any_length():
+    from avlib.raster import ParkedDot
+    short, usual = ParkedDot(rows=8, row=3, period=2.5), ParkedDot(rows=8, row=3)
+    assert short.period == 2.5 and usual.period == 6.0
+    part = np.linspace(0, 1, 301, endpoint=False)
+    assert np.allclose(short.level(part * 2.5), usual.level(part * 6.0))    # the same rise and fall, only quicker
+    assert short.level(1.25) == ntsc.IRE_WHITE and short.level(0.0) == ntsc.IRE_BLACK
+    assert np.all(short.beam_on(part * 2.5))
+    with pytest.raises(ValueError):
+        ParkedDot(period=0)
+
+
 def test_parked_dot_only_changes_brightness():
     from avlib.raster import ParkedDot
     d = ParkedDot(rows=8, row=3)

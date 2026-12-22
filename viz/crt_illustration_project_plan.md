@@ -285,6 +285,19 @@ Everything above was written before the build. These are the places where the fi
 
 - `script.md` is written by `build_script.py` from the renderer's beats file, so its times cannot go stale. It refuses a caption with no narration and a line too long for its slot.
 
+### Second cut: pace and motion (2026-12-21)
+
+The author's feedback on the first cut (recorded as items 15 to 17 in `crt_illustration_prompt.txt`) changed how an act is timed. The storyboard and the pictures are the same; the timing rules above are replaced by these.
+
+- **The clock never stops while the stage can be seen.** Captions, cards and the fades between acts come and go over a running picture. The first cut froze every panel while the words changed, and held still to point things out; that is gone. The clock waits only while a full-screen card hides the stage. A test watches every stretch of every act and fails if the clock stands still with the stage showing.
+- **An act asks for moments of the model, not for fixed times.** `say` changes the caption; `watch` lets the clock run for the caption's reading time and then on to a landmark ("the next time the dot is mid-line", "the end of the second pass"); `run_on` runs to a landmark without waiting for the caption; `linger` stays for a set time. `beat` takes its still without pausing. Acts therefore stay in step at any `--hz` and `--pace`.
+- **`--pace F`**, default 1.5, multiplies each caption's reading time and the time each card and steady shot stays up. 1.0 is the first cut's reading time. Fades are not stretched. The file name carries a pace that is not the default.
+- **`--hz` defaults to 0.5**, a line every two seconds, so that a viewer can see each event coming. The hook's caption is now "Slow it down about 31,000 times...".
+- **The demonstration loops on the idea being explained.** Act 1's rise and fall of voltage lasts one caption, whatever the speed (`ParkedDot(period=...)`). Act 3's signal gains its sync pulse and then its colorburst just after the caption that announces each (`Switched.add`). Act 4 draws the first field over and over (`FieldLoop`: the real first field plus half a line of nothing), so the rows, the gaps and the return to the top can be explained while they keep happening; the second field arrives with Act 5.
+- Act 3's "look here" frame belongs to the signal plot (`ScopeTrace.look_at`, `show_look`), stays with the signal while the clock runs, works on a sliding strip, and is checked by the layout lint.
+- A card takes the caption said over it with it when it leaves, as it takes the caption under it when it arrives.
+- Length at the defaults: 5:12, half as long again as the first cut's 3:27.
+
 ### Known loose ends
 
 Small things found by the final review and left as they are. None affects the default video.
@@ -296,6 +309,9 @@ Small things found by the final review and left as they are. None affects the de
 - `build_script.py` would print a time just under a minute boundary as "0:60.0". No such time occurs now.
 - The numbers card rounds for the viewer (64 millionths of a second, 1/60 of a second); the article's reference table gives 63.6 µs and 1/59.94.
 - The interlace card draws the nine-line toy, whose rows slope steeply, under a caption saying a real screen's rows slope "a little".
-- Code: the colorburst sine is written in both `overlay.py` and `raster.py`; Act 3 builds its "look here" frame in the scene, without a layout-check entry; card and speed-scale positions are written in `overlay.py` rather than on the layout grid; `AlignedTrace` is given a fresh `row_axis` rather than the stage's own; `Settings.stills_only`, `layout.PX_PER_UNIT`, `qa.extract_stills` and the "not built yet" branch in `main` are unused; two docstrings are out of date (`layout.py` still says "Now drawing", `avlib/__init__.py` lists two modules); `frame` is reused as a loop variable in `Capstone`.
+- Code: the colorburst sine is written in both `overlay.py` and `raster.py`; card and speed-scale positions are written in `overlay.py` rather than on the layout grid; `AlignedTrace` is given a fresh `row_axis` rather than the stage's own; `layout.PX_PER_UNIT` and `qa.extract_stills` are unused; two docstrings are out of date (`layout.py` still says "Now drawing", `avlib/__init__.py` lists two modules).
 - Tests write Manim's text cache into `./media/texts`.
-- `--help` lists `_actN` in its output names but not `_hook` or `_capstone`, and does not name the poster file. `docs/reference_index.md` says `python3` where the venv's interpreter is meant.
+- `docs/reference_index.md` says `python3` where the venv's interpreter is meant.
+- With a landmark only just missed, a caption waits for the next one: up to one line, or in Acts 4 to 6 up to one pass or one picture. At the default settings no caption waits more than 3 seconds beyond its reading time, except the two in Act 6 that are meant to last a whole picture each.
+
+Closed by the second cut: the "look here" frame now has a layout-check entry; `--help` names every output file; the unused `Settings.stills_only`, the unreachable branch in `main` and the reused variable name are gone.

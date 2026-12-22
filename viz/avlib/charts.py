@@ -8,6 +8,7 @@ from manim import Circle, Line
 from . import layout, ntsc, style
 from .draw import Panel, arrow, frame, path, set_polyline, set_rects, set_segments, stroke
 from .layout import AxisMap, Box
+from .qa import LintItem
 from .raster import AE, AS, x_of_phase
 
 
@@ -162,6 +163,50 @@ class ScopeTrace(Panel):
         self.head = path(style.TEXT, 1.5)
         self.dot = _dot(style.SIGNAL, radius=0.075)
         self.dynamic.add(self.old_bursts, self.old_trace, self.bursts, self.trace, self.head, self.dot)
+        self.look = None              # a "look here" frame round one stretch of the signal: see look_at
+        self._look_span = self._look_every = None
+        self._look_shown = 0.0
+
+    # -- pointing at part of the signal
+
+    def holds(self, t0: float, t1: float) -> bool:
+        """True if the signal from `t0` to `t1` is drawn in one piece (not split where the head wraps)."""
+        return self.SLIDING or self.window_start(t0) == self.window_start(t1)
+
+    def look_at(self, t0: float, t1: float, every: float = 1.0) -> None:
+        """Prepare a frame round the signal from `t0` to `t1`; `show_look` then brings it in.
+
+        The frame stays with the signal as the clock runs. With the moving
+        head, that stretch is redrawn in the same place on every sweep, so
+        the frame stays put. On a sliding strip it goes with the newest whole
+        stretch of the kind, which comes round once in `every` line periods.
+        """
+        box = self.span_box(t0, t1, t1)
+        if self.look is not None:
+            self.dynamic.remove(self.look)
+        self.look = frame(box, radius=0.05, fill_opacity=0.0, edge=style.TEXT, px=2.0)
+        self.look.set_stroke(opacity=0.0)
+        self._look_span, self._look_every = (float(t0), float(t1)), float(every)
+        self.dynamic.add(self.look)
+
+    def show_look(self, amount: float) -> None:
+        """How strongly the frame shows: 0 hidden, 1 fully drawn. It takes effect on the next refresh."""
+        self._look_shown = float(np.clip(amount, 0.0, 1.0))
+
+    def _place_look(self, tau: float, alpha: float) -> None:
+        t0, t1 = self._look_span
+        if self.SLIDING:              # go with the newest repeat that is fully drawn
+            ahead = self._look_every * max(0.0, float(np.floor((tau - t1) / self._look_every)))
+            box = self.span_box(t0 + ahead, t1 + ahead, max(tau, t1))
+        else:                         # every sweep redraws it where it was first drawn
+            box = self.span_box(t0, t1, t1)
+        self.look.move_to([box.cx, box.cy, 0.0]).set_stroke(opacity=self._look_shown * alpha)
+
+    def lint_items(self) -> list:
+        items = super().lint_items()
+        if self.look is not None and self._look_shown > 0:
+            items.append(LintItem("signal:look", self.look, "mark", "signal:frame"))
+        return items
 
     def window_start(self, tau: float) -> float:
         """The moment of the signal drawn at the window's left edge when the clock reads `tau`."""
@@ -212,6 +257,8 @@ class ScopeTrace(Panel):
         self.old_bursts.set_fill(opacity=0.18 * alpha)
         self.head.set_stroke(opacity=0.55 * alpha)
         self.dot.set_fill(opacity=alpha).set_stroke(opacity=alpha)
+        if self.look is not None:
+            self._place_look(tau, alpha)
 
 
 class AlignedTrace(Panel):

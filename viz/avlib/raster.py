@@ -350,6 +350,33 @@ class MiniRaster(ScanModel):
         )
 
 
+class FieldLoop(ScanModel):
+    """The first field of a `lines`-line picture, drawn over and over.
+
+    What `MiniRaster` would do if every field were the same: every other row,
+    then vertical sync and back to the top, again and again. It lets an act
+    stay on the idea of lines stacking into rows for as long as it takes to
+    explain, before the second field is brought in. One repeat is the real
+    raster's first field, unchanged, followed by half a line of nothing, so
+    that the next repeat begins on a sync edge and lands on the same rows.
+    """
+
+    def __init__(self, lines: int = 9):
+        full = MiniRaster(lines)
+        self.lines, self.field_len = full.lines, full.field_len
+        end = full.field_len                               # where field 1 ends, in the middle of a line
+        period = float(np.ceil(end))
+        spans = [s for s in full.row_spans() if s.field == 1]
+        pieces = [tuple(p) for p in full._pieces if p[1] <= end] + [(end, period, ntsc.IRE_BLANK, ntsc.IRE_BLANK)]
+        # The vertical return starts from this field's own last row; the steps between rows are the real ones.
+        moves = [(0.0, 1.0, spans[-1].row, spans[0].row)] + [tuple(m) for m in full._moves if 1.0 <= m[0] < end]
+        super().__init__(
+            period=period, rows=full.rows, pieces=pieces, bursts=[tuple(b) for b in full._bursts if b[1] <= end],
+            vsyncs=[(0.0, 1.0)], spans=spans, moves=moves, rest_row=spans[0].row, field_split=period,
+            persistence=period / np.log(1 / 0.03),         # each point is down to 3% when the beam returns to it
+        )
+
+
 class LineLoop(ScanModel):
     """One picture line repeated for ever on one row: the model for the early acts.
 
@@ -392,6 +419,13 @@ class Switched(ScanModel):
         self._models = [m for _, m in variants]
         self._from = np.array(times[1:], dtype=float)
 
+    def add(self, from_time: float, model) -> None:
+        """From `from_time` on the signal is `model`'s. Changes are added in time order, so the past never changes."""
+        if self._from.size and from_time <= self._from[-1]:
+            raise ValueError(f"a change must come after the last one, at {self._from[-1]:g} (got {from_time!r})")
+        self._models.append(model)
+        self._from = np.append(self._from, float(from_time))
+
     def _each(self, method: str, tau):
         tau = np.asarray(tau, dtype=float)
         which = np.searchsorted(self._from, tau, side="right")
@@ -429,16 +463,23 @@ class Switched(ScanModel):
 
 
 class ParkedDot(ScanModel):
-    """A beam that stays put while a demonstration voltage rises and falls: brightness only."""
+    """A beam that stays put while a demonstration voltage rises and falls: brightness only.
 
-    def __init__(self, rows: int = 8, row: int = 3, x: float = 0.5):
+    One rise and fall takes `period` line periods: black, a climb to white, white, a fall, black.
+    """
+
+    def __init__(self, rows: int = 8, row: int = 3, x: float = 0.5, period: float = 6.0):
+        if not period > 0:
+            raise ValueError(f"period must be greater than zero (got {period!r})")
         self.row, self.x = row, x
         black, white = ntsc.IRE_BLACK, ntsc.IRE_WHITE
-        pieces = [(0.0, 1.0, black, black), (1.0, 2.5, black, white), (2.5, 3.5, white, white),
-                  (3.5, 5.0, white, black), (5.0, 6.0, black, black)]
+        at = [float(period) * part / 6.0 for part in (0.0, 1.0, 2.5, 3.5, 5.0)] + [float(period)]
+        pieces = [(at[0], at[1], black, black), (at[1], at[2], black, white), (at[2], at[3], white, white),
+                  (at[3], at[4], white, black), (at[4], at[5], black, black)]
         super().__init__(
-            period=6.0, rows=rows, pieces=pieces, bursts=[], vsyncs=[],
-            spans=[PaintSpan(0.0, 6.0, row, x, x, 1, 0.0)], moves=[], rest_row=row, field_split=6.0, persistence=1.0,
+            period=period, rows=rows, pieces=pieces, bursts=[], vsyncs=[],
+            spans=[PaintSpan(0.0, float(period), row, x, x, 1, 0.0)], moves=[], rest_row=row, field_split=period,
+            persistence=1.0,
         )
 
     def beam_x(self, tau):

@@ -543,6 +543,48 @@ def test_signal_window_can_cover_a_whole_demonstration():
     assert image.max() > 240
 
 
+def test_vertical_history_can_be_told_how_much_time_to_show():
+    from avlib.raster import FieldLoop
+    model = FieldLoop(9)
+    st = Stage(model, panels=("crt", "v_gauge", "v_history", "table"), v_span=model.period + 0.5)
+    assert st.v_history.span == 5.5
+    assert Stage(MiniRaster(9)).v_history.span == 5.5              # the full raster's own choice is unchanged
+    assert qa.lint(st.lint_items()) == []
+    st.seek(4 * model.period - 0.6)                                # a few passes in: only the first field's rows have lines
+    drawn = {row for row in range(model.rows) if st.table.spark_opacity(row) > 0}
+    assert drawn == {s.row for s in model.row_spans()}
+
+
+def test_signal_plot_can_frame_a_stretch_of_signal_and_keep_it_framed(monkeypatch):
+    from avlib.charts import ScopeTrace
+    model = LineLoop()
+    st = Stage(model, panels=("crt", "signal"))
+    sig = st.signal
+    assert sig.holds(12.9, 13.22) and not sig.holds(13.9, 14.22)   # the gap where the plot wraps is split across its edges
+    sig.look_at(12.9, 13.22)
+    st.seek(13.6)
+    assert sig.look.get_stroke_opacity() == 0                      # hidden until it is asked for
+    assert "signal:look" not in [item.name for item in st.lint_items()]
+    sig.show_look(1.0)
+    st.seek(13.6)
+    box = sig.span_box(12.9, 13.22, 13.6)
+    assert sig.look.get_left()[0] == pytest.approx(box.left) and sig.look.get_right()[0] == pytest.approx(box.right)
+    assert sig.look.get_stroke_opacity() > 0.9
+    assert "signal:look" in [item.name for item in st.lint_items()] and qa.lint(st.lint_items()) == []
+    for tau in (14.3, 15.05, 16.9, 21.4):                           # the head wraps and redraws the gap in the same place
+        st.seek(tau)
+        assert sig.look.get_center()[0] == pytest.approx(box.cx)
+    monkeypatch.setattr(ScopeTrace, "SLIDING", True)
+    sliding = Stage(model, panels=("crt", "signal")).signal
+    assert sliding.holds(13.9, 14.22)                               # a sliding strip has no wrap
+    sliding.look_at(12.9, 13.22)
+    sliding.show_look(1.0)
+    for tau in (13.6, 14.3, 15.05):                                 # there the frame goes with the newest whole gap
+        sliding.refresh(tau)
+        newest = np.floor(tau - 0.22)
+        assert sliding.look.get_center()[0] == pytest.approx(sliding.span_box(newest - 0.10, newest + 0.22, tau).cx)
+
+
 # -------------------------------------------------------------------- cards
 
 def _card_extent(card):

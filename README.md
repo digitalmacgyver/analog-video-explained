@@ -22,19 +22,22 @@ ln -s /wintmp/analog_video/blog/simple_cvbs_signals blogs/simple_cvbs_signals/me
 
 ## Roadmap
 
+Three chapters, each one video with an article and a narration script:
+
 1. **How a television draws a picture** (done). One dot, voltage is
    brightness, timing is position, sync pulses, two sweeps, two fields.
-2. **How a picture gets onto tape.** Why video needs a spinning head, what a
-   slanted track holds, and where one field ends and the next begins.
-3. **What tape does to timing.** Stretch, speed wobble and head switching:
-   lines that arrive early or late, and what that does to the picture drawn in
-   part 1.
-4. **The time-base corrector.** A box that takes lines in whenever they arrive
+2. **How a videotape plays a picture, and why its timing wobbles** (in
+   progress). Why video needs a spinning head, the slanted stripes it lays
+   down, one field per stripe, and what tape speed, drum speed and stretch do
+   to the moment each line arrives. It opens with "why spin the heads" and
+   closes with what a late line does on the screen from chapter 1, so no
+   separate bridging chapter is needed.
+3. **The time-base corrector.** A box that takes lines in whenever they arrive
    and hands them out exactly on time. What it can fix and what it cannot,
    including dropouts.
 
-Parts 2 to 4 are a proposed outline and are not started. The reference index
-(below) already covers their subject matter.
+Chapter 3 is an outline and is not started. The reference index (below)
+already covers its subject matter.
 
 ## Setup
 
@@ -54,8 +57,16 @@ and poppler plus tesseract if you rebuild the reference index.
 ./venv/bin/python viz/crt_illustration.py --quality draft    # whole video, small and quick (about a minute)
 ./venv/bin/python viz/crt_illustration.py --jobs 3           # whole video at 1080p60
 ./venv/bin/python viz/crt_illustration.py --act 3 --stills-only   # one act, stills only, for checking layout
-./venv/bin/python viz/crt_illustration.py --act capstone --lines 13 --hz 0.5
+./venv/bin/python viz/crt_illustration.py --pace 1 --quality medium   # a brisker cut, to compare paces
+./venv/bin/python viz/crt_illustration.py --act capstone --lines 13 --hz 0.25
 ```
+
+Two settings govern how a video feels. `--hz` is how fast the demonstration
+itself runs (default 0.5: a line every two seconds). `--pace` is how long each
+sentence, card and idea stays on screen (default 1.5; 1.0 is brisk, 2.0 is
+leisurely). A pace that is not the default is added to the file name, so cuts
+can be compared side by side. The picture never pauses while it is on screen:
+captions change over it.
 
 ## How it is built
 

@@ -71,7 +71,8 @@ def test_header_documents_every_option():
 
 def test_defaults():
     args = cli.parse_args([])
-    assert (args.lines, args.hz, args.act, args.frames, args.quality) == (9, 1.0, "all", 2, "high")
+    assert (args.lines, args.hz, args.act, args.frames, args.quality) == (9, 0.5, "all", 2, "high")
+    assert args.pace == 1.5 and cli.parse_args(["--pace", "0.8"]).pace == 0.8
     assert cli.parse_args(["--hz", "0.25"]).hz == 0.25                      # fractional rates are fine
     assert cli.parse_args(["--lines", "13"]).lines == 13
 
@@ -89,6 +90,9 @@ def test_defaults():
     (["--hz", "fast"], "number"),
     (["--hz", "nan"], "greater than zero"),
     (["--hz", "inf"], "finite"),
+    (["--pace", "0"], "greater than zero"),
+    (["--pace", "nan"], "greater than zero"),
+    (["--pace", "brisk"], "number"),
     (["--lines", "65"], "at most 63"),
     (["--frames", "0"], "1 or more"),
     (["--jobs", "0"], "1 or more"),
@@ -170,15 +174,18 @@ def test_stills_only_writes_pictures_but_no_video(tmp_path, capsys):
 def test_default_file_name_is_plain():
     assert cli.output_stem(cli.parse_args(["--act", "capstone"])) == "crt_illustration_capstone"
     assert cli.output_stem(cli.parse_args([])) == "crt_illustration"
-    assert cli.output_stem(cli.parse_args(["--act", "3", "--hz", "0.5"])) == "crt_illustration_act3_hz0.5"
+    assert cli.output_stem(cli.parse_args(["--act", "3", "--hz", "1"])) == "crt_illustration_act3_hz1"
+    assert cli.output_stem(cli.parse_args(["--hz", "0.5", "--pace", "1.5"])) == "crt_illustration"      # the defaults, spelled out
+    assert cli.output_stem(cli.parse_args(["--pace", "2"])) == "crt_illustration_pace2"                 # so paces can sit side by side
+    assert cli.output_stem(cli.parse_args(["--act", "hook", "--pace", "1.25", "--quality", "medium"])) == "crt_illustration_hook_pace1.25_medium"
 
 
 # ---------------------------------------------------------------- the acts
 
-@pytest.mark.parametrize("lines, hz", [(9, 1.0), (5, 2.5), (13, 0.5)])
-def test_every_act_is_lint_clean_and_every_caption_can_be_read(lines, hz, tmp_path, capsys):
+@pytest.mark.parametrize("lines, hz, pace", [(9, 0.5, 1.5), (5, 2.5, 1.0), (13, 0.25, 2.0)])
+def test_every_act_is_lint_clean_and_every_caption_can_be_read(lines, hz, pace, tmp_path, capsys):
     argv = ["--act", "all", "--stills-only", "--quality", "draft", "--lines", str(lines), "--hz", str(hz),
-            "--out", str(tmp_path), "--media-dir", str(tmp_path / "media")]
+            "--pace", str(pace), "--out", str(tmp_path), "--media-dir", str(tmp_path / "media")]
     status, out, _ = run(argv, capsys)
     assert status == 0
     assert not list(tmp_path.glob("*.mp4"))
@@ -196,21 +203,23 @@ def test_every_act_is_lint_clean_and_every_caption_can_be_read(lines, hz, tmp_pa
             assert act["start"] <= beat["seconds"] <= act["start"] + act["seconds"]
         for caption in act["captions"]:
             shown = caption["end"] - caption["start"]
-            assert shown >= cli.reading_time(caption["text"]) - 0.05, (act["act"], caption["text"], shown)
+            assert shown >= cli.reading_time(caption["text"], pace) - 0.05, (act["act"], caption["text"], shown)
         for card in act["cards"]:                                               # a card covers the caption band as it comes in,
             assert act["start"] <= card["in"] < card["out"] <= act["start"] + act["seconds"]
             covered = [c["text"] for c in act["captions"] if c["start"] < card["in"] < c["end"]]
             assert covered == [], (act["act"], covered)                         # so no caption may still be counted as showing
     assert [len(act["cards"]) for act in record["acts"]] == [0, 0, 0, 1, 0, 1, 1]
     assert record["seconds"] == pytest.approx(start, abs=1e-3)
-    assert 150 <= record["seconds"] <= 420 or hz != 1.0                         # the default cut runs three to seven minutes
+    default = (lines, hz, pace) == (9, 0.5, 1.5)
+    assert 270 <= record["seconds"] <= 420 or not default                       # the default cut runs four and a half to seven minutes
     # One name for each thing: the dot (not the beam), the television (not the TV), a sweep (not a push).
     captions = [caption["text"] for act in record["acts"] for caption in act["captions"]]
     words = [word.strip(".,:;?!'\u2026").lower() for text in captions for word in text.split()]
     assert not {"beam", "tv", "push", "sawtooths"} & set(words)
     named = next(i for i, text in enumerate(captions) if "is called a field" in text)
     assert not any("pass" in text.lower() for text in captions[named + 1:])     # once named, a pass is a field
-    if (lines, hz) == (9, 1.0):                                                 # the narration script covers the default cut
+    if default:                                                                 # the narration script covers the default cut
+        assert "Slow it down about 31,000 times..." in captions                 # 15,734 lines a second down to half a line
         assert narration_script().build(record)[1] == []
 
 
@@ -252,6 +261,52 @@ def test_join_makes_one_video_as_long_as_its_parts(tmp_path, capsys):
 def test_reading_time_grows_with_length_and_never_drops_below_three_seconds():
     assert cli.reading_time("Short.") == 3.0
     assert cli.reading_time("x" * 70) == pytest.approx(1.2 + 70 / 17)
+    assert cli.reading_time("Short.", 1.5) == 4.5                               # the pace stretches both
+    assert cli.reading_time("x" * 70, 2.0) == pytest.approx(2 * (1.2 + 70 / 17))
+
+
+def test_the_clock_never_stands_still_while_the_stage_is_showing(tmp_path, capsys, monkeypatch):
+    stalls, moves = [], []
+
+    def hidden(scene):                      # a card that has fully arrived is the one thing that hides the stage
+        card = scene._card
+        return card is not None and card.backdrop in scene.mobjects and card.backdrop.get_fill_opacity() == 1.0
+
+    real = cli.ActScene.play
+
+    def play(scene, *args, **kwargs):       # (Scene.wait goes through play as well)
+        if scene.stage is None:
+            return real(scene, *args, **kwargs)
+        before, was_hidden = scene.stage.clock.get_value(), hidden(scene)
+        real(scene, *args, **kwargs)
+        if not (was_hidden and hidden(scene)):
+            moved = scene.stage.clock.get_value() > before
+            (moves if moved else stalls).append((scene.act, round(scene.now, 2), scene._caption_text))
+
+    monkeypatch.setattr(cli.ActScene, "play", play)
+    status, _, _ = run(["--act", "all", "--stills-only", "--quality", "draft", "--out", str(tmp_path),
+                        "--media-dir", str(tmp_path / "media")], capsys)
+    assert status == 0
+    assert stalls == []                     # captions, cards and curtains all come and go over a running picture
+    assert len(moves) > 60                  # and the check really was watching: every act plays many stretches
+
+
+def test_pace_stretches_how_long_each_sentence_and_each_card_stays_up(tmp_path, capsys):
+    found = {}
+    for pace in (1.0, 2.0):
+        argv = ["--act", "3", "--hz", "2", "--pace", str(pace), "--stills-only", "--quality", "draft",
+                "--out", str(tmp_path), "--media-dir", str(tmp_path / "media")]
+        assert run(argv, capsys)[0] == 0
+        record = json.loads((tmp_path / "beats" / f"{cli.output_stem(cli.parse_args(argv))}.json").read_text())
+        assert record["pace"] == pace
+        for caption in record["captions"]:
+            assert caption["end"] - caption["start"] >= cli.reading_time(caption["text"], pace) - 0.05
+        found[pace] = record
+    brisk, slow = found[1.0], found[2.0]
+    assert [c["text"] for c in slow["captions"]] == [c["text"] for c in brisk["captions"]]    # the same story,
+    assert slow["seconds"] > 1.6 * brisk["seconds"]                                           # told more slowly
+    card = {pace: record["cards"][0]["out"] - record["cards"][0]["in"] for pace, record in found.items()}
+    assert card[2.0] > 1.8 * card[1.0]
 
 
 def test_numbers_are_rounded_the_way_one_would_say_them():

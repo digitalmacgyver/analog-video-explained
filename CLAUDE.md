@@ -62,7 +62,7 @@ Always run from the repo root with the venv's interpreter.
                                                     # one act's beat stills in seconds: the fast way to check layout
 ./venv/bin/python viz/crt_illustration.py --quality draft --out /wintmp/analog_video/blog/simple_cvbs_signals/drafts
                                                     # whole video, 480p15, about a minute
-./venv/bin/python viz/crt_illustration.py --jobs 3  # final 1080p60 to the share, about 6 minutes
+./venv/bin/python viz/crt_illustration.py --jobs 3  # final 1080p60 to the share, about 9 minutes
 ./venv/bin/python tools/docs_index/extract_pages.py # (re)extract reference pages
 ./venv/bin/python tools/docs_index/build_index.py   # regenerate INDEX.md from agent output
 ```
@@ -71,9 +71,19 @@ Always run from the repo root with the venv's interpreter.
 
 - `avlib.stage.Stage` builds the panels for one model and owns the clock. A
   scene (`ActScene` in `viz/crt_illustration.py`) only says what happens:
-  `say(caption)`, `run(lines)`, `hold(seconds)`, `fade(panel)`, `beat(name)`,
-  `card_in(card)`. Do not position anything in a scene; put it on the layout
-  grid (`avlib/layout.py`) and give it lint items.
+  `say(caption)`, `watch(phase=...)`, `run_on(phase)`, `linger(seconds)`,
+  `fade(panel)`, `beat(name)`, `card_in(card)`. Do not position anything in a
+  scene; put it on the layout grid (`avlib/layout.py`) and give it lint items.
+- **The clock never stops while the stage can be seen** (the author's rule,
+  2026-12-21). Captions, cards and curtains come and go over a running
+  picture; the clock waits only while a full-screen card hides the stage. A
+  test fails if any stretch of any act stands still. So never freeze to point
+  something out: loop the model on the idea instead (`FieldLoop`,
+  `ParkedDot(period=...)`, `Switched.add`) and ask for a landmark with
+  `watch` or `run_on` ("the next time the dot is mid-line").
+- `--hz` (default 0.5) is how fast the model runs; `--pace` (default 1.5)
+  multiplies every caption's reading time and every `linger`. Write acts so
+  they hold at any value of either: landmarks, not fixed times.
 - Every `beat()` writes a still and runs the layout lint; results go to
   `<out>/beats/<name>.json` with each caption's start and end time. The tests
   fail if any beat has a lint problem or any caption is up too briefly.
@@ -81,7 +91,8 @@ Always run from the repo root with the venv's interpreter.
   shrink the type.
 - A card covers the whole stage, caption band included. `card_in` first gives
   the caption that is up its reading time, then takes it out as the card
-  arrives. Captions said while a card is up are drawn on top of the card.
+  arrives. Captions said while a card is up are drawn on top of the card, and
+  `card_out` takes the last of them away with it.
 - When a run finishes, any layout problems are printed as a warning naming
   the act and the beat. The run still exits 0, so read the output.
 - `ScopeTrace.SLIDING` (`avlib/charts.py`) switches the incoming-signal plot
