@@ -13,6 +13,7 @@ GLASS = "#020304"           # the unlit screen
 BEZEL = "#4A586C"
 ROW_FLAT, ROW_EDGE = 0.37, 0.45   # a row glows fully to 0.37 of its pitch from centre, and is dark by 0.45
 MARKER_FULL, MARKER_GONE = 0.25, 0.5   # exposure (lines) up to which the beam marker shows, and by which it has gone
+HOLD_FROM, HOLD_BY = 1.0, 2.5          # repaints a second from which a screen begins to hold its glow, and by which it holds a whole picture
 
 
 def exposure_for(lines_per_frame: float) -> float:
@@ -23,6 +24,25 @@ def exposure_for(lines_per_frame: float) -> float:
     a camera would record it over that frame. In between, one blends into the other.
     """
     return float(lines_per_frame * np.clip((lines_per_frame - 0.05) / 0.20, 0.0, 1.0))
+
+
+def held(exposure: float, lines_per_second: float, period: float) -> float:
+    """The shutter time to draw a screen with so that it never flashes faster than is safe to watch.
+
+    Every point of a screen flashes once each time the dot repaints it:
+    bright as it is painted, dim again before the dot returns. Up to
+    `HOLD_FROM` repaints a second that is drawn as it is. More than three
+    flashes a second over a large part of the frame is a risk to viewers
+    with photosensitive epilepsy (WCAG 2.x, criterion 2.3.1), so by
+    `HOLD_BY` repaints a second the screen is drawn as an eye that cannot
+    follow it sees it: the glow of one whole repeat averaged, a steady
+    picture. In between the average lengthens smoothly. `exposure` is the
+    camera's shutter (`exposure_for`); it is never shortened. `period` is the
+    screen's repeat, in line periods.
+    """
+    rate = lines_per_second / period
+    a = float(np.clip((rate - HOLD_FROM) / (HOLD_BY - HOLD_FROM), 0.0, 1.0))
+    return max(float(exposure), period * a * a * (3.0 - 2.0 * a))
 
 
 def _rgb(colour: str) -> np.ndarray:
@@ -67,12 +87,16 @@ class CRTScreen(Panel):
         self.spot = VGroup(*self._halo, self._core, self._ring)
         self.dynamic.add(self.image, self.spot)
 
+    def shutter(self, exposure: float) -> float:
+        """The shutter time the glow is averaged over: the camera's, or longer where the screen would flash (`held`)."""
+        return held(exposure, self.speed, self.model.period)
+
     def refresh(self, tau: float, exposure: float = 0.0) -> None:
         model, alpha = self.model, self.alpha.get_value()
-        glow = model.phosphor(tau, self._w, t_start=self.t_start, exposure=exposure)
+        glow = model.phosphor(tau, self._w, t_start=self.t_start, exposure=self.shutter(exposure))
         # A camera's exposure averages the fading glow, which dims it. This gain brings the
         # freshest paint back to its true brightness, like a camera set for the scene.
-        shutter = min(exposure, model.period)
+        shutter = min(self.shutter(exposure), model.period)
         gain = shutter / (model.persistence * (1 - float(model.decay(shutter)))) if shutter > 0 else 1.0
         lit = np.clip(glow * gain, 0.0, 1.0)[self._row_of, :] * self._band
         pixels = np.empty((self._h, self._w, 4), dtype=np.uint8)

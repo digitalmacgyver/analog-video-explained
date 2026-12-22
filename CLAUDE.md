@@ -57,6 +57,7 @@ docs/reference_index.md        how the reference index is organised and rebuilt
    1080p (Manim `font_size` 18 or more). Labels never ride on moving marks.
 5. **A render is not done until it has been looked at.** Run the layout lint,
    pull stills, read them at full and half size. Tests passing is not enough.
+   Run `tools/qa/stalls.py` and `tools/qa/flashes.py` on the finished file.
 6. Commit at milestones. Never push; there is no remote.
 
 ## Commands
@@ -83,6 +84,7 @@ Always run from the repo root with the venv's interpreter.
 ./venv/bin/python viz/rf_broadcast.py --jobs 2      # final 1080p60 to the share, about 10 minutes
 ./venv/bin/python blogs/helical_scan_timing/build_script.py   # rebuild a chapter's script.md after any render that changes timing
 ./venv/bin/python tools/qa/stalls.py VIDEO.mp4 BEATS.json   # list every stretch of a finished 60 fps video in which nothing moves
+./venv/bin/python tools/qa/flashes.py VIDEO.mp4 [...]       # list every stretch that flashes more than three times a second (must be none)
 ./venv/bin/python tools/docs_index/extract_pages.py # (re)extract reference pages
 ./venv/bin/python tools/docs_index/build_index.py   # regenerate INDEX.md, topics/ and all_facts.json from every entry
 ```
@@ -166,6 +168,15 @@ Always run from the repo root with the venv's interpreter.
   beside a dark screen. Ask for an ordinary line (`sweep` does, or pass `ok=`).
 - A steady picture at full speed is the same on every frame, and the stall
   check reports it. Run a screen slowly enough for the dot to be seen.
+- **Nothing may flash more than three times a second** over more than a small
+  part of the frame (WCAG 2.3.1; `tools/qa/flashes.py` checks the finished
+  file, `tests/test_flash_safety.py` the panels). A toy television flashes
+  once for every repaint, so `CRTScreen` and `ColorScreen` hold a whole
+  picture once they repaint more than 2.5 times a second (`crt.held`), and
+  the stage tells every panel how fast the clock runs (`Panel.speed`) so
+  that anything else that would strobe at speed (marks racing past a head:
+  `WritingStrip.drawn`) can blur itself the same way. A new panel with
+  stripes, dots or a glow that moves or repaints fast needs the same care.
 - Facts found on the web go in the reference index too: the pages as read
   under `/wintmp/analog_video/docs/web_sources/<slug>/`, and an entry
   `_index/docs/<slug>/` (`manifest.json` with each URL and license,
