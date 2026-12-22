@@ -100,7 +100,7 @@ HOOK_ENDS_Y = HOOK_MAP.bottom - 0.36
 
 
 def row_axis(picture: Box, rows: int) -> AxisMap:
-    """Row number (0 = top row, at its centre) -> scene y, for a screen whose picture area is `picture`."""
+    """Row number (0 = top row, at its center) -> scene y, for a screen whose picture area is `picture`."""
     return AxisMap(-0.5, rows - 0.5, picture.top, picture.bottom)
 
 

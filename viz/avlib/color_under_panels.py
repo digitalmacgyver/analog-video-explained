@@ -158,7 +158,7 @@ class Map(rp.BandMap):
             self.ends[tag] = self._add_text(f"end_{tag}", text)
 
     def add_words(self, key: str, text: str, at: float, up: float = 0.16, shown: float = 1.0) -> None:
-        """Words inside the map, centred over `at` and `up` above the floor, that `show` brings in and takes out."""
+        """Words inside the map, centered over `at` and `up` above the floor, that `show` brings in and takes out."""
         self._register(key, shown)
         self._label(key, text, self.x(at), self.floor_y + up, "center", style.TEXT, True)
 
