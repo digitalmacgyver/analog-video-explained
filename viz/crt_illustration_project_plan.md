@@ -177,7 +177,7 @@ class AxisMap: __init__(v0, v1, p0, p1); __call__(v) -> float; inverse(p) -> flo
 CRT, H_GAUGE, H_HISTORY, V_GAUGE, V_HISTORY, SIGNAL_PLOT, LINES_CELLS, STATUS, CAPTION_BAND: Box
 ```
 
-- [ ] Tests: every text colour has contrast ≥ 7 on `BG`, every trace colour ≥ 4.5; every pair of trace colours has `cvd_distance` ≥ 12; `label("x", size=17)` raises; all boxes lie inside the safe frame; no two boxes overlap; `LINES_CELLS` shares left/right with slot A of `SIGNAL_PLOT` and bottom/top with `CRT`; `CRT.width / CRT.height == 4/3`.
+- [ ] Tests: every text colour has contrast ≥ 7 on `BG`, every trace colour ≥ 4.5; every pair of trace colours has `cvd_distance` ≥ 15; `label("x", size=17)` raises; all boxes lie inside the safe frame; no two boxes overlap; `LINES_CELLS` shares left/right with slot A of `SIGNAL_PLOT` and bottom/top with `CRT`; `CRT.width / CRT.height == 4/3`.
 - [ ] Fail, implement, pass, commit.
 
 ### Task 3: Panels and stage
