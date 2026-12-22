@@ -209,6 +209,11 @@ class Deck:
         """How far the head has read along the tape, leaving out any jumps from one stripe to another."""
         return self.drum.total(tau) - self._wobble(tau)
 
+    def head_speed(self, tau):
+        """How fast the head is moving along the recording, in line lengths a line period: the drum's speed, give or take the wobble."""
+        tau, h = np.asarray(tau, dtype=float), 1e-3
+        return self.drum.at(tau) - (self._wobble(tau + h) - self._wobble(tau - h)) / (2 * h)
+
     def travel(self, tau):
         """How far along the recording the head has got, in line lengths of tape."""
         return self._steady(tau) + self.field_len * self.slip(tau)
@@ -415,13 +420,17 @@ class SteadyTV(OffTape):
     def lateness(self, row: int, tau: float, since: float = -np.inf):
         """How late the line most recently painted on `row` arrived, in line periods.
 
-        None if no line has been painted on that row since the time `since`.
+        A line counts from the moment the middle of its picture is painted,
+        which is when what is on the screen at the middle of that row
+        changes. None if no line has been painted on that row since the time
+        `since`.
         """
         found = None
         for span in self.raster.row_spans():
             if span.row != row:
                 continue
-            ahead = self.period * np.floor((tau - span.t1) / self.period)
+            painted = float(np.clip(span.slot0 + phase_of_x(0.5), span.t0, span.t1))
+            ahead = self.period * np.floor((tau - painted) / self.period)
             if span.t0 + ahead >= since:
                 middle = self.deck.time_of(span.slot0 + ahead + phase_of_x(0.5))    # when the middle of its picture came off the tape
                 found = float(self.deck.lag(middle))

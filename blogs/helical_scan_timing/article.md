@@ -74,7 +74,7 @@ So a video recorder does something clever. It gets the speed by moving the
 ![A drum with two heads, and the first stripe being laid on the tape](media/stills/helical_scan_act2/03_first_stripe.png)
 
 The heads ride on the rim of a spinning drum. The toy has two, on opposite
-sides: head A in green and head B in violet. The tape is wrapped half-way
+sides: head A in green and head B in violet. The tape is wrapped halfway
 around the drum, and it is wrapped on a slant, like the stripe on a barber's
 pole. (That spiral shape is a helix, which is why engineers call this
 *helical scan*.)
@@ -87,7 +87,7 @@ long, slanted stripe.
 
 Meanwhile the tape creeps along, slowly. By the time the next head comes
 round, the tape has moved on by just the width of one stripe, so the new
-stripe lands beside the last one. As one head leaves the tape the other
+stripe lands beside the last one. As one head leaves the tape, the other
 arrives, so nothing is missed. The tape fills up with slanted stripes, side
 by side, each one many times longer than the tape is wide.
 
@@ -105,7 +105,7 @@ time.** The start of the field is at the bottom of the stripe and the end is
 at the top. A point a little further along the stripe is a moment a little
 later in the field. The tape is a ruler, marked off in time.
 
-![Ticks along the tape's edge, with one under the control head](media/stills/helical_scan_act3/04_ticks.png)
+![Ticks along the tape's edge, with one under the fixed head that reads them](media/stills/helical_scan_act3/04_ticks.png)
 
 One more thing is recorded: a row of ticks along the edge of the tape, one for
 every turn of the drum. They are how the machine finds the stripes again when

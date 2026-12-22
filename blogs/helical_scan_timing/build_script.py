@@ -63,8 +63,8 @@ LINES = {
     "A video recorder's heads ride on a spinning drum. This one has two.":
         ("A video recorder's heads ride on the rim of a spinning drum. This one has two heads, on opposite sides.",
          "A drum turns slowly, with a green head and a violet head going round it. Beside it, the signal to be recorded is drawn."),
-    "The tape wraps half-way around the drum, on a slant.":
-        ("The tape wraps half-way around the drum, and it wraps on a slant.",
+    "The tape wraps halfway around the drum, on a slant.":
+        ("The tape wraps halfway around the drum, and it wraps on a slant.",
          "The tape slopes across the front of the drum. A second panel shows the tape laid flat, with a head climbing a slanted path across it."),
     "So each head sweeps a long, slanted stripe across the tape.":
         ("So each time a head crosses the tape, it sweeps out a long, slanted stripe.",
@@ -72,7 +72,7 @@ LINES = {
     "The tape creeps along slowly, so the next stripe lands beside the last.":
         ("Meanwhile the tape creeps along, slowly. So the next stripe lands right beside the last one.",
          "The finished stripe drifts to the right. The other head lays a second stripe next to it, then the first head a third."),
-    "As one head leaves the tape the other arrives. Nothing is missed.":
+    "As one head leaves the tape, the other arrives. Nothing is missed.":
         ("As one head leaves the tape, the other arrives. Nothing is missed.",
          "On the drum, one head goes off the right edge of the tape as the other comes on at the left."),
 
@@ -85,7 +85,7 @@ LINES = {
          "The plot finishes one sweep, a whole field of four and a half lines, just as the head reaches the top of its stripe."),
     "Along a stripe, distance is time: a little further along is a little later.":
         ("So along a stripe, distance is time. A little further along the stripe is a little later in the field.",
-         "The head is half-way up a stripe and the plot is half-way across."),
+         "The head is halfway up a stripe and the plot is halfway across."),
     "Ticks along the tape's edge keep count: one tick for every turn of the drum.":
         ("Along the edge of the tape runs a row of ticks: one tick for every turn of the drum.",
          "Ticks appear along the bottom of the tape and ride along with it. A fixed head lights up as each one passes."),
@@ -105,7 +105,7 @@ LINES = {
          "The tape-speed marker comes back to normal and the head settles on a stripe again."),
     "It catches slow drifts like this one. Small, quick slips get through.":
         ("It catches slow drifts like this one. But small, quick slips get through.",
-         "Everything back in step: clean signal, a tick under the control head once a turn."),
+         "Everything back in step: clean signal, a tick under the fixed head that reads them once a turn."),
 
     # ---- 5
     "Lay one stripe out straight. The head reads along it at a steady speed.":

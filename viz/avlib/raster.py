@@ -306,11 +306,17 @@ class MiniRaster(ScanModel):
     picture lines, the last (field 1) or first (field 2) of them a half line,
     as in the real 525-line system. See the table in
     `viz/crt_illustration_project_plan.md`.
+
+    `afterglow` is how bright a point of the screen still is when the beam
+    returns to it, a whole picture later: 0.03 keeps the eye on the moving
+    dot; a larger figure keeps a whole picture in view at once.
     """
 
-    def __init__(self, lines: int = 9, picture=RAMP):
+    def __init__(self, lines: int = 9, picture=RAMP, afterglow: float = 0.03):
         if not isinstance(lines, (int, np.integer)) or lines < 5 or lines % 2 == 0:
             raise ValueError(f"lines must be an odd whole number, 5 or more (got {lines!r})")
+        if not 0 < afterglow < 1:
+            raise ValueError(f"afterglow must be between 0 and 1 (got {afterglow!r})")
         self.lines = n = int(lines)
         self.picture = picture
         self.field_len = n / 2
@@ -372,7 +378,7 @@ class MiniRaster(ScanModel):
             period=n, rows=n - 1, pieces=pieces, bursts=bursts,
             vsyncs=[(0.0, 1.0), (half + 0.5, half + 1.5)],
             spans=spans, moves=moves, rest_row=0, field_split=self.field_len,
-            persistence=n / np.log(1 / 0.03),           # each point is down to 3% when the beam returns to it
+            persistence=n / np.log(1 / afterglow),      # each point is down to `afterglow` when the beam returns to it
         )
 
 

@@ -153,6 +153,39 @@ def test_capstone_render_has_the_promised_length_and_format(tmp_path, capsys):
     assert (beats["drum"], beats["tape"], beats["stretch"], beats["wobble"]) == (0.5, 2.0, 1.5, 0.12)
 
 
+# -------------------------------------------------------------- the stages
+
+@pytest.mark.parametrize("drum, tape, stretch", [(0.5, 2.0, 1.5), (0.7, 1.25, 2.0), (0.8, 3.0, 1.25)])
+def test_the_two_gauges_of_a_stage_put_normal_in_the_same_place(drum, tape, stretch):
+    # Stacked gauges that put "normal" at different places make a marker at the same spot mean two different things.
+    from avlib.tape import Deck
+    machine = cli.machine_panels(Deck(4.5), 9, gauges=True, tape_factor=tape)
+    timing = cli.timing_panels(Deck(4.5), drum, stretch)
+    for panels, second in ((machine, "tape_speed"), (timing, "tape_length")):
+        first, second = panels["drum_speed"], panels[second]
+        assert first.axis(1.0) == pytest.approx(second.axis(1.0))
+        assert first.words["normal"].get_center()[0] == pytest.approx(second.words["normal"].get_center()[0])
+        assert first.box.left < first.axis(1.0) < first.box.right
+    if (drum, tape, stretch) == (0.5, 2.0, 1.5):                                # at the default sizes every fault is named
+        assert set(machine["tape_speed"].words) == {"normal", "double"}
+        assert set(timing["drum_speed"].words) == {"normal", "half"} and set(timing["tape_length"].words) == {"normal", "1.5\u00d7"}
+
+
+def test_the_drum_speed_gauge_quivers_with_the_small_errors():
+    # "No machine holds its speeds perfectly" is said over this gauge: it has to show it.
+    from avlib.tape import Deck
+    deck = Deck(4.5)
+    gauge = cli.timing_panels(deck, 0.5, 1.5)["drum_speed"]
+    deck.wobble(10.0, cli.wobble_parts(0.12, 4.5, 10.0), ramp=1.0)
+    gauge.refresh(5.0)
+    assert gauge.marker.get_center()[0] == pytest.approx(gauge.axis(1.0))       # steady before the errors begin
+    seen = []
+    for tau in np.linspace(12.0, 21.0, 60):
+        gauge.refresh(tau)
+        seen.append(gauge.marker.get_center()[0])
+    assert min(seen) < gauge.axis(0.97) and max(seen) > gauge.axis(1.03)
+
+
 # ---------------------------------------------------------------- the acts
 
 @pytest.mark.parametrize("lines, hz, pace, faults", [(9, 0.5, 1.5, []), (5, 2.5, 1.0, ODD), (13, 0.25, 2.0, ODDER)])
@@ -206,7 +239,11 @@ def test_every_act_is_lint_clean_and_every_caption_can_be_read(lines, hz, pace, 
     deck5 = kept["5"].deck
     beat = {b["name"]: b for b in next(a for a in record["acts"] if a["act"] == "5")["beats"]}
     assert float(deck5.lag(beat["on the beat"]["clock"])) == pytest.approx(0.0)
-    assert float(deck5.drum.at(beat["slow drum"]["clock"])) == pytest.approx(args.drum)
+    slow = beat["slow drum"]["clock"]
+    assert float(deck5.drum.at(slow)) == pytest.approx(args.drum)
+    # That still is taken before the plot's pen wraps: head and pen are in the same window, the head visibly behind.
+    assert math.floor(float(deck5.travel(slow)) / tl.RULER_LINES + 1e-9) == math.floor(slow / tl.RULER_LINES + 1e-9)
+    assert float(deck5.lag(slow)) > 0.5 * (1.0 - args.drum)
     behind = float(deck5.lag(beat["back on the beat"]["clock"]))                # whole windows late: one, or more if the words need longer
     assert behind / tl.RULER_LINES == pytest.approx(round(behind / tl.RULER_LINES)) and behind >= tl.RULER_LINES - 1e-9
     assert float(deck5.stretched(beat["stretched tape"]["clock"])) == pytest.approx(args.stretch)
@@ -364,6 +401,15 @@ def test_a_late_line_is_painted_to_the_right_by_exactly_its_lateness(tmp_path, c
         expected.append(0.5 + float(tv.deck.lag(tv.deck.time_of(line + phase_of_x(0.5)))) / (AE - AS))
     assert bent == pytest.approx(expected, abs=0.012)
     assert max(bent) - min(bent) > 0.08
+    # The whole bent post can be seen at once: the rows of the pass before last have not faded to nothing.
+    from PIL import Image
+    image = np.asarray(Image.open(tmp_path / beat["bent"]["still"]).convert("L"), dtype=float)
+    height, width = image.shape
+    left = int((layout.PICTURE.left + layout.FRAME_W / 2) / layout.FRAME_W * width)
+    right = int((layout.PICTURE.right + layout.FRAME_W / 2) / layout.FRAME_W * width)
+    brightest = [image[int((layout.FRAME_H / 2 - layout.row_axis(rows)(row)) / layout.FRAME_H * height), left:right].max()
+                 for row in range(1, rows - 1)]
+    assert min(brightest) > 60, brightest
     assert record["captions"][-1]["text"].endswith("part 3.")
     # Part 1 said the sync pulse tells the dot when to go back. Before a late line is shown landing in the wrong place,
     # the act has to say why the television does not simply wait for it: sync steers its sweep only slowly.

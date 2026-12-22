@@ -197,3 +197,80 @@ blogs/helical_scan_timing/  article.md, build_script.py, script.md, media -> the
 - Three new kinds of picture (drum, flat tape, ruler) are three chances for clutter. Each stage shows at most three panels, and each act adds at most one.
 - The chapter is longer than chapter 1 (about seven minutes at the default pace). The acts are cut so that acts 5 and 6 could become their own video.
 - Front-view drum drawing is hand-projected; if it does not read, fall back to a top view.
+
+
+## As built (2026-12-22)
+
+Everything above was written before the build. These are the places where the finished code differs, each with its reason. The numbers that count are the ones in the code.
+
+**The story**
+
+- Seven parts as planned: a hook and six acts. The default cut is 7:25.0 long (26,703 frames at 60 a second), against chapter 1's 5:12.
+- One numbers card in act 1 (tape passing the head each second) and one in act 3 (the toy beside a home video recorder). The card planned for act 2 was dropped: its rows (lines on a stripe, time for one turn, slant) only mean something once playback has been shown.
+- The hook has a pair of lamps, "A camera" and "A videotape", so the viewer can see what changed when the picture starts to bend.
+- Act 1 runs on seconds, not on `--hz`: the sound signal swings once every four seconds and the tape passes at a fixed rate, whatever speed the rest of the video runs at. Both speed-ups double at a steady pace (1.6 seconds a doubling, to 12 times) because a straight ramp was over before the marks could be seen shrinking.
+- Act 4's recovery is a model call, `Deck.settle_tape`: the tape slows back to the drum's speed at the first moment that leaves it a whole number of stripes ahead, so the head ends on a stripe whatever `--tape` is.
+- Act 5 plays a recording in which every line is the same (`LineLoop(picture=POST)`) and shows a fixed window of three lines. A whole field, with its vertical sync, would make the faint on-time trace jump at every sweep and hide the slip that the act is about. The slow drum and the stretch are each sized to cost exactly three lines, one window, so the head on the ruler and the trace beneath it line up again afterwards.
+- The everyday wobble (`wobble_parts`) is two smooth swings, two thirds and one third of `--wobble`, locked almost to the field rate: they roll at 0.55 and 0.85 times a second at full speed. So the bend holds still when the toy is slowed down, where the viewer has to study it, and wanders when it is sped back up. The peak never exceeds `--wobble`.
+- Act 6 keeps chapter 1's sideways-sweep panels ("The television's sweep") above the screen, because the act's whole point is that the sweep keeps its own beat. The "Arrival time" chart and the "This line is: late / on time / early" lamps sit where chapter 1 had its Lines table. For the speed-up everything but the screen fades out and chapter 1's speed scale comes in.
+
+**Model (`avlib/tape.py`)**
+
+- Added while writing the acts, each test-first: `Rate.when(total)` (the moment a running total is reached), `Deck.stretched(tau)` (how stretched the tape under the head is, for the tape-length gauge), `Deck.settle_tape(after)`, `SteadyTV.lateness(row, tau, since)` and `SteadyTV.bend(tau)` (how late each row's line was, and how bent the picture is), and `Writing(since=)` (tape that passed the head before recording began is blank).
+- `scene.ActScene` gained `moment_after(seconds)`: the model time `seconds` after the next caption can be up. Faults are scheduled with it before the caption that announces them is said, so the words always arrive first.
+
+**Panels and layout (`avlib/tape_panels.py`, `avlib/tape_layout.py`)**
+
+- As well as the planned panels there are `ControlTrack` (the ticks and the fixed head that reads them, drawn in the tape panel's lower lane), `ChipColumn` (a column of lamps: the hook's sources and act 6's verdicts) and `verdict_column`.
+- `OffTapeTrace` with an on-time ghost does not also keep its previous sweep. Three traces at once could not be told apart.
+- `SpeedGauge` takes `bottom` and `log` so one class serves drum speed, tape speed, tape length and act 1's twelve-fold tape speed.
+- `TapeView(written_from=math.inf)` is a blank tape; act 2 sets the moment recording starts once it knows when the caption will be up.
+- The stripes on the flat tape slant at about 32 degrees (the head's own path is at 27; the tape moves the same way as the head, which steepens the stripe, as on a cassette machine). The act 3 card works the figure out from the layout.
+
+**Command line**
+
+- As planned. File-name pieces come in the order `_drum`, `_tape`, `_stretch`, `_wobble`.
+
+**Changed after the reviews (2026-12-22)**
+
+A fresh reviewer read the code and another read all 37 stills of the first final render. What changed because of them, each with a test written first:
+
+- `Deck.settle_tape` brings the tape back a whole number of drum turns ahead (an even number of stripes), so each head ends on its own stripes, not the other head's.
+- Act 6 gained two captions that square it with part 1: the television's sweep keeps a beat of its own, which the sync pulses steer only slowly. Without them, "a late line is painted too far right" contradicted part 1's "the sync pulse tells the dot when to go back".
+- Act 5's two big faults are sized from the words that describe them (`Act5.cost`), so at any `--hz` and `--pace` the fault is still going on when its caption has been read.
+- The head on the ruler keeps one color. It used to take the color of the head on the tape, which changed half-way along a ruler that shows three lines of a four-and-a-half-line stripe.
+- The still of the slow drum is taken before the plot's pen wraps, so head and pen are in the same window with the head plainly behind.
+- This chapter's televisions keep 30% of a point's glow when the dot returns (`AFTERGLOW`; chapter 1 keeps 3%), so the whole bent post can be seen at once. `MiniRaster(afterglow=)` sets it.
+- The "Drum speed" gauge shows how fast the head is really moving along the recording (`Deck.head_speed`), so it quivers when the small everyday errors come in. The two gauges of a stage share one scale, so "normal" is in the same place on both.
+- A row's mark on the "Arrival time" chart moves when the middle of that row's line is painted, and the lamp beside it is worked out for the same moment, so the two agree. The chart says which side is early and which is late.
+- The drum draws its two heads and nothing else round; the two small dots on its top rim made it look like four.
+- Words: "reads the ticks" for "control head", "halfway", and a comma.
+
+**Checks that were run on the final files**
+
+- Final render, 1080p60, `--jobs 3`: 12 minutes 16 seconds. `ffprobe`: 1920x1080, 60 frames a second, 26,703 frames, which is the timing file's 445.05 seconds to the frame.
+- No layout problem at any of the 37 beats. No caption up for less than 4.5 seconds.
+- The stall check over the finished file finds the picture standing still only where it should: the opening's steady picture at full speed (1.2 to 7.4 seconds), and behind the two full-screen cards.
+- The whole test suite: 444 tests, all passing, in about seven minutes.
+- Every still was read at full and half size by a fresh reviewer after the first final render, and the changed ones again after this one. All 19 pictures the article links to exist.
+- The capstone (`--act capstone`) was rendered again: 36 seconds, two turns of the drum.
+
+### Known loose ends
+
+- Act 2's first two captions show the drum small, with the lower half of the frame empty until the tape panel arrives.
+- Act 4 says that quick slips get past the machine's control, but does not show one.
+- The last half-minute of act 6, the speed-up, leaves the lower right of the frame empty.
+- Act 1's last caption hands over to act 2 while the fixed head is still on screen.
+- The act 5 still named "on the beat again" is taken while the caption about the stretch is still up.
+- The toy speeds its tape up 12 times; the real ratio (220 inches a second against 1 7/8) is 117. The card gives the real figures.
+- 100, 0 and -40 on the signal plots, and the word "field", lean on part 1 and are not explained again.
+- The top half row of the toy screen shows a sliver of the post, because the post straddles the middle of the line, where the half line begins.
+- On the screen stage the lower headings sit 0.31 units above their panels and the upper ones 0.20.
+- No committed fixture pins chapter 1's timing file across the shared engine; it was compared by hand when the engine was moved.
+- Extreme options make very long acts (`--tape 1.05`: act 4 runs over three minutes; `--drum 0.99`: ten minutes of slow drum), and act 3's card prints awkward figures at extreme `--lines` and `--hz` ("1 seconds", "1.26e+03 seconds").
+- `Deck.wobble` does not refuse a wobble big enough, during a slow drum, to run the head backward. No act does it.
+- The ruler and the plot under it round the window's edge differently, so for one frame at a wrap they can sit at opposite ends.
+- Noise is drawn on a grid of 0.03 lines, which leaves a few blank pixels at the ends of a noisy stretch.
+- Never rendered: `--lines 63`, `--tape 4 --lines 5`, `--drum 0.9`, `--stretch 3`, `--wobble 0.01`. `lines_until_between`, `wobble_parts` and `most_bent` have no tests of their own. The never-stands-still test runs at the default settings only.
+- `main`, `output_stem`, `render_act` and `render_side_by_side` are nearly the same in both chapter scripts. `Deck.fast_tape` and `Deck.turns` are used only by tests.
+- The opening places one heading by a number typed in the scene (`tl.SOURCE.top + 0.31`).

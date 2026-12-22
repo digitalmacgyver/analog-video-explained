@@ -317,3 +317,17 @@ def test_marks_blur_away_when_the_signal_is_too_fast_for_the_tape_speed():
     lengths = np.linspace(0.0, writing.gone(25.0), 400)
     assert np.all(np.abs(writing.mark(lengths)) <= 1.0)
     assert np.allclose(writing.written_at(writing.gone(np.array([3.0, 11.0, 21.0, 24.0]))), [3.0, 11.0, 21.0, 24.0])
+
+
+def test_head_speed_is_the_drum_s_speed_and_quivers_with_the_small_errors():
+    deck = Deck(F)
+    assert float(deck.head_speed(3.0)) == pytest.approx(1.0)
+    over = deck.slow_drum(4.0, 0.5, back_in_step=3.0)
+    assert float(deck.head_speed(7.0)) == pytest.approx(0.5) and float(deck.head_speed(over + 1.0)) == pytest.approx(1.0)
+    deck.wobble(over + 2.0, [(0.09, 4.5, 0.0)], ramp=1.0)
+    t = np.linspace(over + 4.0, over + 13.0, 400, endpoint=False)      # two whole swings
+    speed = deck.head_speed(t)
+    assert speed.max() > 1.05 and speed.min() < 0.95                   # either side of the drum's speed...
+    assert float(np.mean(speed)) == pytest.approx(1.0, abs=1e-3)       # ...and the drum's speed on average
+    h = 1e-4                                                           # it is how fast the head moves along the recording
+    assert speed == pytest.approx((deck.travel(t + h) - deck.travel(t - h)) / (2 * h), abs=1e-3)

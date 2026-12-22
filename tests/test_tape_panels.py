@@ -410,19 +410,67 @@ def test_the_verdict_chips_say_late_and_early():
         lit = [key for key, chip in verdict.chips.items() if chip.lit]
         assert len(lit) <= 1
         if lit:
-            lag = float(deck.lag(math.floor(tau) + 0.5))
+            lag = float(deck.lag(deck.time_of(math.floor(tau) + phase_of_x(0.5))))     # at the middle of the line's picture
             assert lit[0] == ("late" if lag > tp.ON_TIME else "early" if lag < -tp.ON_TIME else "on_time")
             seen.add(lit[0])
     assert {"late", "early"} <= seen
 
 
-def test_marks_appear_only_once_their_line_has_been_painted():
+def test_a_row_s_mark_appears_as_the_middle_of_its_line_is_painted():
+    # The mark says where the post on that row went, so it moves at the moment the post is painted: not a line later,
+    # which would leave it disagreeing with the row beside it and with the lamp that says "this line is late".
     deck = Deck(F)
     tv, _ = screen_panels(deck)
     starts = tp.LineStarts(tv, t_start=1.0)
-    starts.refresh(2.9)                                                      # only line 1 (row 1) is done
-    shown = [row for row, mark in starts.marks.items() if mark.get_fill_opacity() > 0]
-    assert shown == [1]
+    middle = phase_of_x(0.5)
+
+    def shown(tau):
+        starts.refresh(tau)
+        return [row for row, mark in starts.marks.items() if mark.get_fill_opacity() > 0]
+
+    assert shown(1.0 + middle - 0.02) == []                                  # line 1 (row 1) has begun; its post is still to come
+    assert shown(1.0 + middle + 0.02) == [1]
+    assert shown(2.0 + middle - 0.02) == [1] and shown(2.0 + middle + 0.02) == [1, 3]
+
+
+def test_the_lamp_says_what_the_mark_of_the_row_being_painted_shows():
+    deck = Deck(F)
+    deck.wobble(-50.0, [(0.08, 4.5 / 1.0002, 0.4), (0.04, 4.5 / 2.0003, 1.3)], ramp=1.0)
+    tv, starts = screen_panels(deck)
+    verdict = tp.verdict_column(tv)
+
+    def grade(late):
+        return "late" if late > tp.ON_TIME else "early" if late < -tp.ON_TIME else "on_time"
+
+    checked, grades = 0, set()
+    for turn in range(10, 40):
+        for span in tv.row_spans():
+            if span.t1 - span.t0 < 0.6:                                      # a half row
+                continue
+            line = span.slot0 + turn * tv.period
+            verdict.refresh(line + 0.3)                                      # while the line is being painted...
+            lit = [key for key, chip in verdict.chips.items() if chip.lit]
+            assert lit == [grade(tv.lateness(span.row, line + 0.95))]        # ...the lamp already says what its mark will
+            checked, grades = checked + 1, grades | set(lit)
+    assert checked >= 150 and grades == {"late", "on_time", "early"}
+
+
+def test_the_arrival_chart_says_which_way_is_early_and_which_is_late():
+    tv, starts = screen_panels(Deck(F))
+    early, late = starts.words["early"], starts.words["late"]
+    reach = starts.scale * 0.12 + 0.075                                      # as far as a mark goes at the default wobble
+    assert starts.box.left < early.get_left()[0] and early.get_right()[0] < starts.center_x - reach
+    assert starts.center_x + reach < late.get_left()[0] and late.get_right()[0] < starts.box.right
+    assert early.get_center()[1] == pytest.approx(late.get_center()[1], abs=0.05)
+    assert qa.lint(starts.lint_items()) == []
+
+
+def test_the_drum_draws_two_heads_and_nothing_else_that_could_be_counted_as_one():
+    from manim import Circle
+    drum = tp.DrumView(Deck(F))
+    drum.refresh(1.3)
+    moving = [m for m in drum.dynamic.submobjects if isinstance(m, Circle)]
+    assert len(moving) == 2                                                  # the head on the tape, and the one going round the back
 
 
 # ------------------------------------------------------------------ stages

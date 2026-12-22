@@ -10,6 +10,7 @@ are made with [Manim Community Edition](https://www.manim.community/).
 | # | Topic | Video | Article | Script | Code | Plan |
 |---|---|---|---|---|---|---|
 | 1 | How a television draws a picture: the video signal, the two sweeps, interlace | `simple_cvbs_signals/crt_illustration.mp4` | [article](blogs/simple_cvbs_signals/article.md) | [script](blogs/simple_cvbs_signals/script.md) | [`viz/crt_illustration.py`](viz/crt_illustration.py) | [plan](viz/crt_illustration_project_plan.md) |
+| 2 | Why videotape wobbles: spinning heads, slanted stripes, and how speed and stretch become timing errors | `helical_scan_timing/helical_scan.mp4` | [article](blogs/helical_scan_timing/article.md) | [script](blogs/helical_scan_timing/script.md) | [`viz/helical_scan.py`](viz/helical_scan.py) | [plan](viz/helical_scan_project_plan.md) |
 
 Rendered media is not kept in git. It lives under
 `/wintmp/analog_video/blog/<topic>/` (videos, a still per story beat, and a
@@ -18,6 +19,7 @@ topic folder there:
 
 ```bash
 ln -s /wintmp/analog_video/blog/simple_cvbs_signals blogs/simple_cvbs_signals/media
+ln -s /wintmp/analog_video/blog/helical_scan_timing blogs/helical_scan_timing/media
 ```
 
 ## Roadmap
@@ -26,12 +28,11 @@ Three chapters, each one video with an article and a narration script:
 
 1. **How a television draws a picture** (done). One dot, voltage is
    brightness, timing is position, sync pulses, two sweeps, two fields.
-2. **How a videotape plays a picture, and why its timing wobbles** (in
-   progress). Why video needs a spinning head, the slanted stripes it lays
-   down, one field per stripe, and what tape speed, drum speed and stretch do
-   to the moment each line arrives. It opens with "why spin the heads" and
-   closes with what a late line does on the screen from chapter 1, so no
-   separate bridging chapter is needed.
+2. **Why videotape wobbles** (done). Why video needs a spinning head, the
+   slanted stripes it lays down, one field per stripe, and what tape speed,
+   drum speed and stretch do to the moment each line arrives. It opens with
+   "why spin the heads" and closes with what a late line does on the screen
+   from chapter 1, so no separate bridging chapter is needed.
 3. **The time-base corrector.** A box that takes lines in whenever they arrive
    and hands them out exactly on time. What it can fix and what it cannot,
    including dropouts.
@@ -59,6 +60,10 @@ and poppler plus tesseract if you rebuild the reference index.
 ./venv/bin/python viz/crt_illustration.py --act 3 --stills-only   # one act, stills only, for checking layout
 ./venv/bin/python viz/crt_illustration.py --pace 1 --quality medium   # a brisker cut, to compare paces
 ./venv/bin/python viz/crt_illustration.py --act capstone --lines 13 --hz 0.25
+
+./venv/bin/python viz/helical_scan.py --help                 # chapter 2 takes the same options, plus the fault sizes
+./venv/bin/python viz/helical_scan.py --jobs 3               # whole video at 1080p60
+./venv/bin/python viz/helical_scan.py --act 5 --drum 0.7 --stretch 2 --quality medium   # milder or wilder faults
 ```
 
 Two settings govern how a video feels. `--hz` is how fast the demonstration
@@ -67,6 +72,12 @@ sentence, card and idea stays on screen (default 1.5; 1.0 is brisk, 2.0 is
 leisurely). A pace that is not the default is added to the file name, so cuts
 can be compared side by side. The picture never pauses while it is on screen:
 captions change over it.
+
+Chapter 2 also lets you size each fault it demonstrates: `--drum` (the drum's
+speed while it runs slow, default 0.5), `--tape` (the tape's speed while it
+runs fast, default 2), `--stretch` (default 1.5) and `--wobble` (how early or
+late a line may be, as a share of a line, default 0.12). They are deliberately
+huge so that the effect can be seen.
 
 ## How it is built
 
@@ -77,8 +88,12 @@ viz/<name>_project_plan.md    its design: storyboard, layout grid, model, checks
 viz/avlib/                    shared library
     ntsc.py                   real NTSC numbers, cited to the standard
     raster.py                 the signal and the beam as pure functions of one clock
-    style.py, layout.py       palette, type, and the grid every panel sits on
-    crt.py, charts.py, table.py, overlay.py, stage.py    the panels and cards
+    tape.py                   the tape machine on the same clock: drum, tape, stretch, what comes off the tape
+    style.py, layout.py, tape_layout.py    palette, type, and the grids every panel sits on
+    crt.py, charts.py, table.py, tape_panels.py, overlay.py, stage.py    the panels and cards
+    scene.py                  the scene engine: captions, cards, beats, "run until the next landmark"
+    production.py             command-line plumbing, rendering acts side by side, joining them
+    narration.py              builds a narration script from a video's timing file
     qa.py                     layout lint, stills, contact sheets
 tests/                        model invariants, alignment between panels, layout lint, command line
 blogs/<topic>/                article.md, script.md, and build_script.py, which writes script.md
@@ -92,7 +107,8 @@ Three rules keep the pictures honest:
   time. Panels that share an axis share one mapping object, so a peak in one
   panel is level with the same peak in the next.
 - **Numbers come from the references.** Signal proportions are constants in
-  `viz/avlib/ntsc.py`, each cited to a page of SMPTE 170M-2004.
+  `viz/avlib/ntsc.py`, each cited to a page of SMPTE 170M-2004. Each article
+  ends with a table of the real numbers and the page each came from.
 - **Looked at, not just tested.** Every story beat writes a still and is
   checked by an automatic layout lint (text size, overlaps, safe frame) and
   then by eye.

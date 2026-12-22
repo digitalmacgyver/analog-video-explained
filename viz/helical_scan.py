@@ -101,6 +101,9 @@ FAULTS = {"drum": 0.5, "tape": 2.0, "stretch": 1.5, "wobble": 0.12}       # how 
 # The "real machine" wobble: two slow swings, the second twice as quick and half as big.
 WOBBLE_SHARES = (2 / 3, 1 / 3)       # how the largest error is split between them
 WOBBLE_ROLL = (0.55, 0.85)           # times a second each one's bend rolls through the picture at full speed
+GAUGE_MARGIN = 0.2           # how far a gauge's scale runs beyond the slowest and the fastest thing it has to show
+AFTERGLOW = 0.3              # of a point's glow is left when the dot returns: this chapter's screens keep a whole picture
+#                              in view, because its subject is the shape of the picture, not the moving dot
 WOBBLE_PHASE = -math.pi / 3          # where in its swing the first is as a field begins: late at the top, early at the bottom
 
 
@@ -162,9 +165,9 @@ def machine_panels(deck: Deck, lines: int, written_from: float | None = None, ga
     panels["signal"] = signal
     if gauges:
         marks = [(1.0, "normal")] + ([] if tape_factor is None else [(tape_factor, tp.times(tape_factor))])
-        panels["drum_speed"] = tp.SpeedGauge("drum_speed", tl.DRUM_SPEED, "Drum speed", deck.drum.at, 1.25, [(1.0, "normal")])
-        panels["tape_speed"] = tp.SpeedGauge("tape_speed", tl.TAPE_SPEED, "Tape speed", deck.tape.at,
-                                             max(1.25, 1.15 * (tape_factor or 1.0)), marks)
+        top = max(1.25, 1.15 * (tape_factor or 1.0))        # one scale for both, so "normal" is in the same place on each
+        panels["drum_speed"] = tp.SpeedGauge("drum_speed", tl.DRUM_SPEED, "Drum speed", deck.drum.at, top, [(1.0, "normal")])
+        panels["tape_speed"] = tp.SpeedGauge("tape_speed", tl.TAPE_SPEED, "Tape speed", deck.tape.at, top, marks)
     return panels
 
 
@@ -179,12 +182,15 @@ def timing_panels(deck: Deck, drum_factor: float, stretch_factor: float) -> dict
     signal = tp.OffTapeTrace(tl.SCOPE_T, OffTape(recording, deck), tl.RULER_AXIS, tl.ire_axis(tl.SCOPE_T),
                              window=tl.RULER_LINES, t_start=-math.inf, dividers=False, label_x=tl.IRE_LABEL_X,
                              ghost=recording, beat=True, legend_y=tl.LEGEND_Y, heading_y=tl.SCOPE_T_HEADING_Y)
+    # One scale for both gauges, so "normal" is in the same place on each. The drum's gauge shows how fast the head is
+    # really moving, so that it quivers when the small everyday errors come in.
+    scale = {"bottom": min(drum_factor, 1.0) - GAUGE_MARGIN, "top": max(stretch_factor, 1.0) + GAUGE_MARGIN}
     return {
         "drum": tp.DrumView(deck), "ruler": tp.StripeRuler(deck, recording), "signal": signal,
-        "drum_speed": tp.SpeedGauge("drum_speed", tl.DRUM_SPEED, "Drum speed", deck.drum.at, 1.25,
-                                    [(1.0, "normal"), (drum_factor, tp.times(drum_factor))]),
-        "tape_length": tp.SpeedGauge("tape_length", tl.TAPE_SPEED, "Tape length", deck.stretched, stretch_factor + 0.25,
-                                     [(1.0, "normal"), (stretch_factor, tp.times(stretch_factor))], bottom=0.5),
+        "drum_speed": tp.SpeedGauge("drum_speed", tl.DRUM_SPEED, "Drum speed", deck.head_speed,
+                                    marks=[(1.0, "normal"), (drum_factor, tp.times(drum_factor))], **scale),
+        "tape_length": tp.SpeedGauge("tape_length", tl.TAPE_SPEED, "Tape length", deck.stretched,
+                                     marks=[(1.0, "normal"), (stretch_factor, tp.times(stretch_factor))], **scale),
     }
 
 
@@ -278,7 +284,7 @@ class Hook(ActScene):
 
     def construct(self):
         fast = ntsc.FH_HZ
-        raster = MiniRaster(self.s.lines, picture=POST)
+        raster = MiniRaster(self.s.lines, picture=POST, afterglow=AFTERGLOW)
         self.tv = tv = SteadyTV(raster, self.deck)
         switched = [math.inf]                                   # when the picture starts to come from the tape
         source = tp.ChipColumn("source", tl.SOURCE, "The picture comes from", self.SOURCES,
@@ -384,7 +390,7 @@ class Act2(ActScene):
         self.say("A video recorder's heads ride on a spinning drum. This one has two.")
         self.watch(phase=0.55 * field, every=field)             # a head a little past the middle of the front
         self.beat("two heads")
-        self.say("The tape wraps half-way around the drum, on a slant.")
+        self.say("The tape wraps halfway around the drum, on a slant.")
         self.watch(self.fade(stage.tape), phase=0.3 * field, every=field)
         self.beat("wrapped on a slant")
         start = field * math.ceil(self.moment_after(1.0) / field)       # the first whole sweep after the words arrive
@@ -395,7 +401,7 @@ class Act2(ActScene):
         self.say("The tape creeps along slowly, so the next stripe lands beside the last.")
         self.watch(phase=0.5 * field, every=field, until=start + 2.4 * field)
         self.beat("side by side")
-        self.say("As one head leaves the tape the other arrives. Nothing is missed.")
+        self.say("As one head leaves the tape, the other arrives. Nothing is missed.")
         self.watch(phase=0.12 * field, every=field)             # just after one has handed over to the other
         self.beat("taking turns")
         self.close()
@@ -516,7 +522,7 @@ class Act5(ActScene):
         over = deck.slow_drum(start, self.s.drum, back_in_step=self.cost(words, 1.0 - self.s.drum, free=self.RAMP),
                               ramp=self.RAMP)
         self.say(words)
-        self.run_to(max(self.clock, (start + over) / 2))        # the middle of the slow stretch
+        self.run_to(max(self.clock, start + 0.85 * window))     # before the plot wraps: the head plainly behind its pen
         self.beat("slow drum")
         self.watch(until=over - 0.5 * self.speed)
         self.say("Back at full speed, the lines fit the beat again.")
@@ -556,7 +562,7 @@ class Act6(ActScene):
 
     def construct(self):
         lines, fast, slow = self.s.lines, ntsc.FH_HZ, self.s.hz
-        self.tv = tv = SteadyTV(MiniRaster(lines, picture=POST), self.deck)
+        self.tv = tv = SteadyTV(MiniRaster(lines, picture=POST, afterglow=AFTERGLOW), self.deck)
         scale = overlay.SpeedScale(slow, fast)
         scale.set(slow)
         stage = self.stage_of({**screen_panels(tv), "speed": scale}, period=lines, clock=lines - self.lead_in,

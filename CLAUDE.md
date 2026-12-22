@@ -8,6 +8,10 @@ time-base corrector (TBC) does to a messy videotape signal". The full brief is
 `INITIAL_VIZ_PROMPT.txt`; the layout sketch for episode 1 is
 `animation_sketch.jpeg`.
 
+Three chapters: 1, how a television draws a picture (`viz/crt_illustration.py`,
+done); 2, why videotape wobbles (`viz/helical_scan.py`, done); 3, the time base
+corrector (not started). The README's index and roadmap say where each stands.
+
 **The audience rule governs everything.** Viewers have no signal theory, no
 electronics, no communications background. Explain big ideas visually, at the
 level of a PBS programme on how a dam makes electricity. Never add detail an
@@ -56,21 +60,31 @@ docs/reference_index.md        how the reference index is organised and rebuilt
 Always run from the repo root with the venv's interpreter.
 
 ```bash
-./venv/bin/python -m pytest -q                      # model, layout and command-line tests (about 2.5 minutes)
+./venv/bin/python -m pytest -q                      # model, layout and command-line tests (about 7 minutes)
 ./venv/bin/python viz/crt_illustration.py --help    # usage for episode 1
 ./venv/bin/python viz/crt_illustration.py --act 3 --stills-only --quality medium --out /wintmp/analog_video/blog/simple_cvbs_signals/drafts
                                                     # one act's beat stills in seconds: the fast way to check layout
 ./venv/bin/python viz/crt_illustration.py --quality draft --out /wintmp/analog_video/blog/simple_cvbs_signals/drafts
                                                     # whole video, 480p15, about a minute
 ./venv/bin/python viz/crt_illustration.py --jobs 3  # final 1080p60 to the share, about 9 minutes
+./venv/bin/python viz/helical_scan.py --help        # chapter 2: the same options, plus --drum --tape --stretch --wobble
+./venv/bin/python viz/helical_scan.py --act 5 --stills-only --quality medium --out /wintmp/analog_video/blog/helical_scan_timing/drafts
+./venv/bin/python viz/helical_scan.py --jobs 3      # final 1080p60 to the share, about 12 minutes
+./venv/bin/python blogs/helical_scan_timing/build_script.py   # rebuild a chapter's script.md after any render that changes timing
 ./venv/bin/python tools/docs_index/extract_pages.py # (re)extract reference pages
 ./venv/bin/python tools/docs_index/build_index.py   # regenerate INDEX.md from agent output
 ```
 
 ## How a scene is put together
 
-- `avlib.stage.Stage` builds the panels for one model and owns the clock. A
-  scene (`ActScene` in `viz/crt_illustration.py`) only says what happens:
+- Both chapters run on one engine, `avlib.scene.ActScene`; each script
+  subclasses it. `avlib/production.py` holds the command-line plumbing
+  (argument types, rendering acts side by side, joining, the timing file) and
+  `avlib/narration.py` builds a narration script from a timing file.
+- A stage builds the panels for one model and owns the clock:
+  `avlib.stage.Stage` for chapter 1's fixed set of panels,
+  `avlib.scene.PanelStage` for any dict of panels (chapter 2). A scene only
+  says what happens:
   `say(caption)`, `watch(phase=...)`, `run_on(phase)`, `linger(seconds)`,
   `fade(panel)`, `beat(name)`, `card_in(card)`. Do not position anything in a
   scene; put it on the layout grid (`avlib/layout.py`) and give it lint items.
@@ -98,8 +112,17 @@ Always run from the repo root with the venv's interpreter.
 - `ScopeTrace.SLIDING` (`avlib/charts.py`) switches the incoming-signal plot
   from the moving write-head to a strip that slides left. Ask a plot where a
   moment of signal is with `x_of` or `span_box`; do not assume the fixed window.
-- `viz/crt_illustration_project_plan.md` ends with "As built" (what changed
-  from the plan, and why) and "Known loose ends".
+- A change that a caption announces is scheduled before the caption is said,
+  with `moment_after(seconds)`: the model time that many seconds after the
+  next caption can be up. The words then always arrive first.
+- Chapter 2's machine is `avlib/tape.py`: `Deck` (drum and tape speeds as
+  `Rate`s, stretch, wobble), `OffTape` (the signal as it comes off the tape)
+  and `SteadyTV` (a television that sweeps to its own beat). A demonstrated
+  fault must leave the deck back in step: use `slow_drum`, `fast_tape` with
+  `settle_tape`, and `stretch_patch`, which size themselves to do so. Its
+  panels are in `avlib/tape_panels.py` on the grid in `avlib/tape_layout.py`.
+- Each project plan (`viz/<name>_project_plan.md`) ends with "As built" (what
+  changed from the plan, and why) and "Known loose ends".
 - User-facing text uses American spelling (color, colorburst, labeled).
 
 ## Verified environment facts (2026-12-21)

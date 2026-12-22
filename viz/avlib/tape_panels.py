@@ -19,7 +19,7 @@ from .charts import ScopeTrace, _dot, _rule
 from .draw import Panel, arrow, frame, path, set_polygons, set_polyline, set_rects, set_segments, stroke
 from .layout import AxisMap, Box
 from .qa import LintItem
-from .raster import AE, AS
+from .raster import AE, AS, phase_of_x
 from .table import Chip
 
 HEAD_COLORS = (style.FIELD1, style.FIELD2)      # head A and head B: each writes the field of the same colour
@@ -112,12 +112,12 @@ class DrumView(Panel):
             self._add_text(f"legend{head}", style.put(style.label(HEAD_NAMES[head], size=style.MIN_FONT, color=style.MUTED),
                                                       x0 + 0.17, legend_y), "drum:frame")
 
-        self.spoke = path(style.MUTED, 2.0)                # across the top of the drum, from one head to the other
-        self.tops = [_dot(color, 0.05) for color in HEAD_COLORS]
+        self.spoke = path(style.MUTED, 2.0)                # across the top of the drum, from one head to the other: no dots
+        #                                                    on it, or the drum would seem to carry four heads
         self.trail = path(style.TEXT, 3.5)                 # the stripe the head on the tape has traced so far
         self.back = _dot(style.TEXT, 0.08)
         self.front = _dot(style.TEXT, 0.095)
-        self.dynamic.add(self.spoke, *self.tops, self.back, self.trail, self.front)
+        self.dynamic.add(self.spoke, self.back, self.trail, self.front)
 
     def tape_edges(self, s):
         """The tape's bottom and top edge (scene y) where a head that is `s` of the way across the front meets it."""
@@ -151,8 +151,6 @@ class DrumView(Panel):
         ends = [self.head_xy(tau, head, self.y1) for head in (0, 1)]
         set_polyline(self.spoke, *zip(*ends))
         self.spoke.set_stroke(opacity=0.8 * alpha)
-        for top, end in zip(self.tops, ends):
-            top.move_to([*end, 0]).set_fill(opacity=alpha).set_stroke(opacity=alpha)
 
 
 # ----------------------------------------------------------------- flat tape
@@ -278,7 +276,7 @@ class ControlTrack(Panel):
         lane = Rectangle(width=tl.LANE.width - 0.04, height=tl.LANE.height - 0.04, fill_color=LANE_FILL, fill_opacity=1.0,
                          stroke_width=0).move_to([tl.LANE.cx, tl.LANE.cy, 0])
         self.static.add(lane)
-        label = style.put(style.label("control head", size=style.MIN_FONT, color=style.MUTED), tl.CONTROL_HEAD_X,
+        label = style.put(style.label("reads the ticks", size=style.MIN_FONT, color=style.MUTED), tl.CONTROL_HEAD_X,
                           tl.TAPE.bottom + 0.11, anchor="center")
         self._add_text("label", label, "tape:frame")
         self.ticks = path(style.TEXT, 3.0)
@@ -638,6 +636,10 @@ class LineStarts(Panel):
         self._add_frame("frame", frame(box))
         self._add_text("heading0", style.put(style.label(heading, size=style.SIZE_HEADING), box.left, layout.SUBHEADING_Y))
         self.static.add(_rule(self.center_x, box.bottom, self.center_x, box.top, color=style.MUTED, px=1.5))
+        self.words = {}                                    # which way is which: in the top corners, clear of the marks
+        for word, x, anchor in (("early", box.left + 0.12, "left"), ("late", box.right - 0.12, "right")):
+            text = style.put(style.label(word, size=style.MIN_FONT, color=style.MUTED), x, box.top - 0.30, anchor=anchor)
+            self.words[word] = self._add_text(word, text, "starts:frame")
         self.bars = path(style.SIGNAL, 3.0)
         self.marks = {row: _dot(style.SIGNAL, 0.075) for row in range(tv.rows)}
         self.dynamic.add(self.bars, *self.marks.values())
@@ -698,7 +700,8 @@ def verdict_column(tv) -> ChipColumn:
     def which(tau: float):
         if bool(tv.in_vsync(tau)):
             return None                                    # nothing is painted during vertical sync
-        late = float(tv.deck.lag(math.floor(tau) + 0.5))
+        middle = math.floor(tau) + phase_of_x(0.5)          # the middle of the picture on the line being painted:
+        late = float(tv.deck.lag(tv.deck.time_of(middle)))  # the same moment its row's mark is worked out for
         return "late" if late > ON_TIME else "early" if late < -ON_TIME else "on_time"
 
     specs = [("late", "Late", "too far right", style.TEXT), ("on_time", "On time", "in place", style.TEXT),

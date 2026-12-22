@@ -502,3 +502,10 @@ def test_a_picture_must_cover_the_line_without_gaps():
         MiniRaster(9, picture=((0.0, 0.5, 35.0, 35.0), (0.6, 1.0, 35.0, 35.0)))
     with pytest.raises(ValueError, match="from 0 to 1 without gaps"):
         LineLoop(picture=((0.1, 1.0, 35.0, 35.0),))
+
+
+def test_afterglow_sets_how_bright_a_point_still_is_when_the_beam_returns_to_it():
+    from avlib.raster import POST
+    assert float(MiniRaster(9).decay(9.0)) == pytest.approx(0.03)                      # chapter 1's screen: the dot is the subject
+    assert float(MiniRaster(9, afterglow=0.3).decay(9.0)) == pytest.approx(0.3)        # a longer glow keeps a whole picture in view
+    assert float(MiniRaster(13, picture=POST, afterglow=0.3).decay(13.0)) == pytest.approx(0.3)
