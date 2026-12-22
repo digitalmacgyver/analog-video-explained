@@ -173,7 +173,8 @@ Always run from the repo root with the venv's interpreter.
   file, `tests/test_flash_safety.py` the panels). A toy television flashes
   once for every repaint, so `CRTScreen` and `ColorScreen` hold a whole
   picture once they repaint more than 2.5 times a second (`crt.held`), and
-  the stage tells every panel how fast the clock runs (`Panel.speed`) so
+  the stage tells every panel how fast the clock runs
+  (`Panel.lines_per_second`) so
   that anything else that would strobe at speed (marks racing past a head:
   `WritingStrip.drawn`) can blur itself the same way. A new panel with
   stripes, dots or a glow that moves or repaints fast needs the same care.
