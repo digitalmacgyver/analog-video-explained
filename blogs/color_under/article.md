@@ -171,8 +171,9 @@ exactly where the color lives.
 The recorder's answer starts with taking the picture signal apart:
 brightness one way, color the other. In the video this is a box with one
 wire in and two out. How a circuit tells the two apart is a story of its own
-(appendices B and C). Engineers call the two halves *luminance* and
-*chrominance*, or luma and chroma, or just Y and C.
+([appendix B](../ntsc_color/article.md) and appendix C). Engineers call the
+two halves *luminance* and *chrominance*, or luma and chroma, or just Y and
+C.
 
 ![The color belongs at 3.58 megahertz, where the brightness carrier already is](media/stills/color_under_act3/02_in_the_way.png)
 
@@ -311,8 +312,7 @@ The animation is a faithful miniature, but a miniature all the same.
   back with different timing. It does not show it.
 - **VHS only, American version.** The other cassette formats of the time
   worked the same way with other numbers: Beta's brightness carrier swung
-  between 3.6 and 4.8 megahertz and its color went to 688 kilohertz; 8 mm
-  put its color at 743.
+  between 3.6 and 4.8 megahertz, and its color went to 688 kilohertz.
 
 ## The real numbers, and where they come from
 
@@ -338,7 +338,7 @@ The animation is a faithful miniature, but a miniature all the same.
 | The halves overlap a little | "The lower frequencies of the luminance signal mix slightly with the down-converted chroma signal." | Sencore Tech Tip 189 |
 | The color wave is turned line by line | "rotating the color phase for each horizontal line", to "minimize chroma crosstalk"; opposite ways on the two heads' stripes (`NTSC_ROTATION = [-1, 1]`) | Sencore Tech Tip 198; vhs-decode, `format_defs/vhs.py` |
 | Handing the halves over apart | "a Y/C connector is provided to feed the chroma and luminance signals directly to specially equipped monitors" | Sencore Tech Tip 189 |
-| Other formats | Beta: carrier 3.6 to 4.8 MHz, color at 688 kHz; 8 mm: color at 743 kHz | Sencore Tech Tip 189 (table) |
+| Another format | Beta: carrier 3.6 to 4.8 MHz, color at 688 kHz | Sencore Tech Tip 189 (text and table) |
 
 Some figures are arithmetic on the rows above. A line lasts one 15,734.26th
 of a second (SMPTE 170M), so a 3.4 megahertz carrier makes 3,400,000 /
