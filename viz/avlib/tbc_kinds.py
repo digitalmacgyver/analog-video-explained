@@ -79,17 +79,26 @@ class Machine(Deck):
             lo, hi = (mid, hi) if float(self.lost(mid)) < need else (lo, mid)
         return (lo + hi) / 2
 
-    def steer(self, start: float, over: float, ramp: float = 1.0) -> float:
+    def steer(self, start: float, over: float | None = None, ramp: float = 1.0, gain: float | None = None) -> float:
         """From `start` the machine is held to the beat: `over` line periods later it is back in step, at full speed.
 
         It runs fast for exactly as long as it takes to make up what it had
         lost (or slow, if it had run ahead), so a store that was half full
-        before the drift is half full again. Returns when it is over.
+        before the drift is half full again. Give `over`, how long it is to
+        take, or `gain`, how much faster than full speed it is to run
+        meanwhile (0.2: a fifth fast). Returns when it is over.
         """
+        behind, speed = float(self.lost(start)), float(self.drum.at(start))
+        owed = behind + ramp * (1.0 - speed) / 2                        # what it loses while turning round is made up too
+        if (over is None) == (gain is None):
+            raise ValueError("give either over, how long the steering takes, or gain, how fast the machine runs meanwhile")
+        if over is None:
+            if not owed / gain > 0:
+                raise ValueError(f"a machine {behind:g} lines behind does not catch up by running {1 + gain:g} times full speed")
+            over = ramp + owed / gain
         if not over > 2 * ramp:
             raise ValueError(f"steering takes longer than its two ramps of {ramp:g} line periods (got over={over!r})")
-        behind, speed = float(self.lost(start)), float(self.drum.at(start))
-        gain = (behind + ramp * (1.0 - speed) / 2) / (over - ramp)      # what it loses while turning round is made up too
+        gain = owed / (over - ramp)
         if not 1.0 / self.MOST <= 1.0 + gain <= self.MOST:
             raise ValueError(f"making up {behind:g} lines within {over:g} line periods would take {1 + gain:.3g} times full speed")
         self._both(start, start + ramp, 1.0 + gain)
@@ -137,7 +146,17 @@ class PictureStore:
         if self._gaps and start < self._gaps[-1][1] or not end > start:
             raise ValueError(f"a gap must come after the last one (got {start!r} to {end!r})")
         self._gaps.append((float(start), float(end)))
+        self.forget()
+
+    def forget(self) -> None:
+        """Work everything out afresh: call this when the machine has been given a new change of speed.
+
+        What goes out when is a pure function of the clock, but it is kept
+        once worked out; a change to the machine makes what was kept for
+        later moments wrong.
+        """
         self._sent.clear()
+        self._worst.clear()
 
     @property
     def gaps(self) -> list[tuple[float, float]]:
@@ -339,6 +358,10 @@ class Program:
     stretch: a mark crosses the `width` line periods of recording on show,
     which begin `before` line periods ahead of the stretch's first line.
     Then it redraws the lines, one each line period of the clock.
+
+    Unless told otherwise it has always been at work. `start` gives it a
+    moment to begin: until then the recording is still being made, and the
+    stretch on show is the newest, sliding by as the signal arrives.
     """
 
     def __init__(self, capture: Capture, lines: int = 4, scan: float = 1.0, width: float | None = None,
@@ -351,34 +374,73 @@ class Program:
         self.capture, self.lines, self.scan, self.width = capture, int(lines), float(scan), float(width)
         self.before = float(before)
         self.period = self.scan + self.lines
+        self.begins, self.first_scan = -math.inf, self.scan
 
-    def _into(self, tau: float) -> float:
-        return tau - self.period * math.floor(tau / self.period)
+    def start(self, begins: float, first_scan: float | None = None) -> None:
+        """The program starts work at `begins`; until then the recording is still being made.
+
+        The stretch on show before `begins` is the newest: it slides by at
+        the signal's own speed, and comes to rest, at `begins`, as the first
+        stretch the program takes. Over that one it spends `first_scan`
+        line periods finding the sync pulses (default: no longer than over
+        any other), so the search can be followed.
+        """
+        first_scan = self.scan if first_scan is None else float(first_scan)
+        if not first_scan > 0:
+            raise ValueError(f"first_scan must be some line periods of the clock (got {first_scan!r})")
+        self.begins, self.first_scan = float(begins), first_scan
+
+    def _turn(self, tau: float) -> tuple[int, float, float]:
+        """(first line of the stretch in hand at `tau`, line periods into its turn, how long finding its pulses takes)."""
+        if math.isinf(self.begins):
+            turn = math.floor(tau / self.period)
+            return self.lines * turn, tau - self.period * turn, self.scan
+        first = self.lines * math.floor(self.begins / self.period + 1e-9)
+        into, long = tau - self.begins, self.first_scan + self.lines
+        if into < long:
+            return first, max(into, 0.0), self.first_scan
+        turn = math.floor((into - long) / self.period)
+        return first + self.lines * (turn + 1), into - long - self.period * turn, self.scan
 
     def first_line(self, tau: float) -> int:
-        """The first line of the stretch being worked on at `tau`."""
-        return self.lines * math.floor(tau / self.period)
+        """The first line of the stretch being worked on at `tau` (before the program starts: of the first it will take)."""
+        return self._turn(tau)[0]
 
     def step(self, tau: float) -> str:
-        """What the program is doing: "find" (the sync pulses) or "redraw" (the lines)."""
-        return "find" if self._into(tau) < self.scan else "redraw"
+        """What is going on: "record" (the program has not started), "find" (the sync pulses) or "redraw" (the lines)."""
+        if tau < self.begins:
+            return "record"
+        _, into, scan = self._turn(tau)
+        return "find" if into < scan else "redraw"
+
+    def redraws_from(self, tau: float) -> float:
+        """When the redrawing of the stretch in hand at `tau` begins (or began)."""
+        _, into, scan = self._turn(tau)
+        return max(tau, self.begins) - into + scan
 
     def grid(self, tau: float) -> float:
         """The grid position being filled in at `tau`."""
-        return self.first_line(tau) + float(np.clip(self._into(tau) - self.scan, 0.0, self.lines))
+        first, into, scan = self._turn(tau)
+        return first + float(np.clip(into - scan, 0.0, self.lines))
 
     def window(self, tau: float) -> tuple[float, float]:
-        """The stretch of the recording on show: it begins `before` ahead of where the stretch's first line starts."""
-        start = float(self.capture.starts(self.first_line(tau))) - self.before
+        """The stretch of the recording on show: it begins `before` ahead of where the stretch's first line starts.
+
+        Before the program starts it is the stretch that has just arrived.
+        """
+        start = float(self.capture.starts(self.first_line(tau))) - self.before - max(self.begins - tau, 0.0)
         return start, start + self.width
 
     def scan_at(self, tau: float) -> float:
         """How far through the recording the search for sync pulses has got."""
         start, end = self.window(tau)
-        return start + (end - start) * min(self._into(tau) / self.scan, 1.0)
+        _, into, scan = self._turn(tau)
+        return start + (end - start) * min(into / scan, 1.0)
 
     def found(self, tau: float) -> np.ndarray:
         """Where the sync pulses found so far in this stretch are, in the recording: its lines', then any that follow."""
+        if tau < self.begins:
+            return np.array([])
         reach, out, k = self.scan_at(tau), [], self.first_line(tau)
         while float(self.capture.starts(k)) <= reach:
             out.append(float(self.capture.starts(k)))

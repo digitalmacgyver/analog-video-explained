@@ -294,6 +294,33 @@ def test_the_marks_sit_under_the_sync_pulses_the_program_has_found():
     assert plot.marks(tau)[1] < plot.read_x(tau) < plot.marks(tau)[2]
 
 
+def test_before_the_program_starts_the_recording_slides_by_with_nothing_marked():
+    program = program_of()
+    begins = 12 * program.period
+    program.start(begins, first_scan=3.0)
+    stage = kp.recording_panels(program, LineLoop(picture=POST))
+    plot, steps = stage["recording"], stage["steps"]
+    tau = begins - 2.0
+    for panel in stage.values():
+        panel.refresh(tau)
+    assert plot.marks(tau) == [] and len(plot.found.points) == 0 and plot.scan.get_stroke_opacity() == 0
+    assert not any(chip.lit for chip in steps.chips.values())                  # the program is not doing anything yet
+    assert stage["joins"].joins(tau) == []
+    start, end = program.window(tau)
+    right = float(kl.RECORDING_AXIS(kl.RECORDED))                               # the newest signal is at the right-hand end
+    assert plot.dot.get_center()[0] == pytest.approx(right) and plot.dot.get_fill_opacity() == 1
+    assert plot.dot.get_center()[1] == pytest.approx(float(plot.ire_axis(float(plot.model.level(end)))))
+    edges = sync_edges(plot.model, start, end)                                  # the signal moves left as more arrives
+    assert plot.x_of(float(edges[1]), tau) == pytest.approx(float(kl.RECORDING_AXIS(edges[1] - start)))
+    assert plot.x_of(float(edges[1]), tau) - plot.x_of(float(edges[1]), tau + 0.5) == pytest.approx(
+        0.5 * (kl.RECORDING_AXIS(1.0) - kl.RECORDING_AXIS(0.0)))
+    # When the program starts, the stretch it takes first is the one the recording came to rest on.
+    plot.refresh(begins + 2.9)
+    assert plot.scan.get_stroke_opacity() > 0 and len(plot.marks(begins + 2.9)) >= 5
+    assert plot.window_start(begins - 1e-9) == pytest.approx(plot.window_start(begins + 2.9))
+    assert qa.lint([item for panel in stage.values() for item in panel.lint_items()]) == []
+
+
 def test_each_line_s_join_runs_from_its_stretch_of_the_recording_to_its_place_on_the_grid():
     program = program_of()
     stage = kp.recording_panels(program, LineLoop(picture=POST))

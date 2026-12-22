@@ -82,12 +82,12 @@ Part 3's grid (`tbc_layout`): narrow left column, wide right column with three b
 - [x] Implement; green; one still of each stage looked at. Commit. (20 panel tests; the stills moved the picture store's gauge to the lower slot, clear of the level plot's "empty", and showed its level running off the gauge after a gap, now bounded in the model.)
 
 ### Task 3: The acts and the command line
-- [ ] Tests first, red (`tests/test_tbc_kinds_cli.py`): help, defaults, bad arguments, file names, a tiny real render; every act lint-clean and every caption readable at two settings; the clock never stands still; act facts (act 1 dry for good at its still, act 2 ends half full, act 3's stills fall where the captions say, act 4's grid).
-- [ ] Hook and act 1. Stills looked at. Commit.
-- [ ] Act 2. Commit.
-- [ ] Act 3. Commit.
-- [ ] Act 4. Commit.
-- [ ] Act 5 and the card. Commit.
+- [x] Tests first, red (`tests/test_tbc_kinds_cli.py`): help, defaults, bad arguments, file names, a tiny real render; every act lint-clean and every caption readable at three settings; the clock never stands still; act facts (act 1 dry for good at its still, act 2 ends half full, act 3's stills fall where the captions say, act 4's grid). (Red for want of the script; 28 tests.)
+- [x] Hook and act 1. Stills looked at.
+- [x] Act 2.
+- [x] Act 3.
+- [x] Act 4.
+- [x] Act 5 and the card. Commit. (The six acts were written in one sitting and are committed together, not act by act as planned. 28 command-line tests green, 22 model tests, 28 panel tests. What the stills changed is under "As built".)
 
 ### Task 4: Render, words
 - [ ] Draft render of the whole video; stall check; fixes.

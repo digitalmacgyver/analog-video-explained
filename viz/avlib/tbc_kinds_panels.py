@@ -48,17 +48,21 @@ def _swatch(color: str, fill: float, edge: str | None = None) -> Square:
 
 # ------------------------------------------------ the store stage, once more
 
-def machine_gauge(machine, drift: float, box: Box = kl.MACHINE_SPEED, heading: str = "Machine speed") -> tp.SpeedGauge:
-    """How fast the tape machine is running on average: slow, in step with the beat, or fast. Its wobble is left out."""
-    reach = 1.25 * abs(drift)
+def machine_gauge(machine, most: float, box: Box = kl.MACHINE_SPEED, heading: str = "Machine speed") -> tp.SpeedGauge:
+    """How fast the tape machine is running on average: slow, in step with the beat, or fast. Its wobble is left out.
+
+    `most` is the most its speed is ever off, as a share of full speed: the
+    marks for slow and fast are that far either side of in step.
+    """
+    reach = 1.25 * abs(most)
     return tp.SpeedGauge("machine", box, heading, machine.drum.at, top=1.0 + reach, bottom=1.0 - reach,
-                         marks=[(1.0 - abs(drift), "slow"), (1.0, "in step"), (1.0 + abs(drift), "fast")])
+                         marks=[(1.0 - abs(most), "slow"), (1.0, "in step"), (1.0 + abs(most), "fast")])
 
 
-def store_panels(store, tv, recording, drift: float) -> dict:
-    """Chapter 3's corrector at work, and the speed of the machine feeding it."""
+def store_panels(store, tv, recording, most: float) -> dict:
+    """Chapter 3's corrector at work, and the speed of the machine feeding it (`most`: see `machine_gauge`)."""
     signal_in = bp.signal_in(store, recording)
-    return {"screen": bp.small_screen(tv), "gauge": bp.store_gauge(store), "machine": machine_gauge(store.deck, drift),
+    return {"screen": bp.small_screen(tv), "gauge": bp.store_gauge(store), "machine": machine_gauge(store.deck, most),
             "signal_in": signal_in, "shelf": bp.Shelf(store, signal_in), "signal_out": bp.signal_out(store, recording)}
 
 
@@ -110,7 +114,7 @@ class PictureStrip(Panel):
         if legend_y is not None:
             _legend(self, box.left + 0.05, legend_y,
                     [(_swatch(style.SIGNAL, 0.30), "off the tape"), (_swatch(style.STEADY, 0.26), "sent on"),
-                     (_swatch(style.STEADY, 0.62, AGAIN), "sent a second time")])
+                     (_swatch(style.STEADY, 0.62, AGAIN), "sent again")])
 
     # -- what is where
 
@@ -339,10 +343,12 @@ def pictures_panels(store, tv, label=str) -> dict:
 class RecordingTrace(ScopeTrace):
     """The recording, a stretch at a time, with a mark under every sync pulse the program has found.
 
-    The stretch is drawn whole: it was all recorded before the program
-    began. While the program looks for sync pulses a line crosses the
-    stretch, leaving a mark under each pulse it passes. While it redraws, a
-    line and a dot show where in the recording it is reading.
+    Until the program starts, the recording is still being made: the
+    signal comes in at the right-hand end, under a dot, and slides to the
+    left. From then on a stretch is drawn whole and stands still. While
+    the program looks for sync pulses a line crosses the stretch, leaving
+    a mark under each pulse it passes. While it redraws, a line and a dot
+    show where in the recording it is reading.
     """
 
     name = "recording"
@@ -384,12 +390,15 @@ class RecordingTrace(ScopeTrace):
         self.old_bursts.clear_points()
         y, m = self.box.bottom + 0.13, self.MARK
         set_polygons(self.found, [[(x - m, y - 0.8 * m), (x + m, y - 0.8 * m), (x, y + 0.8 * m)] for x in self.marks(tau)])
-        finding = self.program.step(tau) == "find"
+        step = self.program.step(tau)
+        finding = step == "find"
         x = self.scan_x(tau)
         set_polyline(self.scan, [x, x], [self.box.bottom, self.box.top])
-        x = self.read_x(tau)
+        # The dot: on the signal just arriving while the recording is made, then where the program is reading.
+        at = end if step == "record" else self.program.read_at(tau)
+        x = float(self.time_axis(at - start))
         set_polyline(self.head, [x, x], [self.box.bottom, self.box.top])
-        self.dot.move_to([x, self.ire_axis(float(self.model.level(self.program.read_at(tau)))), 0])
+        self.dot.move_to([x, self.ire_axis(float(self.model.level(at))), 0])
         self.trace.set_stroke(opacity=alpha)
         self.bursts.set_fill(opacity=0.55 * alpha)
         self.found.set_fill(opacity=alpha)

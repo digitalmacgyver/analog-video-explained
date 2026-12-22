@@ -1,5 +1,7 @@
 """Kinds of time base corrector as models: a tape that drifts, a machine that is steered, a store of whole pictures, a grid."""
 
+import math
+
 import numpy as np
 import pytest
 
@@ -95,6 +97,37 @@ def test_a_steered_machine_makes_up_what_it_lost_and_ends_in_step_with_the_store
     assert np.abs(store.waiting(after) - 0.5).max() > 0.08                  # which is still there for the store to soak up
     assert np.all(deck.head_speed(np.linspace(0.0, 110.0, 2201)) > 0.5)     # the head never comes near stopping
     assert np.abs(deck.off_track(np.linspace(0.0, 110.0, 1101))).max() < 1e-9
+
+
+def test_steering_can_be_sized_by_how_fast_the_machine_is_to_run():
+    deck = Machine(F, lead=0.5)
+    deck.drift(10.0, slow=0.2)
+    end = deck.steer(30.0, gain=0.2, ramp=1.0)              # as much too fast as it was too slow
+    assert end == pytest.approx(30.0 + 1.0 + 4.0 / 0.2)     # 3.9 lost and 0.1 more while it turns round, at a fifth of a line a line
+    assert float(deck.drum.at(40.0)) == pytest.approx(1.2)
+    assert abs(float(deck.lost(end))) < 1e-9 and float(deck.drum.at(end + 1.0)) == 1.0
+    for wrong in ({}, {"over": 20.0, "gain": 0.2}):
+        with pytest.raises(ValueError, match="either over"):
+            Machine(F).steer(5.0, **wrong)
+    with pytest.raises(ValueError, match="does not catch up"):
+        deck2 = Machine(F)
+        deck2.drift(1.0, 0.2)
+        deck2.steer(20.0, gain=-0.1)
+
+
+def test_a_picture_store_can_be_told_the_machine_has_changed():
+    deck = drifting(0.2, lead=3.0)
+    store = PictureStore(deck, picture=P)
+    slow = [store.sent(k) for k in range(20, 40)]
+    deck.drift(200.0, -0.2)                                 # from slot 22 on the tape runs fast instead
+    assert [store.sent(k) for k in range(20, 40)] == slow   # what was worked out is kept...
+    store.forget()
+    fast = [store.sent(k) for k in range(20, 40)]
+    assert fast[:2] == slow[:2] and fast != slow            # ...until it is told
+    assert not any(store.again(k) for k in range(26, 40)) and any(store.skipped(k) for k in range(26, 40))
+    t = np.linspace(180.0, 360.0, 1801)
+    assert np.all(deck.time_of(store.tape_time(t)) <= t + 1e-9)
+    assert store.waiting(t).min() >= 0.0 and store.waiting(t).max() <= 1.2 * P + 0.5
 
 
 def test_steering_refuses_what_a_machine_could_not_do():
@@ -285,3 +318,32 @@ def test_the_gaps_in_a_picture_store_s_signal_can_be_read_back():
     assert store.gaps == []
     store.lose(40.0, 70.0)
     assert store.gaps == [(40.0, 70.0)]
+
+
+def test_until_the_program_starts_the_recording_is_still_arriving_and_its_first_search_can_be_slow():
+    capture = Capture(drifting(0.2, wobble=SWING))
+    program = Program(capture, lines=4, scan=1.0, width=6.25, before=0.2)
+    assert program.begins == -math.inf and program.step(-300.0) == "find"       # not told when to start: always at work
+    program.start(begins=50.0, first_scan=3.5)
+    first = float(capture.starts(40))
+    # Before it starts: the newest stretch of the recording slides by as it arrives, with nothing found in it.
+    assert [program.step(t) for t in (30.0, 49.999)] == ["record", "record"]
+    assert len(program.found(49.9)) == 0 and program.first_line(42.0) == 40
+    assert program.window(48.0) == pytest.approx((first - 0.2 - 2.0, first + 6.05 - 2.0))
+    assert program.window(49.0)[0] - program.window(48.0)[0] == pytest.approx(1.0)          # at the signal's own speed
+    assert program.window(50.0 - 1e-9) == pytest.approx(program.window(50.0))               # and it stops where the work starts
+    assert program.window(50.0) == pytest.approx((first - 0.2, first + 6.05))
+    assert program.window(57.4) == pytest.approx((first - 0.2, first + 6.05))
+    # The first stretch: its pulses are found slowly, then its lines redrawn at the usual speed.
+    assert [program.step(t) for t in (50.0, 53.4, 53.5, 57.4)] == ["find", "find", "redraw", "redraw"]
+    assert program.scan_at(51.75) == pytest.approx(first - 0.2 + 6.25 / 2)
+    assert 2 <= len(program.found(51.75)) < len(program.found(53.5)) and len(program.found(53.5)) >= 5
+    assert [float(program.grid(t)) for t in (50.0, 53.5, 54.75, 57.4999)] == pytest.approx([40, 40, 41.25, 43.9999])
+    assert program.redraws_from(40.0) == program.redraws_from(51.0) == program.redraws_from(55.0) == pytest.approx(53.5)
+    # Every stretch after it takes the usual time.
+    assert [program.first_line(t) for t in (57.4999, 57.5, 62.4999, 62.5)] == [40, 44, 44, 48]
+    assert [program.step(t) for t in (57.5, 58.4, 58.5, 62.4, 62.5)] == ["find", "find", "redraw", "redraw", "find"]
+    assert float(program.grid(59.75)) == pytest.approx(45.25) and program.redraws_from(58.0) == pytest.approx(58.5)
+    assert program.window(58.0)[0] == pytest.approx(float(capture.starts(44)) - 0.2)
+    with pytest.raises(ValueError, match="first_scan"):
+        program.start(begins=50.0, first_scan=0.0)
