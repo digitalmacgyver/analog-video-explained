@@ -1,0 +1,117 @@
+PROMPT RECORD: viz/rf_broadcast.py (Appendix E of the analog video explainers)
+==============================================================================
+
+This file records what was asked for. The design that answers it is
+viz/rf_broadcast_project_plan.md.
+
+1. From the author, 2026-12-22 (verbatim, typos included; the whole message,
+   which also asks for chapter 3 and the other appendices, is in
+   viz/series_prompt_2026-12-22.txt)
+-------------------------------------------------------------------------
+
+"Also and an two appendix video on the very basics of RF modulation of NTSC
+SD broadcast systems, the first one to describe in high level conceptual
+terms the broadcast/over the air implementation, and then a part 2 describing
+the color under system used in VHS modulation where the color freqyuency band
+is shifted lower."
+
+This video is the first of those two: broadcasting the signal over the air.
+The second, on the color-under system of VHS, is built afterwards on the
+model and panels made here (viz/avlib/rf.py, rf_panels.py, rf_layout.py).
+
+2. From the original brief (INITIAL_VIZ_PROMPT.txt), still governing
+--------------------------------------------------------------------
+
+The audience has no signal theory, communications or electronics background.
+Explain the big ideas visually, at the level of a public-television programme
+on how a dam makes electricity. Big concepts, not enough detail for an
+engineer to build anything.
+
+"Note 1" of that brief keeps frequency modulation and the color-under system
+out of the three main chapters. The appendices are where they go.
+
+3. From the author, 2026-12-21, on how these videos should move
+----------------------------------------------------------------
+
+Animations keep going whenever they are on screen. The pace of presentation
+is set by --pace (default 1.5) and the speed of the model by --hz (default
+half a line a second). Things too small or too fast to see are slowed down
+and exaggerated until they can be seen.
+
+4. The build brief for this appendix (2026-12-22), in summary
+-------------------------------------------------------------
+
+What the viewer must be left with:
+
+1. Part 1's signal lives on a wire. To cross the air it rides on a much
+   faster wave, the carrier: the picture signal makes the carrier stronger
+   and weaker. The carrier's outline traces the video waveform, and in NTSC
+   it is upside down: sync is the strongest the transmitter ever gets, white
+   the weakest.
+2. Many stations share the air because each has a carrier of its own speed,
+   and a channel is a slot of fixed width around it. A tuner picks one slot
+   and ignores the rest.
+3. Inside one six-megahertz channel there is a tidy arrangement: the picture
+   carrier near the bottom edge, most of only one side of the picture signal
+   (to save room), the color a fixed distance up, and the sound on its own
+   carrier 4.5 MHz above the picture, sent a different way (its pitch
+   wobbles, not its strength).
+4. At the receiver it all runs backward: pick the channel, take the outline
+   off the carrier, and there is part 1's signal again; the sound comes off
+   separately. One caption for the same trick in miniature: a video recorder
+   sending its picture to a television "on channel 3".
+5. One door out: tape cannot hold this arrangement either; how a home video
+   recorder rearranged the signal, and shifted the color down, is the next
+   appendix.
+
+How to show it:
+
+- No formulas. No "sideband", "spectrum", "modulation index", "heterodyne",
+  "IF" or "demodulate" on screen without first showing the thing and giving
+  it a plain name. Words a newcomer already has: carrier, stronger, weaker,
+  faster, slower, slot, tune. The article may name the engineering terms
+  once each.
+- The series' miniature: the toy line from part 1 and a toy carrier with few
+  enough waves per line that both its outline and its waves can be seen. A
+  "dial" picture of the air, with stations as slots along a strip and a tuner
+  window sliding over it; a map of the inside of one channel. The axis is
+  introduced in words first ("slower to the left, faster to the right").
+- One clock; shared axes share one mapping object; the clock never stops
+  while the stage can be seen; Noto Sans, font size 18 or more; labels never
+  ride on moving marks; a caption that does not fit is reworded; American
+  spelling; new colors checked for contrast and for color-blind viewers.
+- About three to five minutes at the default pace: a hook and four or five
+  short acts, each adding one idea. --pace and --hz work as in the chapters.
+- Screen title: "Sending the picture through the air" as a working title.
+  Subtitle exactly: "Analog video from the ground up · Appendix E".
+- Numbers on screen and in the article come from the reference index, cited
+  to document and PDF page. What the index lacks (the channel frequency
+  table, why negative modulation was chosen, the channel 3/4 modulator) is
+  researched from primary and regulatory sources and added to the knowledge
+  base under the slug web_rf_broadcast.
+
+5. How it was read
+------------------
+
+- "Very basics" and "high level conceptual terms" settle the depth: one idea
+  in each act, and the only numbers on screen are the ones a viewer can hang
+  the picture on (six megahertz, 4.5 megahertz, the carrier's strength at
+  white and at sync, how many waves a real carrier fits into a line).
+- "RF modulation" is shown, never named on screen: a wave whose strength
+  follows the picture signal. Its engineering name is in the article.
+- Frequency is called speed throughout ("a faster carrier"), because that is
+  what a newcomer sees in a wave drawn against time; the dial is introduced
+  as waves sorted by speed. "Megahertz" is glossed on screen where it first
+  appears.
+- Why the line rate became 15,734 and the field rate 59.94 when color
+  arrived is left to the article. It is a famous fact and the sources cover
+  it, but it needs the color subcarrier's interleaving, which belongs to the
+  color appendix, and here it would cost the newcomer the thread.
+- Why the carrier is upside down (interference then shows as dark specks) is
+  also left to the article: one sourced sentence there, no extra act here.
+- The video recorder "on channel 3" is shown, not only said: the toy town's
+  stations are on channels 2, 4 and 5, so channel 3 is the empty slot a
+  recorder uses, which is exactly what a recorder's manual tells its owner.
+- The door to the next appendix is two captions at the end, over the
+  recorder's picture. Nothing about how tape rearranges the signal is shown;
+  that is the next video's subject.
