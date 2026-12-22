@@ -183,6 +183,8 @@ The story, the model and the layout are as designed. What changed while building
 - Every still of the final render was read at half size in contact sheets (acts 2 to 4 at a third), and the new and changed ones at 720p while the acts were written. All 28 pictures the article links to exist.
 - The narration script was generated from the final timing file: 704 words, every line fitting its caption's time on screen at 2.6 words a second.
 
+**Nothing flashes (2026-12-22, after the above).** `tools/qa/flashes.py` reported nothing in this video even before the shared television was changed to hold a whole picture at speed (`crt.held`, see part 1's plan). The opening and the last act run that television at speed, so they were rendered again to look as the other parts now do, and joined with the other acts as they were. The timing file is the same to the frame (26,055 frames). The flash check reports nothing. The stall check reports exactly what it did on the earlier file (the opening's steady picture from 10 to 19 seconds, the card, and half a second at 410.5). The earlier file is kept in `before_flash_fix/`.
+
 ### Known loose ends
 
 - The opening holds a steady picture for about seven seconds under "the picture holds still" (10 to 17 seconds). It is the point of the opening, but nothing moves. (Appendix B's opening avoids the same thing by running slowly enough to see the dot paint.)

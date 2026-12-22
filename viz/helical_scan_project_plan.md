@@ -255,6 +255,13 @@ A fresh reviewer read the code and another read all 37 stills of the first final
 - Every still was read at full and half size by a fresh reviewer after the first final render, and the changed ones again after this one. All 19 pictures the article links to exist.
 - The capstone (`--act capstone`) was rendered again: 36 seconds, two turns of the drum.
 
+**Nothing flashes (2026-12-22, after the above).**
+
+- `tools/qa/flashes.py` reported one stretch of the finished file: act 1, 71 to 75 seconds, where the tape speeds up and the marks on it (and the wave in the plot above) race past the head, up to 16 times a second over a fifth of the frame. `tools/qa/flashes.py` is stricter than the guideline it follows (WCAG 2.3.1, no more than three flashes in any second over more than a small part of the view): it counts flicker that is out of step in different parts of the frame as one flashing area.
+- Marks that pass a fixed point more than about three times a second are now drawn blurred into the tape's own color, in the band and in the plot (`Writing.passing`, `WritingStrip.drawn`); slower marks are drawn as before. The television holds a whole picture once it repaints more than 2.5 times a second (`crt.held`, see part 1's plan), which changes the opening and the speed-up in act 6.
+- The opening, act 1 and act 6 were rendered again and joined with the other acts as they were. The timing file is the same to the frame: 26,703 frames. The flash check reports nothing; the stall check reports what it did before. Frames across act 1's speed-up were read: the racing marks become a plain band for a second and a half, then the stretched marks appear at the head.
+- The earlier file is kept beside the new one in `before_flash_fix/`.
+
 ### Known loose ends
 
 - Act 2's first two captions show the drum small, with the lower half of the frame empty until the tape panel arrives.

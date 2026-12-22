@@ -209,7 +209,8 @@ blogs/rf_broadcast/          article.md, build_script.py, script.md, media -> th
 
 - **The patent's wording is not certified.** No raw copy could be kept; the words came through a fetch tool, twice, from machine-read text. It supports one paragraph of the article and nothing on screen.
 - **47 CFR 73.699 Figure 5 was not read** (it is an image). The shape of the transmitted band comes from Ennes pp. 58 to 61 and the RCA review p. 77.
-- **`INDEX.md` has no row for `web_rf_broadcast`.** This work was not allowed to edit existing files of the index. `tools/docs_index/build_index.py` should be run, or a row added by hand, when the branches are merged.
+- **Flash check (2026-12-22):** `tools/qa/flashes.py` reports nothing in the finished file. Nothing here runs a television faster than a line every two seconds, so the change that holds a whole picture at speed (`crt.held`) leaves this video as rendered.
+- **Closed after the merge:** `build_index.py` now takes web sources, and `INDEX.md` has the row. As written on the branch: **`INDEX.md` has no row for `web_rf_broadcast`.** This work was not allowed to edit existing files of the index. `tools/docs_index/build_index.py` should be run, or a row added by hand, when the branches are merged.
 - **Game consoles and home computers** also reached the set on channel 3 or 4. No source in the index says so, so the article speaks only of video recorders.
 - **All the toy's stations keep the same line timing**, so a picture is steady the instant it is tuned. A real set has to fall into step. Showing that would need a television that can lose and find sync, which chapter 3's model has and this one does not use.
 - **The toy stations are black and white.** Act 3's map shows where color goes; nothing in the video shows color being carried.

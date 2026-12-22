@@ -298,6 +298,14 @@ The author's feedback on the first cut (recorded as items 15 to 17 in `crt_illus
 - A card takes the caption said over it with it when it leaves, as it takes the caption under it when it arrives.
 - Length at the defaults: 5:12, half as long again as the first cut's 3:27.
 
+### Third cut: nothing flashes (2026-12-22)
+
+- **What was wrong.** A toy television flashes once for every repaint. While the opening slows it down (13 to 17 seconds) and the finale speeds it up (297 to 300 seconds) it repainted up to 25 times a second, over about a twentieth of the frame. `tools/qa/flashes.py`, written that day, reported both stretches. `tools/qa/flashes.py` is stricter than the guideline it follows (WCAG 2.3.1, no more than three flashes in any second over more than a small part of the view): it counts flicker that is out of step in different parts of the frame as one flashing area.
+- **The fix.** A screen that repaints more than 2.5 times a second holds a whole picture; between one repaint a second and 2.5 its glow lengthens smoothly (`crt.held`, used by `CRTScreen.shutter`). The stage tells every panel how fast the clock is running (`Panel.lines_per_second`). The clock and the timing are untouched.
+- **What was rendered again.** The opening and act 6, joined with the other acts as they were. The timing file is the same to the frame: 18,734 frames, 312.23 seconds.
+- **Checks.** The flash check reports nothing. The stall check reports what it did before: the steady picture at full speed in the opening and in the last eight seconds, and the cards. Frames across the slow-down were read at full size: a whole steady picture that gives way to the painting dot in the last second. `tests/test_flash_safety.py` holds the rule for the panels. The second cut is kept beside the new file in `before_flash_fix/`.
+- The first version of the fix called the stage's attribute `speed`, which parts 2 and 3 already use as the name of a panel; their last acts would not build. It is `lines_per_second`, and a test holds that a panel may still be called "speed".
+
 ### Known loose ends
 
 Small things found by the final review and left as they are. None affects the default video.
