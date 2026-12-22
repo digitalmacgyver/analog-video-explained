@@ -175,19 +175,23 @@ blogs/s_video/                article.md, build_script.py, script.md, media -> t
 
 - [x] The three new test files with `test_shared_scenes.py`, `test_scene.py`, `test_color.py`, `test_color_panels.py`, `test_ntsc_color_cli.py`, `test_flash_safety.py` and `test_flashes.py`. Fill in "As built" and "Known loose ends". Commit.
 
-## Checks (filled in as they are run)
+## Checks (as run on 2026-12-22, on the code and the file as committed)
 
 | Check | Result |
 |---|---|
-| `tests/test_svideo.py` | 31 passed (3 s) |
-| `tests/test_svideo_panels.py` | 45 passed (70 s) |
-| `tests/test_s_video_cli.py` | 22 passed (80 s) |
-| The shared tests named in task 6 | not yet run |
-| Layout lint on every beat | not yet run |
-| `tools/qa/stalls.py` on the final video | not yet run |
-| `tools/qa/flashes.py` on the final video | not yet run |
-| `ffprobe` frame count against the timing file | not yet run |
-| Stills read at full and half size | not yet done |
+| `tests/test_svideo.py` | 31 passed |
+| `tests/test_svideo_panels.py` | 45 passed |
+| `tests/test_s_video_cli.py` | 22 passed |
+| The shared tests named in task 6 (`test_shared_scenes.py` 3, `test_scene.py` 6, `test_color.py` 50, `test_color_panels.py` 24, `test_ntsc_color_cli.py` 26, `test_flash_safety.py` 11, `test_flashes.py` 10) | 130 passed |
+| All ten files in one run | 228 passed in 5 min 46 s |
+| The whole suite | not run: no file that existed before this appendix was edited |
+| Layout lint on every beat | 25 beats, none with a problem (the timing file's `lint` lists are all empty; the run printed no warning) |
+| `tools/qa/stalls.py` on the final video | 14,616 frames, 0 still runs of 0.2 s or more |
+| `tools/qa/flashes.py` on the final video | 0 stretches (also 0 on each of the six act clips) |
+| `ffprobe` frame count against the timing file | 14,616 frames at 60 a second, 1920 by 1080; the timing file says 243.6001 s, which is 14,616 frames |
+| Stills read at full and half size | all 25 beat stills at 1080p, and each act's stills as a sheet at half size; act 4's again after its label changed |
+| Every quotation in the article is in the source it is credited to | 31 checked by script against the saved pages, none missing |
+| Every picture and file the article links to exists | 11 stills and the video, all found |
 
 ## Risks
 
