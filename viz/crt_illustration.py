@@ -24,6 +24,8 @@ OPTIONS
                      Default /wintmp/analog_video/blog/simple_cvbs_signals
     --media-dir DIR  Manim's working folder. Default ./media. Give each of several
                      simultaneous runs its own.
+    --jobs N         With --act all: render N acts at a time, each in its own process
+                     and its own folder under the media folder. Default 1.
     --stills-only    Skip the video; write one PNG at the end of every beat instead.
                      Fast, for checking layout.
     --poster TAU     Write a single PNG of the full layout with the clock at TAU
@@ -53,6 +55,7 @@ import re
 import shutil
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -110,15 +113,18 @@ def _hz(text: str) -> float:
     return value
 
 
-def _frames(text: str) -> int:
-    message = f"frames must be a whole number, 1 or more (got {text!r})"
-    try:
-        value = int(text)
-    except ValueError:
-        raise argparse.ArgumentTypeError(message) from None
-    if value < 1:
-        raise argparse.ArgumentTypeError(message)
-    return value
+def _count(name: str):
+    """An argument type: a whole number, 1 or more."""
+    def parse(text: str) -> int:
+        message = f"{name} must be a whole number, 1 or more (got {text!r})"
+        try:
+            value = int(text)
+        except ValueError:
+            raise argparse.ArgumentTypeError(message) from None
+        if value < 1:
+            raise argparse.ArgumentTypeError(message)
+        return value
+    return parse
 
 
 def _tau(text: str) -> float:
@@ -146,7 +152,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--lines", type=_lines, default=9)
     parser.add_argument("--hz", type=_hz, default=1.0)
     parser.add_argument("--act", choices=ACT_CHOICES, default="all")
-    parser.add_argument("--frames", type=_frames, default=2)
+    parser.add_argument("--frames", type=_count("frames"), default=2)
+    parser.add_argument("--jobs", type=_count("jobs"), default=1)
     parser.add_argument("--quality", choices=tuple(QUALITIES), default="high")
     parser.add_argument("--out", default=DEFAULT_OUT)
     parser.add_argument("--media-dir", default="media")
@@ -709,6 +716,26 @@ def render_act(act: str, args: argparse.Namespace, out: Path) -> Path | None:
     return final
 
 
+def render_side_by_side(args: argparse.Namespace, out: Path, acts) -> list[str]:
+    """Render acts `args.jobs` at a time, each in its own process and media folder. Returns the failures."""
+    def one(act: str):
+        command = [sys.executable, str(Path(__file__).resolve()), "--act", act, "--lines", str(args.lines),
+                   "--hz", repr(args.hz), "--frames", str(args.frames), "--quality", args.quality, "--out", str(out),
+                   "--media-dir", str(Path(args.media_dir) / f"job_{act}")]
+        return act, subprocess.run(command + (["--stills-only"] if args.stills_only else []),
+                                   capture_output=True, text=True)
+
+    failures = []
+    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        for act, done in pool.map(one, acts):
+            if done.returncode == 0:
+                print(done.stdout.strip(), flush=True)
+            else:
+                reason = (done.stderr.strip().splitlines() or ["no message"])[-1]
+                failures.append(f"act {act} failed (exit status {done.returncode}): {reason}")
+    return failures
+
+
 def join(videos, final) -> Path:
     """Join videos of the same format end to end, without re-encoding."""
     final = Path(final)
@@ -780,10 +807,17 @@ def main(argv=None) -> int:
         print(f"error: act {missing[0]} is not built yet", file=sys.stderr)
         return 1
     videos = []
-    for act in acts:
-        video = render_act(act, args, out)
-        videos.append(video)
-        print(video if video else out / "stills" / output_stem(args, act), flush=True)
+    if args.act == "all" and args.jobs > 1:
+        failures = render_side_by_side(args, out, acts)
+        if failures:
+            print("error: " + "; ".join(failures), file=sys.stderr)
+            return 1
+        videos = [out / f"{output_stem(args, act)}.mp4" for act in acts]
+    else:
+        for act in acts:
+            video = render_act(act, args, out)
+            videos.append(video)
+            print(video if video else out / "stills" / output_stem(args, act), flush=True)
     if args.act == "all":
         print(write_combined_beats(args, out, acts))
         if not args.stills_only:

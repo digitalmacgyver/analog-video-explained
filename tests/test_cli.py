@@ -65,6 +65,8 @@ def test_defaults():
     (["--hz", "inf"], "finite"),
     (["--lines", "65"], "at most 63"),
     (["--frames", "0"], "1 or more"),
+    (["--jobs", "0"], "1 or more"),
+    (["--jobs", "many"], "whole number"),
     (["--frames", "two"], "whole number"),
     (["--poster", "inf"], "finite"),
     (["--act", "9"], "invalid choice"),
@@ -187,3 +189,25 @@ def test_numbers_are_rounded_the_way_one_would_say_them():
     assert cli.round_to_two_figures(15734.27) == "16,000"
     assert cli.round_to_two_figures(15734.27 / 0.5) == "31,000"
     assert cli.round_to_two_figures(15734.27 / 2.5) == "6,300"
+
+
+def test_jobs_render_acts_side_by_side_with_the_same_result(tmp_path, capsys):
+    common = ["--act", "all", "--stills-only", "--quality", "draft", "--lines", "5", "--hz", "5"]
+    one, three = tmp_path / "one", tmp_path / "three"
+    assert run([*common, "--out", str(one), "--media-dir", str(tmp_path / "m1")], capsys)[0] == 0
+    status, out, _ = run([*common, "--jobs", "3", "--out", str(three), "--media-dir", str(tmp_path / "m3")], capsys)
+    assert status == 0
+    name = "beats/crt_illustration_lines5_hz5_draft.json"
+    assert json.loads((three / name).read_text()) == json.loads((one / name).read_text())
+    assert sorted(p.name for p in (tmp_path / "m3").iterdir()) == sorted(f"job_{a}" for a in cli.ALL_ACTS)
+    assert len(list(three.glob("stills/*/*.png"))) == len(list(one.glob("stills/*/*.png")))
+    assert str(three / name) in out
+
+
+def test_a_failed_job_is_reported_and_fails_the_run(tmp_path, capsys, monkeypatch):
+    monkeypatch.setattr(cli, "ALL_ACTS", ("hook", "nonesuch"))
+    monkeypatch.setitem(cli.ACTS, "nonesuch", cli.Hook)          # known here, but not to the job's own process
+    status, _, err = run(["--act", "all", "--stills-only", "--quality", "draft", "--lines", "5", "--hz", "5", "--jobs", "2",
+                          "--out", str(tmp_path / "o"), "--media-dir", str(tmp_path / "m")], capsys)
+    assert status == 1
+    assert "nonesuch" in err
