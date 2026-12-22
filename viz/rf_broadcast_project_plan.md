@@ -146,17 +146,17 @@ blogs/rf_broadcast/          article.md, build_script.py, script.md, media -> th
 - [x] Act 2 runs clean; stills looked at. Commit.
 - [x] Act 3 runs clean; stills looked at. Commit.
 - [x] Act 4 and the capstone run clean; stills looked at. Commit.
-- [ ] Draft render of the whole video; stall check; look at frames around every change.
+- [x] Draft render of the whole video; look at frames around every change. (The stall check reads 60 frames a second, so it was run on the final render, not on the draft.)
 
 ### Task 4: Final render
 
-- [ ] Final 1080p60 render with `--jobs 2`; `ffprobe` frame count equals the timing file; no layout problems; `tools/qa/stalls.py`; stills read at full and half size; fixes; commit.
+- [x] Final 1080p60 render with `--jobs 2`; `ffprobe` frame count equals the timing file; no layout problems; `tools/qa/stalls.py`; stills read at full and half size; fixes; commit.
 
 ### Task 5: Words and knowledge base
 
 - [x] Knowledge base files written (new folders only) and quotes checked by script against the raw material.
-- [ ] `blogs/rf_broadcast/article.md`, `build_script.py` and the generated `script.md`; the `media` symlink. Commit.
-- [ ] Whole test suite once; this plan's "As built" and "Known loose ends". Commit.
+- [x] `blogs/rf_broadcast/article.md`, `build_script.py` and the generated `script.md`; the `media` symlink. Commit.
+- [x] Whole test suite once; this plan's "As built" and "Known loose ends". Commit.
 
 ## Risks
 
@@ -203,6 +203,7 @@ blogs/rf_broadcast/          article.md, build_script.py, script.md, media -> th
 - `tools/qa/stalls.py`: three still stretches, all behind the full-screen card of act 1 (78.8 s to 87.7 s). Nothing else stands still.
 - All 29 beat stills read at half size (contact sheets) and a sample of each act at full size. That reading found the "sound carrier" label crossed by the slot's edge; fixed, a test added, act 3 rendered again and the video rejoined.
 - Frames pulled from the draft across every change (the signal taking hold, the swaps, both slides, the cut, the recorder coming on) and looked at.
+- The whole test suite: 624 tests passed, none failed, in 16 minutes on a machine shared with two other renders. 102 of them are this appendix's (42 for the model, 37 for the panels, 23 for the command line and the acts).
 
 ## Known loose ends
 
