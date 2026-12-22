@@ -281,7 +281,7 @@ def test_every_act_is_lint_clean_readable_and_never_still(lines, hz, pace, sizes
     assert act2.steer_at < beats2["catching up"]["clock"] < act2.steer_end <= beats2["in step"]["clock"]
     assert float(act2.machine.drum.at(beats2["catching up"]["clock"])) == pytest.approx(1 + cli.CATCH_UP * drift)
     after = np.linspace(act2.steer_end, act2.stage.clock.get_value(), 400)
-    assert np.abs(act2.machine.lost(after)).max() < 1e-9 and np.all(act2.store.lag(after) == 0.0)
+    assert np.abs(act2.machine.behind(after)).max() < 1e-9 and np.all(act2.store.lag(after) == 0.0)
     assert np.abs(act2.store.waiting(after) - hold).max() <= wobble + 1e-9
     assert act2.tv.bend(beats2["soaks up the wobble"]["clock"]) == pytest.approx(0.0, abs=1e-9)      # every row repainted on the beat
 

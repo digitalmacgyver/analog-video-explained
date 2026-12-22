@@ -59,7 +59,7 @@ Not said, because no source supports it: "2D" or "3D" correction; that software 
 
 ### The models (`avlib/tbc_kinds.py`), all in line periods, all pure functions of the clock
 
-- `Machine(Deck)`: `drift(start, slow, ramp)` runs drum and tape `slow` of full speed too slow from `start`, for good. `lost(tau)` is how far behind the beat that has put it. `dry_from(hold, wobble)` is the moment from which a store with `hold` lines in hand is dry whatever the wobble does. `steer(start, over, ramp)` holds the machine to the beat: it runs fast for exactly as long as it takes to make up what it had lost, and is back in step, at full speed, `over` later.
+- `Machine(Deck)`: `drift(start, slow, ramp)` runs drum and tape `slow` of full speed too slow from `start`, for good. `behind(tau)` is how far behind the beat that has put it. `dry_from(hold, wobble)` is the moment from which a store with `hold` lines in hand is dry whatever the wobble does. `steer(start, over, ramp)` holds the machine to the beat: it runs fast for exactly as long as it takes to make up what it had lost, and is back in step, at full speed, `over` later.
 - `PictureStore(deck, picture, room)`: the beat is cut into slots of one picture. In each slot it sends the newest picture that is good and can be sent whole (no line asked for before it has arrived, with a small guard). So a slow source gets a picture sent twice, a fast one a picture left out, and a source that stops (`lose(start, end)`) the last good picture again and again. It answers what `SteadyTV` asks of a deck.
 - `Capture(deck)` with `Program(capture, lines, scan)`: the recording is the signal off the tape against the time it was recorded. The program lays a grid over it: line k starts at grid point k exactly, and between line starts it reads the recording along a smooth curve through four neighboring starts (one before, two after). `Program` says what the program is doing at each moment of the clock: finding pulses (a scan mark crosses the stretch), then redrawing (one line each line period).
 
@@ -94,10 +94,61 @@ Part 3's grid (`tbc_layout`): narrow left column, wide right column with three b
 - [ ] Final 1080p60 render (`--jobs 2`); `ffprobe` frame count equals the timing file; stall check; stills read at full and half size.
 - [ ] `blogs/tbc_kinds/article.md`, `build_script.py`, `script.md`, the `media` symlink. Whole test suite. "As built". Commit.
 
-## As built
+## As built (2026-12-22)
 
-(Written when the work is done.)
+Everything above was written before the build. These are the places where the finished code differs, each with its reason. The numbers that count are the ones in the code.
+
+**The story**
+
+- A hook and five acts, as planned. A draft of the default cut ran 5:35.5 (hook 28.5 s, act 1 36.4 s, act 2 62.9 s, act 3 87.5 s, act 4 56.9 s, act 5 63.3 s). FINAL-RENDER: the finished cut's length and frame count go here.
+- The hook has two lamps beside the big screen ("The tape: Keeps time, slips and catches up / Loses time, always a little slow") and under them the store's gauge. The lamps say what changed when the picture tears. The gauge is there for two reasons: it shows the store going from half full to empty for good, which is the whole point of the opening, and without it the steady picture was a frame that did not change for eight seconds, which the series does not allow (the draft's stall check found it). At full speed the gauge's marker trembles about the middle.
+- The hook's tape does not lose exactly `--drift`. At full speed any drift but a special one is a blur, so `tear_drift` takes the nearest drift that loses a whole number of lines each picture and a shade more: the tear then crawls sideways at 0.6 of a picture width a second.
+- Act 2 opens with the machine already slow and the store draining, timed so that it is dry just as the first sentence has been read. Starting in step and draining again would have repeated act 1.
+- The steered machine runs exactly as much too fast as it had run too slow (`CATCH_UP = 1`), so the machine gauge's "slow" and "fast" marks are where the marker really sits. `Machine.steer` gained `gain=` for this: say how fast it runs and it works out how long that takes.
+- Act 3 opens with a tape that keeps time. With a slow tape from the start, the first still showed a picture sent twice before the idea had been brought in. The tape then runs slow, later fast, later stops; `change_for` tries moments a quarter of a picture apart and takes the one that shows the wanted thing (a picture sent twice, a picture left out) soonest after its sentence can be read.
+- Act 3 shows how full the store is as a plot between the two strips of pictures ("Waiting in the store", from empty to full), not as a bar for each picture as the story table has it. A level that falls and jumps back is the thing the act is about, and it is the quantity the gauge beside it shows.
+- Act 3's caption on the cost says "one picture shown twice, a thirtieth of a second". The plan's "nobody sees one repeated picture" is not what the source says (Ampex p.92: "sometimes visible, depending on the picture content"); the article says so.
+- Act 4 is in three steps, and the model knows which one it is in (`Program.start`, `Program.step`): the recording slides in from the right while it is being recorded, with nothing marked; then the program's first search for sync pulses, slowed to the time its sentence takes to read; then finding and redrawing, four lines at a time. The first version showed sync marks before any program had been mentioned.
+- Act 4's recording has a tape that runs a fifth slow and one slow swing nine lines long, not part 3's quick wobble: a smooth curve through the line starts follows a slow swing to a hundredth of a line and a quick one only to 0.03. So the lines in the recording are long, and unevenly long.
+- Act 4's two plots are the same width with different scales (6.25 line periods of recording above, 4 lines of the grid below). The plan had a narrower grid box; equal boxes keep part 3's grid, and what the viewer compares is uneven line ends above with even ones below. The caption says "squeezed or stretched until it fits its place exactly", which is true of both scales.
+- Act 5 runs on part 3's corrector, at work with its machine in step, before and after the card. The plan's "steady picture" was a still frame (the draft's stall check again).
+- The ladder has four rungs, not three: the adjustable delay of the first correctors is the bottom one. It is not in the acts; it is there because it makes "how much is stored" a ladder with a foot.
+- The words "the box" are in no caption. Part 3 says "the corrector".
+
+**The models**
+
+- `Machine(Deck)`: `drift`, `dry_from`, `steer` as planned, plus `steer(gain=)`. How far behind the beat it has fallen is `behind`, not `lost` as first written: while this was being built part 3's `Deck` took the word `lost` for tape that cannot be read, and its signal paints black wherever `deck.lost` is true. Under the old name every picture off a machine that had fallen behind would have gone black once the two were merged (checked against the main checkout's code; a test now holds it).
+- `PictureStore`: as planned, plus `forget()` (called after the machine is given a new change of speed, because the store keeps a table of what it has worked out), `gaps`, and a level (`waiting`) that is kept within the store's room by whole pictures after a gap.
+- The picture store has room for a picture and a bit (`(1 + drift)` pictures and half a line). It may send a picture that is still arriving, if every line of it will have arrived by the time that line is wanted.
+- `Program(capture, lines, scan, width, before)`: `start(begins, first_scan)` and the step "record" are new; so is `before`, the stretch of recording shown ahead of the first line's sync pulse.
+
+**Panels and layout**
+
+- `machine_gauge` is chapter 2's `SpeedGauge` in chapter 2's tape-speed slot, with marks at the speeds the machine really takes.
+- The store stage's strip of bars is headed "How long each line waits", passed outright (`tbc_kinds_panels.WAITS`): part 3 changed its default from "Waiting in the store" while this was being built, and the viewer should meet the strip under the name part 3 last gave it. Act 3's plot of how full the store of pictures is keeps "Waiting in the store", which is what it shows.
+- `PictureStrip`, `LevelChart`, `RecordingTrace`, `Joins`, `GridTrace`, `steps_column`, `LadderCard` are new, in `avlib/tbc_kinds_panels.py`. Everything else on screen is a part 3 or chapter 2 panel used as it is.
+- No file that existed before this appendix was changed.
+
+**Tests**
+
+- Three files: `tests/test_tbc_kinds.py` (23 tests, the models), `tests/test_tbc_kinds_panels.py` (29, layout and panels), `tests/test_tbc_kinds_cli.py` (28, the command line and every act at three settings). All 80 also pass against the main checkout's shared modules as they stood on 2026-12-22 (a scratch copy with these files laid over it), which is how the clash over `lost` was found. FINAL-RENDER: the whole suite's count and time go here.
+- Not every test was seen to fail first. `Program.start` and the sliding recording were; `steer(gain=)`, `forget()`, `Program(before=)`, `gaps`, the hook's layout test and the hook-gauge and act 5 assertions were written in the same edit as their code.
+- The six acts were written in one sitting and committed together.
+
+**Checks on the finished video**
+
+- FINAL-RENDER: ffprobe against the timing file, the stall check, and the stills read at full and half size go here.
 
 ## Known loose ends
 
-(Written when the work is done.)
+- **The store of a few lines never repeats or drops a line.** A dry store in acts 1 and 2 passes lines on late; the ladder card says a real one sends lines twice or leaves them out. Showing that needs a model of a store that slips by whole lines, which part 3 does not have.
+- **The toy's television does not follow a drift.** A real set would pull in a tape that is merely slow. The article says so under "What we simplified"; the video does not.
+- **Stretching and squeezing is shown only in software.** Hardware with a line or more in store does a simpler version (Ampex p.83). The article says so; the video's act 4 could be read as saying only software can.
+- **"The rest gets through"** (the adjustable delay, past its range) is an inference from a correction range of a millionth of a second, not a sentence in a source.
+- **"1 to 32 lines"** joins two sources: Ampex p.81 ("from one horizontal line time to several lines") and the TBC-6, a PAL machine, which stores 32.
+- **"The studio's beat"** is on the card; the captions say "the corrector's beat". The article explains that the beat is the studio's. A caption could.
+- **Act 3 is at one speed** (`--hz` times `--lines`), so a picture takes two seconds at the defaults. With `--lines 63` it is very fast per line but the same per picture.
+- **The level after a gap** is shown within the store's room by whole pictures; a real store has no such thing to show.
+- **`--drift` below 0.1 or above 0.25 is refused.** Smaller, and a store takes too long to drain to be watched; larger, and act 4's lines as recorded would not fit their plot.
+- **The narration was written, not timed aloud.** `build_script.py` checks each line against 2.6 words a second.
+- **Appendix C does not exist yet**; the last caption points to it.

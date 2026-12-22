@@ -122,6 +122,8 @@ def test_the_store_stage_with_its_machine_gauge_is_lint_clean(tau):
     tv = SteadyTV(MiniRaster(9, picture=POST), store, recording=recording)
     panels = kp.store_panels(store, tv, recording, 0.2)
     assert list(panels) == ["screen", "gauge", "machine", "signal_in", "shelf", "signal_out"]
+    heading = next(item.mobject for item in panels["shelf"].lint_items() if item.name == "shelf:heading0")
+    assert heading.original_text == kp.WAITS == "How long each line waits"      # part 3's words for the strip, said here outright
     for panel in panels.values():
         panel.refresh(tau)
     assert qa.lint([item for panel in panels.values() for item in panel.lint_items()]) == []

@@ -59,11 +59,15 @@ def machine_gauge(machine, most: float, box: Box = kl.MACHINE_SPEED, heading: st
                          marks=[(1.0 - abs(most), "slow"), (1.0, "in step"), (1.0 + abs(most), "fast")])
 
 
+WAITS = "How long each line waits"       # chapter 3's heading for its strip of bars, said here and not left to a default
+
+
 def store_panels(store, tv, recording, most: float) -> dict:
     """Chapter 3's corrector at work, and the speed of the machine feeding it (`most`: see `machine_gauge`)."""
     signal_in = bp.signal_in(store, recording)
     return {"screen": bp.small_screen(tv), "gauge": bp.store_gauge(store), "machine": machine_gauge(store.deck, most),
-            "signal_in": signal_in, "shelf": bp.Shelf(store, signal_in), "signal_out": bp.signal_out(store, recording)}
+            "signal_in": signal_in, "shelf": bp.Shelf(store, signal_in, heading=WAITS),
+            "signal_out": bp.signal_out(store, recording)}
 
 
 # ------------------------------------------------------------- whole pictures

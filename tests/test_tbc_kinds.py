@@ -33,13 +33,25 @@ def test_a_drifting_machine_loses_time_at_a_steady_rate_and_never_gets_it_back()
     deck.drift(10.0, slow=0.2, ramp=1.0)
     t = np.array([5.0, 10.0, 11.0, 15.0, 30.0, 110.0])
     lost = np.array([0.0, 0.0, 0.1, 0.9, 3.9, 19.9])        # a tenth of a line while it slows, then a fifth of a line a line
-    assert deck.lost(t) == pytest.approx(lost)
+    assert deck.behind(t) == pytest.approx(lost)
     assert deck.lag(t) == pytest.approx(lost - 0.5)         # it began half a line ahead of the beat
     assert float(deck.drum.at(50.0)) == pytest.approx(0.8) and float(deck.tape.at(50.0)) == pytest.approx(0.8)
     assert np.abs(deck.off_track(np.linspace(0.0, 60.0, 601))).max() < 1e-9       # drum and tape together: only the timing suffers
     fast = Machine(F)
     fast.drift(10.0, slow=-0.2)                             # a machine that runs fast gains time instead
-    assert float(fast.lost(30.0)) == pytest.approx(-3.9)
+    assert float(fast.behind(30.0)) == pytest.approx(-3.9)
+
+
+def test_a_machine_that_is_behind_still_sends_its_whole_picture():
+    """Being behind the beat is not missing signal: `Deck` keeps the word `lost` for tape that cannot be read."""
+    deck = Machine(F, lead=0.5)
+    deck.drift(10.0, slow=0.2, ramp=1.0)
+    off = OffTape(LineLoop(picture=POST), deck)
+    t = np.linspace(40.0, 60.0, 4001)                       # well behind by now: 5.9 lines and more
+    assert float(deck.behind(40.0)) == pytest.approx(5.9)
+    post = off.level(t) > ntsc.IRE_WHITE - 1.0
+    assert post.any() and np.all(off.brightness(t)[post] == 1.0)                # the post is still painted white
+    assert "lost" not in vars(Machine)
 
 
 def test_under_a_steady_drift_a_small_store_is_dry_from_a_computable_moment_on():
@@ -85,13 +97,13 @@ def test_a_steered_machine_makes_up_what_it_lost_and_ends_in_step_with_the_store
     deck.wobble(-50.0, SMALL, ramp=1.0)
     deck.drift(10.0, slow=0.2)
     store = Store(deck, room=1.0)
-    assert float(deck.lost(30.0)) == pytest.approx(3.9) and bool(store.dry(29.0))
+    assert float(deck.behind(30.0)) == pytest.approx(3.9) and bool(store.dry(29.0))
     end = deck.steer(30.0, over=20.0, ramp=1.0)
     assert end == 50.0
     assert float(deck.drum.at(40.0)) == pytest.approx(1.0 + 4.0 / 19.0)    # 3.9 lost, and 0.1 more while it turns round
     assert float(deck.tape.at(40.0)) == pytest.approx(float(deck.drum.at(40.0)))
     after = np.linspace(50.0, 110.0, 1201)
-    assert np.abs(deck.lost(after)).max() < 1e-9 and np.all(deck.drum.at(after) == 1.0)     # in step, at full speed, for good
+    assert np.abs(deck.behind(after)).max() < 1e-9 and np.all(deck.drum.at(after) == 1.0)     # in step, at full speed, for good
     assert np.all(store.lag(after) == 0.0)                                  # every line leaves on the beat again
     assert np.abs(store.waiting(after) - 0.5).max() <= 0.12 + 1e-9          # half full, give or take the wobble
     assert np.abs(store.waiting(after) - 0.5).max() > 0.08                  # which is still there for the store to soak up
@@ -105,7 +117,7 @@ def test_steering_can_be_sized_by_how_fast_the_machine_is_to_run():
     end = deck.steer(30.0, gain=0.2, ramp=1.0)              # as much too fast as it was too slow
     assert end == pytest.approx(30.0 + 1.0 + 4.0 / 0.2)     # 3.9 lost and 0.1 more while it turns round, at a fifth of a line a line
     assert float(deck.drum.at(40.0)) == pytest.approx(1.2)
-    assert abs(float(deck.lost(end))) < 1e-9 and float(deck.drum.at(end + 1.0)) == 1.0
+    assert abs(float(deck.behind(end))) < 1e-9 and float(deck.drum.at(end + 1.0)) == 1.0
     for wrong in ({}, {"over": 20.0, "gain": 0.2}):
         with pytest.raises(ValueError, match="either over"):
             Machine(F).steer(5.0, **wrong)
@@ -140,7 +152,7 @@ def test_steering_refuses_what_a_machine_could_not_do():
     ahead = Machine(F)
     ahead.drift(10.0, slow=-0.2)
     ahead.steer(30.0, over=20.0)                            # a machine that ran fast is held back instead
-    assert float(ahead.drum.at(40.0)) < 1.0 and abs(float(ahead.lost(60.0))) < 1e-9
+    assert float(ahead.drum.at(40.0)) < 1.0 and abs(float(ahead.behind(60.0))) < 1e-9
 
 
 # -------------------------------------------------- a store of whole pictures

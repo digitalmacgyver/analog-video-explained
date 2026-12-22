@@ -138,9 +138,10 @@ half-finished. The only thing given up is, now and then, one whole picture.
 
 ![The signal has stopped: the last good picture is sent again and again](media/stills/tbc_kinds_act3/07_last_good_picture.png)
 
-A store that holds a whole picture can do one more thing. If the signal stops
-altogether, it keeps sending the last good picture it has, until the signal
-comes back.
+A store that holds a whole picture can do one more thing. Part 3's corrector
+patched a short gap in the signal with the same part of the line before it.
+This one can do that with whole pictures: if the signal stops altogether, it
+keeps sending the last good picture it has, until the signal comes back.
 
 This is the **frame synchronizer**. ("Frame" is the engineer's word for one
 whole picture.) It keeps any source on the beat, whatever that source does.

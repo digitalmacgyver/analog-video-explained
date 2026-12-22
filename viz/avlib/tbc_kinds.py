@@ -52,8 +52,11 @@ class Machine(Deck):
             raise ValueError(f"slow must be a share of the machine's speed, between -1 and 1 and not 0 (got {slow!r})")
         self._both(start, start + ramp, 1.0 - slow)
 
-    def lost(self, tau):
-        """How far behind the beat the machine has fallen, in lines, leaving out its wobble. Negative: it has run ahead."""
+    def behind(self, tau):
+        """How far behind the beat the machine has fallen, in lines, leaving out its wobble. Negative: it has run ahead.
+
+        (Not called `lost`: that is `Deck`'s word for tape that cannot be read.)
+        """
         tau = np.asarray(tau, dtype=float)
         return tau + self.lead - self.drum.total(tau)
 
@@ -70,13 +73,13 @@ class Machine(Deck):
         if not speed < 1.0:
             raise ValueError(f"the machine is not losing time: it settles at {speed:g} of full speed")
         need = hold + wobble
-        at_end = float(self.lost(end))
+        at_end = float(self.behind(end))
         if at_end <= need:
             return end + (need - at_end) / (1.0 - speed)
         lo, hi = 0.0, end                       # it had lost that much while its speed was still changing
         for _ in range(60):
             mid = (lo + hi) / 2
-            lo, hi = (mid, hi) if float(self.lost(mid)) < need else (lo, mid)
+            lo, hi = (mid, hi) if float(self.behind(mid)) < need else (lo, mid)
         return (lo + hi) / 2
 
     def steer(self, start: float, over: float | None = None, ramp: float = 1.0, gain: float | None = None) -> float:
@@ -88,7 +91,7 @@ class Machine(Deck):
         take, or `gain`, how much faster than full speed it is to run
         meanwhile (0.2: a fifth fast). Returns when it is over.
         """
-        behind, speed = float(self.lost(start)), float(self.drum.at(start))
+        behind, speed = float(self.behind(start)), float(self.drum.at(start))
         owed = behind + ramp * (1.0 - speed) / 2                        # what it loses while turning round is made up too
         if (over is None) == (gain is None):
             raise ValueError("give either over, how long the steering takes, or gain, how fast the machine runs meanwhile")
