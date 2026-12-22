@@ -404,3 +404,60 @@ def test_pictures_for_the_toy_s_stations_are_whole_and_different():
         assert levels.min() >= ntsc.IRE_BLACK and levels.max() == ntsc.IRE_WHITE
     assert rf.STEPS != rf.TWIN and rf.STEPS != POST and rf.TWIN != POST
     assert math.isclose(sum(x1 - x0 for x0, x1, *_ in rf.STEPS), 1.0)
+
+
+# ------------------------------------------------- the toy town, and hearing
+
+def test_the_toy_s_signals_leave_the_colorburst_out():
+    plain = rf.PlainRaster(9)
+    full = MiniRaster(9)
+    t = np.linspace(0.0, 18.0, 1801)
+    assert np.allclose(plain.level(t), full.level(t)) and np.allclose(plain.beam_x(t), full.beam_x(t))
+    assert plain.burst_spans(0.0, 18.0) == [] and np.all(plain.burst_amp(t) == 0.0)
+    assert full.burst_spans(0.0, 18.0) and (plain.rows, plain.period) == (full.rows, full.period)
+
+
+def test_the_toy_town_has_three_stations_and_an_empty_slot_for_a_recorder():
+    stations = rf.town(9, cycles=30.0)
+    assert [st.channel for st in stations] == [2, 4, 5]
+    assert [st.signal.picture for st in stations] == [RAMP, rf.STEPS, rf.TWIN]
+    assert [st.carrier.cycles for st in stations] == pytest.approx([rf.toy_cycles(ch, 30.0) for ch in (2, 4, 5)])
+    assert all(isinstance(st.signal, rf.PlainRaster) and st.signal.lines == 9 for st in stations)
+    late = rf.recorder(9, cycles=30.0, since=40.0)
+    assert late.channel == 3 == rf.RECORDER_CHANNEL and late.signal.picture == POST and late.since == 40.0
+    assert float(late.power(39.0)) == 0.0 and float(late.power(40.0 + late.ramp)) == 1.0
+    tuner = rf.Tuner(stations + [late], channel=3)                          # nobody else is in its slot
+    assert tuner.station(30.0) is None and tuner.station(50.0) is late
+
+
+def test_sound_is_heard_only_from_the_station_that_is_tuned_in():
+    stations = rf.town(9, cycles=30.0)
+    tuner = rf.Tuner(stations, channel=2)
+    tuner.tune(10.0, 3, over=2.0)                                           # to the empty slot
+    sound = rf.Sound(3.0)
+    heard = rf.Heard(sound, tuner)
+    before = np.linspace(0.0, 10.0, 401)
+    assert np.allclose(heard.wave(before), sound.wave(before))
+    after = np.linspace(12.0, 20.0, 401)
+    assert np.all(heard.wave(after) == 0.0)
+    during = np.linspace(10.0, 12.0, 101)
+    assert np.all(np.abs(heard.wave(during)) <= np.abs(sound.wave(during)) + 1e-12)
+    times, values = heard.wave_vertices(9.0, 13.0)
+    assert times[0] == 9.0 and times[-1] == 13.0 and np.allclose(values, heard.wave(times))
+
+
+def test_a_carrier_can_start_plain_and_a_station_can_be_switched_on_later():
+    carrier = rf.Carrier(LINE, cycles=30, following=False)
+    t = np.linspace(0.0, 50.0, 501)
+    assert np.all(carrier.strength(t) == rf.AT_BLANKING) and np.all(carrier.depth(t) == 0.0)
+    times, values = carrier.outline_vertices(3.0, 5.0)
+    assert np.all(values == rf.AT_BLANKING)
+    assert carrier.follow_from(60.0, over=2.0) == 62.0 and float(carrier.strength(62.02)) == 1.0
+
+    late = rf.recorder(9, cycles=30.0, since=math.inf)                      # made, but not yet switched on
+    assert np.all(late.power(t) == 0.0) and np.all(late.wave(t) == 0.0) and late.busy() == []
+    assert late.switch_on(20.0, ramp=4.0) == 24.0
+    assert float(late.power(19.0)) == 0.0 and float(late.power(22.0)) == pytest.approx(0.5) and float(late.power(24.0)) == 1.0
+    assert late.busy() == [(20.0, 24.0)]
+    with pytest.raises(ValueError):
+        late.switch_on(30.0, ramp=0.0)

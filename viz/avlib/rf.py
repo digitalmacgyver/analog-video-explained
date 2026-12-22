@@ -28,6 +28,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from . import ntsc
+from .raster import POST, RAMP, MiniRaster
 
 # ---- how strong the carrier is for each signal level ---------------------------------------------------------------
 # The scale is a straight line: sync peaks are the whole carrier, and the carrier would vanish at 120 IRE.
@@ -65,10 +66,10 @@ def _ease(u):
 
 
 def _eased(tau, at: float, over: float):
-    """0 before `at`, 1 from `at + over` on, eased in between. `at` of minus infinity means always 1."""
+    """0 before `at`, 1 from `at + over` on, eased in between. `at` of minus infinity means always 1; of infinity, never."""
     tau = np.asarray(tau, dtype=float)
     if math.isinf(at):
-        return np.ones(tau.shape)
+        return np.ones(tau.shape) if at < 0 else np.zeros(tau.shape)
     return _ease((tau - at) / over)
 
 
@@ -120,18 +121,19 @@ class Carrier:
     `signal` is any of the series' signal models (it needs `level` and
     `waveform_vertices`). Until told otherwise the carrier follows it for
     all time; `follow_from` makes it a plain, steady wave of strength `rest`
-    before a set moment.
+    before a set moment, and `following=False` leaves it plain until
+    `follow_from` says when.
     """
 
     PER_CYCLE = 16            # points a cycle is drawn through
 
-    def __init__(self, signal, cycles: float, rest: float = AT_BLANKING):
+    def __init__(self, signal, cycles: float, rest: float = AT_BLANKING, following: bool = True):
         if not cycles > 0:
             raise ValueError(f"a carrier needs some waves to the line (got cycles={cycles!r})")
         if not 0 <= rest <= 1:
             raise ValueError(f"a carrier's resting strength is between 0 and 1 (got rest={rest!r})")
         self.signal, self.cycles, self.rest = signal, float(cycles), float(rest)
-        self._at, self._over = -math.inf, 1.0
+        self._at, self._over = -math.inf if following else math.inf, 1.0
 
     def follow_from(self, at: float, over: float) -> float:
         """Leave the carrier plain until `at`, then let the signal take hold of its strength over `over` line periods.
@@ -253,6 +255,14 @@ class Station:
         self.centre, self.picture = channel_centre(channel), picture_carrier(channel)
         self.carrier = Carrier(signal, cycles)
         self.since, self.ramp = float(since), float(ramp)
+
+    def switch_on(self, at: float, ramp: float | None = None) -> float:
+        """Put the station on the air from `at`, coming up over `ramp` line periods. Returns when it is at full power."""
+        ramp = self.ramp if ramp is None else float(ramp)
+        if not ramp > 0:
+            raise ValueError(f"coming on the air must take some time (got ramp={ramp!r})")
+        self.since, self.ramp = float(at), ramp
+        return self.since + self.ramp
 
     def power(self, tau):
         """How much of the station is on the air: 0 before it begins, 1 once it is up."""
@@ -632,3 +642,52 @@ class Sway:
 
     def __call__(self, tau):
         return self.amount * self.sound.wave(tau)
+
+
+class Heard:
+    """A station's sound as the set gives it out: the sound, as far as its station is coming through the tuner."""
+
+    def __init__(self, sound: Sound, tuner: Tuner):
+        self.sound, self.tuner, self.step = sound, tuner, sound.step
+
+    def volume(self, tau):
+        """0 with no station in the window, 1 with one squarely in it."""
+        tau = np.asarray(tau, dtype=float)
+        return np.clip(sum(self.tuner.response(st, tau) * st.power(tau) for st in self.tuner.stations), 0.0, 1.0)
+
+    def wave(self, tau):
+        return self.volume(tau) * self.sound.wave(tau)
+
+    def wave_vertices(self, t0: float, t1: float):
+        times = sample_times(t0, t1, self.step)
+        return times, self.wave(times)
+
+
+# ----------------------------------------------------------- the toy town
+
+class PlainRaster(MiniRaster):
+    """The series' miniature picture with the colorburst left out of its signal.
+
+    A toy carrier makes a few dozen waves in a line; the burst is faster
+    than that, so a toy carrier could not carry it. The signals of this
+    appendix therefore go without.
+    """
+
+    def __init__(self, lines: int = 9, picture=RAMP, afterglow: float = 0.03):
+        super().__init__(lines, picture=picture, afterglow=afterglow)
+        self._bursts = np.zeros((0, 2))
+
+
+RECORDER_CHANNEL = 3          # the slot a video recorder sends its picture on: empty in the toy town
+TOWN = ((2, RAMP), (4, STEPS), (5, TWIN))            # channel and picture of each of the town's stations
+
+
+def town(lines: int, cycles: float) -> list[Station]:
+    """The toy town's three stations. Channel 2's carrier makes `cycles` waves in a line; the others are faster in proportion."""
+    return [Station(channel, PlainRaster(lines, picture=picture), toy_cycles(channel, cycles)) for channel, picture in TOWN]
+
+
+def recorder(lines: int, cycles: float, since: float, ramp: float = 2.0) -> Station:
+    """A video recorder: a tiny station of its own on channel 3, switched on at `since`, sending the tape chapters' picture."""
+    return Station(RECORDER_CHANNEL, PlainRaster(lines, picture=POST), toy_cycles(RECORDER_CHANNEL, cycles), since=since,
+                   ramp=ramp)

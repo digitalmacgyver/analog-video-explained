@@ -133,9 +133,9 @@ blogs/rf_broadcast/          article.md, build_script.py, script.md, media -> th
 
 **Files:** Create `viz/avlib/rf_layout.py`, `viz/avlib/rf_panels.py`. Test: `tests/test_rf_panels.py`.
 
-- [ ] Tests first, red: boxes in the safe frame and clear of each other within each stage; every time plot of a stage holds the one axis object; a sync edge in the signal plot and the widest part of the carrier under it have the same x; the outline's points are the wave's peaks; the dial's slots are 6 MHz wide to scale and the tuner window covers exactly one; the map's picture carrier is 1.25 MHz from the slot's edge and the sound mark 4.5 MHz further; a band that moves is drawn where the model says; the fan lines join the window's corners to the map's; new colors pass contrast and color-blind checks; every stage is lint-clean while it runs; a hidden panel leaves the lint.
-- [ ] Implement. Run green.
-- [ ] Render one still of each stage, look at them at full and half size, fix what is wrong. Commit.
+- [x] Tests first, red: boxes in the safe frame and clear of each other within each stage; every time plot of a stage holds the one axis object; a sync edge in the signal plot and the widest part of the carrier under it have the same x; the outline's points are the wave's peaks; the dial's slots are 6 MHz wide to scale and the tuner window covers exactly one; the map's picture carrier is 1.25 MHz from the slot's edge and the sound mark 4.5 MHz further; a band that moves is drawn where the model says; the fan lines join the window's corners to the map's; new colors pass contrast and color-blind checks; every stage is lint-clean while it runs; a hidden panel leaves the lint.
+- [x] Implement. Run green.
+- [x] Render one still of each stage, look at them at full and half size, fix what is wrong. Commit.
 
 ### Task 3: The acts and the command line
 
