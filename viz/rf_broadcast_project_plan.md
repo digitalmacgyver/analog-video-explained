@@ -141,11 +141,11 @@ blogs/rf_broadcast/          article.md, build_script.py, script.md, media -> th
 
 **Files:** Create `viz/rf_broadcast.py`. Test: `tests/test_rf_broadcast_cli.py`.
 
-- [ ] Tests first (mirroring `tests/test_tbc_cli.py`, kept lean), red: `--help` is the header and names every option; defaults; bad arguments refused with a reason; file names; every act lint-clean with every caption readable at two settings; the clock never stands still; a tiny real render has the promised length and format; the words that must not appear on screen do not.
-- [ ] Hook and act 1 run clean; stills looked at. Commit.
-- [ ] Act 2 runs clean; stills looked at. Commit.
-- [ ] Act 3 runs clean; stills looked at. Commit.
-- [ ] Act 4 and the capstone run clean; stills looked at. Commit.
+- [x] Tests first (mirroring `tests/test_tbc_cli.py`, kept lean), red: `--help` is the header and names every option; defaults; bad arguments refused with a reason; file names; every act lint-clean with every caption readable at two settings; the clock never stands still; a tiny real render has the promised length and format; the words that must not appear on screen do not.
+- [x] Hook and act 1 run clean; stills looked at. Commit.
+- [x] Act 2 runs clean; stills looked at. Commit.
+- [x] Act 3 runs clean; stills looked at. Commit.
+- [x] Act 4 and the capstone run clean; stills looked at. Commit.
 - [ ] Draft render of the whole video; stall check; look at frames around every change.
 
 ### Task 4: Final render

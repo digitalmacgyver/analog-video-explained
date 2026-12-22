@@ -35,7 +35,7 @@ COLOR = "#9FFF80"            # the color signal's place in a channel
 SOUND = "#F84488"            # the sound, and its carrier
 GAP_FILL = "#0E1219"         # the parts of the dial that are nobody's slot
 BAND_TALL = 0.62             # a band's height beside its carrier at full strength: the carrier stands well above it
-AFTERGLOW = 0.3              # this appendix's screens keep a whole picture in view: the subject is which picture it is
+AFTERGLOW = 0.03             # part 1's own: the glow fades behind the dot, so a newly tuned picture reads as it is painted
 
 
 def _const(value):

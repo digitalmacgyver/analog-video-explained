@@ -65,7 +65,7 @@ STRIPS = tuple(Box(RIGHT.left, RIGHT.right, TOP - i * (_STRIP + STRIP_GAP) - _ST
 
 # ---- map stage: one channel, enlarged
 MAP = Box(RIGHT.left, RIGHT.right, -1.62, MIDDLE.top)
-MAP_AXIS = AxisMap(-2.0, 6.6, RIGHT.left + PAD, RIGHT.right - PAD)      # megahertz above the channel's lower edge
+MAP_AXIS = AxisMap(-2.4, 6.6, RIGHT.left + PAD, RIGHT.right - PAD)      # megahertz above the channel's lower edge
 MAP_FLOOR = 0.24                             # inside the map, below the line its marks stand on
 MAP_HEADROOM = 0.50                          # inside the map, above the tallest mark: where the carriers' labels sit
 LABEL_UP = 0.14                              # from the top of the tallest mark to the baseline of those labels
