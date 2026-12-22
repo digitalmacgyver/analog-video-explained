@@ -183,7 +183,7 @@ class Plug(Panel):
         self.key = Rectangle(width=key.width, height=key.height, fill_color=BEZEL, fill_opacity=1.0, stroke_width=0)
         self.static.add(self.key.move_to([key.cx, key.cy, 0]))
 
-        sizes = {"bright_size": f"{svideo.BRIGHTNESS_VOLTS:g} volt, sync tip to white",
+        sizes = {"bright_size": f"{svideo.BRIGHTNESS_VOLTS:g} volt, sync pulse to white",
                  "color_size": f"burst: {svideo.BURST_VOLTS:.3f} volt"}
         rows = {"": sl.PLUG_NAME_Y, "_size": sl.PLUG_SIZE_Y, "_return": sl.PLUG_RETURN_Y}
         self.words = {}

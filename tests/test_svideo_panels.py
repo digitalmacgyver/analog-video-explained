@@ -370,7 +370,7 @@ def test_the_plug_has_four_pins_a_signal_and_its_return_for_each_of_the_two():
 def test_the_plug_s_words_name_each_pin_and_give_the_two_sizes_from_the_model():
     plug = sp.Plug()
     said = {name: text.original_text for name, text in plug.words.items()}
-    assert said == {"bright": "Brightness (Y)", "bright_size": "1 volt, sync tip to white", "bright_return": "its return",
+    assert said == {"bright": "Brightness (Y)", "bright_size": "1 volt, sync pulse to white", "bright_return": "its return",
                     "color": "Color (C)", "color_size": "burst: 0.286 volt", "color_return": "its return"}
     assert said["bright_size"].startswith(f"{svideo.BRIGHTNESS_VOLTS:g} volt")
     assert f"{svideo.BURST_VOLTS:.3f}" in said["color_size"]

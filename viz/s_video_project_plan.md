@@ -66,8 +66,8 @@ From `/wintmp/analog_video/docs/_index` unless marked "web", which is the entry 
 | Why it helps | the two "can be input through this connector, eliminating the interference between the two signals, which tends to occur in a composite video signal" | the two televisions side by side | web: Sony PVM-14L4 operating instructions, p.5 (file 02) |
 | The faults avoided, by name | it "eliminates interference effects such as cross-color and cross-luminance which otherwise could occur if the luminance and chrominance signals were to be combined as a composite video signal" | article's aside | web: US patent 5,032,900 (file 05) |
 | The plug | "Y/C IN connector (4-pin mini-DIN)"; pins: Y-input, CHROMA-input, GND for Y-input, GND for CHROMA-input | the drawing in act 4: four pins, a signal and its return for each | web: Sony PVM-14L4 operating instructions, p.25 (file 02); "S-video cable (4-pin)", JVC HR-S3800U instructions (file 04) |
-| Size of the brightness signal | "1 Vp-p, sync negative, 75 ohms" | "1 volt, sync to white": the lane's own scale, 140 units | web: file 02, p.25; `smpte_170m` p.19 (140 IRE units = 1.0 V) |
-| Size of the color signal | "286 mVp-p (NTSC) / 300 mVp-p (PAL), burst" | "the burst: 0.286 volt": 40 of the lane's units | web: file 02, p.25; `smpte_170m` p.8 (burst 40 IRE) |
+| Size of the brightness signal | "1 Vp-p, sync negative, 75 ohms" | "1 volt, sync pulse to white", beside the plug: the lane's own scale, 140 units | web: file 02, p.25; `smpte_170m` p.19 (140 IRE units = 1.0 V) |
+| Size of the color signal | "286 mVp-p (NTSC) / 300 mVp-p (PAL), burst" | "burst: 0.286 volt", beside the plug: 40 of the lane's units | web: file 02, p.25; `smpte_170m` p.8 (burst 40 IRE) |
 | The letters | "S VIDEO (Y/C separate signals)"; "VIDEO (composite)" | "Y" and "C", once | web: JVC HR-S3800U instructions (file 04) |
 | Where it came from | a recorder with "a so-called S (super) output terminal arrangement through which the luminance signal and the carrier chrominance signal are separately provided to a monitor receiver" (priority date 23 June 1987); "commonly known as the 'SVHS' video format which stands for 'super VHS'" (1990) | article only | web: US patent 4,922,331 (file 06); US patent 5,032,900 (file 05) |
 | A recorder keeps the two apart on tape | "a luminance signal and a carrier chrominance signal are separated and then recorded on the magnetic tape", then "mixed or added to each other in the reproducing system of the VTR to provide a composite color video signal" | one caption, with the door to appendix F | web: US patent 4,922,331 (file 06); `decode_projects` summary section 5; `ampex_videotape_recording_1986` p.90 |
@@ -165,15 +165,15 @@ blogs/s_video/                article.md, build_script.py, script.md, media -> t
 
 ### Task 4: Final render and review
 
-- [ ] Render 1080p60 to `/wintmp/analog_video/blog/s_video/` with `--jobs 2`. `ffprobe` frame count equals the timing file. `tools/qa/stalls.py`. `tools/qa/flashes.py`. Read every beat still at full and half size; fix; render again if anything changed. Commit.
+- [x] Render 1080p60 to `/wintmp/analog_video/blog/s_video/` with `--jobs 2`. `ffprobe` frame count equals the timing file. `tools/qa/stalls.py`. `tools/qa/flashes.py`. Read every beat still at full and half size; fix; render again if anything changed. Commit.
 
 ### Task 5: Words
 
-- [ ] `blogs/s_video/article.md`, `build_script.py`, generated `script.md`, the `media` symlink. Every picture the article links to exists. Commit.
+- [x] `blogs/s_video/article.md`, `build_script.py`, generated `script.md`, the `media` symlink. Every picture the article links to exists. Commit.
 
 ### Task 6: Finish
 
-- [ ] The three new test files with `test_shared_scenes.py`, `test_scene.py`, `test_color.py`, `test_color_panels.py`, `test_ntsc_color_cli.py`. Fill in "As built" and "Known loose ends". Commit.
+- [x] The three new test files with `test_shared_scenes.py`, `test_scene.py`, `test_color.py`, `test_color_panels.py`, `test_ntsc_color_cli.py`, `test_flash_safety.py` and `test_flashes.py`. Fill in "As built" and "Known loose ends". Commit.
 
 ## Checks (filled in as they are run)
 
@@ -199,8 +199,30 @@ blogs/s_video/                article.md, build_script.py, script.md, media -> t
 
 ## As built
 
-Not built yet. Where things stand: see the task list above.
+The video is 4:03.6 at the default settings (14,616 frames at 60 a second): opening 27 s, acts 1 and 2 39 s each, acts 3 and 4 41 s each, act 5 55 s. 25 captions, 25 beats. What changed from the plan above, and why:
+
+- **The color lane arrives with its caption.** Act 1 opens on the picture and the brightness lane alone; the color lane comes in as "The other is the color" is said. Two things to look at, one at a time.
+- **The slide runs over whole lines, and waits for them.** A pen-written plot only shows a change where the pen is, so a slide that crossed the line of vertical sync showed half of it as a flat line. `ActScene.whole_lines(earliest, run)` finds the next run of ordinary lines and `hold_until(at)` keeps the caption before it up until then; act 1 starts on the picture's last line so that at the default settings the wait is about a line and a half. The cost is that act 1's second caption is up 12.5 seconds where its reading time is under 8.
+- **What is ahead of the pen flies too.** `MixPlot` draws the dim remainder of the previous sweep under the copies as well (`old_under`), brought up over the first twentieth of the slide (`LIFTOFF`) and taken down over the last tenth (`LANDING`), so that the whole width of both curves is seen to move and nothing pops at either end. The middle lane's frame comes in between 35% and 75% of the way through (`Act1.ARRIVING`), so it is all there before the two land in it.
+- **The sizes are beside the plug, not on the lanes.** A note on each lane would have sat on a moving curve. `Plug` writes them under the two names ("1 volt, sync pulse to white", "burst: 0.286 volt"), from `svideo.BRIGHTNESS_VOLTS` and `svideo.BURST_VOLTS`. The planned `Sizes` panel was not needed; `Words` and `Names` are the lamps of the opening and the names under the two large screens.
+- **Act 3 goes straight from one to the other.** The sum and the two guesses fade out over 0.6 s ending exactly as the cable changes (`Act3.GOING`), at the start of a whole line, and the two wires come in from that line on. An earlier draft left the stage empty for a second.
+- **`--picture` and the cap on speed.** The two large screens of act 5 need a picture every few seconds to be compared, far quicker than `--hz 0.5` gives; `--picture` (default 4 seconds) sets it. After the flash rule (2026-12-22) no stage is run at more than `svideo_panels.FASTEST` = 2 pictures a second whatever `--hz` or `--picture` asks for (`ActScene.calm`), which keeps every screen below the 2.5 repaints a second at which `ColorScreen` starts holding a whole picture. The opening runs at 8 lines a second: a picture in 1.1 s.
+- **Captions reworded after looking.** "Appendix B ended here" became "Appendix B showed this" (appendix B ends on timing, not on false color). "one volt, as in part 1" lost its second half (part 1 never gave the size). The plug's label said "sync tip"; it now says "sync pulse", as the caption beside it does, and act 4 was rendered again for it.
+- **The model lost nothing and gained nothing** beyond the plan: `Pair`, `Mix`, `Feed`, `Rewired`, `damage`, `volts`. Every picture painted comes from a `Feed`; the right-hand screen's "one wire first" picture is `Rewired(SimpleSeparator)`, and a test holds that it is painted exactly as the left-hand one.
+- **Tests build their screens small.** The frame-by-frame flash tests in `tests/test_svideo_panels.py` build the stage at 480 by 270 (`coarse()`), which cut them from about 130 s to about 18 s. The same test fails if the screens are not told the stage's speed (a flash at six pictures a second is then found), so it is known to bite.
+- **The final file was made in two goes.** All six clips were rendered with `--jobs 2`; act 4 alone was then rendered again for the label, and the six joined again with the script's own `join`. The other five clips are the first render's. Stall and flash checks were run on the joined file after that.
+
+No file that existed before this appendix was edited. Main was merged in twice at the coordinator's request (the flash fix, then `lines_per_second`).
 
 ### Known loose ends
 
-None yet.
+- **The `ripples` argument type is written twice**, in `viz/ntsc_color.py` and in `viz/s_video.py`: moving it to `avlib/production.py` would have meant editing shared files. Appendix C will want it too.
+- **`blogs/s_video/media` is a symlink that git ignores.** In a fresh checkout: `ln -s /wintmp/analog_video/blog/s_video blogs/s_video/media`.
+- **The reference index does not list `web_s_video` yet.** The entry is filed (`_index/docs/web_s_video/`, 27 facts) but `build_index.py` was left for whoever merges, since others were writing entries at the same time. A trial run on a copy of the index succeeded.
+- **Three sources were read through a fetch tool, not saved as raw bytes** (the IEC abstract and the two patents: files 01, 05 and 06). Each was asked for twice and gave the same words; their facts are marked medium. A direct download of the patents' pages failed (the site answered 503).
+- **Not confirmed, and so not said:** the maker and month of the first S-VHS recorder, and the pin numbers of IEC 60933-5 itself (the standard is sold, not published). The plug is drawn from Sony's figure, with the pins named by what they carry and no numbers.
+- **At `--lines 5` the slide of act 1 cannot avoid a line of sync** (that raster has no run of three whole lines); it runs, and passes its tests, but part of the slide is over a flat line.
+- **Only the screens are capped for flashing.** A plot at a very high `--hz` is not flash-tested; the default is nowhere near it.
+- **A two-wire television's color edges are soft by half a ripple each side** (the color is still read off a ripple). Brightness is exact. The captions claim "no false color, no dots", not a perfect picture; the article says the rest.
+- **Appendix B's article** says the reference index "has no document about S-Video itself" and that appendix D "is where it will be sourced properly". With `web_s_video` filed, that sentence can be brought up to date. Not touched here: it is another video's article.
+- **No narration is recorded.** `blogs/s_video/script.md` has the words and the times.

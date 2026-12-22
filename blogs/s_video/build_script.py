@@ -97,7 +97,7 @@ LINES = {
     "Brightness spans one volt, sync pulse to white. The color's burst is 0.286 volt.":
         ("The brightness signal spans one volt, from sync pulse to white. The color's burst is a little over a quarter "
          "of a volt.",
-         "Under each name on the drawing is its size: \"1 volt, sync tip to white\" and \"burst: 0.286 volt\"."),
+         "Under each name on the drawing is its size: \"1 volt, sync pulse to white\" and \"burst: 0.286 volt\"."),
     "Color is still a ripple timed against its burst. Timing matters as much as ever.":
         ("Nothing else has changed. Color is still a ripple, timed against its burst, and timing matters as much as ever.",
          "The color wire's plot goes on being written: the burst, then the two blocks of ripple."),

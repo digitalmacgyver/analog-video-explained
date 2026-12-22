@@ -258,7 +258,7 @@ The video uses plain words. If you read further you will meet these:
 | The four pins | a signal pin and a "GND" pin for each of Y and C | same, p. 25 |
 | Size of the brightness signal | "1 Vp-p, sync negative, 75 ohms" | same, p. 25 |
 | Size of the color signal | "286 mVp-p (NTSC)/ 300 mVp-p (PAL)", measured on the burst | same, p. 25 |
-| The same two sizes in the series' own units | the one-wire signal is 140 units from sync tip to white, and "140 IRE units = 1.0 V p-p"; the burst is 40 units, and 40 / 140 = 0.286 | SMPTE 170M-2004, p. 19 and p. 8 |
+| The same two sizes in the series' own units | the one-wire signal is 140 units from the bottom of a sync pulse to white, and "140 IRE units = 1.0 V p-p"; the burst is 40 units, and 40 / 140 = 0.286 | SMPTE 170M-2004, p. 19 and p. 8 |
 | The two wires in step | "Delay time between Y and C: within 0 ±100 nsec." | Sony PVM-14L4, p. 25 |
 | What that monitor does with one wire | "a comb filter activates to make more accurate Y/C separation" | same |
 | The two sockets' names on a home recorder | "either VIDEO (composite) or S VIDEO (Y/C separate signals)" | JVC HR-S3800U video recorder, instructions |

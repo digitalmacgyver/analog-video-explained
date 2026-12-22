@@ -55,7 +55,7 @@ This file is generated. The narration text is in `build_script.py` beside it, an
 |---|---|---|---|
 | 2:28.1 to 2:37.9 | Between the two plots a drawing of the socket fades in: a round shell with four pins. The upper two are named color and brightness; the pin under each is its return. | The plug has four pins: each signal has one, and one more for its return. | The plug has four pins. Each signal has a pin, and one more for its return. |
 | 2:38.4 to 2:47.9 | The drawing's labels read "Brightness (Y)" and "Color (C)". | On equipment the two are lettered Y, for brightness, and C, for color. | On equipment the two are lettered Y, for brightness, and C, for color. |
-| 2:48.4 to 2:57.9 | Under each name on the drawing is its size: "1 volt, sync tip to white" and "burst: 0.286 volt". | Brightness spans one volt, sync pulse to white. The color's burst is 0.286 volt. | The brightness signal spans one volt, from sync pulse to white. The color's burst is a little over a quarter of a volt. |
+| 2:48.4 to 2:57.9 | Under each name on the drawing is its size: "1 volt, sync pulse to white" and "burst: 0.286 volt". | Brightness spans one volt, sync pulse to white. The color's burst is 0.286 volt. | The brightness signal spans one volt, from sync pulse to white. The color's burst is a little over a quarter of a volt. |
 | 2:58.4 to 3:07.9 | The color wire's plot goes on being written: the burst, then the two blocks of ripple. | Color is still a ripple timed against its burst. Timing matters as much as ever. | Nothing else has changed. Color is still a ripple, timed against its burst, and timing matters as much as ever. |
 
 ## 5 · Side by side  (3:08.5 to 4:03.6)
