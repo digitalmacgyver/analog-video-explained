@@ -56,11 +56,30 @@ docs/reference_index.md        how the reference index is organised and rebuilt
 Always run from the repo root with the venv's interpreter.
 
 ```bash
-./venv/bin/python -m pytest -q                      # model + layout tests
+./venv/bin/python -m pytest -q                      # model, layout and command-line tests (about 90 s)
 ./venv/bin/python viz/crt_illustration.py --help    # usage for episode 1
+./venv/bin/python viz/crt_illustration.py --act 3 --stills-only --quality medium --out /wintmp/analog_video/blog/simple_cvbs_signals/drafts
+                                                    # one act's beat stills in seconds: the fast way to check layout
+./venv/bin/python viz/crt_illustration.py --quality draft --out /wintmp/analog_video/blog/simple_cvbs_signals/drafts
+                                                    # whole video, 480p15, about a minute
+./venv/bin/python viz/crt_illustration.py --jobs 3  # final 1080p60 to the share, about 6 minutes
 ./venv/bin/python tools/docs_index/extract_pages.py # (re)extract reference pages
 ./venv/bin/python tools/docs_index/build_index.py   # regenerate INDEX.md from agent output
 ```
+
+## How a scene is put together
+
+- `avlib.stage.Stage` builds the panels for one model and owns the clock. A
+  scene (`ActScene` in `viz/crt_illustration.py`) only says what happens:
+  `say(caption)`, `run(lines)`, `hold(seconds)`, `fade(panel)`, `beat(name)`,
+  `card_in(card)`. Do not position anything in a scene; put it on the layout
+  grid (`avlib/layout.py`) and give it lint items.
+- Every `beat()` writes a still and runs the layout lint; results go to
+  `<out>/beats/<name>.json` with each caption's start and end time. The tests
+  fail if any beat has a lint problem or any caption is up too briefly.
+- A caption that does not fit the caption band raises. Reword it; do not
+  shrink the type.
+- User-facing text uses American spelling (color, colorburst, labeled).
 
 ## Verified environment facts (2026-12-21)
 
@@ -79,4 +98,12 @@ Always run from the repo root with the venv's interpreter.
   the share after a `cd`. Begin commands with `cd` to the repo root, or use
   absolute paths.
 - Two Manim renders in the same working directory can collide on the shared
-  `media/` cache. Give parallel renders separate `--media-dir`s.
+  `media/` cache. Give parallel renders separate `--media-dir`s (`--jobs` does).
+- Manim `Text.text` has its spaces removed; the glyph list does not. Match
+  letters to glyphs with `Text.original_text` (see `style.baseline_y`).
+- `Scene.wait()` is a frozen frame unless a mobject has an updater with a
+  parameter literally named `dt`. A play of k frames needs
+  `run_time = k/fps - 1e-9`; `ActScene` handles this.
+- Whatever comes after the first animated or updater-carrying mobject in a
+  scene is redrawn every frame; everything before it is drawn once. To fade a
+  panel's fixed parts they must be the target of an animation (`ActScene.fade`).

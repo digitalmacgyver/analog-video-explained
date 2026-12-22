@@ -1,11 +1,40 @@
 # Analog video explainers
 
 Animations, articles and narration scripts that explain analog video to people
-with no electronics background, building up to what a time-base corrector does
-to a messy videotape signal. Animations are made with
-[Manim Community Edition](https://www.manim.community/).
+with no electronics background. The series builds up to one question: what
+does a time-base corrector (TBC) do to a messy videotape signal? Animations
+are made with [Manim Community Edition](https://www.manim.community/).
 
-Work in progress: this index is completed as each piece lands.
+## Index
+
+| # | Topic | Video | Article | Script | Code | Plan |
+|---|---|---|---|---|---|---|
+| 1 | How a television draws a picture: the video signal, the two sweeps, interlace | `simple_cvbs_signals/crt_illustration.mp4` | [article](blogs/simple_cvbs_signals/article.md) | [script](blogs/simple_cvbs_signals/script.md) | [`viz/crt_illustration.py`](viz/crt_illustration.py) | [plan](viz/crt_illustration_project_plan.md) |
+
+Rendered media is not kept in git. It lives under
+`/wintmp/analog_video/blog/<topic>/` (videos, a still per story beat, and a
+timing file per video). Each article's `media` folder is a symlink to its
+topic folder there:
+
+```bash
+ln -s /wintmp/analog_video/blog/simple_cvbs_signals blogs/simple_cvbs_signals/media
+```
+
+## Roadmap
+
+1. **How a television draws a picture** (done). One dot, voltage is
+   brightness, timing is position, sync pulses, two sweeps, two fields.
+2. **How a picture gets onto tape.** Why video needs a spinning head, what a
+   slanted track holds, and where one field ends and the next begins.
+3. **What tape does to timing.** Stretch, speed wobble and head switching:
+   lines that arrive early or late, and what that does to the picture drawn in
+   part 1.
+4. **The time-base corrector.** A box that takes lines in whenever they arrive
+   and hands them out exactly on time. What it can fix and what it cannot,
+   including dropouts.
+
+Parts 2 to 4 are a proposed outline and are not started. The reference index
+(below) already covers their subject matter.
 
 ## Setup
 
@@ -15,8 +44,53 @@ python3 -m venv venv
 ./venv/bin/python -m pytest -q
 ```
 
-System tools needed: ffmpeg, cairo and pango (for Manim), and poppler plus
-tesseract if you rebuild the reference index.
+System tools needed: ffmpeg, cairo and pango (for Manim), the Noto Sans font,
+and poppler plus tesseract if you rebuild the reference index.
+
+## Making the videos
+
+```bash
+./venv/bin/python viz/crt_illustration.py --help             # every option
+./venv/bin/python viz/crt_illustration.py --quality draft    # whole video, small and quick (about a minute)
+./venv/bin/python viz/crt_illustration.py --jobs 3           # whole video at 1080p60
+./venv/bin/python viz/crt_illustration.py --act 3 --stills-only   # one act, stills only, for checking layout
+./venv/bin/python viz/crt_illustration.py --act capstone --lines 13 --hz 0.5
+```
+
+## How it is built
+
+```
+viz/<name>.py                 one animation: scenes plus a command line (--help prints the file header)
+viz/<name>_prompt.txt         the request it was built from
+viz/<name>_project_plan.md    its design: storyboard, layout grid, model, checks
+viz/avlib/                    shared library
+    ntsc.py                   real NTSC numbers, cited to the standard
+    raster.py                 the signal and the beam as pure functions of one clock
+    style.py, layout.py       palette, type, and the grid every panel sits on
+    crt.py, charts.py, table.py, overlay.py, stage.py    the panels and cards
+    qa.py                     layout lint, stills, contact sheets
+tests/                        model invariants, alignment between panels, layout lint, command line
+blogs/<topic>/                article.md and script.md
+tools/docs_index/             scripts that build the reference index
+docs/reference_index.md       how the reference index is organised
+```
+
+Three rules keep the pictures honest:
+
+- **One clock.** Every moving thing on screen is computed from a single model
+  time. Panels that share an axis share one mapping object, so a peak in one
+  panel is level with the same peak in the next.
+- **Numbers come from the references.** Signal proportions are constants in
+  `viz/avlib/ntsc.py`, each cited to a page of SMPTE 170M-2004.
+- **Looked at, not just tested.** Every story beat writes a still and is
+  checked by an automatic layout lint (text size, overlaps, safe frame) and
+  then by eye.
+
+## Reference index
+
+The source documents (standards, manuals, textbooks) and a page-level index of
+them live in `/wintmp/analog_video/docs/`. Start at `_index/INDEX.md` there.
+See [docs/reference_index.md](docs/reference_index.md).
 
 ## Licence
 

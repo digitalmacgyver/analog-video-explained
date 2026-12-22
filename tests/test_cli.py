@@ -122,6 +122,16 @@ def test_capstone_render_has_the_promised_length_and_format(tmp_path, capsys):
     assert beats["seconds"] == pytest.approx(2.0) and beats["lines"] == 5 and beats["hz"] == 2.5
 
 
+def test_stills_from_an_earlier_run_are_cleared(tmp_path, capsys):
+    stale = tmp_path / "stills" / "crt_illustration_capstone_lines5_hz5_draft" / "09_gone.png"
+    stale.parent.mkdir(parents=True)
+    stale.write_bytes(b"old")
+    status, _, _ = run(["--act", "capstone", "--lines", "5", "--hz", "5", "--frames", "1", "--quality", "draft",
+                        "--stills-only", "--out", str(tmp_path), "--media-dir", str(tmp_path / "media")], capsys)
+    assert status == 0
+    assert not stale.exists() and len(list(stale.parent.glob("*.png"))) == 2
+
+
 def test_stills_only_writes_pictures_but_no_video(tmp_path, capsys):
     argv = ["--act", "capstone", "--lines", "5", "--frames", "1", "--quality", "draft", "--stills-only",
             "--out", str(tmp_path / "out"), "--media-dir", str(tmp_path / "media")]
@@ -211,3 +221,26 @@ def test_a_failed_job_is_reported_and_fails_the_run(tmp_path, capsys, monkeypatc
                           "--out", str(tmp_path / "o"), "--media-dir", str(tmp_path / "m")], capsys)
     assert status == 1
     assert "nonesuch" in err
+
+
+def test_finale_speeds_back_up_to_a_whole_steady_picture(tmp_path, capsys):
+    from PIL import Image
+    from avlib import layout
+    status, _, _ = run(["--act", "6", "--stills-only", "--quality", "draft", "--out", str(tmp_path),
+                        "--media-dir", str(tmp_path / "media")], capsys)
+    assert status == 0
+    record = json.loads((tmp_path / "beats" / "crt_illustration_act6_draft.json").read_text())
+    beat = next(b for b in record["beats"] if b["name"] == "a picture again")
+    assert beat["lint"] == []
+    image = Image.open(tmp_path / beat["still"]).convert("L")
+    rows = 8
+
+    def brightness(row, x):                                         # x: 0 at the picture's left edge, 1 at its right
+        px = (layout.X_AXIS(x) + layout.FRAME_W / 2) / layout.FRAME_W * image.width
+        py = (layout.FRAME_H / 2 - layout.row_axis(rows)(row)) / layout.FRAME_H * image.height
+        return image.getpixel((int(px), int(py)))
+
+    for row in range(1, rows - 1):                                  # every full row is lit at once, dark left to bright right
+        assert brightness(row, 0.95) > 200 and brightness(row, 0.5) > 90 and brightness(row, 0.05) < 60
+    assert brightness(0, 0.95) > 200 and brightness(rows - 1, 0.2) > 30      # and so are the two half rows
+    assert record["captions"][-1]["text"].startswith("It all depends on exact timing")

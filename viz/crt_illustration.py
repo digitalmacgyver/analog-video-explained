@@ -238,6 +238,7 @@ class ActScene(Scene):
         self._card = None
         self._due = 0.0               # seconds of video asked for so far
         self._frames_done = 0
+        shutil.rmtree(self.s.out / "stills" / self.s.stem, ignore_errors=True)    # no stills left over from an earlier run
 
     # -- building
 
@@ -569,7 +570,7 @@ class Act3(ActScene):
         self.card_more()
         self.hold(3.0)
         self.beat("porches")
-        self.say("The ripple is the colorburst: a reference the TV uses to get colour right.")
+        self.say("The ripple is the colorburst: a reference the TV uses to get color right.")
         self.card_more()
         self.hold(3.0)
         self.beat("colorburst")
@@ -596,7 +597,7 @@ class Act4(ActScene):
                                 hidden=("v_gauge", "v_history", "table"),
                                 panels=("crt", "signal", "h_gauge", "h_history", "v_gauge", "v_history", "table"))
         self.open()
-        self.say("One stripe is not a picture. A second, slower push moves the dot down.")
+        self.say("One stripe is not a picture. A second, slower sweep moves the dot down.")
         self.hold(2.0, self.fade(stage.v_gauge), self.fade(stage.v_history))
         first = start + max(1, (half - int(start)) // 2)     # the table comes in once this line has been drawn
         self.run_to(first - 0.3)
@@ -656,14 +657,19 @@ class Act5(ActScene):
 
 
 class Act6(ActScene):
-    """The whole machine at once, then the toy beside the real thing."""
+    """The whole machine at once, the toy beside the real thing, and back up to full speed."""
 
     act = "6"
     title = "6 \u00b7 The whole machine"
+    SPEEDING_UP = 7.0             # seconds
 
     def construct(self):
         lines = self.s.lines
-        self.make_stage(MiniRaster(lines))
+        fast, slow = ntsc.FH_HZ, self.s.hz
+        scale = overlay.SpeedScale(slow, fast)
+        scale.set(slow)
+        scale.set_presence(0.0)
+        stage = self.make_stage(MiniRaster(lines), extras=[scale])
         self.open()
         self.say("Signal in. Two sweeps steering. One dot painting.")
         self.run(lines - 0.4)
@@ -678,8 +684,14 @@ class Act6(ActScene):
         self.hold(6.0)
         self.beat("the real numbers")
         self.card_out()
+        self.say("Now speed it back up, and the dot becomes a picture again.")
+        others = [panel for name, panel in stage.panels.items() if name != "crt"]
+        self.run(1.0, *(self.fade(panel, 0.0) for panel in others))
+        self.hold(0.8, self.fade(scale))
+        self.drive(self.SPEEDING_UP, slow, fast, on_speed=scale.set)
+        self.beat("a picture again")
         self.say("It all depends on exact timing. Next: what happens when the timing slips.")
-        self.run(lines / 2)
+        self.drive(reading_time("It all depends on exact timing. Next: what happens when the timing slips."), fast, fast)
         self.beat("ending")
         self.close()
 
