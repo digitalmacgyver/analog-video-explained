@@ -7,7 +7,7 @@ derived from one another, never typed twice.
     y  3.34  act title
     y  2.82  panel headings
        +-----------------------+ g +--------------------------------------+
-       | H_HISTORY             | u | SIGNAL_PLOT  = SLOT_A | SLOT_B       |
+       | H_HISTORY             | u | SIGNAL_PLOT  [ SLOT_A | SLOT_B ]     |
        +-----------------------+ t +--------------------------------------+
        [ H_GAUGE               ] t   "Lines"            "Now drawing"
     V_HISTORY V_GAUGE  CRT       e   LINES_CELLS        STATUS
@@ -87,7 +87,7 @@ GAUGE = 0.28                      # thickness of a deflection gauge
 # The screen: glass face, and the picture area the raster fills inside it. The
 # margin leaves room for the beam's small overshoot past the picture's edge.
 CRT = Box(-4.72, -0.32, -2.92, 0.38)
-PICTURE = Box(CRT.left + 0.16, CRT.right - 0.16, CRT.bottom + 0.12, CRT.top - 0.12)
+PICTURE = Box(CRT.left + 0.22, CRT.right - 0.22, CRT.bottom + 0.165, CRT.top - 0.165)
 
 H_GAUGE = Box(CRT.left, CRT.right, CRT.top + GAP, CRT.top + GAP + GAUGE)
 H_HISTORY = Box(CRT.left, CRT.right, H_GAUGE.top + GAP, 2.62)
@@ -97,11 +97,15 @@ V_HISTORY = Box(-SAFE_X, V_GAUGE.left - GAP, CRT.bottom, CRT.top)
 # Between the two halves: row numbers (level with the picture rows) and IRE labels.
 GUTTER = Box(CRT.right + 0.14, CRT.right + 0.74, PICTURE.bottom, H_HISTORY.top)
 
+# The signal plot holds two line periods side by side. The slots are where the
+# trace is drawn; they sit TRACE_PAD inside the frame so a trace never runs
+# along the frame's edge. The table's cells are the left slot, framed the same way.
+TRACE_PAD = 0.10
 SIGNAL_PLOT = Box(GUTTER.right + 0.10, SAFE_X, H_HISTORY.bottom, H_HISTORY.top)
-SLOT_A = Box(SIGNAL_PLOT.left, SIGNAL_PLOT.cx, SIGNAL_PLOT.bottom, SIGNAL_PLOT.top)
-SLOT_B = Box(SIGNAL_PLOT.cx, SIGNAL_PLOT.right, SIGNAL_PLOT.bottom, SIGNAL_PLOT.top)
-LINES_CELLS = Box(SLOT_A.left, SLOT_A.right, PICTURE.bottom, PICTURE.top)
-STATUS = Box(SLOT_A.right + 0.40, SAFE_X, PICTURE.bottom, PICTURE.top)
+SLOT_A = Box(SIGNAL_PLOT.left + TRACE_PAD, SIGNAL_PLOT.cx, SIGNAL_PLOT.bottom, SIGNAL_PLOT.top)
+SLOT_B = Box(SIGNAL_PLOT.cx, SIGNAL_PLOT.right - TRACE_PAD, SIGNAL_PLOT.bottom, SIGNAL_PLOT.top)
+LINES_CELLS = Box(SIGNAL_PLOT.left, SLOT_A.right + TRACE_PAD, PICTURE.bottom, PICTURE.top)
+STATUS = Box(LINES_CELLS.right + 0.34, SAFE_X, PICTURE.bottom, PICTURE.top)
 
 CAPTION_BAND = Box(-SAFE_X, SAFE_X, -SAFE_Y, -3.06)
 

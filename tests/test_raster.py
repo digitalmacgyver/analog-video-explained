@@ -284,3 +284,26 @@ def test_line_loop_repeats_one_line_on_one_row():
     assert np.allclose(loop.level(probe), ref.level(1 + probe))     # identical to a normal picture line
     assert np.allclose(loop.beam_x(probe), ref.beam_x(1 + probe))
     assert loop.decay(1.0) < 0.2                                    # the stripe visibly fades each sweep
+
+
+# ------------------------------------------------- helpers the panels rely on
+
+def test_knots_give_an_accurate_polyline_of_the_beam_path(m):
+    t0, t1 = 0.37, 1.9 * m.period
+    probe = np.random.default_rng(3).uniform(t0, t1, 3000)
+    for knots, fn, tolerance in ((m.x_knots(t0, t1), m.beam_x, 0.002), (m.y_knots(t0, t1), m.beam_y, 0.02)):
+        assert knots[0] == t0 and knots[-1] == t1 and np.all(np.diff(knots) > 0)
+        assert np.max(np.abs(np.interp(probe, knots, fn(knots)) - fn(probe))) < tolerance
+    assert len(m.x_knots(2.2, 2.9)) == 2                      # a straight stretch needs only its two ends
+
+
+def test_latest_pass_changes_over_at_the_sync_edge(m):
+    span = m.row_spans()[1]
+    before = m.latest_pass(span.slot0 - 1e-6)[span.row]
+    after = m.latest_pass(span.slot0 + 1e-6)[span.row]
+    assert before.slot0 == pytest.approx(span.slot0 - m.period)   # still last frame's visit to this row
+    assert after.slot0 == pytest.approx(span.slot0)               # the new line has begun, before the beam is on
+    assert set(m.latest_pass(2.5 * m.period)) == set(range(m.rows))
+    in_window = m.paint_spans(m.period + 1.0, m.period + 3.0)
+    assert [round(s.slot0 - m.period) for s in in_window] == [1, 2]
+    assert m.vsync_spans(0.5, m.period) == [(0.0, 1.0), (m.field_len, m.field_len + 1.0)]

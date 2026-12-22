@@ -131,13 +131,17 @@ def test_panels_that_share_an_axis_share_its_extent():
     assert (layout.V_HISTORY.bottom, layout.V_HISTORY.top) == (layout.CRT.bottom, layout.CRT.top)
     assert (layout.V_GAUGE.bottom, layout.V_GAUGE.top) == (layout.CRT.bottom, layout.CRT.top)
     assert (layout.LINES_CELLS.bottom, layout.LINES_CELLS.top) == (layout.PICTURE.bottom, layout.PICTURE.top)
-    assert (layout.LINES_CELLS.left, layout.LINES_CELLS.right) == (layout.SLOT_A.left, layout.SLOT_A.right)
+    assert layout.LINES_CELLS.left == layout.SIGNAL_PLOT.left
+    margin = layout.SLOT_A.left - layout.SIGNAL_PLOT.left          # traces keep clear of the frame edges...
+    assert margin == pytest.approx(0.10)
+    assert layout.LINES_CELLS.right - layout.SLOT_A.right == pytest.approx(margin)   # ...by the same amount in the table
     assert (layout.SIGNAL_PLOT.bottom, layout.SIGNAL_PLOT.top) == (layout.H_HISTORY.bottom, layout.H_HISTORY.top)
 
 
 def test_signal_plot_is_two_equal_line_slots():
     a, b, plot = layout.SLOT_A, layout.SLOT_B, layout.SIGNAL_PLOT
-    assert a.left == plot.left and b.right == plot.right and a.right == b.left
+    assert a.left - plot.left == pytest.approx(plot.right - b.right) and a.right == b.left
+    assert a.right == pytest.approx(plot.cx)
     assert a.width == pytest.approx(b.width)
     assert layout.TIME_AXIS(1.0) - layout.TIME_AXIS(0.0) == pytest.approx(a.width)
     assert layout.TIME_AXIS(0.0) == a.left

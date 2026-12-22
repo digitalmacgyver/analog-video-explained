@@ -186,6 +186,22 @@ class ScanModel:
     def beam_on(self, tau):
         return _inside(self._span_t[:, 0], self._span_t[:, 1], self._wrap(tau))
 
+    @staticmethod
+    def _knots(times: np.ndarray, t0: float, t1: float) -> np.ndarray:
+        return np.unique(np.concatenate([[t0], times[(times > t0) & (times < t1)], [t1]]))
+
+    def x_knots(self, t0: float, t1: float, per_curve: int = 24) -> np.ndarray:
+        """Times through which a polyline of `beam_x` over [t0, t1] is accurate: dense in each flyback."""
+        edges = np.arange(np.floor(t0), np.floor(t1) + 1)
+        return self._knots((edges[:, None] + AS * np.linspace(0, 1, per_curve)[None, :]).ravel(), t0, t1)
+
+    def y_knots(self, t0: float, t1: float, per_curve: int = 24) -> np.ndarray:
+        """Times through which a polyline of `beam_y` over [t0, t1] is accurate: dense in each move."""
+        m = self._moves
+        repeats = np.arange(np.floor(t0 / self.period), np.floor(t1 / self.period) + 1) * self.period
+        ramps = m[:, 0, None] + (m[:, 1, None] - m[:, 0, None]) * np.linspace(0, 1, per_curve)[None, :]
+        return self._knots((repeats[:, None, None] + ramps[None, :, :]).ravel(), t0, t1)
+
     def luma(self, tau):
         """Brightness being painted, 0..1: the signal level between black and white, or 0 with the beam off."""
         painted = (self.level(tau) - ntsc.IRE_BLACK) / _PICTURE_IRE
@@ -206,10 +222,10 @@ class ScanModel:
         return out
 
     def latest_pass(self, tau: float) -> dict[int, PaintSpan]:
-        """For each row, its most recent paint span that has begun by tau, in absolute time."""
+        """For each row, the most recent visit whose line has begun (sync edge reached) by tau, in absolute time."""
         out = {}
         for s in self._spans:
-            n = np.floor((tau - s.t0) / self.period)
+            n = np.floor((tau - s.slot0) / self.period)
             out[s.row] = s.shifted(n * self.period)
         return out
 

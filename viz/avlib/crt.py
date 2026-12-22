@@ -1,0 +1,79 @@
+"""The screen: phosphor glow as one image, and a marker for the beam."""
+
+from __future__ import annotations
+
+import numpy as np
+from manim import Circle, ImageMobject, VGroup, config
+from manim.constants import RESAMPLING_ALGORITHMS
+
+from . import layout, style
+from .draw import Panel, frame, stroke
+
+GLASS = "#020304"           # the unlit screen
+BEZEL = "#4A586C"
+ROW_FLAT, ROW_EDGE = 0.37, 0.45   # a row glows fully to 0.37 of its pitch from centre, and is dark by 0.45
+
+
+def _rgb(colour: str) -> np.ndarray:
+    c = colour.lstrip("#")
+    return np.array([int(c[i:i + 2], 16) for i in (0, 2, 4)], dtype=float)
+
+
+class CRTScreen(Panel):
+    """Draws `model.phosphor` into the picture area and marks where the beam is.
+
+    The marker is a ring that is always visible, so the beam can be followed
+    even while it is switched off; a bright core and halo appear inside it
+    while the beam is on, scaled by the brightness being painted.
+    """
+
+    name = "crt"
+
+    def __init__(self, model, x_map, y_map, t_start: float = 0.0):
+        super().__init__()
+        self.model, self.x_map, self.y_map, self.t_start = model, x_map, y_map, t_start
+        self.beam_lit = False
+        pic = layout.PICTURE
+
+        self.glass = self._add_frame("glass", frame(layout.CRT, radius=0.2, fill=GLASS, edge=BEZEL, px=3.0))
+
+        ppu = config.pixel_height / config.frame_height
+        self._w, self._h = int(round(pic.width * ppu)), int(round(pic.height * ppu))
+        across = (np.arange(self._h) + 0.5) / self._h * model.rows          # pixel rows, in screen-row units
+        self._row_of = np.clip(np.floor(across).astype(int), 0, model.rows - 1)
+        fall = np.clip((ROW_EDGE - np.abs(across - self._row_of - 0.5)) / (ROW_EDGE - ROW_FLAT), 0.0, 1.0)
+        self._band = (fall * fall * (3 - 2 * fall))[:, None]                # smooth step at each edge
+        self._glass, self._glow = _rgb(GLASS), _rgb(style.PHOSPHOR)
+        # A full-frame exposure averages the decay; this gain brings it back to full brightness.
+        self._steady_gain = model.period / (model.persistence * (1 - float(model.decay(model.period))))
+
+        self.image = ImageMobject(np.zeros((self._h, self._w, 4), dtype=np.uint8))
+        self.image.set_resampling_algorithm(RESAMPLING_ALGORITHMS["linear"])
+        self.image.stretch_to_fit_width(pic.width).stretch_to_fit_height(pic.height).move_to([pic.cx, pic.cy, 0])
+
+        self._halo = [Circle(radius=r, stroke_width=0, fill_color=style.PHOSPHOR, fill_opacity=0) for r in (0.17, 0.11)]
+        self._core = Circle(radius=0.055, stroke_width=0, fill_color="#FFFFFF", fill_opacity=0)
+        self._ring = Circle(radius=0.085, stroke_color=style.MUTED, stroke_width=stroke(2.0), fill_opacity=0)
+        self.spot = VGroup(*self._halo, self._core, self._ring)
+        self.dynamic.add(self.image, self.spot)
+
+    def refresh(self, tau: float, exposure: float = 0.0) -> None:
+        model, alpha = self.model, self.alpha.get_value()
+        samples = int(np.clip(np.ceil(24 * exposure), 1, 64))
+        glow = model.phosphor(tau, self._w, t_start=self.t_start, exposure=exposure, samples=samples)
+        gain = 1 + (self._steady_gain - 1) * min(1.0, exposure / model.period)
+        lit = np.clip(glow * gain, 0.0, 1.0)[self._row_of, :] * self._band
+        pixels = np.empty((self._h, self._w, 4), dtype=np.uint8)
+        pixels[..., :3] = np.clip(self._glass + (self._glow - self._glass) * lit[..., None], 0, 255)
+        pixels[..., 3] = int(round(255 * alpha))
+        self.image.pixel_array = pixels
+
+        self.spot.move_to([self.x_map(float(model.beam_x(tau))), self.y_map(float(model.beam_y(tau))), 0.0])
+        self.beam_lit = bool(model.beam_on(tau))
+        followable = exposure <= 0.25                                   # too fast to follow: hide the marker
+        power = (0.25 + 0.75 * float(model.luma(tau))) if self.beam_lit and followable else 0.0
+        self._halo[0].set_fill(opacity=0.10 * power * alpha)
+        self._halo[1].set_fill(opacity=0.28 * power * alpha)
+        self._core.set_fill(opacity=power * alpha)
+        self._ring.set_stroke(color=style.PHOSPHOR if self.beam_lit else style.MUTED,
+                              opacity=(0.9 if self.beam_lit else 0.75) * alpha * followable)
