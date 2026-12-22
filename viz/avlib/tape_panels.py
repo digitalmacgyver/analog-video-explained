@@ -313,7 +313,8 @@ class OffTapeTrace(ScopeTrace):
     three traces at once cannot be told apart. `beat` adds a mark at each
     whole line period, where each line ought
     to begin; a mark brightens as the write-head passes it. `legend_y` puts
-    a key to these under the plot.
+    a key to these under the plot; `legend` is the traces it names, as
+    [(color, words)], when that is not just this plot's own.
     """
 
     NOISE_STEP = 0.03           # line periods between the points of the noise
@@ -321,14 +322,17 @@ class OffTapeTrace(ScopeTrace):
     def __init__(self, box: Box, signal, time_axis: AxisMap, ire_axis: AxisMap, window: float, t_start: float = 0.0,
                  dividers: bool = True, label_x: float | None = None, ghost=None, beat: bool = False,
                  legend_y: float | None = None, heading: str | None = "Signal off the tape",
-                 heading_y: float = layout.HEADING_Y):
+                 heading_y: float = layout.HEADING_Y, color: str = style.SIGNAL, legend=None, name: str | None = None):
+        if name:
+            self.name = name                               # a stage with two plots must tell them apart
         super().__init__(box, signal, time_axis, ire_axis, window=window, t_start=t_start, dividers=dividers,
-                         label_x=label_x)
+                         label_x=label_x, color=color)
+        self.legend = [(color, "off the tape")] if legend is None else list(legend)
         if heading:
             self._add_text("heading0", style.put(style.label(heading, size=style.SIZE_HEADING), box.left, heading_y))
         self.reference = ghost
         self.noise_cover, self.old_noise_cover = path(style.SURFACE, 0, fill=1.0), path(style.SURFACE, 0, fill=1.0)
-        self.noise, self.old_noise = path(style.SIGNAL, 1.6), path(style.SIGNAL, 1.6)
+        self.noise, self.old_noise = path(color, 1.6), path(color, 1.6)
         self.dynamic.remove(self.head, self.dot)
         self.dynamic.add(self.old_noise_cover, self.old_noise, self.noise_cover, self.noise, self.head, self.dot)
         self.ghost = self.beat_marks = None
@@ -358,8 +362,9 @@ class OffTapeTrace(ScopeTrace):
         if self.ghost is not None:
             sample = path(style.TEXT, 2.0, opacity=0.4)
             entries.append((set_polyline(sample, [-0.2, 0.2], [0.0, 0.0]) or sample, "on time"))
-        sample = path(style.SIGNAL, 3.0)
-        entries.append((set_polyline(sample, [-0.2, 0.2], [0.0, 0.0]) or sample, "off the tape"))
+        for color, words in self.legend:
+            sample = path(color, 3.0)
+            entries.append((set_polyline(sample, [-0.2, 0.2], [0.0, 0.0]) or sample, words))
         for i, (mark, text) in enumerate(entries):
             mark.move_to([x + 0.2, y + 0.1, 0])
             word = style.put(style.label(text, size=style.MIN_FONT, color=style.MUTED), x + 0.52, y)

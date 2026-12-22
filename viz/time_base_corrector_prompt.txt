@@ -1,0 +1,58 @@
+PROMPT FOR CHAPTER 3: THE TIME BASE CORRECTOR
+=============================================
+
+This file records what was asked for. The design that answers it is
+viz/time_base_corrector_project_plan.md.
+
+1. From the author, 2026-12-22 (verbatim; the whole message, which also asks
+   for the appendix videos, is in viz/series_prompt_2026-12-22.txt)
+-------------------------------------------------------------------------
+
+"Once the helical scan cahpter is done, begin the next chapter, chapter 3,
+time base correction basics that covers the basics of a time base corrector."
+
+2. From the original brief (INITIAL_VIZ_PROMPT.txt), still governing
+--------------------------------------------------------------------
+
+The audience has no signal theory, communications or electronics background.
+Explain the big ideas visually, at the level of a public-television programme
+on how a dam makes electricity.
+
+"Note 2": the time base corrector is to be treated as a magic black box that
+buffers the signal and sends it out again with regular timing. How the box is
+built belongs in the appendix videos, not here.
+
+"Note 1": frequency modulation, the color-under system and the like are left
+out of the main chapters.
+
+3. From the author, 2026-12-21, on how these videos should move
+----------------------------------------------------------------
+
+Animations keep going whenever they are on screen. The pace of presentation
+is set by --pace (default 1.5) and the speed of the model by --hz (default
+half a line a second), so that a viewer can see a line and anticipate what
+happens next. Faults are slowed down and exaggerated until they can be seen.
+
+4. Where chapter 2 left the viewer
+-----------------------------------
+
+Its last two captions: "The cure is a time base corrector: it sends each line
+out again on a steady beat." and "How it does that is part 3."
+
+The viewer has seen: a television that sweeps to a steady beat of its own;
+lines off a tape arriving early and late; a white post painted bent because
+of it; a chart of each line's arrival time; and the words "time base error".
+
+5. What this chapter has to leave the viewer with
+--------------------------------------------------
+
+- No machine can hurry a late line, but any line can be made to wait. So the
+  corrector delays every line, late ones a little less and early ones a little
+  more, and they all leave on the beat.
+- Inside the box is a store. Lines are written into it whenever they arrive
+  and read out of it on a steady beat.
+- The store has a size. An error bigger than the store can absorb gets
+  through; a bigger store rides out a bigger error. (This is the door to the
+  appendix on kinds of corrector.)
+- It corrects when things happen, not what is there: it cannot bring back
+  signal the tape has lost.

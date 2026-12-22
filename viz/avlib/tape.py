@@ -28,13 +28,13 @@ class Rate:
     """A speed that changes only in straight ramps, and its exact running total.
 
     Before the first change and after the last the speed is constant. The
-    total is measured from time 0.
+    total is measured from time 0, where it stands at `start`.
     """
 
-    def __init__(self, value: float = 1.0):
+    def __init__(self, value: float = 1.0, start: float = 0.0):
         self._t = np.array([0.0])
         self._r = np.array([float(value)])
-        self._sum = np.array([0.0])          # total at each breakpoint
+        self._sum = np.array([float(start)])     # total at each breakpoint
 
     @property
     def end(self) -> float:
@@ -57,7 +57,7 @@ class Rate:
         return np.interp(t, self._t, self._r)
 
     def total(self, t):
-        """The area under the speed from time 0 to t."""
+        """The total at time t: `start`, and the area under the speed from time 0 to t."""
         t = np.asarray(t, dtype=float)
         i = np.clip(np.searchsorted(self._t, t, side="right") - 1, 0, len(self._t) - 1)
         since = t - self._t[i]
@@ -79,6 +79,20 @@ class Rate:
         return self._t[i] + np.where(ramping, curved, need / r0)
 
 
+def _crossings(value, t0: float, t1: float, step: float = 1 / 64) -> np.ndarray:
+    """Times in (t0, t1) at which `value(t)` changes sign, found on a fine grid and then closed in on."""
+    grid = np.linspace(t0, t1, max(2, int(np.ceil((t1 - t0) / step)) + 1))
+    sign = value(grid) > 0
+    out = []
+    for i in np.flatnonzero(sign[1:] != sign[:-1]):
+        lo, hi = grid[i], grid[i + 1]
+        for _ in range(40):
+            mid = (lo + hi) / 2
+            lo, hi = (mid, hi) if (value(mid) > 0) == sign[i] else (lo, mid)
+        out.append((lo + hi) / 2)
+    return np.array(out)
+
+
 def _ease(x):
     """A smooth step from 0 at x <= 0 to 1 at x >= 1."""
     x = np.clip(x, 0.0, 1.0)
@@ -91,20 +105,28 @@ class Deck:
     `field_len` is the number of lines one stripe holds. `drum` and `tape`
     are speeds, 1.0 when all is well: the drum then makes one head pass, and
     the tape creeps one stripe's width, every `field_len` line periods.
+
+    `lead` is how far ahead of the clock the whole machine runs, in line
+    periods: with a lead of 1 it reads recorded moment `tau + 1` at time
+    `tau`. A machine feeding a time base corrector is run like this, so that
+    the corrector has lines in hand (`avlib/tbc.py`).
     """
 
     GOOD, GONE = 0.25, 0.45      # distance off the stripe (in stripes) up to which the signal is whole, and by which it is all noise
 
-    def __init__(self, field_len: float):
+    def __init__(self, field_len: float, lead: float = 0.0):
         if not field_len > 0:
             raise ValueError(f"field_len must be greater than zero (got {field_len!r})")
         self.field_len = float(field_len)
-        self.drum = Rate(1.0)
-        self.tape = Rate(1.0)
+        self.lead = float(lead)
+        self.drum = Rate(1.0, start=self.lead)
+        self.tape = Rate(1.0, start=self.lead)
         self._stretches: list[tuple[float, float, float]] = []      # recorded lines s0..s1 are `factor` times as long
         self._knots_s = np.zeros(0)          # where the tape's stretch changes, in recorded time...
         self._knots_l = np.zeros(0)          # ...and the same places as lengths along the tape
         self._wobbles: list[tuple[float, float, np.ndarray]] = []
+        self._slips: list[tuple[float, float, float]] = []          # (start, lines late at the worst, line periods it lasts)
+        self._calm: tuple[float, float] | None = None               # (when the wobbles begin to die away, over how long)
 
     # ------------------------------------------------------------- motion
 
@@ -194,6 +216,24 @@ class Deck:
         """
         self._wobbles.append((float(start), float(ramp), np.array(parts, dtype=float).reshape(-1, 3)))
 
+    def calm(self, at: float, ramp: float = 1.0) -> None:
+        """From `at` the wobbles die away, and are gone `ramp` line periods later: the signal as a corrector sends it on."""
+        self._calm = (float(at), float(ramp))
+
+    def fall_behind(self, start: float, late: float, over: float) -> float:
+        """One slow slip: from `start` the head falls up to `late` lines behind and catches up again, all within `over` line periods.
+
+        Returns the time at which it is over. Unlike `slow_drum` it leaves
+        the tape exactly where it would have been, as a machine does when its
+        own control pulls it back.
+        """
+        if not (late > 0 and over > 0):
+            raise ValueError(f"late and over must be greater than zero (got {late!r} and {over!r})")
+        if late * np.pi / over >= 1.0:
+            raise ValueError(f"falling {late:g} lines behind within {over:g} line periods would run the head backward")
+        self._slips.append((float(start), float(late), float(over)))
+        return float(start + over)
+
     def _wobble(self, tau):
         tau = np.asarray(tau, dtype=float)
         out = np.zeros(tau.shape)
@@ -201,6 +241,11 @@ class Deck:
             since = tau - start
             wave = sum(a * np.sin(2 * np.pi * since / p + ph) for a, p, ph in parts)
             out = out + _ease(since / ramp) * wave
+        if self._calm is not None:
+            at, ramp = self._calm
+            out = out * (1.0 - _ease((tau - at) / ramp))
+        for start, late, over in self._slips:
+            out = out + late / 2 * (1.0 - np.cos(2 * np.pi * np.clip((tau - start) / over, 0.0, 1.0)))
         return out
 
     # ------------------------------------------------------------ reading
@@ -240,6 +285,31 @@ class Deck:
             below = self._steady(mid) < target
             lo, hi = np.where(below, mid, lo), np.where(below, hi, mid)
         return (lo + hi) / 2
+
+    # -------------------------------------------------------- for drawing
+
+    def stretches(self, t0: float, t1: float) -> list:
+        """[t0, t1] cut wherever the head moves from one stripe to the next.
+
+        Each piece is (start, end, the recorded moment at its start, at its
+        end, a function from recorded moments to the times they are read):
+        within a piece the signal is unbroken.
+        """
+        cuts = _crossings(lambda t: np.sin(np.pi * (self._ahead(t) - 0.5)), t0, t1)       # zero at each half stripe
+        edges = [float(t0), *(float(c) for c in cuts), float(t1)]
+        out = []
+        for a, b in zip(edges[:-1], edges[1:]):
+            if b > a:
+                slip = float(self.slip((a + b) / 2))
+                s_a, s_b = (float(self.recorded(self._steady(t) + self.field_len * slip)) for t in (a, b))
+                out.append((a, b, s_a, s_b, lambda sigma, slip=slip: self.time_of(sigma, slip=slip)))
+        return out
+
+    def noise_spans(self, t0: float, t1: float) -> list[tuple[float, float]]:
+        """Intervals within [t0, t1] during which the head is far enough off its stripe to lose signal."""
+        off = lambda t: np.abs(self.off_track(t)) - self.GOOD       # noqa: E731
+        edges = [t0, *_crossings(off, t0, t1), t1]
+        return [(float(a), float(b)) for a, b in zip(edges[:-1], edges[1:]) if b > a and off((a + b) / 2) > 0]
 
     # ------------------------------------------------------ demonstrations
 
@@ -309,6 +379,8 @@ class OffTape:
 
     It answers the questions the signal plot asks of a model (`level`,
     `waveform_vertices`, `burst_spans`), so a plot can show it directly.
+    `deck` is a `Deck`, or anything else that says which recorded moment is
+    coming out when (`avlib.tbc.Store`: the same signal after a corrector).
     """
 
     def __init__(self, recording, deck: Deck):
@@ -331,31 +403,10 @@ class OffTape:
 
     # -- for drawing
 
-    def _crossings(self, value, t0: float, t1: float, step: float = 1 / 64) -> np.ndarray:
-        """Times in (t0, t1) at which `value(t)` changes sign, found on a fine grid and then closed in on."""
-        grid = np.linspace(t0, t1, max(2, int(np.ceil((t1 - t0) / step)) + 1))
-        sign = value(grid) > 0
-        out = []
-        for i in np.flatnonzero(sign[1:] != sign[:-1]):
-            lo, hi = grid[i], grid[i + 1]
-            for _ in range(40):
-                mid = (lo + hi) / 2
-                lo, hi = (mid, hi) if (value(mid) > 0) == sign[i] else (lo, mid)
-            out.append((lo + hi) / 2)
-        return np.array(out)
-
-    def _stretches_of_tape(self, t0: float, t1: float) -> list[tuple[float, float, float]]:
-        """[(start, end, slip)]: [t0, t1] cut wherever the head moves from one stripe to the next."""
-        deck = self.deck
-        cuts = self._crossings(lambda t: np.sin(np.pi * (deck._ahead(t) - 0.5)), t0, t1)    # zero at each half stripe
-        edges = [t0, *cuts, t1]
-        return [(a, b, float(deck.slip((a + b) / 2))) for a, b in zip(edges[:-1], edges[1:]) if b > a]
-
     def waveform_vertices(self, t0: float, t1: float, step: float = 0.05):
         """Polyline of `level` over [t0, t1]: (times, values), with doubled times at steps."""
-        deck, times, values = self.deck, [], []
-        for a, b, slip in self._stretches_of_tape(t0, t1):
-            s_a, s_b = (float(deck.recorded(deck._steady(t) + deck.field_len * slip)) for t in (a, b))
+        times, values = [], []
+        for a, b, s_a, s_b, to_time in self.deck.stretches(t0, t1):
             sigma, v = self.recording.waveform_vertices(s_a, s_b)
             if sigma.size == 0:
                 continue
@@ -368,7 +419,7 @@ class OffTape:
                 fine_v.append(v[i - 1] + (v[i] - v[i - 1]) * (part - sigma[i - 1]) / max(sigma[i] - sigma[i - 1], 1e-300)
                               if sigma[i] > sigma[i - 1] else np.full(part.shape, v[i]))
             sigma, v = np.concatenate(fine_s), np.concatenate(fine_v)
-            t = np.clip(deck.time_of(sigma, slip=slip), a, b)
+            t = np.clip(to_time(sigma), a, b)
             t[0], t[-1] = a, b
             times.append(t)
             values.append(v)
@@ -378,19 +429,15 @@ class OffTape:
 
     def burst_spans(self, t0: float, t1: float) -> list[tuple[float, float]]:
         """Whole colorburst intervals, in playback time, that overlap [t0, t1]."""
-        deck, out = self.deck, []
-        for a, b, slip in self._stretches_of_tape(t0, t1):
-            s_a, s_b = (float(deck.recorded(deck._steady(t) + deck.field_len * slip)) for t in (a, b))
+        out = []
+        for a, b, s_a, s_b, to_time in self.deck.stretches(t0, t1):
             for s0, s1 in self.recording.burst_spans(s_a, s_b):
-                out.append((max(a, float(deck.time_of(s0, slip=slip))), min(b, float(deck.time_of(s1, slip=slip)))))
+                out.append((max(a, float(to_time(s0))), min(b, float(to_time(s1)))))
         return [(a, b) for a, b in out if b > a]
 
     def noise_spans(self, t0: float, t1: float) -> list[tuple[float, float]]:
-        """Intervals within [t0, t1] during which the head is far enough off its stripe to lose signal."""
-        deck = self.deck
-        off = lambda t: np.abs(deck.off_track(t)) - deck.GOOD       # noqa: E731
-        edges = [t0, *self._crossings(off, t0, t1), t1]
-        return [(float(a), float(b)) for a, b in zip(edges[:-1], edges[1:]) if b > a and off((a + b) / 2) > 0]
+        """Intervals within [t0, t1] during which the signal is lost to noise."""
+        return self.deck.noise_spans(t0, t1)
 
 
 class SteadyTV(OffTape):

@@ -40,13 +40,14 @@ class CRTScreen(Panel):
 
     name = "crt"
 
-    def __init__(self, model, x_map, y_map, t_start: float = 0.0):
+    def __init__(self, model, x_map, y_map, t_start: float = 0.0, glass: layout.Box = layout.CRT,
+                 picture: layout.Box = layout.PICTURE):
         super().__init__()
         self.model, self.x_map, self.y_map, self.t_start = model, x_map, y_map, t_start
         self.beam_lit = False
-        pic = layout.PICTURE
+        pic = picture                 # `x_map` and `y_map` must be the maps of this picture area
 
-        self.glass = self._add_frame("glass", frame(layout.CRT, radius=0.2, fill=GLASS, edge=BEZEL, px=3.0))
+        self.glass = self._add_frame("glass", frame(glass, radius=0.2, fill=GLASS, edge=BEZEL, px=3.0))
 
         ppu = config.pixel_height / config.frame_height
         self._w, self._h = int(round(pic.width * ppu)), int(round(pic.height * ppu))

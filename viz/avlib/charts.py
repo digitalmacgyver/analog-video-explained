@@ -139,8 +139,9 @@ class ScopeTrace(Panel):
     GAP = 0.08                # blank stretch kept ahead of the head, in line periods
 
     def __init__(self, box: Box, model, time_axis: AxisMap, ire_axis: AxisMap, window: float = 2,
-                 t_start: float = 0.0, dividers: bool = True, label_x: float | None = None):
+                 t_start: float = 0.0, dividers: bool = True, label_x: float | None = None, color: str = style.SIGNAL):
         super().__init__()
+        self.color = color
         label_x = layout.GUTTER.right - 0.04 if label_x is None else label_x     # right-hand edge of the scale's figures
         self.box, self.model, self.time_axis, self.ire_axis = box, model, time_axis, ire_axis
         self.window, self.t_start = window, t_start
@@ -157,12 +158,12 @@ class ScopeTrace(Panel):
             tag.shift([0, -tag.height / 2, 0])               # centre the figures on their guide line
             self.guides[ire] = self._add_text(f"ire{text}", tag)
 
-        self.old_bursts = path(style.SIGNAL, 0, fill=0.2)
-        self.old_trace = path(style.SIGNAL, 2.4)
-        self.bursts = path(style.SIGNAL, 0, fill=0.55)
-        self.trace = path(style.SIGNAL, 3.0)
+        self.old_bursts = path(color, 0, fill=0.2)
+        self.old_trace = path(color, 2.4)
+        self.bursts = path(color, 0, fill=0.55)
+        self.trace = path(color, 3.0)
         self.head = path(style.TEXT, 1.5)
-        self.dot = _dot(style.SIGNAL, radius=0.075)
+        self.dot = _dot(color, radius=0.075)
         self.dynamic.add(self.old_bursts, self.old_trace, self.bursts, self.trace, self.head, self.dot)
         self.look = None              # a "look here" frame round one stretch of the signal: see look_at
         self._look_span = self._look_every = None

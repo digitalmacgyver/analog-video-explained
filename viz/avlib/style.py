@@ -22,6 +22,7 @@ VDEF = "#FF7B72"        # vertical sweep
 FIELD1 = "#9BE564"      # first field
 FIELD2 = "#B794F6"      # second field
 PHOSPHOR = "#EAF4FF"    # the glow on the screen
+STEADY = "#66FFBF"      # the signal a time base corrector sends on
 
 # ---- type --------------------------------------------------------------------
 FONT = "Noto Sans"

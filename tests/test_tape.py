@@ -331,3 +331,68 @@ def test_head_speed_is_the_drum_s_speed_and_quivers_with_the_small_errors():
     assert float(np.mean(speed)) == pytest.approx(1.0, abs=1e-3)       # ...and the drum's speed on average
     h = 1e-4                                                           # it is how fast the head moves along the recording
     assert speed == pytest.approx((deck.travel(t + h) - deck.travel(t - h)) / (2 * h), abs=1e-3)
+
+
+# ------------------------------------------- for the corrector of part 3
+
+def test_a_rate_can_start_with_a_total_already_run_up():
+    rate = Rate(1.0, start=2.5)
+    assert rate.total(0.0) == 2.5 and rate.total(4.0) == 6.5 and rate.total(-1.0) == 1.5
+    rate.ramp(4.0, 6.0, 0.5)
+    t = np.array([-3.0, 0.0, 3.0, 5.0, 9.0])
+    assert np.allclose(rate.when(rate.total(t)), t)
+
+
+def test_a_deck_can_run_ahead_of_the_clock_as_a_whole():
+    deck = Deck(F, lead=1.5)
+    t = np.linspace(-2.0, 20.0, 221)
+    assert deck.lead == 1.5 and Deck(F).lead == 0.0
+    assert np.allclose(deck.tape_time(t), t + 1.5) and np.allclose(deck.lag(t), -1.5)
+    assert np.allclose(deck.time_of(t), t - 1.5)
+    assert np.allclose(deck.off_track(t), 0.0)                              # still on its stripes...
+    assert np.allclose(deck.sweep(t), np.mod((t + 1.5) / F, 1.0))           # ...and the drum is where the reading says it is
+
+
+def test_fall_behind_is_one_slow_slip_that_recovers_by_itself():
+    deck = Deck(F)
+    over = deck.fall_behind(10.0, late=0.8, over=12.0)
+    assert over == 22.0
+    t = np.linspace(0.0, 30.0, 3001)
+    lag = deck.lag(t)
+    assert np.allclose(lag[t <= 10.0], 0.0) and np.allclose(lag[t >= 22.0], 0.0, atol=1e-12)
+    assert lag.max() == pytest.approx(0.8, abs=1e-5) and t[np.argmax(lag)] == pytest.approx(16.0, abs=0.02)
+    assert np.all(lag >= -1e-12)
+    assert np.all(np.diff(deck.tape_time(t)) > 0)                           # the head never runs backward
+    assert float(deck.head_speed(13.0)) < 0.9 and float(deck.head_speed(19.0)) > 1.1
+    with pytest.raises(ValueError, match="backward"):
+        deck.fall_behind(40.0, late=2.0, over=5.0)
+
+
+def test_calm_takes_the_wobble_away():
+    deck = Deck(F)
+    deck.wobble(-50.0, [(0.1, 4.5, 0.3)], ramp=1.0)
+    deck.calm(20.0, ramp=1.0)
+    t = np.linspace(10.0, 19.9, 100)
+    assert np.abs(deck.lag(t)).max() > 0.09                                 # as before, up to that moment
+    after = np.linspace(21.0, 40.0, 200)
+    assert np.allclose(deck.lag(after), 0.0, atol=1e-12)                    # and steady from a line later
+    through = np.linspace(19.0, 22.0, 601)
+    assert np.all(np.diff(deck.tape_time(through)) > 0)
+
+
+def test_a_deck_hands_a_plot_its_unbroken_stretches_of_signal():
+    deck = Deck(F)
+    deck.fast_tape(9.0, 2.0, stripes=2)
+    parts = deck.stretches(6.0, 20.0)
+    assert len(parts) == 3                                                  # on its stripe, a stripe ahead, two ahead
+    assert parts[0][0] == 6.0 and parts[-1][1] == 20.0
+    for (a, b, s_a, s_b, to_time), nxt in zip(parts, parts[1:] + [None]):
+        assert b > a and s_b > s_a
+        mid = (a + b) / 2
+        assert s_a < float(deck.tape_time(mid)) < s_b
+        assert float(to_time(np.array([float(deck.tape_time(mid))]))[0]) == pytest.approx(mid, abs=1e-7)
+        if nxt is not None:
+            assert nxt[0] == b and nxt[2] == pytest.approx(s_b + F, abs=1e-6)        # the next stripe is a field further on
+    assert Deck(F).noise_spans(0.0, 9.0) == []
+    spans = deck.noise_spans(6.0, 20.0)
+    assert len(spans) == 2 and all(float(deck.quality((a + b) / 2)) < 1.0 for a, b in spans)
