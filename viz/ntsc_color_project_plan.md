@@ -181,7 +181,7 @@ blogs/ntsc_color/            article.md, build_script.py, script.md, media -> th
 
 ## As built
 
-Built 2026-12-22 on branch `worktree-agent-aa5e85469cde60cc5`. The video is 4:59.2 at the default settings: the opening and five acts, 31 captions, one card.
+Built 2026-12-22 on branch `worktree-agent-aa5e85469cde60cc5`. The video is 4:59.4 at the default settings (17,964 frames at 60 a second): the opening and five acts, 31 captions, one card.
 
 What changed from the plan above, and why:
 
