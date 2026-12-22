@@ -43,9 +43,26 @@ def phase_of_x(x):
     return AS + x * (AE - AS)
 
 
-def _ramp_ire(phase):
-    """The test picture: a ramp from black at the left edge to white at the right."""
-    return ntsc.IRE_BLACK + _PICTURE_IRE * x_of_phase(phase)
+# A picture is the same on every line: pieces (x0, x1, ire0, ire1) across the width, x from 0 to 1.
+RAMP = ((0.0, 1.0, ntsc.IRE_BLACK, ntsc.IRE_WHITE),)        # chapter 1's test picture: black at the left to white at the right
+POST = ((0.0, 0.42, 35.0, 35.0), (0.42, 0.58, ntsc.IRE_WHITE, ntsc.IRE_WHITE), (0.58, 1.0, 35.0, 35.0))   # a white post on gray
+
+
+def picture_pieces(picture, a: float, b: float) -> list[tuple]:
+    """The part of a picture the beam paints between line phases `a` and `b`: [(phase0, phase1, ire0, ire1), ...]."""
+    picture = [tuple(float(v) for v in piece) for piece in picture]
+    whole = (picture and picture[0][0] == 0.0 and picture[-1][1] == 1.0 and all(p[1] > p[0] for p in picture)
+             and all(p[1] == q[0] for p, q in zip(picture, picture[1:])))
+    if not whole:
+        raise ValueError("a picture's pieces must run from 0 to 1 without gaps")
+    out = []
+    for x0, x1, v0, v1 in picture:
+        # The picture's own two ends are the ends asked for, exactly; edges inside it fall where the beam reaches them.
+        p0 = a if x0 == 0.0 else max(phase_of_x(x0), a)
+        p1 = b if x1 == 1.0 else min(phase_of_x(x1), b)
+        if p1 > p0:
+            out.append((p0, p1, *(v0 + (v1 - v0) * ((x_of_phase(p) - x0) / (x1 - x0)) for p in (p0, p1))))
+    return out
 
 
 @dataclass(frozen=True)
@@ -251,7 +268,7 @@ class ScanModel:
             self._paint_cache[width] = (when, bright, hit)
         return self._paint_cache[width]
 
-    def phosphor(self, tau: float, width: int, t_start: float = 0.0, exposure: float = 0.0):
+    def phosphor(self, tau: float, width: int, t_start: float = 0.0, exposure: float = 0.0, painted=None):
         """Glow left on the screen at tau: an array (rows, width) of brightness 0..1.
 
         Only paint laid down at or after `t_start` counts, so the screen starts
@@ -259,10 +276,16 @@ class ScanModel:
         preceding `exposure` line periods, which is what a camera with that
         shutter time records. An exposure longer than one repeat is treated
         as one whole repeat: the steady picture.
+
+        `painted(times)` says how bright the beam was at each moment it
+        passed. Left out, it is this model's own signal, the same on every
+        repeat. A television fed from somewhere else passes its own.
         """
         when, bright, hit = self._paint_table(width)
         last = when + self.period * np.floor((tau - when) / self.period)
         age = tau - last
+        if painted is not None:
+            bright = painted(last)
         if exposure <= 0:
             return np.where(hit & (last >= t_start), bright * self.decay(age), 0.0)
         shutter = min(float(exposure), self.period)
@@ -271,7 +294,9 @@ class ScanModel:
         # ...and the pass before it for the part that came before.
         earlier = np.where((age < shutter) & (last - self.period >= t_start),
                            self.decay(self.period + age - shutter) - self.decay(self.period), 0.0)
-        return np.where(hit, bright * self.persistence * (latest + earlier) / shutter, 0.0)
+        if painted is None:
+            return np.where(hit, bright * self.persistence * (latest + earlier) / shutter, 0.0)
+        return np.where(hit, self.persistence * (bright * latest + painted(last - self.period) * earlier) / shutter, 0.0)
 
 
 class MiniRaster(ScanModel):
@@ -283,10 +308,11 @@ class MiniRaster(ScanModel):
     `viz/crt_illustration_project_plan.md`.
     """
 
-    def __init__(self, lines: int = 9):
+    def __init__(self, lines: int = 9, picture=RAMP):
         if not isinstance(lines, (int, np.integer)) or lines < 5 or lines % 2 == 0:
             raise ValueError(f"lines must be an odd whole number, 5 or more (got {lines!r})")
         self.lines = n = int(lines)
+        self.picture = picture
         self.field_len = n / 2
         half = n // 2                       # the line field 1 ends in; field 2's sync starts at its middle
         sync, blank = ntsc.IRE_SYNC, ntsc.IRE_BLANK
@@ -297,8 +323,8 @@ class MiniRaster(ScanModel):
         def flat(a, b, v):
             pieces.append((a, b, v, v))
 
-        def ramp(k, a, b):
-            pieces.append((k + a, k + b, _ramp_ire(a), _ramp_ire(b)))
+        def ramp(k, a, b):                  # the picture, between two phases of line k
+            pieces.extend((k + p0, k + p1, v0, v1) for p0, p1, v0, v1 in picture_pieces(picture, a, b))
 
         def line_start(k):                  # sync pulse, then the back porch with its burst
             flat(k, k + ntsc.SYNC_END, sync)
@@ -361,8 +387,8 @@ class FieldLoop(ScanModel):
     that the next repeat begins on a sync edge and lands on the same rows.
     """
 
-    def __init__(self, lines: int = 9):
-        full = MiniRaster(lines)
+    def __init__(self, lines: int = 9, picture=RAMP):
+        full = MiniRaster(lines, picture)
         self.lines, self.field_len = full.lines, full.field_len
         end = full.field_len                               # where field 1 ends, in the middle of a line
         period = float(np.ceil(end))
@@ -385,14 +411,14 @@ class LineLoop(ScanModel):
     the same either way.
     """
 
-    def __init__(self, rows: int = 8, row: int = 3, sync: bool = True, burst: bool = True):
+    def __init__(self, rows: int = 8, row: int = 3, sync: bool = True, burst: bool = True, picture=RAMP):
         if not 0 <= row < rows:
             raise ValueError(f"row must be between 0 and {rows - 1} (got {row!r})")
         self.row = row
         pieces = [
             (0.0, ntsc.SYNC_END, ntsc.IRE_SYNC if sync else ntsc.IRE_BLANK, ntsc.IRE_SYNC if sync else ntsc.IRE_BLANK),
             (ntsc.SYNC_END, AS, ntsc.IRE_BLANK, ntsc.IRE_BLANK),
-            (AS, AE, _ramp_ire(AS), _ramp_ire(AE)),
+            *picture_pieces(picture, AS, AE),
             (AE, 1.0, ntsc.IRE_BLANK, ntsc.IRE_BLANK),
         ]
         super().__init__(

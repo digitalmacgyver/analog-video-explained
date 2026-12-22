@@ -1,0 +1,430 @@
+"""The tape machine as a model: a spinning drum, a creeping tape, and what comes off it.
+
+Like the raster model, everything here is a pure function of one clock,
+`tau`, the playback time in line periods. Recorded time, the moment of the
+programme that a point of the tape holds, is called `sigma`. When nothing is
+wrong the head reads recorded moment `tau` at time `tau`. Faults are
+described as data (speed ramps, stretched lengths, a wobble), are added in
+time order so the past never changes, and every panel reads the same
+description, so the head on the tape, the signal in the plot and the row on
+the screen cannot drift apart.
+
+The machine is the two-head, half-wrap, one-field-per-stripe kind (Ampex,
+"Videotape Recording", 1986, pp.99-100): each head pass reads one stripe, one
+stripe holds one field, and the heads take turns.
+"""
+
+from __future__ import annotations
+
+import numpy as np
+
+from . import ntsc
+
+_PICTURE_IRE = ntsc.IRE_WHITE - ntsc.IRE_BLACK
+
+
+class Rate:
+    """A speed that changes only in straight ramps, and its exact running total.
+
+    Before the first change and after the last the speed is constant. The
+    total is measured from time 0.
+    """
+
+    def __init__(self, value: float = 1.0):
+        self._t = np.array([0.0])
+        self._r = np.array([float(value)])
+        self._sum = np.array([0.0])          # total at each breakpoint
+
+    @property
+    def end(self) -> float:
+        """The time of the last change."""
+        return float(self._t[-1])
+
+    def ramp(self, t0: float, t1: float, value: float) -> None:
+        """Hold the present speed until `t0`, then slide in a straight line to `value` by `t1`."""
+        if t0 < self._t[-1] - 1e-9 or not t1 > t0:
+            raise ValueError(f"a change must come after the last change, at {self._t[-1]:g} (got {t0!r} to {t1!r})")
+        if not value > 0:
+            raise ValueError(f"a speed must be greater than zero (got {value!r})")
+        for t, r in ((t0, self._r[-1]), (t1, float(value))):
+            if t > self._t[-1]:
+                self._sum = np.append(self._sum, self._sum[-1] + (self._r[-1] + r) / 2 * (t - self._t[-1]))
+                self._t, self._r = np.append(self._t, t), np.append(self._r, r)
+
+    def at(self, t):
+        """The speed at time t."""
+        return np.interp(t, self._t, self._r)
+
+    def total(self, t):
+        """The area under the speed from time 0 to t."""
+        t = np.asarray(t, dtype=float)
+        i = np.clip(np.searchsorted(self._t, t, side="right") - 1, 0, len(self._t) - 1)
+        since = t - self._t[i]
+        return self._sum[i] + (self._r[i] + self.at(t)) / 2 * since
+
+
+def _ease(x):
+    """A smooth step from 0 at x <= 0 to 1 at x >= 1."""
+    x = np.clip(x, 0.0, 1.0)
+    return x * x * (3 - 2 * x)
+
+
+class Deck:
+    """Drum and tape as functions of the playback clock.
+
+    `field_len` is the number of lines one stripe holds. `drum` and `tape`
+    are speeds, 1.0 when all is well: the drum then makes one head pass, and
+    the tape creeps one stripe's width, every `field_len` line periods.
+    """
+
+    GOOD, GONE = 0.25, 0.45      # distance off the stripe (in stripes) up to which the signal is whole, and by which it is all noise
+
+    def __init__(self, field_len: float):
+        if not field_len > 0:
+            raise ValueError(f"field_len must be greater than zero (got {field_len!r})")
+        self.field_len = float(field_len)
+        self.drum = Rate(1.0)
+        self.tape = Rate(1.0)
+        self._stretches: list[tuple[float, float, float]] = []      # recorded lines s0..s1 are `factor` times as long
+        self._knots_s = np.zeros(0)          # where the tape's stretch changes, in recorded time...
+        self._knots_l = np.zeros(0)          # ...and the same places as lengths along the tape
+        self._wobbles: list[tuple[float, float, np.ndarray]] = []
+
+    # ------------------------------------------------------------- motion
+
+    def passes(self, tau):
+        """Head passes made since time 0, as a real number: the whole part counts them, the rest is `sweep`."""
+        return self.drum.total(tau) / self.field_len
+
+    def sweep(self, tau):
+        """How far along its sweep of the tape the head now on it has got, 0 to 1."""
+        passes = self.passes(tau)
+        return passes - np.floor(passes)
+
+    def head(self, tau):
+        """Which head is on the tape: 0 or 1. They take turns, one pass each."""
+        return np.mod(np.floor(self.passes(tau)), 2).astype(int)
+
+    def turns(self, tau):
+        """Turns of the drum since time 0. One turn is two head passes."""
+        return self.passes(tau) / 2
+
+    def pitches(self, tau):
+        """How far the tape has crept since time 0, in stripe widths."""
+        return self.tape.total(tau) / self.field_len
+
+    def _ahead(self, tau):
+        return self.pitches(tau) - self.passes(tau)
+
+    def slip(self, tau):
+        """Whole stripes by which the tape has run ahead of the drum: the head reads the stripe that many further on."""
+        return np.round(self._ahead(tau))
+
+    def off_track(self, tau):
+        """How far the head is from the middle of the nearest stripe, in stripe widths: -0.5 to 0.5."""
+        ahead = self._ahead(tau)
+        return ahead - np.round(ahead)
+
+    def quality(self, tau):
+        """How much of the signal the head picks up: 1 on its stripe, 0 between two."""
+        return np.clip((self.GONE - np.abs(self.off_track(tau))) / (self.GONE - self.GOOD), 0.0, 1.0)
+
+    # ------------------------------------------------------ stretch, wobble
+
+    def stretch(self, s0: float, s1: float, factor: float) -> None:
+        """The tape holding recorded lines `s0` to `s1` is `factor` times as long as it should be."""
+        if not factor > 1:
+            raise ValueError(f"a stretch factor must be greater than 1 (got {factor!r})")
+        if self._stretches and s0 < self._stretches[-1][1] or s1 <= s0:
+            last = self._stretches[-1][1] if self._stretches else s0
+            raise ValueError(f"a stretch must come after the last one, which ends at {last:g} (got {s0!r} to {s1!r})")
+        self._stretches.append((float(s0), float(s1), float(factor)))
+        ends = np.array([edge for a, b, _ in self._stretches for edge in (a, b)])
+        self._knots_s, self._knots_l = ends, self._place(ends)
+
+    def _place(self, sigma):
+        sigma = np.asarray(sigma, dtype=float)
+        out = sigma.copy()
+        for s0, s1, factor in self._stretches:
+            out = out + (factor - 1.0) * np.clip(sigma - s0, 0.0, s1 - s0)
+        return out
+
+    def place(self, sigma):
+        """Where recorded moment `sigma` lies along the tape, in line lengths (a line's proper length is 1)."""
+        return self._place(sigma)
+
+    def recorded(self, length):
+        """The recorded moment held at `length` along the tape: the inverse of `place`."""
+        length = np.asarray(length, dtype=float)
+        if not self._stretches:
+            return length.copy()
+        inside = np.interp(length.ravel(), self._knots_l, self._knots_s).reshape(length.shape)
+        extra = self._knots_l[-1] - self._knots_s[-1]
+        return np.where(length <= self._knots_l[0], length, np.where(length >= self._knots_l[-1], length - extra, inside))
+
+    def wobble(self, start: float, parts, ramp: float = 1.0) -> None:
+        """From `start` on the head runs late by a sum of sines, eased in over `ramp` line periods.
+
+        `parts` is [(amplitude, period, phase), ...]: lines late at the peak,
+        line periods per cycle, and the phase (radians) at `start`.
+        """
+        self._wobbles.append((float(start), float(ramp), np.array(parts, dtype=float).reshape(-1, 3)))
+
+    def _wobble(self, tau):
+        tau = np.asarray(tau, dtype=float)
+        out = np.zeros(tau.shape)
+        for start, ramp, parts in self._wobbles:
+            since = tau - start
+            wave = sum(a * np.sin(2 * np.pi * since / p + ph) for a, p, ph in parts)
+            out = out + _ease(since / ramp) * wave
+        return out
+
+    # ------------------------------------------------------------ reading
+
+    def _steady(self, tau):
+        """How far the head has read along the tape, leaving out any jumps from one stripe to another."""
+        return self.drum.total(tau) - self._wobble(tau)
+
+    def travel(self, tau):
+        """How far along the recording the head has got, in line lengths of tape."""
+        return self._steady(tau) + self.field_len * self.slip(tau)
+
+    def tape_time(self, tau):
+        """The recorded moment under the head at playback time `tau`."""
+        return self.recorded(self.travel(tau))
+
+    def lag(self, tau):
+        """How late the signal is running, in line periods: positive is late, negative early."""
+        return np.asarray(tau, dtype=float) - self.tape_time(tau)
+
+    def time_of(self, sigma, slip: float = 0.0):
+        """The playback time at which recorded moment `sigma` is read, with the tape `slip` whole stripes ahead."""
+        target = self._place(sigma) - self.field_len * slip
+        lo, hi = target - 1.0, target + 1.0
+        for _ in range(60):                  # widen until the answer is bracketed
+            low, high = self._steady(lo) > target, self._steady(hi) < target
+            if not (np.any(low) or np.any(high)):
+                break
+            lo, hi = np.where(low, lo - 2 * (hi - lo), lo), np.where(high, hi + 2 * (hi - lo), hi)
+        for _ in range(60):
+            mid = (lo + hi) / 2
+            below = self._steady(mid) < target
+            lo, hi = np.where(below, mid, lo), np.where(below, hi, mid)
+        return (lo + hi) / 2
+
+    # ------------------------------------------------------ demonstrations
+
+    def _both(self, t0: float, t1: float, value: float) -> None:
+        self.drum.ramp(t0, t1, value)
+        self.tape.ramp(t0, t1, value)
+
+    def slow_drum(self, start: float, factor: float, back_in_step: float, ramp: float = 1.0) -> float:
+        """Run the drum at `factor` of its speed for a while, the tape slowing with it. Returns when it is over.
+
+        The tape follows the drum, as the machine's own control makes it, so
+        the head stays on its stripe; only the timing suffers. The slow
+        stretch is as long as it takes to fall exactly `back_in_step` lines
+        behind, so with a whole number the lines end up on the beat again.
+        """
+        if not 0 < factor < 1:
+            raise ValueError(f"the slow drum's speed must be between 0 and 1 (got {factor!r})")
+        hold = back_in_step / (1.0 - factor) - ramp
+        if hold < 0:
+            raise ValueError(f"{back_in_step:g} lines is too little to lose at {factor:g} of full speed with ramps of {ramp:g}")
+        self._both(start, start + ramp, factor)
+        self._both(start + ramp + hold, start + 2 * ramp + hold, 1.0)
+        return start + 2 * ramp + hold
+
+    def fast_tape(self, start: float, factor: float, stripes: int, ramp: float = 1.0) -> float:
+        """Run the tape alone at `factor` times its speed until it is `stripes` whole stripes ahead. Returns when it is over."""
+        if not factor > 1:
+            raise ValueError(f"the fast tape's speed must be greater than 1 (got {factor!r})")
+        hold = stripes * self.field_len / (factor - 1.0) - ramp
+        if hold < 0:
+            raise ValueError(f"{stripes} stripes is too few to gain at {factor:g} times the speed with ramps of {ramp:g}")
+        self.tape.ramp(start, start + ramp, factor)
+        self.tape.ramp(start + ramp + hold, start + 2 * ramp + hold, 1.0)
+        return start + 2 * ramp + hold
+
+    def stretch_patch(self, start_sigma: float, factor: float, back_in_step: float) -> float:
+        """Stretch the tape from recorded moment `start_sigma` for long enough to add `back_in_step` lines of lag.
+
+        Returns the playback time at which the head leaves the stretched part.
+        """
+        lines = back_in_step / (factor - 1.0)
+        self.stretch(start_sigma, start_sigma + lines, factor)
+        return float(self.time_of(start_sigma + lines, slip=float(self.slip(self.time_of(start_sigma)))))
+
+
+class OffTape:
+    """The signal coming off the tape: the recording, read at whatever moment the head is over.
+
+    It answers the questions the signal plot asks of a model (`level`,
+    `waveform_vertices`, `burst_spans`), so a plot can show it directly.
+    """
+
+    def __init__(self, recording, deck: Deck):
+        self.recording, self.deck = recording, deck
+        self.period = recording.period
+
+    def level(self, tau):
+        return self.recording.level(self.deck.tape_time(tau))
+
+    def burst_amp(self, tau):
+        return self.recording.burst_amp(self.deck.tape_time(tau))
+
+    def brightness(self, tau):
+        """What the signal would paint, 0 (black or below) to 1 (white)."""
+        return np.clip((self.level(tau) - ntsc.IRE_BLACK) / _PICTURE_IRE, 0.0, 1.0)
+
+    def noise(self, tau):
+        """How much of the signal is lost to noise because the head is off its stripe: 0 to 1."""
+        return 1.0 - self.deck.quality(tau)
+
+    # -- for drawing
+
+    def _crossings(self, value, t0: float, t1: float, step: float = 1 / 64) -> np.ndarray:
+        """Times in (t0, t1) at which `value(t)` changes sign, found on a fine grid and then closed in on."""
+        grid = np.linspace(t0, t1, max(2, int(np.ceil((t1 - t0) / step)) + 1))
+        sign = value(grid) > 0
+        out = []
+        for i in np.flatnonzero(sign[1:] != sign[:-1]):
+            lo, hi = grid[i], grid[i + 1]
+            for _ in range(40):
+                mid = (lo + hi) / 2
+                lo, hi = (mid, hi) if (value(mid) > 0) == sign[i] else (lo, mid)
+            out.append((lo + hi) / 2)
+        return np.array(out)
+
+    def _stretches_of_tape(self, t0: float, t1: float) -> list[tuple[float, float, float]]:
+        """[(start, end, slip)]: [t0, t1] cut wherever the head moves from one stripe to the next."""
+        deck = self.deck
+        cuts = self._crossings(lambda t: np.sin(np.pi * (deck._ahead(t) - 0.5)), t0, t1)    # zero at each half stripe
+        edges = [t0, *cuts, t1]
+        return [(a, b, float(deck.slip((a + b) / 2))) for a, b in zip(edges[:-1], edges[1:]) if b > a]
+
+    def waveform_vertices(self, t0: float, t1: float, step: float = 0.05):
+        """Polyline of `level` over [t0, t1]: (times, values), with doubled times at steps."""
+        deck, times, values = self.deck, [], []
+        for a, b, slip in self._stretches_of_tape(t0, t1):
+            s_a, s_b = (float(deck.recorded(deck._steady(t) + deck.field_len * slip)) for t in (a, b))
+            sigma, v = self.recording.waveform_vertices(s_a, s_b)
+            if sigma.size == 0:
+                continue
+            # A sloping piece is no longer straight once time is warped: give it points to bend at.
+            fine_s, fine_v = [sigma[:1]], [v[:1]]
+            for i in range(1, sigma.size):
+                extra = int((sigma[i] - sigma[i - 1]) / step) if v[i] != v[i - 1] else 0
+                part = np.linspace(sigma[i - 1], sigma[i], extra + 2)[1:]
+                fine_s.append(part)
+                fine_v.append(v[i - 1] + (v[i] - v[i - 1]) * (part - sigma[i - 1]) / max(sigma[i] - sigma[i - 1], 1e-300)
+                              if sigma[i] > sigma[i - 1] else np.full(part.shape, v[i]))
+            sigma, v = np.concatenate(fine_s), np.concatenate(fine_v)
+            t = np.clip(deck.time_of(sigma, slip=slip), a, b)
+            t[0], t[-1] = a, b
+            times.append(t)
+            values.append(v)
+        if not times:
+            return np.zeros(0), np.zeros(0)
+        return np.concatenate(times), np.concatenate(values)
+
+    def burst_spans(self, t0: float, t1: float) -> list[tuple[float, float]]:
+        """Whole colorburst intervals, in playback time, that overlap [t0, t1]."""
+        deck, out = self.deck, []
+        for a, b, slip in self._stretches_of_tape(t0, t1):
+            s_a, s_b = (float(deck.recorded(deck._steady(t) + deck.field_len * slip)) for t in (a, b))
+            for s0, s1 in self.recording.burst_spans(s_a, s_b):
+                out.append((max(a, float(deck.time_of(s0, slip=slip))), min(b, float(deck.time_of(s1, slip=slip)))))
+        return [(a, b) for a, b in out if b > a]
+
+    def noise_spans(self, t0: float, t1: float) -> list[tuple[float, float]]:
+        """Intervals within [t0, t1] during which the head is far enough off its stripe to lose signal."""
+        deck = self.deck
+        off = lambda t: np.abs(deck.off_track(t)) - deck.GOOD       # noqa: E731
+        edges = [t0, *self._crossings(off, t0, t1), t1]
+        return [(float(a), float(b)) for a, b in zip(edges[:-1], edges[1:]) if b > a and off((a + b) / 2) > 0]
+
+
+class SteadyTV(OffTape):
+    """A television fed from the tape, sweeping to its own steady beat.
+
+    A real set's sideways sweep is a phase-locked oscillator: it follows slow
+    changes in the timing of the signal but not quick ones (Ampex, p.78).
+    This one is the limiting case. Its beam goes exactly where `raster`'s
+    beam goes, at exactly the nominal rate, and paints whatever is coming off
+    the tape at that moment. So a line that arrives late is painted further
+    right, and one that arrives early further left.
+
+    It answers everything the screen and the plots ask of a scan model.
+    """
+
+    def __init__(self, raster, deck: Deck, recording=None):
+        super().__init__(raster if recording is None else recording, deck)
+        self.raster = raster
+        self.rows, self.persistence, self.period = raster.rows, raster.persistence, raster.period
+
+    def __getattr__(self, name):
+        # Beam geometry, paint spans, fields: the television's own, whatever the tape does.
+        if name in ("raster", "recording", "deck"):
+            raise AttributeError(name)
+        return getattr(self.raster, name)
+
+    def luma(self, tau):
+        """Brightness being painted, 0..1: what is coming off the tape, or 0 while the beam is on its way back."""
+        return np.where(self.raster.beam_on(tau), self.brightness(tau), 0.0)
+
+    def phosphor(self, tau: float, width: int, t_start: float = 0.0, exposure: float = 0.0):
+        """Glow left on the screen at tau, as `ScanModel.phosphor`: each point as bright as the signal was when the beam passed."""
+        return self.raster.phosphor(tau, width, t_start=t_start, exposure=exposure, painted=self.brightness)
+
+
+class Writing:
+    """A signal being laid down on tape that passes a fixed head: why the head has to move fast.
+
+    `pitch` is how fast the signal wiggles (cycles per line period) and
+    `tape` how fast the tape passes the head (lengths per line period).
+    A head cannot make a mark much shorter than `LIMIT`: where the wiggles
+    come closer together than that along the tape, they are not recorded.
+    """
+
+    LIMIT = 0.12
+
+    def __init__(self, pitch: float = 0.5, speed: float = 0.3):
+        self.pitch = Rate(pitch)
+        self.tape = Rate(speed)
+
+    def signal(self, tau):
+        """The signal at the head, -1 to 1."""
+        return np.sin(2 * np.pi * self.pitch.total(tau))
+
+    def gone(self, tau):
+        """Length of tape that has passed the head since time 0."""
+        return self.tape.total(tau)
+
+    def written_at(self, length):
+        """When the point of the tape now `length` along passed the head: the inverse of `gone`."""
+        target = np.asarray(length, dtype=float)
+        lo, hi = np.full(target.shape, -1.0), np.full(target.shape, 1.0)
+        for _ in range(60):
+            low, high = self.gone(lo) > target, self.gone(hi) < target
+            if not (np.any(low) or np.any(high)):
+                break
+            lo, hi = np.where(low, lo - 2 * (hi - lo), lo), np.where(high, hi + 2 * (hi - lo), hi)
+        for _ in range(60):
+            mid = (lo + hi) / 2
+            below = self.gone(mid) < target
+            lo, hi = np.where(below, mid, lo), np.where(below, hi, mid)
+        return (lo + hi) / 2
+
+    def wavelength(self, tau):
+        """Length of tape one wiggle of the signal takes up when written at `tau`."""
+        return self.tape.at(tau) / self.pitch.at(tau)
+
+    def strength(self, tau):
+        """How strongly a wiggle written at `tau` is recorded, 0 to 1: full when its marks are long, nothing when too short."""
+        return np.exp(-(self.LIMIT / self.wavelength(tau)) ** 2)
+
+    def mark(self, length):
+        """What is recorded at `length` along the tape, -1 to 1."""
+        when = self.written_at(length)
+        return self.signal(when) * self.strength(when)

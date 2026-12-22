@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 from avlib import ntsc
-from avlib.raster import X_OVERSCAN, LineLoop, MiniRaster
+from avlib.raster import X_OVERSCAN, FieldLoop, LineLoop, MiniRaster
 
 SIZES = (5, 9, 13)
 FRONT_PORCH = 1.0 - ntsc.ACTIVE_END
@@ -443,3 +443,62 @@ def test_exposure_is_the_exact_average_over_the_shutter_time(m):
     whole = m.phosphor(12.3, width, t_start=-1e9, exposure=m.period)
     assert np.allclose(whole, m.phosphor(15.77, width, t_start=-1e9, exposure=m.period))      # steady: no flicker at all
     assert np.allclose(whole, m.phosphor(12.3, width, t_start=-1e9, exposure=40.0))           # longer changes nothing
+
+
+# ------------------------------------------------------- a picture of one's own
+
+def test_a_post_picture_is_gray_with_a_white_post_on_full_and_half_lines():
+    from avlib.raster import POST, phase_of_x
+
+    model, plain = MiniRaster(9, picture=POST), MiniRaster(9)
+
+    def at(line, x):                              # the level where the beam is at picture x on the line starting at `line`
+        return float(model.level(line + phase_of_x(x)))
+
+    for line in (1, 2, 3, 6, 7, 8):               # full lines
+        assert (at(line, 0.2), at(line, 0.5), at(line, 0.8)) == (35.0, 100.0, 35.0)
+        assert (at(line, 0.0), at(line, 0.42), at(line, 0.58)) == (35.0, 100.0, 35.0)     # right-continuous at each edge
+    assert at(4, 0.2) == 35.0                     # field 1's half line stops a front porch before mid-line
+    assert float(model.level(4.5 - FRONT_PORCH + 1e-9)) == ntsc.IRE_BLANK
+    assert (at(5, 0.5), at(5, 0.8)) == (100.0, 35.0)       # field 2's half line starts mid-line, just inside the post
+    assert float(model.level(5.5 - 1e-9)) == float(plain.level(5.5 - 1e-9))
+
+    t = np.linspace(0.0, 9.0, 3601)
+    dark = ~plain.beam_on(t)                      # sync, porches and bursts are the plain picture's, and so is the beam
+    assert np.array_equal(model.level(t[dark]), plain.level(t[dark]))
+    assert np.array_equal(model.burst_amp(t), plain.burst_amp(t))
+    assert np.array_equal(model.beam_on(t), plain.beam_on(t)) and np.array_equal(model.beam_x(t), plain.beam_x(t))
+    assert float(model.luma(2 + phase_of_x(0.5))) == 1.0
+    assert float(model.luma(2 + phase_of_x(0.2))) == pytest.approx((35.0 - 7.5) / 92.5)
+
+    times, values = model.waveform_vertices(2.0, 3.0)
+    assert list(values[np.isclose(times, 2 + phase_of_x(0.42))]) == [35.0, 100.0]         # a clean step up, and down
+    assert list(values[np.isclose(times, 2 + phase_of_x(0.58))]) == [100.0, 35.0]
+
+
+def test_the_default_picture_is_still_chapter_one_s_ramp():
+    from avlib.raster import RAMP
+
+    for make in (lambda **kw: MiniRaster(9, **kw), lambda **kw: MiniRaster(13, **kw), lambda **kw: LineLoop(8, 3, **kw),
+                 lambda **kw: FieldLoop(9, **kw)):
+        assert np.array_equal(make()._pieces, make(picture=RAMP)._pieces)
+    line = LineLoop()
+    assert float(line.level(ntsc.ACTIVE_START)) == ntsc.IRE_BLACK
+    assert float(line.level(ntsc.ACTIVE_END - 1e-12)) == pytest.approx(ntsc.IRE_WHITE)
+
+
+def test_line_loop_and_field_loop_take_a_picture_too():
+    from avlib.raster import POST, phase_of_x
+
+    line = LineLoop(8, 3, picture=POST)
+    assert [float(line.level(phase_of_x(x))) for x in (0.1, 0.5, 0.9)] == [35.0, 100.0, 35.0]
+    assert float(line.level(0.03)) == ntsc.IRE_SYNC
+    field = FieldLoop(9, picture=POST)
+    assert [float(field.level(2 + phase_of_x(x))) for x in (0.1, 0.5, 0.9)] == [35.0, 100.0, 35.0]
+
+
+def test_a_picture_must_cover_the_line_without_gaps():
+    with pytest.raises(ValueError, match="from 0 to 1 without gaps"):
+        MiniRaster(9, picture=((0.0, 0.5, 35.0, 35.0), (0.6, 1.0, 35.0, 35.0)))
+    with pytest.raises(ValueError, match="from 0 to 1 without gaps"):
+        LineLoop(picture=((0.1, 1.0, 35.0, 35.0),))
