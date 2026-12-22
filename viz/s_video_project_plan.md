@@ -146,9 +146,9 @@ blogs/s_video/                article.md, build_script.py, script.md, media -> t
 
 **Files:** Create `viz/avlib/svideo_layout.py`, `viz/avlib/svideo_panels.py`. Test: `tests/test_svideo_panels.py`.
 
-- [ ] Step 1: Tests first, red: boxes in the safe frame and clear of each other; the three lanes hold one time axis object and one scale; while the two slide together the moving curves start on the originals and end as the sum; the ghost line is what was sent; the plug has four pins, each named, the names clear of the shell; the two large screens paint what their televisions say (pixel checks: gray stripes on the right, colored ones on the left); the lamps follow the feed; every stage lint-clean while it runs.
-- [ ] Step 2: Implement. Run green.
-- [ ] Step 3: Render one still of each stage, look at them at full and half size, fix what is wrong. Commit.
+- [x] Step 1: Tests first, red: boxes in the safe frame and clear of each other; the three lanes hold one time axis object and one scale; while the two slide together the moving curves start on the originals and end as the sum; the ghost line is what was sent; the plug has four pins, each named, the names clear of the shell; the two large screens paint what their televisions say (pixel checks: gray stripes on the right, colored ones on the left); the lamps follow the feed; every stage lint-clean while it runs.
+- [x] Step 2: Implement. Run green.
+- [x] Step 3: Render one still of each stage, look at them at full and half size, fix what is wrong. Commit.
 
 ### Task 3: The acts and the command line
 
@@ -180,7 +180,7 @@ blogs/s_video/                article.md, build_script.py, script.md, media -> t
 | Check | Result |
 |---|---|
 | `tests/test_svideo.py` | 31 passed (3 s) |
-| `tests/test_svideo_panels.py` | not yet run |
+| `tests/test_svideo_panels.py` | 45 passed (70 s) |
 | `tests/test_s_video_cli.py` | not yet run |
 | The shared tests named in task 6 | not yet run |
 | Layout lint on every beat | not yet run |
