@@ -423,6 +423,11 @@ class StripeRuler(Panel):
     and wraps, as the write-head of the plot underneath does, and the two
     share one axis: with nothing wrong the head is directly over the signal
     it is reading. Tape that has been stretched shows as longer cells.
+
+    The head here is drawn in one neutral color, not in the color of the
+    head that is on the tape: the window is shorter than a stripe, so the
+    heads change over part-way along it, and a change of color there would
+    look like a second head arriving in the middle of one stripe.
     """
 
     name = "ruler"
@@ -477,13 +482,12 @@ class StripeRuler(Panel):
         set_segments(self.edges, [((self.x_of(float(k), tau), self.strip.bottom - 0.05), (self.x_of(float(k), tau), self.strip.top + 0.05))
                                   for k in lines])
         self.edges.set_stroke(opacity=0.85 * alpha)
-        on_tape = int(deck.head(tau))
         x = self.head_x(tau)
         set_polyline(self.read, [self.strip.left, x], [self.rail_y, self.rail_y])
-        self.read.set_stroke(color=HEAD_COLORS[on_tape], opacity=alpha)
+        self.read.set_stroke(opacity=alpha)
         set_polyline(self.hair, [x, x], [self.rail_y, self.strip.top + 0.05])
         self.hair.set_stroke(opacity=0.8 * alpha)
-        self.head.move_to([x, self.rail_y, 0]).set_fill(color=HEAD_COLORS[on_tape], opacity=alpha).set_stroke(opacity=alpha)
+        self.head.move_to([x, self.rail_y, 0]).set_fill(opacity=alpha).set_stroke(opacity=alpha)
 
 
 # -------------------------------------------------------------------- gauges

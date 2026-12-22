@@ -1,0 +1,55 @@
+The author's request for chapter 3 and the appendices
+======================================================
+
+Received 2026-12-22, while chapter 2's final render was being reviewed.
+Verbatim, typos included. Each video built from it gets its own
+viz/<name>_prompt.txt that quotes the part it answers and says how it was read.
+
+----------------------------------------------------------------------
+I've been watching the sections of the helical scan chapter 2 come out and they look pretty good - I may have feedback later but for now this is on track.
+
+Once the helical scan cahpter is done, begin the next chapter, chapter 3, time base correction basics that covers the basics of a time base corrector.
+
+Then make a few appendicy videos that to into more detail on TBCs than is appropriate for our conceptual overview in chapter 3, focusing on types of time basae correctors, from the most basic: line correctioin that scans and corrects a few lines at a time at most, to 2d frame or field based correction, to 3d correction that can look "ahead" or "back" to adjacent frames. It may be worthwhile researching the vhs-decode's software implementation and docs of its TBC for some of these appendices - if you do distill that information and add it into our knowledgebase/index in /wintmp/analog_video/docs. Maybe make yet another appendix on hererogeneous adapative filters, which use 3d by default, to handle smooth / constant regions, but will intelligently fall back to 2d or line based correction in high motion regions.
+
+Also add an appendix video companion on basic color encoding in the CVBS/NTSC system and introduce the problemn of Y/C separation.
+
+Also add an appendix video on basic S-Video baseband signal handling, and how it sidesteps a challenge in Y/C separation.
+
+Also and an two appendix video on the very basics of RF modulation of NTSC SD broadcast systems, the first one to describe in high level conceptual terms the broadcast/over the air implementation, and then a part 2 describing the color under system used in VHS modulation where the color freqyuency band is shifted lower.
+
+If it would be helpfull, parralllelize the creation of some of these additional chapters and appendicies among subangents. If however shared context would lead to better results, then serialize them here.
+----------------------------------------------------------------------
+
+The work this asks for, in the order given
+------------------------------------------
+
+1. Chapter 3: time base correction basics (after chapter 2 is finished).
+2. Appendix: kinds of time base corrector, in more detail than chapter 3:
+   from a few lines of correction, to a field or frame, to looking at
+   neighboring frames. Research vhs-decode's software TBC and its
+   documentation; distill what is learned into the reference index under
+   /wintmp/analog_video/docs.
+3. Appendix (maybe): adaptive filters that use three dimensions where the
+   picture is still and fall back to two dimensions or to line-based work
+   where it moves.
+4. Appendix: basic color encoding in composite NTSC, introducing the problem
+   of separating brightness from color (Y/C separation).
+5. Appendix: S-Video, and how it sidesteps Y/C separation.
+6. Appendix, part 1: radio-frequency broadcast of NTSC, in concept.
+7. Appendix, part 2: the color-under system of VHS, where the color band is
+   shifted down in frequency.
+
+Subagents may be used to build some of these side by side if that helps;
+where shared context gives a better result, they are built one after another.
+
+A question to settle by research before items 2 and 3 are designed
+------------------------------------------------------------------
+
+"Line, 2D, 3D, and adaptive between them" is the usual way of classing the
+filters that separate brightness from color (comb filters). Time base
+correctors are more usually classed by how much picture they store: a few
+lines, a field, a frame. The research for item 2 must establish which
+vocabulary the sources (vhs-decode, ld-decode and the indexed references)
+actually use for which machine, and the appendices are then shaped to match
+the sources, with the author told how they came out.

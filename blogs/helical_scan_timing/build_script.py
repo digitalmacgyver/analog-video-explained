@@ -131,9 +131,12 @@ LINES = {
          "Line after line starts just before or just after its triangle."),
 
     # ---- 6
-    "Back to the television from part 1. It sweeps every line to its own steady beat.":
-        ("Back to the television from part one. It sweeps its dot across every line to a steady beat of its own.",
+    "Back to the television from part 1. Its sweep keeps a steady beat of its own.":
+        ("Back to the television from part one. Its sweep across the screen keeps a steady beat of its own.",
          "The toy television: screen, its sideways sweep above it, the signal off the tape. The post is painted straight."),
+    "Sync pulses steer that beat, but only slowly. It cannot jump for one late line.":
+        ("The sync pulses from part one steer that beat, but only slowly. It cannot jump for one late line.",
+         "The sweep above the screen draws the same even sawtooth, line after line."),
     "A line that arrives late is painted too far to the right. An early one, to the left.":
         ("So a line that arrives late gets painted too far to the right. And an early one, too far to the left.",
          "A chart marks how late each row's line was, and lamps say late, on time or early. Row by row, the marks move off center and the post moves with them."),

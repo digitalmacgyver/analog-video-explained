@@ -127,13 +127,15 @@ def test_fast_tape_ends_centred_on_a_stripe_whatever_the_speed(factor, stripes):
 
 
 @pytest.mark.parametrize("factor, after", [(2.0, 14.0), (1.25, 9.3), (3.0, 30.0), (2.0, 5.2)])
-def test_settle_tape_brings_the_tape_back_a_whole_number_of_stripes_ahead(factor, after):
+def test_settle_tape_brings_the_tape_back_a_whole_number_of_drum_turns_ahead(factor, after):
     deck = Deck(F)
     deck.tape.ramp(4.0, 5.0, factor)                              # the tape runs away...
     end = deck.settle_tape(after)                                 # ...and is brought back, no sooner than `after`
-    assert end >= after + 1.0 and end < after + 1.0 + F / (factor - 1.0) + 1e-9      # at the first chance, after a ramp of one line
+    assert end >= after + 1.0 and end < after + 1.0 + 2 * F / (factor - 1.0) + 1e-9  # at the first chance, after a ramp of one line
     assert float(deck.tape.at(end)) == 1.0 and float(deck.tape.at(after)) == pytest.approx(factor)
-    assert float(deck.slip(end)) >= 1 and float(deck.off_track(end)) == pytest.approx(0.0, abs=1e-9)
+    slip = float(deck.slip(end))
+    assert slip >= 2 and slip % 2 == 0                            # two stripes to a turn: each head is back on its own stripes
+    assert float(deck.off_track(end)) == pytest.approx(0.0, abs=1e-9)
     assert float(deck.off_track(end + 20.0)) == pytest.approx(0.0, abs=1e-9)         # and it stays there
     with pytest.raises(ValueError, match="not running ahead"):
         Deck(F).settle_tape(3.0)

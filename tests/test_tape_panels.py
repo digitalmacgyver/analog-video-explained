@@ -234,6 +234,19 @@ def test_ruler_and_plot_share_one_axis_so_the_head_sits_over_the_signal_it_is_re
     assert qa.lint([*ruler.lint_items(), *scope.lint_items()]) == []
 
 
+def test_the_ruler_s_head_keeps_one_color_whichever_head_is_on_the_tape():
+    # The ruler shows three lines at a time and a stripe holds four and a half, so the heads change over part-way along
+    # it. A head that changed color there would look like a second head arriving in the middle of "one stripe".
+    deck = Deck(F)
+    ruler, _ = timing_panels(deck)
+    seen = {}
+    for tau in (1.0, F + 1.0, 2 * F + 1.0):
+        ruler.refresh(tau)
+        seen.setdefault(int(deck.head(tau)), set()).add((ruler.head.get_fill_color().to_hex(), ruler.read.get_stroke_color().to_hex()))
+    assert set(seen) == {0, 1}                                      # both heads have had their turn...
+    assert seen[0] == seen[1] and len(seen[0]) == 1                 # ...and the ruler looked the same for both
+
+
 def test_stretched_tape_shows_as_longer_cells_still_over_their_own_signal():
     deck = Deck(F)
     end = deck.stretch_patch(6.0, 1.5, back_in_step=3.0)                     # recorded lines 6 to 12, half as long again

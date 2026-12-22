@@ -475,14 +475,29 @@ class Act4(ActScene):
 class Act5(ActScene):
     """Distance becomes time: a slow drum, a stretched tape, and the small errors no machine is free of.
 
-    Each of the two big faults is sized to cost exactly one window of the
-    plot, so that when it is over the head on the ruler and the plot under
-    it are in step again and the next thing can be shown from a clean start.
+    Each of the two big faults is sized to cost a whole number of windows of
+    the plot, so that when it is over the head on the ruler and the plot
+    under it are in step again and the next thing can be shown from a clean
+    start. One window is enough at the default settings; run the toy faster
+    or leave the words up longer and a fault costs more windows, so that it
+    is never over before the caption that describes it has been read.
     """
 
     act = "5"
     title = "5 \u00b7 Distance becomes time"
     NOTICE = 0.5                  # seconds between a caption arriving and the fault it announces, at the least
+    RAMP = 1.0                    # line periods the drum takes to slow down, and to speed up again
+
+    def cost(self, text: str, each_line: float, free: float = 0.0) -> float:
+        """How many lines late a fault must leave the signal to outlast the caption `text`: whole windows, one at the least.
+
+        `each_line` is how far the signal falls behind in each line period
+        the fault lasts, and `free` is how many line periods of the fault
+        cost nothing (a ramp). The fault starts `NOTICE` seconds after the
+        caption is up, or later.
+        """
+        needed = (scene.reading_time(text, self.pace) - self.NOTICE) * self.speed - free     # line periods at the least
+        return tl.RULER_LINES * max(1, math.ceil(needed * each_line / tl.RULER_LINES - 1e-9))
 
     def construct(self):
         deck, window = self.deck, tl.RULER_LINES
@@ -496,9 +511,11 @@ class Act5(ActScene):
         self.watch(phase=0.08, lines=2.0)                       # a line has just begun, right on its mark
         self.beat("on the beat")
 
+        words = "Slow the drum, and the head takes longer over each line. Every line arrives late."
         start = window * math.ceil(self.moment_after(self.NOTICE) / window)     # as the head starts across the ruler
-        over = deck.slow_drum(start, self.s.drum, back_in_step=window)
-        self.say("Slow the drum, and the head takes longer over each line. Every line arrives late.")
+        over = deck.slow_drum(start, self.s.drum, back_in_step=self.cost(words, 1.0 - self.s.drum, free=self.RAMP),
+                              ramp=self.RAMP)
+        self.say(words)
         self.run_to(max(self.clock, (start + over) / 2))        # the middle of the slow stretch
         self.beat("slow drum")
         self.watch(until=over - 0.5 * self.speed)
@@ -506,11 +523,12 @@ class Act5(ActScene):
         self.watch(phase=0.6, until=over)
         self.beat("back on the beat")
 
-        late = float(deck.lag(over))                            # one whole window, by now
+        words = "Stretch the tape and the same thing happens: a longer line takes longer to read."
+        late = float(deck.lag(over))                            # whole windows, by now
         first = window * math.ceil((self.moment_after(self.NOTICE) - late) / window)   # the recorded line the stretch begins at
         reached = float(deck.time_of(first))
-        left = deck.stretch_patch(first, self.s.stretch, back_in_step=window)
-        self.say("Stretch the tape and the same thing happens: a longer line takes longer to read.")
+        left = deck.stretch_patch(first, self.s.stretch, back_in_step=self.cost(words, 1.0 - 1.0 / self.s.stretch))
+        self.say(words)
         self.run_to(max(self.clock, (reached + left) / 2), self.fade(stage.tape_length))
         self.beat("stretched tape")
         self.watch(phase=0.6, until=left)
@@ -544,9 +562,12 @@ class Act6(ActScene):
         stage = self.stage_of({**screen_panels(tv), "speed": scale}, period=lines, clock=lines - self.lead_in,
                               hidden=("starts", "verdict", "speed"))
         self.open()
-        self.say("Back to the television from part 1. It sweeps every line to its own steady beat.")
+        self.say("Back to the television from part 1. Its sweep keeps a steady beat of its own.")
         self.watch(phase=lines - self.DONE)
         self.beat("perfect timing")
+        # Part 1 said the sync pulse tells the dot when to go back. This is why a late line is not simply drawn late.
+        self.say("Sync pulses steer that beat, but only slowly. It cannot jump for one late line.")
+        self.watch()
         start = self.moment_after(self.NOTICE)
         self.deck.wobble(start, wobble_parts(self.s.wobble, self.field, start), ramp=1.0)
         self.say("A line that arrives late is painted too far to the right. An early one, to the left.")

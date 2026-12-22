@@ -274,9 +274,10 @@ class Deck:
         """Bring a tape that is running ahead back to the drum's speed. Returns when it is over.
 
         It slows, over `ramp` line periods, at the first moment from `after`
-        on that leaves it a whole number of stripes ahead: the head ends up
-        in the middle of a stripe again, as the machine's own control would
-        put it.
+        on that leaves it a whole number of drum turns ahead. That is an even
+        number of stripes, so each head ends up in the middle of one of its
+        own stripes again, and the ticks pass the control head as head A
+        starts: where the machine's own control would put it.
         """
         after = max(float(after), self.tape.end, self.drum.end)
         drum = float(self.drum.at(after))
@@ -284,7 +285,7 @@ class Deck:
         if not gain > 0:
             raise ValueError(f"the tape is not running ahead of the drum at {after:g}")
         ahead = float(self._ahead(after)) + gain * ramp / 2 / self.field_len     # where it would end up if it slowed now
-        start = after + (np.ceil(ahead - 1e-9) - ahead) * self.field_len / gain
+        start = after + (2 * np.ceil((ahead - 1e-9) / 2) - ahead) * self.field_len / gain
         self.tape.ramp(start, start + ramp, drum)
         return float(start + ramp)
 

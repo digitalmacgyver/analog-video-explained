@@ -180,9 +180,11 @@ error**.
 
 ![The television with perfect timing: the post is straight](media/stills/helical_scan_act6/01_perfect_timing.png)
 
-Back to the television from part 1. It sweeps its dot across the screen to a
-steady beat of its own. It cannot speed up or slow down for one line; a real
-set follows slow drifts in the signal's timing, but not quick ones.
+Back to the television from part 1. There, the sync pulse told the dot when
+to go back and start a new line. That is true, but a real set does not obey
+each pulse on the spot. It keeps a steady beat of its own for sweeping the dot
+across the screen, and the sync pulses only steer that beat, slowly. It can
+follow a slow drift in the signal's timing. It cannot jump for one late line.
 
 ![Late lines land to the right, early lines to the left](media/stills/helical_scan_act6/03_bent.png)
 
@@ -231,10 +233,13 @@ The animation is a faithful miniature, but a miniature all the same.
   On a real machine the two faults mix.
 - **In "Distance becomes time" every line is the same,** so that the faint
   "on time" trace can stand still while the live one slips against it. The
-  slow drum and the stretch are each sized to cost exactly three lines, so the
-  ruler and the plot line up again afterwards.
-- **The television keeps a perfectly rigid beat.** A real set follows slow
-  changes in timing, and only the quick ones show.
+  ruler shows three lines at a time, not a whole stripe of four and a half,
+  which is why its head is drawn in white rather than in the color of the
+  head on the drum. The slow drum and the stretch are each sized to cost
+  exactly three lines, so the ruler and the plot line up again afterwards.
+- **The television keeps a perfectly rigid beat.** A real set's beat is
+  steered slowly by the sync pulses, so it follows slow changes in timing and
+  only the quick ones show. The toy's beat never moves at all.
 - **The wobble is tidy.** The toy's small errors are two smooth swings, timed
   so that the bend holds still when slowed down and rolls slowly at full
   speed. Real errors are less regular.
@@ -253,6 +258,7 @@ The animation is a faithful miniature, but a miniature all the same.
 | Slant of a stripe on VHS | about 6 degrees | *Video Signal Dropouts*, p. 10 |
 | Ticks along the tape's edge (the "control track") | one cycle per turn of the drum; used to steer the tape's speed | Ampex, p. 113 and p. 116 |
 | The tape-speed guard is slow | it acts only on changes slower than a few tens of times a second | Ampex, p. 145 |
+| Tape stretches when the pull on it changes | "Tape is a flexible medium" | Ampex, p. 145 |
 | A television follows slow timing changes, not quick ones | | Ampex, p. 78 |
 | Helical recorders were kept off the air by their timing until digital correctors arrived | 1973 | Ampex, p. 66 |
 | Lines per frame, line rate | 525; 15,734.27 lines per second | SMPTE 170M-2004, section 11 |

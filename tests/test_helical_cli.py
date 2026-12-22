@@ -197,7 +197,8 @@ def test_every_act_is_lint_clean_and_every_caption_can_be_read(lines, hz, pace, 
     # Each fault leaves the machine exactly back in step.
     field = lines / 2
     deck4, end4 = kept["4"].deck, kept["4"].stage.clock.get_value()
-    assert float(deck4.slip(end4)) >= 1 and float(deck4.off_track(end4)) == pytest.approx(0.0, abs=1e-9)
+    assert float(deck4.slip(end4)) >= 2 and float(deck4.slip(end4)) % 2 == 0    # each head back on its own stripes
+    assert float(deck4.off_track(end4)) == pytest.approx(0.0, abs=1e-9)
     assert float(deck4.tape.at(end4)) == 1.0 and float(deck4.quality(end4)) == 1.0
     beat = {b["name"]: b for b in next(a for a in record["acts"] if a["act"] == "4")["beats"]}
     assert float(deck4.quality(beat["between stripes"]["clock"])) < 1.0         # that still really shows the signal breaking up
@@ -206,11 +207,46 @@ def test_every_act_is_lint_clean_and_every_caption_can_be_read(lines, hz, pace, 
     beat = {b["name"]: b for b in next(a for a in record["acts"] if a["act"] == "5")["beats"]}
     assert float(deck5.lag(beat["on the beat"]["clock"])) == pytest.approx(0.0)
     assert float(deck5.drum.at(beat["slow drum"]["clock"])) == pytest.approx(args.drum)
-    assert float(deck5.lag(beat["back on the beat"]["clock"])) == pytest.approx(tl.RULER_LINES)       # a whole window late
+    behind = float(deck5.lag(beat["back on the beat"]["clock"]))                # whole windows late: one, or more if the words need longer
+    assert behind / tl.RULER_LINES == pytest.approx(round(behind / tl.RULER_LINES)) and behind >= tl.RULER_LINES - 1e-9
     assert float(deck5.stretched(beat["stretched tape"]["clock"])) == pytest.approx(args.stretch)
-    assert float(deck5.lag(beat["on the beat again"]["clock"])) == pytest.approx(2 * tl.RULER_LINES)
-    late = [float(deck5.lag(t)) - 2 * tl.RULER_LINES for t in np.linspace(beat["time base error"]["clock"] - field, beat["time base error"]["clock"], 50)]
+    behind = float(deck5.lag(beat["on the beat again"]["clock"]))
+    assert behind / tl.RULER_LINES == pytest.approx(round(behind / tl.RULER_LINES)) and behind >= 2 * tl.RULER_LINES - 1e-9
+    late = [float(deck5.lag(t)) - behind for t in np.linspace(beat["time base error"]["clock"] - field, beat["time base error"]["clock"], 50)]
     assert max(late) > 0.5 * args.wobble and min(late) < -0.5 * args.wobble and max(map(abs, late)) <= args.wobble + 1e-9
+
+
+@pytest.mark.parametrize("hz, pace", [(0.5, 1.5), (2.0, 1.5), (0.5, 4.0), (5.0, 1.0)])
+def test_each_big_fault_of_act_5_outlasts_the_words_that_describe_it(hz, pace, tmp_path, capsys, monkeypatch):
+    # The slow drum and the stretch are sized in lines. Run the toy faster, or leave the words up longer, and a fault
+    # sized only to fill one window would be over while its caption was still being read.
+    kept = keep_acts(monkeypatch)
+    argv = ["--act", "5", "--stills-only", "--quality", "draft", "--hz", str(hz), "--pace", str(pace),
+            "--out", str(tmp_path), "--media-dir", str(tmp_path / "media")]
+    status, _, err = run(argv, capsys)
+    assert status == 0 and err == ""
+    record = json.loads((tmp_path / "beats" / f"{cli.output_stem(cli.parse_args(argv), '5')}.json").read_text())
+    deck, window = kept["5"].deck, tl.RULER_LINES
+    beat = {b["name"]: b for b in record["beats"]}
+    said = {c["text"].split()[0]: c for c in record["captions"]}
+
+    def read_by(caption, near):             # the model clock when `caption` has had its reading time; the act runs at a steady pace
+        return beat[near]["clock"] + (caption["start"] + cli.reading_time(caption["text"], pace) - beat[near]["seconds"]) * hz
+
+    back_at_full_speed = deck.drum.end
+    assert back_at_full_speed >= read_by(said["Slow"], "slow drum") - 1e-6
+    inside, outside = beat["stretched tape"]["clock"], beat["on the beat again"]["clock"]
+    assert float(deck.stretched(inside)) > 1.0 and float(deck.stretched(outside)) == 1.0
+    for _ in range(60):                     # the moment the head leaves the stretched tape
+        middle = (inside + outside) / 2
+        inside, outside = (middle, outside) if float(deck.stretched(middle)) > 1.0 else (inside, middle)
+    assert outside >= read_by(said["Stretch"], "stretched tape") - 1e-6
+    # Each still costs a whole number of windows, so the lines land on the beat again; at the default settings, one.
+    first, both = float(deck.lag(beat["back on the beat"]["clock"])), float(deck.lag(beat["on the beat again"]["clock"]))
+    assert first / window == pytest.approx(round(first / window)) and first >= window - 1e-9
+    assert (both - first) / window == pytest.approx(round((both - first) / window)) and both - first >= window - 1e-9
+    if (hz, pace) == (cli.DEFAULT_HZ, cli.DEFAULT_PACE):
+        assert (first, both) == pytest.approx((window, 2 * window))
 
 
 def test_the_clock_never_stands_still_while_the_stage_is_showing(tmp_path, capsys, monkeypatch):
@@ -329,5 +365,10 @@ def test_a_late_line_is_painted_to_the_right_by_exactly_its_lateness(tmp_path, c
     assert bent == pytest.approx(expected, abs=0.012)
     assert max(bent) - min(bent) > 0.08
     assert record["captions"][-1]["text"].endswith("part 3.")
+    # Part 1 said the sync pulse tells the dot when to go back. Before a late line is shown landing in the wrong place,
+    # the act has to say why the television does not simply wait for it: sync steers its sweep only slowly.
+    said = [caption["text"] for caption in record["captions"]]
+    bridge = [i for i, text in enumerate(said) if "Sync pulses" in text and "slowly" in text]
+    assert len(bridge) == 1 and bridge[0] < next(i for i, text in enumerate(said) if "arrives late" in text)
     wobble = post_centres(tmp_path / beat["a wobble"]["still"], rows)       # and at full speed it is still bent
     assert max(wobble) - min(wobble) > 0.06
