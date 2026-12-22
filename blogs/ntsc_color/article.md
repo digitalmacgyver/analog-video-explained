@@ -4,7 +4,7 @@
 
 [Part 1](../simple_cvbs_signals/article.md) built a television signal out of
 one number: at each moment, how bright the dot on the screen should be. Part
-2 put that signal on a tape, and part 3 is about straightening out its timing
+2 put that signal on a tape, and [part 3](../time_base_correction/article.md) is about straightening out its timing
 on the way back. None of them says a word about color, although a short
 "colorburst" has sat at the start of every line since part 1 without being
 explained.
@@ -14,7 +14,7 @@ This post walks through the animation
 background is needed. By the end you will know how a color picture rides on
 the old black-and-white signal, what the colorburst is for, and why getting
 the color back out again is harder than putting it in. That last problem is
-taken further in appendix C (comb filters) and appendix D (S-Video).
+taken further in [appendix C](../comb_filters/article.md) (comb filters) and [appendix D](../s_video/article.md) (S-Video).
 
 The toy is the one from part 1: a single line of picture drawn slowly, half a
 line each second. The color signal is drawn much coarser than the real one so

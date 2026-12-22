@@ -189,7 +189,7 @@ each line, and the top of each picture, purely from *when* the sync pulses
 arrive. If they arrive a little early or a little late, the picture lands in
 the wrong place.
 
-That is exactly what goes wrong with videotape, and it is where the next part
+That is exactly what goes wrong with videotape, and it is where [the next part](../helical_scan_timing/article.md)
 picks up.
 
 ## What we simplified

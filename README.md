@@ -14,6 +14,7 @@ are made with [Manim Community Edition](https://www.manim.community/).
 | 3 | The time base corrector: make every line wait in a store, then let each one go on a steady beat; why the size of the store matters; how it patches a gap where the tape lost the signal | `time_base_correction/time_base_corrector.mp4` | [article](blogs/time_base_correction/article.md) | [script](blogs/time_base_correction/script.md) | [`viz/time_base_corrector.py`](viz/time_base_corrector.py) | [plan](viz/time_base_corrector_project_plan.md) |
 | A | Kinds of time base corrector: a tape that keeps losing time drains any small store, and the three ways out. Steer the machine (the studio corrector), store a whole picture (the frame synchronizer), or record first and correct afterwards (software); a ladder by how much each stores | `tbc_kinds/tbc_kinds.mp4` | [article](blogs/tbc_kinds/article.md) | [script](blogs/tbc_kinds/script.md) | [`viz/tbc_kinds.py`](viz/tbc_kinds.py) | [plan](viz/tbc_kinds_project_plan.md) |
 | B | Color on one wire: color rides on the black-and-white signal as a small fast ripple (its size is how strong, its timing is which color), and why a television has trouble pulling the two apart again | `ntsc_color/ntsc_color.mp4` | [article](blogs/ntsc_color/article.md) | [script](blogs/ntsc_color/script.md) | [`viz/ntsc_color.py`](viz/ntsc_color.py) | [plan](viz/ntsc_color_project_plan.md) |
+| C | Comb filters: a television tells color from fine detail by comparing each line with the line before, with the neighbor most like it (2D), with the picture before (3D), or with whichever suits each spot (adaptive) | `comb_filters/comb_filters.mp4` | [article](blogs/comb_filters/article.md) | [script](blogs/comb_filters/script.md) | [`viz/comb_filters.py`](viz/comb_filters.py) | [plan](viz/comb_filters_project_plan.md) |
 | D | S-Video: brightness and color start as two signals and are added only to fit on one wire; a cable with a wire for each leaves the television nothing to guess, so no false color and no dots; the four-pin plug; and what two wires cannot undo | `s_video/s_video.mp4` | [article](blogs/s_video/article.md) | [script](blogs/s_video/script.md) | [`viz/s_video.py`](viz/s_video.py) | [plan](viz/s_video_project_plan.md) |
 | E | Sending the picture through the air: the picture signal sets the strength of a much faster wave, every station has a slot of the dial, what is inside one slot, and how a tuner picks one | `rf_broadcast/rf_broadcast.mp4` | [article](blogs/rf_broadcast/article.md) | [script](blogs/rf_broadcast/script.md) | [`viz/rf_broadcast.py`](viz/rf_broadcast.py) | [plan](viz/rf_broadcast_project_plan.md) |
 | F | Fitting a color picture onto tape: why a recorder writes brightness as the speed of a wave and not its strength, why a home tape is a narrow road, and how the color is slid down to the empty slow end of it ("color under") | `color_under/color_under.mp4` | [article](blogs/color_under/article.md) | [script](blogs/color_under/script.md) | [`viz/color_under.py`](viz/color_under.py) | [plan](viz/color_under_project_plan.md) |
@@ -29,6 +30,7 @@ ln -s /wintmp/analog_video/blog/helical_scan_timing blogs/helical_scan_timing/me
 ln -s /wintmp/analog_video/blog/time_base_correction blogs/time_base_correction/media
 ln -s /wintmp/analog_video/blog/tbc_kinds blogs/tbc_kinds/media
 ln -s /wintmp/analog_video/blog/ntsc_color blogs/ntsc_color/media
+ln -s /wintmp/analog_video/blog/comb_filters blogs/comb_filters/media
 ln -s /wintmp/analog_video/blog/s_video blogs/s_video/media
 ln -s /wintmp/analog_video/blog/rf_broadcast blogs/rf_broadcast/media
 ln -s /wintmp/analog_video/blog/color_under blogs/color_under/media
@@ -53,14 +55,13 @@ Three chapters, each one video with an article and a narration script:
    cannot (a noisy picture).
 
 Appendices go further than a newcomer needs. Each is a video of its own with
-an article and a narration script, and a row is added to the index above as
-each is finished:
+an article and a narration script, and has a row in the index above:
 
 | | Appendix | Status |
 |---|---|---|
 | A | Kinds of time base corrector, by the size of the store: a sliver of a line, a few lines, a whole field or frame, and software that corrects a whole capture after the fact | done |
 | B | Color in the composite signal, and the problem of getting it back out (Y/C separation) | done |
-| C | Comb filters: separating color from brightness with one line, with neighboring lines (2D), with neighboring frames (3D), and adaptively | being built, on B |
+| C | Comb filters: separating color from brightness with one line, with neighboring lines (2D), with neighboring frames (3D), and adaptively | done |
 | D | S-Video: keeping brightness and color on separate wires | done |
 | E | Broadcasting the signal: carriers, channels and what is inside one | done |
 | F | Color-under: how a home video recorder shifts the color down to fit on tape | done |
@@ -98,6 +99,9 @@ and poppler plus tesseract if you rebuild the reference index.
 ./venv/bin/python viz/time_base_corrector.py --help          # chapter 3: the same options, plus the sizes of the stores and of the slip
 ./venv/bin/python viz/time_base_corrector.py --jobs 3        # whole video at 1080p60
 ./venv/bin/python viz/time_base_corrector.py --act 4 --bigger 4 --slip 1.2 --quality medium   # a bigger store, a bigger slip
+
+./venv/bin/python viz/comb_filters.py --help                 # every appendix takes the same options, plus a few of its own
+./venv/bin/python viz/comb_filters.py --jobs 2               # whole video at 1080p60
 ```
 
 Two settings govern how a video feels. `--hz` is how fast the demonstration

@@ -239,7 +239,7 @@ runs on for many lines, the patch can be seen.
 
 And it can only make up for as much lateness as its store allows. That is
 why the size of the store matters so much, and why there are so many kinds
-of corrector.
+of corrector ([appendix A](../tbc_kinds/article.md) takes them in turn).
 
 ## What we simplified
 

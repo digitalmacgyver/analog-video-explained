@@ -15,7 +15,7 @@ ripple is, and what "false color" and "dots" are. By the end you will know
 what is on each of the two wires, why the television's job becomes easy,
 what the four pins of the plug are for, and what two wires cannot do.
 
-The toy is the one from part 1 and appendix B: a small picture drawn slowly,
+The toy is the one from [part 1](../simple_cvbs_signals/article.md) and appendix B: a small picture drawn slowly,
 with a color ripple much coarser than the real one so that it can be seen.
 What was changed is listed under [What we simplified](#what-we-simplified).
 
@@ -174,7 +174,7 @@ methods, and it has them apart again every time it plays. An ordinary
 recorder then adds them together at its output socket, only for the
 television to guess them apart once more. A recorder with an S-Video socket
 skips both steps. How the recorder stores the two on tape is the subject of
-appendix F.
+[appendix F](../color_under/article.md).
 
 That is also where the name comes from. The connection arrived in the late
 1980s with a better home recorder format, S-VHS, whose S stood for "super".
@@ -212,7 +212,7 @@ The video uses plain words. If you read further you will meet these:
   ripple: a striped shirt, a herringbone suit.
 - **The one-wire television is the simplest there is.** It takes the average
   over one ripple as the brightness and the rest as color. Televisions with a
-  comb filter (appendix C) guess better. The monitor whose instructions are
+  comb filter ([appendix C](../comb_filters/article.md)) guess better. The monitor whose instructions are
   quoted above has one for its one-wire input, "to make more accurate Y/C
   separation". Two wires matter most to a set that guesses simply.
 - **Two wires are not perfect either.** Look closely at the right-hand screen

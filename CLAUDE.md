@@ -13,9 +13,10 @@ done); 2, why videotape wobbles (`viz/helical_scan.py`, done); 3, the time base
 corrector (`viz/time_base_corrector.py`, done). Appendices A to F go further
 (kinds of corrector, color, comb filters, S-Video, broadcasting, color-under);
 the author's request for them is `viz/series_prompt_2026-12-22.txt`. A
-(`viz/tbc_kinds.py`), B (`viz/ntsc_color.py`), D (`viz/s_video.py`), E
-(`viz/rf_broadcast.py`) and F (`viz/color_under.py`) are done. The README's
-index and roadmap say where each stands.
+(`viz/tbc_kinds.py`), B (`viz/ntsc_color.py`), C (`viz/comb_filters.py`), D
+(`viz/s_video.py`), E (`viz/rf_broadcast.py`) and F (`viz/color_under.py`):
+all are done. The README's index lists every video with its article, script
+and plan.
 
 **The audience rule governs everything.** Viewers have no signal theory, no
 electronics, no communications background. Explain big ideas visually, at the
@@ -83,6 +84,8 @@ Always run from the repo root with the venv's interpreter.
 ./venv/bin/python viz/tbc_kinds.py --jobs 2         # final 1080p60 to the share, about 15 minutes
 ./venv/bin/python viz/ntsc_color.py --help          # appendix B: the same options, plus --ripples --slip
 ./venv/bin/python viz/ntsc_color.py --jobs 2        # final 1080p60 to the share, about 14 minutes
+./venv/bin/python viz/comb_filters.py --help        # appendix C: the same options, plus --ripples --step --frames
+./venv/bin/python viz/comb_filters.py --jobs 2      # final 1080p60 to the share, about 25 minutes
 ./venv/bin/python viz/s_video.py --help             # appendix D: the same options, plus --ripples --picture
 ./venv/bin/python viz/s_video.py --jobs 2           # final 1080p60 to the share, about 16 minutes
 ./venv/bin/python viz/rf_broadcast.py --help        # appendix E: the same options, plus --cycles --swing
@@ -175,6 +178,21 @@ Always run from the repo root with the venv's interpreter.
   its panels in `avlib/color_panels.py` on the grid in `avlib/color_layout.py`.
   The color is "a ripple" in every caption; it is drawn far fatter than the
   real one (`--ripples`, 36.5 to a line against the real 227.5).
+- Appendix C's machine is `avlib/comb.py`: `Film` and `MovingSignal` (a
+  picture that changes by row and from one picture to the next), and
+  `LineComb`, `Comb2D`, `FrameComb` and `AdaptiveComb`, each a `Separator`
+  that also answers `weights` and `compared`. Its panels are in
+  `avlib/comb_panels.py` on the grid in `avlib/comb_layout.py`.
+- To change one set of panels for another, do it in one stretch
+  (`CombAct.hand_over` in `viz/comb_filters.py`). Two lingers, one fading out
+  and one fading in, leave the stage empty between them, and the stall check
+  reports it.
+- Side-by-side screens of whole pictures run at two pictures a second
+  whatever `--hz` is (`fast_speed` in `viz/comb_filters.py`): slow enough not
+  to flash, fast enough that the dot is seen sweeping.
+- A still of a fault should be taken on a line that shows it: ask for the
+  kind of line by a landmark (`CombAct.top`, `sliding_back`), and show the
+  cure on the same kind of line.
 - Appendix D's machine is `avlib/svideo.py`: `Pair` (the two signals a color
   picture starts as, and their sum), `Mix.join(at, over)` (the adding, as
   something watched), `Feed.change(at, way)` (what a television is handed, by

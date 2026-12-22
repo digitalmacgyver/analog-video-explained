@@ -254,8 +254,8 @@ and 5, so the recorder takes 3.
 Tape cannot hold a signal arranged like this, any more than it could hold
 part 1's signal with its timing intact ([part 2](../helical_scan_timing/article.md)).
 A home video recorder rearranged the signal before recording it, and moved
-the color down to the slow end of the dial to do so. That is the next
-appendix.
+the color down to the slow end of the dial to do so. That is
+[the next appendix](../color_under/article.md).
 
 ## A footnote: why 15,734 lines a second
 

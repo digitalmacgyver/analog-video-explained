@@ -213,6 +213,6 @@ Finished 2026-12-22. `/wintmp/analog_video/blog/color_under/color_under.mp4`: 19
 - **Per-line details are left out**: the slanted head gaps, the doubled burst, other formats' pilot signals. None was confirmed in a source read. The color wave's turn from line to line has one sentence in the article.
 - **`opens_on` is tuned to the default cut.** At other `--hz`, `--pace` or `--lines` the acts still hold (the tests run two settings), but a still may wait some lines for an ordinary one, and a caption then stays up longer than its reading time.
 - **The toy picture is black and white**, so what color-under costs the color is seen only on the maps.
-- **The doors are plain text.** The article links appendix B; appendices A, C and D are named without links, to be added when their articles are in this branch's history.
+- **The doors are plain text**: closed once every appendix was in the tree (2026-12-22). The article now links appendices A, B, C and D.
 - **No voice-over.** `script.md` has 550 words of narration, each line fitted to its caption's time at 2.6 words a second.
 - **`README.md` and `CLAUDE.md` are untouched**, as the brief asked: the index row, the roadmap's "done" and the guide's lines for this appendix are in the build report, for whoever merges.

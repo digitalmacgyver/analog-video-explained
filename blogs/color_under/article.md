@@ -171,7 +171,7 @@ exactly where the color lives.
 The recorder's answer starts with taking the picture signal apart:
 brightness one way, color the other. In the video this is a box with one
 wire in and two out. How a circuit tells the two apart is a story of its own
-([appendix B](../ntsc_color/article.md) and appendix C). Engineers call the
+([appendix B](../ntsc_color/article.md) and [appendix C](../comb_filters/article.md)). Engineers call the
 two halves *luminance* and *chrominance*, or luma and chroma, or just Y and
 C.
 
@@ -265,7 +265,7 @@ with one wobble. This is two.
 
 ![The same stage, still running](media/stills/color_under_act4/06_two_doors_out.png)
 
-**S-Video (appendix D).** Inside the recorder the brightness and the color
+**S-Video ([appendix D](../s_video/article.md)).** Inside the recorder the brightness and the color
 are already apart. Putting them back together only for the television to
 pull them apart again is wasted effort, and each time it is done a little
 more is lost. A recorder can hand the two over still apart, on two wires in
@@ -273,7 +273,7 @@ one cable. The servicing note says of the sharper recorders that came later:
 "a Y/C connector is provided to feed the chroma and luminance signals
 directly to specially equipped monitors."
 
-**Kinds of corrector (appendix A).** What can be done about a signal whose
+**Kinds of corrector ([appendix A](../tbc_kinds/article.md)).** What can be done about a signal whose
 timing wanders depends on how much of it a corrector can hold at once.
 
 ## What we simplified

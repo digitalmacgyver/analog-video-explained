@@ -16,7 +16,7 @@ This post walks through the animation
 recorder and slows it down until you can watch it happen. No electronics
 background is needed. By the end you will know how a tape holds a picture, why
 the heads have to spin, and what a *time base error* is. Fixing it is the job
-of part 3.
+of [part 3](../time_base_correction/article.md).
 
 The toy matches the toy television of part 1: a 9-line picture, with half a
 line coming off the tape each second. The faults are made enormous so that you

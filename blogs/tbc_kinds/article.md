@@ -209,7 +209,7 @@ One more thing. In descriptions of video equipment you will meet the words
 "line", "2D", "3D" and "adaptive". They are not rungs of this ladder. They
 sort the ways of separating the color in a signal from its brightness, which
 is a different job, done after the timing has been put right. That is the
-subject of Appendix C.
+subject of [Appendix C](../comb_filters/article.md).
 
 ## What we simplified
 
@@ -241,7 +241,7 @@ The animation is a faithful miniature, but a miniature all the same.
   average.
 - **The store of pictures is simplified.** It has room for a picture and a
   bit, and it works in whole pictures. Real ones may work in fields (the two
-  passes that make up a picture in part 1) and repeat or leave out one of
+  passes that make up a picture in [part 1](../simple_cvbs_signals/article.md)) and repeat or leave out one of
   those.
 - **The gauge is tidied after a gap.** When the signal comes back after
   stopping, the store holds old pictures that will never be sent. The gauge

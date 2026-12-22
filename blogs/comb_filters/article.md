@@ -52,7 +52,7 @@ The plot shows two lines of the signal at once. The amber one is the line
 the dot is painting now. The teal one is the line before it. On the small
 screen, the ring marks the place on the line before that the dot's place is
 being compared with. It is two rows up, not one, because a picture is sent
-as two passes of alternate rows, as in part 1, and "the line before" is the
+as two passes of alternate rows, as in [part 1](../simple_cvbs_signals/article.md), and "the line before" is the
 row above in the same pass.
 
 In most of a picture, one line is very like the next. So the two curves lie
@@ -230,7 +230,7 @@ as two separate features.
 
 **None of it is needed if the two never share a wire.** The whole problem
 comes from adding brightness and color together. Keep them on two wires all
-the way and there is nothing to pull apart. That is S-Video, and appendix D.
+the way and there is nothing to pull apart. That is S-Video, and [appendix D](../s_video/article.md).
 
 ## The ladder in numbers
 
