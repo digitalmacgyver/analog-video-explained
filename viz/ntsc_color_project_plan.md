@@ -148,8 +148,8 @@ blogs/ntsc_color/            article.md, build_script.py, script.md, media -> th
 
 **Files:** Create `viz/avlib/color_layout.py`, `viz/avlib/color_panels.py`. Test: `tests/test_color_panels.py`.
 
-- [ ] Step 1: Tests first, red: boxes sit in the safe frame and do not overlap; the plot and the rows hold one axis object, and the dot on a row is under the pen on the plot whenever it is lit; a bar's name is centered under its bar; the three plots of the separation stage hold one axis object; the close-up's crest marker is under the band's color for that ripple, and at the band's left end during the burst; a row paints what the model says (pixel checks: the bars' colors in order; a gray row for the black-and-white television); the new palette passes the contrast and color-blind checks; every stage is lint-clean while it runs.
-- [ ] Step 2: Implement. Run green.
+- [x] Step 1: Tests first, red: boxes sit in the safe frame and do not overlap; the plot and the rows hold one axis object, and the dot on a row is under the pen on the plot whenever it is lit; a bar's name is centered under its bar; the three plots of the separation stage hold one axis object; the close-up's crest marker is under the band's color for that ripple, and at the band's left end during the burst; a row paints what the model says (pixel checks: the bars' colors in order; a gray row for the black-and-white television); the new palette passes the contrast and color-blind checks; every stage is lint-clean while it runs.
+- [x] Step 2: Implement. Run green. (23 tests.)
 - [ ] Step 3: Render one still of each stage, look at them at full and half size, fix what is wrong. Commit.
 
 ### Task 3: The acts and the command line
