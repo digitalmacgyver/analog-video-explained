@@ -176,6 +176,20 @@ class ActScene(scene.ActScene):
         """Bring in a part of a panel that has a setter of its own (0 hidden, 1 fully drawn) while the clock runs."""
         return scene.Change(panel.dynamic, setter, seconds)
 
+    def swap(self, leaving, arriving, seconds: float = 1.4) -> list[scene.Change]:
+        """One set of panels makes way for another in the same place while the clock runs.
+
+        The first set is gone before the second begins to arrive, so the
+        words of one are never drawn over the words of the other.
+        """
+        def out(panel, start):
+            return scene.Change(panel.static, lambda a: panel.set_presence(start * max(0.0, 1 - 2 * a)), seconds)
+
+        def come(panel):
+            return scene.Change(panel.static, lambda a: panel.set_presence(max(0.0, 2 * a - 1)), seconds)
+
+        return [*(out(panel, panel.presence) for panel in leaving), *(come(panel) for panel in arriving)]
+
     def bring(self, chart, key: str, seconds: float = 0.8) -> scene.Change:
         """Bring in one keyed part of a map while the clock runs."""
         return scene.Change(chart.dynamic, lambda a: chart.show(key, a), seconds)
@@ -221,7 +235,7 @@ class Hook(ActScene):
         self.sweep()
         self.beat("down a wire")
         self.say("A broadcast has no wire. The same signal has to cross miles of open air.")
-        self.sweep(self.fade(stage.wire, 0.0), self.fade(stage.air))
+        self.sweep(*self.swap([stage.wire], [stage.air]))
         self.beat("through the air")
         self.say("It makes the trip riding on a radio wave. Here is how.")
         self.sweep()
@@ -296,7 +310,7 @@ class Act2(ActScene):
         self.sweep(self.fade(stage.air))
         self.beat("the jumble")
         self.say("Sort the carriers by speed, slower to the left and faster to the right: a dial.")
-        self.sweep(*(self.fade(strip, 0.0) for strip in strips), self.fade(stage.dial))
+        self.sweep(*self.swap(strips, [stage.dial]))
         self.beat("the dial")
         self.say("Each station has a slot of this dial to itself. That slot is its channel.")
         self.sweep()
