@@ -310,16 +310,23 @@ class ActScene(Scene):
         else:
             self.wait(length + 1e-9, frozen_frame=True)
 
-    def drive(self, seconds: float, speed_from: float, speed_to: float, on_speed=None) -> None:
+    def drive(self, seconds: float, speed_from: float, speed_to: float, on_speed=None, land_on: float | None = None) -> None:
         """Advance the clock for `seconds` while its speed slides between two values (lines per second).
 
         The speed changes by the same factor every second, and the screen's
         exposure follows it, so a picture too fast to follow is drawn as a
         camera would see it.
+
+        `land_on` makes the drive end with the clock at that time within a
+        picture, by moving its starting point. Use it only when the drive
+        starts too fast to follow: a steady picture looks the same wherever
+        in the picture the clock happens to be.
         """
         length = self._span(seconds)
         start = self.stage.clock.get_value()
         k = math.log(speed_to / speed_from)
+        if land_on is not None:
+            start += (land_on - start - self.drive_lines(length, speed_from, speed_to)) % self.stage.model.period
 
         def step(_mobject, a):
             lines = speed_from * length * (a if k == 0 else math.expm1(k * a) / k)
@@ -442,16 +449,15 @@ class Hook(ActScene):
 
     act = "hook"
     STEADY, SLOWING, LINES_AFTER = 4.0, 9.0, 5.0      # seconds, seconds, line periods
+    FIRST_LINE = 1.0              # the slow-down ends as the first line of a picture begins
+    DOT_AT = 0.65                 # the act ends with the dot this far through a line: lit, and clear of the edges
 
     def construct(self):
         model = MiniRaster(self.s.lines)
         fast, slow = ntsc.FH_HZ, self.s.hz            # a real set's line rate, and ours
-        # Start the clock so that the slow-down ends exactly as the first line of a picture begins.
-        travel = self.drive_lines(self.STEADY, fast, fast) + self.drive_lines(self.SLOWING, fast, slow)
-        begin = 1.0 + model.period * math.ceil(travel / model.period) - travel
         scale = overlay.SpeedScale(slow, fast)
         name = overlay.VideoTitle(VIDEO_TITLE, VIDEO_SUBTITLE)
-        stage = self.make_stage(model, panels=("crt",), t_start=-math.inf, clock=begin, extras=[scale, name])
+        stage = self.make_stage(model, panels=("crt",), t_start=-math.inf, clock=self.FIRST_LINE, extras=[scale, name])
         stage.exposure.set_value(exposure_for(fast / self.fps))
         stage.refresh()
         self.open()
@@ -459,11 +465,13 @@ class Hook(ActScene):
         self.drive(self.STEADY, fast, fast, on_speed=scale.set)
         self.beat("steady picture")
         self.say(f"Slow it down about {round_to_two_figures(fast / slow)} times...")
-        self.drive(self.SLOWING, fast, slow, on_speed=scale.set)
+        self.drive(self.SLOWING, fast, slow, on_speed=scale.set, land_on=self.FIRST_LINE)
         stage.exposure.set_value(exposure_for(slow / self.fps))
         self.beat("slowed down")
         self.say("...and it turns out to be one moving dot.")
-        self.run(self.LINES_AFTER)
+        # Stop part-way along the first line, at or after LINES_AFTER, on which the beam is drawing.
+        self.run(next(lines for lines in (self.LINES_AFTER + self.DOT_AT + extra for extra in range(self.s.lines))
+                      if model.beam_on(self.FIRST_LINE + lines)))
         self.beat("one moving dot")
         self.close()
 

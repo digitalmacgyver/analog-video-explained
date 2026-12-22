@@ -244,3 +244,17 @@ def test_finale_speeds_back_up_to_a_whole_steady_picture(tmp_path, capsys):
         assert brightness(row, 0.95) > 200 and brightness(row, 0.5) > 90 and brightness(row, 0.05) < 60
     assert brightness(0, 0.95) > 200 and brightness(rows - 1, 0.2) > 30      # and so are the two half rows
     assert record["captions"][-1]["text"].startswith("It all depends on exact timing")
+
+
+@pytest.mark.parametrize("lines", [5, 9, 13])
+def test_the_hook_ends_with_the_dot_lit_and_part_way_along_a_row(lines, tmp_path, capsys):
+    from avlib.raster import MiniRaster
+    status, _, _ = run(["--act", "hook", "--lines", str(lines), "--stills-only", "--quality", "draft",
+                        "--out", str(tmp_path), "--media-dir", str(tmp_path / "media")], capsys)
+    assert status == 0
+    record = json.loads(next((tmp_path / "beats").glob("*.json")).read_text())
+    beat = next(b for b in record["beats"] if b["name"] == "one moving dot")
+    model = MiniRaster(lines)
+    assert bool(model.beam_on(beat["clock"]))                       # the still that says "one moving dot" shows one
+    assert 0.4 < float(model.beam_x(beat["clock"])) < 0.9
+    assert float(model.level(beat["clock"])) > 40                   # and it is bright enough to see
