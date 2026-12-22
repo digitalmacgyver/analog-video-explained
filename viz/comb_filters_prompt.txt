@@ -1,0 +1,153 @@
+PROMPT FOR APPENDIX C: COMB FILTERS (LINE, 2D, 3D AND ADAPTIVE)
+===============================================================
+
+This file records what was asked for and how it was read. The design that
+answers it is viz/comb_filters_project_plan.md.
+
+1. From the author, 2026-12-22 (verbatim; the whole message is in
+   viz/series_prompt_2026-12-22.txt)
+-------------------------------------------------------------------------
+
+"Then make a few appendicy videos that to into more detail on TBCs than is
+appropriate for our conceptual overview in chapter 3, focusing on types of
+time basae correctors, from the most basic: line correctioin that scans and
+corrects a few lines at a time at most, to 2d frame or field based
+correction, to 3d correction that can look "ahead" or "back" to adjacent
+frames. It may be worthwhile researching the vhs-decode's software
+implementation and docs of its TBC for some of these appendices - if you do
+distill that information and add it into our knowledgebase/index in
+/wintmp/analog_video/docs. Maybe make yet another appendix on hererogeneous
+adapative filters, which use 3d by default, to handle smooth / constant
+regions, but will intelligently fall back to 2d or line based correction in
+high motion regions."
+
+"Also add an appendix video companion on basic color encoding in the
+CVBS/NTSC system and introduce the problemn of Y/C separation."
+
+2. How the request was read
+---------------------------
+
+The research the request asked for (vhs-decode, ld-decode and their tools;
+in the index under decode_projects) found that "line", "2D", "3D" and
+"adaptive" are, in every source read, names for COMB FILTERS: the circuits
+or programs that separate color from brightness. No source describes a 2D or
+3D time base corrector. viz/tbc_kinds_prompt.txt sets this out. So the
+ladder the author describes, from a line at a time, to neighboring lines of
+one picture, to neighboring pictures, to "3D by default, falling back to 2D
+or line where the picture moves", is the subject of THIS appendix, told as
+what it is in the sources: kinds of comb filter. Appendix A covers the kinds
+of time base corrector.
+
+This appendix follows appendix B ("Color on one wire", viz/ntsc_color.py),
+which ends its act 4 on a card of three ways of dealing with the problem of
+telling color from brightness: "a simple filter", "a comb filter" ("Compare
+each line with its neighbor: a comb filter. That is Appendix C.") and
+S-Video (appendix D).
+
+3. From the original brief (INITIAL_VIZ_PROMPT.txt), still governing
+--------------------------------------------------------------------
+
+The audience has no signal theory, communications or electronics background.
+Explain the big ideas visually, at the level of a public-television programme
+on how a dam makes electricity. An appendix may go further than a chapter,
+but it is for the same viewer: someone who has watched parts 1 to 3 and
+appendix B. Every new idea is shown before it is named.
+
+4. From the author, 2026-12-21, on how these videos should move
+----------------------------------------------------------------
+
+Animations keep going whenever they are on screen. The pace of presentation
+is set by --pace (default 1.5) and the speed of the model by --hz (default
+half a line a second). Things too small or too fast to see are slowed down
+and exaggerated until they can be seen.
+
+5. Design direction
+-------------------
+
+Working title: "Comb filters: telling color from detail". Subtitle exactly:
+"Analog video from the ground up · Appendix C".
+
+It uses appendix B's model and panels (viz/avlib/color.py: ColorSignal,
+ColorPicture, SimpleSeparator, LineComb, TwoWires; viz/avlib/color_panels.py:
+WavePlot, ColorScreen, CloseUp, separation_stage; the grid in
+viz/avlib/color_layout.py; the scene helpers in viz/avlib/color_scene.py)
+and its words: the color is "a ripple", "taken as brightness", "taken as
+color", "false color", "dots".
+
+What the viewer must be left with:
+
+1. Where appendix B left it: the simple way takes fine stripes for color
+   (false color) and leaves ripple in the brightness (dots).
+2. The clue that was built into the signal. There are 227 and A HALF ripples
+   to a line. Because of the half, the ripple on one line is upside down
+   compared with the line above. Brightness on two neighboring lines is
+   nearly the same. So add the two lines and the ripple cancels, leaving
+   brightness; take one from the other and brightness cancels, leaving the
+   ripple. That is a comb filter working a line at a time.
+3. Where that fails: where the picture itself changes from one line to the
+   next (the top or bottom edge of a colored shape). The two lines are not
+   alike, and a row of dots hangs along the edge. The cure within one
+   picture: look at the line above AND the line below, and lean on whichever
+   is more like this one. Engineers call that a 2D comb, because it looks
+   along the line and up and down the picture.
+4. The third direction is time. At the same spot one picture later, the
+   ripple is upside down again. If nothing has moved, that spot is the very
+   same piece of picture, so adding and subtracting the two pictures takes
+   color and brightness apart perfectly, fine stripes and all. That is a 3D
+   comb: along the line, down the picture, and back through time.
+5. But where something moved, the two pictures are not alike there, and the
+   3D comb leaves a mess that trails the movement.
+6. So a good comb decides spot by spot: where the picture is still, compare
+   with the picture before; where it moves, fall back to the neighboring
+   lines; where even those disagree, fall back to the simple way. That is an
+   adaptive comb, and it is what the author's "3D by default, falling back
+   to 2D or line where there is motion" describes.
+7. Two doors out, one caption each: comparing one picture with the next only
+   works if every line arrives exactly when it should, which is one more job
+   for part 3's time base corrector; and the whole problem disappears if
+   brightness and color are never put on one wire (appendix D, S-Video).
+
+How to show it:
+
+- No formulas. "1D", "2D", "3D" and "adaptive" are named on screen only
+  after the thing has been shown, as the names an engineer uses. No
+  "luma", "chroma", "subcarrier", "phase", "bandpass", "notch", "spatial",
+  "temporal" or "correlation" on screen; the article may name each once.
+- Appendix B's toy pictures are the same on every line, so its LineComb is
+  exact. This appendix needs pictures that change from line to line (a
+  colored block with a top and a bottom edge) and from picture to picture (a
+  block that moves, or a part of the picture that moves while the rest
+  stays), in new files: a new model module beside avlib/color.py, not edits
+  to it.
+- Show the comb's arithmetic with the picture itself, not with symbols: two
+  lines' signals one above the other with the ripple visibly upside down,
+  their sum with the ripple gone, their difference with only the ripple.
+- A side-by-side of the painted pictures is the pay-off of each act: simple
+  against line comb; line comb against 2D at a color edge; 2D against 3D on
+  fine stripes, still and then moving; and last the adaptive one.
+- Numbers come from the reference index, cited to document and page: 227½
+  ripples to a line (smpte_170m p.8); the line comb and its "hanging dots",
+  the frame comb that is perfect only on still pictures, adaptive switching
+  per point (composite_decoder_wp p.5; engineer_guide_encoding_decoding
+  p.38); the decode projects' ntsc2d ("three lines of one field", itself
+  adaptive), ntsc3d ("combines information from lines across five fields";
+  "Motion adaptive: a frame comb against the neighbouring frames where the
+  picture is still ... elsewhere a 2D line comb") and ntsc3dnoadapt
+  ("horrible results for moving images, but essentially perfect output for a
+  still image") in the decode_projects index entry, section 4. That unstable
+  tape sources defeat a decoder is on composite_decoder_wp p.2. If more is
+  needed, research primary sources and add them to the knowledge base under
+  the slug web_comb_filters.
+- One clock; shared axes share one mapping object; the clock never stops
+  while the stage can be seen; Noto Sans, font size 18 or more; labels never
+  ride on moving marks; a caption that does not fit is reworded; American
+  spelling; new colors checked for contrast and for color-blind viewers.
+- A steady picture at full speed is the same on every frame and fails the
+  stall check (tools/qa/stalls.py): run a screen slowly enough for the dot
+  to be seen, as appendix B's opening does.
+- About four to six minutes at the default pace: a hook and five or six
+  short acts, each adding one idea. --pace and --hz work as in the chapters.
+
+Not to be said, because no source supports it: that any of these is a kind
+of time base corrector; that a 3D comb "looks ahead" to fix timing; that a
+comb filter adds detail that was not sent.

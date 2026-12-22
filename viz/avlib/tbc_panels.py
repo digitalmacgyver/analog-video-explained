@@ -59,7 +59,7 @@ class Shelf(Panel):
     name = "shelf"
     PAD = 0.07               # between a bar and the edge of its row
 
-    def __init__(self, store, plot, box: Box = bl.SHELF, heading: str = "Waiting in the store",
+    def __init__(self, store, plot, box: Box = bl.SHELF, heading: str = "How long each line waits",
                  heading_y: float = bl.SHELF_HEADING_Y):
         super().__init__()
         self.store, self.plot, self.box, self.axis = store, plot, box, plot.time_axis

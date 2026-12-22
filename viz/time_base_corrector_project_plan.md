@@ -43,7 +43,8 @@
 | 2 · Make every line wait | the corrector spots each line by its sync pulse and holds it back; early lines wait longer, late ones less; every wait ends on the beat; what comes out is the same signal, a little later, and steady | the signal off the tape; under it one bar per line, from the moment it arrives to the moment it leaves; under that the signal sent on; a small television showing a straight post |
 | 3 · When the store runs dry | the place lines wait is a store, kept half full; it can make up for half its size either way and no more; a bigger slip runs it dry and the lateness gets through | the same, with a gauge of how full the store is; the tape falls 0.8 of a line behind; bars shrink to nothing; the post kinks |
 | 4 · A bigger store | three times the store rides out the same slip; real correctors and their stores | the same slip with a store of three lines; a numbers card |
-| 5 · A steady picture | through the corrector every row is painted in place; at full speed the picture is steady; the box changes when, not what | chapter 2's last stage; a switch; marks snap to the center line; speed-up |
+| 5 · Patching a gap (added after the review: see "As built") | a tape also loses pieces of signal outright; the gap goes through the store untouched; the corrector fills it from the line it sent before; a lost sync pulse is replaced by the corrector's own | act 4's stage; a scratch once every sweep, first across the post, then across a sync pulse; a soft band on the corrected signal where it was patched |
+| 6 · A steady picture | through the corrector every row is painted in place; at full speed the picture is steady; beside it the same tape uncorrected; what a corrector does not mend | chapter 2's last stage; a switch; marks snap to the center line; speed-up; a second television |
 
 ### The miniature and its sources
 
@@ -80,7 +81,7 @@ All from `/wintmp/analog_video/docs/_index` (the survey for this chapter is `_in
  +-----------+                +--------------------------+   chapter 2 had its three lamps,
  | small     |                | IN   (3 lines, same axis) |   two: "Straight off the tape" and
  | screen    |                +--------------------------+   "Through the corrector".
- +-----------+                "Waiting in the store"
+ +-----------+                "How long each line waits"
  "In the store"               [ SHELF: one bar per line  ]
  [ gauge ]                    "Signal sent on"
   empty    full               +--------------------------+
@@ -146,7 +147,7 @@ blogs/time_base_correction/ article.md, build_script.py, script.md, media -> the
 
 ### Task 5: Final review
 
-- [ ] One fresh reviewer over the whole branch and the stills; one fix pass, each fix test-first; rulings and deferred minors reported.
+- [x] One fresh reviewer over the whole branch and the stills; one fix pass, each fix test-first; rulings and deferred minors reported.
 
 ## Risks
 
@@ -165,21 +166,30 @@ The story, the model and the layout are as designed. What changed while building
 - **The stills of the slip are taken late in a sweep of the plots** (`worst_of_slip`), while the small store is certainly dry. At the slip's exact peak the plots had usually just been wiped and showed almost nothing.
 - **The lamps read "Straight in" and "Corrected"** in the last act (the opening spells them out as "Straight from the tape" and "Through a corrector"), and the plot there is headed "Signal to the television": after the switch it is no longer the signal off the tape.
 - **The ending is a comparison.** After the speed-up the plan left the steady picture alone on screen under the last three captions. A steady picture at full speed does not move at all, so the stall check found 25 seconds of a still frame. A second television now comes in beside the first, fed straight from the same tape and still wobbling (`bp.beside_screen`, `bl.BESIDE`), and the closing words are said over the pair.
-- **Words.** "The corrector changed nothing in the picture, only when each line arrives" was shortened to fit the caption band. The numbers card names its real corrector "a studio corrector of 1985" (the Ampex TBC-6; the manual in the reference folder is its PAL edition, which the article says).
+- **Words.** The numbers card names its real corrector "a studio corrector of 1985" (the Ampex TBC-6; the manual in the reference folder is its PAL edition, which the article says).
+- **An act on patching was added after the review (act 5).** The brief's second note describes the corrector as a box that takes in a signal that is badly timed *or corrupted* ("missing a line entirely, or a blank/burst area that is missing, or signal dropouts midline") and repairs it. The video as first finished showed only timing, and its last captions said the corrector "cannot mend what the tape has lost". Act 5 now shows a scratch wiping out part of a line (`Deck.lose`), the gap going through the store untouched, the corrector patching it from the line it sent before (`Store.mend`; Ampex 1986, p.84), and a lost sync pulse replaced by the corrector's own (Tektronix, p.25). The old act 5 is act 6, and its closing words now say what a corrector does not mend: a noisy picture.
+- **The opening ends on a comparison too.** Its last caption used to be said over a steady picture, which at full speed is a still frame. The lamps now give way to a second television fed straight from the same tape.
+- **The switch in the last act comes a second after the words that announce it.** As first built the words came up a whole field (up to nine seconds) before the switch, because the switch waits for a field to end. The act now starts so that a field ends just after its first caption arrives, takes its still of the bent post there, and says "Now the signal goes through the corrector first" one second before the next field ends.
+- **The strip of bars is headed "How long each line waits".** It was headed "Waiting in the store", but a bar is a wait, not an amount: the strip is empty for half of each line while the gauge reads half full.
+- **The numbers card gives a frame synchronizer "a whole picture in all"**, not "any amount": its source calls it "a time-base corrector having a correction range of one field or one frame".
 - **Task 3's draft render was skipped.** The acts were checked from their stills and by the tests, and the stall check and the look at the frames were done on the final render instead.
 
-**Checks that were run on the final files**
+**Checks that were run on the final files** (after the review's fix pass)
 
-- Final render, 1080p60, `--jobs 2` on a machine shared with three other jobs: 20 minutes. The last act was rendered again after its ending changed, and the six acts joined again. `ffprobe`: 1920x1080, 60 frames a second, 23,104 frames, which is the timing file's 385.07 seconds to the frame.
-- No layout problem at any of the 32 beats. No caption up for less than 6.9 seconds.
-- The stall check over the finished file (`tools/qa/stalls.py`) finds the picture standing still only in the opening, where the corrected picture is steady at full speed (10 to 26 seconds), behind the full-screen card, and for half a second as the speed scale gives way to the second television.
-- The whole test suite: 523 tests, all passing, in just under twelve minutes. Chapter 2's timing file, made again after the shared pieces were moved, is identical to the one from its final render.
-- Every still was read at full size or two-thirds size while the acts were written, and all 32 final ones again at half size in contact sheets; the ending's at full size. All 20 pictures the article links to exist.
-- The narration script was generated from the final timing file: 610 words, every line fitting its caption's time on screen at 2.6 words a second.
+- Final render, 1080p60, `--jobs 2` on a machine shared with other jobs: 30 minutes. The last act was rendered again after its switch was retimed, and the seven parts joined again. `ffprobe`: 1920x1080, 60 frames a second, 26,055 frames, which is the timing file's 434.25 seconds (7 minutes 14 seconds) to the frame.
+- No layout problem at any of the 36 beats. No caption up for less than 6.9 seconds.
+- The stall check over the finished file (`tools/qa/stalls.py`) finds the picture standing still for seven seconds in the opening, where the corrected picture is steady at full speed under "the picture holds still" (10 to 17 seconds); behind the full-screen card; and for half a second as the speed scale gives way to the second television.
+- The whole test suite before the last one-line change: 534 passed, 1 failed (the last act's switch came ten seconds after its caption at `--lines 13 --hz 0.25 --pace 2`). After the change, chapter 3's tests and the tape model's: 123 passed. The whole suite is run again when the appendices are merged.
+- Every still of the final render was read at half size in contact sheets (acts 2 to 4 at a third), and the new and changed ones at 720p while the acts were written. All 28 pictures the article links to exist.
+- The narration script was generated from the final timing file: 704 words, every line fitting its caption's time on screen at 2.6 words a second.
 
 ### Known loose ends
 
-- The opening holds a steady picture for about fifteen seconds under two captions (10 to 26 seconds). It is the point of the opening, and chapters 1 and 2 open the same way, but nothing moves.
+- The opening holds a steady picture for about seven seconds under "the picture holds still" (10 to 17 seconds). It is the point of the opening, but nothing moves. (Appendix B's opening avoids the same thing by running slowly enough to see the dot paint.)
+- Act 5's patch is perfect because every line of the toy's picture is the same; a real patch is only nearly right. Its gaps are far bigger and more regular than real ones. The article says both.
+- At default settings act 5's first gap falls in the vertical sync, so its first still shows no hole on the small television yet; the next still does.
+- The band that marks a patched stretch has no entry in the plot's key; the caption names it.
+- Typed-in offsets in the script and panels (`tl.SOURCE.top + 0.31`, `CHIP_HEIGHT + 0.28`, `OUT_HEADING_Y - 0.20`) are not on the layout grid.
 - In the last act the signal's trace stays amber after the switch to "Corrected".
 - In the store stage's top plot, a slip of more than half a line can look slightly early against the faint "on time" trace, which repeats every line.
 - What a real corrector does past its range (repeat or skip lines) is said in the article and not shown.
@@ -187,5 +197,6 @@ The story, the model and the layout are as designed. What changed while building
 - The corrector's delay is left out of the opening and the last act: the corrected picture replaces the uncorrected one on the spot.
 - The numbers card's studio corrector is from the PAL edition of its manual.
 - With `--hz` well above the default, the last act's row-by-row still is taken after the whole picture has been repainted.
+- The last act's still of the bent post is taken a second after its caption arrives, before the caption can have been read, so that the switch can follow the next caption promptly.
 - `main`, `output_stem`, `render_act` and `render_side_by_side` are nearly the same in all three chapter scripts.
 - Never rendered at final quality: any setting but the defaults. The tests run every act at three settings as stills.

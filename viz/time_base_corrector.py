@@ -7,7 +7,8 @@ between the two. It is a black box with one idea in it: no machine can hurry
 a line that is late, but any line can be made to wait. Every line goes into
 a store as it arrives and is let out again on a steady beat. The acts show
 that, then what happens when the tape falls further behind than the store
-has in hand, and why a bigger store copes. The errors are made far bigger
+has in hand, why a bigger store copes, and how the corrector patches a gap
+where the tape has lost the signal outright. The errors are made far bigger
 than real ones so they can be seen. Nothing stops moving while it is on
 screen: captions change over it.
 
@@ -28,13 +29,13 @@ OPTIONS
     --store F        Acts 2 and 3: how many lines the corrector's store has room
                      for. From 0.5 to 2. Default 1. It is kept half full, so it can
                      make up for half that much either way.
-    --bigger F       Act 4: the room in the bigger store, in lines. At most 6, and
-                     more than --store plus four times --wobble. Default 3.
+    --bigger F       Acts 4 and 5: the room in the bigger store, in lines. At most 6,
+                     and more than --store plus four times --wobble. Default 3.
     --slip F         Acts 3 and 4: how far behind the tape falls at its worst, in
                      lines. It has to run the small store dry (more than half of
                      --store, plus --wobble) and fit in the bigger one (less than
                      half of --bigger, less --wobble). Default 0.8.
-    --act NAME       Which part to render: all, hook, 1, 2, 3, 4, 5 or capstone.
+    --act NAME       Which part to render: all, hook, 1, 2, 3, 4, 5, 6 or capstone.
                      Default all (every act, joined into one video). "capstone" is
                      the corrector at work with no captions, for looping.
     --frames K       Pictures to show in the capstone. Default 2.
@@ -52,7 +53,7 @@ OPTIONS
 
 OUTPUT
     DIR/time_base_corrector[_PART][_linesN][_hzF][_paceF][_wobbleF][_storeF][_biggerF][_slipF][_QUALITY].mp4
-                                            PART is hook, act1 ... act5 or capstone; the
+                                            PART is hook, act1 ... act6 or capstone; the
                                             other pieces appear only when not the default
     DIR/stills/<same name>/NN_<beat>.png    one still per beat (the folder is emptied first)
     DIR/beats/<same name>.json              caption and time of every beat
@@ -94,14 +95,16 @@ from avlib.tbc import Store  # noqa: E402
 
 DEFAULT_OUT = "/wintmp/analog_video/blog/time_base_correction"
 NAME = "time_base_corrector"
-ACT_CHOICES = ("all", "hook", "1", "2", "3", "4", "5", "capstone")
+ACT_CHOICES = ("all", "hook", "1", "2", "3", "4", "5", "6", "capstone")
 VIDEO_TITLE = "The time base corrector"
 VIDEO_SUBTITLE = "Analog video from the ground up \u00b7 Part 3"
 MAX_LINES = 63                # beyond this a row is only a few pixels tall
 DEFAULT_HZ = 0.5              # a line every two seconds: slow enough to see what is coming next
 DEFAULT_PACE = 1.5            # each sentence stays up half as long again as bare reading time
 SIZES = {"wobble": 0.12, "store": 1.0, "bigger": 3.0, "slip": 0.8}       # how big each thing is unless told otherwise
-STEEPEST = 0.3                # the most the slip may slow the head, as a share of its speed: it never comes near stopping
+STEEPEST = 0.3                # the most the slip alone may slow the head, as a share of its speed. (The everyday wobble
+#                               adds to it: at the default sizes the head never falls below half speed, but with
+#                               few lines and the biggest wobble allowed it can come close to stopping.)
 QUARTERS = ("", "\u00bc", "\u00bd", "\u00be")
 
 
@@ -276,9 +279,14 @@ class Hook(ActScene):
         self.switch_at = math.inf                               # when the signal starts to go through the corrector
         path = bp.path_column(lambda tau: tau >= self.switch_at, box=tl.SOURCE, heading="To the television",
                               heading_y=tl.SOURCE.top + 0.31, specs=self.PATHS)
+        # For the last words: a second television, fed straight from the same tape, wobbling on beside the steady one.
+        raw = Deck(self.field)
+        self.wobble_on(raw)
+        self.raw_tv = SteadyTV(MiniRaster(self.s.lines, picture=POST, afterglow=AFTERGLOW), raw)
+        beside = bp.beside_screen(self.raw_tv, here="Through a corrector")
         self.stage_of({"crt": CRTScreen(tv, layout.X_AXIS, layout.row_axis(tv.rows), -math.inf),
-                       "video_title": overlay.VideoTitle(VIDEO_TITLE, VIDEO_SUBTITLE), "path": path},
-                      period=raster.period, clock=1.0)
+                       "video_title": overlay.VideoTitle(VIDEO_TITLE, VIDEO_SUBTITLE), "path": path, "beside": beside},
+                      period=raster.period, clock=1.0, hidden=("beside",))
         self.set_speed(fast)
         self.open()
         self.say("A picture played back from a videotape, as in part 2: it wobbles.")
@@ -290,8 +298,12 @@ class Hook(ActScene):
         self.say("Send the same signal through a time base corrector, and the picture holds still.")
         self.watch(until=at + (self.EASE + 0.6) * fast)
         self.beat("steady")
+        # A steady picture at full speed does not move at all, so the last words are said over a comparison.
         self.say("How? Not by hurrying the late lines. By making every line wait.")
+        self.linger(0.6, self.fade(path, 0.0))
+        self.linger(0.6, self.fade(beside))
         self.watch()
+        self.run_to(self.most_bent(self.raw_tv, self.clock))    # the still shows the uncorrected post at its most bent
         self.beat("make every line wait")
         self.close()
 
@@ -434,12 +446,13 @@ class Act4(ActScene):
         self.sweep()
         self.beat("full again")
         # Ampex TBC-6 manual (PAL edition, August 1985): 32 lines of store, p.24; correction range 28 lines, p.21.
-        # A frame synchronizer drops or repeats a whole field or frame: Ampex, "Videotape Recording" (1986), pp.92-93.
+        # A frame synchronizer is "a time-base corrector having a correction range of one field or one frame", and
+        # drops or repeats a whole one when that runs out: Ampex, "Videotape Recording" (1986), pp.92-93.
         self.card_in(overlay.TableCard("How much can a corrector make up for?", ("Its store holds", "It makes up for"), [
             ("This toy's small store", lines_word(small), f"{lines_word(small / 2)} either way"),
             ("This toy's bigger store", lines_word(big), f"{lines_word(big / 2)} either way"),
             ("A studio corrector of 1985", "32 lines", "28 lines in all"),
-            ("A frame synchronizer", "a whole picture", "any amount"),
+            ("A frame synchronizer", "a whole picture", "a whole picture in all"),
         ]))
         # "Delay lengths range from one horizontal line time to several lines": Ampex (1986), p.81.
         self.say("Real correctors store anything from one line to a whole picture.")
@@ -450,14 +463,101 @@ class Act4(ActScene):
 
 
 class Act5(ActScene):
-    """A steady picture: the television of act 1 again, the signal switched through the corrector, and back up to speed."""
+    """Patching a gap: the tape has lost part of a line outright, and the corrector fills it from the line before.
+
+    The scratch comes round once in every sweep of the plots, so each sweep
+    shows it once coming off the tape and once being sent on. It is laid on
+    whichever line of the sweep keeps both of those clear of the plots'
+    edges at the moment a still is taken (`gap_line`). First it wipes out
+    the post; then, once the corrector is patching, a sync pulse and the
+    colorburst after it.
+    """
 
     act = "5"
-    title = "5 \u00b7 A steady picture"
+    title = "5 \u00b7 Patching a gap"
+    NOTICE = 0.5                  # seconds between the words about a change arriving and the change, at the least
+    STILL = 0.95                  # how far through a sweep its stills are taken: later than usual, so that a gap is whole
+    MARGIN = 0.04                 # line periods a gap must stand clear of the ends of what a still shows
+    GAP = (0.44, 0.70)            # the part of each line the scratch wipes out, in line periods: the post and a little more
+    SYNC = (0.97, 1.14)           # ...and then: the end of one line and the start of the next, sync pulse and colorburst
+
+    def gap_line(self, part: tuple[float, float]) -> int:
+        """Which line of the plots' sweep to lay a scratch on, so that a still shows it whole both coming in and going out.
+
+        Going out it is at the same place in every sweep. Coming in it is
+        earlier by as far as the machine runs ahead, give or take the wobble.
+        """
+        a, b = part
+        lead, wobble, end = self.deck.lead, self.s.wobble, self.STILL * bl.LINES - self.MARGIN
+
+        def slack(k: int) -> float:
+            came = (k + a - lead - wobble) % bl.LINES
+            return min(k + a - self.MARGIN, end - (k + b), came - self.MARGIN, end - (came + b - a + 2 * wobble))
+
+        best = max(range(int(bl.LINES)), key=slack)
+        if slack(best) < 0:
+            raise ValueError(f"no line of the sweep shows a gap of {a:g} to {b:g} whole in both plots")
+        return best
+
+    def scratch(self, part: tuple[float, float], after: float, ending=None) -> tuple:
+        """A scratch across `part` of a line, once every sweep, none of it off the tape before the time `after`.
+
+        `ending` is the scratch it takes the place of, which stops as this
+        one starts: nothing already seen is changed. Returns the new loss
+        and the recorded moment its first sweep begins.
+        """
+        offset = self.gap_line(part) + part[0]
+        first = offset if ending is None else min(offset, ending.s0 % bl.LINES)
+        begin = bl.LINES * math.ceil((after + self.deck.lead + self.s.wobble - first) / bl.LINES)
+        if ending is not None:
+            ending.until = begin
+        return self.deck.lose(begin + offset, begin + offset + part[1] - part[0], every=bl.LINES), begin
+
+    def look(self, until: float | None = None) -> float:
+        """Let the caption be read, then run on until the plots' sweep is all but across (and at least as far as `until`)."""
+        return self.watch(phase=self.STILL * bl.LINES, every=bl.LINES, until=until)
+
+    def construct(self):
+        lines = self.s.lines
+        self.store_stage(self.s.bigger)
+        store = self.store
+        self.open()
+        # "A section of the previous line can be substituted for the section of the line affected by the dropout.
+        # Since the two lines will tend to be similar, the substitution is nearly invisible": Ampex (1986), p.84.
+        gap, begin = self.scratch(self.GAP, self.moment_after(self.NOTICE))
+        self.say("A tape loses more than its timing. Here a scratch wipes out part of a line.")
+        self.look(until=gap.s1 + 0.05)                          # the first of them has been sent on
+        self.beat("a gap")
+        self.say("It leaves the store on the beat, but still a gap. The post has pieces missing.")
+        self.look(until=gap.s0 + lines)                         # a whole picture painted with the gaps in it
+        self.beat("a hole")
+        at = self.line_after(self.NOTICE)                       # at the start of a line: no gap is half patched
+        store.mend(at)
+        self.say("The corrector keeps the line it sent before, and patches the gap from that.")
+        self.look(until=bl.LINES * math.ceil(at / bl.LINES) + 0.1)      # a sweep begun since: no gap in what is sent on
+        self.beat("patched")
+        self.say("A line and the one before it are nearly alike, so the patch hardly shows.")
+        self.look(until=at + lines)                             # a whole picture painted since
+        self.beat("hardly shows")
+        # "Since the TBC always replaces the sync and burst of the recorded signal": Tektronix, NTSC Video
+        # Measurements (2003), p.25.
+        _, begin = self.scratch(self.SYNC, self.moment_after(self.NOTICE), ending=gap)
+        self.say("Now the scratch takes out a sync pulse. The corrector sends a fresh one.")
+        self.look(until=begin + 0.1)                            # a sweep with nothing but the new scratch in it
+        self.beat("fresh sync")
+        self.close()
+
+
+class Act6(ActScene):
+    """A steady picture: the television of act 1 again, the signal switched through the corrector, and back up to speed."""
+
+    act = "6"
+    title = "6 \u00b7 A steady picture"
     SPEEDING_UP = 7.0             # seconds, before the pace stretches it
     NOTICE = 1.0                  # seconds between the words about the corrector arriving and the switch, at the least
     CALM = 0.9                    # line periods for the wobble to be gone: within the vertical sync the switch is made in
     DONE = 0.02                   # line periods before a field ends: its last row has been painted, the next not begun
+    SETTLE = 1.0                  # seconds the first words are up before the still of the bent post is taken
 
     def construct(self):
         lines, field, fast, slow = self.s.lines, self.field, ntsc.FH_HZ, self.s.hz
@@ -473,15 +573,22 @@ class Act5(ActScene):
         scale = overlay.SpeedScale(slow, fast)
         scale.set(slow)
         beside = bp.beside_screen(self.raw_tv)
+        # The act begins so that a field ends just after its first words arrive: the still of the bent post is taken
+        # there, and the switch can be made a field later, which is about when those words have been read.
+        settle = self.SETTLE * self.speed + 2 * self.DONE
         stage = self.stage_of({**panels, "path": bp.path_column(lambda tau: tau >= self.switch_at), "speed": scale,
-                               "beside": beside}, period=lines, clock=lines - self.lead_in, hidden=("speed", "beside"))
+                               "beside": beside}, period=lines, clock=lines * math.ceil(1 + settle / lines) - self.lead_in - settle,
+                              hidden=("speed", "beside"))
         self.open()
         self.say("Back to the television, fed straight from the tape. The post is bent.")
-        self.watch(phase=field - self.DONE, every=field)        # every row painted, none half done
-        self.beat("bent")
+        bent = field * math.ceil((self.after(self.SETTLE) + self.DONE) / field)
         # The signal is switched through the corrector as a vertical sync begins, while nothing is being painted. What a
         # corrector that copes sends on is the tape with its wobble gone (its delay is left out: see the project plan).
-        self.switch_at = at = field * math.ceil(self.moment_after(self.NOTICE) / field)
+        # The words that announce it wait for that moment, so that the switch comes just after them.
+        self.switch_at = at = max(field * math.ceil(self.moment_after(self.NOTICE) / field), bent + field)
+        self.run_to(bent - self.DONE)                           # every row painted, none half done
+        self.beat("bent")
+        self.run_to(at - (scene.CAPTION_OUT + scene.CAPTION_IN + self.NOTICE) * self.speed)
         self.deck.calm(at, ramp=self.CALM)
         self.say("Now the signal goes through the corrector first. Watch each row as it is painted.")
         self.watch(phase=0.6, every=1.0, until=at + 0.55 * lines)
@@ -503,21 +610,19 @@ class Act5(ActScene):
         self.linger(0.8, self.fade(beside))
         self.watch()
         self.beat("side by side")
-        self.say("The corrector changed nothing in the picture, only when each line arrives.")
-        self.watch()
-        self.beat("when, not what")
         # "VTR-TBC system signal-to-noise ratio is determined primarily by VTR performance": TBC-6 manual, p.21.
-        self.say("It cannot mend what the tape has lost. It only puts the lines back on time.")
+        self.say("It cannot make a noisy picture clean. It mends timing, and patches gaps.")
         self.watch()
-        self.beat("only the timing")
+        self.beat("what it mends")
         self.say("That is a time base corrector: a store, and a steady beat.")
         self.watch()
         self.beat("ending")
         self.close()
 
 
-ACTS: dict[str, type[ActScene]] = {"capstone": Capstone, "hook": Hook, "1": Act1, "2": Act2, "3": Act3, "4": Act4, "5": Act5}
-ALL_ACTS = ("hook", "1", "2", "3", "4", "5")
+ACTS: dict[str, type[ActScene]] = {"capstone": Capstone, "hook": Hook, "1": Act1, "2": Act2, "3": Act3, "4": Act4,
+                                   "5": Act5, "6": Act6}
+ALL_ACTS = ("hook", "1", "2", "3", "4", "5", "6")
 
 
 # ---------------------------------------------------------------- rendering

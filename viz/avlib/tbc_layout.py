@@ -9,7 +9,7 @@ the box has and does, a wide right column for the signal going through it.
        +-----------+   +------------------------------------------+
        | GLASS     |   | IN     (signal off the tape)             |
        | (PICTURE) |   +------------------------------------------+
-       +-----------+    "Waiting in the store"
+       +-----------+    "How long each line waits"
         In the store   [ SHELF  (one bar for each line)           ]
         [ GAUGE ]       "Signal sent on"
          empty  full   +------------------------------------------+

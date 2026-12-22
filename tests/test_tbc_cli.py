@@ -205,7 +205,7 @@ def test_every_act_is_lint_clean_and_every_caption_can_be_read(lines, hz, pace, 
     assert not list(tmp_path.glob("*.mp4"))
     args = cli.parse_args(argv)
     record = json.loads((tmp_path / "beats" / f"{cli.output_stem(args)}.json").read_text())
-    assert [act["act"] for act in record["acts"]] == ["hook", "1", "2", "3", "4", "5"]
+    assert [act["act"] for act in record["acts"]] == ["hook", "1", "2", "3", "4", "5", "6"]
     start = 0.0
     for act in record["acts"]:
         assert act["start"] == pytest.approx(start, abs=1e-3)                   # acts follow one another exactly
@@ -222,10 +222,10 @@ def test_every_act_is_lint_clean_and_every_caption_can_be_read(lines, hz, pace, 
             assert act["start"] <= card["in"] < card["out"] <= act["start"] + act["seconds"]
             covered = [c["text"] for c in act["captions"] if c["start"] < card["in"] < c["end"]]
             assert covered == [], (act["act"], covered)
-    assert [len(act["cards"]) for act in record["acts"]] == [0, 0, 0, 0, 1, 0]
+    assert [len(act["cards"]) for act in record["acts"]] == [0, 0, 0, 0, 1, 0, 0]
     assert record["seconds"] == pytest.approx(start, abs=1e-3)
     default = not sizes
-    assert 270 <= record["seconds"] <= 450 or not default                       # the default cut runs four and a half to seven and a half minutes
+    assert 270 <= record["seconds"] <= 480 or not default                       # the default cut runs four and a half to eight minutes
     # One name for each thing: a store (not a buffer or a memory), the television (not a TV), a beat (not a clock).
     captions = [caption["text"] for act in record["acts"] for caption in act["captions"]]
     words = [word.strip(".,:;?!'\u2026").lower() for text in captions for word in text.split()]
@@ -268,17 +268,53 @@ def test_every_act_is_lint_clean_and_every_caption_can_be_read(lines, hz, pace, 
     #                                                                              the small store ever had in reserve
     assert act4.stage.clock.get_value() >= act4.slip_start + act4.over
 
-    # Act 5: the signal is switched through the corrector while nothing is being painted, and a picture later
-    # every row is in place.
+    # Act 5: a scratch wipes out part of a line, again and again. The gap goes through the store as it came, on the
+    # beat, until the corrector begins to patch; then a scratch across a sync pulse, which the corrector replaces.
     act5, beats5 = kept["5"], by_act["5"]
+    store5, mended = act5.store, act5.store.mends_from
+    assert store5.room == args.bigger
+    sweep_of = lambda clock: bl.LINES * math.floor(clock / bl.LINES)             # noqa: E731
+    drawn = lambda spans, clock: [(a, b) for a, b in spans(sweep_of(clock), clock)]      # noqa: E731
+    whole = lambda spans, clock: all(sweep_of(clock) + 0.02 < a and b < clock - 0.02 for a, b in drawn(spans, clock))  # noqa: E731
+    gap = beats5["a hole"]["clock"]
+    assert beats5["a gap"]["clock"] < gap < mended < beats5["patched"]["clock"] < beats5["hardly shows"]["clock"]
+    for clock in (beats5["a gap"]["clock"], gap):                                # each still shows a gap, whole, in both plots
+        assert drawn(act5.deck.noise_spans, clock) and whole(act5.deck.noise_spans, clock)
+        assert drawn(store5.noise_spans, clock) and whole(store5.noise_spans, clock)
+        assert drawn(store5.patched_spans, clock) == []
+    assert np.any(act5.tv.lost(np.linspace(gap - args.lines, gap, 600)))         # and the small screen has holes in it
+    lost = np.array([np.mean(a + (b - a) * np.linspace(0, 1, 9)) % 1.0 for a, b in store5.noise_spans(gap - 9.0, gap)])
+    assert np.all(np.abs(lost - 0.6) < 0.05)                                     # mid-line, across the post
+    patched = beats5["patched"]["clock"]
+    assert drawn(store5.patched_spans, patched) and whole(store5.patched_spans, patched)
+    assert drawn(store5.noise_spans, patched) == []
+    assert drawn(act5.deck.noise_spans, patched)                                 # off the tape the gap is there as ever
+    shows = beats5["hardly shows"]["clock"]                                      # a whole picture painted since: no holes
+    assert shows - args.lines >= mended and not np.any(act5.tv.lost(np.linspace(shows - args.lines, shows, 600)))
+    fresh = beats5["fresh sync"]["clock"]
+    coming, going = drawn(act5.deck.noise_spans, fresh), drawn(store5.patched_spans, fresh)
+    assert coming and going and whole(act5.deck.noise_spans, fresh) and whole(store5.patched_spans, fresh)
+    assert all(math.ceil(a) < b for a, b in going)                               # each takes in the start of a line: its sync pulse
+    assert all(b - a < 0.25 for a, b in going) and drawn(store5.noise_spans, fresh) == []
+    times = np.linspace(beats5["a gap"]["clock"] - 6.0, act5.stage.clock.get_value(), 500)
+    assert np.all(store5.lag(times) == 0.0)                                      # and every line leaves on the beat throughout
+
+    # Act 6: the signal is switched through the corrector while nothing is being painted, and a picture later
+    # every row is in place.
+    act6, beats6 = kept["6"], by_act["6"]
+    act5, beats5 = act6, beats6
     tv, at = act5.tv, act5.switch_at
-    assert bool(tv.in_vsync(at + 1e-6)) and bool(tv.in_vsync(at + cli.Act5.CALM))
+    assert bool(tv.in_vsync(at + 1e-6)) and bool(tv.in_vsync(at + cli.Act6.CALM))
+    # The words that say so arrive just before it does, not a whole field before.
+    said = next(c for c in record["acts"][6]["captions"] if "goes through the corrector" in c["text"])
+    switch = beats6["bent"]["seconds"] + (at - beats6["bent"]["clock"]) / hz
+    assert 0.3 <= switch - said["start"] <= 2.0, switch - said["start"]
     before = act5.deck.lag(np.linspace(beats5["bent"]["clock"] - act5.field, beats5["bent"]["clock"], 50))
     assert before.max() > 0.5 * wobble and before.min() < -0.5 * wobble         # still wobbling as that still is taken
     assert beats5["bent"]["clock"] < at < beats5["row by row"]["clock"] < beats5["in place"]["clock"]
     assert [tv.lateness(row, beats5["in place"]["clock"]) for row in range(tv.rows)] == pytest.approx([0.0] * tv.rows, abs=1e-9)
     # To the end, a second television fed straight from the same tape goes on wobbling beside the steady one.
-    for name in ("side by side", "when, not what", "only the timing", "ending"):
+    for name in ("side by side", "what it mends", "ending"):
         clock = beats5[name]["clock"]
         assert tv.bend(clock) == pytest.approx(0.0, abs=1e-9), name
         raw = act5.raw_tv.deck.lag(np.linspace(clock - act5.field, clock, 50))
@@ -391,7 +427,16 @@ def test_the_opening_picture_wobbles_and_then_holds_still(lines, tmp_path, capsy
     said = {c["text"]: c for c in record["captions"]}
     through = next(c for text, c in said.items() if "time base corrector" in text)
     switch = beat["wobbling"]["seconds"] + (kept["hook"].switch_at - beat["wobbling"]["clock"]) / cli.ntsc.FH_HZ
-    assert switch >= through["start"]                                       # the words arrive, then the picture changes
+    assert 0.0 <= switch - through["start"] <= 2.0                          # the words arrive, then the picture changes
+    # A steady picture at full speed does not move. Under the last words the same tape, uncorrected, wobbles beside it.
+    hook = kept["hook"]
+    last = beat["make every line wait"]
+    assert hook.stage.panels["beside"].presence == 1.0 and hook.stage.panels["path"].presence == 0.0
+    raw = hook.raw_tv.deck.lag(np.linspace(last["clock"] - hook.field, last["clock"], 50))
+    assert raw.max() - raw.min() > 0.12 and hook.tv.bend(last["clock"]) == pytest.approx(0.0, abs=1e-9)
+    left = post_centres(tmp_path / last["still"], lines - 1)
+    right = [x for x in post_centres(tmp_path / last["still"], lines - 1, picture=bl.BESIDE_PICTURE) if x is not None]
+    assert max(left) - min(left) < 0.01 and max(right) - min(right) > 0.05
 
 
 def test_the_small_screen_is_straight_while_the_store_copes_and_kinked_when_it_runs_dry(tmp_path, capsys, monkeypatch):
@@ -417,11 +462,42 @@ def test_the_small_screen_is_straight_while_the_store_copes_and_kinked_when_it_r
     assert max(back) - min(back) < 0.012
 
 
-def test_the_last_act_straightens_the_post_row_by_row(tmp_path, capsys):
+def test_a_gap_makes_holes_in_the_picture_until_the_corrector_patches_it(tmp_path, capsys):
     status, _, _ = run(["--act", "5", "--stills-only", "--quality", "medium", "--out", str(tmp_path),
                         "--media-dir", str(tmp_path / "media")], capsys)
     assert status == 0
     record = json.loads((tmp_path / "beats" / "time_base_corrector_act5_medium.json").read_text())
+    beat = {b["name"]: b for b in record["beats"]}
+    small = dict(picture=bl.PICTURE, row_axis=bl.row_axis)
+    holes = post_centres(tmp_path / beat["a hole"]["still"], 8, **small)
+    assert 1 <= holes.count(None) <= 3                                      # rows whose post has been wiped out
+    for name in ("hardly shows", "fresh sync"):
+        mended = post_centres(tmp_path / beat[name]["still"], 8, **small)
+        assert None not in mended, name
+        rest = all_but_one(mended)
+        assert max(rest) - min(rest) < 0.012 and abs(np.mean(rest) - 0.5) < 0.012, name
+    said = [c["text"] for c in record["captions"]]
+    assert any("scratch" in text for text in said) and any("sync pulse" in text for text in said)
+
+
+def test_the_card_gives_a_synchronizer_the_range_its_source_gives(tmp_path, capsys, monkeypatch):
+    # "A correction range of one field or one frame" (Ampex 1986, p.92): not "any amount".
+    seen = []
+    real = cli.overlay.TableCard
+    monkeypatch.setattr(cli.overlay, "TableCard", lambda *args, **kwargs: seen.append(args) or real(*args, **kwargs))
+    status, _, _ = run(["--act", "4", "--stills-only", "--quality", "draft", "--out", str(tmp_path),
+                        "--media-dir", str(tmp_path / "media")], capsys)
+    assert status == 0 and len(seen) == 1
+    rows = seen[0][2]
+    assert rows[2] == ("A studio corrector of 1985", "32 lines", "28 lines in all")
+    assert rows[3] == ("A frame synchronizer", "a whole picture", "a whole picture in all")
+
+
+def test_the_last_act_straightens_the_post_row_by_row(tmp_path, capsys):
+    status, _, _ = run(["--act", "6", "--stills-only", "--quality", "medium", "--out", str(tmp_path),
+                        "--media-dir", str(tmp_path / "media")], capsys)
+    assert status == 0
+    record = json.loads((tmp_path / "beats" / "time_base_corrector_act6_medium.json").read_text())
     beat = {b["name"]: b for b in record["beats"]}
     rows = 8
     bent = post_centres(tmp_path / beat["bent"]["still"], rows)
@@ -432,9 +508,14 @@ def test_the_last_act_straightens_the_post_row_by_row(tmp_path, capsys):
     assert max(steady) - min(steady) < 0.01
     assert "time base corrector" in record["captions"][-1]["text"]
     assert math.isclose(record["hz"], 0.5)
+    # The switch is made as a field ends. The act starts so that one ends just as the first words have been read:
+    # they do not stay up most of a field longer, waiting for it.
+    first = record["captions"][0]
+    assert first["end"] - first["start"] <= cli.scene.reading_time(first["text"], record["pace"]) + 2.5
+    assert beat["bent"]["seconds"] >= first["start"] + 0.8                  # and the still of the bent post has them on it
     # The ending: the same tape with no corrector, beside it and still wobbling, so that the picture never stands still.
     names = [b["name"] for b in record["beats"]]
-    assert names.index("steady") < names.index("side by side") < names.index("when, not what") < names.index("ending")
+    assert names.index("steady") < names.index("side by side") < names.index("what it mends") < names.index("ending")
     beside = dict(picture=bl.BESIDE_PICTURE, row_axis=lambda rows: layout.row_axis(rows))
     for name in ("side by side", "ending"):
         corrected = post_centres(tmp_path / beat[name]["still"], rows)

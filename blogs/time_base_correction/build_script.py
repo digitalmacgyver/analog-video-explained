@@ -34,7 +34,7 @@ LINES = {
          "The lamp moves to \"through a corrector\". The post straightens and stays straight."),
     "How? Not by hurrying the late lines. By making every line wait.":
         ("How does it do that? Not by hurrying the late lines. By making every line wait.",
-         "The post stands perfectly straight."),
+         "The lamps go. A second television appears on the right, headed \"Straight from the tape\": the same tape with no corrector, its post still bending. The first, headed \"Through a corrector\", stands still."),
 
     # ---- 1
     "Slowed down, this is the trouble: lines come off the tape early or late.":
@@ -110,10 +110,27 @@ LINES = {
         ("The bigger the store, the bigger the slip a corrector can make up for.",
          "The bars are back to their full length and the marker is in the middle."),
     "Real correctors store anything from one line to a whole picture.":
-        ("Real correctors store anything from about one line to a whole picture. One with thirty-two lines of store can make up for twenty-eight.",
+        ("Real correctors store anything from one line to a whole picture. One with thirty-two lines of store makes up for twenty-eight in all.",
          "A card: the toy's two stores, a studio corrector of 1985 with 32 lines of store, and a frame synchronizer, which holds a whole picture."),
 
     # ---- 5
+    "A tape loses more than its timing. Here a scratch wipes out part of a line.":
+        ("A tape can lose more than its timing. Here a scratch on the tape wipes out part of a line: there is simply no signal there.",
+         "The stage of act 4. Once in every sweep a stretch of the amber signal turns to noise, right where the white post should be."),
+    "It leaves the store on the beat, but still a gap. The post has pieces missing.":
+        ("The gap goes through the store like everything else. It leaves on the beat, but it is still a gap. On the television, the post has pieces missing.",
+         "The same stretch of noise turns up in the green signal a line and a half later. On the small television two rows have a black hole where the post should be."),
+    "The corrector keeps the line it sent before, and patches the gap from that.":
+        ("So the corrector keeps a copy of the line it sent before, and patches the gap from that.",
+         "The noise still arrives in amber. In green, the gap is filled: a soft green band marks the patch, with a whole post inside it."),
+    "A line and the one before it are nearly alike, so the patch hardly shows.":
+        ("In most pictures a line and the one before it are nearly alike, so the patch hardly shows.",
+         "Row by row the small television repaints the post whole."),
+    "Now the scratch takes out a sync pulse. The corrector sends a fresh one.":
+        ("Now the scratch takes out a sync pulse instead. The corrector sends out a fresh one of its own, on the beat.",
+         "The amber noise has moved onto a sync pulse and the burst after it. In green, a clean sync pulse stands on its beat marker inside a soft green band."),
+
+    # ---- 6
     "Back to the television, fed straight from the tape. The post is bent.":
         ("Back to the big television, fed straight from the tape. The post is bent, as before.",
          "The stage of act 1. A lamp says the signal is going straight in."),
@@ -129,12 +146,9 @@ LINES = {
     "Beside it, the same tape with no corrector. The post still wobbles.":
         ("And here beside it is the same tape with no corrector. The post still wobbles.",
          "The speed scale goes. A second television appears on the right, headed \"Straight from the tape\": its post bends and the bend rolls. The first, headed \"Through the corrector\", stands still."),
-    "The corrector changed nothing in the picture, only when each line arrives.":
-        ("Notice what the corrector did not do. It changed nothing in the picture. It changed only when each line arrives.",
+    "It cannot make a noisy picture clean. It mends timing, and patches gaps.":
+        ("A corrector cannot make a noisy or a blurred picture clean. What it mends is timing, and it patches the gaps.",
          "The two televisions side by side: one steady, one wobbling."),
-    "It cannot mend what the tape has lost. It only puts the lines back on time.":
-        ("It cannot mend what the tape has lost: noise stays noise. It only puts the lines back on time.",
-         "The two televisions side by side."),
     "That is a time base corrector: a store, and a steady beat.":
         ("And that is a time base corrector: a store, and a steady beat.",
          "The two televisions side by side: one steady, one wobbling."),

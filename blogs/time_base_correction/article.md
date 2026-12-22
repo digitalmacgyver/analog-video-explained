@@ -33,8 +33,13 @@ through the picture.
 
 Send the very same signal through a time base corrector on its way to the
 television, and the picture holds still. Nothing was done to the tape or to
-the television. The rest of this post is about what is inside the box
-between them.
+the television.
+
+![Two televisions fed from the same tape: through a corrector the post is straight, without one it is bent](media/stills/time_base_corrector_hook/03_make_every_line_wait.png)
+
+Here are the two side by side, fed from the same tape at the same moment.
+The rest of this post is about what is inside the box that makes the
+difference.
 
 ## Late lines, early lines
 
@@ -112,10 +117,14 @@ further behind than that.
 The amber signal slides later and later. The bars shrink, the marker sinks,
 and then the store is empty. There is nothing left to pay out. Each line now
 has to leave the moment it arrives, which is late, and the green sync pulses
-slip off their triangles. On the small television the post is knocked
-sideways.
+slip off their triangles.
 
-![The tape catches up and the store fills again](media/stills/time_base_corrector_act3/05_filled_again.png)
+![The store is filling again; on the small television the rows painted meanwhile are out of place](media/stills/time_base_corrector_act3/04_filling_again.png)
+
+The television shows what that cost. The rows that were painted while the
+store was dry landed too far to the right, and the post has a kink in it.
+
+![The tape has caught up, the store is half full and the post is straight](media/stills/time_base_corrector_act3/05_filled_again.png)
 
 As the tape catches up, the store fills again and the lines are back on the
 beat. So a store of one line, kept half full, can make up for half a line
@@ -143,57 +152,94 @@ another.
 ![A table of stores: the toy's, a studio corrector's, a frame synchronizer's](media/stills/time_base_corrector_act4/05_the_real_numbers.png)
 
 Real ones come in every size. The first electronic correctors, before
-digital memory, could shift a line by a few millionths of a second at most,
-a tiny fraction of a line. Digital correctors start at about one line of
-store, covering half a line either way like the toy's small one. A studio
-corrector of 1985 stored 32 lines and could make up for 28. A *frame
-synchronizer* stores a whole picture, and can make up for any amount.
+digital memory, could shift a line by about a millionth of a second, a tiny
+fraction of a line. Digital correctors start at about one line of store,
+covering half a line either way like the toy's small one. A studio corrector
+of 1985 stored 32 lines and could make up for 28 in all. A *frame
+synchronizer* stores a whole picture, and can make up for a whole picture's
+worth of lateness.
+
+## Patching a gap
+
+![A stretch of the signal off the tape has turned to noise](media/stills/time_base_corrector_act5/01_a_gap.png)
+
+So far the tape has delivered everything it recorded, only at the wrong
+moment. A tape can also lose a piece of the signal outright. A scratch, a
+speck of dust or a worn patch passes under the head, and for a moment there
+is nothing to read. Engineers call that a *dropout*. Here one wipes out the
+same part of a line, once in every three lines.
+
+![The gap leaves the store on the beat; on the small television two rows have a hole where the post should be](media/stills/time_base_corrector_act5/02_a_hole.png)
+
+The store does not care what it is storing. The gap goes in, waits its turn
+and leaves exactly on the beat, and it is still a gap. On the small
+television two rows have a black hole where the post should be.
+
+![The corrected signal with the gap filled in; a soft green band marks the patch](media/stills/time_base_corrector_act5/03_patched.png)
+
+The cure uses something the corrector is already good at: keeping lines for
+later. Besides the lines waiting their turn, it keeps a copy of the line it
+sent last. When a gap comes along, it fills that stretch with the same
+stretch of the line before. The soft green band marks the patch.
+
+![The small television's post is whole again](media/stills/time_base_corrector_act5/04_hardly_shows.png)
+
+This works because of what pictures are like. A line and the line above it
+are nearly always almost the same, so a piece borrowed from next door is a
+very good guess. The post is whole again.
+
+![A scratch across a sync pulse: the corrector sends a fresh one, on its beat](media/stills/time_base_corrector_act5/05_fresh_sync.png)
+
+A gap can also land on a sync pulse, the very thing the corrector times each
+line by, or on the colorburst after it. That turns out to be the easy case.
+A corrector does not pass the tape's sync pulses on at all. It makes fresh
+ones, on its own beat, for every line it sends. When a pulse goes missing off
+the tape, all it has to do is assume that line arrived about when its
+neighbors say it should have.
 
 ## A steady picture
 
-![Back at the television: the post is bent](media/stills/time_base_corrector_act5/01_bent.png)
+![Back at the television: the post is bent](media/stills/time_base_corrector_act6/01_bent.png)
 
 Back to the big television of part 2, fed straight from the tape. The post
 is bent.
 
-![Fed through the corrector, each new row is painted in place](media/stills/time_base_corrector_act5/02_row_by_row.png)
+![Fed through the corrector, each new row is painted in place](media/stills/time_base_corrector_act6/02_row_by_row.png)
 
 Now the signal goes through the corrector first. From the top of the
 picture down, each row is repainted with the post where it belongs, and on
 the chart each row's mark snaps to the center line: neither early nor late.
 
-![Every row in place: the post is straight](media/stills/time_base_corrector_act5/03_in_place.png)
+![Every row in place: the post is straight](media/stills/time_base_corrector_act6/03_in_place.png)
 
-![At full speed the picture is steady](media/stills/time_base_corrector_act5/04_steady.png)
+![At full speed the picture is steady](media/stills/time_base_corrector_act6/04_steady.png)
 
 Speed everything back up to a real television's pace, 15,734 lines a second,
 and the picture is steady.
 
-![Two televisions: through the corrector the post is straight; straight from the tape it still wobbles](media/stills/time_base_corrector_act5/05_side_by_side.png)
+![Two televisions: through the corrector the post is straight; straight from the tape it still wobbles](media/stills/time_base_corrector_act6/05_side_by_side.png)
 
 Beside it is the same tape played with no corrector. Its post still wobbles.
 
-Notice what the corrector did not do. It did not sharpen anything, brighten
-anything, or change a single line of the picture. It changed only *when*
-each line arrives. That is what the name means: the "time base" is the beat
-the lines are supposed to keep, and the box corrects it.
+Notice how little the corrector did to get there. It did not sharpen
+anything or brighten anything. It changed *when* each line arrives, and that
+is what the name means: the "time base" is the beat the lines are supposed
+to keep, and the box corrects it.
 
 ## What a corrector cannot do
 
-It cannot mend what the tape has lost. If a scratch or a speck of dust wipes
-out part of a line, the corrector sends that damage on, perfectly on time.
-Noise in the picture stays noise: one maker's specification says outright
-that the noise of the recorder-plus-corrector "is determined primarily by"
-the recorder.
+It cannot make a poor picture good. Noise in the picture stays noise, and a
+blurred picture stays blurred: one maker's specification says outright that
+the noise of the recorder-plus-corrector "is determined primarily by" the
+recorder.
 
-Real machines do carry other circuits beside the corrector. One, a *dropout
-compensator*, notices that a piece of signal is missing and patches the hole
-with a good guess at what was there. The studio corrector of 1985 mentioned
-above has one built in, which borrows its patch from two lines away in the
-picture. It is a different job from timing all the same.
+Its patches are guesses. A patch is a copy of a neighboring line, not the
+piece that was lost. Where the picture is full of fine detail, or the damage
+runs on for many lines, the patch can be seen.
 
-And a corrector can only make up for as much as its store allows. That is
-why the size of the store matters so much, and why there are so many kinds.
+And it can only make up for as much lateness as its store allows. That is
+why the size of the store matters so much, and why there are so many kinds
+of corrector.
 
 ## What we simplified
 
@@ -214,6 +260,21 @@ why the size of the store matters so much, and why there are so many kinds.
   and turns them back into a signal on the way out. It also times each line
   more finely than by its sync pulse alone, using the colorburst (the short
   band after each sync pulse, from part 1). None of that changes the idea.
+- **The gaps are huge, and far too regular.** The toy loses a quarter of a
+  line in every third line, so that there is always one to look at. Real
+  dropouts "might occur once every few seconds and last for a small fraction
+  of a scan line".
+- **The toy's patch is perfect.** Every line of the toy's picture is the
+  same, so the line before is exactly right. In a real picture it is only
+  nearly right.
+- **How a gap is noticed is skipped.** The playback circuits see the signal
+  off the tape fade, and flag that stretch as missing.
+- **With color, the patch comes from two lines away,** not one, because of
+  the way color is carried. That belongs to the appendix on color.
+- **Patching is drawn as part of the corrector.** The circuit that does it is
+  called a *dropout compensator*. Many correctors have one built in, as the
+  studio corrector of 1985 above does; in other machines it is a separate
+  part.
 - **The store only ever runs dry.** It can also overflow, if lines come too
   *early* for too long. The toy shows one direction; the other is its mirror
   image.
@@ -236,18 +297,26 @@ why the size of the store matters so much, and why there are so many kinds.
 | The store is kept half full | "the average delay through the TBC is half the total available, maximizing the correction range" | Ampex, *Videotape Recording* (1986), p. 81 |
 | How big a store | "from one horizontal line time to several lines" | same |
 | One digital corrector's range | plus or minus half a line | AVR-2 handout, p. 3 |
-| A studio corrector of 1985 | stores 32 lines; corrects over a 28-line range | Ampex TBC-6 manual (PAL edition, 1985), p. 24, and pp. 17 and 21 |
+| A studio corrector of 1985 | stores 32 lines; corrects over a 28-line window | Ampex TBC-6 manual (PAL edition, 1985), p. 24, and pp. 17 and 21 |
 | A frame synchronizer | stores a picture; past its range it drops or repeats one field or one frame; with no signal coming in it shows the last good frame | Ampex (1986), pp. 92-93 |
-| Before digital memory | an adjustable delay with a range of 2.5 to 3.5 millionths of a second; elsewhere a "one microsecond TBC" | Ampex (1986), p. 79 and p. 112 |
+| Before digital memory | an adjustable delay with a range of 2.5 to 3.5 millionths of a second; elsewhere "only one microsecond correction range" | Ampex (1986), p. 79 and p. 112 |
 | When digital correction arrived | 1973; until then the timing of part 2's kind of recorder kept it almost entirely off the air | Ampex (1986), p. 66 |
 | Noise is not corrected | "VTR-TBC system signal-to-noise ratio is determined primarily by VTR performance" | Ampex TBC-6 manual, p. 21 (footnote) |
-| Missing pieces are patched by a separate circuit | "replaced with a video signal which is dropout-free"; the TBC-6 "also provides dropout replacement from two lines away" | Ampex (1986), p. 83; TBC-6 manual, p. 17 |
-| Past its range a corrector repeats lines | | Ampex TBC-6 manual, p. 51 and p. 60 |
-| Line rate | 15,734.27 lines per second | SMPTE 170M-2004, section 11 |
+| Missing pieces are patched | the parts of the signal with dropouts "are first detected, then replaced with a video signal which is dropout-free" | Ampex (1986), p. 83 |
+| The patch comes from the line before | "a section of the previous line can be substituted for the section of the line affected by the dropout. Since the two lines will tend to be similar, the substitution is nearly invisible"; "the most common form of dropout compensation in use today" | Ampex (1986), p. 84 |
+| A gap longer than a line | the patching circuit always holds "the most recent video that contains no dropouts even if it is from many lines previous" | Ampex (1986), p. 84 |
+| How common gaps are | "once every few seconds", lasting "a small fraction of a scan line" | Ampex (1986), p. 83 |
+| With color, from two lines away | the TBC-6 "also provides dropout replacement from two lines away"; the vhs-decode tools copy from two lines away in the North American system | TBC-6 manual, p. 17; index entry `decode_projects` |
+| The sync pulses sent on are fresh ones | "the TBC always replaces the sync and burst of the recorded signal" | Tektronix, *NTSC Video Measurements* (2003), p. 25 |
+| A line whose sync pulse is missing | it "keeps the estimated location" worked out from the lines around it (a software corrector) | vhs-decode source, index entry `decode_projects` |
+| Past its range a corrector repeats or drops lines | lines are repeated when the store runs out; "it is often necessary to delete video lines" | Ampex TBC-6 manual, pp. 51, 53 and 60 |
+| Line rate | 15,734.27 lines per second | SMPTE 170M-2004, section 11, pp. 7-8 |
 
 The TBC-6 figures are from the manual's edition for the 625-line system used
 in Europe; they are given here as an example of size, not as a figure for
-North American machines.
+North American machines. That manual gives the window as 28 lines in its
+specification and its overview (pp. 21 and 17) and as 14 lines in one later
+passage (p. 24); the specification's figure is the one used here.
 
 The project's reference index (see `docs/reference_index.md`) has the page
 text and the figures behind each of these.
@@ -260,6 +329,7 @@ text and the figures behind each of these.
 ./venv/bin/python viz/time_base_corrector.py --jobs 3               # the full 1080p video
 ./venv/bin/python viz/time_base_corrector.py --act 3 --slip 0.7 --quality medium     # a smaller slip
 ./venv/bin/python viz/time_base_corrector.py --act 4 --bigger 4 --slip 1.2 --quality medium   # a bigger store, a bigger slip
+./venv/bin/python viz/time_base_corrector.py --act 5 --quality medium               # patching a gap, on its own
 ./venv/bin/python viz/time_base_corrector.py --pace 1 --quality medium    # a brisker cut, to compare
 ./venv/bin/python viz/time_base_corrector.py --act capstone --frames 4    # the corrector alone, for looping
 ```

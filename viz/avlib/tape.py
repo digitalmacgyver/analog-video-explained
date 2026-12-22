@@ -16,6 +16,9 @@ stripe holds one field, and the heads take turns.
 
 from __future__ import annotations
 
+import math
+from dataclasses import dataclass
+
 import numpy as np
 
 from . import ntsc
@@ -99,6 +102,41 @@ def _ease(x):
     return x * x * (3 - 2 * x)
 
 
+@dataclass
+class Loss:
+    """A stretch of tape that cannot be read (a dropout): recorded moments `s0` to `s1`.
+
+    With `every` it comes round again that many lines later, and again, for
+    as long as a stretch begins before recorded moment `until`. Setting
+    `until` later on brings a recurring loss to an end.
+    """
+
+    s0: float
+    s1: float
+    every: float | None = None
+    until: float = math.inf
+
+    def _turns(self, a: float, b: float) -> range:
+        """Which of its turns can touch recorded moments a..b."""
+        if self.every is None:
+            return range(0, 1 if self.s0 < self.until else 0)
+        last = min(b, np.nextafter(self.until, -math.inf))
+        return range(max(0, math.floor((a - self.s1) / self.every) + 1), math.floor((last - self.s0) / self.every) + 1)
+
+    def within(self, a: float, b: float) -> list[tuple[float, float]]:
+        """The lost stretches between recorded moments a and b, cut off at those two."""
+        step = self.every or 0.0
+        spans = [(max(a, self.s0 + k * step), min(b, self.s1 + k * step)) for k in self._turns(a, b)]
+        return [(x, y) for x, y in spans if y > x]
+
+    def covers(self, sigma):
+        """True where recorded moment `sigma` is lost."""
+        sigma = np.asarray(sigma, dtype=float)
+        turn = np.zeros(sigma.shape) if self.every is None else np.maximum(np.floor((sigma - self.s0) / self.every), 0.0)
+        start = self.s0 + turn * (self.every or 0.0)
+        return (sigma >= start) & (sigma < start + (self.s1 - self.s0)) & (start < self.until)
+
+
 class Deck:
     """Drum and tape as functions of the playback clock.
 
@@ -127,6 +165,7 @@ class Deck:
         self._wobbles: list[tuple[float, float, np.ndarray]] = []
         self._slips: list[tuple[float, float, float]] = []          # (start, lines late at the worst, line periods it lasts)
         self._calm: tuple[float, float] | None = None               # (when the wobbles begin to die away, over how long)
+        self._losses: list[Loss] = []                               # stretches of tape that cannot be read
 
     # ------------------------------------------------------------- motion
 
@@ -306,10 +345,51 @@ class Deck:
         return out
 
     def noise_spans(self, t0: float, t1: float) -> list[tuple[float, float]]:
-        """Intervals within [t0, t1] during which the head is far enough off its stripe to lose signal."""
+        """Intervals within [t0, t1] during which signal is lost: the head is too far off its stripe, or the tape is damaged."""
         off = lambda t: np.abs(self.off_track(t)) - self.GOOD       # noqa: E731
         edges = [t0, *_crossings(off, t0, t1), t1]
-        return [(float(a), float(b)) for a, b in zip(edges[:-1], edges[1:]) if b > a and off((a + b) / 2) > 0]
+        spans = [(float(a), float(b)) for a, b in zip(edges[:-1], edges[1:]) if b > a and off((a + b) / 2) > 0]
+        return sorted(spans + self.lost_spans(t0, t1)) if self._losses else spans
+
+    # ------------------------------------------------------- lost signal
+
+    def lose(self, s0: float, s1: float, every: float | None = None, until: float = math.inf) -> Loss:
+        """A scratch: recorded moments `s0` to `s1` cannot be read. With `every`, the same again that many lines on, and on.
+
+        Returns the loss, whose `until` can be set to bring a recurring one to an end.
+        """
+        if not s1 > s0:
+            raise ValueError(f"a lost stretch that ends before it begins (from {s0!r} to {s1!r})")
+        if every is not None and not every > s1 - s0:
+            raise ValueError(f"a lost stretch longer than the {every:g} lines between its turns (from {s0!r} to {s1!r})")
+        loss = Loss(float(s0), float(s1), None if every is None else float(every), float(until))
+        self._losses.append(loss)
+        return loss
+
+    def losses(self, a: float, b: float) -> list[tuple[float, float]]:
+        """The lost stretches between recorded moments `a` and `b`, in order."""
+        return sorted(span for loss in self._losses for span in loss.within(a, b))
+
+    def missing(self, sigma):
+        """True where recorded moment `sigma` cannot be read."""
+        out = np.zeros(np.shape(sigma), dtype=bool)
+        for loss in self._losses:
+            out = out | loss.covers(sigma)
+        return out
+
+    def lost(self, tau):
+        """True while what is under the head at `tau` cannot be read."""
+        return self.missing(self.tape_time(tau))
+
+    def lost_spans(self, t0: float, t1: float) -> list[tuple[float, float]]:
+        """Intervals within [t0, t1] during which the head is over a lost stretch."""
+        out = []
+        for a, b, s_a, s_b, to_time in self.stretches(t0, t1):
+            for x, y in self.losses(s_a, s_b):
+                span = (max(a, float(to_time(x))), min(b, float(to_time(y))))
+                if span[1] > span[0]:
+                    out.append(span)
+        return out
 
     # ------------------------------------------------------ demonstrations
 
@@ -393,9 +473,14 @@ class OffTape:
     def burst_amp(self, tau):
         return self.recording.burst_amp(self.deck.tape_time(tau))
 
+    def lost(self, tau):
+        """True while the signal is missing outright: a damaged stretch of tape, not patched by anything on the way."""
+        lost = getattr(self.deck, "lost", None)
+        return np.zeros(np.shape(tau), dtype=bool) if lost is None else lost(tau)
+
     def brightness(self, tau):
-        """What the signal would paint, 0 (black or below) to 1 (white)."""
-        return np.clip((self.level(tau) - ntsc.IRE_BLACK) / _PICTURE_IRE, 0.0, 1.0)
+        """What the signal would paint, 0 (black or below) to 1 (white). Missing signal paints nothing."""
+        return np.where(self.lost(tau), 0.0, np.clip((self.level(tau) - ntsc.IRE_BLACK) / _PICTURE_IRE, 0.0, 1.0))
 
     def noise(self, tau):
         """How much of the signal is lost to noise because the head is off its stripe: 0 to 1."""
@@ -438,6 +523,11 @@ class OffTape:
     def noise_spans(self, t0: float, t1: float) -> list[tuple[float, float]]:
         """Intervals within [t0, t1] during which the signal is lost to noise."""
         return self.deck.noise_spans(t0, t1)
+
+    def patched_spans(self, t0: float, t1: float) -> list[tuple[float, float]]:
+        """Intervals within [t0, t1] in which lost signal has been filled in on the way (`avlib.tbc.Store.mend`)."""
+        patched = getattr(self.deck, "patched_spans", None)
+        return [] if patched is None else patched(t0, t1)
 
 
 class SteadyTV(OffTape):

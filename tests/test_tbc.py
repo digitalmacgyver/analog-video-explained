@@ -142,3 +142,57 @@ def test_a_store_needs_room_and_a_machine_that_runs_ahead_within_it():
         Store(Deck(F, lead=1.5), room=1.0)
     with pytest.raises(ValueError, match="lead"):
         Store(Deck(F, lead=-0.1), room=1.0)
+
+
+# ---------------------------------------------------------------- patching what the tape lost
+
+def scratched(room=3.0):
+    deck = Deck(F, lead=room / 2)
+    deck.lose(10.45, 10.75, every=3.0)
+    return deck, Store(deck, room)
+
+
+def test_a_gap_goes_through_the_store_and_comes_out_on_the_beat():
+    deck, store = scratched()
+    assert [a for a, _ in deck.noise_spans(6.0, 14.0)] == pytest.approx([8.95, 11.95])      # into the store, a line and a half early
+    out = store.noise_spans(6.0, 15.0)
+    assert [a for a, _ in out] == pytest.approx([10.45, 13.45]) and [b for _, b in out] == pytest.approx([10.75, 13.75])
+    assert store.patched_spans(6.0, 15.0) == []
+    assert list(store.lost(np.array([10.4, 10.6, 10.8, 13.6]))) == [False, True, False, True]
+    signal_out = OffTape(LineLoop(picture=POST), store)
+    assert signal_out.noise_spans(6.0, 15.0) == out and signal_out.patched_spans(6.0, 15.0) == []
+    assert float(signal_out.brightness(10.6)) == 0.0
+
+
+def test_from_the_moment_it_mends_the_store_sends_every_gap_out_patched():
+    deck, store = scratched()
+    store.mend(12.0)
+    assert [a for a, _ in store.noise_spans(6.0, 18.0)] == pytest.approx([10.45])            # the one already sent stays as it was
+    patched = store.patched_spans(6.0, 18.0)
+    assert [a for a, _ in patched] == pytest.approx([13.45, 16.45]) and [b for _, b in patched] == pytest.approx([13.75, 16.75])
+    assert list(store.lost(np.array([10.6, 13.6, 16.6]))) == [True, False, False]
+    signal_out = OffTape(LineLoop(picture=POST), store)
+    whole = OffTape(LineLoop(picture=POST), Store(Deck(F, lead=1.5), 3.0))
+    t = np.linspace(13.46, 13.74, 9)
+    assert np.array_equal(signal_out.brightness(t), whole.brightness(t)) and float(signal_out.brightness(t).max()) == 1.0
+    assert signal_out.patched_spans(6.0, 18.0) == patched
+    assert [a for a, _ in deck.noise_spans(6.0, 17.0)] == pytest.approx([8.95, 11.95, 14.95])    # off the tape it is lost as ever
+
+
+def test_a_gap_on_its_way_out_as_mending_begins_is_patched_from_that_moment():
+    deck, store = scratched()
+    store.mend(13.6)
+    assert store.noise_spans(12.0, 15.0) == [(pytest.approx(13.45), pytest.approx(13.6))]
+    assert store.patched_spans(12.0, 15.0) == [(pytest.approx(13.6), pytest.approx(13.75))]
+    assert list(store.lost(np.array([13.5, 13.7]))) == [True, False]
+
+
+def test_a_gap_leaves_a_dry_store_as_late_as_everything_else():
+    deck = Deck(F, lead=0.5)
+    deck.fall_behind(8.0, 0.8, 10.0)
+    deck.lose(13.45, 13.75)
+    store = Store(deck, 1.0)
+    (a, b), = store.noise_spans(10.0, 18.0)
+    assert a == pytest.approx(float(store.time_of(13.45))) and b == pytest.approx(float(store.time_of(13.75)))
+    assert a > 13.45 + 0.2                                      # the store was dry: it left late
+    assert bool(store.lost((a + b) / 2)) and not bool(store.lost(a - 0.01))

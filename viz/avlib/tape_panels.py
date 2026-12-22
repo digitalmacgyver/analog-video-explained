@@ -315,9 +315,13 @@ class OffTapeTrace(ScopeTrace):
     to begin; a mark brightens as the write-head passes it. `legend_y` puts
     a key to these under the plot; `legend` is the traces it names, as
     [(color, words)], when that is not just this plot's own.
+
+    Where the signal says a gap has been patched on its way here
+    (`patched_spans`), a band in the trace's color is laid behind the trace.
     """
 
     NOISE_STEP = 0.03           # line periods between the points of the noise
+    PATCH = 0.2                 # how strongly a patched stretch is tinted
 
     def __init__(self, box: Box, signal, time_axis: AxisMap, ire_axis: AxisMap, window: float, t_start: float = 0.0,
                  dividers: bool = True, label_x: float | None = None, ghost=None, beat: bool = False,
@@ -333,6 +337,8 @@ class OffTapeTrace(ScopeTrace):
         self.reference = ghost
         self.noise_cover, self.old_noise_cover = path(style.SURFACE, 0, fill=1.0), path(style.SURFACE, 0, fill=1.0)
         self.noise, self.old_noise = path(color, 1.6), path(color, 1.6)
+        self.patches = path(color, 0, fill=self.PATCH)
+        self.dynamic.add_to_back(self.patches)
         self.dynamic.remove(self.head, self.dot)
         self.dynamic.add(self.old_noise_cover, self.old_noise, self.noise_cover, self.noise, self.head, self.dot)
         self.ghost = self.beat_marks = None
@@ -407,6 +413,10 @@ class OffTapeTrace(ScopeTrace):
                 set_segments(noise, strokes)
                 cover.set_fill(opacity=alpha)
                 noise.set_stroke(opacity=strength * alpha)
+        patched = getattr(self.model, "patched_spans", lambda t0, t1: [])(max(start, self.t_start), tau)
+        set_rects(self.patches, [(self.time_axis(a - start), self.time_axis(b - start), self.box.bottom + 0.03,
+                                  self.box.top - 0.03) for a, b in patched])
+        self.patches.set_fill(opacity=self.PATCH * alpha)
         if self.ghost is not None:
             times, values = self.reference.waveform_vertices(start, start + self.window)
             set_polyline(self.ghost, self.time_axis(times - start), self.ire_axis(values))

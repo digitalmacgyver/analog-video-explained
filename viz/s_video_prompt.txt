@@ -1,0 +1,108 @@
+PROMPT FOR APPENDIX D: S-VIDEO (BRIGHTNESS AND COLOR ON TWO WIRES)
+==================================================================
+
+This file records what was asked for and how it was read. The design that
+answers it is viz/s_video_project_plan.md.
+
+1. From the author, 2026-12-22 (verbatim; the whole message is in
+   viz/series_prompt_2026-12-22.txt)
+-------------------------------------------------------------------------
+
+"Also add an appendix video on basic S-Video baseband signal handling, and
+how it sidesteps a challenge in Y/C separation."
+
+2. From the original brief (INITIAL_VIZ_PROMPT.txt), still governing
+--------------------------------------------------------------------
+
+The audience has no signal theory, communications or electronics background.
+Explain the big ideas visually, at the level of a public-television programme
+on how a dam makes electricity. An appendix may go further than a chapter,
+but it is for the same viewer: someone who has watched parts 1 to 3 and
+appendix B. Every new idea is shown before it is named.
+
+3. From the author, 2026-12-21, on how these videos should move
+----------------------------------------------------------------
+
+Animations keep going whenever they are on screen. The pace of presentation
+is set by --pace (default 1.5) and the speed of the model by --hz (default
+half a line a second). Things too small or too fast to see are slowed down
+and exaggerated until they can be seen.
+
+4. Design direction
+-------------------
+
+Working title: "S-Video: two wires in place of one". Subtitle exactly:
+"Analog video from the ground up · Appendix D".
+
+It follows appendix B ("Color on one wire", viz/ntsc_color.py), whose act 4
+ends on a card of three ways of dealing with the problem of telling color
+from brightness, the third being "Never mix the two: two wires" ("Or never
+mix the two at all, and use two wires. That is S-Video: Appendix D."). It
+uses appendix B's model and panels (viz/avlib/color.py: ColorSignal,
+ColorPicture, SimpleSeparator, TwoWires; viz/avlib/color_panels.py:
+WavePlot, ColorScreen, separation_stage; the grid in
+viz/avlib/color_layout.py; the scene helpers in viz/avlib/color_scene.py)
+and its words: the color is "a ripple", "taken as brightness", "taken as
+color", "false color", "dots".
+
+What the viewer must be left with:
+
+1. Where the trouble comes from. Brightness and color start out as two
+   separate signals. They are added together to travel on one wire, and at
+   the far end the television has to guess them apart again (appendix B):
+   fine stripes are taken for color, and ripple is left in the brightness.
+2. The mixing is only there for the sake of the one wire (and, on the air,
+   the one channel). Over a short cable between two boxes there is no need
+   for it. S-Video keeps the two apart on two wires in one cable: one
+   carries brightness, with the sync pulses; the other carries the color
+   ripple, with its burst.
+3. The television then has nothing to pull apart. Shown side by side on the
+   same picture: one wire and the simple way, against two wires. No false
+   color, no dots, and the fine stripes stay fine.
+4. What it does not change. The color is still a ripple whose size is how
+   strong and whose timing against the burst is which color, so it is as
+   sensitive to timing as before (appendix B's last act). And it cannot undo
+   a mixing that has already happened: a picture that was ever put on one
+   wire, or broadcast, carries whatever damage the taking-apart did.
+5. Where it earns its keep: machines inside which the two are already
+   apart. A home video recorder stores brightness and color separately on
+   the tape (appendix F), so handing them over on two wires skips a mixing
+   and an un-mixing. One caption, with the door to appendix F.
+6. The plug, on a card or in one act: four pins, a signal and its return for
+   each of the two; and the sizes of the two signals, from a source.
+
+How to show it:
+
+- No formulas. On screen the two wires are "brightness" and "color"; "Y"
+  and "C" are given once as the letters printed on equipment ("Y/C"), and
+  "S-Video" as the name of the plug and cable. No "luma", "chroma",
+  "subcarrier", "phase", "bandwidth", "crosstalk" or "composite" on screen
+  without first showing the thing and giving it a plain name; the article
+  may name each once. ("Composite" is worth naming once on screen as the
+  name of the one-wire signal, since viewers will see it on equipment.)
+- The pay-off is a side-by-side of painted pictures from the same signal,
+  on a picture with fine stripes and saturated color edges (appendix B's
+  detail picture or one like it), running slowly enough to follow.
+- The mixing itself should be seen: the two signals as two plots sliding
+  together into one (the sum), then the television's attempt to take the
+  sum apart beside the two that were never mixed.
+- Numbers come from the reference index, cited to document and page. The
+  index has two-wire Y/C sourced (tek_ntsc_video_measurements p.40;
+  composite_decoder_wp p.2) but nothing on the S-Video plug, its pin
+  assignments or its signal levels, nor on when and why it was introduced
+  (S-VHS). Research those from primary sources (a standard, makers' service
+  or owner's manuals, a patent) and add them to the knowledge base under
+  the slug web_s_video.
+- One clock; shared axes share one mapping object; the clock never stops
+  while the stage can be seen; Noto Sans, font size 18 or more; labels never
+  ride on moving marks; a caption that does not fit is reworded; American
+  spelling; new colors checked for contrast and for color-blind viewers.
+- A steady picture at full speed is the same on every frame and fails the
+  stall check (tools/qa/stalls.py): run a screen slowly enough for the dot
+  to be seen, as appendix B's opening does.
+- About three to four minutes at the default pace: a hook and three or four
+  short acts, each adding one idea. --pace and --hz work as in the chapters.
+
+Not to be said, because it would mislead: that S-Video is digital; that it
+carries more picture than was recorded; that it improves a tape's own
+quality; that the two wires carry "red, green and blue".

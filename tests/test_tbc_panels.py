@@ -227,3 +227,34 @@ def test_a_second_television_stands_beside_the_first_as_its_mirror_image():
     assert heads[f"{second.name}:heading1"].get_left()[0] == pytest.approx(bl.BESIDE.left, abs=0.02)
     assert heads[f"{second.name}:heading0"].get_bottom()[1] > layout.CRT.top
     assert qa.lint([*first.lint_items(), *second.lint_items()]) == []
+
+
+def test_the_strip_of_bars_is_headed_by_what_a_bar_measures():
+    # A bar runs from a line's arrival to the moment its start is sent on: how long it waits, not how much is in the store.
+    _, shelf, _ = stage(store_of())
+    words = {item.name: item.mobject.original_text for item in shelf.lint_items() if item.kind == "text"}
+    assert words == {"shelf:heading0": "How long each line waits"}
+
+
+def test_a_gap_is_drawn_as_noise_coming_in_and_going_out_and_as_a_band_once_it_is_patched():
+    deck = Deck(F, lead=1.5)
+    deck.lose(10.45, 10.75, every=3.0)
+    store = Store(deck, 3.0)
+    store.mend(15.0)
+    recording = LineLoop(picture=POST)
+    plot_in, plot_out = bp.signal_in(store, recording), bp.signal_out(store, recording)
+    span = lambda mob: (float(mob.get_left()[0]), float(mob.get_right()[0]))       # noqa: E731
+    for plot in (plot_in, plot_out):
+        plot.refresh(11.9)                                      # this sweep began at 9: the gap is sent on as it came
+    assert span(plot_in.noise_cover) == pytest.approx((bl.AXIS(0.0), bl.AXIS(0.25)))        # read a line and a half early
+    assert span(plot_out.noise_cover) == pytest.approx((bl.AXIS(1.45), bl.AXIS(1.75)))
+    assert len(plot_out.patches.points) == 0 and len(plot_in.patches.points) == 0
+    for plot in (plot_in, plot_out):
+        plot.refresh(17.9)                                      # this sweep began at 15, when the mending did
+    assert span(plot_in.noise_cover) == pytest.approx((bl.AXIS(0.0), bl.AXIS(0.25)))        # off the tape it is lost as ever
+    assert len(plot_out.noise_cover.points) == 0
+    assert span(plot_out.patches) == pytest.approx((bl.AXIS(1.45), bl.AXIS(1.75)))
+    assert plot_out.patches.get_fill_opacity() > 0.1 and plot_out.patches.get_top()[1] < bl.OUT.top
+    plot_out.refresh(16.5)                                      # the band grows with the trace
+    assert span(plot_out.patches) == pytest.approx((bl.AXIS(1.45), bl.AXIS(1.5)))
+    assert qa.lint([*plot_in.lint_items(), *plot_out.lint_items()]) == []

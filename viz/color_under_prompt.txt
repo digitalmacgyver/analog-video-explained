@@ -1,0 +1,118 @@
+PROMPT FOR APPENDIX F: HOW A VIDEO RECORDER FITS COLOR ON TAPE (COLOR-UNDER)
+============================================================================
+
+This file records what was asked for and how it was read. The design that
+answers it is viz/color_under_project_plan.md.
+
+1. From the author, 2026-12-22 (verbatim; the whole message is in
+   viz/series_prompt_2026-12-22.txt)
+-------------------------------------------------------------------------
+
+"Also and an two appendix video on the very basics of RF modulation of NTSC
+SD broadcast systems, the first one to describe in high level conceptual
+terms the broadcast/over the air implementation, and then a part 2
+describing the color under system used in VHS modulation where the color
+freqyuency band is shifted lower."
+
+The first of the two is appendix E (viz/rf_broadcast.py, "Sending the
+picture through the air"). This is the second.
+
+2. From the original brief (INITIAL_VIZ_PROMPT.txt), still governing
+--------------------------------------------------------------------
+
+The audience has no signal theory, communications or electronics background.
+Explain the big ideas visually, at the level of a public-television programme
+on how a dam makes electricity. Big concepts, not enough detail for an
+engineer to build anything.
+
+"Note 1" of that brief keeps frequency modulation and "FM subcarrier
+downshifting" out of the three main chapters. This appendix is where they
+go, and they are still told at the level of the chapters: shown first, named
+second, no formulas.
+
+3. From the author, 2026-12-21, on how these videos should move
+----------------------------------------------------------------
+
+Animations keep going whenever they are on screen. The pace of presentation
+is set by --pace (default 1.5) and the speed of the model by --hz (default
+half a line a second). Things too small or too fast to see are slowed down
+and exaggerated until they can be seen.
+
+4. Design direction
+-------------------
+
+Working title: "Fitting color onto tape". Subtitle exactly: "Analog video
+from the ground up · Appendix F".
+
+It starts where appendix E ends ("Tape cannot hold this either. How a
+recorder rearranged it is the next appendix.") and on appendix E's picture:
+the map of what one signal is made of, slower to the left and faster to the
+right, with the color tucked in near the fast end. It uses appendix E's
+model and panels (viz/avlib/rf.py: Band, Morph, Carrier, Sound/Sway;
+viz/avlib/rf_panels.py: BandMap, WaveTrace) and its words: a carrier is a
+wave, "faster" and "slower" for frequency, "megahertz" glossed once.
+
+What the viewer must be left with:
+
+1. A home tape is a narrow road. Part 2 showed that a head can only lay
+   down wiggles so fast (the faster the head sweeps the tape, the faster a
+   wiggle it can record). A home recorder's slow tape and small drum hold
+   far less than the signal needs: the fast end of the map, which is
+   exactly where the color lives, will not fit.
+2. So the recorder takes the signal apart: brightness one way, color the
+   other. (How a circuit tells them apart is appendices B and C. Here it is
+   a box with one wire in and two out.)
+3. Brightness is not recorded as it is. Tape is poor at holding a signal's
+   strength (part 3's gaps; a head that rides a little off its stripe) but
+   good at holding its timing. So the recorder uses the trick appendix E's
+   sound used: a carrier whose SPEED follows the signal, faster for white
+   and slower for the sync pulse. On playback only the carrier's speed is
+   read, so a patch of weak tape does not change the picture's brightness.
+4. Color is moved down. Its narrow band is slid from the fast end of the
+   map to the slow end, underneath the brightness carrier, where the tape
+   has room to spare: "color under". The map shows the slide.
+5. Playback runs it backward: brightness is read from its carrier's speed,
+   color is slid back up to where a television expects it, and the two are
+   put together again.
+6. What it costs, in one or two captions: less fine detail in the
+   brightness than was broadcast, and much less in the color; and the two
+   halves now come off the tape by different routes, so the tape's wobble
+   (part 2) leaves them out of step with each other in a way the simple
+   corrector of part 3 was never shown. Doors out: appendix D (S-Video: a
+   recorder that already has brightness and color apart can hand them over
+   that way) and appendix A (kinds of corrector).
+
+How to show it:
+
+- No formulas. No "heterodyne", "FM", "deviation", "sideband", "mixer" or
+  "down-convert" on screen without first showing the thing and giving it a
+  plain name. The article may name each engineering term once.
+- The numbers a viewer can hang the picture on, and no others: where color
+  sits in the broadcast signal (about 3.58 megahertz), where it is moved to
+  on a VHS tape (about 0.63 megahertz: the index's decode_projects entry
+  gives 40 times the line rate), the speeds the brightness carrier swings
+  between for sync and white, and how much detail survives. Every number is
+  cited to the reference index by document and page. What the index lacks
+  (the brightness carrier's two speeds, the widths of the two bands on tape,
+  the U-matic and Betamax relatives if mentioned) is researched from primary
+  sources (standards, makers' service manuals, patents, the vhs-decode
+  source) and added to the knowledge base under the slug web_color_under.
+- The index already holds: the decode_projects entry, section 5 "VHS
+  color-under" (the down-shift, about 629 kHz, the shift back up on
+  playback, the two output files); Ampex, "Videotape Recording" (1986),
+  pp.90-93 (color-under machines: color relatively steady, brightness not,
+  each with its own timing error). Start there.
+- Per-line details an engineer would want are left out of the video and
+  given one sentence each in the article at most: the quarter-turn rotation
+  of the color carrier from line to line and stripe to stripe, the slanted
+  head gaps, the doubling of the burst, the pilot signals of other formats.
+- One clock; shared axes share one mapping object; the clock never stops
+  while the stage can be seen; Noto Sans, font size 18 or more; labels never
+  ride on moving marks; a caption that does not fit is reworded; American
+  spelling; new colors checked for contrast and for color-blind viewers.
+- About three to five minutes at the default pace: a hook and four or five
+  short acts, each adding one idea. --pace and --hz work as in the chapters.
+
+Not to be said, because it would mislead the newcomer or no source in the
+index supports it: that the color is "compressed" or "digitized"; that the
+tape holds a television channel; that color-under is why tapes wobble.

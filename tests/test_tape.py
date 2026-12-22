@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 from avlib import ntsc
-from avlib.raster import AE, AS, LineLoop, MiniRaster
+from avlib.raster import AE, AS, POST, LineLoop, MiniRaster
 from avlib.tape import Deck, OffTape, Rate, SteadyTV, Writing
 
 F = 4.5                                     # lines on one stripe of the 9-line miniature
@@ -396,3 +396,65 @@ def test_a_deck_hands_a_plot_its_unbroken_stretches_of_signal():
     assert Deck(F).noise_spans(0.0, 9.0) == []
     spans = deck.noise_spans(6.0, 20.0)
     assert len(spans) == 2 and all(float(deck.quality((a + b) / 2)) < 1.0 for a, b in spans)
+
+
+# ---------------------------------------------------------------- lost signal (dropouts)
+
+def test_a_scratch_loses_one_recorded_stretch_and_it_is_missing_whenever_that_stretch_is_read():
+    deck = Deck(F)
+    assert deck.lose(10.45, 10.75).s0 == 10.45
+    assert deck.noise_spans(9.0, 12.0) == [(pytest.approx(10.45), pytest.approx(10.75))]
+    assert deck.noise_spans(0.0, 9.0) == [] and deck.noise_spans(10.6, 10.7) == [(10.6, 10.7)]
+    assert list(deck.lost(np.array([10.44, 10.46, 10.74, 10.76]))) == [False, True, True, False]
+    early = Deck(F, lead=1.5)                                   # a machine running ahead reads it that much sooner
+    early.lose(10.45, 10.75)
+    assert early.noise_spans(0.0, 20.0) == [(pytest.approx(8.95), pytest.approx(9.25))]
+    assert bool(early.lost(9.1)) and not bool(early.lost(10.6))
+    wobbly = Deck(F)                                            # and a wobbling one whenever the wobble brings it round
+    wobbly.wobble(-50.0, [(0.1, 4.0, 0.3)], ramp=1.0)
+    wobbly.lose(10.45, 10.75)
+    (a, b), = wobbly.noise_spans(9.0, 12.0)
+    assert a == pytest.approx(float(wobbly.time_of(10.45))) and b == pytest.approx(float(wobbly.time_of(10.75)))
+    with pytest.raises(ValueError, match="ends before it begins"):
+        deck.lose(3.0, 2.5)
+
+
+def test_a_scratch_can_come_round_again_and_again_and_can_be_brought_to_an_end():
+    deck = Deck(F)
+    loss = deck.lose(1.45, 1.75, every=3.0)
+    spans = deck.noise_spans(0.0, 9.0)
+    assert [a for a, _ in spans] == pytest.approx([1.45, 4.45, 7.45]) and [b for _, b in spans] == pytest.approx([1.75, 4.75, 7.75])
+    assert deck.noise_spans(-9.0, 1.0) == []                    # it begins with its first stretch
+    assert list(deck.lost(np.array([1.5, 2.5, 4.5, 5.5, 301.5]))) == [True, False, True, False, True]
+    loss.until = 4.6                                            # no stretch begins from here on; one already begun is finished
+    assert [a for a, _ in deck.noise_spans(0.0, 9.0)] == pytest.approx([1.45, 4.45])
+    assert list(deck.lost(np.array([4.7, 7.5]))) == [True, False]
+    with pytest.raises(ValueError, match="longer than"):
+        deck.lose(0.0, 3.5, every=3.0)
+
+
+def test_lost_signal_adds_to_what_a_wandering_head_loses():
+    deck = Deck(F)
+    end = deck.fast_tape(6.0, 2.0, 2)                           # the tape ends two stripes ahead: the head reads 9 lines on
+    before = deck.noise_spans(0.0, end + 4.0)
+    assert len(before) >= 2
+    start = float(deck.tape_time(end + 2.2))
+    assert start == pytest.approx(end + 2.2 + 2 * F)
+    deck.lose(start, start + 0.3)
+    after = deck.noise_spans(0.0, end + 4.0)
+    assert after[:-1] == before and after[-1] == (pytest.approx(end + 2.2), pytest.approx(end + 2.5))
+    assert all(a1 >= b0 for (_, b0), (a1, _) in zip(after[:-1], after[1:]))
+
+
+def test_lost_signal_paints_nothing_on_the_screen():
+    line = LineLoop(picture=POST)
+    deck = Deck(F)
+    deck.lose(10.45, 10.75)
+    signal = OffTape(line, deck)
+    whole = OffTape(line, Deck(F))
+    t = np.linspace(10.46, 10.74, 15)
+    assert float(whole.brightness(t).max()) == 1.0              # the post is in there...
+    assert np.all(signal.brightness(t) == 0.0)                  # ...and none of it is painted
+    elsewhere = np.linspace(9.0, 10.44, 50)
+    assert np.array_equal(signal.brightness(elsewhere), whole.brightness(elsewhere))
+    assert np.array_equal(signal.level(t), whole.level(t))      # (what was recorded is unchanged: it just cannot be read)
