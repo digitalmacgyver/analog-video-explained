@@ -77,12 +77,12 @@ LINES = {
     "At an edge, the line before is not alike: half the ripple stays in the brightness.":
         ("At an edge, the line before is not alike. So the ripples do not cancel, and half the ripple stays in the "
          "brightness.",
-         "The dot is on a line at a patch's edge. In the top plot one line ripples and the other is flat; in the "
-         "brightness plot a half-size ripple is left."),
+         "The dot is on the top line of a patch. In the top plot this line ripples and the line before it is flat; "
+         "in the brightness plot a half-size ripple is left."),
     "The cure: look at the line below as well, and lean on whichever is more alike.":
         ("The cure is to look at the line below as well, and lean on whichever neighbor is more alike.",
-         "The plots change over. The ring on the small screen now sits on whichever neighbor matches, above or "
-         "below, and the brightness plot is flat again."),
+         "The plots change over. Line by line, the ring on the small screen sits on whichever neighbor matches. On "
+         "a patch's top line that is the line below, and the brightness plot is flat again."),
     "Whole pictures. On the left, dots hang along the edges. On the right, none.":
         ("Whole pictures again. On the left, dots hang along the top and bottom edges. On the right, there are none.",
          "Two large screens. Left, a line comb: the patches' top and bottom rows are dotted and pale. Right: clean."),

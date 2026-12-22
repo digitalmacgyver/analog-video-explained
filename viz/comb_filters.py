@@ -23,8 +23,8 @@ OPTIONS
                      at a patch's edge come round less often.
     --hz F           Lines drawn per second of video while one line is being worked
                      on. Any number greater than zero, fractions allowed. Default 0.5
-                     (a line every two seconds). Whole pictures are compared at two
-                     pictures a second, or at this speed if it is faster.
+                     (a line every two seconds). Whole pictures are always compared at
+                     two pictures a second.
     --pace F         How long each sentence, card and idea stays up, as a multiple of
                      bare reading time. Default 1.5; 1.0 is brisk, 2.0 is leisurely.
                      Any number greater than zero. The file name carries the pace,
@@ -110,16 +110,18 @@ EARLIER = "the same line one picture before"
 
 
 def fast_speed(lines: int, hz: float) -> float:
-    """Lines a second while whole pictures are compared: two pictures a second, unless --hz is faster still.
+    """Lines a second while whole pictures are compared: two pictures a second, whatever --hz is.
 
     Two, because of what a screen run fast does to the eye. Each point of a
     screen brightens when the dot repaints it and fades until it returns, and
     a comb's fault can change from one picture to the next: both happen once
     a picture. Nothing may flash more than three times a second, and at two
     pictures a second nothing does. The sweep of the dot can still be seen,
-    so a picture that a comb gets exactly right does not stand still.
+    so a picture that a comb gets exactly right does not stand still. A
+    faster --hz does not raise it: that would be a way to make a cut that
+    flashes.
     """
-    return max(float(hz), PICTURES * lines)
+    return PICTURES * lines
 
 
 def still_signal(lines: int, ripples: float) -> MovingSignal:

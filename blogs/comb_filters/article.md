@@ -102,10 +102,12 @@ every line was the same. Real pictures change from top to bottom.
 
 Here the colored patches have been cut short, so they have a top edge and a
 bottom edge. On a line at an edge, the line before is not alike: one of the
-two has a colored patch and the other is plain gray. Only one of them has a
-ripple there, so there is nothing to cancel it. Adding the two leaves half a
-ripple in the brightness. Taking one from the other finds only half the
-color, or finds color on a line that had none.
+two has a colored patch and the other is plain gray. In the picture the dot
+is on the top line of a patch. The amber line has a ripple and the teal line
+before it has none, so there is nothing to cancel it. Adding the two leaves
+half a ripple in the brightness. Taking one from the other finds only half
+the color. On the line just under a patch it is the other way about, and the
+comb finds color on a line that had none.
 
 On the screen, half a ripple in the brightness is a row of dots. They hang
 along the top and bottom edge of anything colored, and engineers call them
@@ -119,7 +121,7 @@ A line has two neighbors: the one above and the one below. On the top line
 of a patch, the line above is no use, but the line below is part of the same
 patch. On the bottom line it is the other way round. So this comb looks at
 both and leans on whichever is more alike. The ring on the small screen
-shows which one it has chosen.
+shows which one it has chosen: here, on a top line again, the line below.
 
 ![Whole pictures: a line comb, and one that picks its neighbor](media/stills/comb_filters_act2/04_side_by_side.png)
 

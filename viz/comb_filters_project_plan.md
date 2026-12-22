@@ -123,7 +123,7 @@ Why 15 lines and an eighth: with 13 lines the first line of the second field, wh
 
 ### Command line (`viz/comb_filters.py`)
 
-`--lines` (odd, 15 to 63, default 15), `--hz` (0.5), `--pace` (1.5), `--ripples F` (a whole number and a half, 34.5 to 60.5, default 36.5), `--step F` (acts 4 and 5: how far the patches move from one picture to the next, as a share of the picture's width; more than 0, at most 0.1; default 0.08), `--act` (all, hook, 1 to 5, capstone), `--frames K` (pictures in the capstone, default 2), `--quality`, `--out` (default `/wintmp/analog_video/blog/comb_filters`), `--media-dir`, `--jobs`, `--stills-only`. The capstone is act 5's stage running with no captions.
+`--lines` (odd, 15 to 63, default 15), `--hz` (0.5), `--pace` (1.5), `--ripples F` (a whole number and a half, 34.5 to 60.5, default 36.5), `--step F` (acts 4 and 5: how far the patches move from one picture to the next, as a share of the picture's width; more than 0, at most 0.1; default 0.08), `--act` (all, hook, 1 to 5, capstone), `--frames K` (pictures in the capstone, default 10: once across and back), `--quality`, `--out` (default `/wintmp/analog_video/blog/comb_filters`), `--media-dir`, `--jobs`, `--stills-only`. The capstone is act 5's stage running with no captions.
 
 ## File structure
 
@@ -175,12 +175,12 @@ blogs/comb_filters/          article.md, build_script.py, script.md, media -> th
 
 ### Task 4: Final render and checks
 
-- [ ] Render 1080p60 to `/wintmp/analog_video/blog/comb_filters/` with `--jobs 2`. Commit.
+- [x] Render 1080p60 to `/wintmp/analog_video/blog/comb_filters/` with `--jobs 2`. Commit.
 - [ ] Checks, each with its result written under "Checks" below: `ffprobe` frame count equals the timing file; `tools/qa/stalls.py`; `tools/qa/flashes.py`; every beat still read at full and half size.
 
 ### Task 5: Words
 
-- [ ] `blogs/comb_filters/article.md`, `build_script.py`, generated `script.md`, the `media` symlink. Every picture the article links to exists. Commit.
+- [x] `blogs/comb_filters/article.md`, `build_script.py`, generated `script.md`, the `media` symlink. Every picture the article links to exists. Commit.
 
 ### Task 6: Finish
 
@@ -200,8 +200,31 @@ blogs/comb_filters/          article.md, build_script.py, script.md, media -> th
 
 ## As built
 
-(To be written when the video is finished.)
+What changed from the plan above, and why.
+
+- **Fifteen lines, not nine or thirteen; stripes that lean an eighth of a pair a row, not a quarter.** Both are explained under "The model". `--lines` therefore starts at 15, and "Review focus" item 4's "9 and 17" was tested as 15 and 21.
+- **The 2D comb's rule looks at five lines.** Lines next to each other carry the ripple opposite ways up and cannot be compared as they stand, so the comb judges likeness from lines two apart: it trusts the line above if the lines above and below match, or if this line matches the line two above; the line below likewise. The brief asked only that it "lean on whichever is more alike"; this is the simplest rule found that does so from the signal alone.
+- **Whole pictures run at two a second,** whatever `--hz` is (`fast_speed`). A steady picture at full speed stands still (the stall check), and false color that changes from one picture to the next flashes (the flash check). The speed was settled by a trial of the five pay-off stages at 1080p size before the acts were written: no flashing on any screen, and the least change from one frame to the next was 7 to 13 gray levels, so the dot is always seen sweeping.
+- **Act 5 shows the 3D comb beside the adaptive comb first, and then puts the map where the 3D comb was.** The plan had the map from the start. The comparison is the pay-off of act 4's fault, and the map means more once the viewer has seen that the right-hand picture is the better one.
+- **The still of the map is taken on the slide back** (`CombAct.sliding_back`), the one part of the loop in which all three ways are in use: the patches uncover leaning stripes that are new (so the picture before is no use) and lean (so the neighboring lines are no use). On the slide out the adaptive comb is all but exact and the map has no yellow in it.
+- **Act 2 shows the fault and the cure on the same kind of line,** the top line of a patch (`CombAct.top`). The fault was first shown on the line under a patch and the cure on a patch's last line, where the 2D comb leans on the line above, exactly as a line comb does: the still did not show the new thing. It costs about four seconds of waiting for a top line to come round.
+- **One stage hands over to the next in one stretch** (`CombAct.hand_over`). The first 1080p60 render had three half-second stretches of an empty stage, where the plots had faded out and the two large screens had not yet faded in; the stall check listed them. The two fades are now one stretch with the change-over in the middle, and the command-line tests report any stretch that begins or ends with nothing on the stage.
+- **`--frames` defaults to 10,** one whole slide across and back, not 2.
+- **Each act has a static `build(lines, ripples, step)`** that returns its signal, combs and panels. The scene calls it, and so do the tests (the flash test builds an act's panels without rendering the act).
+- **An act starts its clock so that its first landmarks come without a wait** (`start_on`, `lead_line`): the slow acts want a particular kind of line (inside a patch, at its top), and the clock is started where that line is the next to come.
+- **The opening says more than the storyboard's row:** after the cure is seen, two captions name it ("a comb filter: it compares each line of the signal with its neighbors") and say there are several kinds, each mending a fault of the one before. The viewer has the word and the shape of the video before act 1.
+- **Caption reworded after the first render:** "If nothing has moved, the two pictures cancel exactly, fine stripes and all" became "If nothing has moved, the result is exact: no false color, fine stripes and all". Pictures do not cancel; the ripple does.
+- **A reference entry was added,** `web_comb_filters` (two U.S. patents, a chip maker's two product pages, a television's manual page; 21 facts, topic `yc_separation`). The index already held everything on screen. The entry adds primary sources for what the toy does in acts 2 to 5 (half the ripple left at an edge; choosing the line above or below; a frame comb still and moving; changing over by degrees) and for the article's statement that "2D", "3D" and "adaptive" are on things one can buy, with time base correction listed beside them as a different feature. `build_index.py` was not run: it is to be run once after the merge.
+- **Task 3's draft render of the whole video was skipped.** The opening was rendered alone at 1080p60 and put through the stall and flash checks; the rest went straight to the final render, which was then done twice (see "Checks").
+- **The command-line tests were written before the script but first run after it existed,** so they were not watched failing on a missing module as the other two test files were. Each later change of behavior (the map's still, the empty stage, act 2's lines) was put in the tests first and seen to fail.
 
 ### Known loose ends
 
-(To be written when the video is finished.)
+- **The adaptive comb is far from perfect on the slide back.** Over the whole loop its mean error in the brightness is 0.5 IRE against the 3D comb's 1.6, but on the four pictures of the slide back it is 0.7 to 1.6 against about 2.1: the strip of leaning stripes the patches have just uncovered is painted the simple way, in bright false color. It is honest (Watkinson, p.40: the switch "can be visible") and the caption says so, but a viewer may judge that picture no better than the 3D comb's. A toy whose stripes did not lean under the patches would flatter the adaptive comb; it was not built.
+- **A moving picture shows each patch in two places on alternate rows.** The two fields of a picture are painted a quarter of a second apart at two pictures a second, and the patches move between them. A real set does the same, sixty times a second. It is in "Picture sent" too, so it is not taken for a fault of the comb, and the article says what it is.
+- **The first line of each field has no line before it.** `LineComb` compares it with the line after. The half lines at the top right and bottom left of the picture are next to a blank half, and the line comb leaves a small colored smudge at their ends (a few pixels, in every picture it paints).
+- **Large `--lines` make long waits.** The slow acts wait for a patch's top line, which comes round twice a picture: at 63 lines and the default speed that can be a minute under one caption. The help text says so.
+- **Only the default cut has been through the flash check as a finished file.** The tests put every fast run through it at the default settings, and whole pictures run at two a second at any `--hz`. But a very large `--hz` also speeds the line-at-a-time plots, whose ripple turns over on every line: a cut made at an unusual speed should be put through `tools/qa/flashes.py` before it is shown.
+- **The screens are not optimized.** A frame of two large screens takes 0.14 to 0.2 s to draw; the whole video takes 25 to 27 minutes to render with `--jobs 2`.
+- **The television manual page in the reference entry** was read through a fetch tool and could not be kept as a file (medium confidence). No video recorder's own menu or brochure naming a "3D" comb was found on a page that could be checked, so the article says "the chips inside televisions and recorders" and "television menus", not "video recorders".
+- **The README's row and the project guide's lines for this video** are not written here: no existing file was edited on this branch. They are in the hand-over report. The `blogs/comb_filters/media` symlink is ignored by git and has to be made in the main checkout after the merge.

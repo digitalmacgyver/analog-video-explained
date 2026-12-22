@@ -118,7 +118,7 @@ def check_the_stills(record, kept, lines, hz, step):
     by_act = {act["act"]: {b["name"]: b for b in act["beats"]} for act in record["acts"]}
     said = {act["act"]: {c["text"]: c for c in act["captions"]} for act in record["acts"]}
     fast = cli.fast_speed(lines, hz)
-    assert fast == max(hz, 2.0 * lines)                                         # two pictures a second
+    assert fast == 2.0 * lines == cli.fast_speed(lines, 1000.0)                 # two pictures a second, whatever --hz is
 
     def lit(apart, start, length):          # the moments a comb works the signal out at, in a stretch, with the dot lit
         start %= apart.repeat               # (between two of them it reads off a straight line, which cuts the corner of a step)
