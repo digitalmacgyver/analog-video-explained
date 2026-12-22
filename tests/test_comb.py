@@ -329,6 +329,32 @@ def test_on_leaning_stripes_no_neighbor_is_alike_and_the_2d_comb_is_back_to_the_
     assert patches.size > 2000 and np.allclose(apart.brightness(patches), signal.level(patches), atol=EXACT)
 
 
+def test_a_comb_says_what_it_held_this_line_against():
+    signal = still()
+    (_, _), (m0, m1) = signal.film.patches(0)
+    x = (m0 + m1) / 2
+    line, two, frame = LineComb(signal), Comb2D(signal), FrameComb(signal)
+    t = lit_times(signal, span=L)
+    for apart in (line, two, frame, AdaptiveComb(signal)):
+        held = apart.compared(t)
+        assert np.all(held != 0.0) and np.allclose(apart.other(t), signal.composite(t + held), atol=EXACT)
+        times, values = apart.other_vertices(4.2, 4.9)
+        assert times[0] == 4.2 and times[-1] == 4.9 and np.all(np.diff(times) > 0)
+        assert np.allclose(values, apart.other(times))
+    assert [float(line.compared(k + 0.6)) for k in (1, 2, 8, 9)] == [1.0, -1.0, 1.0, -1.0]
+    assert float(frame.compared(at(4, x))) == -L
+    # The 2D comb: the neighbor it leaned on more (above when it is a tie); where it leaned on neither, the line above.
+    assert [float(two.compared(at(k, x))) for k in TOP_LINES + MIDDLE_LINES + LAST_LINES] == [1.0, 1.0, -1.0, -1.0, -1.0, -1.0]
+    assert float(two.compared(at(UNDER_LINES[0], x))) == -1.0 and float(two.weights(at(UNDER_LINES[0], x))[3]) == 1.0
+    assert float(two.compared(at(1, x))) == 1.0                              # (a field's first line has nothing above it)
+    moved = moving()
+    adaptive = AdaptiveComb(moved)
+    t = lit_times(moved)
+    back = adaptive.compared(t)
+    assert set(np.unique(back)) == {-float(L), -1.0, 1.0}
+    assert np.array_equal(back == -L, adaptive.weights(t)[:, 0] >= 0.5)
+
+
 # ----------------------------------------------------------- the 3D comb
 
 def test_the_3d_comb_is_exact_on_a_still_picture_leaning_stripes_included():

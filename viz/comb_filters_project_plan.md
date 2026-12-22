@@ -20,9 +20,9 @@
 - The clock never stops while the stage can be seen. Acts ask for landmarks, never fixed times, and must hold at any `--hz` and `--pace`.
 - Noto Sans only; Manim `font_size` 18 or more; labels never ride on moving marks; a caption that does not fit is reworded.
 - A fault that is shown comes out of the model: the dots at an edge, the false color on stripes and the mess behind movement are what the comb models make of the toy signal, and are tested with exact numbers.
-- **Flash safety** (WCAG 2.x, criterion 2.3.1; `tools/qa/flashes.py` in the main checkout). Nothing flashes more than three times in any one second over more than a small part of the frame. A point of a toy screen brightens once each time the dot repaints it and fades once in between, so a screen run at P pictures a second makes P flashes a second there, whatever is painted. The screens of this video therefore never run faster than two pictures a second, and keep more of their glow than appendix B's did.
+- **Flash safety** (WCAG 2.x, criterion 2.3.1; `tools/qa/flashes.py`). Nothing flashes more than three times in any one second over more than a small part of the frame. A point of a toy screen brightens once each time the dot repaints it and fades once in between, so a screen run at P pictures a second makes P flashes a second there, whatever is painted; and a comb's fault that differs from one picture to the next (false color, the mess behind movement) swaps P times a second. The series' screens now lengthen their shutter as they speed up (`avlib.crt.held`), holding a whole picture from 2.5 repaints a second. This video's pay-offs run at two pictures a second: under the limit on both counts, and slow enough that the sweep of the dot can still be seen, so nothing stands still. A test drives each fast run through the flash check, and the finished file is checked too.
 - A steady picture at full speed is the same on every frame: screens run slowly enough for the sweep of the dot to be seen. No still lands on a line of vertical sync.
-- Defaults: `--hz 0.5`, `--pace 1.5`, `--lines 13`, `--ripples 36.5`. American spelling in everything a viewer or reader sees.
+- Defaults: `--hz 0.5`, `--pace 1.5`, `--lines 15`, `--ripples 36.5`. American spelling in everything a viewer or reader sees.
 - Output goes to `/wintmp/analog_video/blog/comb_filters/`; keep `./media` small; commit at milestones; never push.
 - No existing file is edited. Anything needed from a shared module is wrapped or subclassed here.
 
@@ -59,14 +59,14 @@ All from `/wintmp/analog_video/docs/_index`. Page numbers are PDF pages; a web s
 |---|---|---|---|
 | Ripples to a line | "227.5 subcarrier cycles per video line" | 36½ (`--ripples`) | `smpte_170m` p.8 |
 | The ripple turns over every line | "there are 227.5 subcarrier cycles per horizontal line, so subcarrier phase reverses every line" | the same, exactly: tested | `gvg_ntsc_studio_timing` p.24 |
-| Lines to a picture | "525 lines per frame, 2:1 interlace" | 13 (`--lines`), in two fields as in part 1 | `smpte_170m` p.8 |
-| The ripple turns over every picture | "with 525 lines per frame, there are 119437.5 subcarrier cycles each frame. This causes subcarrier phase to reverse every frame." | 13 × 36½ = 474½: the same, tested | `gvg_ntsc_studio_timing` p.24 |
+| Lines to a picture | "525 lines per frame, 2:1 interlace" | 15 (`--lines`), in two fields as in part 1 | `smpte_170m` p.8 |
+| The ripple turns over every picture | "with 525 lines per frame, there are 119437.5 subcarrier cycles each frame. This causes subcarrier phase to reverse every frame." | 15 × 36½ = 547½: the same, tested | `gvg_ntsc_studio_timing` p.24 |
 | Comparing lines | "Because the phase of the chroma signal changes by 180 degrees from line to line, subtracting two adjacent lines that contain the same information will give you just the chroma signal." "The delays needed are of one line period." | `comb.LineComb`: half the sum is brightness, half the difference is color | `decode_projects` (39_src_ld-chroma-decoder_comb-cpp.md); `engineer_guide_encoding_decoding` p.38 |
 | Lines are compared within a field | line combs "work by correlating information in adjacent lines within video fields" | the toy is interlaced, so "the line before" is the next row but one up the screen | `composite_decoder_wp` p.5 |
 | Where the line comb fails | "vertical transitions in the picture can cause artefacts such as 'hanging dots'"; "uncancelled chroma breaks through onto the luminance signal and causes dots at vertical transitions" | patches of color with a top and a bottom edge | `composite_decoder_wp` p.5; `engineer_guide_encoding_decoding` p.40 |
-| The 2D comb | "The 2D decoder is an adaptive 3-line decoder that uses a heuristic to combine information from adjacent lines within a single field." | `comb.Comb2D`: the lines above and below, each trusted as far as it is like this one | `decode_projects` (22_ld-decode-tools_docs_ld-analyse.md) |
+| The 2D comb | "The 2D decoder is an adaptive 3-line decoder that uses a heuristic to combine information from adjacent lines within a single field." | `comb.Comb2D`: the lines above and below, each trusted as far as the lines around it say it is like this one | `decode_projects` (22_ld-decode-tools_docs_ld-analyse.md) |
 | When no line is alike | "In practical line combs, it is necessary to revert to simple Y/C separation when comb mesh failure occurs." | where neither neighbor is alike, `Comb2D` uses the simple way | `engineer_guide_encoding_decoding` p.40 |
-| Fine detail that leans | with a field comb "the cross color on diagonals is reduced" (so a line comb has it) | stripes that lean a quarter of a pair a row | `composite_decoder_wp` p.5 |
+| Fine detail that leans | with a field comb "the cross color on diagonals is reduced" (so a line comb has it) | stripes that lean an eighth of a pair a row (`comb.LEAN`) | `composite_decoder_wp` p.5 |
 | The 3D comb on a still picture | "frame-comb filtering can actually provide perfect decoding but only if there is no movement"; "A frame comb takes a still picture's chroma exactly (NTSC's subcarrier inverts from one frame to the next)" | `comb.FrameComb`: half the sum and half the difference of this picture and the one before | `composite_decoder_wp` p.5; `decode_projects` (44_src_decode-orc_ntsc3d-comb-h.md) |
 | The 3D comb on a moving one | "This will produce horrible results for moving images, but essentially perfect output for a still image"; "With still images separation is perfect. However, even the slightest image motion will result in cross effects and blur." | the patches slide `--step` of the width each picture | `decode_projects` (22_ld-decode-tools_docs_ld-analyse.md); `engineer_guide_encoding_decoding` p.36 |
 | The adaptive comb | "temporal-comb filters need to be switched off if there is movement. The alternative would be to use line comb filters. If the line-comb filter has a problem, typically in the case of sharp, vertical changes in color, then a simpler low-pass filter can be used."; "Each pixel is then individually considered" | `comb.AdaptiveComb`: still, the picture before; else `Comb2D`, with its own fall-back | `composite_decoder_wp` p.5 |
@@ -83,9 +83,12 @@ All from `/wintmp/analog_video/docs/_index`. Page numbers are PDF pages; a web s
 - `MovingSignal(lines, film, cycles)`: a `color.ColorSignal` whose picture depends on the row and the picture number. Everything else (the burst, `wave`, `composite`, `rgb`, `vertices`) is appendix B's. `repeat` is the film's loop, doubled if the ripple needs it.
 - The combs, each a `color.Separator` (so `brightness`, `color_part`, `ripple`, `rgb`, `vertices` are appendix B's), each also answering `weights(tau)` (how much each way was used) and `offset(tau)` (which line it is compared with):
   - `LineComb`: half the sum of this line and the line before is brightness, half the difference is color. The first line of each field has no line before it and uses the line after.
-  - `Comb2D`: the line above and the line below, each trusted as far as it is like this one (their smoothed brightness and the size of their fast part, from the signal alone); what neither can vouch for goes to the simple way.
+  - `Comb2D`: the line above and the line below. Lines next to each other carry the ripple opposite ways up, so they cannot be compared directly; lines two apart carry it the same way up and can. The line above is trusted where the lines above and below are alike (this line is in the middle of something), or where this line is like the one two above (it is the last line of something); the line below likewise. What neither can vouch for goes to the simple way. All of it is worked out from the signal alone, over one ripple at a time; "alike" is a mean difference under 1 IRE, "not alike" over 5, smooth in between.
   - `FrameComb`: the same spot one picture earlier, always.
-  - `AdaptiveComb`: where this spot is as it was one and two pictures ago, `FrameComb`; elsewhere `Comb2D`.
+  - `AdaptiveComb`: where this spot is as it was two pictures ago (the nearest picture with the ripple the same way up), `FrameComb`; elsewhere `Comb2D`.
+  - Each comb also says what it held a moment against: `compared(tau)` (how far away) and `other(tau)` (the signal there), for the plot that draws the two lines over each other.
+
+Why 15 lines and an eighth: with 13 lines the first line of the second field, which a line comb must compare with the line after it, was the top row of the patches, so the line comb's fault and the first-line rule were tangled together; 15 lines gives four plain rows above and below the patches and three lines of patch in each field. With stripes leaning a quarter of a pair a row, the lines above and below a line are identical (two rows of a field are half a pair apart), and a comb that trusts them is fooled rather than left without a neighbor; at an eighth no line within two is alike, and the 2D comb falls back to the simple way, as the brief's story has it.
 
 ### Layout (`avlib/comb_layout.py`; frame, margins, title and caption band as every chapter)
 
@@ -107,21 +110,21 @@ All from `/wintmp/analog_video/docs/_index`. Page numbers are PDF pages; a web s
  caption                                                        caption
 ```
 
-- The comb stage is appendix B's separation stage: same boxes, same shared time axis for the three plots.
-- The close-up shows this line's ripple, the ripple of the line it is compared with, and half their sum, drawn as the television sees them (against its own ripple), so they stand still.
+- The comb stage is appendix B's separation stage: same boxes, same shared time axis for the three plots. The top plot's heading is its legend: "This line" in the signal's amber, the line compared with in a new teal (`comb_layout.OTHER_LINE`), which is also the color of the ring on the screen and of the neighbor's ripple in the close-up.
+- The close-up shows this line's ripple, the ripple of the line it is compared with, and (for a comb that simply adds the two) half their sum, drawn as the television sees them (against its own ripple), so they stand still.
 - The pair stage has two large screens. Several panels can share a box; a scene shows one at a time and cross-fades.
 - The opening uses chapter 1's screen box and title block, with a pair of lamps, as appendix B's does.
 
 ### Command line (`viz/comb_filters.py`)
 
-`--lines` (odd, 9 to 63, default 13), `--hz` (0.5), `--pace` (1.5), `--ripples F` (a whole number and a half, 34.5 to 60.5, default 36.5), `--step F` (acts 4 and 5: how far the patches move from one picture to the next, as a share of the picture's width; more than 0, at most 0.1; default 0.08), `--act` (all, hook, 1 to 5, capstone), `--frames K` (pictures in the capstone, default 2), `--quality`, `--out` (default `/wintmp/analog_video/blog/comb_filters`), `--media-dir`, `--jobs`, `--stills-only`. The capstone is act 5's stage running with no captions.
+`--lines` (odd, 15 to 63, default 15), `--hz` (0.5), `--pace` (1.5), `--ripples F` (a whole number and a half, 34.5 to 60.5, default 36.5), `--step F` (acts 4 and 5: how far the patches move from one picture to the next, as a share of the picture's width; more than 0, at most 0.1; default 0.08), `--act` (all, hook, 1 to 5, capstone), `--frames K` (pictures in the capstone, default 2), `--quality`, `--out` (default `/wintmp/analog_video/blog/comb_filters`), `--media-dir`, `--jobs`, `--stills-only`. The capstone is act 5's stage running with no captions.
 
 ## File structure
 
 ```
 viz/avlib/comb.py            Film, MovingRaster, MovingSignal, LineComb, Comb2D, FrameComb, AdaptiveComb
 viz/avlib/comb_layout.py     boxes and shared axes for the two stages; this video's colors
-viz/avlib/comb_panels.py     TwoLinePlot, Mirror, EchoScreen, ChoiceMap, the stage builders
+viz/avlib/comb_panels.py     TwoLinePlot, Mirror, Screen (with its ring), Key, map_paint, the stage builders
 viz/comb_filters.py          the acts and the command line
 tests/test_comb.py  tests/test_comb_panels.py  tests/test_comb_filters_cli.py
 blogs/comb_filters/          article.md, build_script.py, script.md, media -> the share
@@ -139,22 +142,22 @@ blogs/comb_filters/          article.md, build_script.py, script.md, media -> th
 
 **Files:** Create `viz/avlib/comb.py`. Test: `tests/test_comb.py`.
 
-- [ ] Step 1: Tests first, red. The toy has the clue: the ripple on the next line, and at the same spot one picture later, is exactly upside down. `Film`: rows and loop; `patch_film` has patches with a top and a bottom edge, stripes that lean, patches that move. `MovingSignal`: level and ripple follow the row and the picture; it repeats. `LineComb`: exact on a picture whose lines are alike (stripes included); at an edge its error is confined to the lines at the edge, and is half the ripple. `Comb2D`: exact at those edges; falls back to the simple way on leaning stripes. `FrameComb`: exact on a still picture, leaning stripes included; on a moving one its error is nonzero exactly where the picture changed. `AdaptiveComb`: equals `FrameComb` where the picture is still and `Comb2D` where it moved; its weights say so.
-- [ ] Step 2: Implement. Run green. Commit.
+- [x] Step 1: Tests first, red. The toy has the clue: the ripple on the next line, and at the same spot one picture later, is exactly upside down. `Film`: rows and loop; `patch_film` has patches with a top and a bottom edge, stripes that lean, patches that move. `MovingSignal`: level and ripple follow the row and the picture; it repeats. `LineComb`: exact on a picture whose lines are alike (stripes included); at an edge its error is confined to the lines at the edge, and is half the ripple. `Comb2D`: exact at those edges; falls back to the simple way on leaning stripes. `FrameComb`: exact on a still picture, leaning stripes included; on a moving one its error is nonzero exactly where the picture changed. `AdaptiveComb`: equals `FrameComb` where the picture is still and `Comb2D` where it moved; its weights say so.
+- [x] Step 2: Implement. Run green. Commit.
 
 ### Task 2: Layout and panels
 
 **Files:** Create `viz/avlib/comb_layout.py`, `viz/avlib/comb_panels.py`. Test: `tests/test_comb_panels.py`.
 
-- [ ] Step 1: Tests first, red: boxes in the safe frame and clear of each other; the three plots hold one axis object and their pens are level; the plot of two lines draws the neighbor whole and this line up to the pen; the echo ring is on the neighbor's row at the dot's place; the close-up's two ripples are mirror images where the lines are alike and their sum is flat; the pair's screens paint what their separators say; the map paints the key's colors; new colors pass the contrast and color-blind checks; every stage lint-clean while it runs.
-- [ ] Step 2: Implement. Run green.
-- [ ] Step 3: Render one still of each stage, look at them at full and half size, fix what is wrong. Commit.
+- [x] Step 1: Tests first, red: boxes in the safe frame and clear of each other; the three plots hold one axis object and their pens are level; the plot of two lines draws the neighbor whole and this line up to the pen; the echo ring is on the neighbor's row at the dot's place; the close-up's two ripples are mirror images where the lines are alike and their sum is flat; the pair's screens paint what their separators say; the map paints the key's colors; new colors pass the contrast and color-blind checks; every stage lint-clean while it runs.
+- [x] Step 2: Implement. Run green.
+- [x] Step 3: Render one still of each stage, look at them at full and half size, fix what is wrong. Commit.
 
 ### Task 3: The acts and the command line
 
 **Files:** Create `viz/comb_filters.py`. Test: `tests/test_comb_filters_cli.py`.
 
-- [ ] Step 1: Tests first (mirroring `tests/test_ntsc_color_cli.py`, kept lean), red: `--help` is the header and names every option; defaults; bad arguments refused with a reason; file names; a tiny real render has the promised length and format; every act lint-clean with every caption readable at three settings; forbidden words never appear in a caption and the engineers' names come after the thing; the clock never stands still; stills of a fault are taken on the line that shows it; no screen runs faster than three pictures a second.
+- [ ] Step 1: Tests first (mirroring `tests/test_ntsc_color_cli.py`, kept lean), red: `--help` is the header and names every option; defaults; bad arguments refused with a reason; file names; a tiny real render has the promised length and format; every act lint-clean with every caption readable at three settings; forbidden words never appear in a caption and the engineers' names come after the thing; the clock never stands still; stills of a fault are taken on the line that shows it; every fast run passes the flash check (`flashes.flashing`, as `tests/test_flash_safety.py` does it).
 - [ ] Step 2: Write the acts. For each: `--act N --stills-only --quality medium`, look at the stills, fix. Commit as each act runs clean.
   - [ ] hook
   - [ ] act 1
@@ -175,7 +178,7 @@ blogs/comb_filters/          article.md, build_script.py, script.md, media -> th
 
 ### Task 6: Finish
 
-- [ ] The three new test files with `tests/test_shared_scenes.py`, `tests/test_scene.py`, `tests/test_color.py`, `tests/test_color_panels.py` and `tests/test_ntsc_color_cli.py`. Fill in "Checks", "As built" and "Known loose ends". Commit.
+- [ ] The three new test files with `tests/test_shared_scenes.py`, `tests/test_scene.py`, `tests/test_color.py`, `tests/test_color_panels.py`, `tests/test_ntsc_color_cli.py`, `tests/test_flash_safety.py` and `tests/test_flashes.py`. Fill in "Checks", "As built" and "Known loose ends". Commit.
 
 ## Checks
 
@@ -183,10 +186,10 @@ blogs/comb_filters/          article.md, build_script.py, script.md, media -> th
 
 ## Risks
 
-- **The toy has few rows.** With 13 lines a field has five whole lines, so a patch of color is three lines tall in each field and "the lines at its edge" are a third of it. Fewer than 9 lines leaves no line inside a patch at all, so `--lines` starts at 9.
+- **The toy has few rows.** With 15 lines a patch of color is three lines tall in each field, so "the lines at its edge" are two thirds of it: the dots are plain to see, and so is the one clean line between them. Fewer lines tangle the edges with the first line of a field, so `--lines` starts at 15.
 - **The toy is interlaced**, as the real signal is, so the line a comb compares with is two rows away on the screen. A ring on the screen marks it.
 - **Dots are fine.** Half a ripple left in the brightness is a pattern about 26 pixels long on the large screens at 1080p, and 12 on the small one. The pay-off is on the large screens for that reason.
-- **Screens at speed flash.** See "Flash safety" above: two pictures a second at the most, checked on the finished file.
+- **Screens at speed flash.** See "Flash safety" above: two pictures a second, tested on the panels and checked on the finished file.
 - **Many panels on one stage.** An act's stage holds the comb stage and the pair stage at once, one of them hidden. A hidden panel does no work.
 
 ## As built

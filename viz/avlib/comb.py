@@ -305,6 +305,11 @@ class Comb(Separator):
     line below, the simple way. They add up to one. `offset(tau)` is how far
     away, in line periods, the one it leaned on most is (0 for the simple way).
 
+    For showing the comparison itself: `compared(tau)` is how far away the
+    stretch of signal this moment was held against is (never 0: where a
+    comb leaned on nothing, it is the neighbor it tried first), and `other`
+    is that stretch of signal.
+
     Lines are compared only where they are picture lines; a line of vertical
     sync is nobody's neighbor (`_normal`).
     """
@@ -349,6 +354,25 @@ class Comb(Separator):
         self._weights = np.column_stack([np.broadcast_to(np.asarray(part, dtype=float), self.times.shape)
                                          for part in (picture, above, below, simple)])
 
+    def _hold(self, compared, other) -> None:
+        self._compared = np.broadcast_to(np.asarray(compared, dtype=float), self.times.shape)
+        self._other = other
+
+    def compared(self, tau):
+        """How far away, in line periods, the stretch of signal this moment was held against is: -1, +1 or a picture back."""
+        at = np.rint((np.asarray(tau, dtype=float) % self.repeat) / self._step).astype(int) % self.times.size
+        return self._compared[at]
+
+    def other(self, tau):
+        """The signal this moment was held against, in IRE."""
+        return self._read(self._other, tau)
+
+    def other_vertices(self, t0: float, t1: float):
+        """A polyline of `other` over [t0, t1]: (times, values), as `vertices` gives the two parts."""
+        inside = np.arange(math.floor(t0 / self._step) + 1, math.ceil(t1 / self._step)) * self._step
+        times = np.concatenate([[t0], inside[(inside > t0) & (inside < t1)], [t1]])
+        return times, self.other(times)
+
     def weights(self, tau):
         """How much of each of `WAYS` the comb leaned on, (..., 4)."""
         return np.stack([self._read(self._weights[:, way], tau) for way in range(len(WAYS))], axis=-1)
@@ -371,6 +395,7 @@ class LineComb(Comb):
         after = (self._back(normal, 1) == 0) & (self._back(normal, -1) == 1)
         other = np.where(after, self._back(composite, -1), self._back(composite, 1))
         self._lean(0.0, ~after, after, 0.0)
+        self._hold(np.where(after, 1.0, -1.0), other)
         return (composite + other) / 2.0, (composite - other) / 2.0
 
 
@@ -387,12 +412,18 @@ class Comb2D(Comb):
     """
 
     def _split(self, composite, level, wave):
-        part, (above, below, simple) = self._lines(composite)
+        part, (above, below, simple), held = self._lines(composite)
         self._lean(0.0, above, below, simple)
+        self._hold(*held)
         return composite - part, part
 
     def _lines(self, composite):
-        """(what is taken as color, how much the line above, the line below and the simple way went into it)."""
+        """(what is taken as color; how much the line above, the line below and the simple way went into it; what was held against what).
+
+        The last is (how far away, the signal there) for `_hold`: the
+        neighbor leaned on more, or where neither was, the line above if
+        there is one.
+        """
         normal = self._normal()
         above, below, above2, below2 = (self._back(composite, lines) for lines in (1, -1, 2, -2))
         is_above, is_below, is_above2, is_below2 = (self._back(normal, lines) for lines in (1, -1, 2, -2))
@@ -406,7 +437,8 @@ class Comb2D(Comb):
         w_up, w_down, w_simple = share * up / total, share * down / total, 1.0 - share
         part = (w_up * (composite - above) / 2.0 + w_down * (composite - below) / 2.0
                 + w_simple * (composite - self._smooth(composite)))
-        return part, (w_up, w_down, w_simple)
+        after = (w_down > w_up) | ((share == 0.0) & (is_above == 0.0) & (is_below == 1.0))
+        return part, (w_up, w_down, w_simple), (np.where(after, 1.0, -1.0), np.where(after, below, above))
 
 
 def _turns_over_each_picture(signal: ColorSignal) -> None:
@@ -428,6 +460,7 @@ class FrameComb(Comb):
     def _split(self, composite, level, wave):
         before = self._back(composite, self.frame)
         self._lean(1.0, 0.0, 0.0, 0.0)
+        self._hold(-self.frame, before)
         return (composite + before) / 2.0, (composite - before) / 2.0
 
 
@@ -444,9 +477,10 @@ class AdaptiveComb(Comb2D):
         super().__init__(signal)
 
     def _split(self, composite, level, wave):
-        lines, (above, below, simple) = self._lines(composite)
+        lines, (above, below, simple), (neighbor, other) = self._lines(composite)
         before, before2 = self._back(composite, self.frame), self._back(composite, 2 * self.frame)
         still = self._like(self._smooth(np.abs(composite - before2)))
         part = still * (composite - before) / 2.0 + (1.0 - still) * lines
         self._lean(still, (1.0 - still) * above, (1.0 - still) * below, (1.0 - still) * simple)
+        self._hold(np.where(still >= 0.5, -self.frame, neighbor), np.where(still >= 0.5, before, other))
         return composite - part, part
