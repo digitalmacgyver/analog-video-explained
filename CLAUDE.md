@@ -71,6 +71,7 @@ Always run from the repo root with the venv's interpreter.
 ./venv/bin/python viz/helical_scan.py --act 5 --stills-only --quality medium --out /wintmp/analog_video/blog/helical_scan_timing/drafts
 ./venv/bin/python viz/helical_scan.py --jobs 3      # final 1080p60 to the share, about 12 minutes
 ./venv/bin/python blogs/helical_scan_timing/build_script.py   # rebuild a chapter's script.md after any render that changes timing
+./venv/bin/python tools/qa/stalls.py VIDEO.mp4 BEATS.json   # list every stretch of a finished 60 fps video in which nothing moves
 ./venv/bin/python tools/docs_index/extract_pages.py # (re)extract reference pages
 ./venv/bin/python tools/docs_index/build_index.py   # regenerate INDEX.md from agent output
 ```
