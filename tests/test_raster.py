@@ -1,0 +1,286 @@
+"""The miniature raster: every panel reads this model, so its timing must be exact."""
+
+import numpy as np
+import pytest
+
+from avlib import ntsc
+from avlib.raster import X_OVERSCAN, LineLoop, MiniRaster
+
+SIZES = (5, 9, 13)
+FRONT_PORCH = 1.0 - ntsc.ACTIVE_END
+EPS = 1e-9
+
+
+def x_of_phase(phase):
+    return (phase - ntsc.ACTIVE_START) / (ntsc.ACTIVE_END - ntsc.ACTIVE_START)
+
+
+@pytest.fixture(params=SIZES)
+def m(request):
+    return MiniRaster(request.param)
+
+
+# ---------------------------------------------------------------- structure
+
+def test_rejects_bad_line_counts():
+    for bad in (8, 3, 1, 0, -5, 10):
+        with pytest.raises(ValueError):
+            MiniRaster(bad)
+
+
+def test_frame_and_field_lengths(m):
+    assert m.period == m.lines
+    assert m.field_len == m.lines / 2
+    assert m.rows == m.lines - 1
+    assert m.field(np.array([0.0, m.field_len - EPS])).tolist() == [1, 1]
+    assert m.field(np.array([m.field_len, m.lines - EPS])).tolist() == [2, 2]
+
+
+def test_nine_line_row_order():
+    spans = MiniRaster(9).row_spans()
+    assert [s.row for s in spans] == [1, 3, 5, 7, 0, 2, 4, 6]
+    assert [s.field for s in spans] == [1, 1, 1, 1, 2, 2, 2, 2]
+    assert [round(s.slot0) for s in spans] == [1, 2, 3, 4, 5, 6, 7, 8]
+
+
+def test_every_row_is_painted_exactly_once_per_frame(m):
+    rows = sorted(s.row for s in m.row_spans())
+    assert rows == list(range(m.rows))
+
+
+def test_fields_interleave(m):
+    spans = m.row_spans()
+    f1 = sorted(s.row for s in spans if s.field == 1)
+    f2 = sorted(s.row for s in spans if s.field == 2)
+    assert f1 == list(range(1, m.rows, 2))
+    assert f2 == list(range(0, m.rows, 2))
+    # within a field, rows are painted top to bottom
+    for field in (1, 2):
+        order = [s.row for s in spans if s.field == field]
+        assert order == sorted(order)
+
+
+def test_half_lines(m):
+    spans = {s.row: s for s in m.row_spans()}
+    bottom, top = spans[m.rows - 1], spans[0]
+    # field 1 ends on a half line at the bottom: left part, stopping a front porch before mid-line
+    assert bottom.field == 1 and bottom.x0 == 0.0
+    assert bottom.t1 - bottom.slot0 == pytest.approx(0.5 - FRONT_PORCH)
+    assert bottom.x1 == pytest.approx(x_of_phase(0.5 - FRONT_PORCH))
+    assert bottom.t1 + FRONT_PORCH == pytest.approx(m.field_len)
+    # field 2 begins with a half line at the top: right part, starting exactly at mid-line
+    assert top.field == 2 and top.x1 == 1.0
+    assert top.t0 - top.slot0 == pytest.approx(0.5)
+    assert top.x0 == pytest.approx(x_of_phase(0.5))
+    # every other row is a full line
+    for row in range(1, m.rows - 1):
+        assert (spans[row].x0, spans[row].x1) == (0.0, 1.0)
+
+
+# ------------------------------------------------------------------- signal
+
+def test_picture_line_levels(m):
+    for s in m.row_spans():
+        if s.x0 != 0.0 or s.x1 != 1.0:
+            continue
+        t = s.slot0
+        assert m.level(t) == ntsc.IRE_SYNC                       # right-continuous at the sync edge
+        assert m.level(t + ntsc.SYNC_END - EPS) == ntsc.IRE_SYNC
+        assert m.level(t + ntsc.SYNC_END + EPS) == ntsc.IRE_BLANK
+        assert m.level(t + ntsc.ACTIVE_START - EPS) == ntsc.IRE_BLANK
+        assert m.level(t + ntsc.ACTIVE_START + EPS) == pytest.approx(ntsc.IRE_BLACK)
+        assert m.level(t + ntsc.ACTIVE_END - EPS) == pytest.approx(ntsc.IRE_WHITE, abs=1e-5)
+        assert m.level(t + ntsc.ACTIVE_END + EPS) == ntsc.IRE_BLANK
+        mid = (ntsc.ACTIVE_START + ntsc.ACTIVE_END) / 2
+        assert m.level(t + mid) == pytest.approx((ntsc.IRE_BLACK + ntsc.IRE_WHITE) / 2)
+
+
+def test_burst_is_on_the_back_porch_of_picture_lines_only(m):
+    for s in m.row_spans():
+        on_this_line = s.t0 - s.slot0 < 0.5           # field 2's half line starts after the burst position
+        inside = s.slot0 + (ntsc.BURST_START + ntsc.BURST_END) / 2
+        assert (m.burst_amp(inside) == ntsc.IRE_BURST_PEAK) == on_this_line
+    t = np.linspace(0, m.period, 4001, endpoint=False)
+    assert not np.any(m.burst_amp(t)[m.in_vsync(t)])
+    assert set(np.unique(m.burst_amp(t))) == {0.0, ntsc.IRE_BURST_PEAK}
+    assert np.max(np.abs(m.cvbs(t) - m.level(t))) <= ntsc.IRE_BURST_PEAK + EPS
+
+
+def test_vertical_sync_shape(m):
+    for start in (0.0, m.field_len):
+        t = start + np.linspace(0, 1, 2001, endpoint=False)
+        assert np.all(m.in_vsync(t))
+        assert set(np.unique(m.level(t))) == {ntsc.IRE_SYNC, ntsc.IRE_BLANK}
+        for half in (0.0, 0.5):                       # two broad pulses, each ending in a serration
+            assert m.level(start + half) == ntsc.IRE_SYNC
+            assert m.level(start + half + 0.5 - ntsc.SERRATION - EPS) == ntsc.IRE_SYNC
+            assert m.level(start + half + 0.5 - ntsc.SERRATION + EPS) == ntsc.IRE_BLANK
+            assert m.level(start + half + 0.5 - EPS) == ntsc.IRE_BLANK
+    t = np.linspace(0, m.period, 4001, endpoint=False)
+    assert m.in_vsync(t).sum() == pytest.approx(2 / m.period * t.size, abs=2)
+
+
+def test_waveform_vertices_reproduce_level(m):
+    rng = np.random.default_rng(1)
+    t0, t1 = 0.37, 2.6 * m.period
+    vt, vv = m.waveform_vertices(t0, t1)
+    assert vt[0] == pytest.approx(t0) and vt[-1] == pytest.approx(t1)
+    assert np.all(np.diff(vt) >= 0)
+    probe = rng.uniform(t0, t1, 2000)
+    # keep away from the vertical edges, where a polyline and a step function cannot agree
+    edges = vt[:-1][np.diff(vt) == 0]
+    probe = probe[np.min(np.abs(probe[:, None] - edges[None, :]), axis=1) > 1e-6]
+    assert np.allclose(np.interp(probe, vt, vv), m.level(probe), atol=1e-6)
+
+
+def test_burst_spans_match_burst_amp(m):
+    spans = m.burst_spans(0.0, m.period)
+    assert len(spans) == m.lines - 2                  # none on field 1's sync line, none on the line field 2's sync ends in
+    for a, b in spans:
+        assert b - a == pytest.approx(9 / 227.5)
+        assert m.burst_amp((a + b) / 2) == ntsc.IRE_BURST_PEAK
+
+
+# --------------------------------------------------------------------- beam
+
+def test_horizontal_sweep_never_stops(m):
+    k = np.arange(0, 2 * m.lines, dtype=float)        # every sync edge, vertical sync included
+    assert np.allclose(m.beam_x(k), X_OVERSCAN)       # flyback starts exactly here...
+    assert np.all(m.beam_x(k + 1e-4) < X_OVERSCAN)    # ...and has begun a moment later
+    assert np.allclose(m.beam_x(k - EPS), X_OVERSCAN, atol=1e-6)
+    assert np.allclose(m.beam_x(k + ntsc.ACTIVE_START), 0.0, atol=1e-12)
+    assert np.allclose(m.beam_x(k + ntsc.ACTIVE_END), 1.0)
+    assert X_OVERSCAN == pytest.approx(1.02838, abs=1e-5)
+
+
+def test_sweep_is_monotonic_within_trace_and_flyback(m):
+    t = np.linspace(ntsc.ACTIVE_START, 1.0, 500, endpoint=False)
+    assert np.all(np.diff(m.beam_x(3 + t)) > 0)
+    t = np.linspace(0.0, ntsc.ACTIVE_START, 200)
+    assert np.all(np.diff(m.beam_x(3 + t)) < 0)
+
+
+def test_beam_is_on_only_while_painting(m):
+    t = np.linspace(0, m.period, 9001, endpoint=False)
+    on = m.beam_on(t)
+    assert not np.any(on[m.in_vsync(t)])
+    phase = t % 1.0
+    assert not np.any(on[(phase < ntsc.ACTIVE_START - EPS) | (phase >= ntsc.ACTIVE_END)])
+    expected = sum(s.t1 - s.t0 for s in m.row_spans()) / m.period
+    assert on.mean() == pytest.approx(expected, abs=2e-3)
+
+
+def test_luma_is_the_signal_level(m):
+    t = np.linspace(0, m.period, 9001, endpoint=False)
+    on = m.beam_on(t)
+    assert np.allclose(m.luma(t)[on], (m.level(t)[on] - ntsc.IRE_BLACK) / (ntsc.IRE_WHITE - ntsc.IRE_BLACK))
+    assert np.all(m.luma(t)[~on] == 0.0)
+    assert np.allclose(m.luma(t)[on], m.beam_x(t)[on])    # a ramp: brightness equals position
+
+
+def test_beam_is_on_the_right_row_while_painting(m):
+    for s in m.row_spans():
+        t = np.linspace(s.t0, s.t1, 50, endpoint=False)
+        assert np.all(m.beam_y(t) == s.row)
+        assert np.allclose(m.beam_x(t), np.linspace(s.x0, s.x1, 50, endpoint=False))
+
+
+def test_vertical_return_spans_exactly_the_sync_line(m):
+    spans = m.row_spans()
+    first = {f: next(s for s in spans if s.field == f) for f in (1, 2)}
+    last = {f: [s for s in spans if s.field == f][-1] for f in (1, 2)}
+    # field 1 -> field 2: leaves the bottom row at mid-line, arrives at the top row one line later
+    assert m.beam_y(m.field_len - EPS) == pytest.approx(last[1].row)
+    assert m.beam_y(m.field_len + 1.0) == first[2].row == 0
+    # field 2 -> field 1: leaves at the frame boundary, arrives as the sync line ends
+    assert m.beam_y(m.period - EPS) == pytest.approx(last[2].row)
+    assert m.beam_y(1.0) == first[1].row == 1
+    for start, src, dst in ((0.0, last[2].row, first[1].row), (m.field_len, last[1].row, first[2].row)):
+        y = m.beam_y(start + np.linspace(0, 1, 200))
+        assert np.all(np.diff(y) <= 1e-12)            # only ever moves up during the return
+        assert m.beam_y(start + 0.5) == pytest.approx((src + dst) / 2)   # half-way at the half-way point
+        assert m.beam_y(start + 0.05) < src - 0.01    # already moving just after sync begins
+        assert m.beam_y(start + 0.95) > dst + 0.01    # still moving just before it ends
+
+
+def test_beam_position_is_continuous(m):
+    t = np.linspace(0, 2 * m.period, 40001)
+    assert np.max(np.abs(np.diff(m.beam_y(t)))) < 0.05
+    assert np.max(np.abs(np.diff(m.beam_x(t)))) < 0.05
+
+
+# -------------------------------------------------------------- periodicity
+
+def test_everything_repeats_each_frame(m):
+    t = np.random.default_rng(2).uniform(0, m.period, 500)
+    for fn in (m.level, m.burst_amp, m.beam_x, m.beam_y, m.beam_on, m.luma, m.field, m.in_vsync):
+        for shift in (m.period, 3 * m.period, -2 * m.period):
+            assert np.allclose(fn(t + shift).astype(float), fn(t).astype(float), atol=1e-9)
+
+
+def test_boundaries_are_finite(m):
+    t = np.arange(0, 2 * m.period + 0.5, 0.5)
+    for fn in (m.level, m.cvbs, m.beam_x, m.beam_y, m.luma):
+        assert np.all(np.isfinite(fn(t)))
+    assert np.all(np.isfinite(m.phosphor(t[-1], 64)))
+
+
+def test_scalars_and_arrays_both_work(m):
+    assert np.ndim(m.level(1.5)) == 0
+    assert m.level(np.array([1.5, 2.5])).shape == (2,)
+
+
+# ----------------------------------------------------------------- phosphor
+
+def test_phosphor_starts_dark_and_lights_where_the_beam_has_been(m):
+    assert not np.any(m.phosphor(1.0, 100))                         # nothing painted before the first line
+    s = m.row_spans()[0]
+    img = m.phosphor(s.t0 + 0.5 * (s.t1 - s.t0), 100)
+    assert img.shape == (m.rows, 100)
+    assert np.all(img[s.row, 60:] == 0.0)                           # ahead of the beam: still dark
+    assert np.all(img[s.row, 5:45] > 0.0)                           # behind it: lit
+    assert not np.any(np.delete(img, s.row, axis=0))                # no other row yet
+
+
+def test_phosphor_fades_to_near_black_before_repaint(m):
+    width = 200
+    cols = (np.arange(width) + 0.5) / width
+    for s in m.row_spans():
+        painted = (cols >= s.x0) & (cols < s.x1)
+        just_after = m.phosphor(2 * m.period + s.t1 + 1e-6, width)[s.row]
+        assert np.allclose(just_after[painted][-1], cols[painted][-1], atol=5e-3)   # fresh: equals its luminance
+        just_before = m.phosphor(3 * m.period + s.t0 - 1e-6, width)[s.row]
+        assert np.all(just_before[painted] <= 0.06)
+        assert not np.any(just_after[~painted])                     # half rows stay dark where never painted
+
+
+def test_phosphor_exposure_averages(m):
+    tau = 2.5 * m.period
+    sharp = m.phosphor(tau, 80)
+    blurred = m.phosphor(tau, 80, exposure=m.period, samples=64)
+    assert blurred.shape == sharp.shape
+    assert blurred.std() < sharp.std()                              # a whole-frame exposure evens the rows out
+    assert np.all(blurred[1:-1, 40:].min(axis=1) > 0)               # every full row is lit at once
+
+
+def test_decay(m):
+    assert m.decay(0.0) == 1.0
+    assert m.decay(m.period) == pytest.approx(0.03, abs=1e-6)        # each point, when the beam comes back to it
+    assert m.decay(m.period - (ntsc.ACTIVE_END - ntsc.ACTIVE_START)) <= 0.06   # a whole row, as its repaint begins
+
+
+# ---------------------------------------------------------------- line loop
+
+def test_line_loop_repeats_one_line_on_one_row():
+    loop = LineLoop(rows=8, row=3)
+    assert loop.period == 1.0 and loop.rows == 8
+    spans = loop.row_spans()
+    assert len(spans) == 1 and spans[0].row == 3 and (spans[0].x0, spans[0].x1) == (0.0, 1.0)
+    t = np.linspace(0, 3, 601)
+    assert np.all(loop.beam_y(t) == 3)
+    assert not np.any(loop.in_vsync(t))
+    ref = MiniRaster(9)
+    probe = np.linspace(0, 1, 500, endpoint=False)
+    assert np.allclose(loop.level(probe), ref.level(1 + probe))     # identical to a normal picture line
+    assert np.allclose(loop.beam_x(probe), ref.beam_x(1 + probe))
+    assert loop.decay(1.0) < 0.2                                    # the stripe visibly fades each sweep
