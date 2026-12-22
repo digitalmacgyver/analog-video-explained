@@ -140,10 +140,10 @@ blogs/color_under/                 article.md, build_script.py, script.md, media
 
 **Files:** Create `viz/color_under.py`. Test: `tests/test_color_under_cli.py`.
 
-- [ ] Tests first (mirroring `tests/test_rf_broadcast_cli.py`, kept lean), red: `--help` is the header and names every option; defaults; bad arguments refused with a reason; file names; every act lint-clean with every caption readable at two settings; the clock never stands still; a tiny real render has the promised length and format; the words that must not appear on screen do not; changes come after the words that announce them.
-- [ ] Hook and act 1 run clean; stills looked at. Commit.
-- [ ] Act 2 runs clean; stills looked at. Commit.
-- [ ] Acts 3 and 4 and the capstone run clean; stills looked at. Commit.
+- [x] Tests first (mirroring `tests/test_rf_broadcast_cli.py`, kept lean), red (no script), then green (25 tests): `--help` is the header and names every option; defaults; bad arguments refused with a reason; file names; every act lint-clean with every caption readable at two settings; the clock never stands still; a tiny real render has the promised length and format; the words that must not appear on screen do not; changes come after the words that announce them.
+- [x] Hook and act 1 run clean; stills looked at.
+- [x] Act 2 runs clean; stills looked at.
+- [x] Acts 3 and 4 and the capstone run clean; stills looked at. One commit for all the acts, with `blogs/color_under/build_script.py` (the act test needs the narration to cover every caption).
 - [ ] Draft render of the whole video; look at frames around every change.
 
 ### Task 4: Final render

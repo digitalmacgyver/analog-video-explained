@@ -188,7 +188,7 @@ def signal_map(brightness, color, heading: str = "The picture signal") -> Map:
     return chart
 
 
-def tape_map(carrier, road, room, under, heading: str = "On a home tape") -> Map:
+def tape_map(carrier, road, room, under, heading: str = "On the tape") -> Map:
     """What is where on the tape, on the signal map's own axis, with the ruler under it.
 
     `road` is all the tape can hold, `room` the band the brightness carrier
