@@ -91,8 +91,8 @@ Part 3's grid (`tbc_layout`): narrow left column, wide right column with three b
 
 ### Task 4: Render, words
 - [x] Draft render of the whole video; stall check; fixes. (Two drafts. The first had a still picture in the opening's steady stretch and in act 5 on either side of the card; the second, after the store's gauge went into the opening and act 5 onto the running corrector, is still only behind the card. 5,033 frames at 15 a second, as its timing file says.)
-- [ ] Final 1080p60 render (`--jobs 2`); `ffprobe` frame count equals the timing file; stall check; stills read at full and half size.
-- [ ] `blogs/tbc_kinds/article.md`, `build_script.py`, `script.md`, the `media` symlink. Whole test suite. "As built". Commit.
+- [x] Final 1080p60 render (`--jobs 2`); `ffprobe` frame count equals the timing file; stall check; stills read at full and half size. (And the flash check, which sent the opening back for one change: see "As built".)
+- [x] `blogs/tbc_kinds/article.md`, `build_script.py`, `script.md`, the `media` symlink. Whole test suite. "As built". Commit. (`script.md`: 554 words of narration over 34 captions, every line within its caption's time at 2.6 words a second; a test holds the default cut to that.)
 
 ## As built (2026-12-22)
 
@@ -100,9 +100,10 @@ Everything above was written before the build. These are the places where the fi
 
 **The story**
 
-- A hook and five acts, as planned. A draft of the default cut ran 5:35.5 (hook 28.5 s, act 1 36.4 s, act 2 62.9 s, act 3 87.5 s, act 4 56.9 s, act 5 63.3 s). FINAL-RENDER: the finished cut's length and frame count go here.
+- A hook and five acts, as planned. The default cut is 5:34.6 long (20,076 frames at 60 a second): hook 28.4 s, act 1 36.35 s, act 2 62.8 s, act 3 87.4 s, act 4 56.4 s, act 5 63.2 s.
 - The hook has two lamps beside the big screen ("The tape: Keeps time, slips and catches up / Loses time, always a little slow") and under them the store's gauge. The lamps say what changed when the picture tears. The gauge is there for two reasons: it shows the store going from half full to empty for good, which is the whole point of the opening, and without it the steady picture was a frame that did not change for eight seconds, which the series does not allow (the draft's stall check found it). At full speed the gauge's marker trembles about the middle.
 - The hook's tape does not lose exactly `--drift`. At full speed any drift but a special one is a blur, so `tear_drift` takes the nearest drift that loses a whole number of lines each picture and a shade more: the tear then crawls sideways at 0.6 of a picture width a second.
+- The hook's machine is at its slow speed within one picture, not eased down over half a second as first built. While it slowed, every frame of video showed a different tear, and the flash check (`tools/qa/flashes.py`, WCAG 2.3.1) found the big screen flashing for 0.9 s from 11.23 s, over up to 54% of its window. Now the picture goes from steady to the crawling tear in one step, and the check finds nothing. No other act runs fast enough for this: act 3, the fastest, repaints its small television once every two seconds.
 - Act 2 opens with the machine already slow and the store draining, timed so that it is dry just as the first sentence has been read. Starting in step and draining again would have repeated act 1.
 - The steered machine runs exactly as much too fast as it had run too slow (`CATCH_UP = 1`), so the machine gauge's "slow" and "fast" marks are where the marker really sits. `Machine.steer` gained `gain=` for this: say how fast it runs and it works out how long that takes.
 - Act 3 opens with a tape that keeps time. With a slow tape from the start, the first still showed a picture sent twice before the idea had been brought in. The tape then runs slow, later fast, later stops; `change_for` tries moments a quarter of a picture apart and takes the one that shows the wanted thing (a picture sent twice, a picture left out) soonest after its sentence can be read.
@@ -131,13 +132,18 @@ Everything above was written before the build. These are the places where the fi
 
 **Tests**
 
-- Three files: `tests/test_tbc_kinds.py` (23 tests, the models), `tests/test_tbc_kinds_panels.py` (29, layout and panels), `tests/test_tbc_kinds_cli.py` (28, the command line and every act at three settings). All 80 also pass against the main checkout's shared modules as they stood on 2026-12-22 (a scratch copy with these files laid over it), which is how the clash over `lost` was found. FINAL-RENDER: the whole suite's count and time go here.
-- Not every test was seen to fail first. `Program.start` and the sliding recording were; `steer(gain=)`, `forget()`, `Program(before=)`, `gaps`, the hook's layout test and the hook-gauge and act 5 assertions were written in the same edit as their code.
+- Three files: `tests/test_tbc_kinds.py` (23 tests, the models), `tests/test_tbc_kinds_panels.py` (29, layout and panels), `tests/test_tbc_kinds_cli.py` (28, the command line and every act at three settings). All 80 also pass against the main checkout's shared modules as they stood on 2026-12-22 (a scratch copy with these files laid over it), which is how the clash over `lost` was found. The whole suite, once, at the end: 602 passed, none failed or skipped, in 17 minutes 10 seconds on a machine three other jobs were using.
+- Not every test was seen to fail first. `Program.start`, the sliding recording, the rename to `behind`, the strip's heading and the opening's one-step slow-down were; `steer(gain=)`, `forget()`, `Program(before=)`, `gaps`, the hook's layout test and the hook-gauge and act 5 assertions were written in the same edit as their code.
 - The six acts were written in one sitting and committed together.
 
 **Checks on the finished video**
 
-- FINAL-RENDER: ffprobe against the timing file, the stall check, and the stills read at full and half size go here.
+- The final render (1080p60, `--jobs 2`) took 15 minutes 17 seconds. After the flash check the opening alone was rendered again (1 minute 30 seconds) and the six act files were rejoined with the script's own `join` and `write_combined_beats`, so acts 1 to 5 in the finished file are from the first render and the opening from the second. The checks below are on the rejoined file.
+- `ffprobe -count_frames`: 20,076 frames, 1920 by 1080, 60 a second; the timing file says 334.6 s, which is 20,076 frames. Each act's file matches its own record too (1,704, 2,181, 3,768, 5,245, 3,384 and 3,794 frames).
+- Layout lint: none of the 33 beats has a problem; the shortest caption is up 7.0 s.
+- `tools/qa/stalls.py`: ten still stretches, all behind the ladder card (281.6 s to 322.6 s), where the clock waits by rule. Nothing else stands still.
+- `tools/qa/flashes.py` (from the main checkout): no stretch flashes more than three times a second over too large an area. Before the opening was changed it reported one, described above.
+- All 33 stills were read at full size and again at half size (sheets of 960 by 540 tiles). Nothing was changed as a result of the final read; what the earlier reads changed is above.
 
 ## Known loose ends
 
@@ -152,3 +158,6 @@ Everything above was written before the build. These are the places where the fi
 - **`--drift` below 0.1 or above 0.25 is refused.** Smaller, and a store takes too long to drain to be watched; larger, and act 4's lines as recorded would not fit their plot.
 - **The narration was written, not timed aloud.** `build_script.py` checks each line against 2.6 words a second.
 - **Appendix C does not exist yet**; the last caption points to it.
+- **While the signal is stopped, act 3's level plot saws**: each time the last good picture goes out again the level jumps up, then falls as it is read. That is the same rule as for a picture sent twice, but a viewer may wonder why a store fills with nothing arriving.
+- **The finished file was joined from two renders** (the opening again after the flash fix, acts 1 to 5 from before it). A plain `viz/tbc_kinds.py --jobs 2` makes the same thing in one go; it was not run again, to spare the shared machine a quarter of an hour.
+- **Not rendered against part 3's newest shared modules.** The tests pass against them, and the strip's heading is already theirs, but the finished video was rendered on this branch's copy. If the shared television panel changes how it glows at speed, the opening should be rendered again after the merge.
