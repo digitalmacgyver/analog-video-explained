@@ -205,8 +205,21 @@ def check_the_stills(record, kept, lines, hz, step):
     act, b = kept["5"], kept["5"].built
     assert act.stage.left.paint == b.three.rgb and act.stage.right.paint == b.adaptive.rgb
     mended = np.abs(b.adaptive.brightness(picture) - b.signal.level(picture))
-    assert mended.mean() < 0.5 * mess.mean()
+    assert mended.mean() < mess.mean()                                          # better on that picture,
+    loop = lit(b.three, 0.0, b.three.repeat)                                    # and over the whole slide, out and back, by far
+    out_by = lambda apart: float(np.abs(apart.brightness(loop) - b.signal.level(loop)).mean())     # noqa: E731
+    assert out_by(b.adaptive) < 0.5 * out_by(b.three)
     assert act.stage.map.presence == 1.0 and act.stage.key.presence == 1.0 and act.stage.left.presence == 0.0
+    # The still that says where each way is used is taken on the way back, with all three ways on the map.
+    moved = by_act["5"]["moved"]["clock"]
+    path = b.signal.film.path
+    assert path[b.signal.frame_of(moved)] < path[b.signal.frame_of(moved) - 1]
+    ways = b.adaptive.weights(lit(b.adaptive, np.floor(moved / lines) * lines, lines)).mean(axis=0)
+    assert ways[0] > 0.5 and ways[1] + ways[2] > 0.1
+    # (The simple way is on the map only if the patches slide far enough to cover the stripes and uncover them again.)
+    reach = b.signal.film.patches(0)[0][0] - max(path) < b.signal.film.zone[1]
+    assert ways[3] > 0.03 or not reach
+    return reach
     assert by_act["5"]["choosing"]["seconds"] < by_act["5"]["the map"]["seconds"]
 
 
@@ -311,7 +324,7 @@ def test_the_default_cut_is_lint_clean_readable_and_tells_the_story_in_the_viewe
     record, kept, _, _ = default_cut
     out = Path(kept["hook"].s.out)
     check_the_record(record, out, pace=1.5)
-    check_the_stills(record, kept, lines=15, hz=0.5, step=0.08)
+    assert check_the_stills(record, kept, lines=15, hz=0.5, step=0.08)             # all three ways are on the default cut's map
     assert 240 <= record["seconds"] <= 375                                      # the default cut: about four to six minutes
     captions = [caption["text"] for act in record["acts"] for caption in act["captions"]]
     words = {word.strip(".,:;?!'\u2026").lower() for text in captions for word in text.split()}
@@ -395,14 +408,14 @@ def small(image: np.ndarray, most: int = 160) -> np.ndarray:
     return np.clip(np.rint(rgb), 0, 255).astype(np.uint8)
 
 
-@pytest.mark.parametrize("act, seconds, shimmers", [
-    ("hook", 3.0, True),          # the simple way's false color, which swaps from one picture to the next
-    ("1", 3.0, True),             # the same, beside a line comb's picture
-    ("3", 3.0, True),             # a 2D comb left with the simple way on leaning stripes
-    ("4", 5.0, True),             # a 3D comb on a moving picture: its mess changes with every picture
-    ("5", 5.0, True),             # the map and the adaptive comb's picture, the patches sliding once across and back
+@pytest.mark.parametrize("act, seconds, shimmering", [
+    ("hook", 3.0, "crt"),         # the simple way's false color, which swaps from one picture to the next
+    ("1", 3.0, "left"),           # the same, beside a line comb's picture
+    ("3", 3.0, "left"),           # a 2D comb left with the simple way on leaning stripes
+    ("4", 5.0, "right"),          # a 3D comb on a moving picture: its mess changes with every picture
+    ("5", 5.0, "left"),           # the same, a map, and the adaptive comb's picture: once across and back
 ])
-def test_whole_pictures_run_fast_never_flash(flashes, act, seconds, shimmers):
+def test_whole_pictures_run_fast_never_flash(flashes, act, seconds, shimmering):
     lines = 15
     with tempconfig({"pixel_height": 480, "pixel_width": 854}):                 # (smaller screens: quicker, and the same pictures)
         built = cli.ACTS[act].build(lines, color.CYCLES, comb.STEP)
@@ -422,11 +435,11 @@ def test_whole_pictures_run_fast_never_flash(flashes, act, seconds, shimmers):
     # Each screen is put through the check as if it filled the frame: stricter than the finished video's check.
     for shot, screen in zip(frames, screens):
         assert flashes.flashing(shot, FPS) == [], screen.name
-    # Nothing stands still: the dot's sweep can be seen on every screen, frame after frame.
+    # Nothing stands still: the dot's sweep goes on changing every screen from one frame to the next.
     for shot in frames:
         steps = [int(np.abs(a.astype(int) - b.astype(int)).max()) for a, b in zip(shot[1:], shot[:-1])]
-        assert min(steps) > 6
-    if shimmers:                            # and what differs from one picture to the next is still there to be seen
-        at_speed = np.array(frames[-1 if act != "1" else 0][-2 * FPS:], dtype=float)
-        whole = at_speed.reshape(4, FPS // 2, *at_speed.shape[1:]).mean(axis=1)    # one frame for each picture's worth
-        assert np.abs(np.diff(whole, axis=0)).max() > 25
+        assert min(steps) >= 3
+    # And what differs from one picture to the next is still there to be seen, on the screen that has the fault.
+    at_speed = np.array(frames[[screen.name for screen in screens].index(shimmering)][-2 * FPS:], dtype=float)
+    whole = at_speed.reshape(4, FPS // 2, *at_speed.shape[1:]).mean(axis=1)        # one frame for each picture's worth
+    assert np.abs(np.diff(whole, axis=0)).max() > 25

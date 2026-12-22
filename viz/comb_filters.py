@@ -275,6 +275,12 @@ class CombAct(ActScene):
         lines = self.s.lines
         return {"phase": comb.STEPS * lines - self.PICTURE_DONE, "every": (comb.STEPS + 1) * lines}
 
+    @property
+    def sliding_back(self) -> dict:
+        """A landmark for `watch`: the end of a picture in the middle of the slide back, the stripes being uncovered."""
+        lines = self.s.lines
+        return {"phase": (2 * comb.STEPS + 1) * lines - self.PICTURE_DONE, "every": 2 * (comb.STEPS + 1) * lines}
+
     # -- where an act starts, so that its first landmarks come without a wait
 
     def start_on(self, line: int, words: str) -> float:
@@ -569,8 +575,9 @@ class Act5(CombAct):
         self.say("Where nothing has moved, it compares with the picture before.")
         self.watch(**self.sliding)
         self.beat("still")
+        # "The switch between operating modes can be visible in an adaptive filter": Watkinson, p.40.
         self.say("Where something moved: neighboring lines. Failing those: the simple way.")
-        self.watch(**self.sliding)
+        self.watch(**self.sliding_back)                           # stripes just uncovered: new, and leaning
         self.beat("moved")
         self.say("It adapts to the picture. Engineers call it an adaptive comb.")
         self.watch(**self.sliding)

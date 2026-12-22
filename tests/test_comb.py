@@ -492,3 +492,18 @@ def test_the_ladder_holds_for_other_pictures_and_other_ripples(lines, cycles):
     assert np.abs(LineComb(plain).brightness(t) - plain.level(t)).max() > 15.0
     for kind in (Comb2D, FrameComb, AdaptiveComb):
         assert np.allclose(kind(plain).brightness(t), plain.level(t), atol=EXACT), kind.__name__
+
+
+def test_the_article_s_table_of_how_far_out_each_one_is():
+    # blogs/comb_filters/article.md, "The ladder in numbers": the mean error in the brightness, in IRE, at the defaults.
+    table = {"edges": (still(), (8.1, 1.8, 0.0, 0.0, 0.0)),
+             "leaning": (still(lean=comb.LEAN), (8.3, 6.4, 7.5, 0.0, 0.0)),
+             "sliding": (moving(), (7.5, 5.8, 6.8, 1.6, 0.5))}
+    for name, (signal, printed) in table.items():
+        t = lit_times(signal)
+        for kind, figure in zip((SimpleSeparator, LineComb, Comb2D, FrameComb, AdaptiveComb), printed):
+            apart = kind(signal)
+            out_by = float(np.abs(apart.brightness(t) - signal.level(t)).mean())
+            assert round(out_by, 1) == figure, (name, kind.__name__, out_by)
+            if figure == 0.0:
+                assert out_by < EXACT, (name, kind.__name__)                 # a nought in the table is exact, not rounded
