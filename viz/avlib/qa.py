@@ -66,11 +66,11 @@ def lint(items, pixel_height: int = 1080) -> list[str]:
     return problems
 
 
-def render_still(mobjects, path, pixel_height: int = 1080) -> Path:
+def render_still(mobjects, path, pixel_height: int = 1080, pixel_width: int | None = None) -> Path:
     """Draw mobjects as they are now into a PNG, without running a scene."""
     from manim.camera.camera import Camera
 
-    camera = Camera(pixel_height=pixel_height, pixel_width=round(pixel_height * 16 / 9),
+    camera = Camera(pixel_height=pixel_height, pixel_width=pixel_width or round(pixel_height * 16 / 9),
                     frame_height=layout.FRAME_H, frame_width=layout.FRAME_W, background_color=style.BG)
     camera.capture_mobjects(list(mobjects))
     path = Path(path)
