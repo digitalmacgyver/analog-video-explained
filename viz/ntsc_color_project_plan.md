@@ -181,8 +181,32 @@ blogs/ntsc_color/            article.md, build_script.py, script.md, media -> th
 
 ## As built
 
-(Written when the build is finished.)
+Built 2026-12-22 on branch `worktree-agent-aa5e85469cde60cc5`. The video is 4:59.2 at the default settings: the opening and five acts, 31 captions, one card.
+
+What changed from the plan above, and why:
+
+- **The order is the plan's**, which already differed from the brief's starting list: its item 2 (size and timing) is acts 2 and 3, because each needs its own picture, and its one-caption link back to tape is act 5, shown and not only said, after the three ways out.
+- **Four captions were cut or merged to reach five minutes.** The first cut ran 5:46. Act 1 lost "A color television reads the ripple as color" (the row's heading says it). Act 3's introduction of the close-up and of the sliding ripple became one caption. Act 5 lost the caption giving a ripple's length as 279 billionths of a second; the figure is in the article's table. Act 5's still of the ripple at its earliest is taken under the next caption, so nothing waits for it.
+- **What is left of the last sweep is drawn as the dimmed trace, not as a band.** The plan feared that the ripple turning over from line to line would flicker. It does not: the old trace is rubbed out a little ahead of the pen and the new one is written behind it, so the two are never side by side. A band looked like a different kind of thing. `ColorSignal.band` is still in the model, tested and unused.
+- **The close-up is as wide as the plot** and shows 1.6 cycles, so the six color names fit over the band in one row at the places their crests fall. Its key sits on the heading's line.
+- **The rows keep their glow longer** (0.8 of it is left when the dot comes round, not 0.5). At 0.5 the older half of a row was too dim for its colors to be told apart.
+- **Act 4 has a third screen.** At five pictures a second the three plots are a blur, so they fade out and a large copy of the painted picture takes their place (`color_layout.BIG`). The false color and the dots are much easier to see on it than on the small screen. The two share an area: a scene shows one or the other.
+- **"The dots crawl" became "the dots flicker".** With eight rows the toy's dots change from picture to picture but do not march up the screen as real ones do. The article gives the engineers' name, dot crawl, in its aside.
+- **The opening's two lamps are one column with one lit at a time** ("Brightness" / "Brightness and color"), the existing `tape_panels.ChipColumn`.
+- **No web research was needed** and nothing was added to the knowledge base. Every number on screen (227½; a tenth of a cycle is the toy's own) and in the article is from the index.
+- **"S-Video" is the brief's word.** The index has no document about S-Video. That brightness and color can travel on two wires is sourced (`tek_ntsc_video_measurements` p.40, `composite_decoder_wp` p.2); the name is used on the card and in one caption because the series calls appendix D by it.
+- **Nothing that already existed was edited.** `ColorScreen` subclasses `crt.CRTScreen`, the acts subclass `scene.ActScene` directly, and the lamps, the card and the title block are the existing ones.
+- **Tests first, with one lapse.** The model's and the panels' tests were written and seen to fail before their code. The command-line tests were written before the script but first run after it; they failed then for a real reason (the large screen did not exist yet). There is no test that `--jobs 2` gives the same result as one job (the other chapters have one; it was left out to keep this file's run under two minutes); the final render used `--jobs 2`.
 
 ### Known loose ends
 
-(Written when the build is finished.)
+- **The dots are small.** On the small painted screen the mark where green meets magenta is about twelve pixels wide at 1080p. The large screen helps; a picture with more color edges would help more.
+- **The black-and-white television is too good**: it paints the brightness alone. A real one shows the ripple faintly. The article says so.
+- **The burst is in the close-up for a tenth of a second per line.** The close-up draws the ripple arriving now, and the toy's burst is two ripples long. The caption about the burst points at it in the plot instead.
+- **In act 3 the bars go by quickly in the close-up** (a quarter of a second each at the default speed). Timing is taught on the slow picture before them.
+- **`LineComb` and `TwoWires` are tested but never drawn.** They are appendix C's and D's starting points. `LineComb` is exact here because every line of the toy's pictures is the same; a picture that changes from line to line needs a `ColorPicture` that does, which does not exist yet.
+- **The article does not link to part 3 or to appendices C and D**, whose articles did not exist on this branch. Add the links when they do.
+- **S-Video has no source of its own** in the index (see above). Appendix D should add one.
+- **Color flicker.** At speed the false color on the stripes changes with every picture, two and a half times a second, over about a fortieth of the frame. That is small and slow, but nobody has checked it against a photosensitivity guideline.
+- **Gamma is ignored.** The colors are the signal's own values shown directly.
+- **No recorded narration.** `blogs/ntsc_color/script.md` is the script for one.
