@@ -1,0 +1,243 @@
+# CRT Illustration Implementation Plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+
+**Goal:** A staged, 3Blue1Brown-style Manim video showing a newcomer how a CRT turns an NTSC composite signal into a picture, ending in the five-panel layout of `animation_sketch.jpeg`.
+
+**Architecture:** A pure NumPy model of a scaled-down NTSC raster gives every quantity (signal level, beam position, beam on/off, phosphor glow) as a function of one clock measured in line periods. Manim panels are thin views of that model which share axis-mapping objects, so anything that should line up does so by construction. Each act is a Manim `Scene` built from the same `Stage`; a CLI renders acts and joins them.
+
+**Tech Stack:** Python 3.12, Manim Community 0.22.1 (Cairo), NumPy, Pillow, pytest, ffmpeg.
+
+**Spec:** `viz/crt_illustration_prompt.txt` (recorded prompt and agreed decisions) and `animation_sketch.jpeg`. Reference facts: `/wintmp/analog_video/docs/_index/` (see `docs/reference_index.md`).
+
+## Global Constraints
+
+- Audience has no signal or electronics background. Big ideas only; no detail an engineer would want but a newcomer does not need. Chroma gets one sentence.
+- `--lines` is odd and at least 5, default 9. `--hz` is a positive float, default 1.0 (lines per second).
+- Fields are drawn in NTSC order: field 1 starts with a full line at top-left and ends on a half line at the bottom; field 2 starts with a half line at the top.
+- The video frame is 16:9. The CRT is 4:3 and sits on the left; signal views sit on the right.
+- Noto Sans only. Manim `font_size` is never below 18 (cap height 24 px at 1080p). Labels never ride on moving marks.
+- Everything stays inside a 5% safe margin: x within ±6.40, y within ±3.60 Manim units.
+- Panels that share an axis use the same mapping object. No coordinate is typed twice.
+- Signal numbers come from SMPTE 170M-2004 and are cited in `avlib/ntsc.py`.
+- No audio. Short on-screen captions carry the explanation; `script.md` carries the narration.
+- Finished media goes to `/wintmp/analog_video/blog/simple_cvbs_signals/`; Manim's cache stays in `./media/`.
+
+## Review Focus
+
+1. `--lines` other than 9 (5, 13, 21): rows shrink but text may not. Row numbers are thinned, never shrunk below the minimum; layout lint must pass at 5, 9 and 13.
+2. `--hz` far from 1 (0.25, 4): durations scale as frames × lines / hz; captions keep their own fixed reading time; nothing is cut off.
+3. Bad arguments (`--lines 8`, `3`, `-5`, `abc`; `--hz 0`, `-1`): rejected with a one-line reason and the usage text; nothing renders.
+4. The clock landing exactly on a boundary (integer and half-integer line times, frame wrap): no NaN, no jump in beam position, signal level is right-continuous.
+5. Output folder missing or not writable (share not mounted): fail before rendering with a message naming the path.
+
+---
+
+## The miniature raster (design reference)
+
+Time is `tau`, in line periods; `tau = 0` is the start of field 1's vertical interval. With `N = lines` (default 9) a frame lasts `N`, each field `N/2`. Each field is one line period of vertical sync followed by `N/2 - 1` picture lines. The screen has `N - 1` rows, numbered from 1 at the top; the top and bottom rows are half rows.
+
+| tau (N = 9) | Signal | Beam | Row (1 = top) |
+|---|---|---|---|
+| 0 – 1 | field 1 vertical sync: two broad pulses | off; returns to the top | – |
+| 1 – 4 | three full lines | on | 2, 4, 6 |
+| 4 – 4.5 | half line (picture ends 1.5 µs-equivalent before mid-line) | on | 8, left part |
+| 4.5 – 5.5 | field 2 vertical sync, starting mid-line | off; returns to the top | – |
+| 5.5 – 6 | half line (picture starts exactly at mid-line) | on | 1, right part |
+| 6 – 9 | three full lines | on | 3, 5, 7 |
+
+Inside a line, as fractions of the line period measured from the leading edge of sync (SMPTE 170M Table 2; line = 63.5556 µs):
+
+| Part | Fraction | Level |
+|---|---|---|
+| sync tip | 0 – 0.07395 (4.7 µs) | −40 IRE |
+| breezeway | to 0.08352 (19 subcarrier cycles) | 0 |
+| colorburst | 0.08352 – 0.12308 (9 cycles) | 0 ± 20 |
+| back porch | to 0.14476 (9.2 µs) | 0 |
+| picture | 0.14476 – 0.97640 | ramp 7.5 → 100 |
+| front porch | 0.97640 – 1 (1.5 µs) | 0 |
+
+Vertical sync, per half line: −40 IRE for the first `0.5 − 0.07395`, then a serration at 0 IRE for 0.07395. No burst. The real nine-line block (equalizing pulses, three lines of broad pulses, then blank lines) is reduced to these two broad pulses.
+
+Beam. Horizontal deflection `x` is 0 at the picture's left edge and 1 at its right. It rises linearly from picture start to the next sync edge (reaching 1.0284 through the front porch), then flies back along a half-cosine during 0 – 0.14476 of the next line. It never stops, including during vertical sync. Vertical position `y` is in row units, stepped: constant while a line is painted, moving to the next row of the field during horizontal flyback, and easing back to the top across the whole vertical-sync line. Mid-line is 42.7% of the way across the picture, not 50%, because blanking sits at the start of the line.
+
+Phosphor. Brightness at a point is its painted luminance times `exp(-age / T)`, with `T = N / ln(33.3)` so a row has faded to 3% when it is next painted.
+
+Sources: SMPTE 170M Tables 1–3 and Figure 7 (pp.8–13); field geometry confirmed by AT&T *Television Signal Analysis* 1963 PDF p.10 and Grass Valley *NTSC Studio Timing* PDF p.8.
+
+## Layout grid (Manim units; frame is 14.222 × 8)
+
+```
+y  3.42  act title (muted)                        font 18
+y  2.95  panel headings                           font 22
+   +---------------------------+   +-----------------------------------------+
+   | H history  x:-4.68..-0.88 |   | INCOMING SIGNAL  x: 0.30..6.40          |
+   |            y: 0.47.. 2.60 |   |   slot A 0.30..3.35 | slot B 3.35..6.40 |
+   +---------------------------+   |   y: 0.47..2.60   IRE labels x<0.22     |
+   [ H gauge  y: 0.07..0.35    ]   +-----------------------------------------+
+ V history   V gauge   CRT                LINES (y as CRT)      status column
+ -6.40..-5.20 -5.08..-4.80 -4.68..-0.88   cells 0.30..3.35      3.75..6.40
+ y:-2.90..-0.05 (all four)                numbers x -0.38..0.22
+y -3.33  caption band  (y -3.60..-3.05)           font 24, one line, max 12.8 wide
+```
+
+- CRT is 3.80 × 2.85 (4:3). The LINES cells span exactly slot A of the incoming-signal panel, so a sync tip in the table sits directly under the sync tip in the signal.
+- Type scale: title 18 muted, heading 22, label 20, caption 24, minimum 18.
+- Palette: background `#0B0E13`; panel stroke `#2B3442`; text `#E8EDF2`; muted text `#9AA7B4`; signal amber `#FFC24B`; horizontal sky `#4CC9F0`; vertical coral `#FF6B6B`; field 1 green `#7EE787`; field 2 violet `#B794F6`; phosphor `#EAF4FF`.
+
+## Storyboard
+
+Captions are final-draft; each stays up at least 3 s. The clock may pause under a caption; every panel freezes together.
+
+| Act | Model | On screen | Captions |
+|---|---|---|---|
+| Hook | raster, fast → 1 line/s | CRT only | "This is a television picture. A tiny one, drawn very fast." / "Slow it down about 16,000 times..." / "...and it turns out to be one moving dot." |
+| 1 Brightness follows voltage | parked dot, demo voltage | CRT, signal | "A video signal is a voltage that changes over time." / "Higher voltage, brighter dot. Lower voltage, darker dot." / "Engineers count it in IRE units: near 0 is black, 100 is white." |
+| 2 When becomes where | one-row loop | + aligned trace above the CRT, + H gauge | "Now sweep the dot from left to right while the voltage climbs." / "The screen keeps glowing briefly where the dot has been." / "Earlier in the signal lands further left. Later lands further right." / "Timing decides position. Hold on to that idea." |
+| 3 Going back | one-row loop | aligned trace → H history; anatomy card | "At the right edge the dot has to get back. How does it know when?" / "The signal tells it: a sharp dip below black, the sync pulse." / "The beam is switched off for the trip back, so nothing is drawn." / card: front porch · sync pulse · colorburst · back porch / "Plot the dot's sideways position over time and you get a sawtooth." |
+| 4 Stacking lines | raster, field 1 | + V gauge, V history, LINES | "One stripe is not a picture. A second, slower push moves the dot down." / "Each line of signal becomes one row of the picture." / "At the bottom a much longer dip arrives: vertical sync. Back to the top." |
+| 5 Two passes | raster, field 2 | + status column; interlace card | "The first pass skipped every other row. The second pass fills them in." / "Each pass is called a field. Two fields make one complete picture." / "The glow fades fast, so two quick half-pictures flicker less than one slow full one." / card: why 4½ lines per pass makes the second pass land in the gaps |
+| 6 The whole machine | raster, 2 frames | everything; numbers card | "Signal in. Two sweeps steering. One dot painting." / "Watch one thing at a time: the dot, the sawtooths, the signal, the rows." / card: toy TV versus real NTSC / "Everything depends on the timing being exact. Next: what happens when it is not." |
+
+## File structure
+
+```
+viz/crt_illustration.py      CLI, timeline helpers, one Scene per act
+viz/avlib/ntsc.py            real NTSC constants, cited
+viz/avlib/raster.py          ScanModel, MiniRaster, LineLoop (pure NumPy)
+viz/avlib/style.py           palette, type scale, label(), contrast helpers
+viz/avlib/layout.py          grid constants, AxisMap, safe frame
+viz/avlib/crt.py             CRTScreen (phosphor image + beam spot)
+viz/avlib/charts.py          DeflectionGauge, StripChart, ScopeTrace
+viz/avlib/table.py           LinesTable, StatusColumn
+viz/avlib/overlay.py         Caption, ActTitle, cards (anatomy, interlace, numbers)
+viz/avlib/stage.py           Stage: builds and wires the panels
+viz/avlib/qa.py              layout lint, still extraction, contact sheets
+tests/test_ntsc.py test_raster.py test_style.py test_stage.py test_cli.py
+```
+
+---
+
+### Task 1: Signal and scan model
+
+**Files:** Create `viz/avlib/__init__.py`, `viz/avlib/ntsc.py`, `viz/avlib/raster.py`; Test `tests/test_ntsc.py`, `tests/test_raster.py`.
+
+**Interfaces (produces):**
+
+```python
+# ntsc.py: FSC_HZ, FH_HZ, LINE_US, FIELD_HZ, LINES_PER_FRAME, IRE_WHITE, IRE_BLACK,
+#   IRE_BLANK, IRE_SYNC, IRE_BURST_PEAK, SYNC_END, BURST_START, BURST_END,
+#   ACTIVE_START, ACTIVE_END, SERRATION, BURST_CYCLES   (the last seven are line fractions)
+
+class ScanModel:                      # all array-in, array-out; tau in line periods
+    period: float                     # one repeat of the pattern
+    rows: int
+    def level(tau) -> ndarray         # IRE without burst, right-continuous
+    def burst_amp(tau) -> ndarray     # 0 or 20
+    def cvbs(tau) -> ndarray          # level + burst sine
+    def waveform_vertices(t0, t1) -> tuple[ndarray, ndarray]   # exact polyline of level
+    def burst_spans(t0, t1) -> list[tuple[float, float]]
+    def beam_x(tau) -> ndarray        # 0 = picture left, 1 = picture right
+    def beam_y(tau) -> ndarray        # row units, 0 = centre of top row
+    def beam_on(tau) -> ndarray       # bool
+    def luma(tau) -> ndarray          # 0..1 brightness being painted (0 when off)
+    def field(tau) -> ndarray         # 1 or 2
+    def in_vsync(tau) -> ndarray      # bool
+    def phosphor(tau, width, t_start=0.0, exposure=0.0, samples=1) -> ndarray  # (rows, width) 0..1
+    def row_spans() -> list[PaintSpan]        # per period: t0, t1, row, x0, x1, field
+    def row_last_painted(tau, t_start=0.0) -> ndarray   # tau when each row was last finished, nan if never
+    def decay(age) -> ndarray
+
+class MiniRaster(ScanModel):  __init__(self, lines: int = 9)      # ValueError unless odd and >= 5
+class LineLoop(ScanModel):    __init__(self, rows: int = 8, row: int = 3)   # same line forever on one row
+X_OVERSCAN: float             # beam_x at the sync edge (1.0284)
+```
+
+- [ ] Write `tests/test_ntsc.py`: `LINE_US` ≈ 63.5556; `FH_HZ` ≈ 15734.2657; `ACTIVE_START` ≈ 0.144755; `ACTIVE_END` ≈ 0.976399; `BURST_END − BURST_START` = 9/227.5.
+- [ ] Write `tests/test_raster.py` covering, for `lines` in (5, 9, 13): field length is exactly `lines/2`; rows = `lines − 1`; row order per the table above (N = 9 paints rows 1,3,5,7 then 0,2,4,6 zero-based, with rows 7 and 0 partial); `beam_x` flyback begins exactly at every integer tau including inside vertical sync, equals 0 at picture start and 1 at picture end; half lines: field 1's ends at fraction `0.5 − (1 − ACTIVE_END)`, field 2's starts at 0.5; `beam_on` is false throughout vertical sync and blanking; `luma` equals `(level − 7.5)/92.5` wherever `beam_on`; `level` is −40 for the first `SYNC_END` of every picture line and takes only the values −40 and 0 in vertical sync; `beam_y` ends vertical sync at the field's first row; every function is periodic with `period`; values at integer and half-integer tau are finite; `waveform_vertices` reproduces `level` to 1e-9 at 2000 random points; `phosphor` of a row just before repaint ≤ 0.05 and just after is its luminance; `MiniRaster(8)`, `(3)`, `(-5)` raise `ValueError`.
+- [ ] Run tests, see them fail; implement; run until green; commit.
+
+### Task 2: Style and layout
+
+**Files:** Create `viz/avlib/style.py`, `viz/avlib/layout.py`; Test `tests/test_style.py`.
+
+**Interfaces (produces):**
+
+```python
+# style.py
+BG, PANEL, TEXT, MUTED, SIGNAL, HDEF, VDEF, FIELD1, FIELD2, PHOSPHOR: str
+FONT = "Noto Sans"; MIN_FONT = 18; SIZE_TITLE, SIZE_HEADING, SIZE_LABEL, SIZE_CAPTION: int
+def label(text: str, size: int = SIZE_LABEL, color: str = TEXT, weight: str = "NORMAL") -> Text  # raises below MIN_FONT
+def contrast_ratio(fg: str, bg: str) -> float
+def cvd_distance(a: str, b: str) -> float      # smallest Lab distance across normal, protan, deutan, tritan
+# layout.py
+SAFE_X = 6.40; SAFE_Y = 3.60
+class Box: left, right, bottom, top; width, height, center      # frozen dataclass
+class AxisMap: __init__(v0, v1, p0, p1); __call__(v) -> float; inverse(p) -> float
+CRT, H_GAUGE, H_HISTORY, V_GAUGE, V_HISTORY, SIGNAL_PLOT, LINES_CELLS, STATUS, CAPTION_BAND: Box
+```
+
+- [ ] Tests: every text colour has contrast ≥ 7 on `BG`, every trace colour ≥ 4.5; every pair of trace colours has `cvd_distance` ≥ 12; `label("x", size=17)` raises; all boxes lie inside the safe frame; no two boxes overlap; `LINES_CELLS` shares left/right with slot A of `SIGNAL_PLOT` and bottom/top with `CRT`; `CRT.width / CRT.height == 4/3`.
+- [ ] Fail, implement, pass, commit.
+
+### Task 3: Panels and stage
+
+**Files:** Create `viz/avlib/crt.py`, `charts.py`, `table.py`, `overlay.py`, `stage.py`, `qa.py`; Test `tests/test_stage.py`.
+
+**Interfaces (produces):**
+
+```python
+class Stage:
+    def __init__(self, model: ScanModel, hz: float = 1.0, panels: Iterable[str] = ALL_PANELS, t_start: float = 0.0)
+    clock: ValueTracker                       # tau
+    x_map, y_map: AxisMap                     # beam_x -> scene x; row units -> scene y
+    crt, h_gauge, h_history, v_gauge, v_history, signal, table, status, caption, title
+    def mobjects() -> list[Mobject]           # in paint order, for scene.add
+    def refresh() -> None                     # push clock value into every panel (also installed as an updater)
+    def lint_items() -> list[LintItem]        # name, mobject, kind ('text' | 'panel'), parent panel name
+# qa.py
+def lint(items, pixel_height=1080) -> list[str]     # empty when clean
+def extract_stills(video: Path, times: list[float], out_dir: Path) -> list[Path]
+def contact_sheet(stills: list[Path], out: Path, columns: int = 3, labels: list[str] | None = None) -> Path
+```
+
+Each panel class takes its `Box`, the shared maps and the model, exposes `refresh(tau)`, and draws nothing outside its box. `CRTScreen` renders phosphor through one `ImageMobject`; it averages `samples` sub-steps when the clock moved more than 0.05 line since the last frame and hides the spot when it moved more than 0.25. `ScopeTrace` draws the burst as a band when a cycle is narrower than 3 px.
+
+- [ ] Tests: `Stage(MiniRaster(n))` builds for n in (5, 9, 13); `lint(stage.lint_items())` is empty for each; gauge marker, spot and history head share x (and y) to 1e-9 at 50 sampled taus; table row centres equal CRT row centres; the table's sync-tip x equals the signal panel's slot-A sync-tip x; every caption string in the storyboard fits the caption band at `SIZE_CAPTION`.
+- [ ] Fail, implement, pass. Render one poster still per panel set, look at it, fix, commit.
+
+### Task 4: CLI and capstone
+
+**Files:** Create `viz/crt_illustration.py`; Test `tests/test_cli.py`.
+
+**Interfaces (produces):** `parse_args(argv) -> argparse.Namespace`; `main(argv=None) -> int`; scene class `Capstone`. Options: `--lines`, `--hz`, `--act {all,hook,1,2,3,4,5,6,capstone}` (default `all`), `--frames` (capstone frames, default 2), `--quality {draft,low,medium,high,4k}` (default `high`; draft = 854×480 @ 15), `--out DIR`, `--media-dir DIR`, `--poster TAU` (write one PNG of the full layout at that clock value and exit).
+
+- [ ] Tests: the module docstring equals the `--help` text body; `--lines 8`, `--lines 3`, `--lines abc`, `--hz 0`, `--hz -1` exit with status 2 and print the reason; an unwritable `--out` fails before rendering and names the path; `--poster 2.5 --quality draft` writes a PNG of the right size.
+- [ ] Fail, implement, pass. Render the capstone at draft quality, pull stills, look, fix, commit.
+
+### Task 5: The acts
+
+**Files:** Modify `viz/crt_illustration.py`, `viz/avlib/overlay.py`.
+
+One Scene per act following the storyboard, each writing `beats.json` (caption text and scene time for every beat) beside its video. `--act all` renders each act and joins them with ffmpeg's concat demuxer.
+
+- [ ] Implement acts in order; after each, render at draft quality, extract a still 0.5 s after every beat, build a contact sheet, read it, fix. Commit per act.
+
+### Task 6: QA and final render
+
+- [ ] `pytest` green; lint clean at lines 5, 9, 13.
+- [ ] Checklist on every still, at full and half size: no overlap; all text readable; nothing outside the safe frame; marker, spot and history head aligned; sync edge in the signal coincides with flyback start; table rows level with CRT rows; colours carry one meaning each.
+- [ ] A fresh reviewer agent gets only the stills and the checklist and hunts for defects. Fix what it finds.
+- [ ] Render 1080p60 to `/wintmp/analog_video/blog/simple_cvbs_signals/`; `ffprobe` duration, rate, size; re-pull stills from the final file and re-check. Also render `--lines 13 --hz 0.5` capstone and check it.
+
+### Task 7: Words and index
+
+**Files:** Create `blogs/simple_cvbs_signals/article.md`, `script.md`, `docs/reference_index.md`; Modify `README.md`.
+
+- [ ] Article explains the visualization for the same audience, with stills; includes an honest "what we simplified" section. Script is narration keyed to the beats' timestamps. README becomes the project index and roadmap. Commit.
+
+## Risks
+
+- **Render time.** About 4 minutes at 1080p60 is roughly 14,000 frames on 4 CPU cores. Acts render separately so only a changed act is re-rendered; drafts are 480p15.
+- **Per-frame cost of redrawn panels.** Polylines are rebuilt with `set_points_as_corners`; the phosphor image is one small array. If a panel proves slow, cache its static parts.
+- **Motion cannot be judged from stills.** Pacing needs the author's eyes on the draft.
