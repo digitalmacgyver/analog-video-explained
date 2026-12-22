@@ -1,0 +1,121 @@
+PROMPT FOR APPENDIX A: KINDS OF TIME BASE CORRECTOR
+===================================================
+
+This file records what was asked for and how it was read. The design that
+answers it is viz/tbc_kinds_project_plan.md.
+
+1. From the author, 2026-12-22 (verbatim; the whole message is in
+   viz/series_prompt_2026-12-22.txt)
+-------------------------------------------------------------------------
+
+"Then make a few appendicy videos that to into more detail on TBCs than is
+appropriate for our conceptual overview in chapter 3, focusing on types of
+time basae correctors, from the most basic: line correctioin that scans and
+corrects a few lines at a time at most, to 2d frame or field based
+correction, to 3d correction that can look "ahead" or "back" to adjacent
+frames. It may be worthwhile researching the vhs-decode's software
+implementation and docs of its TBC for some of these appendices - if you do
+distill that information and add it into our knowledgebase/index in
+/wintmp/analog_video/docs. Maybe make yet another appendix on hererogeneous
+adapative filters, which use 3d by default, to handle smooth / constant
+regions, but will intelligently fall back to 2d or line based correction in
+high motion regions."
+
+2. What the research found, and how the request was read
+--------------------------------------------------------
+
+The research the request asked for was done first (vhs-decode, ld-decode and
+their tools, read from source and documentation; distilled into the index at
+/wintmp/analog_video/docs/_index/docs/decode_projects/, raw material in
+/wintmp/analog_video/docs/web_sources/decode_projects/). Together with the
+indexed Ampex references it settles a question of vocabulary:
+
+- "Line", "2D", "3D" and "adaptive" are, in every source read, names for
+  COMB FILTERS: the circuits or programs that separate color from brightness.
+  A 3D adaptive comb compares with neighboring frames where the picture is
+  still and falls back to neighboring lines (2D) where it moves. No source
+  describes a 2D or 3D time base corrector, or one that looks at neighboring
+  frames to fix timing. vhs-decode's own corrector works within one field.
+- Time base correctors are told apart by HOW MUCH THEY STORE, and by whether
+  the machine feeding them can be steered: a sliver of a line (an adjustable
+  delay), one to a few tens of lines (a time base corrector proper, with the
+  tape machine steered so the store stays half full), a whole field or frame
+  (a synchronizer, which needs no say over its source and drops or repeats a
+  whole picture), and the whole recording (software, which corrects a capture
+  after the fact and so can look as far ahead as it likes).
+
+So the request is answered by two appendices, each true to its sources:
+
+- Appendix A (this one): the kinds of time base corrector, as a ladder by
+  size of store. It keeps the author's progression, from "a few lines at a
+  time at most" through "frame or field based" to one that "can look ahead",
+  and puts each on the rung the sources give it.
+- Appendix C (viz/comb_filters.py, built on appendix B's color model): line,
+  2D, 3D and adaptive comb filters, including the "use 3D where the picture
+  is still, fall back where it moves" idea the request describes.
+
+The author is told of this reading in the report; if they would rather have
+the ladder named as they wrote it, the titles and captions are the only
+things that change.
+
+3. From the original brief (INITIAL_VIZ_PROMPT.txt), still governing
+--------------------------------------------------------------------
+
+The audience has no signal theory, communications or electronics background.
+An appendix may go further than a chapter, but it is still for the same
+viewer: someone who has just watched parts 1 to 3. Every new idea is shown
+before it is named.
+
+4. From the author, 2026-12-21, on how these videos should move
+----------------------------------------------------------------
+
+The animation never stops while it can be seen. Movements are slowed down or
+exaggerated until a newcomer can see them and anticipate what comes next.
+Pace is a parameter (--pace), and so is the speed of the model (--hz).
+
+5. Design direction
+-------------------
+
+Working title: "Kinds of time base corrector". Subtitle: "Analog video from
+the ground up · Appendix A".
+
+It starts from part 3's machine (avlib/tbc.py: a store between the tape and
+the television; avlib/tbc_panels.py: the store stage) and asks two questions
+part 3 left alone.
+
+  a. What if the tape does not slip and recover, but keeps losing time?
+     A drift drains any small store for good. Two ways out:
+     - Steer the tape machine: it is given the corrector's beat and holds
+       its own average speed to it, so the store has only the quick wobble
+       to deal with. A few lines of store is then plenty. This is the
+       studio time base corrector. (Ampex 1986, p.78 and p.81.)
+     - Store a whole picture: with no say over the source, let the store
+       drain, and when it is about to run dry send one whole picture twice
+       (or, filling up, leave one out). Nobody sees one repeated picture.
+       This is the frame synchronizer; with no signal at all it shows the
+       last good picture. (Ampex 1986, pp.92-93.)
+  b. What if nothing is waiting for the output?
+     Record the signal off the tape as it is, wobble and all, and correct it
+     afterwards. The store is then the whole recording. A program finds
+     every sync pulse, including ones that come later than the line it is
+     working on, and redraws each line onto an evenly spaced grid (910
+     points to a line for NTSC in vhs-decode and ld-decode). Because it can
+     see where the next line starts, it can stretch or squeeze each line to
+     fit, not just slide it. (decode_projects index entry.)
+
+It ends on a ladder: for each rung, how much is stored, where the beat comes
+from, and what happens past its range; and on a pointer to appendix C for
+"line, 2D, 3D and adaptive".
+
+Numbers for the card and the article (all in the reference index):
+adjustable delay lines of a few millionths of a second (Ampex 1986 p.79,
+p.112); one line to several lines (p.81); plus or minus half a line (AVR-2
+handout p.3); 32 lines stored, 28 corrected (TBC-6 manual, PAL edition,
+pp.17, 21, 24); a field or a frame (Ampex 1986 pp.92-93); 910 samples per
+line, 263 lines per field, one field at a time (decode_projects facts).
+
+Not to be said, because no source supports it: "2D" or "3D" time base
+correction; that software correctors look at neighboring frames to fix
+timing; that an adaptive filter is a kind of time base corrector; and
+definitions of the consumer terms "line TBC" and "frame TBC" beyond what the
+ladder itself shows (the index has no source that defines them).
