@@ -23,7 +23,7 @@ CAP_PX_PER_SIZE = 1.34   # cap height in pixels at 1080p, per unit of font size
 class LintItem:
     name: str
     mobject: object
-    kind: str                 # "text" or "panel"
+    kind: str                 # "text", "panel", or "mark": a small drawn sign that is set like a label
     panel: str | None = None  # name of the panel this item belongs inside, if any
 
 
@@ -39,6 +39,7 @@ def lint(items, pixel_height: int = 1080) -> list[str]:
     safe = Box(-layout.SAFE_X, layout.SAFE_X, -layout.SAFE_Y, layout.SAFE_Y)
     boxes = {item.name: bbox(item.mobject) for item in items}
     texts = [item for item in items if item.kind == "text"]
+    labels = [item for item in items if item.kind in ("text", "mark")]
     panels = [item for item in items if item.kind == "panel"]
 
     for item in items:
@@ -50,10 +51,10 @@ def lint(items, pixel_height: int = 1080) -> list[str]:
             cap = size * CAP_PX_PER_SIZE * pixel_height / 1080
             problems.append(f"{text.name}: text too small (font size {size:.1f}, capitals {cap:.0f} px; "
                             f"minimum is {style.MIN_FONT})")
-    for a, b in itertools.combinations(texts, 2):
+    for a, b in itertools.combinations(labels, 2):
         if bbox(a.mobject, TEXT_PAD).overlaps(bbox(b.mobject, TEXT_PAD)):
             problems.append(f"{a.name} and {b.name}: labels overlap")
-    for text in texts:
+    for text in labels:
         for panel in panels:
             if text.panel == panel.name:
                 if not boxes[panel.name].contains(boxes[text.name]):

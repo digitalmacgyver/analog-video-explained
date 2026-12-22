@@ -86,7 +86,38 @@ def test_lint_reports_text_straying_across_a_panel_edge():
     assert any("intruder" in problem for problem in qa.lint([panel, intruder]))
 
 
+def test_lint_treats_a_drawn_mark_as_a_label_with_no_type_size():
+    from manim import Line
+    panel = qa.LintItem("box", Square(side_length=2.0), "panel", None)
+    clear = qa.LintItem("arrow", Line([1.3, 0, 0], [1.7, 0, 0]), "mark", None)
+    astride = qa.LintItem("arrow", Line([0.8, 0, 0], [1.2, 0, 0]), "mark", None)
+    word = qa.LintItem("word", style.label("time").move_to([1.5, 0, 0]), "text", None)
+    assert qa.lint([panel, clear]) == []
+    assert qa.lint([panel, astride]) == ["arrow: overlaps panel box"]
+    assert qa.lint([clear, word]) == ["arrow and word: labels overlap"]
+    assert qa.lint([qa.LintItem("arrow", Line([6.9, 0, 0], [7.1, 0, 0]), "mark", None)]) == ["arrow: outside the safe frame"]
+
+
 # --------------------------------------------------- things arrive together
+
+def test_each_history_plot_says_which_way_time_runs(stage):
+    for name in ("h_history", "v_history"):                          # the sketch writes "time" beside both
+        chart = stage.panels[name]
+        word, arrow = chart.time_note
+        assert word.original_text == "time" and word.font_size >= style.MIN_FONT - 1e-6
+        older, newer = (np.array(chart._place(0.5, age)) for age in (1.0, 0.0))
+        along = arrow.tip - arrow.tail
+        assert np.linalg.norm(along) >= 0.2                          # long enough to read as an arrow
+        assert along / np.linalg.norm(along) == pytest.approx((newer - older) / np.linalg.norm(newer - older))
+        for part in (word, arrow):                                   # beside the plot, never on the moving trace
+            box = qa.bbox(part)
+            assert not box.overlaps(chart.box)
+            reach = max(chart.box.left - box.right, box.left - chart.box.right, chart.box.bottom - box.top,
+                        box.bottom - chart.box.top)
+            assert reach <= 0.3
+        assert {f"{name}:time", f"{name}:time arrow"} <= {item.name for item in chart.lint_items()}
+    assert qa.lint(stage.lint_items()) == []
+
 
 def test_spot_gauges_and_history_heads_agree(stage):
     model = stage.model
@@ -166,6 +197,50 @@ def test_signal_trace_plots_the_model_level(stage):
     assert pts[:, 1].min() == pytest.approx(layout.IRE_AXIS(ntsc.IRE_SYNC))
     if stage.model.lines >= 9:                                      # with 5 lines this window holds only half lines
         assert pts[:, 1].max() == pytest.approx(layout.IRE_AXIS(ntsc.IRE_WHITE), abs=1e-6)
+
+
+def test_one_constant_turns_the_signal_plot_into_a_sliding_strip(monkeypatch):
+    from avlib import charts
+    monkeypatch.setattr(charts.ScopeTrace, "SLIDING", True)
+    st = Stage(MiniRaster(9))
+    right = layout.TIME_AXIS(2.0)                                    # the window is two lines wide
+    per_line = layout.TIME_AXIS(1.0) - layout.TIME_AXIS(0.0)
+    assert right == pytest.approx(layout.SLOT_B.right)
+    for tau in (0.4, 1.0, 3.3, 7.75, 12.5):
+        st.seek(tau)
+        pts = anchors(st.signal.trace)
+        assert pts[:, 0].max() == pytest.approx(right)               # the present is always at the right-hand end
+        assert xy(st.signal.dot) == pytest.approx((right, layout.IRE_AXIS(st.model.level(tau))))
+        assert pts[:, 0].min() == pytest.approx(right - min(tau, 2.0) * per_line)    # two lines of the past and no more
+        assert len(anchors(st.signal.old_trace)) == 0                # nothing is left over from an earlier sweep
+        for t in (tau - 0.25, tau - 1.5):                            # a moment of the signal moves left as time passes
+            assert st.signal.x_of(t, tau) == pytest.approx(right - (tau - t) * per_line)
+        t = tau - (right - pts[:, 0]) / per_line                     # and what is plotted is still the model's level
+        before, after = layout.IRE_AXIS(st.model.level(t - 1e-7)), layout.IRE_AXIS(st.model.level(t + 1e-7))
+        assert np.all(np.isclose(pts[:, 1], before, atol=1e-4) | np.isclose(pts[:, 1], after, atol=1e-4))
+    assert qa.lint(st.lint_items()) == []
+
+
+def test_the_signal_plot_can_say_where_a_moment_of_the_signal_is_drawn(stage):
+    stage.seek(13.6)                                                 # the default: a fixed window, here [12, 14)
+    assert not stage.signal.SLIDING
+    assert stage.signal.x_of(13.0, 13.6) == pytest.approx(layout.TIME_AXIS(1.0))
+    assert stage.signal.x_of(13.6, 13.6) == pytest.approx(xy(stage.signal.dot)[0])
+    box = stage.signal.span_box(12.9, 13.2, 13.6)                    # the gap between two lines, for a "look here" frame
+    assert (box.left, box.right) == pytest.approx((layout.TIME_AXIS(0.9), layout.TIME_AXIS(1.2)))
+    assert layout.SIGNAL_PLOT.contains(box) and box.height > 0.9 * layout.SIGNAL_PLOT.height
+
+
+def test_a_look_here_frame_follows_the_signal_on_a_sliding_strip(monkeypatch):
+    from avlib import charts
+    monkeypatch.setattr(charts.ScopeTrace, "SLIDING", True)
+    st = Stage(MiniRaster(9))
+    st.seek(13.6)
+    box = st.signal.span_box(12.9, 13.2, 13.6)
+    sync_tips = anchors(st.signal.trace)
+    sync_tips = sync_tips[np.isclose(sync_tips[:, 1], layout.IRE_AXIS(ntsc.IRE_SYNC))][:, 0]
+    assert np.any((sync_tips > box.left) & (sync_tips < box.right))  # the sync pulse that began at 13.0 is inside it
+    assert box.right < xy(st.signal.dot)[0]
 
 
 def test_table_rows_are_level_with_screen_rows(stage):

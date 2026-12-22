@@ -2,6 +2,8 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
+> **As built:** this plan was written before the build and is kept as the record of the design. Where it and the finished code disagree, the code is right, and the section "As built" at the end of this file says what changed and why.
+
 **Goal:** A staged, 3Blue1Brown-style Manim video showing a newcomer how a CRT turns an NTSC composite signal into a picture, ending in the five-panel layout of `animation_sketch.jpeg`.
 
 **Architecture:** A pure NumPy model of a scaled-down NTSC raster gives every quantity (signal level, beam position, beam on/off, phosphor glow) as a function of one clock measured in line periods. Manim panels are thin views of that model which share axis-mapping objects, so anything that should line up does so by construction. Each act is a Manim `Scene` built from the same `Stage`; a CLI renders acts and joins them.
@@ -241,3 +243,59 @@ One Scene per act following the storyboard, each writing `beats.json` (caption t
 - **Render time.** About 4 minutes at 1080p60 is roughly 14,000 frames on 4 CPU cores. Acts render separately so only a changed act is re-rendered; drafts are 480p15.
 - **Per-frame cost of redrawn panels.** Polylines are rebuilt with `set_points_as_corners`; the phosphor image is one small array. If a panel proves slow, cache its static parts.
 - **Motion cannot be judged from stills.** Pacing needs the author's eyes on the draft.
+
+---
+
+## As built (2026-12-21)
+
+Everything above was written before the build. These are the places where the finished code differs, each with its reason. The numbers that count are the ones in the code.
+
+**Model (`avlib/raster.py`, `avlib/ntsc.py`)**
+
+- The picture starts 14.5% of the way along a line (`ACTIVE_START = 0.144755`, SMPTE 170M Table 1: blanking ends 9.2 µs after the sync edge), not 14.8% as first written.
+- `latest_pass(tau)` returns each row's most recent paint span and replaces `row_last_painted`; the table needs the start, end and progress of a line, not just its end. It switches rows at the sync edge that begins a line, so a table row starts drawing with its sync pulse. `paint_spans`, `vsync_spans`, `x_knots` and `y_knots` were added for exact drawing over a window of time, and `waveform_vertices` gives the exact corners of the waveform, so nothing takes a `samples` argument.
+- `VBLANK_LINES_PER_FIELD = 20` was added (SMPTE 170M section 13.3 and Table 3) for the numbers card.
+
+**Layout and look (`avlib/layout.py`, `avlib/style.py`)**
+
+- The grid was redrawn after looking at stills. The screen is 4.40 × 3.30 with the picture inset inside the glass, the top row of panels is shorter, and a gutter holds the row numbers and the IRE figures. `layout.py` holds the numbers; the diagram above is the first draft.
+- Palette as built: signal `#FFB000`, horizontal `#7DD3FC`, vertical `#FF7B72`, field 1 `#9BE564`, field 2 `#B794F6`; panel outlines `#3A4658`. The first palette only just passed the color-blind separation test, and the pass mark was raised from 12 to 15.
+- Text is placed by its baseline (`style.put`), not by its bounding box, so neighbors sit level.
+- Headings read "Horizontal sweep" and "Vertical sweep" (plainer than "deflection"). Each history plot carries a small "time" arrow pointing from its older end to its newer one, as in the sketch. The status column is headed "Right now" and lights exactly one of its three chips.
+- The vertical history shows half a picture plus one line, not a whole picture.
+- A finished table row fades to a faint ghost (`table.GHOST = 0.18`) rather than to black, so the table never looks empty.
+- The signal plot always draws the colorburst as a band: at every width the stage uses, one cycle is under 2 px wide. The real nine cycles are drawn in the zoomed card.
+- The incoming signal is written by a moving head over a fixed two-line window. `ScopeTrace.SLIDING = True` (`avlib/charts.py`) is the one switch that turns it into a strip sliding to the left with the present at its right-hand edge. Nothing else needs changing; the plot's left-hand line then no longer sits over the table's cells.
+
+**Screen (`avlib/crt.py`)**
+
+- At speeds too fast to follow, the screen is drawn as a camera would record it, from an explicit `Stage.exposure` value (an exact integral of the glow over the shutter time). The plan's "blur by how far the clock moved since the last frame" would have made one frame depend on the one before it, which the one-clock rule forbids.
+
+**Scenes and command line (`viz/crt_illustration.py`)**
+
+- Each act is its own scene, fading in from and out to the background; the acts are joined with ffmpeg. Acts can therefore be rendered alone or side by side (`--jobs N`).
+- A still is taken and the layout check run at every story beat, by the scene itself. Results go to `DIR/beats/<name>.json` with the start and end time of every caption and card. Layout problems are also printed as a warning when a render finishes.
+- A caption stays up for `max(3 s, 1.2 s + 1 s per 17 characters)`; a hold is added when the action under it is shorter. A card covers the whole stage, caption band included, so the caption that is up gets its reading time and then leaves as the card arrives.
+- Captions were reworded while building (the storyboard table above is the first draft; the code has the final words). One name is kept for each thing: "dot" not "beam", "television" not "TV", "sweep" not "push" or "sawtooths", and "field" not "pass" once the word has been introduced. A test enforces it. On-screen text uses American spelling.
+- The hook shows the video title and a fixed scale of "lines drawn each second" from 1 to 15,734, and its slow-down is timed to end exactly on the start of a line. Act 1's plot shows the whole demonstration in one sweep. Act 4 opens with one stripe already drawn.
+- Act 6 ends with the plan's first stretch item: the other panels fade and the clock speeds back up to the real line rate until the picture holds steady. The second stretch item, a teaser showing the timing wobbling, was not built: the model has no timing error yet, and a wobble drawn by hand would break the one-clock rule.
+- Added options: `--stills-only`, `--jobs N`, `--poster TAU`. `--lines` is refused above 63 (a row would be under 7 px). `--frames` applies to the capstone only. An output folder that does not exist is created; one that cannot be written stops the run before anything is rendered. An act empties its own stills folder before it runs.
+
+**Words (`blogs/simple_cvbs_signals/`)**
+
+- `script.md` is written by `build_script.py` from the renderer's beats file, so its times cannot go stale. It refuses a caption with no narration and a line too long for its slot.
+
+### Known loose ends
+
+Small things found by the final review and left as they are. None affects the default video.
+
+- `--hz` has no upper limit. Above about 15 lines a second at 60 frames a second the dot is drawn as a blur while the captions still talk about a dot.
+- An act empties its stills folder before it runs, so a run that crashes leaves that act's stills missing until the next good run. With the default `--out` these are the article's pictures. The layout-check command in the README writes to the default folder too (it rewrites the same stills).
+- An unwritable `--media-dir` fails with a Manim traceback rather than a one-line message. With the share unmounted the message names the path but gives the reason as "File exists".
+- With 13 to 23 lines (and 37 to 45, 59 to 63) the thinned row numbers all fall on field 1's rows, so only one field color shows beside the table.
+- `build_script.py` would print a time just under a minute boundary as "0:60.0". No such time occurs now.
+- The numbers card rounds for the viewer (64 millionths of a second, 1/60 of a second); the article's reference table gives 63.6 µs and 1/59.94.
+- The interlace card draws the nine-line toy, whose rows slope steeply, under a caption saying a real screen's rows slope "a little".
+- Code: the colorburst sine is written in both `overlay.py` and `raster.py`; Act 3 builds its "look here" frame in the scene, without a layout-check entry; card and speed-scale positions are written in `overlay.py` rather than on the layout grid; `AlignedTrace` is given a fresh `row_axis` rather than the stage's own; `Settings.stills_only`, `layout.PX_PER_UNIT`, `qa.extract_stills` and the "not built yet" branch in `main` are unused; two docstrings are out of date (`layout.py` still says "Now drawing", `avlib/__init__.py` lists two modules); `frame` is reused as a loop variable in `Capstone`.
+- Tests write Manim's text cache into `./media/texts`.
+- `--help` lists `_actN` in its output names but not `_hook` or `_capstone`, and does not name the poster file. `docs/reference_index.md` says `python3` where the venv's interpreter is meant.

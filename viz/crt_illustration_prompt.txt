@@ -117,7 +117,8 @@ Readings of unfinished or ambiguous sentences in Part B:
     is drawn left to right by a moving write-head over a fixed two-line
     window (like a hospital monitor), so time reads left to right as in the
     sketch and every feature lands in the same place on every line. One
-    constant switches this to a sliding strip.
+    constant switches this to a sliding strip (as built: ScopeTrace.SLIDING
+    in viz/avlib/charts.py).
 
 Design calls approved with the plan (the author may veto any):
 

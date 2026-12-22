@@ -79,6 +79,17 @@ def test_half_lines(m):
 
 # ------------------------------------------------------------------- signal
 
+@pytest.mark.parametrize("lines", (5, 7, 9, 13, 21, 63))
+def test_every_line_of_every_kind_begins_with_a_sync_edge_where_the_dot_turns_back(lines):
+    model = MiniRaster(lines)
+    for k in range(2 * lines + 1):          # two whole pictures: full lines, both half lines, both vertical syncs
+        assert model.level(k) == ntsc.IRE_SYNC, k                    # the falling edge sits exactly on the line boundary
+        assert model.level(k - EPS) == ntsc.IRE_BLANK, k             # and it falls from blanking level
+        assert model.beam_x(k) == pytest.approx(X_OVERSCAN), k       # the dot is as far right as it ever gets
+        assert model.beam_x(k + 1e-3) < model.beam_x(k), k           # and from here it heads back
+
+
+
 def test_picture_line_levels(m):
     for s in m.row_spans():
         if s.x0 != 0.0 or s.x1 != 1.0:

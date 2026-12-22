@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import numpy as np
-from manim import Group, RoundedRectangle, ValueTracker, VGroup, VMobject
+from manim import Group, Line, Polygon, RoundedRectangle, ValueTracker, VGroup, VMobject
 
 from . import style
 from .layout import Box
@@ -67,6 +67,19 @@ def frame(box: Box, radius: float = 0.06, fill: str = style.SURFACE, edge: str =
     return rect.move_to([box.cx, box.cy, 0.0])
 
 
+def arrow(tail, tip, color: str = style.MUTED, px: float = 2.0, head: float = 0.11) -> VGroup:
+    """A straight arrow from `tail` to `tip` (scene x, y) with a filled head; the two ends are kept on it."""
+    tail, tip = np.array([*tail, 0.0], dtype=float), np.array([*tip, 0.0], dtype=float)
+    along = (tip - tail) / np.linalg.norm(tip - tail)
+    across = np.array([-along[1], along[0], 0.0])
+    neck = tip - head * along
+    mark = VGroup(Line(tail, neck, stroke_color=color, stroke_width=stroke(px)),
+                  Polygon(tip, neck + head / 2 * across, neck - head / 2 * across, fill_color=color, fill_opacity=1.0,
+                          stroke_width=0))
+    mark.tail, mark.tip = tail[:2], tip[:2]
+    return mark
+
+
 class Panel:
     """Base for the panels: fixed parts, parts redrawn each frame, and what the lint should check.
 
@@ -109,6 +122,11 @@ class Panel:
         self.static.add(text)
         self._lint.append(LintItem(f"{self.name}:{tag}", text, "text", inside))
         return text
+
+    def _add_mark(self, tag: str, shape):
+        self.static.add(shape)
+        self._lint.append(LintItem(f"{self.name}:{tag}", shape, "mark"))
+        return shape
 
     def _add_frame(self, tag: str, shape):
         self.static.add(shape)

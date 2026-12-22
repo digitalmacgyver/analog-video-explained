@@ -68,7 +68,6 @@ from manim import (FadeIn, FadeOut, Rectangle, Scene, UpdateFromAlphaFunc, confi
 from avlib import layout, ntsc, overlay, qa, style  # noqa: E402
 from avlib.charts import AlignedTrace  # noqa: E402
 from avlib.draw import frame  # noqa: E402
-from avlib.layout import Box  # noqa: E402
 from avlib.crt import exposure_for  # noqa: E402
 from avlib.raster import AS, LineLoop, MiniRaster, ParkedDot, Switched  # noqa: E402
 from avlib.stage import ALL_PANELS, Stage  # noqa: E402
@@ -232,6 +231,7 @@ class ActScene(Scene):
         self.stage: Stage | None = None
         self.beats: list[dict] = []
         self.captions: list[dict] = []
+        self.cards: list[dict] = []
         self._caption = None
         self._caption_text = None     # as written: Manim's own copy drops the spaces
         self._caption_since = 0.0
@@ -353,10 +353,19 @@ class ActScene(Scene):
     # -- cards
 
     def card_in(self, card, seconds: float = 0.6) -> None:
-        """Dim the stage and lay a card over it, showing its first layer. The clock stands still."""
+        """Lay a card over the stage, showing its first layer. The clock stands still.
+
+        The card covers the caption band as well, so the caption that is up
+        is first given its full reading time and then leaves as the card
+        arrives. Captions said while the card is up are drawn on top of it.
+        """
+        self._settle_caption()
+        leaving = [] if self._caption is None else [FadeOut(self._caption)]
+        self._caption = self._caption_text = None
         self._card = card
         card.shown = 1
-        self.play(FadeIn(card.backdrop), FadeIn(card.layers[0]), run_time=self._span(seconds) - 1e-9)
+        self.cards.append({"in": round(self.now, 4), "out": None})
+        self.play(FadeIn(card.backdrop), FadeIn(card.layers[0]), *leaving, run_time=self._span(seconds) - 1e-9)
 
     def card_more(self, seconds: float = 0.6) -> None:
         """Bring in the card's next layer."""
@@ -368,6 +377,7 @@ class ActScene(Scene):
         card, self._card = self._card, None
         self.play(FadeOut(card.backdrop), *(FadeOut(layer) for layer in card.layers[:card.shown]),
                   run_time=self._span(seconds) - 1e-9)
+        self.cards[-1]["out"] = round(self.now, 4)
 
     # -- words
 
@@ -424,7 +434,8 @@ class ActScene(Scene):
         if self.captions and self.captions[-1]["end"] is None:
             self.captions[-1]["end"] = round(self.now, 4)
         record = {"name": self.s.stem, "act": self.act, "title": self.title, "lines": self.s.lines, "hz": self.s.hz,
-                  "fps": self.fps, "seconds": round(self.now, 4), "captions": self.captions, "beats": self.beats}
+                  "fps": self.fps, "seconds": round(self.now, 4), "captions": self.captions, "cards": self.cards,
+                  "beats": self.beats}
         path = self.s.out / "beats" / f"{self.s.stem}.json"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(record, indent=1), encoding="utf-8")
@@ -566,8 +577,9 @@ class Act3(ActScene):
         self.run_to(self.BURST_FROM - 0.25)
         self.say("Now look closely at the gap between one line and the next.")
         self.run_to(self.BURST_FROM + 1.6)                   # the gap has just been drawn in the middle of the plot
-        zoom = Box(layout.TIME_AXIS(1 + overlay.BlankingCard.SPAN[0]), layout.TIME_AXIS(1 + overlay.BlankingCard.SPAN[1]),
-                   layout.SIGNAL_PLOT.bottom + 0.04, layout.SIGNAL_PLOT.top - 0.04)
+        gap = self.BURST_FROM + 1.0                           # the start of the line that follows
+        zoom = stage.signal.span_box(gap + overlay.BlankingCard.SPAN[0], gap + overlay.BlankingCard.SPAN[1],
+                                     stage.clock.get_value())
         locator = frame(zoom, radius=0.05, fill_opacity=0.0, edge=style.TEXT, px=2.0)
         self.play(FadeIn(locator), run_time=self._span(0.4) - 1e-9)
         self.hold(1.0)
@@ -778,15 +790,29 @@ def write_combined_beats(args: argparse.Namespace, out: Path, acts) -> Path:
         record = json.loads((out / "beats" / f"{output_stem(args, act)}.json").read_text(encoding="utf-8"))
         for entry in record["captions"]:
             entry["start"], entry["end"] = round(entry["start"] + start, 4), round(entry["end"] + start, 4)
+        for entry in record["cards"]:
+            entry["in"], entry["out"] = round(entry["in"] + start, 4), round(entry["out"] + start, 4)
         for entry in record["beats"]:
             entry["seconds"] = round(entry["seconds"] + start, 4)
         combined.append({"act": record["act"], "title": record["title"], "start": round(start, 4),
-                         "seconds": record["seconds"], "captions": record["captions"], "beats": record["beats"]})
+                         "seconds": record["seconds"], "captions": record["captions"], "cards": record["cards"],
+                         "beats": record["beats"]})
         start += record["seconds"]
     path = out / "beats" / f"{output_stem(args)}.json"
     path.write_text(json.dumps({"name": output_stem(args), "lines": args.lines, "hz": args.hz,
                                 "seconds": round(start, 4), "acts": combined}, indent=1), encoding="utf-8")
     return path
+
+
+def layout_problems(record: Path) -> list[str]:
+    """What the layout check found, read from a beats file (one act's or the whole video's): a line per problem."""
+    found = json.loads(Path(record).read_text(encoding="utf-8"))
+    problems = []
+    for act in found.get("acts", [found]):
+        name = act["act"] if act["act"] in ("hook", "capstone") else f"act {act['act']}"
+        for beat in act["beats"]:
+            problems += [f'{name}, "{beat["name"]}": {problem}' for problem in beat["lint"]]
+    return problems
 
 
 def write_poster(args: argparse.Namespace, out: Path) -> Path:
@@ -838,8 +864,14 @@ def main(argv=None) -> int:
             video = render_act(act, args, out)
             videos.append(video)
             print(video if video else out / "stills" / output_stem(args, act), flush=True)
+    record = out / "beats" / f"{output_stem(args)}.json"
     if args.act == "all":
         print(write_combined_beats(args, out, acts))
+    problems = layout_problems(record)
+    if problems:                            # the files are written all the same: say so, and say where to look
+        print("warning: the layout check found problems; look at these stills before using the result:\n  "
+              + "\n  ".join(problems), file=sys.stderr)
+    if args.act == "all":
         if not args.stills_only:
             try:
                 print(join(videos, out / f"{output_stem(args)}.mp4"))

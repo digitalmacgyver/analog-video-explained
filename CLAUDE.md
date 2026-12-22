@@ -79,6 +79,16 @@ Always run from the repo root with the venv's interpreter.
   fail if any beat has a lint problem or any caption is up too briefly.
 - A caption that does not fit the caption band raises. Reword it; do not
   shrink the type.
+- A card covers the whole stage, caption band included. `card_in` first gives
+  the caption that is up its reading time, then takes it out as the card
+  arrives. Captions said while a card is up are drawn on top of the card.
+- When a run finishes, any layout problems are printed as a warning naming
+  the act and the beat. The run still exits 0, so read the output.
+- `ScopeTrace.SLIDING` (`avlib/charts.py`) switches the incoming-signal plot
+  from the moving write-head to a strip that slides left. Ask a plot where a
+  moment of signal is with `x_of` or `span_box`; do not assume the fixed window.
+- `viz/crt_illustration_project_plan.md` ends with "As built" (what changed
+  from the plan, and why) and "Known loose ends".
 - User-facing text uses American spelling (color, colorburst, labeled).
 
 ## Verified environment facts (2026-12-21)

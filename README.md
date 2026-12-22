@@ -62,7 +62,7 @@ and poppler plus tesseract if you rebuild the reference index.
 ```
 viz/<name>.py                 one animation: scenes plus a command line (--help prints the file header)
 viz/<name>_prompt.txt         the request it was built from
-viz/<name>_project_plan.md    its design: storyboard, layout grid, model, checks
+viz/<name>_project_plan.md    its design: storyboard, layout grid, model, checks; ends with what changed while building
 viz/avlib/                    shared library
     ntsc.py                   real NTSC numbers, cited to the standard
     raster.py                 the signal and the beam as pure functions of one clock

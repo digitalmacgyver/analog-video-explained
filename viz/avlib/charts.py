@@ -6,7 +6,7 @@ import numpy as np
 from manim import Circle, Line
 
 from . import layout, ntsc, style
-from .draw import Panel, frame, path, set_polyline, set_rects, set_segments, stroke
+from .draw import Panel, arrow, frame, path, set_polyline, set_rects, set_segments, stroke
 from .layout import AxisMap, Box
 from .raster import AE, AS, x_of_phase
 
@@ -71,6 +71,25 @@ class StripChart(Panel):
         self.head = _dot(color)
         self.dynamic.add(self.trace, self.lit, self.head)
 
+    def add_time_note(self, x: float, y: float, anchor: str = "left") -> None:
+        """Write "time" beside the plot, with an arrow pointing from its older end to its newer one.
+
+        The word's baseline is at `y`; the note's left or right edge (`anchor`) is at `x`.
+        """
+        word = style.label("time", size=style.MIN_FONT, color=style.MUTED)
+        gap, head = 0.13, 0.11
+        if self.along == "x":                               # newest at the bottom: the arrow points down
+            width = word.width + gap + head / 2
+            left = x if anchor == "left" else x - width
+            at = left + word.width + gap
+            mark = arrow((at, y + 0.26), (at, y - 0.02), head=head)
+        else:                                               # newest at the right: the arrow points right
+            width = word.width + gap + 0.32
+            left = x if anchor == "left" else x - width
+            mark = arrow((left + word.width + gap, y + 0.075), (left + width, y + 0.075), head=head)
+        style.put(word, left, y)
+        self.time_note = (self._add_text("time", word), self._add_mark("time arrow", mark))
+
     def _place(self, value, age):
         """Scene coordinates for a sweep value seen `age` line periods ago."""
         if self.along == "x":
@@ -106,9 +125,16 @@ class ScopeTrace(Panel):
     sweeps across it and wraps, and the previous sweep stays visible, dimmed,
     ahead of the head. Each feature of a line therefore lands in the same
     place every time, and labels can stay still.
+
+    Set `SLIDING` to True for the other reading of "the signal scrolls": the
+    window then always ends at the present moment, on its right-hand edge,
+    and the trace slides to the left through it like paper through a chart
+    recorder. Time still reads left to right, but no feature stays put, so
+    the plot's left-hand line no longer sits over the table's cells.
     """
 
     name = "signal"
+    SLIDING = False           # the one switch between the moving head (False) and the sliding strip (True)
     GAP = 0.08                # blank stretch kept ahead of the head, in line periods
 
     def __init__(self, box: Box, model, time_axis: AxisMap, ire_axis: AxisMap, window: float = 2,
@@ -117,7 +143,7 @@ class ScopeTrace(Panel):
         self.box, self.model, self.time_axis, self.ire_axis = box, model, time_axis, ire_axis
         self.window, self.t_start = window, t_start
         self._add_frame("frame", frame(box))
-        for k in range(1, int(window)) if dividers else ():  # divider between the line slots
+        for k in range(1, int(window)) if dividers and not self.SLIDING else ():     # divider between the line slots
             x = time_axis(k)
             self.static.add(_rule(x, box.bottom, x, box.top, opacity=0.6))
         self.guides = {}
@@ -138,7 +164,18 @@ class ScopeTrace(Panel):
         self.dynamic.add(self.old_bursts, self.old_trace, self.bursts, self.trace, self.head, self.dot)
 
     def window_start(self, tau: float) -> float:
+        """The moment of the signal drawn at the window's left edge when the clock reads `tau`."""
+        if self.SLIDING:
+            return tau - self.window
         return self.window * float(np.floor(tau / self.window))
+
+    def x_of(self, t: float, tau: float) -> float:
+        """Where the signal of time `t` is drawn when the clock reads `tau`."""
+        return float(self.time_axis(t - self.window_start(tau)))
+
+    def span_box(self, t0: float, t1: float, tau: float, pad: float = 0.04) -> Box:
+        """The part of the plot holding the signal from `t0` to `t1` when the clock reads `tau`."""
+        return Box(self.x_of(t0, tau), self.x_of(t1, tau), self.box.bottom + pad, self.box.top - pad)
 
     def _burst_rects(self, t0: float, t1: float, origin: float) -> list:
         lo, hi = self.ire_axis(-ntsc.IRE_BURST_PEAK), self.ire_axis(ntsc.IRE_BURST_PEAK)
@@ -163,9 +200,9 @@ class ScopeTrace(Panel):
         start = self.window_start(tau)
         # This sweep, up to the head.
         self._draw(self.trace, self.bursts, max(start, self.t_start), tau, start)
-        # What is left of the previous sweep, ahead of the head.
-        self._draw(self.old_trace, self.old_bursts, max(tau + self.GAP - self.window, self.t_start), start,
-                   start - self.window)
+        # What is left of the previous sweep, ahead of the head (a sliding strip has nothing ahead of it).
+        self._draw(self.old_trace, self.old_bursts, max(tau + self.GAP - self.window, self.t_start),
+                   -np.inf if self.SLIDING else start, start - self.window)
         x = self.time_axis(tau - start)
         set_polyline(self.head, [x, x], [self.box.bottom, self.box.top])
         self.dot.move_to([x, self.ire_axis(float(self.model.level(tau))), 0])

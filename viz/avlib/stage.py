@@ -18,13 +18,17 @@ ALL_PANELS = ("crt", "h_gauge", "h_history", "v_gauge", "v_history", "signal", "
 
 HEADINGS = {
     "h_history": [("Horizontal sweep", layout.H_HISTORY.left, layout.HEADING_Y)],
-    "v_history": [("Vertical", layout.V_HISTORY.left, layout.SUBHEADING_Y + 0.34),
-                  ("sweep", layout.V_HISTORY.left, layout.SUBHEADING_Y)],
+    "v_history": [("Vertical", layout.V_HISTORY.left, layout.SUBHEADING_Y + 0.68),
+                  ("sweep", layout.V_HISTORY.left, layout.SUBHEADING_Y + 0.34)],
     "signal": [("Incoming signal", layout.SIGNAL_PLOT.left, layout.HEADING_Y)],
     "table": [("Lines", layout.LINES_CELLS.left, layout.SUBHEADING_Y)],
     "status": [("Right now", layout.STATUS.left, layout.SUBHEADING_Y)],
 }
 SIGNAL_UNIT_NOTE = "voltage, in IRE units"
+TIME_NOTES = {      # where each history plot says which way time runs: x, baseline, and which edge of the note x is
+    "h_history": (layout.H_HISTORY.right, layout.HEADING_Y, "right"),
+    "v_history": (layout.V_HISTORY.left, layout.SUBHEADING_Y, "left"),
+}
 
 
 class Stage:
@@ -88,6 +92,8 @@ class Stage:
         for name, panel in self.panels.items():
             for i, (text, x, y) in enumerate(HEADINGS.get(name, [])):
                 panel._add_text(f"heading{i}", style.put(style.label(text, size=style.SIZE_HEADING), x, y))
+            if name in TIME_NOTES:
+                panel.add_time_note(*TIME_NOTES[name])
             if name == "signal":
                 note = style.label(SIGNAL_UNIT_NOTE, size=style.MIN_FONT, color=style.MUTED)
                 panel._add_text("unit", style.put(note, layout.SIGNAL_PLOT.right, layout.HEADING_Y, anchor="right"))

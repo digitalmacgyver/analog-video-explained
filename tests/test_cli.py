@@ -197,6 +197,11 @@ def test_every_act_is_lint_clean_and_every_caption_can_be_read(lines, hz, tmp_pa
         for caption in act["captions"]:
             shown = caption["end"] - caption["start"]
             assert shown >= cli.reading_time(caption["text"]) - 0.05, (act["act"], caption["text"], shown)
+        for card in act["cards"]:                                               # a card covers the caption band as it comes in,
+            assert act["start"] <= card["in"] < card["out"] <= act["start"] + act["seconds"]
+            covered = [c["text"] for c in act["captions"] if c["start"] < card["in"] < c["end"]]
+            assert covered == [], (act["act"], covered)                         # so no caption may still be counted as showing
+    assert [len(act["cards"]) for act in record["acts"]] == [0, 0, 0, 1, 0, 1, 1]
     assert record["seconds"] == pytest.approx(start, abs=1e-3)
     assert 150 <= record["seconds"] <= 420 or hz != 1.0                         # the default cut runs three to seven minutes
     # One name for each thing: the dot (not the beam), the television (not the TV), a sweep (not a push).
@@ -207,6 +212,26 @@ def test_every_act_is_lint_clean_and_every_caption_can_be_read(lines, hz, tmp_pa
     assert not any("pass" in text.lower() for text in captions[named + 1:])     # once named, a pass is a field
     if (lines, hz) == (9, 1.0):                                                 # the narration script covers the default cut
         assert narration_script().build(record)[1] == []
+
+
+@pytest.mark.parametrize("act, jobs", [("hook", 1), ("all", 1), ("all", 2)])
+def test_layout_problems_are_reported_when_a_render_finishes(act, jobs, tmp_path, capsys, monkeypatch):
+    argv = ["--act", act, "--stills-only", "--quality", "draft", "--lines", "5", "--hz", "5", "--jobs", str(jobs),
+            "--out", str(tmp_path), "--media-dir", str(tmp_path / "media")]
+    status, _, err = run(argv, capsys)
+    assert status == 0 and err == ""                                            # nothing to report: nothing is said
+    record = tmp_path / "beats" / f"{cli.output_stem(cli.parse_args(argv))}.json"
+    found = json.loads(record.read_text())
+    beat = (found["acts"][0] if act == "all" else found)["beats"][1]
+    beat["lint"] = ["title: text is smaller than the smallest allowed size"]    # as if the layout check had found this
+    record.write_text(json.dumps(found))
+    assert cli.layout_problems(record) == [f"hook, \"{beat['name']}\": {beat['lint'][0]}"]
+    monkeypatch.setattr(cli.ActScene, "lint", lambda self: ["title: text is smaller than the smallest allowed size"])
+    status, _, err = run(argv, capsys)
+    if jobs == 1:                                                               # (side-by-side jobs are fresh processes)
+        assert status == 0                                                      # the files are still written,
+        assert "warning: the layout check found problems" in err                # but it is said out loud,
+        assert f"hook, \"{beat['name']}\": title: text is smaller" in err       # naming the act and the still to look at
 
 
 def test_join_makes_one_video_as_long_as_its_parts(tmp_path, capsys):

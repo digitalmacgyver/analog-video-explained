@@ -100,7 +100,9 @@ carries picture.
 
 Plot the dot's sideways position over time and you get a **sawtooth**: a slow,
 steady ramp to the right, then a quick snap back. Engineers call this steering
-*deflection*; the animation calls it the *horizontal sweep*.
+*deflection*; the animation calls it the *horizontal sweep*. The plot grows from
+the bottom: the newest position is nearest the screen and older ones drift
+upward, which is why its small arrow labeled *time* points down.
 
 ## Stacking lines
 
