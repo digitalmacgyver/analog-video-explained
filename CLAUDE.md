@@ -13,8 +13,8 @@ done); 2, why videotape wobbles (`viz/helical_scan.py`, done); 3, the time base
 corrector (`viz/time_base_corrector.py`, done). Appendices A to F go further
 (kinds of corrector, color, comb filters, S-Video, broadcasting, color-under);
 the author's request for them is `viz/series_prompt_2026-12-22.txt`. A
-(`viz/tbc_kinds.py`), B (`viz/ntsc_color.py`), D (`viz/s_video.py`) and E
-(`viz/rf_broadcast.py`) are done. The README's
+(`viz/tbc_kinds.py`), B (`viz/ntsc_color.py`), D (`viz/s_video.py`), E
+(`viz/rf_broadcast.py`) and F (`viz/color_under.py`) are done. The README's
 index and roadmap say where each stands.
 
 **The audience rule governs everything.** Viewers have no signal theory, no
@@ -87,6 +87,8 @@ Always run from the repo root with the venv's interpreter.
 ./venv/bin/python viz/s_video.py --jobs 2           # final 1080p60 to the share, about 16 minutes
 ./venv/bin/python viz/rf_broadcast.py --help        # appendix E: the same options, plus --cycles --swing
 ./venv/bin/python viz/rf_broadcast.py --jobs 2      # final 1080p60 to the share, about 10 minutes
+./venv/bin/python viz/color_under.py --help         # appendix F: the same options, plus --cycles --swing --weak
+./venv/bin/python viz/color_under.py --jobs 2       # final 1080p60 to the share, about 11 minutes
 ./venv/bin/python blogs/helical_scan_timing/build_script.py   # rebuild a chapter's script.md after any render that changes timing
 ./venv/bin/python tools/qa/stalls.py VIDEO.mp4 BEATS.json   # list every stretch of a finished 60 fps video in which nothing moves
 ./venv/bin/python tools/qa/flashes.py VIDEO.mp4 [...]       # list every stretch that flashes more than three times a second (must be none)
@@ -194,6 +196,21 @@ Always run from the repo root with the venv's interpreter.
   `Station`, `Air`, `Tuner`; `Band` and `Morph` for a band that is moved or
   reshaped), the panels `avlib/rf_panels.py` (`WaveTrace`, `BandMap`) on the
   grid in `avlib/rf_layout.py`.
+- Appendix F's machine is `avlib/color_under.py`: `Recorder(scan, slow, fast,
+  weak)` (one `Tape` with a weak patch; the signal recorded on it as it is,
+  `Direct`, and as a `SpeedCarrier` whose `read` and `counted` give it back;
+  `Painted` televisions), plus the bands of signal and tape (`signal_bands`,
+  `tape_bands`, `color_slide`). Its acts start from `TapeAct` in
+  `viz/color_under.py` (on `rf_scene.ActScene`); panels in
+  `avlib/color_under_panels.py` on the grid in `avlib/color_under_layout.py`.
+- A plot that shows more than one line at a time needs a still in which no
+  line in view has vertical sync: `TapeAct.sweep` asks for that. It can make
+  an act wait, so choose `opens_on` to suit.
+- A change that starts far off a map cannot be seen until it reaches the
+  map's edge: bring it to the edge quickly and make the change proper from
+  there (`Act2` in `viz/color_under.py`).
+- On two-column PDF pages the index's page text interleaves the columns, so
+  a quotation cannot be found by plain search: read the page.
 - Never give a `Change` the stage's own `dynamic` group; give it the panel's.
   Panels that share a place on the grid swap in turn (`swap`), the first gone
   before the second arrives.

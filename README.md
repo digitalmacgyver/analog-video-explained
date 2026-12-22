@@ -16,6 +16,7 @@ are made with [Manim Community Edition](https://www.manim.community/).
 | B | Color on one wire: color rides on the black-and-white signal as a small fast ripple (its size is how strong, its timing is which color), and why a television has trouble pulling the two apart again | `ntsc_color/ntsc_color.mp4` | [article](blogs/ntsc_color/article.md) | [script](blogs/ntsc_color/script.md) | [`viz/ntsc_color.py`](viz/ntsc_color.py) | [plan](viz/ntsc_color_project_plan.md) |
 | D | S-Video: brightness and color start as two signals and are added only to fit on one wire; a cable with a wire for each leaves the television nothing to guess, so no false color and no dots; the four-pin plug; and what two wires cannot undo | `s_video/s_video.mp4` | [article](blogs/s_video/article.md) | [script](blogs/s_video/script.md) | [`viz/s_video.py`](viz/s_video.py) | [plan](viz/s_video_project_plan.md) |
 | E | Sending the picture through the air: the picture signal sets the strength of a much faster wave, every station has a slot of the dial, what is inside one slot, and how a tuner picks one | `rf_broadcast/rf_broadcast.mp4` | [article](blogs/rf_broadcast/article.md) | [script](blogs/rf_broadcast/script.md) | [`viz/rf_broadcast.py`](viz/rf_broadcast.py) | [plan](viz/rf_broadcast_project_plan.md) |
+| F | Fitting a color picture onto tape: why a recorder writes brightness as the speed of a wave and not its strength, why a home tape is a narrow road, and how the color is slid down to the empty slow end of it ("color under") | `color_under/color_under.mp4` | [article](blogs/color_under/article.md) | [script](blogs/color_under/script.md) | [`viz/color_under.py`](viz/color_under.py) | [plan](viz/color_under_project_plan.md) |
 
 Rendered media is not kept in git. It lives under
 `/wintmp/analog_video/blog/<topic>/` (videos, a still per story beat, and a
@@ -30,6 +31,7 @@ ln -s /wintmp/analog_video/blog/tbc_kinds blogs/tbc_kinds/media
 ln -s /wintmp/analog_video/blog/ntsc_color blogs/ntsc_color/media
 ln -s /wintmp/analog_video/blog/s_video blogs/s_video/media
 ln -s /wintmp/analog_video/blog/rf_broadcast blogs/rf_broadcast/media
+ln -s /wintmp/analog_video/blog/color_under blogs/color_under/media
 ```
 
 ## Roadmap
@@ -61,7 +63,7 @@ each is finished:
 | C | Comb filters: separating color from brightness with one line, with neighboring lines (2D), with neighboring frames (3D), and adaptively | being built, on B |
 | D | S-Video: keeping brightness and color on separate wires | done |
 | E | Broadcasting the signal: carriers, channels and what is inside one | done |
-| F | Color-under: how a home video recorder shifts the color down to fit on tape | being built, on E |
+| F | Color-under: how a home video recorder shifts the color down to fit on tape | done |
 
 A note on names. "Line", "2D", "3D" and "adaptive" are terms for comb
 filters, the circuits that separate color from brightness (appendix C). Time
