@@ -238,6 +238,21 @@ def test_a_television_paints_what_it_is_given_on_its_own_scan():
     assert read.burst_spans(0.0, 2.0) == []
 
 
+def test_a_recorder_is_one_tape_with_the_signal_on_it_both_ways():
+    machine = cu.Recorder(LINE, SLOW, FAST, weak=0.25, worn=True)
+    assert machine.scan is LINE and machine.direct.tape is machine.tape and machine.carrier.tape is machine.tape
+    assert machine.reading.carrier is machine.carrier
+    assert machine.tv_direct.source is machine.direct and machine.tv_read.source is machine.reading
+    assert (machine.tape.start, machine.tape.end, machine.tape.weak) == (*cu.PATCH, 0.25)
+    assert ntsc.ACTIVE_START < cu.PATCH[0] < cu.PATCH[1] < ntsc.ACTIVE_END     # the patch lies inside the picture part of a line
+    inside = sum(cu.PATCH) / 2
+    assert float(machine.carrier.strength(inside)) == 0.25                    # the one patch weakens both recordings...
+    assert float(machine.direct.level(inside)) == pytest.approx(-40 + 0.25 * (float(LINE.level(inside)) + 40))
+    assert float(machine.tv_read.level(inside)) == pytest.approx(float(LINE.level(inside)))     # ...and spoils only one
+    fresh = cu.Recorder(LINE, SLOW, FAST, weak=0.5, following=False)
+    assert float(fresh.tape.strength(inside)) == 1.0 and float(fresh.carrier.depth(5.0)) == 0.0
+
+
 # -------------------------------------------------------------------- the maps
 
 def test_the_color_sits_where_the_standard_puts_it_and_is_moved_to_forty_times_the_line_rate():

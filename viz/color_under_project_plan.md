@@ -132,9 +132,9 @@ blogs/color_under/                 article.md, build_script.py, script.md, media
 
 **Files:** Create `viz/avlib/color_under_layout.py`, `viz/avlib/color_under_panels.py`. Test: `tests/test_color_under_panels.py`.
 
-- [ ] Tests first, red: boxes in the safe frame and clear of each other within each stage; the three plots of the carrier stage hold the one time axis and the weak patch is shaded at the same x in each; the carrier's waves are closest together under white and furthest apart under the sync pulse, and half as tall (no closer, no further) in the weak patch; the two maps hold the one megahertz axis; the color's tick is under 3.58 MHz in one and 0.63 MHz in the other; the color band is drawn where the slide says; the carrier's mark stays between 3.4 and 4.4 MHz; labels stay put; the box's wires join its sides; no new colors; every stage lint-clean while it runs and with its later parts hidden; and, as `tests/test_flash_safety.py` does for the other videos, the carrier stage and the sliding color band driven as the acts drive them and put through the flash check.
-- [ ] Implement. Run green.
-- [ ] Render one still of each stage, look at them at full and half size, fix what is wrong. Commit.
+- [x] Tests first: boxes in the safe frame and clear of each other within each stage; the three plots of the carrier stage hold the one time axis and the weak patch is shaded at the same x in each; the carrier's waves are closest together under white and furthest apart under the sync pulse, and half as tall (no closer, no further) in the weak patch; the two maps hold the one megahertz axis; the color's tick is under 3.58 MHz in one and 0.63 MHz in the other; the color band is drawn where the slide says; the carrier's mark stays between 3.4 and 4.4 MHz; labels stay put; the box's wires join its sides; no new colors; every stage lint-clean while it runs and with its later parts hidden; and, as `tests/test_flash_safety.py` does for the other videos, the carrier stage and the sliding color band driven as the acts drive them and put through the flash check.
+- [x] Implement. Run green (31 panel tests, 4 of them flash checks; 31 model tests).
+- [x] Render one still of each stage (carrier stage, map stage recording and playing back, hook) and look at them; the hook's map was half empty and was given the signal map's proportions. Commit.
 
 ### Task 3: The acts and the command line
 

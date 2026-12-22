@@ -426,6 +426,27 @@ class Painted:
         return self.scan.phosphor(tau, width, t_start=t_start, exposure=exposure, painted=self.luma)
 
 
+PATCH = (0.50, 0.72)          # where in each line the toy's weak patch of tape lies: inside the picture part
+
+
+class Recorder:
+    """One tape and one picture signal recorded on it both ways, for comparing them side by side.
+
+    `direct` is the signal recorded as it is and `carrier` the carrier whose
+    speed follows it; `reading` is what playback reads from that carrier's
+    speed. `tv_direct` and `tv_read` are televisions painting the two. The
+    one `tape` plays both back, weak patch and all.
+    """
+
+    def __init__(self, scan, slow: float, fast: float, weak: float, patch=PATCH, worn: bool = False, following: bool = True):
+        self.scan = scan
+        self.tape = Tape(*patch, weak=weak, worn=worn)
+        self.direct = Direct(scan, self.tape)
+        self.carrier = SpeedCarrier(scan, slow, fast, tape=self.tape, following=following)
+        self.reading = Reading(self.carrier)
+        self.tv_direct, self.tv_read = Painted(scan, self.direct), Painted(scan, self.reading)
+
+
 # -------------------------------------------------------------------- the maps
 # Places along the slow-to-fast axis, in megahertz.
 
