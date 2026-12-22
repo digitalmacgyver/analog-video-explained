@@ -1,0 +1,82 @@
+# Analog video explainers: project guide for agents
+
+## What this is
+
+A series of 3Blue1Brown-style Manim animations, with blog articles and narration
+scripts, that take a complete newcomer from "what is a video signal" to "what a
+time-base corrector (TBC) does to a messy videotape signal". The full brief is
+`INITIAL_VIZ_PROMPT.txt`; the layout sketch for episode 1 is
+`animation_sketch.jpeg`.
+
+**The audience rule governs everything.** Viewers have no signal theory, no
+electronics, no communications background. Explain big ideas visually, at the
+level of a PBS programme on how a dam makes electricity. Never add detail an
+engineer would want but a newcomer does not need.
+
+## Where things live
+
+| What | Where |
+|---|---|
+| Code, plans, articles, this file | this repo |
+| Rendered videos, stills, QA sheets | `/wintmp/analog_video/blog/<topic>/` |
+| Reference PDFs (read-only originals) | `/wintmp/analog_video/docs/` |
+| Reference index (open `INDEX.md` first) | `/wintmp/analog_video/docs/_index/` |
+| Manim working cache | `./media/` (gitignored, safe to delete) |
+
+Repo layout:
+
+```
+viz/<name>.py                  one animation: Scene classes + CLI (--help = header)
+viz/<name>_prompt.txt          the recorded prompt for it
+viz/<name>_project_plan.md     its design and build plan
+viz/avlib/                     shared library: signal model, style, panels, QA
+tests/                         pytest: model invariants, alignment, layout lint
+tools/docs_index/              scripts and agent brief that build the reference index
+blogs/<topic>/article.md       blog post;  script.md = narration script
+docs/reference_index.md        how the reference index is organised and rebuilt
+```
+
+## Rules
+
+1. **Clean room.** Do not open `../claude`, `../codex`, `../fable` or
+   `/wintmp/analog_video/blog_old`. This attempt is independent of them.
+2. **Numbers come from the reference index**, cited to document and page. Start
+   at `_index/INDEX.md` and `_index/facts/ntsc_facts.md`. Do not re-read a PDF
+   for something the index already answers; if the index lacks it, add it.
+3. **One clock.** Every animated panel is a pure function of one model clock.
+   Panels that share an axis share one mapping object. Nothing is positioned by eye.
+4. **Legibility.** Noto Sans only. No text with a cap height under 24 px at
+   1080p (Manim `font_size` 18 or more). Labels never ride on moving marks.
+5. **A render is not done until it has been looked at.** Run the layout lint,
+   pull stills, read them at full and half size. Tests passing is not enough.
+6. Commit at milestones. Never push; there is no remote.
+
+## Commands
+
+Always run from the repo root with the venv's interpreter.
+
+```bash
+./venv/bin/python -m pytest -q                      # model + layout tests
+./venv/bin/python viz/crt_illustration.py --help    # usage for episode 1
+./venv/bin/python tools/docs_index/extract_pages.py # (re)extract reference pages
+./venv/bin/python tools/docs_index/build_index.py   # regenerate INDEX.md from agent output
+```
+
+## Verified environment facts (2026-12-21)
+
+- Ubuntu 24.04 VM, 4 cores, no GPU. Python 3.12.3. Manim Community 0.22.1 with
+  the Cairo renderer. ffmpeg 6.1.1 and a LaTeX install are present. Poppler,
+  mutool, tesseract and ImageMagick are present.
+- Noto Sans renders with correct spacing through Manim `Text`. At 1080p a
+  `font_size` of 24 gives a cap height of about 32 px (1.34 px per unit).
+- The root disk is nearly full (under 7 GB free). Keep `media/` small; put
+  finished output on `/wintmp`, which has plenty of room.
+- `/wintmp` is a VMware shared folder (vmhgfs-fuse). File locking is
+  unreliable there, so no SQLite; use flat files.
+- Running several `tesseract` processes without `OMP_THREAD_LIMIT=1` is
+  drastically slower. `extract_pages.py` sets it.
+- The shell's working directory persists between commands and can drift onto
+  the share after a `cd`. Begin commands with `cd` to the repo root, or use
+  absolute paths.
+- Two Manim renders in the same working directory can collide on the shared
+  `media/` cache. Give parallel renders separate `--media-dir`s.

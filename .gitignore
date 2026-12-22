@@ -1,0 +1,19 @@
+# Python virtual environment and caches
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Manim working cache (finished media lives under /wintmp/analog_video/blog)
+media/
+
+# Symlinks from blog posts to their rendered media on the share
+blogs/*/media
+
+# Emacs temp, backup and lock files
+*~
+\#*\#
+.\#*
+
+# Local Claude Code settings (machine-specific permissions)
+.claude/settings.local.json

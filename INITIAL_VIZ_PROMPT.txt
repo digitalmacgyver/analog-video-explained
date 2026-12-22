@@ -1,0 +1,106 @@
+We wish to create engaging video visualization in the style of the 3blue1brown youtub channel showingthe basics of NTSC SD video signals. Ultimately our goal is to provide the basic foundation necessary to explicate and explain what a TBC is and how it operates in terms of handling messy analog tape signals.
+
+This project is complex and difficult. Before beginning do a quick scan of requirements here and suggest to me any model, effort, or agent configuration or tools I should set up in this environment to maximize your chance of successfully completing this.
+
+
+In addition to your existing knowledge base, and your ability to search the web for details and context, I've provided some primer material on this in /wintmp/analog_video/docs/ - because there is lots of data there, and many large files which much be parsed with image processing etc, please:
+* Consider if creating subagents to parse files is a better approach
+* Build yourself a durable index in that directory of what crucial information is in what location in the reference documents - so as to not have to continually reparse / rescan large (e..g hundred page PDFs) looking for one reference timing chart.
+* If desirable, extract key reference information, charts, diagrams into their own files or a sqlite database or nested directory tree or whatever would be a useful way for you to quickly reference them stored under that directory.
+
+Produce output vizulaizations/reports under /wintmp/analog_video/blog - but place code/readmes/docs/project plans/agent MD files, etc under this directory tree which is our product root.
+
+begin a git repot in this directory tree for the project. If Python is used in implementation set up a virtual environment under ./venv/ and gitignore it, track necessary repo assets with a pip freeze in requirements.txt. Also git ignore emacs temp files.
+
+Create a license file using a maximally permissive well known OSS license such as MIT's.
+
+
+As a key rule - we are trying to explain the concepts below to someone who is interested, but has no knowledge of these systems. They must be presented in a visually intuitive way such that someone with no signal theory, no communicatins theory, no electronics experience can understand; just as someone with no civil engineering or material science experience could understand an appropriate explainer video showing how a keystone arch works or how a windmill works. We are trying to get across big concepts - not convey enough informatino to make implementaiton possible to a competent engineer. THink of this in the vein of a PBS program showing children how hoover dam generates electricity or maybe like the BBC connections series.
+
+We will cover only a small portion of all the possible material, including:
+* Basics of the CVBS signal (primarily intuition on Luma, hand wave or briefly mention chroma but don't get into details, e.g. "and color informatino is cleverly encoded as a high frequency signal whose hue informatino derives from phase difference with the colorburst in the blanking interval" is more than enough detail)
+* How a CRT renders the CVBS signal into a picture
+* How a helical scan tape system reads picture data from a tape (but see note 1 below)
+* How errors in timing are endemic to helical scan systems
+* How a TBC can correct these signals to produce a standards compliant signal (but see note 2 below)
+
+Note 1: We will skip over or handwave at all the details of frequency modulation, FM subcarier downshifting, etc. It's enough to say "... after the stored FM data is read, it is converted to CVBS for playback". E.g. we're interested in how the heads read helical scans, maybe timing track information, track widths, how minor geometry and speed errors, tape stretch, etc. will cause playback issues according to strict NTSC signal timing).
+
+Note 2: Here the TBC will be a magic black box that takes in an irregular timed signal, or a corrupteed signal (e.g. missing a line entirely, or a blank/burst area that is missing, or signal dropouts midline, etc) and repairs them. We're interested in how it buffers and then emits regularly timed outputs. Later we may go into detail about how the strategies employed, etc. But we're at the schematic level here like "an internal combustion engine consumes fuel, which is explosively ignited in metal cylinders, whose motive force is transfered from cylinder pistons to a driveshaft via a transmission" level of detail - e.g. not talking in the car case about timing, spark plugs, lubrication, fuel oxegyn mixture, exhaust handling, etc., etc._
+
+
+I'd propose as our first task will be to produce an overview animation of how a CRT draws a NTSC SD CVBS signal.
+
+However consider if we'd be better served with an explainer video on the NTSC signal itself. Howevver I feel the description of HBI/VBI etc is sort of hard to grasp without showing how those things translate to what an electron beam is doing on a CRT - and when showin in context makes more sense of "oh, there needs to be a way to signal the beam to reverse course" and "oh, so increased iRE voltage causes increased luma by increasing the electron beam strength"
+
+  There is a sketch of what this could look like in animation_sketch.jpg
+
+Consider if this is a good way to organize the informatino, or if it is too much at once and we'd be better served building up to that over a few stages and then having that be the capstone.
+
+  The key elements are:
+
+  1. We will have a much simplified and slowed down animation of how NTSC video is drawn on a CRT, illustating the key
+  concepts of:
+
+  2 fields of interlaced lines per frame which are drawn alternatively from top to bottom, top to bottom.
+  1/2 lines at the beginning and end of fields during the vertical blanking interval
+  The typical appearance of the sync tip, colorburst, and signal area on the CVBS waveform per horizontal line.
+
+  To make this understandable our script will have a few parameters:
+
+  a. The number of lines we will draw in our illustration - while the real SD NTSC signal has 525 lines some of the
+  stuff in the VBI that isn't drawn well skip for ease of illustration, and so people can see the lines in large
+  chunky blocks we will scale this way, way down to say 9 lines total.  The number of lines must be odd to properly
+  show the 1/2 line behavior between fields.
+
+  b. The horizontal refresh rate, expressed in hz. While the real NTSC line rate is fast we will slow it down
+  tremendosly so people can watch the waveform come in and the virtual CRT beam light up areas on the screen. The
+  default horizontal refresh rate will be 1 hz.  The argument takes fractional values so someone can say 0.25 for
+  example and then each line would take 4 seconds to draw.
+
+  The major elements of our illustration are:
+
+  A 4:3 rectangular area that stands in for the TV screen. As our signal is drawn in we will see a bright spot move
+  from left to right for each line, skipping even or odd lines depending on the field, and then tracing back up to the
+  top again during the VBI once 1/2 the lines of a frame (e.g. all the lines of a field) are drawn.
+
+  On top of this CRT area, running the horizontal width, is a narrow rectangular box which shows the current
+  horizontal deflection of the beam. It's position matches the x coordinate of the bright spot on the CRT. It moves
+  from left to right completing its trace at the horizontal refresh rate, and then quickly snapping back to the left
+  when the new HBI arrives.  Scolling away up to the top of the screen is a sawtooth wave represengint the past
+
+  On the left hand side of the CRT area, running the vertical height of the CRT is an analagous box for the vertical
+  deflection. It moves up and down only in the Y direction and shows the Y position of the beam. It moves considerably
+  All these elements are on the left portion of a 16:9 video.
+ 
+  On the right of the 16:9 video we show a representation of the CVBS voltage coming in that generates our video. It
+  has a sync tip, a color burst, front and back porch, and the signal itsef will just be the ramp signal, going from
+  0% to 100% brightness as the line moves from left to right.  This gives the appearance of the waveform shown in the
+  example sketch towards the top right quadrant of the image, where around 2 lines of data are shown.
+ 
+  This signal is shown scrolling from left to right in this region.
+ 
+  Then, to the right of the CRT we have a tabular area showing "lines" in each line we draw in a sparkline
+  representation of the waveform as the waveform arrives - e.g. when the 3rd line of the CRT is drawn the action in
+  line 3 of the table mimics that of the incoming waveform - which is the data for line 3.  The brightness of these
+  elements fade over time mimicing how real CRT phosphors fade between being drawn by the CRT so they have faded to
+  black by the time the next time they are drawn.
+ 
+  Be sure to draw fields in the correct order for NTSC, and also show a representative waveform of the VBI when it
+  comes in and the vertical deflection resets from the bottom to the top.
+ 
+  First think about this prompt, record it in viz/crt_illustration_prompt.txt, then build a project plan for how you
+  will analyze it, gather additional resources needed to understand any elements of the viualization that are not yet
+  clear, build a script which will generate the vizualiaztion image using the manim library, choose appropriate
+  background colors, foreground colors, improve the visualization for learning, etc.
+ 
+  Record that in viz/crt_illustration_project_plan.md
+ 
+  Then implement this in viz/crt_illustration.py - include script usage information in the comment at the top and make
+  it print that information out when --help is specified on the command line.
+ 
+  Finally create a blog post explaining the visualization, and a script for the video describing it as it runs and
+  plkace those in blogs/simple_cvbs_signals/ with good filenames like article.md and script.md
+ 
+  Update an overall project README.md in the root directory with information about the vizualization and blog content
+  as an overall project index.

@@ -1,0 +1,137 @@
+================================================================================
+CRT ILLUSTRATION - RECORDED PROMPT
+================================================================================
+Recorded 2026-12-21 from INITIAL_VIZ_PROMPT.txt (project root), which remains
+the full source. Part A is the series-wide audience rule. Part B is the task
+prompt for this visualization. Both are verbatim, typos included. Part C lists
+the clarifications and decisions made with the author before work began.
+
+--------------------------------------------------------------------------------
+PART A - AUDIENCE RULE (verbatim)
+--------------------------------------------------------------------------------
+As a key rule - we are trying to explain the concepts below to someone who is interested, but has no knowledge of these systems. They must be presented in a visually intuitive way such that someone with no signal theory, no communicatins theory, no electronics experience can understand; just as someone with no civil engineering or material science experience could understand an appropriate explainer video showing how a keystone arch works or how a windmill works. We are trying to get across big concepts - not convey enough informatino to make implementaiton possible to a competent engineer. THink of this in the vein of a PBS program showing children how hoover dam generates electricity or maybe like the BBC connections series.
+
+--------------------------------------------------------------------------------
+PART B - TASK PROMPT (verbatim)
+--------------------------------------------------------------------------------
+I'd propose as our first task will be to produce an overview animation of how a CRT draws a NTSC SD CVBS signal.
+
+However consider if we'd be better served with an explainer video on the NTSC signal itself. Howevver I feel the description of HBI/VBI etc is sort of hard to grasp without showing how those things translate to what an electron beam is doing on a CRT - and when showin in context makes more sense of "oh, there needs to be a way to signal the beam to reverse course" and "oh, so increased iRE voltage causes increased luma by increasing the electron beam strength"
+
+  There is a sketch of what this could look like in animation_sketch.jpg
+
+Consider if this is a good way to organize the informatino, or if it is too much at once and we'd be better served building up to that over a few stages and then having that be the capstone.
+
+  The key elements are:
+
+  1. We will have a much simplified and slowed down animation of how NTSC video is drawn on a CRT, illustating the key
+  concepts of:
+
+  2 fields of interlaced lines per frame which are drawn alternatively from top to bottom, top to bottom.
+  1/2 lines at the beginning and end of fields during the vertical blanking interval
+  The typical appearance of the sync tip, colorburst, and signal area on the CVBS waveform per horizontal line.
+
+  To make this understandable our script will have a few parameters:
+
+  a. The number of lines we will draw in our illustration - while the real SD NTSC signal has 525 lines some of the
+  stuff in the VBI that isn't drawn well skip for ease of illustration, and so people can see the lines in large
+  chunky blocks we will scale this way, way down to say 9 lines total.  The number of lines must be odd to properly
+  show the 1/2 line behavior between fields.
+
+  b. The horizontal refresh rate, expressed in hz. While the real NTSC line rate is fast we will slow it down
+  tremendosly so people can watch the waveform come in and the virtual CRT beam light up areas on the screen. The
+  default horizontal refresh rate will be 1 hz.  The argument takes fractional values so someone can say 0.25 for
+  example and then each line would take 4 seconds to draw.
+
+  The major elements of our illustration are:
+
+  A 4:3 rectangular area that stands in for the TV screen. As our signal is drawn in we will see a bright spot move
+  from left to right for each line, skipping even or odd lines depending on the field, and then tracing back up to the
+  top again during the VBI once 1/2 the lines of a frame (e.g. all the lines of a field) are drawn.
+
+  On top of this CRT area, running the horizontal width, is a narrow rectangular box which shows the current
+  horizontal deflection of the beam. It's position matches the x coordinate of the bright spot on the CRT. It moves
+  from left to right completing its trace at the horizontal refresh rate, and then quickly snapping back to the left
+  when the new HBI arrives.  Scolling away up to the top of the screen is a sawtooth wave represengint the past
+
+  On the left hand side of the CRT area, running the vertical height of the CRT is an analagous box for the vertical
+  deflection. It moves up and down only in the Y direction and shows the Y position of the beam. It moves considerably
+  All these elements are on the left portion of a 16:9 video.
+ 
+  On the right of the 16:9 video we show a representation of the CVBS voltage coming in that generates our video. It
+  has a sync tip, a color burst, front and back porch, and the signal itsef will just be the ramp signal, going from
+  0% to 100% brightness as the line moves from left to right.  This gives the appearance of the waveform shown in the
+  example sketch towards the top right quadrant of the image, where around 2 lines of data are shown.
+ 
+  This signal is shown scrolling from left to right in this region.
+ 
+  Then, to the right of the CRT we have a tabular area showing "lines" in each line we draw in a sparkline
+  representation of the waveform as the waveform arrives - e.g. when the 3rd line of the CRT is drawn the action in
+  line 3 of the table mimics that of the incoming waveform - which is the data for line 3.  The brightness of these
+  elements fade over time mimicing how real CRT phosphors fade between being drawn by the CRT so they have faded to
+  black by the time the next time they are drawn.
+ 
+  Be sure to draw fields in the correct order for NTSC, and also show a representative waveform of the VBI when it
+  comes in and the vertical deflection resets from the bottom to the top.
+ 
+  First think about this prompt, record it in viz/crt_illustration_prompt.txt, then build a project plan for how you
+  will analyze it, gather additional resources needed to understand any elements of the viualization that are not yet
+  clear, build a script which will generate the vizualiaztion image using the manim library, choose appropriate
+  background colors, foreground colors, improve the visualization for learning, etc.
+ 
+  Record that in viz/crt_illustration_project_plan.md
+ 
+  Then implement this in viz/crt_illustration.py - include script usage information in the comment at the top and make
+  it print that information out when --help is specified on the command line.
+ 
+  Finally create a blog post explaining the visualization, and a script for the video describing it as it runs and
+  plkace those in blogs/simple_cvbs_signals/ with good filenames like article.md and script.md
+ 
+  Update an overall project README.md in the root directory with information about the vizualization and blog content
+  as an overall project index.
+
+--------------------------------------------------------------------------------
+PART C - CLARIFICATIONS AND DECISIONS (2026-12-21)
+--------------------------------------------------------------------------------
+Answers given by the author:
+
+ 1. Clean room. Earlier attempts at this project exist elsewhere; this one is
+    independent and does not consult them.
+ 2. What earlier attempts got wrong, in the author's words: "The digrams were
+    schematically OK, but they suffered in many areas, for instance text would
+    be unreadable, things would overlap oddly, peaks and lows would arrive at
+    different places." Look, polish and signal accuracy are the bar.
+ 3. Structure: a staged build-up ending in the capstone. One video in short
+    acts, each adding one idea, finishing with the full five-panel layout of
+    the sketch. CRT first, not signal first.
+
+Readings of unfinished or ambiguous sentences in Part B:
+
+ 4. "Scolling away up to the top of the screen is a sawtooth wave represengint
+    the past" is read as: a history of the beam's past horizontal positions,
+    drawn above the horizontal-deflection box and scrolling upward.
+ 5. "It moves considerably" is read as: the vertical deflection moves
+    considerably more slowly than the horizontal one.
+ 6. The sketch file is animation_sketch.jpeg (the prompt says .jpg).
+ 7. "This signal is shown scrolling from left to right": the incoming signal
+    is drawn left to right by a moving write-head over a fixed two-line
+    window (like a hospital monitor), so time reads left to right as in the
+    sketch and every feature lands in the same place on every line. One
+    constant switches this to a sliding strip.
+
+Design calls approved with the plan (the author may veto any):
+
+ 8. Vertical motion is stepped so rows are flat and chunky. A real set pulls
+    the beam down smoothly; one short aside shows that honestly.
+ 9. Rows are numbered top to bottom as in the sketch. Real NTSC geometry then
+    means the first field paints rows 2, 4, 6 and half of 8, and the second
+    field paints half of row 1, then 3, 5, 7.
+10. Vertical blanking is shrunk to one line per field carrying one long
+    serrated pulse. The real nine-line block is described in the article.
+11. Colorburst is drawn as the real nine cycles when zoomed in and as a
+    +/-20 IRE band when zoomed out.
+12. Real SMPTE 170M proportions are used inside each line.
+13. No text smaller than 24 px at 1080p; labels never ride on moving marks.
+14. Stretch goals, only if everything else is clean: a finale that speeds up
+    until the picture holds steady, and a short "what if the timing wobbles?"
+    teaser for the tape episode.
