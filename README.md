@@ -14,6 +14,7 @@ are made with [Manim Community Edition](https://www.manim.community/).
 | 3 | The time base corrector: make every line wait in a store, then let each one go on a steady beat; why the size of the store matters; how it patches a gap where the tape lost the signal | `time_base_correction/time_base_corrector.mp4` | [article](blogs/time_base_correction/article.md) | [script](blogs/time_base_correction/script.md) | [`viz/time_base_corrector.py`](viz/time_base_corrector.py) | [plan](viz/time_base_corrector_project_plan.md) |
 | A | Kinds of time base corrector: a tape that keeps losing time drains any small store, and the three ways out. Steer the machine (the studio corrector), store a whole picture (the frame synchronizer), or record first and correct afterwards (software); a ladder by how much each stores | `tbc_kinds/tbc_kinds.mp4` | [article](blogs/tbc_kinds/article.md) | [script](blogs/tbc_kinds/script.md) | [`viz/tbc_kinds.py`](viz/tbc_kinds.py) | [plan](viz/tbc_kinds_project_plan.md) |
 | B | Color on one wire: color rides on the black-and-white signal as a small fast ripple (its size is how strong, its timing is which color), and why a television has trouble pulling the two apart again | `ntsc_color/ntsc_color.mp4` | [article](blogs/ntsc_color/article.md) | [script](blogs/ntsc_color/script.md) | [`viz/ntsc_color.py`](viz/ntsc_color.py) | [plan](viz/ntsc_color_project_plan.md) |
+| D | S-Video: brightness and color start as two signals and are added only to fit on one wire; a cable with a wire for each leaves the television nothing to guess, so no false color and no dots; the four-pin plug; and what two wires cannot undo | `s_video/s_video.mp4` | [article](blogs/s_video/article.md) | [script](blogs/s_video/script.md) | [`viz/s_video.py`](viz/s_video.py) | [plan](viz/s_video_project_plan.md) |
 | E | Sending the picture through the air: the picture signal sets the strength of a much faster wave, every station has a slot of the dial, what is inside one slot, and how a tuner picks one | `rf_broadcast/rf_broadcast.mp4` | [article](blogs/rf_broadcast/article.md) | [script](blogs/rf_broadcast/script.md) | [`viz/rf_broadcast.py`](viz/rf_broadcast.py) | [plan](viz/rf_broadcast_project_plan.md) |
 
 Rendered media is not kept in git. It lives under
@@ -27,6 +28,7 @@ ln -s /wintmp/analog_video/blog/helical_scan_timing blogs/helical_scan_timing/me
 ln -s /wintmp/analog_video/blog/time_base_correction blogs/time_base_correction/media
 ln -s /wintmp/analog_video/blog/tbc_kinds blogs/tbc_kinds/media
 ln -s /wintmp/analog_video/blog/ntsc_color blogs/ntsc_color/media
+ln -s /wintmp/analog_video/blog/s_video blogs/s_video/media
 ln -s /wintmp/analog_video/blog/rf_broadcast blogs/rf_broadcast/media
 ```
 
@@ -57,7 +59,7 @@ each is finished:
 | A | Kinds of time base corrector, by the size of the store: a sliver of a line, a few lines, a whole field or frame, and software that corrects a whole capture after the fact | done |
 | B | Color in the composite signal, and the problem of getting it back out (Y/C separation) | done |
 | C | Comb filters: separating color from brightness with one line, with neighboring lines (2D), with neighboring frames (3D), and adaptively | being built, on B |
-| D | S-Video: keeping brightness and color on separate wires | being built, on B |
+| D | S-Video: keeping brightness and color on separate wires | done |
 | E | Broadcasting the signal: carriers, channels and what is inside one | done |
 | F | Color-under: how a home video recorder shifts the color down to fit on tape | being built, on E |
 

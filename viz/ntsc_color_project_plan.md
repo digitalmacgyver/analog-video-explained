@@ -210,7 +210,7 @@ What changed from the plan above, and why:
 - **In act 3 the bars go by quickly in the close-up** (a quarter of a second each at the default speed). Timing is taught on the slow picture before them.
 - **`LineComb` and `TwoWires` are tested but never drawn.** They are appendix C's and D's starting points. `LineComb` is exact here because every line of the toy's pictures is the same; a picture that changes from line to line needs a `ColorPicture` that does, which does not exist yet.
 - **The article does not link to part 3 or to appendices C and D**, whose articles did not exist on this branch. Add the links when they do.
-- **S-Video has no source of its own** in the index (see above). Appendix D should add one.
+- **S-Video has no source of its own**: closed by appendix D (`web_s_video` in the index); the article now links to it.
 - **Color flicker: checked and fixed (2026-12-22).** `tools/qa/flashes.py` reported act 4's large screen at five pictures a second (210 to 215 seconds; about six flashes a second over a fifth of the frame). `ColorScreen` now holds a whole picture once it repaints more than 2.5 times a second, as the black-and-white television does (`crt.held`, see part 1's plan): the false color still changes from picture to picture, but the screen no longer goes dark between repaints. The opening and act 4 were rendered again and joined with the rest; the timing file is the same to the frame (17,964 frames); the flash check reports nothing and the stall check what it did before. The earlier file is kept in `before_flash_fix/`.
 - **Gamma is ignored.** The colors are the signal's own values shown directly.
 - **No recorded narration.** `blogs/ntsc_color/script.md` is the script for one.

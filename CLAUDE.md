@@ -13,8 +13,8 @@ done); 2, why videotape wobbles (`viz/helical_scan.py`, done); 3, the time base
 corrector (`viz/time_base_corrector.py`, done). Appendices A to F go further
 (kinds of corrector, color, comb filters, S-Video, broadcasting, color-under);
 the author's request for them is `viz/series_prompt_2026-12-22.txt`. A
-(`viz/tbc_kinds.py`), B (`viz/ntsc_color.py`) and E (`viz/rf_broadcast.py`)
-are done. The README's
+(`viz/tbc_kinds.py`), B (`viz/ntsc_color.py`), D (`viz/s_video.py`) and E
+(`viz/rf_broadcast.py`) are done. The README's
 index and roadmap say where each stands.
 
 **The audience rule governs everything.** Viewers have no signal theory, no
@@ -66,7 +66,7 @@ docs/reference_index.md        how the reference index is organised and rebuilt
 Always run from the repo root with the venv's interpreter.
 
 ```bash
-./venv/bin/python -m pytest -q                      # model, layout and command-line tests (about 12 minutes)
+./venv/bin/python -m pytest                         # model, layout and command-line tests (about 25 minutes; pytest.ini already passes -q, and a second -q hides the pass count)
 ./venv/bin/python viz/crt_illustration.py --help    # usage for episode 1
 ./venv/bin/python viz/crt_illustration.py --act 3 --stills-only --quality medium --out /wintmp/analog_video/blog/simple_cvbs_signals/drafts
                                                     # one act's beat stills in seconds: the fast way to check layout
@@ -83,6 +83,8 @@ Always run from the repo root with the venv's interpreter.
 ./venv/bin/python viz/tbc_kinds.py --jobs 2         # final 1080p60 to the share, about 15 minutes
 ./venv/bin/python viz/ntsc_color.py --help          # appendix B: the same options, plus --ripples --slip
 ./venv/bin/python viz/ntsc_color.py --jobs 2        # final 1080p60 to the share, about 14 minutes
+./venv/bin/python viz/s_video.py --help             # appendix D: the same options, plus --ripples --picture
+./venv/bin/python viz/s_video.py --jobs 2           # final 1080p60 to the share, about 16 minutes
 ./venv/bin/python viz/rf_broadcast.py --help        # appendix E: the same options, plus --cycles --swing
 ./venv/bin/python viz/rf_broadcast.py --jobs 2      # final 1080p60 to the share, about 10 minutes
 ./venv/bin/python blogs/helical_scan_timing/build_script.py   # rebuild a chapter's script.md after any render that changes timing
@@ -171,6 +173,22 @@ Always run from the repo root with the venv's interpreter.
   its panels in `avlib/color_panels.py` on the grid in `avlib/color_layout.py`.
   The color is "a ripple" in every caption; it is drawn far fatter than the
   real one (`--ripples`, 36.5 to a line against the real 227.5).
+- Appendix D's machine is `avlib/svideo.py`: `Pair` (the two signals a color
+  picture starts as, and their sum), `Mix.join(at, over)` (the adding, as
+  something watched), `Feed.change(at, way)` (what a television is handed, by
+  the clock) and `Rewired(first)` (a picture that was on one wire first). Its
+  panels are in `avlib/svideo_panels.py` on the grid in
+  `avlib/svideo_layout.py`. No stage runs above `svideo_panels.FASTEST`
+  pictures a second.
+- A change shown on a pen-written plot is seen only where the pen is.
+  Schedule it over whole lines (`whole_lines` and `hold_until` in
+  `viz/s_video.py`), and if it moves a curve, draw what is ahead of the pen
+  moving too.
+- Frame-by-frame tests of a screen can build it small (`tempconfig` at 480 by
+  270): a flash is found just the same, in about a seventh of the time.
+- To change one act of a finished video, render it with `--act N` and join
+  the clips again with `production.join` and `write_combined_beats`, as each
+  script's `main` does. There is no join-only option yet.
 - The videos about radio start from `avlib/rf_scene.py`: an `ActScene` with
   `sweep`, `reveal`, `swap` and `bring`. The model is `avlib/rf.py` (`Carrier`,
   `Station`, `Air`, `Tuner`; `Band` and `Morph` for a band that is moved or

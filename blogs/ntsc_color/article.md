@@ -157,7 +157,7 @@ There are three ways of dealing with the problem.
   filter, the subject of appendix C.
 - **Never mix them.** Keep brightness on one wire and color on another all
   the way from the player to the television. This is S-Video, the subject of
-  appendix D.
+  [appendix D](../s_video/article.md).
 
 ## Timing is color
 
@@ -278,9 +278,8 @@ The model in the animation is tested against the standard's own table of
 color bars, to four decimal places (`tests/test_color.py`).
 
 The project's reference index (see `docs/reference_index.md`) has the page
-text behind each of these. It has no document about S-Video itself; the name
-is the common one for the two-wire connection, and appendix D is where it
-will be sourced properly.
+text behind each of these. S-Video itself is sourced in
+[appendix D](../s_video/article.md) (`web_s_video` in the index).
 
 ## Make it yourself
 
