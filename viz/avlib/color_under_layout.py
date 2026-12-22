@@ -69,7 +69,8 @@ GLASS_DIRECT, GLASS_READ = glass_beside(DIRECT), glass_beside(READ)
 SPEED = Box(LEFT.left, LEFT.right, CARRIER.cy - 0.12, CARRIER.cy + 0.12)        # the slot of the carrier-speed gauge
 
 # ---- map stage: the picture signal's map, and under it the tape's, on one megahertz axis
-MHZ_AXIS = AxisMap(0.0, 8.2, RIGHT.left, RIGHT.right)          # megahertz -> scene x: nothing is slower than no wiggle at all
+MHZ_END = 8.2                                # the fast end of both maps, in megahertz: a little past all a home tape holds
+MHZ_AXIS = AxisMap(0.0, MHZ_END, RIGHT.left, RIGHT.right)      # megahertz -> scene x: nothing is slower than no wiggle at all
 SIGNAL_MAP = Box(RIGHT.left, RIGHT.right, 1.22, TOP)
 MAP_GAP = 0.74                               # between the maps: room for a bracket under the first and the second's heading
 TAPE_HEADING_Y = SIGNAL_MAP.bottom - MAP_GAP + HEADING_UP

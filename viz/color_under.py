@@ -277,6 +277,7 @@ class Act2(TapeAct):
     act = "2"
     title = "2 \u00b7 A narrow road"
     opens_on = 3
+    OFF_MAP = 0.4                 # seconds for a studio machine's road to draw in as far as the edge of the map
 
     def construct(self):
         self.recorder()
@@ -295,7 +296,8 @@ class Act2(TapeAct):
         self.sweep()
         self.beat("a road")
         self.narrow_at = at = self.moment_after(self.NOTICE)
-        end = self.road.change(at, tape["road"], over=self.lines(self.CHANGE))
+        seen = self.road.change(at, rf.Band.flat(0.0, cl.MHZ_END), over=self.lines(self.OFF_MAP))
+        end = self.road.change(seen, tape["road"], over=self.lines(self.CHANGE))    # its end comes into view, and draws in
         self.say("A home recorder's head sweeps slowly. Its tape is a narrow road.")
         self.sweep(until=end)
         self.beat("a narrow road")
