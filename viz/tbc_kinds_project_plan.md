@@ -90,7 +90,7 @@ Part 3's grid (`tbc_layout`): narrow left column, wide right column with three b
 - [x] Act 5 and the card. Commit. (The six acts were written in one sitting and are committed together, not act by act as planned. 28 command-line tests green, 22 model tests, 28 panel tests. What the stills changed is under "As built".)
 
 ### Task 4: Render, words
-- [ ] Draft render of the whole video; stall check; fixes.
+- [x] Draft render of the whole video; stall check; fixes. (Two drafts. The first had a still picture in the opening's steady stretch and in act 5 on either side of the card; the second, after the store's gauge went into the opening and act 5 onto the running corrector, is still only behind the card. 5,033 frames at 15 a second, as its timing file says.)
 - [ ] Final 1080p60 render (`--jobs 2`); `ffprobe` frame count equals the timing file; stall check; stills read at full and half size.
 - [ ] `blogs/tbc_kinds/article.md`, `build_script.py`, `script.md`, the `media` symlink. Whole test suite. "As built". Commit.
 

@@ -319,11 +319,17 @@ class Hook(ActScene):
     Beside the screen is the store's gauge. At full speed the everyday
     wobble makes its marker tremble about half full; when the tape slows
     it drops to empty and stays there.
+
+    The machine is at its slow speed within one picture. While it is
+    still slowing, every picture is torn differently from the last, and at
+    thousands of pictures a second that is a screen that flashes: half a
+    second of it failed the flash check (`tools/qa/flashes.py`). So the
+    picture goes from steady to torn in one step, and then crawls.
     """
 
     act = "hook"
     STEADY = 3.0                  # seconds of steady picture at the least; the pace stretches it
-    EASE = 0.5                    # seconds for the machine to slow down
+    EASE = 1.0                    # pictures the machine takes to slow down: no more, or the screen flashes meanwhile
     CRAWL = 0.6                   # picture widths a second the torn picture drifts sideways once the machine has slowed
     TORN = 1.2                    # seconds after it has slowed that the still of the torn picture is taken, at the least
     TAPES = [("keeps", "Keeps time", "slips, and catches up", style.TEXT),
@@ -351,9 +357,9 @@ class Hook(ActScene):
         self.beat("steady")
         self.drift_at = start = self.moment_after(self.NOTICE)
         self.slow = tear_drift(self.s.drift, self.s.lines, fast, self.CRAWL)
-        self.machine.drift(start, self.slow, ramp=self.EASE * fast)
+        self.machine.drift(start, self.slow, ramp=self.EASE * self.s.lines)
         self.say(self.SLOW)
-        self.watch(until=start + (self.EASE + self.TORN) * fast)
+        self.watch(until=start + self.EASE * self.s.lines + self.TORN * fast)
         self.beat("torn")
         self.say("There are three ways out, and each is a kind of time base corrector.")
         self.watch()

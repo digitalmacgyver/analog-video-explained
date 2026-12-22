@@ -404,6 +404,13 @@ def test_the_opening_picture_holds_still_and_then_tears(tmp_path, capsys, monkey
     words = next(c for c in record["captions"] if "slow" in c["text"])
     began = beat["steady"]["seconds"] + (hook.drift_at - beat["steady"]["clock"]) / cli.ntsc.FH_HZ
     assert began >= words["start"]                                          # the words arrive, then the picture tears
+    # At full speed a tape that is still slowing down tears every frame of video differently: the whole screen
+    # flashes for as long as that lasts (tools/qa/flashes.py found it). So the machine is at its slow speed within
+    # one picture, and the screen goes from steady to torn in one step.
+    lines = hook.s.lines
+    assert float(hook.machine.drum.at(hook.drift_at + lines)) == pytest.approx(1.0 - hook.slow)
+    lost = hook.slow * lines                                                # lines lost in the course of each picture
+    assert (lost - round(lost)) * cli.ntsc.FH_HZ / lines == pytest.approx(hook.CRAWL)      # after that, a slow crawl
 
 
 def test_the_small_screen_slides_when_the_store_is_dry_and_is_straight_once_the_machine_is_steered(tmp_path, capsys):
