@@ -201,3 +201,29 @@ def test_the_path_lamps_say_which_way_the_signal_is_going():
         column.refresh(tau)
         assert [key for key, chip in column.chips.items() if chip.lit] == [lit]
     assert qa.lint(column.lint_items()) == []
+
+
+def test_a_second_television_stands_beside_the_first_as_its_mirror_image():
+    # The ending compares two televisions: the one fed through the corrector, and one fed straight from the tape.
+    assert bl.BESIDE.width == pytest.approx(layout.CRT.width) and bl.BESIDE.height == pytest.approx(layout.CRT.height)
+    assert bl.BESIDE.top == layout.CRT.top and bl.BESIDE.bottom == layout.CRT.bottom
+    assert bl.BESIDE.left == pytest.approx(-layout.CRT.right) and bl.BESIDE.right < layout.SAFE_X
+    raster = MiniRaster(9, picture=POST, afterglow=0.3)
+    tv = SteadyTV(raster, Deck(4.5))
+    first = CRTScreen(tv, layout.X_AXIS, layout.row_axis(tv.rows), -math.inf)
+    second = bp.beside_screen(tv)
+    assert second.name != first.name                                            # the lint tells panels apart by name
+    second.refresh(40.3)
+    image = second.image
+    assert image.get_width() == pytest.approx(layout.PICTURE.width) and image.get_height() == pytest.approx(layout.PICTURE.height)
+    assert image.get_center()[0] == pytest.approx(-layout.PICTURE.cx) and image.get_center()[1] == pytest.approx(layout.PICTURE.cy)
+    first.refresh(40.3)                                                         # the same moment: the two dots are level,
+    (x1, y1), (x2, y2) = first.spot.get_center()[:2], second.spot.get_center()[:2]
+    assert y2 == pytest.approx(y1) and x2 - x1 == pytest.approx(bl.BESIDE.left - layout.CRT.left)     # and a screen apart
+    words = {item.name: item.mobject.original_text for item in second.lint_items() if item.kind == "text"}
+    assert words == {f"{second.name}:heading0": "Through the corrector", f"{second.name}:heading1": "Straight from the tape"}
+    heads = {item.name: item.mobject for item in second.lint_items() if item.kind == "text"}
+    assert heads[f"{second.name}:heading0"].get_left()[0] == pytest.approx(layout.CRT.left, abs=0.02)
+    assert heads[f"{second.name}:heading1"].get_left()[0] == pytest.approx(bl.BESIDE.left, abs=0.02)
+    assert heads[f"{second.name}:heading0"].get_bottom()[1] > layout.CRT.top
+    assert qa.lint([*first.lint_items(), *second.lint_items()]) == []

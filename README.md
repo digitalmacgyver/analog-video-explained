@@ -11,6 +11,7 @@ are made with [Manim Community Edition](https://www.manim.community/).
 |---|---|---|---|---|---|---|
 | 1 | How a television draws a picture: the video signal, the two sweeps, interlace | `simple_cvbs_signals/crt_illustration.mp4` | [article](blogs/simple_cvbs_signals/article.md) | [script](blogs/simple_cvbs_signals/script.md) | [`viz/crt_illustration.py`](viz/crt_illustration.py) | [plan](viz/crt_illustration_project_plan.md) |
 | 2 | Why videotape wobbles: spinning heads, slanted stripes, and how speed and stretch become timing errors | `helical_scan_timing/helical_scan.mp4` | [article](blogs/helical_scan_timing/article.md) | [script](blogs/helical_scan_timing/script.md) | [`viz/helical_scan.py`](viz/helical_scan.py) | [plan](viz/helical_scan_project_plan.md) |
+| 3 | The time base corrector: make every line wait in a store, then let each one go on a steady beat; why the size of the store matters | `time_base_correction/time_base_corrector.mp4` | [article](blogs/time_base_correction/article.md) | [script](blogs/time_base_correction/script.md) | [`viz/time_base_corrector.py`](viz/time_base_corrector.py) | [plan](viz/time_base_corrector_project_plan.md) |
 
 Rendered media is not kept in git. It lives under
 `/wintmp/analog_video/blog/<topic>/` (videos, a still per story beat, and a
@@ -20,6 +21,7 @@ topic folder there:
 ```bash
 ln -s /wintmp/analog_video/blog/simple_cvbs_signals blogs/simple_cvbs_signals/media
 ln -s /wintmp/analog_video/blog/helical_scan_timing blogs/helical_scan_timing/media
+ln -s /wintmp/analog_video/blog/time_base_correction blogs/time_base_correction/media
 ```
 
 ## Roadmap
@@ -33,12 +35,29 @@ Three chapters, each one video with an article and a narration script:
    drum speed and stretch do to the moment each line arrives. It opens with
    "why spin the heads" and closes with what a late line does on the screen
    from chapter 1, so no separate bridging chapter is needed.
-3. **The time-base corrector.** A box that takes lines in whenever they arrive
-   and hands them out exactly on time. What it can fix and what it cannot,
-   including dropouts.
+3. **The time base corrector** (done). A late line cannot be hurried, but any
+   line can be made to wait: every line goes into a store and leaves on a
+   steady beat. A slip bigger than the store's reserve gets through; a bigger
+   store rides it out. What a corrector changes (when) and what it does not
+   (what).
 
-Chapter 3 is an outline and is not started. The reference index (below)
-already covers its subject matter.
+Appendices go further than a newcomer needs. Each is a video of its own with
+an article and a narration script, and a row is added to the index above as
+each is finished:
+
+| | Appendix | Status |
+|---|---|---|
+| A | Kinds of time base corrector, by the size of the store: a sliver of a line, a few lines, a whole field or frame, and software that corrects a whole capture after the fact | being built |
+| B | Color in the composite signal, and the problem of getting it back out (Y/C separation) | being built |
+| C | Comb filters: separating color from brightness with one line, with neighboring lines (2D), with neighboring frames (3D), and adaptively | planned, on B |
+| D | S-Video: keeping brightness and color on separate wires | planned, on B |
+| E | Broadcasting the signal: carriers, channels and what is inside one | being built |
+| F | Color-under: how a home video recorder shifts the color down to fit on tape | planned, on E |
+
+A note on names. "Line", "2D", "3D" and "adaptive" are terms for comb
+filters, the circuits that separate color from brightness (appendix C). Time
+base correctors are told apart by how much they can store (appendix A). The
+two are often built into one box, which is why the terms get mixed up.
 
 ## Setup
 
@@ -64,6 +83,10 @@ and poppler plus tesseract if you rebuild the reference index.
 ./venv/bin/python viz/helical_scan.py --help                 # chapter 2 takes the same options, plus the fault sizes
 ./venv/bin/python viz/helical_scan.py --jobs 3               # whole video at 1080p60
 ./venv/bin/python viz/helical_scan.py --act 5 --drum 0.7 --stretch 2 --quality medium   # milder or wilder faults
+
+./venv/bin/python viz/time_base_corrector.py --help          # chapter 3: the same options, plus the sizes of the stores and of the slip
+./venv/bin/python viz/time_base_corrector.py --jobs 3        # whole video at 1080p60
+./venv/bin/python viz/time_base_corrector.py --act 4 --bigger 4 --slip 1.2 --quality medium   # a bigger store, a bigger slip
 ```
 
 Two settings govern how a video feels. `--hz` is how fast the demonstration
@@ -79,6 +102,12 @@ runs fast, default 2), `--stretch` (default 1.5) and `--wobble` (how early or
 late a line may be, as a share of a line, default 0.12). They are deliberately
 huge so that the effect can be seen.
 
+Chapter 3 has `--store` (lines of store in the first corrector, default 1),
+`--bigger` (in the second, default 3), `--slip` (how far behind the tape
+falls, in lines, default 0.8) and `--wobble`. The slip must be more than the
+small store can make up for and less than the bigger one can; the script
+refuses anything else and says what would work.
+
 ## How it is built
 
 ```
@@ -89,9 +118,11 @@ viz/avlib/                    shared library
     ntsc.py                   real NTSC numbers, cited to the standard
     raster.py                 the signal and the beam as pure functions of one clock
     tape.py                   the tape machine on the same clock: drum, tape, stretch, what comes off the tape
-    style.py, layout.py, tape_layout.py    palette, type, and the grids every panel sits on
-    crt.py, charts.py, table.py, tape_panels.py, overlay.py, stage.py    the panels and cards
+    tbc.py                    a store between the tape and the television: what waits, what leaves, and when
+    style.py, layout.py, tape_layout.py, tbc_layout.py    palette, type, and the grids every panel sits on
+    crt.py, charts.py, table.py, tape_panels.py, tbc_panels.py, overlay.py, stage.py    the panels and cards
     scene.py                  the scene engine: captions, cards, beats, "run until the next landmark"
+    tape_scene.py             what the two tape chapters' scripts share: the deck, the everyday wobble, the television's stage
     production.py             command-line plumbing, rendering acts side by side, joining them
     narration.py              builds a narration script from a video's timing file
     qa.py                     layout lint, stills, contact sheets

@@ -23,6 +23,7 @@ The screen stage (the opening, and the first and last acts) is chapter 2's.
 
 from __future__ import annotations
 
+from . import layout
 from . import tape_layout as tl
 from .layout import AxisMap, Box
 
@@ -49,3 +50,11 @@ GAUGE = tl.DRUM_SPEED                # the slot; its heading sits above, its wor
 def row_axis(rows: int) -> AxisMap:
     """Row number (0 = top row, at its centre) -> scene y, on the small screen."""
     return AxisMap(-0.5, rows - 0.5, PICTURE.top, PICTURE.bottom)
+
+
+# ---- the ending: a second television beside chapter 1's, its mirror image in the frame's center line. The two are
+# the same size and level with each other, so `layout.row_axis` serves both.
+BESIDE = Box(-layout.CRT.right, -layout.CRT.left, layout.CRT.bottom, layout.CRT.top)
+BESIDE_PICTURE = Box(-layout.PICTURE.right, -layout.PICTURE.left, layout.PICTURE.bottom, layout.PICTURE.top)
+BESIDE_X_AXIS = AxisMap(0.0, 1.0, BESIDE_PICTURE.left, BESIDE_PICTURE.right)        # beam x -> scene x on it
+BESIDE_HEADING_Y = layout.CRT.top + (layout.HEADING_Y - layout.H_HISTORY.top)       # as far above as any heading

@@ -10,7 +10,10 @@ time-base corrector (TBC) does to a messy videotape signal". The full brief is
 
 Three chapters: 1, how a television draws a picture (`viz/crt_illustration.py`,
 done); 2, why videotape wobbles (`viz/helical_scan.py`, done); 3, the time base
-corrector (not started). The README's index and roadmap say where each stands.
+corrector (`viz/time_base_corrector.py`, done). Appendices A to F go further
+(kinds of corrector, color, comb filters, S-Video, broadcasting, color-under);
+the author's request for them is `viz/series_prompt_2026-12-22.txt`. The
+README's index and roadmap say where each stands.
 
 **The audience rule governs everything.** Viewers have no signal theory, no
 electronics, no communications background. Explain big ideas visually, at the
@@ -60,7 +63,7 @@ docs/reference_index.md        how the reference index is organised and rebuilt
 Always run from the repo root with the venv's interpreter.
 
 ```bash
-./venv/bin/python -m pytest -q                      # model, layout and command-line tests (about 7 minutes)
+./venv/bin/python -m pytest -q                      # model, layout and command-line tests (about 12 minutes)
 ./venv/bin/python viz/crt_illustration.py --help    # usage for episode 1
 ./venv/bin/python viz/crt_illustration.py --act 3 --stills-only --quality medium --out /wintmp/analog_video/blog/simple_cvbs_signals/drafts
                                                     # one act's beat stills in seconds: the fast way to check layout
@@ -70,6 +73,9 @@ Always run from the repo root with the venv's interpreter.
 ./venv/bin/python viz/helical_scan.py --help        # chapter 2: the same options, plus --drum --tape --stretch --wobble
 ./venv/bin/python viz/helical_scan.py --act 5 --stills-only --quality medium --out /wintmp/analog_video/blog/helical_scan_timing/drafts
 ./venv/bin/python viz/helical_scan.py --jobs 3      # final 1080p60 to the share, about 12 minutes
+./venv/bin/python viz/time_base_corrector.py --help # chapter 3: the same options, plus --store --bigger --slip --wobble
+./venv/bin/python viz/time_base_corrector.py --act 3 --stills-only --quality medium --out /wintmp/analog_video/blog/time_base_correction/drafts
+./venv/bin/python viz/time_base_corrector.py --jobs 3   # final 1080p60 to the share
 ./venv/bin/python blogs/helical_scan_timing/build_script.py   # rebuild a chapter's script.md after any render that changes timing
 ./venv/bin/python tools/qa/stalls.py VIDEO.mp4 BEATS.json   # list every stretch of a finished 60 fps video in which nothing moves
 ./venv/bin/python tools/docs_index/extract_pages.py # (re)extract reference pages
@@ -122,6 +128,21 @@ Always run from the repo root with the venv's interpreter.
   fault must leave the deck back in step: use `slow_drum`, `fast_tape` with
   `settle_tape`, and `stretch_patch`, which size themselves to do so. Its
   panels are in `avlib/tape_panels.py` on the grid in `avlib/tape_layout.py`.
+- Chapter 3's machine is `avlib/tbc.py`: `Store(deck, room)`, which stands
+  where a `Deck` stands for `OffTape` and `SteadyTV` (both ask it for
+  `stretches` and `noise_spans`). The clock is the beat the corrector sends
+  lines out on, and the deck runs `lead` lines ahead of it
+  (`Deck(field, lead=room / 2)`), so a store kept half full is simply a tape
+  that is early. To make a store run dry use `Deck.fall_behind(start, late,
+  over)`, a slip that ends back in step; `Deck.calm(at)` stills the wobble
+  (the picture a coping corrector gives). Its panels are in
+  `avlib/tbc_panels.py` on the grid in `avlib/tbc_layout.py`.
+- What the two tape chapters' scripts share is `avlib/tape_scene.py`: an
+  `ActScene` built round one deck, the everyday wobble (`wobble_parts`) and
+  the television's stage (`screen_panels`). A new video about tape starts from
+  it.
+- Two plots on one stage need different names (`OffTapeTrace(name=...)`): the
+  lint tells panels' items apart by name.
 - Each project plan (`viz/<name>_project_plan.md`) ends with "As built" (what
   changed from the plan, and why) and "Known loose ends".
 - User-facing text uses American spelling (color, colorburst, labeled).

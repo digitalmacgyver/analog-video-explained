@@ -120,29 +120,29 @@ blogs/time_base_correction/ article.md, build_script.py, script.md, media -> the
 
 **Files:** Create `viz/avlib/tbc.py`. Modify `viz/avlib/tape.py`. Test: `tests/test_tbc.py`, `tests/test_tape.py`.
 
-- [ ] Step 1: Tests first, red. `Rate(start=)`; `Deck(lead=)` reads `tau + lead`, stays on its stripes, drum where the reading says; `fall_behind` peaks at `late` half-way, is zero before and after, never runs the head backward, refuses one that would; `calm`; `Deck.stretches` and `noise_spans`. `Store`: a perfect tape leaves it `hold` full and the output on the beat; a wobble inside the window never reaches the output and `waiting == hold - lateness`; a slip beyond `hold` gets through by exactly the excess and the store recovers; a bigger store rides the same slip; too early fills it; `time_of` undoes `tape_time`, and nothing leaves before it arrives; the output's sync edges fall on whole line periods; a television fed from the store paints exactly a perfect tape's picture; bad sizes are refused.
-- [ ] Step 2: Implement. Run green. Whole suite green; chapter 2's timing file (`--stills-only`) identical to the one from its final render. Commit.
+- [x] Step 1: Tests first, red. `Rate(start=)`; `Deck(lead=)` reads `tau + lead`, stays on its stripes, drum where the reading says; `fall_behind` peaks at `late` half-way, is zero before and after, never runs the head backward, refuses one that would; `calm`; `Deck.stretches` and `noise_spans`. `Store`: a perfect tape leaves it `hold` full and the output on the beat; a wobble inside the window never reaches the output and `waiting == hold - lateness`; a slip beyond `hold` gets through by exactly the excess and the store recovers; a bigger store rides the same slip; too early fills it; `time_of` undoes `tape_time`, and nothing leaves before it arrives; the output's sync edges fall on whole line periods; a television fed from the store paints exactly a perfect tape's picture; bad sizes are refused.
+- [x] Step 2: Implement. Run green. Whole suite green; chapter 2's timing file (`--stills-only`) identical to the one from its final render. Commit.
 
 ### Task 2: Layout and panels
 
 **Files:** Create `viz/avlib/tbc_layout.py`, `viz/avlib/tbc_panels.py`. Modify `viz/avlib/crt.py`, `viz/avlib/tape_panels.py`, `viz/avlib/style.py`. Test: `tests/test_tbc_panels.py`, `tests/test_style.py`.
 
-- [ ] Step 1: Tests first, red: boxes do not overlap and sit in the safe frame; the three panels of the store stage hold one axis object; a bar starts at the x of its line's sync edge in the IN plot and ends at the x of its sync edge in the OUT plot, on the corrector's beat while the store copes and off it by the excess when dry; bars on one row never overlap; a bar grows while its line waits; the gauge's marker is at `waiting / room`; the small screen's rows are painted inside its box; the new color passes the palette's contrast and color-blind checks; every stage is lint-clean while it runs.
-- [ ] Step 2: Implement. Run green.
-- [ ] Step 3: Render one still of each stage, look at them at full and half size, fix what is wrong. Commit.
+- [x] Step 1: Tests first, red: boxes do not overlap and sit in the safe frame; the three panels of the store stage hold one axis object; a bar starts at the x of its line's sync edge in the IN plot and ends at the x of its sync edge in the OUT plot, on the corrector's beat while the store copes and off it by the excess when dry; bars on one row never overlap; a bar grows while its line waits; the gauge's marker is at `waiting / room`; the small screen's rows are painted inside its box; the new color passes the palette's contrast and color-blind checks; every stage is lint-clean while it runs.
+- [x] Step 2: Implement. Run green.
+- [x] Step 3: Render one still of each stage, look at them at full and half size, fix what is wrong. Commit.
 
 ### Task 3: The acts and the command line
 
 **Files:** Create `viz/time_base_corrector.py`. Test: `tests/test_tbc_cli.py`.
 
-- [ ] Step 1: Tests first (mirroring `tests/test_helical_cli.py`), red: `--help` is the header and names every option; defaults; bad arguments refused with a reason (including a `--slip` the small store absorbs or the bigger one cannot); file names; every act lint-clean with every caption readable at three settings; the clock never stands still; act 3's slip outlasts its words and the store is dry at the still named for it; act 4's store never runs dry; act 5's switch falls in vertical sync and every mark is on the center line a picture later.
-- [ ] Step 2: Write the acts. For each: `--act N --stills-only --quality medium`, look at the stills, fix. Commit when all are clean.
-- [ ] Step 3: Draft render of the whole video; stall check; look at frames around the slip and the switch.
+- [x] Step 1: Tests first (mirroring `tests/test_helical_cli.py`), red: `--help` is the header and names every option; defaults; bad arguments refused with a reason (including a `--slip` the small store absorbs or the bigger one cannot); file names; every act lint-clean with every caption readable at three settings; the clock never stands still; act 3's slip outlasts its words and the store is dry at the still named for it; act 4's store never runs dry; act 5's switch falls in vertical sync and every mark is on the center line a picture later.
+- [x] Step 2: Write the acts. For each: `--act N --stills-only --quality medium`, look at the stills, fix. Commit when all are clean.
+- [x] Step 3: Draft render of the whole video; stall check; look at frames around the slip and the switch.
 
 ### Task 4: Final render, words and index
 
-- [ ] Final 1080p60 render with `--jobs 3`; `ffprobe` frame count equals the timing file; no layout problems; stall check; stills looked at, full and half size.
-- [ ] `blogs/time_base_correction/article.md`, `build_script.py` and the generated `script.md`; the `media` symlink; README row and roadmap; CLAUDE.md; this plan's "As built". Commit.
+- [x] Final 1080p60 render with `--jobs 3`; `ffprobe` frame count equals the timing file; no layout problems; stall check; stills looked at, full and half size.
+- [x] `blogs/time_base_correction/article.md`, `build_script.py` and the generated `script.md`; the `media` symlink; README row and roadmap; CLAUDE.md; this plan's "As built". Commit.
 
 ### Task 5: Final review
 
@@ -153,3 +153,39 @@ blogs/time_base_correction/ article.md, build_script.py, script.md, media -> the
 - The store stage has five panels. It is built up one panel at a time across act 2, and the plots are half the height of chapter 2's.
 - "The excess lateness gets through" is gentler than what real correctors do when overloaded (they repeat or drop lines). It is the simplest true-in-spirit picture; the article says so.
 - A store of one line and a hold of half a line put the output half a line behind the input. That is deliberate: the delay can then be seen.
+
+## As built (2026-12-22)
+
+The story, the model and the layout are as designed. What changed while building, and why:
+
+- **What chapters 2 and 3 share moved to `avlib/tape_scene.py`.** Chapter 3 opens and closes on chapter 2's television stage. The act built round one deck, the everyday wobble (`wobble_parts`) and the stage (`screen_panels`) were moved out of `viz/helical_scan.py` instead of being copied. Chapter 2's timing file is identical before and after, to the last digit.
+- **The corrected signal's color is `#66FFBF`**, not the teal first chosen: the teal was too close to the signal's amber for viewers with the commonest kinds of color blindness (`style.cvd_distance`).
+- **Two plots on one stage need names.** `OffTapeTrace` takes a `name`, because the lint tells panels' items apart by it.
+- **The slip's length is worked out, not typed in.** `ActScene.slip_plan` sizes the slow fall behind so that "watch the tape fall further behind" has been read before the small store empties, and "the store has run dry" can be read while it is dry, at any `--hz` and `--pace`; and never so steeply that the head would nearly stop. Act 4 uses the same length, so it really is "the same slip again".
+- **The stills of the slip are taken late in a sweep of the plots** (`worst_of_slip`), while the small store is certainly dry. At the slip's exact peak the plots had usually just been wiped and showed almost nothing.
+- **The lamps read "Straight in" and "Corrected"** in the last act (the opening spells them out as "Straight from the tape" and "Through a corrector"), and the plot there is headed "Signal to the television": after the switch it is no longer the signal off the tape.
+- **The ending is a comparison.** After the speed-up the plan left the steady picture alone on screen under the last three captions. A steady picture at full speed does not move at all, so the stall check found 25 seconds of a still frame. A second television now comes in beside the first, fed straight from the same tape and still wobbling (`bp.beside_screen`, `bl.BESIDE`), and the closing words are said over the pair.
+- **Words.** "The corrector changed nothing in the picture, only when each line arrives" was shortened to fit the caption band. The numbers card names its real corrector "a studio corrector of 1985" (the Ampex TBC-6; the manual in the reference folder is its PAL edition, which the article says).
+- **Task 3's draft render was skipped.** The acts were checked from their stills and by the tests, and the stall check and the look at the frames were done on the final render instead.
+
+**Checks that were run on the final files**
+
+- Final render, 1080p60, `--jobs 2` on a machine shared with three other jobs: 20 minutes. The last act was rendered again after its ending changed, and the six acts joined again. `ffprobe`: 1920x1080, 60 frames a second, 23,104 frames, which is the timing file's 385.07 seconds to the frame.
+- No layout problem at any of the 32 beats. No caption up for less than 6.9 seconds.
+- The stall check over the finished file (`tools/qa/stalls.py`) finds the picture standing still only in the opening, where the corrected picture is steady at full speed (10 to 26 seconds), behind the full-screen card, and for half a second as the speed scale gives way to the second television.
+- The whole test suite: 523 tests, all passing, in just under twelve minutes. Chapter 2's timing file, made again after the shared pieces were moved, is identical to the one from its final render.
+- Every still was read at full size or two-thirds size while the acts were written, and all 32 final ones again at half size in contact sheets; the ending's at full size. All 20 pictures the article links to exist.
+- The narration script was generated from the final timing file: 610 words, every line fitting its caption's time on screen at 2.6 words a second.
+
+### Known loose ends
+
+- The opening holds a steady picture for about fifteen seconds under two captions (10 to 26 seconds). It is the point of the opening, and chapters 1 and 2 open the same way, but nothing moves.
+- In the last act the signal's trace stays amber after the switch to "Corrected".
+- In the store stage's top plot, a slip of more than half a line can look slightly early against the faint "on time" trace, which repeats every line.
+- What a real corrector does past its range (repeat or skip lines) is said in the article and not shown.
+- The store is only ever shown running dry, never overflowing.
+- The corrector's delay is left out of the opening and the last act: the corrected picture replaces the uncorrected one on the spot.
+- The numbers card's studio corrector is from the PAL edition of its manual.
+- With `--hz` well above the default, the last act's row-by-row still is taken after the whole picture has been repainted.
+- `main`, `output_stem`, `render_act` and `render_side_by_side` are nearly the same in all three chapter scripts.
+- Never rendered at final quality: any setting but the defaults. The tests run every act at three settings as stills.

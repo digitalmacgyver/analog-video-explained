@@ -200,10 +200,10 @@ class ActScene(tape_scene.ActScene):
     ON = 10                       # pictures before time 0 that the everyday wobble began: long since at its full size
     NEAR_END = 0.85               # how far through a sweep of the plots a still is taken, so that most of it is drawn
 
-    def wobble_on(self) -> None:
-        """The tape's everyday wobble, on since long before the act begins."""
+    def wobble_on(self, deck: Deck | None = None) -> None:
+        """The tape's everyday wobble, on since long before the act begins (on the act's deck, unless given another)."""
         start = -self.ON * self.s.lines
-        self.deck.wobble(start, wobble_parts(self.s.wobble, self.field, start), ramp=1.0)
+        (self.deck if deck is None else deck).wobble(start, wobble_parts(self.s.wobble, self.field, start), ramp=1.0)
 
     def store_stage(self, room: float, hidden=(), clock: float | None = None) -> scene.PanelStage:
         """Put a corrector with `room` lines of store on stage, fed by a wobbling tape that runs half that far ahead.
@@ -463,13 +463,18 @@ class Act5(ActScene):
         lines, field, fast, slow = self.s.lines, self.field, ntsc.FH_HZ, self.s.hz
         self.tv = tv = SteadyTV(MiniRaster(lines, picture=POST, afterglow=AFTERGLOW), self.deck)
         self.wobble_on()
+        # For the ending: a second television, fed straight from the same tape to the last.
+        raw = Deck(field)
+        self.wobble_on(raw)
+        self.raw_tv = SteadyTV(MiniRaster(lines, picture=POST, afterglow=AFTERGLOW), raw)
         self.switch_at = math.inf
         panels = screen_panels(tv, signal_heading="Signal to the television")
         del panels["verdict"]                                   # in its place: which way the signal is going
         scale = overlay.SpeedScale(slow, fast)
         scale.set(slow)
-        stage = self.stage_of({**panels, "path": bp.path_column(lambda tau: tau >= self.switch_at), "speed": scale},
-                              period=lines, clock=lines - self.lead_in, hidden=("speed",))
+        beside = bp.beside_screen(self.raw_tv)
+        stage = self.stage_of({**panels, "path": bp.path_column(lambda tau: tau >= self.switch_at), "speed": scale,
+                               "beside": beside}, period=lines, clock=lines - self.lead_in, hidden=("speed", "beside"))
         self.open()
         self.say("Back to the television, fed straight from the tape. The post is bent.")
         self.watch(phase=field - self.DONE, every=field)        # every row painted, none half done
@@ -491,6 +496,13 @@ class Act5(ActScene):
         self.drive(self.SPEEDING_UP * self.pace, slow, fast, on_speed=scale.set)
         self.watch()
         self.beat("steady")
+        # A steady picture at full speed does not move at all. The words that sum up are said over a comparison instead:
+        # the same tape with no corrector, still wobbling, beside it.
+        self.say("Beside it, the same tape with no corrector. The post still wobbles.")
+        self.linger(0.8, self.fade(scale, 0.0))
+        self.linger(0.8, self.fade(beside))
+        self.watch()
+        self.beat("side by side")
         self.say("The corrector changed nothing in the picture, only when each line arrives.")
         self.watch()
         self.beat("when, not what")

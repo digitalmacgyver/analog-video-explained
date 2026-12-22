@@ -16,6 +16,17 @@ ODD = ["--wobble", "0.05", "--store", "0.5", "--bigger", "2", "--slip", "0.6"]
 ODDER = ["--wobble", "0.2", "--store", "2", "--bigger", "4", "--slip", "1.5"]
 
 
+def narration_script():
+    """The module that builds the narration script, which lives beside the article."""
+    import importlib.util
+    from pathlib import Path
+    path = Path(cli.__file__).resolve().parents[1] / "blogs" / "time_base_correction" / "build_script.py"
+    spec = importlib.util.spec_from_file_location("tbc_build_script", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def run(argv, capsys):
     """Call main, returning (exit status, stdout, stderr) whether it returns or exits."""
     try:
@@ -220,6 +231,8 @@ def test_every_act_is_lint_clean_and_every_caption_can_be_read(lines, hz, pace, 
     words = [word.strip(".,:;?!'\u2026").lower() for text in captions for word in text.split()]
     assert not {"buffer", "memory", "tbc", "tv", "vcr", "beam", "jitter", "clock", "track", "sample", "samples"} & set(words)
     assert sum("time base corrector" in text for text in captions) >= 2         # named at the start and at the end
+    if default:                                                                 # the narration script covers the default cut
+        assert narration_script().build(record)[1] == []
     assert any("store" in text for text in captions[:len(captions) // 2])
 
     by_act = {act["act"]: {b["name"]: b for b in act["beats"]} for act in record["acts"]}
@@ -264,6 +277,14 @@ def test_every_act_is_lint_clean_and_every_caption_can_be_read(lines, hz, pace, 
     assert before.max() > 0.5 * wobble and before.min() < -0.5 * wobble         # still wobbling as that still is taken
     assert beats5["bent"]["clock"] < at < beats5["row by row"]["clock"] < beats5["in place"]["clock"]
     assert [tv.lateness(row, beats5["in place"]["clock"]) for row in range(tv.rows)] == pytest.approx([0.0] * tv.rows, abs=1e-9)
+    # To the end, a second television fed straight from the same tape goes on wobbling beside the steady one.
+    for name in ("side by side", "when, not what", "only the timing", "ending"):
+        clock = beats5[name]["clock"]
+        assert tv.bend(clock) == pytest.approx(0.0, abs=1e-9), name
+        raw = act5.raw_tv.deck.lag(np.linspace(clock - act5.field, clock, 50))
+        assert raw.max() - raw.min() > wobble, name
+        assert act5.stage.panels["beside"].presence == 1.0, name
+    assert float(act5.raw_tv.deck.lag(at - 3.0)) == pytest.approx(float(act5.deck.lag(at - 3.0)))    # the same tape
     if default:                                  # (run faster, the whole picture is repainted while the words are read)
         assert tv.bend(beats5["row by row"]["clock"]) > 0                        # part-way: some rows new, some old
 
@@ -411,6 +432,15 @@ def test_the_last_act_straightens_the_post_row_by_row(tmp_path, capsys):
     assert max(steady) - min(steady) < 0.01
     assert "time base corrector" in record["captions"][-1]["text"]
     assert math.isclose(record["hz"], 0.5)
+    # The ending: the same tape with no corrector, beside it and still wobbling, so that the picture never stands still.
+    names = [b["name"] for b in record["beats"]]
+    assert names.index("steady") < names.index("side by side") < names.index("when, not what") < names.index("ending")
+    beside = dict(picture=bl.BESIDE_PICTURE, row_axis=lambda rows: layout.row_axis(rows))
+    for name in ("side by side", "ending"):
+        corrected = post_centres(tmp_path / beat[name]["still"], rows)
+        assert max(corrected) - min(corrected) < 0.01, name
+        raw = [x for x in post_centres(tmp_path / beat[name]["still"], rows, **beside) if x is not None]
+        assert max(raw) - min(raw) > 0.05, name
 
 
 def test_the_stills_of_the_slip_are_taken_with_the_plots_nearly_drawn(tmp_path, capsys):

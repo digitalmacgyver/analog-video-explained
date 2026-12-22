@@ -137,6 +137,21 @@ def small_screen(tv, heading: str = "The television") -> CRTScreen:
     return screen
 
 
+class BesideScreen(CRTScreen):
+    """A second television on the same stage as chapter 1's, with a name of its own."""
+
+    name = "beside"
+
+
+def beside_screen(tv, here: str = "Through the corrector", there: str = "Straight from the tape") -> CRTScreen:
+    """A television beside chapter 1's, with a heading over each: what the first is fed (`here`) and what this one is."""
+    screen = BesideScreen(tv, bl.BESIDE_X_AXIS, layout.row_axis(tv.rows), -math.inf, glass=bl.BESIDE,
+                          picture=bl.BESIDE_PICTURE)
+    for tag, words, left in (("heading0", here, layout.CRT.left), ("heading1", there, bl.BESIDE.left)):
+        screen._add_text(tag, style.put(style.label(words, size=style.SIZE_HEADING), left, bl.BESIDE_HEADING_Y))
+    return screen
+
+
 PATHS = [("straight", "Straight in", "as it arrives", style.SIGNAL),
          ("corrected", "Corrected", "on the beat", style.STEADY)]
 
