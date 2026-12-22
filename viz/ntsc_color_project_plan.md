@@ -170,7 +170,7 @@ blogs/ntsc_color/            article.md, build_script.py, script.md, media -> th
 
 ### Task 6: Finish
 
-- [ ] Whole test suite once. Fill in "As built" and "Known loose ends". Commit.
+- [x] Whole test suite once. Fill in "As built" and "Known loose ends". Commit. (622 passed in 16 min 54 s, with two other jobs running on the machine.)
 
 ## Risks
 
