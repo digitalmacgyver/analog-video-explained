@@ -158,15 +158,15 @@ blogs/ntsc_color/            article.md, build_script.py, script.md, media -> th
 
 - [x] Step 1: Tests first (mirroring `tests/test_tbc_cli.py`, kept lean), red: `--help` is the header and names every option; defaults; bad arguments refused with a reason; file names; a tiny real render has the promised length and format; every act lint-clean with every caption readable at three settings; forbidden words never appear in a caption; the clock never stands still; each announced change (the color coming in, the slip) starts after its words; pace stretches captions and the card.
 - [x] Step 2: Write the acts. For each: `--act N --stills-only --quality medium`, look at the stills, fix. Commit as each act runs clean.
-- [ ] Step 3: Draft render of the whole video; stall check; look at frames around each change.
+- [x] Step 3: Draft render of the whole video; stall check; look at frames around each change. (Act 4 and the opening were rendered at low quality and their frames read; the whole video went straight to the final render. See "As built".)
 
 ### Task 4: Final render and review of the stills
 
-- [ ] Render 1080p60 to `/wintmp/analog_video/blog/ntsc_color/` with `--jobs 2`. `ffprobe` frame count equals the timing file. `tools/qa/stalls.py`. Read every beat still at full and half size; fix; render again if anything changed. Commit.
+- [x] Render 1080p60 to `/wintmp/analog_video/blog/ntsc_color/` with `--jobs 2`. `ffprobe` frame count equals the timing file. `tools/qa/stalls.py`. Read every beat still at full and half size; fix; render again if anything changed. Commit.
 
 ### Task 5: Words
 
-- [ ] `blogs/ntsc_color/article.md`, `build_script.py`, generated `script.md`, the `media` symlink. Every picture the article links to exists. Commit.
+- [x] `blogs/ntsc_color/article.md`, `build_script.py`, generated `script.md`, the `media` symlink. Every picture the article links to exists. Commit.
 
 ### Task 6: Finish
 
@@ -193,6 +193,10 @@ What changed from the plan above, and why:
 - **Act 4 has a third screen.** At five pictures a second the three plots are a blur, so they fade out and a large copy of the painted picture takes their place (`color_layout.BIG`). The false color and the dots are much easier to see on it than on the small screen. The two share an area: a scene shows one or the other.
 - **"The dots crawl" became "the dots flicker".** With eight rows the toy's dots change from picture to picture but do not march up the screen as real ones do. The article gives the engineers' name, dot crawl, in its aside.
 - **The opening's two lamps are one column with one lit at a time** ("Brightness" / "Brightness and color"), the existing `tape_panels.ChipColumn`.
+- **The opening does not run at full speed.** It was first built that way, as chapter 1's opening is. The stall check on the first 1080p60 render listed seven still stretches in it, 24 seconds in all: a steady picture at full speed is the same picture on every frame, however fast the clock is running. The opening now runs at eight lines a second (`Hook.SPEED`): the dot is seen painting the bars about once a second, and its two trips back to the top of the screen (1.17 lines with nothing lit) are over in 0.15 seconds. The screen's glow is longer there (0.8) so the picture stays whole. A test holds the speed and the longest dark stretch.
+- **`DETAIL` became `color.detail(cycles)`**: the stripes' width follows `--ripples`, so that they stay a little coarser than the ripple at any setting.
+- **The final video was joined from two runs.** Acts 1 to 5 are from the first full render (`--jobs 2`, 14 minutes). The opening was rendered again by itself after the change above, and the six were joined and the timing file rebuilt with the script's own `join` and `production.write_combined_beats`, as `main` does. Nothing in acts 1 to 5 changed between the two runs.
+- **No draft of the whole video was made.** Every act's stills were read at medium quality, act 4 and the opening were rendered at low quality and their frames read, and the whole video was then rendered once at 1080p60 and checked.
 - **No web research was needed** and nothing was added to the knowledge base. Every number on screen (227½; a tenth of a cycle is the toy's own) and in the article is from the index.
 - **"S-Video" is the brief's word.** The index has no document about S-Video. That brightness and color can travel on two wires is sourced (`tek_ntsc_video_measurements` p.40, `composite_decoder_wp` p.2); the name is used on the card and in one caption because the series calls appendix D by it.
 - **Nothing that already existed was edited.** `ColorScreen` subclasses `crt.CRTScreen`, the acts subclass `scene.ActScene` directly, and the lamps, the card and the title block are the existing ones.

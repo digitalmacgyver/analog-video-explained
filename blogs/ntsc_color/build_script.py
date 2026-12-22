@@ -28,13 +28,15 @@ LINES = {
     # ---- opening
     "Parts 1 to 3 sent one number down the wire at each moment: how bright.":
         ("In parts one to three, the wire carried one number at each moment: how bright.",
-         "The toy screen at full speed, showing bars in shades of gray. A lamp says the wire carries brightness."),
+         "The toy screen. Its dot paints a picture of bars in shades of gray, about once a second. A lamp says the "
+         "wire carries brightness."),
     "A color picture travels on the same one wire. Where does the color fit?":
         ("But a color picture travels on the same one wire. So where does the color fit?",
-         "The bars fill with color: white, yellow, cyan, green, magenta, red, blue. The lamp moves to \"brightness and color\"."),
+         "As the dot comes round again the bars fill with color: white, yellow, cyan, green, magenta, red, blue. "
+         "The lamp moves to \"brightness and color\"."),
     "It rides on top, as a fast ripple. And its timing says which color.":
         ("It rides on top of the brightness, as a fast ripple. And the ripple's timing says which color.",
-         "The color bars hold steady."),
+         "The dot goes on painting the color bars."),
 
     # ---- 1
     "One line of a picture of bars. The signal says how bright.":

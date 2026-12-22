@@ -3,10 +3,11 @@
 *Analog video from the ground up, appendix B.*
 
 [Part 1](../simple_cvbs_signals/article.md) built a television signal out of
-one number: at each moment, how bright the dot on the screen should be. Parts
-2 and 3 put that signal on a tape and took it off again. None of them said a
-word about color, although a short "colorburst" has sat at the start of every
-line since part 1 without being explained.
+one number: at each moment, how bright the dot on the screen should be. Part
+2 put that signal on a tape, and part 3 is about straightening out its timing
+on the way back. None of them says a word about color, although a short
+"colorburst" has sat at the start of every line since part 1 without being
+explained.
 
 This post walks through the animation
 [`ntsc_color.mp4`](media/ntsc_color.mp4), which explains it. No electronics
@@ -235,6 +236,8 @@ same information read off that dial.
   it is too small to draw.
 - **Every line of the picture is the same.** Real pictures change from line
   to line, which matters a great deal to the comb filter of appendix C.
+- **The opening's screen runs at about a picture a second,** so that the dot
+  can be seen painting it. A real set paints thirty.
 - **The colors are the ones a camera sends.** How a camera and a screen deal
   with brightness in between (gamma) is left out.
 
