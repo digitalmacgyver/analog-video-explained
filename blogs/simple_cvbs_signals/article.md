@@ -4,7 +4,9 @@
 
 An old picture-tube television never shows you a whole picture. At any instant
 it shows you **one glowing dot**. The dot moves so fast, and the screen keeps
-glowing for just long enough, that your eye fills in the rest.
+glowing for just long enough, that your eye fills in the rest. (The dot is
+where a thin beam of electrons strikes the inside of the glass. Here it is
+simply called the dot.)
 
 This post walks through the animation
 [`crt_illustration.mp4`](media/crt_illustration.mp4), which slows a toy
@@ -22,7 +24,9 @@ The proportions inside each line are the real ones.
 ![A steady picture of eight gray stripes](media/stills/crt_illustration_hook/01_steady_picture.png)
 
 At full speed the toy's picture looks steady: eight stripes, each fading from
-black on the left to white on the right. Slow it down about 16,000 times and
+black on the left to white on the right. The top and bottom stripes are only
+half as long as the rest. That is not a mistake; real television does the same,
+and "Two passes" below explains why. Slow it down about 16,000 times and
 the stripes start to flicker, then roll, and finally you can see what is really
 there: a single dot, sweeping from left to right, leaving a glowing trail that
 fades behind it.
@@ -73,8 +77,8 @@ does the television know when?
 
 The signal tells it. At the start of every line there is a sharp dip, well
 below black: the **sync pulse** (short for synchronizing). When the television
-sees it, it throws the dot back to the left edge. The dot's beam is switched
-off for the trip back, so nothing is drawn on the way.
+sees it, it throws the dot back to the left edge. The dot is switched off for
+the trip back, so nothing is drawn on the way.
 
 Zoom in on the gap between one line and the next and there is a little more
 going on:
@@ -106,7 +110,8 @@ One stripe is not a picture. So there is a second sweep, much slower, that
 moves the dot down the screen. Each time the dot snaps back to the left, it is
 a little lower, and the next line of signal becomes the next row of the
 picture. The table on the right of the animation keeps a copy of each line of
-signal, level with the row it painted.
+signal, level with the row it painted. Notice that the rows are drawn with
+gaps between them. We will come back to that.
 
 At the bottom, a much longer dip arrives: **vertical sync**. It is the same
 idea as the sync pulse at the start of a line, only longer, and it means "back
@@ -127,18 +132,17 @@ called a **frame**. The trick is called *interlacing*. It exists because the
 glow fades quickly: two quick half-pictures flicker less than one slow full
 one, and they need no more signal.
 
-How does the second pass manage to land in the gaps? A real beam does not move
-down in steps as the toy's does. It sinks steadily as it sweeps, so every line
-slopes a little:
+How does the second field manage to land in the gaps? On a real screen the dot
+does not move down in steps as the toy's does. It sinks steadily as it sweeps,
+so every row slopes a little:
 
-![The true path of the beam: sloping lines, the second pass between the lines of the first](media/stills/crt_illustration_act5/05_in_the_gaps.png)
+![The true path of the dot: sloping rows, the second field's between the first field's](media/stills/crt_illustration_act5/05_in_the_gaps.png)
 
-Each pass is four and a half lines long, not four or five. So the first pass
-ends half-way along a line, and the second pass starts half-way along one.
-Because the beam is sinking steadily the whole time, that half-line shift puts
-every line of the second pass half a step lower than the matching line of the
-first: exactly in the gaps. A real television does the same with 262½ lines in
-each pass.
+Each field is four and a half lines long, not four or five. So the first field
+ends half-way along a line, and the second field starts half-way along one.
+Because the dot is sinking steadily the whole time, that half-line shift puts
+every row of the second field half-way between two rows of the first: exactly
+in the gaps. A real television does the same with 262½ lines in each field.
 
 ## The whole machine
 
@@ -154,10 +158,18 @@ A real television does exactly this, with more lines and far faster:
 | | This toy | A real (NTSC) television |
 |---|---|---|
 | Lines in one complete picture | 9 | 525 |
-| Lines in each pass | 4½ | 262½ |
+| Lines with no picture in them | 2 | 40 |
+| Lines in each field | 4½ | 262½ |
 | Lines drawn each second | 1 | 15,734 |
 | Time to draw one line | 1 second | 63.6 millionths of a second |
-| Time for one pass | 4.5 seconds | 1/59.94 of a second |
+| Time for one field | 4½ seconds | 1/59.94 of a second |
+
+Count the rows on the toy's screen and you will find eight, not nine. One line
+of each field is spent on vertical sync and carries no picture. That leaves
+seven lines of picture, and because one field ends with half a line and the
+other starts with half a line, those seven lines land on eight rows: six full
+ones and two halves. A real television sets aside 20 lines of each field in the
+same way.
 
 The animation ends by speeding the toy back up. The dot blurs into rolling
 bands, and the bands settle into the steady stripes we started with. Nothing
@@ -182,13 +194,13 @@ what it leaves out or changes.
   and 15,734. The "16,000 times slower" in the opening compares line rates
   only.
 - **Rows are flat.** The toy moves the dot down in steps, so each row is
-  level. A real beam sinks steadily, so real lines slope very slightly. The
-  aside in "Two passes" shows the true path.
-- **Vertical sync is shrunk.** The toy spends one line per pass on vertical
-  sync, as one long pulse with brief notches in it. The real system
-  spends about 20 lines per pass on it: three lines of narrow "equalizing"
-  pulses, three lines of long pulses, three more lines of equalizing pulses,
-  then blank lines before the picture begins.
+  level. On a real screen the dot sinks steadily, so real rows slope very
+  slightly. The aside in "Two passes" shows the true path.
+- **Vertical sync is shrunk.** The toy spends one line per field on vertical
+  sync, as one long pulse with brief notches in it. The real system sets aside
+  20 lines per field: three lines of narrow "equalizing" pulses, three lines
+  of long pulses, three more lines of equalizing pulses, then blank lines
+  before the picture begins.
 - **The picture is as simple as possible.** Every line is the same ramp from
   black to white. A real picture's voltage wiggles in whatever way the scene
   demands.
@@ -220,6 +232,7 @@ what it leaves out or changes.
 | Sync pulse | 4.7 µs (7.4% of a line) | same |
 | Colorburst | 9 cycles, starting 19 cycles after the sync pulse begins | same |
 | Picture starts | 9.2 µs after the sync pulse begins (14.5% of a line) | same |
+| Lines with no picture | 20 in each field | SMPTE 170M-2004, section 13.3 and Table 3, p. 13 |
 | Where each field starts on the screen | first field top-left, second field top-center | AT&T, *Television Signal Analysis* (1963), p. 10; Grass Valley, *NTSC Studio Timing*, p. 8 |
 
 The project's reference index (see `docs/reference_index.md`) has the page

@@ -1,0 +1,79 @@
+# Narration script: How a television draws a picture
+
+Narration for `crt_illustration.mp4`, keyed to the video's clock. Times are minutes:seconds.
+
+This file is generated. The narration text is in `build_script.py` beside it, and the times come from
+`media/beats/crt_illustration.json`, which the renderer writes. After changing either, run
+`./venv/bin/python blogs/simple_cvbs_signals/build_script.py`.
+
+- Length: 3:26.0. Default settings: 9 lines, 1 line per second, 1080p60.
+- Each narration line fits the time its caption is on screen at an unhurried 2.6 words a second.
+- The caption column is the text on screen; the narration says the same thing in a speaking voice.
+- Say IRE as three letters. Say NTSC as four letters.
+- There is no recorded voice-over yet. The video is complete without sound: the captions carry it.
+
+## Opening  (0:00.0 to 0:21.8)
+
+| Time | On screen | Caption | Narration |
+|---|---|---|---|
+| 0:00.9 to 0:05.5 | The toy screen alone, showing a steady picture of eight stripes. The speed scale sits at 15,734. | This is a television picture. A tiny one, drawn very fast. | This is a television picture. A very small one, drawn very fast. |
+| 0:06.0 to 0:15.0 | The marker slides down the speed scale. The stripes flicker, break into rolling bands, then a single dot appears. | Slow it down about 16,000 times... | Let's slow it down. Not a little: about sixteen thousand times. Watch the steady picture start to flicker, then roll. |
+| 0:15.5 to 0:21.2 | The dot sweeps left to right, row after row, leaving a trail that fades. | ...and it turns out to be one moving dot. | And there it is. The whole picture was one moving dot. |
+
+## 1 · Voltage in, brightness out  (0:21.8 to 0:42.3)
+
+| Time | On screen | Caption | Narration |
+|---|---|---|---|
+| 0:22.7 to 0:28.7 | The dot is parked mid-screen. On the right, the signal plot draws a voltage rising and falling. | A video signal is a voltage that changes over time. | A video signal is a voltage that changes over time. One number, up and down. |
+| 0:29.2 to 0:35.2 | Same again: the dot brightens as the trace climbs and dims as it falls. | Higher voltage, brighter dot. Lower voltage, darker dot. | The dot simply follows it. Higher voltage, brighter dot. Lower voltage, darker dot. |
+| 0:35.7 to 0:41.7 | The 100 and 0 labels on the plot brighten. | Engineers count it in IRE units: near 0 is black, 100 is white. | Engineers measure it in I-R-E units. Near zero is black. One hundred is white. |
+
+## 2 · When becomes where  (0:42.3 to 1:06.3)
+
+| Time | On screen | Caption | Narration |
+|---|---|---|---|
+| 0:43.2 to 0:48.2 | The dot crosses the screen once a second. A gauge above the screen shows its sideways position. | Now sweep the dot from left to right while the voltage climbs. | Now sweep the dot from left to right while the voltage climbs. |
+| 0:48.7 to 0:53.7 | The stripe: dark at the left, bright at the right, fading before the dot returns. | The screen keeps glowing briefly where the dot has been. | The screen glows briefly wherever the dot has been, leaving a stripe. |
+| 0:54.2 to 1:00.2 | A second copy of the signal appears above the screen, drawn against position. Its marker rides exactly above the dot. | Earlier in the signal lands further left. Later lands further right. | Early in the signal lands on the left. Late in the signal lands on the right. |
+| 1:00.7 to 1:05.7 | A few more sweeps. | Timing decides position. Hold on to that idea. | Timing decides position. Hold on to that idea; we will need it. |
+
+## 3 · Getting back  (1:06.3 to 1:48.8)
+
+| Time | On screen | Caption | Narration |
+|---|---|---|---|
+| 1:07.2 to 1:12.2 | The dot keeps snapping back to the left at the end of each sweep. | At the right edge the dot has to get back. How does it know when? | At the right edge the dot must return. How does it know when? |
+| 1:12.7 to 1:17.5 | A dip to -40 appears at the start of every line in the signal plot. | The signal tells it: a sharp dip below black, the sync pulse. | The signal tells it, with a sharp dip below black: the sync pulse. |
+| 1:18.0 to 1:23.0 | Everything freezes for two seconds with the dot part-way back, dark, while the signal sits at the bottom of the dip. | The dot is switched off for the trip back, so nothing is drawn. | The dot is switched off for the trip back, so nothing is drawn. |
+| 1:23.5 to 1:28.8 | A small ripple has joined the dip. A box marks the gap in the signal plot, then the view changes to an enlargement of it. | Now look closely at the gap between one line and the next. | Look closely at the gap between one line and the next. |
+| 1:29.3 to 1:34.7 | Enlargement of the gap. Labels appear: front porch, sync pulse, back porch. | The dip is the sync pulse. The flat steps beside it are called porches. | The dip is the sync pulse. The flat steps beside it are called porches. |
+| 1:35.2 to 1:40.7 | The colorburst label appears over the nine ripples. | The ripple is the colorburst: a reference the television uses for color. | The little ripple is the colorburst, a reference the television uses for color. |
+| 1:41.2 to 1:48.2 | Back to the screen. The plot above it becomes the horizontal sweep history, scrolling upward. | Plot the dot's sideways position over time and you get a sawtooth. | Plot the dot's sideways position over time and you get a sawtooth: slow ramp, quick snap back. |
+
+## 4 · Stacking lines  (1:48.8 to 2:07.3)
+
+| Time | On screen | Caption | Narration |
+|---|---|---|---|
+| 1:49.7 to 1:55.0 | A vertical gauge and its history appear at the left. The dot steps down two rows after each line. | One stripe is not a picture. A second, slower sweep moves the dot down. | One stripe is not a picture. A second, slower sweep moves the dot down. |
+| 1:55.5 to 2:00.8 | The Lines table appears: one small copy of the signal per row, level with the row it painted. | Each line of signal becomes one row of the picture. Notice the gaps. | Each line of signal becomes one row of the picture. Notice the gaps. |
+| 2:01.2 to 2:06.7 | The long pulse in the signal plot; the dot, switched off, glides back up. | At the bottom a much longer dip arrives: vertical sync. Back to the top. | At the bottom, a much longer dip arrives. Vertical sync: back to the top. |
+
+## 5 · Two passes  (2:07.3 to 2:43.0)
+
+| Time | On screen | Caption | Narration |
+|---|---|---|---|
+| 2:08.2 to 2:13.5 | The dot starts half-way along the top row, then paints rows 3, 5 and 7. | The first pass skipped every other row. The second pass fills them in. | That first pass skipped every other row. The second pass fills them in. |
+| 2:14.0 to 2:19.1 | The Right now column appears and the row numbers take the two fields' colors. | Each pass is called a field. Two fields make one complete picture. | Each pass is called a field. Two fields make one complete picture. |
+| 2:19.6 to 2:24.7 | The second field again, with its indicator lit. | Two quick half-pictures flicker less than one slow full one. | Why bother? Two quick half-pictures flicker less than one slow full one. |
+| 2:25.2 to 2:30.5 | Full-screen aside: the true path of the first field, as sloping rows. | On a real screen the dot sinks steadily, so every row slopes a little. | On a real screen the dot sinks steadily, so every row slopes a little. |
+| 2:31.0 to 2:36.5 | The second field is added, starting at the top center. | A field is 4½ lines long, so the next one starts half-way along a line... | A field is four and a half lines, so the next starts mid-line. |
+| 2:37.0 to 2:42.4 | Both fields together, interleaved. | ...so field 2's rows land half-way between field 1's rows: in the gaps. | So the second field's rows land half-way between the first's: in the gaps. |
+
+## 6 · The whole machine  (2:43.0 to 3:26.0)
+
+| Time | On screen | Caption | Narration |
+|---|---|---|---|
+| 2:43.9 to 2:52.9 | Every panel running together for one complete picture. | Signal in. Two sweeps steering. One dot painting. | Here is the whole machine. The signal comes in. Two sweeps steer. And one dot does all the painting. |
+| 2:53.4 to 3:03.0 | A second complete picture. | Watch one thing at a time: the dot, the two sweeps, the signal, the rows. | Watch one thing at a time: the dot, the two sweeps, the signal, the rows filling in. They never fall out of step. |
+| 3:03.5 to 3:10.1 | Table: the toy beside real NTSC (525 lines, 262½ in each field, 15,734 lines a second). | A real television does the same, with more lines and far faster. | A real television does the same thing, with more lines, and enormously faster. |
+| 3:10.6 to 3:19.4 | The other panels fade away. The speed scale returns and its marker climbs back to 15,734. | Now speed it back up, and the dot becomes a picture again. | Now speed it back up. The dot blurs into bands, and the bands into a steady picture. |
+| 3:19.9 to 3:25.4 | The steady picture holds, then fades out. | It all depends on exact timing. Next: what happens when the timing slips. | It all depends on exact timing. Next time: what happens when the timing slips. |

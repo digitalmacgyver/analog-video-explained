@@ -1,12 +1,38 @@
 """The command-line tool: usage text, argument checking, and a real (tiny) render."""
 
 import json
+from pathlib import Path
 import subprocess
 
 import pytest
 from manim import config
 
 import crt_illustration as cli
+
+
+def narration_script():
+    """The module that builds the narration script, which lives beside the article."""
+    import importlib.util
+    path = Path(cli.__file__).resolve().parents[1] / "blogs" / "simple_cvbs_signals" / "build_script.py"
+    spec = importlib.util.spec_from_file_location("build_script", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_narration_script_refuses_a_caption_it_has_no_words_for(tmp_path, capsys):
+    script = narration_script()
+    caption = next(iter(script.LINES))
+    record = {"seconds": 12.0, "acts": [{"title": "", "start": 0.0, "seconds": 12.0, "captions": [
+        {"text": caption, "start": 0.0, "end": 6.0}, {"text": "A caption nobody wrote narration for.", "start": 6.0, "end": 12.0}]}]}
+    text, problems = script.build(record)
+    assert any("no narration for caption" in problem for problem in problems)
+    assert any("narration never used" in problem for problem in problems)        # the rest of the narration has no caption here
+    beats, target = tmp_path / "beats.json", tmp_path / "script.md"
+    beats.write_text(json.dumps(record))
+    assert script.main([str(beats), str(target)]) == 1 and not target.exists()   # nothing is written when it does not add up
+    record["acts"][0]["captions"] = [{"text": caption, "start": 0.0, "end": 0.5}]
+    assert any("too long" in problem for problem in script.build(record)[1])
 
 
 def run(argv, capsys):
@@ -179,6 +205,8 @@ def test_every_act_is_lint_clean_and_every_caption_can_be_read(lines, hz, tmp_pa
     assert not {"beam", "tv", "push", "sawtooths"} & set(words)
     named = next(i for i, text in enumerate(captions) if "is called a field" in text)
     assert not any("pass" in text.lower() for text in captions[named + 1:])     # once named, a pass is a field
+    if (lines, hz) == (9, 1.0):                                                 # the narration script covers the default cut
+        assert narration_script().build(record)[1] == []
 
 
 def test_join_makes_one_video_as_long_as_its_parts(tmp_path, capsys):

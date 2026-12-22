@@ -70,7 +70,7 @@ viz/avlib/                    shared library
     crt.py, charts.py, table.py, overlay.py, stage.py    the panels and cards
     qa.py                     layout lint, stills, contact sheets
 tests/                        model invariants, alignment between panels, layout lint, command line
-blogs/<topic>/                article.md and script.md
+blogs/<topic>/                article.md, script.md, and build_script.py, which writes script.md
 tools/docs_index/             scripts that build the reference index
 docs/reference_index.md       how the reference index is organised
 ```

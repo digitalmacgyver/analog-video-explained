@@ -32,7 +32,7 @@ viz/<name>_project_plan.md     its design and build plan
 viz/avlib/                     shared library: signal model, style, panels, QA
 tests/                         pytest: model invariants, alignment, layout lint
 tools/docs_index/              scripts and agent brief that build the reference index
-blogs/<topic>/article.md       blog post;  script.md = narration script
+blogs/<topic>/article.md       blog post;  script.md = narration script (written by build_script.py there)
 docs/reference_index.md        how the reference index is organised and rebuilt
 ```
 
@@ -56,7 +56,7 @@ docs/reference_index.md        how the reference index is organised and rebuilt
 Always run from the repo root with the venv's interpreter.
 
 ```bash
-./venv/bin/python -m pytest -q                      # model, layout and command-line tests (about 90 s)
+./venv/bin/python -m pytest -q                      # model, layout and command-line tests (about 2.5 minutes)
 ./venv/bin/python viz/crt_illustration.py --help    # usage for episode 1
 ./venv/bin/python viz/crt_illustration.py --act 3 --stills-only --quality medium --out /wintmp/analog_video/blog/simple_cvbs_signals/drafts
                                                     # one act's beat stills in seconds: the fast way to check layout
