@@ -133,3 +133,57 @@ def test_default_file_name_is_plain():
     assert cli.output_stem(cli.parse_args(["--act", "capstone"])) == "crt_illustration_capstone"
     assert cli.output_stem(cli.parse_args([])) == "crt_illustration"
     assert cli.output_stem(cli.parse_args(["--act", "3", "--hz", "0.5"])) == "crt_illustration_act3_hz0.5"
+
+
+# ---------------------------------------------------------------- the acts
+
+@pytest.mark.parametrize("lines, hz", [(9, 1.0), (5, 2.5), (13, 0.5)])
+def test_every_act_is_lint_clean_and_every_caption_can_be_read(lines, hz, tmp_path, capsys):
+    argv = ["--act", "all", "--stills-only", "--quality", "draft", "--lines", str(lines), "--hz", str(hz),
+            "--out", str(tmp_path), "--media-dir", str(tmp_path / "media")]
+    status, out, _ = run(argv, capsys)
+    assert status == 0
+    assert not list(tmp_path.glob("*.mp4"))
+    stem = cli.output_stem(cli.parse_args(argv))
+    record = json.loads((tmp_path / "beats" / f"{stem}.json").read_text())
+    assert [act["act"] for act in record["acts"]] == ["hook", "1", "2", "3", "4", "5", "6"]
+    start = 0.0
+    for act in record["acts"]:
+        assert act["start"] == pytest.approx(start, abs=1e-3)                   # acts follow one another exactly
+        start += act["seconds"]
+        assert len(act["beats"]) >= 3 and len(act["captions"]) >= 3
+        for beat in act["beats"]:
+            assert beat["lint"] == [], (act["act"], beat["name"], beat["lint"])
+            assert (tmp_path / beat["still"]).is_file()
+            assert act["start"] <= beat["seconds"] <= act["start"] + act["seconds"]
+        for caption in act["captions"]:
+            shown = caption["end"] - caption["start"]
+            assert shown >= cli.reading_time(caption["text"]) - 0.05, (act["act"], caption["text"], shown)
+    assert record["seconds"] == pytest.approx(start, abs=1e-3)
+    assert 150 <= record["seconds"] <= 420 or hz != 1.0                         # the default cut runs three to seven minutes
+
+
+def test_join_makes_one_video_as_long_as_its_parts(tmp_path, capsys):
+    parts = []
+    for i, frames in enumerate((1, 2)):
+        folder = tmp_path / f"part{i}"
+        status, _, _ = run(["--act", "capstone", "--lines", "5", "--hz", "5", "--frames", str(frames), "--quality", "draft",
+                            "--out", str(folder), "--media-dir", str(tmp_path / "media")], capsys)
+        assert status == 0
+        parts += list(folder.glob("*.mp4"))
+    whole = cli.join(parts, tmp_path / "it's whole.mp4")                        # an awkward name must not break it
+    info = probe(whole)
+    assert int(info["nb_read_frames"]) == 15 + 30                               # 1 s and 2 s at 15 frames a second
+    assert (info["width"], info["height"]) == (854, 480)
+    assert [p.name for p in tmp_path.iterdir() if p.suffix == ".txt"] == []     # the working list is tidied away
+
+
+def test_reading_time_grows_with_length_and_never_drops_below_three_seconds():
+    assert cli.reading_time("Short.") == 3.0
+    assert cli.reading_time("x" * 70) == pytest.approx(1.2 + 70 / 17)
+
+
+def test_numbers_are_rounded_the_way_one_would_say_them():
+    assert cli.round_to_two_figures(15734.27) == "16,000"
+    assert cli.round_to_two_figures(15734.27 / 0.5) == "31,000"
+    assert cli.round_to_two_figures(15734.27 / 2.5) == "6,300"

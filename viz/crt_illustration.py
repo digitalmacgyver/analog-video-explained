@@ -51,16 +51,22 @@ import json
 import math
 import re
 import shutil
+import subprocess
 import sys
 from dataclasses import dataclass
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from manim import FadeIn, FadeOut, Scene, config, linear, tempconfig  # noqa: E402
+from manim import (FadeIn, FadeOut, Rectangle, Scene, UpdateFromAlphaFunc, config, linear, smooth,  # noqa: E402
+                   squish_rate_func, tempconfig)
 
-from avlib import overlay, qa, style  # noqa: E402
-from avlib.raster import MiniRaster  # noqa: E402
+from avlib import layout, ntsc, overlay, qa, style  # noqa: E402
+from avlib.charts import AlignedTrace  # noqa: E402
+from avlib.draw import frame  # noqa: E402
+from avlib.layout import Box  # noqa: E402
+from avlib.crt import exposure_for  # noqa: E402
+from avlib.raster import AS, LineLoop, MiniRaster, ParkedDot, Switched  # noqa: E402
 from avlib.stage import ALL_PANELS, Stage  # noqa: E402
 
 DEFAULT_OUT = "/wintmp/analog_video/blog/simple_cvbs_signals"
@@ -73,9 +79,11 @@ QUALITIES = {                 # width, height, frames per second
     "high": (1920, 1080, 60),
     "4k": (3840, 2160, 60),
 }
+VIDEO_TITLE = "How a television draws a picture"
+VIDEO_SUBTITLE = "Analog video from the ground up \u00b7 Part 1"
 MAX_LINES = 63                # beyond this a row is only a few pixels tall
-BLUR_ABOVE = 0.25             # lines per video frame beyond which the beam cannot be followed
-CAPTION_FADE = 0.4            # seconds
+CAPTION_OUT, CAPTION_IN = 0.2, 0.3   # seconds to fade a caption out, and the next one in
+CURTAIN = 0.6                 # seconds for an act to fade in or out
 
 
 # ---------------------------------------------------------------- arguments
@@ -176,6 +184,29 @@ class Settings:
 SETTINGS: Settings | None = None      # set by render_act before a scene is built
 
 
+@dataclass
+class Change:
+    """Something that eases from 0 to 1 over `seconds` while other things carry on.
+
+    `step(a)` applies the change at progress a; `mobject` is what has to be
+    redrawn while it happens.
+    """
+    mobject: object
+    step: object
+    seconds: float = 0.8
+
+
+def reading_time(text: str) -> float:
+    """Seconds a caption must stay up: time to read it, and never less than three."""
+    return max(3.0, 1.2 + len(text) / 17)
+
+
+def round_to_two_figures(value: float) -> str:
+    """15734 -> '16,000': a number as one would say it."""
+    digits = math.floor(math.log10(abs(value))) - 1
+    return f"{round(value, -digits):,.0f}" if digits >= 0 else f"{round(value, -digits):g}"
+
+
 class ActScene(Scene):
     """Shared machinery for the acts: one stage, one clock, captions, beats and stills.
 
@@ -192,23 +223,46 @@ class ActScene(Scene):
         self.fps = float(config.frame_rate)
         self.stage: Stage | None = None
         self.beats: list[dict] = []
+        self.captions: list[dict] = []
         self._caption = None
+        self._caption_text = None     # as written: Manim's own copy drops the spaces
+        self._caption_since = 0.0
         self._title = None
+        self._card = None
         self._due = 0.0               # seconds of video asked for so far
         self._frames_done = 0
 
     # -- building
 
-    def make_stage(self, model, panels=ALL_PANELS, t_start: float = 0.0, **options) -> Stage:
-        self.stage = Stage(model, hz=self.s.hz, panels=panels, t_start=t_start, **options)
-        per_frame = self.s.hz / self.fps
-        if per_frame > BLUR_ABOVE:    # too fast to follow a dot: show the screen as a camera would
-            self.stage.exposure.set_value(per_frame)
+    def make_stage(self, model, panels=ALL_PANELS, t_start: float = 0.0, clock: float | None = None,
+                   **options) -> Stage:
+        """Build the stage, with the clock at `clock` (default: t_start, a dark screen)."""
+        self.stage = Stage(model, hz=self.s.hz, panels=panels, t_start=t_start, clock=clock, **options)
+        # At speeds too fast to follow a dot, the screen is drawn as a camera would record it.
+        self.stage.exposure.set_value(exposure_for(self.s.hz / self.fps))
+        self.stage.refresh()
         self.add(*self.stage.mobjects())
         if self.title:
             self._title = overlay.act_title(self.title)
             self.add(self._title)
         return self.stage
+
+    def _curtain(self, start: float, end: float) -> None:
+        curtain = Rectangle(width=layout.FRAME_W + 1, height=layout.FRAME_H + 1, fill_color=style.BG,
+                            fill_opacity=start, stroke_width=0)
+        self.add(curtain)
+        self.play(curtain.animate(rate_func=linear).set_fill(opacity=end), run_time=self._span(CURTAIN) - 1e-9)
+        if end == 0:
+            self.remove(curtain)
+
+    def open(self) -> None:
+        """Fade the act in from the background colour."""
+        self._curtain(1.0, 0.0)
+
+    def close(self) -> None:
+        """Let the last caption be read, then fade the act out."""
+        self._settle_caption()
+        self._curtain(0.0, 1.0)
 
     # -- time
 
@@ -223,28 +277,103 @@ class ActScene(Scene):
     def now(self) -> float:
         return self._frames_done / self.fps
 
-    def run(self, lines: float, *animations) -> None:
+    def _animations(self, changes, length: float) -> list:
+        out = []
+        for change in changes:
+            ease = squish_rate_func(smooth, 0.0, min(1.0, change.seconds / length))
+            out.append(UpdateFromAlphaFunc(change.mobject, lambda _m, a, step=change.step: step(a), rate_func=ease))
+        return out
+
+    def run(self, lines: float, *changes: Change) -> None:
         """Let the model clock advance by `lines` line periods at the chosen rate."""
         length = self._span(self.stage.seconds(lines))
-        self.play(self.stage.clock.animate(rate_func=linear).increment_value(lines), *animations,
-                  run_time=length - 1e-9)
+        self.play(self.stage.clock.animate(rate_func=linear).increment_value(lines),
+                  *self._animations(changes, length), run_time=length - 1e-9)
 
-    def hold(self, seconds: float) -> None:
-        """Freeze everything for a moment."""
-        self.wait(self._span(seconds) + 1e-9, frozen_frame=True)
+    def run_to(self, tau: float, *changes: Change) -> None:
+        """Let the clock run on to `tau`."""
+        self.run(tau - self.stage.clock.get_value(), *changes)
+
+    def hold(self, seconds: float, *changes: Change) -> None:
+        """Freeze the clock, and with it every panel, for a moment."""
+        length = self._span(seconds)
+        if changes:
+            self.play(*self._animations(changes, length), run_time=length - 1e-9)
+        else:
+            self.wait(length + 1e-9, frozen_frame=True)
+
+    def drive(self, seconds: float, speed_from: float, speed_to: float, on_speed=None) -> None:
+        """Advance the clock for `seconds` while its speed slides between two values (lines per second).
+
+        The speed changes by the same factor every second, and the screen's
+        exposure follows it, so a picture too fast to follow is drawn as a
+        camera would see it.
+        """
+        length = self._span(seconds)
+        start = self.stage.clock.get_value()
+        k = math.log(speed_to / speed_from)
+
+        def step(_mobject, a):
+            lines = speed_from * length * (a if k == 0 else math.expm1(k * a) / k)
+            speed = speed_from * math.exp(k * a)
+            self.stage.clock.set_value(start + lines)
+            self.stage.exposure.set_value(exposure_for(speed / self.fps))
+            if on_speed:
+                on_speed(speed)
+
+        self.play(UpdateFromAlphaFunc(self.stage.clock, step, rate_func=linear), run_time=length - 1e-9)
+
+    @staticmethod
+    def drive_lines(seconds: float, speed_from: float, speed_to: float) -> float:
+        """How far the clock moves during such a drive."""
+        k = math.log(speed_to / speed_from)
+        return speed_from * seconds * (1.0 if k == 0 else math.expm1(k) / k)
+
+    def fade(self, panel, to: float = 1.0, seconds: float = 0.8) -> Change:
+        """Bring a panel in (or take it out) while the clock runs or holds."""
+        start = panel.presence
+        return Change(panel.static, lambda a: panel.set_presence(start + (to - start) * a), seconds)
+
+    # -- cards
+
+    def card_in(self, card, seconds: float = 0.6) -> None:
+        """Dim the stage and lay a card over it, showing its first layer. The clock stands still."""
+        self._card = card
+        card.shown = 1
+        self.play(FadeIn(card.backdrop), FadeIn(card.layers[0]), run_time=self._span(seconds) - 1e-9)
+
+    def card_more(self, seconds: float = 0.6) -> None:
+        """Bring in the card's next layer."""
+        card = self._card
+        self.play(FadeIn(card.layers[card.shown]), run_time=self._span(seconds) - 1e-9)
+        card.shown += 1
+
+    def card_out(self, seconds: float = 0.6) -> None:
+        card, self._card = self._card, None
+        self.play(FadeOut(card.backdrop), *(FadeOut(layer) for layer in card.layers[:card.shown]),
+                  run_time=self._span(seconds) - 1e-9)
 
     # -- words
 
+    def _settle_caption(self) -> None:
+        """Before a caption goes: make sure it has been up long enough to read."""
+        if self._caption is None:
+            return
+        short = reading_time(self._caption_text) - (self.now - self._caption_since)
+        if short > 1e-6:
+            self.hold(short + 0.5 / self.fps)      # half a frame more, so rounding to whole frames never cuts it short
+        self.captions[-1]["end"] = round(self.now, 4)
+
     def say(self, text: str | None) -> None:
-        """Replace the caption. Takes CAPTION_FADE seconds; the clock stands still meanwhile."""
-        changes = []
+        """Replace the caption. The clock stands still while the words change."""
         if self._caption is not None:
-            changes.append(FadeOut(self._caption))
-        self._caption = overlay.caption(text) if text else None
+            self._settle_caption()
+            self.play(FadeOut(self._caption), run_time=self._span(CAPTION_OUT) - 1e-9)
+        self._caption, self._caption_text = (overlay.caption(text), text) if text else (None, None)
         if self._caption is not None:
-            changes.append(FadeIn(self._caption))
-        if changes:
-            self.play(*changes, run_time=self._span(CAPTION_FADE) - 1e-9)
+            self.play(FadeIn(self._caption), run_time=self._span(CAPTION_IN) - 1e-9)
+            self._caption_since = self.now
+            self.captions.append({"text": text, "start": round(self.now, 4), "end": None})
 
     # -- record
 
@@ -258,22 +387,28 @@ class ActScene(Scene):
         self.beats.append({
             "name": name, "seconds": round(self.now, 4),
             "clock": None if self.stage is None else round(self.stage.clock.get_value(), 6),
-            "caption": None if self._caption is None else self._caption.text,
+            "caption": self._caption_text,
             "still": str(still.relative_to(self.s.out)),
+            "lint": self.lint(),
         })
 
     def lint(self) -> list[str]:
-        """Layout problems in what is on screen now (stage, title and current caption)."""
-        items = [] if self.stage is None else self.stage.lint_items()
-        if self._title is not None:
-            items.append(qa.LintItem("title", self._title, "text"))
+        """Layout problems in what is on screen now: the card if one is up, else the stage and title; and the caption."""
+        if self._card is not None:
+            items = self._card.lint_items()
+        else:
+            items = [] if self.stage is None else self.stage.lint_items()
+            if self._title is not None:
+                items.append(qa.LintItem("title", self._title, "text"))
         if self._caption is not None:
             items.append(qa.LintItem("caption", self._caption, "text"))
         return qa.lint(items)
 
     def tear_down(self):
-        record = {"name": self.s.stem, "act": self.act, "lines": self.s.lines, "hz": self.s.hz, "fps": self.fps,
-                  "seconds": round(self.now, 4), "beats": self.beats}
+        if self.captions and self.captions[-1]["end"] is None:
+            self.captions[-1]["end"] = round(self.now, 4)
+        record = {"name": self.s.stem, "act": self.act, "title": self.title, "lines": self.s.lines, "hz": self.s.hz,
+                  "fps": self.fps, "seconds": round(self.now, 4), "captions": self.captions, "beats": self.beats}
         path = self.s.out / "beats" / f"{self.s.stem}.json"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(record, indent=1), encoding="utf-8")
@@ -294,7 +429,254 @@ class Capstone(ActScene):
                 self.beat(f"frame {frame} field {field} done")
 
 
-ACTS: dict[str, type[ActScene]] = {"capstone": Capstone}
+class Hook(ActScene):
+    """A steady picture, slowed down until it turns out to be one moving dot."""
+
+    act = "hook"
+    STEADY, SLOWING, LINES_AFTER = 4.0, 9.0, 5.0      # seconds, seconds, line periods
+
+    def construct(self):
+        model = MiniRaster(self.s.lines)
+        fast, slow = ntsc.FH_HZ, self.s.hz            # a real set's line rate, and ours
+        # Start the clock so that the slow-down ends exactly as the first line of a picture begins.
+        travel = self.drive_lines(self.STEADY, fast, fast) + self.drive_lines(self.SLOWING, fast, slow)
+        begin = 1.0 + model.period * math.ceil(travel / model.period) - travel
+        scale = overlay.SpeedScale(slow, fast)
+        name = overlay.VideoTitle(VIDEO_TITLE, VIDEO_SUBTITLE)
+        stage = self.make_stage(model, panels=("crt",), t_start=-math.inf, clock=begin, extras=[scale, name])
+        stage.exposure.set_value(exposure_for(fast / self.fps))
+        stage.refresh()
+        self.open()
+        self.say("This is a television picture. A tiny one, drawn very fast.")
+        self.drive(self.STEADY, fast, fast, on_speed=scale.set)
+        self.beat("steady picture")
+        self.say(f"Slow it down about {round_to_two_figures(fast / slow)} times...")
+        self.drive(self.SLOWING, fast, slow, on_speed=scale.set)
+        stage.exposure.set_value(exposure_for(slow / self.fps))
+        self.beat("slowed down")
+        self.say("...and it turns out to be one moving dot.")
+        self.run(self.LINES_AFTER)
+        self.beat("one moving dot")
+        self.close()
+
+
+class Act1(ActScene):
+    """Brightness follows voltage: a dot that stays put while a voltage rises and falls."""
+
+    act = "1"
+    title = "1 \u00b7 Voltage in, brightness out"
+
+    def construct(self):
+        rows = self.s.lines - 1
+        model = ParkedDot(rows=rows, row=rows // 2 - 1)
+        stage = self.make_stage(model, panels=("crt", "signal"), signal_window=model.period)
+        self.open()
+        self.say("A video signal is a voltage that changes over time.")
+        self.run(model.period / 2)
+        self.beat("voltage high")
+        self.run(model.period / 2)
+        self.say("Higher voltage, brighter dot. Lower voltage, darker dot.")
+        self.run(model.period / 2)
+        self.beat("bright dot")
+        self.run(model.period / 2)
+        self.say("Engineers count it in IRE units: near 0 is black, 100 is white.")
+        guides = [stage.signal.guides[ire] for ire in (ntsc.IRE_WHITE, ntsc.IRE_BLANK)]
+        brighten = Change(stage.signal.static, lambda a: [g.set_fill(color=style.TEXT if a > 0.5 else style.MUTED)
+                                                         for g in guides], 0.4)
+        self.run(model.period / 2, brighten)
+        self.beat("ire scale")
+        self.run(model.period / 2)
+        self.close()
+
+
+class Act2(ActScene):
+    """When becomes where: the dot sweeps while the voltage climbs, and leaves a stripe."""
+
+    act = "2"
+    title = "2 \u00b7 When becomes where"
+
+    def construct(self):
+        rows = self.s.lines - 1
+        model = LineLoop(rows=rows, row=rows // 2 - 1, sync=False, burst=False)
+        aligned = AlignedTrace(model, layout.row_axis(rows))
+        aligned.set_presence(0.0)
+        stage = self.make_stage(model, panels=("crt", "signal", "h_gauge"), t_start=AS, hidden=("h_gauge",),
+                                extras=[aligned])
+        self.open()
+        self.say("Now sweep the dot from left to right while the voltage climbs.")
+        self.run(4.6, self.fade(stage.h_gauge))
+        self.beat("sweeping")
+        self.run(0.4)
+        self.say("The screen keeps glowing briefly where the dot has been.")
+        self.run(4.6)
+        self.beat("glow")
+        self.run(0.4)
+        self.say("Earlier in the signal lands further left. Later lands further right.")
+        self.run(5.6, self.fade(aligned))
+        self.beat("when is where")
+        self.run(0.4)
+        self.say("Timing decides position. Hold on to that idea.")
+        self.run(5.0)
+        self.close()
+
+
+class Act3(ActScene):
+    """Going back: the sync pulse, the dark return trip, the gap between lines, the sawtooth."""
+
+    act = "3"
+    title = "3 \u00b7 Getting back"
+    SYNC_FROM, BURST_FROM = 5.0, 12.0        # the line on which each first appears in the signal
+
+    def construct(self):
+        rows = self.s.lines - 1
+        row = rows // 2 - 1
+        model = Switched([(-math.inf, LineLoop(rows, row, sync=False, burst=False)),
+                          (self.SYNC_FROM, LineLoop(rows, row, burst=False)), (self.BURST_FROM, LineLoop(rows, row))])
+        aligned = AlignedTrace(model, layout.row_axis(rows))
+        stage = self.make_stage(model, panels=("crt", "signal", "h_gauge", "h_history"), t_start=AS,
+                                hidden=("h_history",), extras=[aligned])
+        self.open()
+        self.say("At the right edge the dot has to get back. How does it know when?")
+        self.run_to(self.SYNC_FROM - 0.25)
+        self.beat("how does it know")
+        self.say("The signal tells it: a sharp dip below black, the sync pulse.")
+        self.run_to(self.SYNC_FROM + 4.6)
+        self.beat("sync pulse")
+        self.say("The beam is switched off for the trip back, so nothing is drawn.")
+        self.run_to(self.SYNC_FROM + 5.05)                   # part-way back, inside the sync pulse
+        self.hold(2.0)
+        self.beat("beam off")
+        self.run_to(self.BURST_FROM - 0.25)
+        self.say("Now look closely at the gap between one line and the next.")
+        self.run_to(self.BURST_FROM + 1.6)                   # the gap has just been drawn in the middle of the plot
+        zoom = Box(layout.TIME_AXIS(1 + overlay.BlankingCard.SPAN[0]), layout.TIME_AXIS(1 + overlay.BlankingCard.SPAN[1]),
+                   layout.SIGNAL_PLOT.bottom + 0.04, layout.SIGNAL_PLOT.top - 0.04)
+        locator = frame(zoom, radius=0.05, fill_opacity=0.0, edge=style.TEXT, px=2.0)
+        self.play(FadeIn(locator), run_time=self._span(0.4) - 1e-9)
+        self.hold(1.0)
+        self.beat("where to look")
+        self.card_in(overlay.BlankingCard())
+        self.remove(locator)
+        self.hold(1.5)
+        self.say("The dip is the sync pulse. The flat steps beside it are called porches.")
+        self.card_more()
+        self.hold(3.0)
+        self.beat("porches")
+        self.say("The ripple is the colorburst: a reference the TV uses to get colour right.")
+        self.card_more()
+        self.hold(3.0)
+        self.beat("colorburst")
+        self.card_out()
+        self.hold(0.5, self.fade(aligned, 0.0, 0.5))
+        self.say("Plot the dot's sideways position over time and you get a sawtooth.")
+        self.run(4.6, self.fade(stage.h_history))
+        self.beat("sawtooth")
+        self.run(2.4)
+        self.close()
+
+
+class Act4(ActScene):
+    """Stacking lines: the vertical sweep, one row per line, and vertical sync."""
+
+    act = "4"
+    title = "4 \u00b7 Stacking lines"
+
+    def construct(self):
+        model = MiniRaster(self.s.lines)
+        half = self.s.lines // 2
+        stage = self.make_stage(model, t_start=1.0, color_by_field=False, hidden=("v_gauge", "v_history", "table"),
+                                panels=("crt", "signal", "h_gauge", "h_history", "v_gauge", "v_history", "table"))
+        self.open()
+        self.say("One stripe is not a picture. A second, slower push moves the dot down.")
+        self.hold(2.0, self.fade(stage.v_gauge), self.fade(stage.v_history))
+        first = 1.0 + max(1, half // 2)                      # watch this many lines before the table comes in
+        self.run_to(first - 0.3)
+        self.beat("moving down")
+        self.run_to(first)
+        self.say("Each line of signal becomes one row of the picture.")
+        self.hold(1.5, self.fade(stage.table))
+        self.run_to(half + 0.5)                              # the end of the first pass
+        self.beat("rows")
+        self.say("At the bottom a much longer dip arrives: vertical sync. Back to the top.")
+        self.hold(1.5)
+        self.run_to(half + 1.2)
+        self.beat("vertical sync")
+        self.run_to(half + 1.5)
+        self.close()
+
+
+class Act5(ActScene):
+    """Two passes: the second field fills the gaps, and why it lands there."""
+
+    act = "5"
+    title = "5 \u00b7 Two passes"
+
+    def construct(self):
+        lines = self.s.lines
+        model = MiniRaster(lines)
+        half = lines // 2
+        stage = self.make_stage(model, t_start=1.0, clock=half + 1.5, color_by_field=False, hidden=("status",))
+        self.open()
+        self.say("The first pass skipped every other row. The second pass fills them in.")
+        self.hold(1.6)
+        self.run_to(lines - 0.3)
+        self.beat("second pass")
+        self.run_to(lines)
+        self.say("Each pass is called a field. Two fields make one complete picture.")
+        tint = Change(stage.table.static, stage.table.color_rows, 0.8)
+        self.run_to(lines + half + 0.3, self.fade(stage.status), tint)
+        self.beat("fields")
+        self.run_to(lines + half + 0.5)
+        self.say("Two quick half-pictures flicker less than one slow full one.")
+        self.run_to(2 * lines - 0.2)
+        self.beat("less flicker")
+        self.run_to(2 * lines)
+        self.card_in(overlay.InterlaceCard(model))
+        self.say("A real beam sinks steadily as it sweeps, so every line slopes a little.")
+        self.card_more()
+        self.hold(3.0)
+        self.beat("first pass path")
+        self.say(f"A pass is {half}\u00bd lines long, so the next one starts half-way along a line...")
+        self.card_more()
+        self.hold(3.0)
+        self.say("...which puts every line of the second pass half a step lower: in the gaps.")
+        self.hold(3.0)
+        self.beat("in the gaps")
+        self.card_out()
+        self.close()
+
+
+class Act6(ActScene):
+    """The whole machine at once, then the toy beside the real thing."""
+
+    act = "6"
+    title = "6 \u00b7 The whole machine"
+
+    def construct(self):
+        lines = self.s.lines
+        self.make_stage(MiniRaster(lines))
+        self.open()
+        self.say("Signal in. Two sweeps steering. One dot painting.")
+        self.run(lines - 0.4)
+        self.beat("first picture")
+        self.run(0.4)
+        self.say("Watch one thing at a time: the dot, the sawtooths, the signal, the rows.")
+        self.run(lines - 0.4)
+        self.beat("second picture")
+        self.run(0.4)
+        self.card_in(overlay.NumbersCard(lines, self.s.hz))
+        self.say("A real television does the same, with more lines and far faster.")
+        self.hold(6.0)
+        self.beat("the real numbers")
+        self.card_out()
+        self.say("It all depends on exact timing. Next: what happens when the timing slips.")
+        self.run(lines / 2)
+        self.beat("ending")
+        self.close()
+
+
+ACTS: dict[str, type[ActScene]] = {"capstone": Capstone, "hook": Hook, "1": Act1, "2": Act2, "3": Act3, "4": Act4,
+                                   "5": Act5, "6": Act6}
 ALL_ACTS = ("hook", "1", "2", "3", "4", "5", "6")
 
 
@@ -323,6 +705,38 @@ def render_act(act: str, args: argparse.Namespace, out: Path) -> Path | None:
     shutil.move(str(movie), final)
     shutil.rmtree(partial, ignore_errors=True)      # the working pieces are as big as the result
     return final
+
+
+def join(videos, final) -> Path:
+    """Join videos of the same format end to end, without re-encoding."""
+    final = Path(final)
+    listing = final.parent / (final.stem + ".parts.txt")
+    quoted = [str(Path(v).resolve()).replace("'", "'\\''") for v in videos]
+    listing.write_text("".join(f"file '{name}'\n" for name in quoted), encoding="utf-8")
+    try:
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(listing),
+                        "-c", "copy", str(final)], check=True)
+    finally:
+        listing.unlink(missing_ok=True)
+    return final
+
+
+def write_combined_beats(args: argparse.Namespace, out: Path, acts) -> Path:
+    """One beats file for the whole video: each act's captions and beats, on the joined video's clock."""
+    start, combined = 0.0, []
+    for act in acts:
+        record = json.loads((out / "beats" / f"{output_stem(args, act)}.json").read_text(encoding="utf-8"))
+        for entry in record["captions"]:
+            entry["start"], entry["end"] = round(entry["start"] + start, 4), round(entry["end"] + start, 4)
+        for entry in record["beats"]:
+            entry["seconds"] = round(entry["seconds"] + start, 4)
+        combined.append({"act": record["act"], "title": record["title"], "start": round(start, 4),
+                         "seconds": record["seconds"], "captions": record["captions"], "beats": record["beats"]})
+        start += record["seconds"]
+    path = out / "beats" / f"{output_stem(args)}.json"
+    path.write_text(json.dumps({"name": output_stem(args), "lines": args.lines, "hz": args.hz,
+                                "seconds": round(start, 4), "acts": combined}, indent=1), encoding="utf-8")
+    return path
 
 
 def write_poster(args: argparse.Namespace, out: Path) -> Path:
@@ -363,9 +777,19 @@ def main(argv=None) -> int:
     if missing:
         print(f"error: act {missing[0]} is not built yet", file=sys.stderr)
         return 1
+    videos = []
     for act in acts:
         video = render_act(act, args, out)
-        print(video if video else out / "stills" / output_stem(args, act))
+        videos.append(video)
+        print(video if video else out / "stills" / output_stem(args, act), flush=True)
+    if args.act == "all":
+        print(write_combined_beats(args, out, acts))
+        if not args.stills_only:
+            try:
+                print(join(videos, out / f"{output_stem(args)}.mp4"))
+            except (OSError, subprocess.CalledProcessError) as exc:
+                print(f"error: could not join the acts into one video: {exc}", file=sys.stderr)
+                return 1
     return 0
 
 

@@ -448,5 +448,6 @@ class ParkedDot(ScanModel):
         """No trail: just a soft patch at the dot, as bright as the signal says right now."""
         cols = (np.arange(width) + 0.5) / width
         glow = np.zeros((self.rows, width))
-        glow[self.row] = float(self.luma(tau)) * np.exp(-0.5 * ((cols - self.x) / 0.035) ** 2)
+        sigma = 0.14 / self.rows                     # about as wide as a row is tall, on a 4:3 screen
+        glow[self.row] = float(self.luma(tau)) * np.exp(-0.5 * ((cols - self.x) / sigma) ** 2)
         return glow

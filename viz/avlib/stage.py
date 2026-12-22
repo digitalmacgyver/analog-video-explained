@@ -39,7 +39,8 @@ class Stage:
 
     def __init__(self, model: ScanModel, hz: float = 1.0, panels: Iterable[str] = ALL_PANELS,
                  t_start: float = 0.0, color_by_field: bool = True, h_span: float = 3.0,
-                 hidden: Iterable[str] = (), extras: Iterable[Panel] = (), signal_window: float | None = None):
+                 hidden: Iterable[str] = (), extras: Iterable[Panel] = (), signal_window: float | None = None,
+                 clock: float | None = None):
         if not hz > 0:
             raise ValueError(f"hz must be greater than zero (got {hz!r})")
         panels, hidden, extras = tuple(panels), tuple(hidden), tuple(extras)
@@ -50,7 +51,7 @@ class Stage:
         if absent:
             raise ValueError(f"cannot hide {absent[0]!r}: it is not one of this stage's panels")
         self.model, self.hz, self.t_start = model, float(hz), t_start
-        self.clock = ValueTracker(t_start)
+        self.clock = ValueTracker(t_start if clock is None else clock)
         self.exposure = ValueTracker(0.0)
         self.x_map = layout.X_AXIS
         self.y_map = layout.row_axis(model.rows)
