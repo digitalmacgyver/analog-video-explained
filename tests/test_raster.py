@@ -199,8 +199,8 @@ def test_vertical_return_spans_exactly_the_sync_line(m):
         y = m.beam_y(start + np.linspace(0, 1, 200))
         assert np.all(np.diff(y) <= 1e-12)            # only ever moves up during the return
         assert m.beam_y(start + 0.5) == pytest.approx((src + dst) / 2)   # half-way at the half-way point
-        assert m.beam_y(start + 0.05) < src - 0.01    # already moving just after sync begins
-        assert m.beam_y(start + 0.95) > dst + 0.01    # still moving just before it ends
+        assert m.beam_y(start + 0.05) < src - 0.003 * (src - dst)    # already moving just after sync begins
+        assert m.beam_y(start + 0.95) > dst + 0.003 * (src - dst)    # still moving just before it ends
 
 
 def test_beam_position_is_continuous(m):
