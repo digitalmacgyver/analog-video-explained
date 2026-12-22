@@ -76,17 +76,15 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import numpy as np  # noqa: E402
-
-from avlib import layout, ntsc, overlay, production, scene, style  # noqa: E402
+from avlib import layout, ntsc, overlay, production, scene, style, tape_scene  # noqa: E402
 from avlib import tape_layout as tl  # noqa: E402
 from avlib import tape_panels as tp  # noqa: E402
-from avlib.charts import DeflectionGauge, StripChart  # noqa: E402
 from avlib.crt import CRTScreen  # noqa: E402
 from avlib.production import QUALITIES, join, layout_problems  # noqa: E402,F401
 from avlib.raster import POST, LineLoop, MiniRaster  # noqa: E402
 from avlib.scene import reading_time  # noqa: E402,F401
 from avlib.tape import Deck, OffTape, SteadyTV, Writing  # noqa: E402
+from avlib.tape_scene import AFTERGLOW, screen_panels, wobble_parts  # noqa: E402,F401
 
 DEFAULT_OUT = "/wintmp/analog_video/blog/helical_scan_timing"
 NAME = "helical_scan"
@@ -97,14 +95,8 @@ MAX_LINES = 63                # beyond this a row is only a few pixels tall
 DEFAULT_HZ = 0.5              # a line every two seconds: slow enough to see what is coming next
 DEFAULT_PACE = 1.5            # each sentence stays up half as long again as bare reading time
 FAULTS = {"drum": 0.5, "tape": 2.0, "stretch": 1.5, "wobble": 0.12}       # how big each fault is unless told otherwise
-
-# The "real machine" wobble: two slow swings, the second twice as quick and half as big.
-WOBBLE_SHARES = (2 / 3, 1 / 3)       # how the largest error is split between them
-WOBBLE_ROLL = (0.55, 0.85)           # times a second each one's bend rolls through the picture at full speed
 GAUGE_MARGIN = 0.2           # how far a gauge's scale runs beyond the slowest and the fastest thing it has to show
-AFTERGLOW = 0.3              # of a point's glow is left when the dot returns: this chapter's screens keep a whole picture
-#                              in view, because its subject is the shape of the picture, not the moving dot
-WOBBLE_PHASE = -math.pi / 3          # where in its swing the first is as a field begins: late at the top, early at the bottom
+#                              (the everyday wobble, the television's stage and the screens' afterglow are in avlib/tape_scene.py)
 
 
 # ---------------------------------------------------------------- arguments
@@ -194,39 +186,6 @@ def timing_panels(deck: Deck, drum_factor: float, stretch_factor: float) -> dict
     }
 
 
-def screen_panels(tv: SteadyTV) -> dict:
-    """Part 1's television fed from the tape: screen, its own sweep, the signal, when each row's line arrived, and a verdict."""
-    sweep = StripChart("h_history", layout.H_HISTORY, tv, layout.X_AXIS, "x", style.HDEF, 3.0, (0.0, 1.0), -math.inf)
-    sweep._add_text("heading0", style.put(style.label("The television's sweep", size=style.SIZE_HEADING),
-                                          layout.H_HISTORY.left, layout.HEADING_Y))
-    sweep.add_time_note(layout.H_HISTORY.right, layout.HEADING_Y, "right")
-    return {
-        "crt": CRTScreen(tv, layout.X_AXIS, layout.row_axis(tv.rows), -math.inf),
-        "h_gauge": DeflectionGauge("h_gauge", layout.H_GAUGE, layout.X_AXIS, "x", style.HDEF, tv.beam_x, (0.0, 1.0)),
-        "h_history": sweep,
-        "signal": tp.OffTapeTrace(layout.SIGNAL_PLOT, tv, layout.TIME_AXIS, layout.IRE_AXIS, window=2, t_start=-math.inf,
-                                  ghost=tv.raster, beat=True),
-        "starts": tp.LineStarts(tv), "verdict": tp.verdict_column(tv),
-    }
-
-
-def wobble_parts(amount: float, field: float, start: float) -> list[tuple[float, float, float]]:
-    """The "real machine" wobble beginning at `start`: swings for `Deck.wobble` that never add up to more than `amount`.
-
-    Each swing is locked almost to the field rate: a shade faster than a
-    whole number of swings to a field. So at full speed the bend they put in
-    the picture rolls slowly through it (`WOBBLE_ROLL` times a second), and
-    slowed down it hardly moves. They begin in step with the fields, so the
-    bend has the same shape whenever it starts.
-    """
-    parts = []
-    for swings, (share, roll) in enumerate(zip(WOBBLE_SHARES, WOBBLE_ROLL), start=1):
-        period = field / (swings + roll * field / ntsc.FH_HZ)
-        phase = swings * (2 * math.pi * (start % field) / field + WOBBLE_PHASE)
-        parts.append((share * amount, period, phase))
-    return parts
-
-
 def lines_until_between(field: float, factor: float, ramp: float) -> float:
     """Line periods from the tape starting to speed up to `factor` until the head is half-way between two stripes."""
     gain = factor - 1.0
@@ -237,27 +196,8 @@ def lines_until_between(field: float, factor: float, ramp: float) -> float:
 
 # ------------------------------------------------------------------- scenes
 
-class ActScene(scene.ActScene):
-    """An act of this chapter: the shared engine (`avlib.scene.ActScene`) on the tape chapter's panels, round one `Deck`."""
-
-    def setup(self):
-        super().setup()
-        self.field = self.s.lines / 2                           # lines on one stripe
-        self.deck = Deck(self.field)
-
-    def stage_of(self, panels: dict, period: float, clock: float = 0.0, hidden=()) -> scene.PanelStage:
-        return self.use_stage(scene.PanelStage(panels, period=period, clock=clock, hidden=hidden))
-
-    @property
-    def clock(self) -> float:
-        return self.stage.clock.get_value()
-
-    def most_bent(self, tv: SteadyTV, earliest: float, within: float = 2.0) -> float:
-        """A moment from `earliest` on, within `within` seconds of it, when the picture is about as bent as it gets."""
-        step = tv.period * max(1.0, round(self.speed / tv.period / 20))        # whole pictures, about twenty looks a second
-        times = earliest + step * np.arange(int(within * self.speed / step) + 1)
-        bends = [tv.bend(float(t)) for t in times]
-        return float(times[next(i for i, bend in enumerate(bends) if bend >= 0.9 * max(bends))])
+class ActScene(tape_scene.ActScene):
+    """An act of this chapter: the shared engine on the tape chapter's panels, round one `Deck` (`avlib.tape_scene`)."""
 
 
 class Capstone(ActScene):
