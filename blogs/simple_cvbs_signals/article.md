@@ -159,6 +159,12 @@ A real television does exactly this, with more lines and far faster:
 | Time to draw one line | 1 second | 63.6 millionths of a second |
 | Time for one pass | 4.5 seconds | 1/59.94 of a second |
 
+The animation ends by speeding the toy back up. The dot blurs into rolling
+bands, and the bands settle into the steady stripes we started with. Nothing
+about the machine has changed; it is simply too fast to follow again.
+
+![The toy back at full speed: a steady picture again](media/stills/crt_illustration_act6/04_a_picture_again.png)
+
 Every part of this depends on timing. The television finds the left edge of
 each line, and the top of each picture, purely from *when* the sync pulses
 arrive. If they arrive a little early or a little late, the picture lands in

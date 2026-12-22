@@ -173,6 +173,12 @@ def test_every_act_is_lint_clean_and_every_caption_can_be_read(lines, hz, tmp_pa
             assert shown >= cli.reading_time(caption["text"]) - 0.05, (act["act"], caption["text"], shown)
     assert record["seconds"] == pytest.approx(start, abs=1e-3)
     assert 150 <= record["seconds"] <= 420 or hz != 1.0                         # the default cut runs three to seven minutes
+    # One name for each thing: the dot (not the beam), the television (not the TV), a sweep (not a push).
+    captions = [caption["text"] for act in record["acts"] for caption in act["captions"]]
+    words = [word.strip(".,:;?!'\u2026").lower() for text in captions for word in text.split()]
+    assert not {"beam", "tv", "push", "sawtooths"} & set(words)
+    named = next(i for i, text in enumerate(captions) if "is called a field" in text)
+    assert not any("pass" in text.lower() for text in captions[named + 1:])     # once named, a pass is a field
 
 
 def test_join_makes_one_video_as_long_as_its_parts(tmp_path, capsys):
@@ -258,3 +264,12 @@ def test_the_hook_ends_with_the_dot_lit_and_part_way_along_a_row(lines, tmp_path
     assert bool(model.beam_on(beat["clock"]))                       # the still that says "one moving dot" shows one
     assert 0.4 < float(model.beam_x(beat["clock"])) < 0.9
     assert float(model.level(beat["clock"])) > 40                   # and it is bright enough to see
+
+
+def test_several_jobs_can_check_the_same_output_folder_at_once(tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+    out = tmp_path / "new" / "folder"
+    with ThreadPoolExecutor(8) as pool:                              # --jobs starts its acts together
+        results = list(pool.map(lambda _: cli._writable(out), range(400)))
+    assert results == [None] * 400
+    assert list(out.iterdir()) == []                                 # and no test file is left behind

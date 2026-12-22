@@ -118,14 +118,26 @@ def test_histories_stay_inside_their_boxes(stage):
                     assert box.bottom - 1e-6 <= pts[:, 1].min() and pts[:, 1].max() <= box.top + 1e-6
 
 
+def test_histories_stop_short_of_the_border_they_scroll_towards(stage):
+    """The oldest end of a trace is cut a little inside the frame, so a bold stroke never lies on the border."""
+    for tau in (2 * stage.model.period, 2 * stage.model.period + 2.2, 3 * stage.model.period + 0.4):    # histories are full
+        stage.seek(tau)
+        for curve in (stage.h_history.trace, stage.h_history.lit):
+            assert anchors(curve)[:, 1].max() <= layout.H_HISTORY.top - 0.04
+        for curve in (stage.v_history.trace, stage.v_history.lit):
+            assert anchors(curve)[:, 0].min() >= layout.V_HISTORY.left + 0.04
+        assert anchors(stage.h_history.trace)[:, 1].max() >= layout.H_HISTORY.top - 0.08     # but only a little
+        assert anchors(stage.v_history.trace)[:, 0].min() <= layout.V_HISTORY.left + 0.08
+
+
 def test_history_trace_is_the_beam_position_in_the_past(stage):
     tau, model = 2.75, stage.model
     stage.seek(tau)
     pts = anchors(stage.h_history.trace)
-    age = (pts[:, 1] - layout.H_HISTORY.bottom) / layout.H_HISTORY.height * stage.h_history.span
+    age = (pts[:, 1] - layout.H_HISTORY.bottom) / stage.h_history.reach * stage.h_history.span
     assert np.allclose(pts[:, 0], stage.x_map(model.beam_x(tau - age)), atol=1e-6)
     pts = anchors(stage.v_history.trace)
-    age = (layout.V_HISTORY.right - pts[:, 0]) / layout.V_HISTORY.width * stage.v_history.span
+    age = (layout.V_HISTORY.right - pts[:, 0]) / stage.v_history.reach * stage.v_history.span
     assert np.allclose(pts[:, 1], stage.y_map(model.beam_y(tau - age)), atol=1e-6)
 
 
@@ -194,12 +206,21 @@ def test_table_row_lights_while_its_line_arrives_then_fades(stage):
     assert len(anchors(stage.table.sparks[span.row])) == 0     # not yet received: nothing to show
 
 
-def test_status_follows_the_model(stage):
+def test_status_lights_exactly_one_chip_and_it_follows_the_model(stage):
     model = stage.model
-    for tau, expect in ((0.5, {"field1", "vsync"}), (1.5, {"field1"}),
-                        (model.field_len + 0.5, {"field2", "vsync"}), (model.period - 0.5, {"field2"})):
+    for tau, expect in ((0.5, {"vsync"}), (1.5, {"field1"}),
+                        (model.field_len + 0.5, {"vsync"}), (model.period - 0.5, {"field2"})):
         stage.seek(tau)
         assert {name for name, chip in stage.status.chips.items() if chip.lit} == expect
+    for tau in np.linspace(0.0, model.period, 181):                 # never two at once, never none
+        stage.seek(tau)
+        assert sum(chip.lit for chip in stage.status.chips.values()) == 1
+
+
+def test_status_chips_run_the_full_height_of_the_table(stage):
+    plates = [chip.plate for chip in stage.status.chips.values()]
+    assert max(plate.get_top()[1] for plate in plates) == pytest.approx(layout.LINES_CELLS.top, abs=0.01)
+    assert min(plate.get_bottom()[1] for plate in plates) == pytest.approx(layout.LINES_CELLS.bottom, abs=0.01)
 
 
 # ------------------------------------------------------------------ screen
@@ -229,7 +250,7 @@ def test_screen_starts_dark_and_nothing_precedes_the_start():
     assert all(len(anchors(s)) == 0 for s in late.table.sparks.values())
     late.seek(5.0)
     pts = anchors(late.h_history.trace)
-    assert pts[:, 1].max() == pytest.approx(layout.H_HISTORY.bottom + layout.H_HISTORY.height / late.h_history.span)
+    assert pts[:, 1].max() == pytest.approx(layout.H_HISTORY.bottom + late.h_history.reach / late.h_history.span)
 
 
 def test_spot_shows_whether_the_beam_is_on(stage):
@@ -375,6 +396,19 @@ def test_aligned_trace_marks_the_signal_above_the_dot():
     assert aligned.marker.get_fill_opacity() == 0 and len(anchors(aligned.done)) == 0
 
 
+def test_aligned_trace_drop_line_stops_at_the_gauge_whose_own_guide_carries_on():
+    from avlib.charts import AlignedTrace
+    model = LineLoop(sync=False, burst=False)
+    aligned = AlignedTrace(model, layout.row_axis(model.rows), drop_to=layout.H_GAUGE.top)
+    st = Stage(model, panels=("crt", "signal", "h_gauge"), extras=[aligned])
+    for tau in (0.3, 0.6, 0.95):
+        st.seek(tau)
+        drop, guide = anchors(aligned.drop), anchors(st.guides["h"])
+        assert drop[:, 1].min() == pytest.approx(layout.H_GAUGE.top)
+        assert guide[:, 1].max() <= drop[:, 1].min()                # two colours never drawn over one another
+        assert np.allclose(drop[:, 0], guide[0, 0])                 # and they are one straight line
+
+
 def test_extras_and_stage_panels_may_not_share_a_box_while_both_show():
     from avlib.charts import AlignedTrace
     model = LineLoop()
@@ -432,3 +466,42 @@ def test_signal_window_can_cover_a_whole_demonstration():
     st.seek(2.5)                                                    # white: the dot is at its brightest
     image = st.crt.image.pixel_array[:, :, :3].max(axis=2)
     assert image.max() > 240
+
+
+# -------------------------------------------------------------------- cards
+
+def _card_extent(card):
+    items = card.lint_items(shown=len(card.layers))
+    return (min(item.mobject.get_left()[0] for item in items), max(item.mobject.get_right()[0] for item in items))
+
+
+@pytest.mark.parametrize("make", [overlay.BlankingCard, lambda: overlay.InterlaceCard(MiniRaster(9)),
+                                  lambda: overlay.NumbersCard(9, 1.0), lambda: overlay.NumbersCard(13, 0.5)])
+def test_cards_sit_in_the_middle_of_the_frame(make):
+    card = make()
+    left, right = _card_extent(card)
+    assert (left + right) / 2 == pytest.approx(0.0, abs=0.06)
+    assert qa.lint(card.lint_items(shown=len(card.layers))) == []
+
+
+def test_interlace_card_tags_hang_the_same_way_from_their_start_points():
+    card = overlay.InterlaceCard(MiniRaster(9))
+    tags = {item.name: item.mobject for item in card.lint_items(shown=len(card.layers))}
+    for field in (1, 2):
+        start_x = card.lines[field][0][0][0]
+        assert tags[f"interlace:start{field}"].get_left()[0] == pytest.approx(start_x - 0.06, abs=0.01)
+    assert tags["interlace:heading"].get_left()[0] == pytest.approx(card.SCREEN.left, abs=0.01)
+
+
+def test_numbers_card_accounts_for_every_line_and_keeps_orange_for_the_signal():
+    card = overlay.NumbersCard(9, 1.0)
+    rows = {what: (toy, real) for what, toy, real in card.rows}
+    assert rows["Lines in one complete picture"] == ("9", "525")
+    assert rows["Lines with no picture in them"] == ("2", "40")     # where the toy's ninth line goes: 9 lines, 8 rows
+    assert rows["Lines in each field"] == ("4\u00bd", "262\u00bd")
+    assert rows["Time for one field"][0] == "4\u00bd seconds"       # the same quantity is written the same way
+    assert rows["Time to draw one line"][0] == "1 second"
+    assert overlay.NumbersCard(5, 2.5).rows[-1][1] == "1 second" and overlay.NumbersCard(9, 4.0).rows[-2][1] == "0.25 seconds"
+    assert not any("pass" in what for what in rows)                 # "field" once it has been introduced
+    for item in card.lint_items(shown=1):
+        assert item.mobject.get_fill_color().to_hex().upper() != style.SIGNAL.upper(), item.name

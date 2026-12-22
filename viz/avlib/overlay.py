@@ -141,7 +141,7 @@ class BlankingCard(Card):
     """
 
     name = "blanking"
-    PLOT = Box(-4.4, 5.4, -1.25, 1.95)
+    PLOT = Box(-4.59, 5.21, -1.25, 1.95)       # with its scale figures on the left, centred on the frame
     SPAN = (-0.10, 0.22)           # line periods shown either side of the sync edge
     HEADING = "The gap between two lines"
 
@@ -195,7 +195,7 @@ class BlankingCard(Card):
 
 
 class InterlaceCard(Card):
-    """Why the second pass lands in the gaps: the real, steadily sinking path of the beam.
+    """Why the second field lands in the gaps: the real, steadily sinking path of the beam.
 
     The lines come from the same raster model as the screen, but with the
     beam sinking steadily (two row steps per line) from the end of each
@@ -203,8 +203,8 @@ class InterlaceCard(Card):
     """
 
     name = "interlace"
-    SCREEN = Box(-3.0, 2.6, -2.75, 1.45)
-    HEADING = "How the second pass finds the gaps"
+    SCREEN = Box(-2.8, 2.8, -2.75, 1.45)
+    HEADING = "How the second field finds the gaps"
 
     def __init__(self, model):
         super().__init__()
@@ -215,6 +215,7 @@ class InterlaceCard(Card):
         sweep_starts = {1: 1.0, 2: model.lines // 2 + 1.5}          # when each field's vertical sync ends
 
         self._frame(0, "screen", frame(screen, radius=0.2, fill="#020304", edge="#4A586C", px=3.0))
+        self._text(0, "heading", style.put(style.label(self.HEADING, size=style.SIZE_CAPTION), screen.left, screen.top + 1.0))
 
         self.lines = {1: [], 2: []}
         for span in model.row_spans():
@@ -222,21 +223,14 @@ class InterlaceCard(Card):
             self.lines[span.field].append(((x_axis(span.x0), pic.top - 2 * step * (span.t0 - top)),
                                            (x_axis(span.x1), pic.top - 2 * step * (span.t1 - top))))
         tag_y = screen.top + 0.30
-        words = {1: "first pass starts here", 2: "second pass starts here"}
+        words = {1: "Field 1 starts", 2: "Field 2 starts"}
         for field, color in ((1, style.FIELD1), (2, style.FIELD2)):
             strokes = path(color, 4.0)
             set_segments(strokes, self.lines[field])
             x, y = self.lines[field][0][0]
             dot = Circle(radius=0.075, fill_color=color, fill_opacity=1, stroke_color=style.BG, stroke_width=stroke(1.5))
-            tag = style.label(words[field], size=style.SIZE_LABEL, color=color)
-            if field == 1:
-                style.put(tag, x_axis(0.30), tag_y, anchor="right")
-            else:
-                style.put(tag, x - 0.06, tag_y)
+            tag = style.put(style.label(words[field], size=style.SIZE_LABEL, color=color), x - 0.06, tag_y)
             self._text(field, f"start{field}", tag)
-            if field == 1:                                          # the heading lines up with the first tag
-                self._text(0, "heading", style.put(style.label(self.HEADING, size=style.SIZE_CAPTION),
-                                                   tag.get_left()[0], screen.top + 1.0))
             self._draw(field, strokes, _segment(x, tag_y - 0.10, x, y, color=color, px=1.5, opacity=0.8),
                        dot.move_to([x, y, 0]))
 
@@ -246,24 +240,29 @@ class NumbersCard(Card):
 
     name = "numbers"
     HEADING = "The toy and the real thing"
-    LABEL_X, TOY_X, REAL_X = -5.3, 0.75, 4.0
-    TOP, PITCH = 1.55, 0.72
+    LABEL_X, TOY_X, REAL_X = -5.55, 0.35, 3.625      # the block is centred on the frame
+    TOP, PITCH = 1.40, 0.72
 
     def __init__(self, lines: int, hz: float):
         super().__init__()
 
         def seconds(value: float) -> str:
+            halves = round(value * 2)
+            if abs(value * 2 - halves) < 1e-9 and halves % 2:          # 4.5 is written 4½, like the line counts
+                return f"{halves // 2 or ''}\u00bd second" + ("" if halves == 1 else "s")
             return f"{value:.3g} second" + ("" if value == 1 else "s")
 
         rows = [
             ("Lines in one complete picture", f"{lines}", f"{ntsc.LINES_PER_FRAME}"),
-            ("Lines in each pass", f"{lines // 2}\u00bd", f"{ntsc.LINES_PER_FRAME // 2}\u00bd"),
+            # One line of each field is vertical sync in the toy; 20 lines of each field are blanked in NTSC.
+            ("Lines with no picture in them", "2", f"{2 * ntsc.VBLANK_LINES_PER_FIELD}"),
+            ("Lines in each field", f"{lines // 2}\u00bd", f"{ntsc.LINES_PER_FRAME // 2}\u00bd"),
             ("Lines drawn each second", f"{hz:g}", f"{ntsc.FH_HZ:,.0f}"),
             ("Time to draw one line", seconds(1 / hz), f"{ntsc.LINE_US:.0f} millionths of a second"),
-            ("Time for one pass", seconds(lines / 2 / hz), f"1/{ntsc.FIELD_HZ:.0f} of a second"),
+            ("Time for one field", seconds(lines / 2 / hz), f"1/{ntsc.FIELD_HZ:.0f} of a second"),
         ]
         self.rows = rows
-        self._text(0, "heading", style.put(style.label(self.HEADING, size=style.SIZE_CAPTION), self.LABEL_X, 2.75))
+        self._text(0, "heading", style.put(style.label(self.HEADING, size=style.SIZE_CAPTION), self.LABEL_X, self.TOP + 1.2))
         head_y = self.TOP + self.PITCH
         self._text(0, "toy", style.put(style.label("This toy", size=style.SIZE_HEADING, color=style.MUTED),
                                        self.TOY_X, head_y, anchor="center"))
@@ -271,8 +270,7 @@ class NumbersCard(Card):
                                         self.REAL_X, head_y, anchor="center"))
         for i, (what, toy, real) in enumerate(rows):
             y = self.TOP - i * self.PITCH
-            self._draw(0, _segment(self.LABEL_X, y + 0.46, 6.0, y + 0.46, color=style.PANEL, px=1.2))
+            self._draw(0, _segment(self.LABEL_X, y + 0.46, -self.LABEL_X, y + 0.46, color=style.PANEL, px=1.2))
             self._text(0, f"what{i}", style.put(style.label(what, size=style.SIZE_HEADING, color=style.MUTED), self.LABEL_X, y))
             self._text(0, f"toy{i}", style.put(style.label(toy, size=style.SIZE_CAPTION), self.TOY_X, y, anchor="center"))
-            self._text(0, f"real{i}", style.put(style.label(real, size=style.SIZE_CAPTION, color=style.SIGNAL),
-                                                self.REAL_X, y, anchor="center"))
+            self._text(0, f"real{i}", style.put(style.label(real, size=style.SIZE_CAPTION), self.REAL_X, y, anchor="center"))

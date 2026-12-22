@@ -2,9 +2,9 @@
 """How a CRT draws an NTSC picture: a staged explainer animation (Manim).
 
 A scaled-down television (9 lines instead of 525, one line per second instead
-of 15,734) is built up one idea at a time and ends with every part running at
-once: the screen, the two sweeps that steer the beam, the incoming signal, and
-a table of the lines received.
+of 15,734) is built up one idea at a time until every part runs at once: the
+screen, the two sweeps that steer the beam, the incoming signal, and a table
+of the lines received. It ends by speeding back up to a steady picture.
 
 USAGE
     ./venv/bin/python viz/crt_illustration.py [options]
@@ -34,7 +34,7 @@ OPTIONS
 
 OUTPUT
     DIR/crt_illustration[_actN][_linesN][_hzF][_QUALITY].mp4
-    DIR/stills/<same name>/NN_<beat>.png    one still per beat
+    DIR/stills/<same name>/NN_<beat>.png    one still per beat (the folder is emptied first)
     DIR/beats/<same name>.json              caption and time of every beat
 
 EXAMPLES
@@ -55,6 +55,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
@@ -514,7 +515,7 @@ class Act2(ActScene):
     def construct(self):
         rows = self.s.lines - 1
         model = LineLoop(rows=rows, row=rows // 2 - 1, sync=False, burst=False)
-        aligned = AlignedTrace(model, layout.row_axis(rows))
+        aligned = AlignedTrace(model, layout.row_axis(rows), drop_to=layout.H_GAUGE.top)
         aligned.set_presence(0.0)
         stage = self.make_stage(model, panels=("crt", "signal", "h_gauge"), t_start=AS, hidden=("h_gauge",),
                                 extras=[aligned])
@@ -548,7 +549,7 @@ class Act3(ActScene):
         row = rows // 2 - 1
         model = Switched([(-math.inf, LineLoop(rows, row, sync=False, burst=False)),
                           (self.SYNC_FROM, LineLoop(rows, row, burst=False)), (self.BURST_FROM, LineLoop(rows, row))])
-        aligned = AlignedTrace(model, layout.row_axis(rows))
+        aligned = AlignedTrace(model, layout.row_axis(rows), drop_to=layout.H_GAUGE.top)
         stage = self.make_stage(model, panels=("crt", "signal", "h_gauge", "h_history"), t_start=AS,
                                 hidden=("h_history",), extras=[aligned])
         self.open()
@@ -558,7 +559,7 @@ class Act3(ActScene):
         self.say("The signal tells it: a sharp dip below black, the sync pulse.")
         self.run_to(self.SYNC_FROM + 4.6)
         self.beat("sync pulse")
-        self.say("The beam is switched off for the trip back, so nothing is drawn.")
+        self.say("The dot is switched off for the trip back, so nothing is drawn.")
         self.run_to(self.SYNC_FROM + 5.05)                   # part-way back, inside the sync pulse
         self.hold(2.0)
         self.beat("beam off")
@@ -578,7 +579,7 @@ class Act3(ActScene):
         self.card_more()
         self.hold(3.0)
         self.beat("porches")
-        self.say("The ripple is the colorburst: a reference the TV uses to get color right.")
+        self.say("The ripple is the colorburst: a reference the television uses for color.")
         self.card_more()
         self.hold(3.0)
         self.beat("colorburst")
@@ -611,7 +612,7 @@ class Act4(ActScene):
         self.run_to(first - 0.3)
         self.beat("moving down")
         self.run_to(first)
-        self.say("Each line of signal becomes one row of the picture.")
+        self.say("Each line of signal becomes one row of the picture. Notice the gaps.")
         self.hold(1.5, self.fade(stage.table))
         self.run_to(half + 0.5)                              # the end of the first pass
         self.beat("rows")
@@ -650,14 +651,14 @@ class Act5(ActScene):
         self.beat("less flicker")
         self.run_to(2 * lines)
         self.card_in(overlay.InterlaceCard(model))
-        self.say("A real beam sinks steadily as it sweeps, so every line slopes a little.")
+        self.say("On a real screen the dot sinks steadily, so every row slopes a little.")
         self.card_more()
         self.hold(3.0)
         self.beat("first pass path")
-        self.say(f"A pass is {half}\u00bd lines long, so the next one starts half-way along a line...")
+        self.say(f"A field is {half}\u00bd lines long, so the next one starts half-way along a line...")
         self.card_more()
         self.hold(3.0)
-        self.say("...which puts every line of the second pass half a step lower: in the gaps.")
+        self.say("...so field 2's rows land half-way between field 1's rows: in the gaps.")
         self.hold(3.0)
         self.beat("in the gaps")
         self.card_out()
@@ -683,7 +684,7 @@ class Act6(ActScene):
         self.run(lines - 0.4)
         self.beat("first picture")
         self.run(0.4)
-        self.say("Watch one thing at a time: the dot, the sawtooths, the signal, the rows.")
+        self.say("Watch one thing at a time: the dot, the two sweeps, the signal, the rows.")
         self.run(lines - 0.4)
         self.beat("second picture")
         self.run(0.4)
@@ -801,9 +802,8 @@ def _writable(folder: Path) -> str | None:
     """Return None if files can be created in `folder` (creating it if need be), else the reason."""
     try:
         folder.mkdir(parents=True, exist_ok=True)
-        probe = folder / ".write_test"
-        probe.write_text("")
-        probe.unlink()
+        with tempfile.TemporaryFile(dir=folder):         # its own name each time: several jobs may check at once
+            pass
     except OSError as exc:
         return exc.strerror or str(exc)
     return None

@@ -48,14 +48,18 @@ class StripChart(Panel):
     `along="x"`: the value runs across (sharing the screen's x axis) and time
     runs upward, newest at the bottom. `along="y"`: the value runs up and down
     (sharing the screen's y axis) and time runs to the left, newest at the right.
-    The stretches painted with the beam on are drawn bolder.
+    The stretches painted with the beam on are drawn bolder. The oldest end
+    is cut `MARGIN` inside the frame, so a bold stroke never lies on the border.
     """
+
+    MARGIN = 0.05
 
     def __init__(self, name: str, box: Box, model, axis: AxisMap, along: str, color: str, span: float,
                  extent: tuple, t_start: float = 0.0):
         super().__init__()
         self.name, self.box, self.model, self.axis, self.along = name, box, model, axis, along
         self.span, self.t_start = float(span), t_start
+        self.reach = (box.height if along == "x" else box.width) - self.MARGIN     # how far `span` line periods reach
         self._value, self._knots = (model.beam_x, model.x_knots) if along == "x" else (model.beam_y, model.y_knots)
         self._add_frame("frame", frame(box))
         for v in extent:                                    # faint guides at the two edges of the picture
@@ -70,8 +74,8 @@ class StripChart(Panel):
     def _place(self, value, age):
         """Scene coordinates for a sweep value seen `age` line periods ago."""
         if self.along == "x":
-            return self.axis(value), self.box.bottom + age * self.box.height / self.span
-        return self.box.right - age * self.box.width / self.span, self.axis(value)
+            return self.axis(value), self.box.bottom + age * self.reach / self.span
+        return self.box.right - age * self.reach / self.span, self.axis(value)
 
     def refresh(self, tau: float) -> None:
         alpha = self.alpha.get_value()
@@ -179,16 +183,19 @@ class AlignedTrace(Panel):
     Across, it shares the screen's x axis: each moment of the line sits
     directly above the spot it paints. Up and down, it shares the signal
     panel's IRE axis, so the two plots read level with each other. A marker
-    rides the curve above the beam, with a thin line dropping to the beam.
+    rides the curve above the beam, with a thin line dropping to the beam, or
+    only as far down as `drop_to` when something else (the horizontal gauge's
+    own guide) carries the line on from there.
     """
 
     name = "aligned"
     HEADING = "Signal, laid over the screen"
 
     def __init__(self, model, row_axis: AxisMap, box: Box = layout.H_HISTORY, x_axis: AxisMap = layout.X_AXIS,
-                 ire_axis: AxisMap = layout.IRE_AXIS):
+                 ire_axis: AxisMap = layout.IRE_AXIS, drop_to: float | None = None):
         super().__init__()
         self.model, self.row_axis, self.box, self.x_axis, self.ire_axis = model, row_axis, box, x_axis, ire_axis
+        self.drop_to = drop_to
         self._add_frame("frame", frame(box))
         for ire in (ntsc.IRE_WHITE, ntsc.IRE_BLANK, ntsc.IRE_SYNC):
             y = ire_axis(ire)
@@ -215,7 +222,8 @@ class AlignedTrace(Panel):
             x = self.x_axis(float(self.model.beam_x(tau)))
             y = self.ire_axis(float(self.model.level(tau)))
             self.marker.move_to([x, y, 0])
-            set_polyline(self.drop, [x, x], [y, float(self.row_axis(float(self.model.beam_y(tau)))) + 0.085])
+            foot = float(self.row_axis(float(self.model.beam_y(tau)))) + 0.085 if self.drop_to is None else self.drop_to
+            set_polyline(self.drop, [x, x], [y, foot])
             shown = alpha
         else:
             self.done.clear_points()

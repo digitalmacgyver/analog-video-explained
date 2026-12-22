@@ -133,10 +133,14 @@ class Chip:
 
 
 class StatusColumn(Panel):
-    """Which field is being drawn, and whether vertical sync is under way."""
+    """What is happening now: field 1 being drawn, field 2 being drawn, or vertical sync. One chip is lit at a time.
+
+    The chips are spread over the full height of the box, which is the height
+    of the lines table beside it.
+    """
 
     name = "status"
-    CHIP_HEIGHT, CHIP_GAP = 0.82, 0.16
+    CHIP_HEIGHT = 0.82
 
     def __init__(self, box: Box, model):
         super().__init__()
@@ -154,8 +158,9 @@ class StatusColumn(Panel):
         specs = [("field1", "Field 1", rows_note(1), style.FIELD1), ("field2", "Field 2", rows_note(2), style.FIELD2),
                  ("vsync", "Vertical sync", "back to the top", style.VDEF)]
         self.chips = {}
+        pitch = (box.height - self.CHIP_HEIGHT) / (len(specs) - 1)
         for i, (key, title, note, color) in enumerate(specs):
-            top = box.top - i * (self.CHIP_HEIGHT + self.CHIP_GAP)
+            top = box.top - i * pitch
             chip = Chip(Box(box.left, box.right, top - self.CHIP_HEIGHT, top), title, note, color)
             self.chips[key] = chip
             # Chips change colour when lit, so they are redrawn with the moving parts.
@@ -166,7 +171,8 @@ class StatusColumn(Panel):
 
     def refresh(self, tau: float) -> None:
         alpha = self.alpha.get_value()
-        field = int(self.model.field(tau))
+        vsync = bool(self.model.in_vsync(tau))              # nothing is drawn during vertical sync
+        field = 0 if vsync else int(self.model.field(tau))
         self.chips["field1"].set_lit(field == 1, alpha)
         self.chips["field2"].set_lit(field == 2, alpha)
-        self.chips["vsync"].set_lit(bool(self.model.in_vsync(tau)), alpha)
+        self.chips["vsync"].set_lit(vsync, alpha)

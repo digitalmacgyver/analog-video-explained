@@ -22,7 +22,7 @@ HEADINGS = {
                   ("sweep", layout.V_HISTORY.left, layout.SUBHEADING_Y)],
     "signal": [("Incoming signal", layout.SIGNAL_PLOT.left, layout.HEADING_Y)],
     "table": [("Lines", layout.LINES_CELLS.left, layout.SUBHEADING_Y)],
-    "status": [("Now drawing", layout.STATUS.left, layout.SUBHEADING_Y)],
+    "status": [("Right now", layout.STATUS.left, layout.SUBHEADING_Y)],
 }
 SIGNAL_UNIT_NOTE = "voltage, in IRE units"
 

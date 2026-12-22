@@ -37,6 +37,7 @@ ACTIVE_START = BLANKING_END_US / LINE_US                        # 0.14476
 ACTIVE_END = 1.0 - FRONT_PORCH_US / LINE_US                     # 0.97640
 
 # ---- vertical sync (13.3 and Table 3, p.13) ----------------------------------
+VBLANK_LINES_PER_FIELD = 20            # lines in each field that carry no picture (plus 1.5 µs)
 # Between the broad vertical-sync pulses the signal returns to blanking for a
 # "serration" as wide as a horizontal sync pulse.
 SERRATION = HSYNC_US / LINE_US
