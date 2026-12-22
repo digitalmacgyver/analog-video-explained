@@ -1,7 +1,9 @@
 """The broadcast appendix's command-line tool: usage text, argument checking, the acts, and a real (tiny) render."""
 
+import importlib.util
 import json
 import subprocess
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -13,6 +15,15 @@ from avlib import rf_layout as rl
 from avlib import rf_panels as rp
 
 ODD = ["--cycles", "12", "--swing", "0.3"]
+
+
+def narration_script():
+    """The module that builds the narration script, which lives beside the article."""
+    path = Path(cli.__file__).resolve().parents[1] / "blogs" / "rf_broadcast" / "build_script.py"
+    spec = importlib.util.spec_from_file_location("rf_build_script", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 def run(argv, capsys):
@@ -220,7 +231,11 @@ def test_every_act_is_lint_clean_every_caption_can_be_read_and_nothing_stands_st
     assert [len(act["cards"]) for act in record["acts"]] == [0, 1, 0, 0, 0]
     assert record["seconds"] == pytest.approx(start, abs=1e-3)
     default = not sizes
-    assert 180 <= record["seconds"] <= 315 or not default                       # the default cut runs three to five minutes
+    assert 180 <= record["seconds"] <= 300 or not default                       # the default cut runs three to five minutes
+    if default:                                                                 # the narration script covers the default cut
+        assert narration_script().build(record)[1] == []
+    assert any("slowed down enormously" in text for act in record["acts"] for text in
+               (caption["text"] for caption in act["captions"]))                # the toy carrier is owned up to on screen
 
     # Words a newcomer has, and one name for each thing: on the captions and on everything the stages label.
     captions = [caption["text"] for act in record["acts"] for caption in act["captions"]]

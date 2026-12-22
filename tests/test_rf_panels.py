@@ -351,6 +351,14 @@ def test_the_map_of_one_channel_puts_everything_where_the_sources_say():
     assert gap.text.get_center()[0] == pytest.approx((gap.x0 + gap.x1) / 2)
 
 
+def test_no_label_of_the_map_is_crossed_by_an_edge_of_the_slot():
+    chart = rp.channel_map(town()[1], rf.Sway(rf.Sound(3.0), 0.1))
+    edges = [chart.slots["slot"].left, chart.slots["slot"].right]
+    for key, label in chart.labels.items():
+        left, right = label.get_left()[0], label.get_right()[0]
+        assert all(not (left - 0.05 < edge < right + 0.05) for edge in edges), key
+
+
 def test_labels_stay_put_while_their_marks_move():
     stations = town()
     chart = rp.channel_map(stations[1], rf.Sway(rf.Sound(3.0), 0.1))

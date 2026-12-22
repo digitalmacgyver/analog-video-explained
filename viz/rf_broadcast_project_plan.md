@@ -120,7 +120,7 @@ blogs/rf_broadcast/          article.md, build_script.py, script.md, media -> th
 - [x] Read section F of the coverage survey and the pages it names; check the quotes used above against the page text.
 - [x] Re-establish the URL of each raw download kept from the earlier attempt (six sections of 47 CFR, 2008 edition, from govinfo.gov; one recorder manual from archive.org; one patent). Anything whose URL could not be re-established is not used.
 - [x] This plan and `viz/rf_broadcast_prompt.txt`. Commit.
-- [ ] Knowledge base: `web_sources/web_rf_broadcast/` and `_index/docs/web_rf_broadcast/` (done with the article, Task 5; the raw downloads are in the scratch folder until then).
+- [x] Knowledge base: `web_sources/web_rf_broadcast/` and `_index/docs/web_rf_broadcast/` (done with the article, Task 5; the raw downloads are in the scratch folder until then).
 
 ### Task 1: The model
 
@@ -154,7 +154,7 @@ blogs/rf_broadcast/          article.md, build_script.py, script.md, media -> th
 
 ### Task 5: Words and knowledge base
 
-- [ ] Knowledge base files written (new folders only) and quotes checked by script against the raw material.
+- [x] Knowledge base files written (new folders only) and quotes checked by script against the raw material.
 - [ ] `blogs/rf_broadcast/article.md`, `build_script.py` and the generated `script.md`; the `media` symlink. Commit.
 - [ ] Whole test suite once; this plan's "As built" and "Known loose ends". Commit.
 

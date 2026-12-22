@@ -465,7 +465,7 @@ def channel_map(station, sway, picture=None, box: Box = rl.MAP, axis: AxisMap = 
     chart.add_carrier("picture carrier", rf.CARRIERS_UP["picture"], CARRIER, height=station.strength,
                       label="picture carrier")
     chart.add_carrier("sound carrier", lambda tau: rf.CARRIERS_UP["sound"] + float(sway(tau)), SOUND, height=0.5,
-                      label="sound carrier", label_x=box.right - 0.18, label_anchor="right")
+                      label="sound carrier", label_x=axis(rf.CHANNEL_MHZ) - 0.14, label_anchor="right")    # ends inside the slot
     chart.add_bracket("width", 0.0, rf.CHANNEL_MHZ, "6 MHz", row=0)
     chart.add_bracket("sound gap", rf.CARRIERS_UP["picture"], rf.CARRIERS_UP["sound"], "4.5 MHz", row=1)
     return chart
