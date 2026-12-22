@@ -8,6 +8,7 @@ from manim import Circle, Line
 from . import layout, ntsc, style
 from .draw import Panel, frame, path, set_polyline, set_rects, set_segments, stroke
 from .layout import AxisMap, Box
+from .raster import AE, AS, x_of_phase
 
 
 def _dot(color: str, radius: float = 0.065) -> Circle:
@@ -106,12 +107,13 @@ class ScopeTrace(Panel):
     name = "signal"
     GAP = 0.08                # blank stretch kept ahead of the head, in line periods
 
-    def __init__(self, box: Box, model, time_axis: AxisMap, ire_axis: AxisMap, window: int = 2, t_start: float = 0.0):
+    def __init__(self, box: Box, model, time_axis: AxisMap, ire_axis: AxisMap, window: float = 2,
+                 t_start: float = 0.0, dividers: bool = True):
         super().__init__()
         self.box, self.model, self.time_axis, self.ire_axis = box, model, time_axis, ire_axis
         self.window, self.t_start = window, t_start
         self._add_frame("frame", frame(box))
-        for k in range(1, window):                           # divider between the line slots
+        for k in range(1, int(window)) if dividers else ():  # divider between the line slots
             x = time_axis(k)
             self.static.add(_rule(x, box.bottom, x, box.top, opacity=0.6))
         self.guides = {}
@@ -169,3 +171,56 @@ class ScopeTrace(Panel):
         self.old_bursts.set_fill(opacity=0.18 * alpha)
         self.head.set_stroke(opacity=0.55 * alpha)
         self.dot.set_fill(opacity=alpha).set_stroke(opacity=alpha)
+
+
+class AlignedTrace(Panel):
+    """The picture part of the current line, plotted above the screen against where it lands.
+
+    Across, it shares the screen's x axis: each moment of the line sits
+    directly above the spot it paints. Up and down, it shares the signal
+    panel's IRE axis, so the two plots read level with each other. A marker
+    rides the curve above the beam, with a thin line dropping to the beam.
+    """
+
+    name = "aligned"
+    HEADING = "Signal, laid over the screen"
+
+    def __init__(self, model, row_axis: AxisMap, box: Box = layout.H_HISTORY, x_axis: AxisMap = layout.X_AXIS,
+                 ire_axis: AxisMap = layout.IRE_AXIS):
+        super().__init__()
+        self.model, self.row_axis, self.box, self.x_axis, self.ire_axis = model, row_axis, box, x_axis, ire_axis
+        self._add_frame("frame", frame(box))
+        for ire in (ntsc.IRE_WHITE, ntsc.IRE_BLANK, ntsc.IRE_SYNC):
+            y = ire_axis(ire)
+            self.static.add(_rule(box.left, y, box.right, y, opacity=0.9))
+        heading = style.put(style.label(self.HEADING, size=style.SIZE_HEADING), box.left, layout.HEADING_Y)
+        self._add_text("heading0", heading)
+        self.curve = path(style.SIGNAL, 2.4)
+        self.done = path(style.SIGNAL, 3.0)
+        self.drop = path(style.SIGNAL, 1.3)
+        self.marker = _dot(style.SIGNAL, radius=0.075)
+        self.dynamic.add(self.curve, self.done, self.drop, self.marker)
+
+    def _plot(self, curve, t0: float, t1: float) -> None:
+        times, values = self.model.waveform_vertices(t0, t1)
+        set_polyline(curve, self.x_axis(x_of_phase(times - np.floor(t0))), self.ire_axis(values))
+
+    def refresh(self, tau: float) -> None:
+        alpha = self.alpha.get_value()
+        line = float(np.floor(tau))
+        self._plot(self.curve, line + AS, line + AE)
+        self.curve.set_stroke(opacity=0.32 * alpha)
+        if bool(self.model.beam_on(tau)) and tau > line + AS:
+            self._plot(self.done, line + AS, tau)
+            x = self.x_axis(float(self.model.beam_x(tau)))
+            y = self.ire_axis(float(self.model.level(tau)))
+            self.marker.move_to([x, y, 0])
+            set_polyline(self.drop, [x, x], [y, float(self.row_axis(float(self.model.beam_y(tau)))) + 0.085])
+            shown = alpha
+        else:
+            self.done.clear_points()
+            self.drop.clear_points()
+            shown = 0.0
+        self.done.set_stroke(opacity=alpha)
+        self.drop.set_stroke(opacity=0.45 * alpha)
+        self.marker.set_fill(opacity=shown).set_stroke(opacity=shown)

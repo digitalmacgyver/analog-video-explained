@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import numpy as np
-from manim import Circle, RoundedRectangle
+from manim import Circle, RoundedRectangle, interpolate_color, ManimColor
 
 from . import layout, ntsc, style
 from .draw import Panel, frame, path, set_polyline, set_rects, stroke
@@ -42,12 +42,14 @@ class LinesTable(Panel):
         step = int(np.ceil(MIN_LABEL_PITCH / self.pitch))
         size = style.SIZE_LABEL if self.pitch >= 0.30 else style.MIN_FONT
         self.row_labels = {}
+        self._field_color = {}
         for row in range(step - 1, model.rows, step):
-            color = (style.FIELD1 if field_of.get(row) == 1 else style.FIELD2) if color_by_field else style.MUTED
-            tag = style.label(str(row + 1), size=size, color=color)
+            self._field_color[row] = style.FIELD1 if field_of.get(row) == 1 else style.FIELD2
+            tag = style.label(str(row + 1), size=size, color=style.MUTED)
             style.put(tag, layout.GUTTER.right - 0.10, self.row_y(row), anchor="right")
             tag.shift([0, -tag.height / 2, 0])
             self.row_labels[row] = self._add_text(f"row{row + 1}", tag)
+        self.color_rows(color_by_field)
 
         self.highlight = RoundedRectangle(corner_radius=0.03, width=box.width, height=self.pitch * 0.94,
                                           fill_color=style.SIGNAL, fill_opacity=0, stroke_width=0)
@@ -60,6 +62,12 @@ class LinesTable(Panel):
 
     def row_y(self, row: int) -> float:
         return float(self.row_axis(row))
+
+    def color_rows(self, amount: float | bool) -> None:
+        """Colour the row numbers by the field that paints them: 0 is plain, 1 is fully coloured."""
+        for row, tag in self.row_labels.items():
+            tag.set_fill(color=interpolate_color(ManimColor(style.MUTED), ManimColor(self._field_color[row]),
+                                                 float(amount)))
 
     def _cell_axis(self, row: int) -> AxisMap:
         y, reach = self.row_y(row), 0.36 * self.pitch

@@ -251,23 +251,27 @@ class ScanModel:
             self._paint_cache[width] = (when, bright, hit)
         return self._paint_cache[width]
 
-    def phosphor(self, tau: float, width: int, t_start: float = 0.0, exposure: float = 0.0, samples: int = 1):
+    def phosphor(self, tau: float, width: int, t_start: float = 0.0, exposure: float = 0.0):
         """Glow left on the screen at tau: an array (rows, width) of brightness 0..1.
 
         Only paint laid down at or after `t_start` counts, so the screen starts
-        dark. With `exposure` > 0 the result is the average over the preceding
-        `exposure` line periods (a camera shutter), taken at `samples` instants.
+        dark. With `exposure` > 0 the result is the exact average over the
+        preceding `exposure` line periods, which is what a camera with that
+        shutter time records. An exposure longer than one repeat is treated
+        as one whole repeat: the steady picture.
         """
         when, bright, hit = self._paint_table(width)
-        if exposure > 0 and samples > 1:
-            taus = tau - exposure * (np.arange(samples) + 0.5) / samples
-        else:
-            taus = np.array([tau], dtype=float)
-        taus = taus[:, None, None]
-        last = when + self.period * np.floor((taus - when) / self.period)
-        lit = hit & (last >= t_start)
-        glow = np.where(lit, bright * self.decay(taus - last), 0.0)
-        return glow.mean(axis=0)
+        last = when + self.period * np.floor((tau - when) / self.period)
+        age = tau - last
+        if exposure <= 0:
+            return np.where(hit & (last >= t_start), bright * self.decay(age), 0.0)
+        shutter = min(float(exposure), self.period)
+        # The latest pass counts for the part of the shutter time that came after it...
+        latest = np.where(last >= t_start, self.decay(np.maximum(age - shutter, 0.0)) - self.decay(age), 0.0)
+        # ...and the pass before it for the part that came before.
+        earlier = np.where((age < shutter) & (last - self.period >= t_start),
+                           self.decay(self.period + age - shutter) - self.decay(self.period), 0.0)
+        return np.where(hit, bright * self.persistence * (latest + earlier) / shutter, 0.0)
 
 
 class MiniRaster(ScanModel):
@@ -347,20 +351,102 @@ class MiniRaster(ScanModel):
 
 
 class LineLoop(ScanModel):
-    """One picture line repeated for ever on one row: the model for the first acts."""
+    """One picture line repeated for ever on one row: the model for the early acts.
 
-    def __init__(self, rows: int = 8, row: int = 3):
+    `sync=False` leaves the sync pulse out of the signal and `burst=False` the
+    colorburst, so those can be introduced one at a time. The beam's path is
+    the same either way.
+    """
+
+    def __init__(self, rows: int = 8, row: int = 3, sync: bool = True, burst: bool = True):
         if not 0 <= row < rows:
             raise ValueError(f"row must be between 0 and {rows - 1} (got {row!r})")
         self.row = row
         pieces = [
-            (0.0, ntsc.SYNC_END, ntsc.IRE_SYNC, ntsc.IRE_SYNC),
+            (0.0, ntsc.SYNC_END, ntsc.IRE_SYNC if sync else ntsc.IRE_BLANK, ntsc.IRE_SYNC if sync else ntsc.IRE_BLANK),
             (ntsc.SYNC_END, AS, ntsc.IRE_BLANK, ntsc.IRE_BLANK),
             (AS, AE, _ramp_ire(AS), _ramp_ire(AE)),
             (AE, 1.0, ntsc.IRE_BLANK, ntsc.IRE_BLANK),
         ]
         super().__init__(
-            period=1.0, rows=rows, pieces=pieces, bursts=[(ntsc.BURST_START, ntsc.BURST_END)], vsyncs=[],
-            spans=[PaintSpan(AS, AE, row, 0.0, 1.0, 1, 0.0)], moves=[], rest_row=row, field_split=1.0,
+            period=1.0, rows=rows, pieces=pieces, bursts=[(ntsc.BURST_START, ntsc.BURST_END)] if burst else [],
+            vsyncs=[], spans=[PaintSpan(AS, AE, row, 0.0, 1.0, 1, 0.0)], moves=[], rest_row=row, field_split=1.0,
             persistence=1 / np.log(10),                 # the stripe is down to 10% when the dot comes round again
         )
+
+
+class Switched(ScanModel):
+    """A model whose signal changes at set times while the beam carries on unchanged.
+
+    `variants` is [(from_time, model), ...] in time order, the first starting
+    at minus infinity. All variants must describe the same scan; only what
+    the signal looks like differs.
+    """
+
+    def __init__(self, variants):
+        times = [t for t, _ in variants]
+        if not variants or times[0] != -np.inf or times != sorted(times):
+            raise ValueError("variants must be in time order and the first must start at -inf")
+        self.__dict__.update(variants[0][1].__dict__)
+        self._paint_cache = {}
+        self._models = [m for _, m in variants]
+        self._from = np.array(times[1:], dtype=float)
+
+    def _each(self, method: str, tau):
+        tau = np.asarray(tau, dtype=float)
+        which = np.searchsorted(self._from, tau, side="right")
+        if tau.ndim == 0:
+            return getattr(self._models[int(which)], method)(tau)
+        out = np.empty(tau.shape)
+        for i, model in enumerate(self._models):
+            mine = which == i
+            if mine.any():
+                out[mine] = getattr(model, method)(tau[mine])
+        return out
+
+    def level(self, tau):
+        return self._each("level", tau)
+
+    def burst_amp(self, tau):
+        return self._each("burst_amp", tau)
+
+    def _stretches(self, t0: float, t1: float):
+        """(model, start, end) for each variant active somewhere in [t0, t1]."""
+        bounds = [-np.inf, *self._from, np.inf]
+        for model, a, b in zip(self._models, bounds[:-1], bounds[1:]):
+            a, b = max(a, t0), min(b, t1)
+            if b > a:
+                yield model, a, b
+
+    def waveform_vertices(self, t0: float, t1: float):
+        parts = [model.waveform_vertices(a, b) for model, a, b in self._stretches(t0, t1)]
+        if not parts:
+            return np.zeros(0), np.zeros(0)
+        return np.concatenate([p[0] for p in parts]), np.concatenate([p[1] for p in parts])
+
+    def burst_spans(self, t0: float, t1: float):
+        return [span for model, a, b in self._stretches(t0, t1) for span in model.burst_spans(a, b)]
+
+
+class ParkedDot(ScanModel):
+    """A beam that stays put while a demonstration voltage rises and falls: brightness only."""
+
+    def __init__(self, rows: int = 8, row: int = 3, x: float = 0.5):
+        self.row, self.x = row, x
+        black, white = ntsc.IRE_BLACK, ntsc.IRE_WHITE
+        pieces = [(0.0, 1.0, black, black), (1.0, 2.5, black, white), (2.5, 3.5, white, white),
+                  (3.5, 5.0, white, black), (5.0, 6.0, black, black)]
+        super().__init__(
+            period=6.0, rows=rows, pieces=pieces, bursts=[], vsyncs=[],
+            spans=[PaintSpan(0.0, 6.0, row, x, x, 1, 0.0)], moves=[], rest_row=row, field_split=6.0, persistence=1.0,
+        )
+
+    def beam_x(self, tau):
+        return np.full(np.shape(tau), self.x)
+
+    def phosphor(self, tau: float, width: int, t_start: float = 0.0, exposure: float = 0.0):
+        """No trail: just a soft patch at the dot, as bright as the signal says right now."""
+        cols = (np.arange(width) + 0.5) / width
+        glow = np.zeros((self.rows, width))
+        glow[self.row] = float(self.luma(tau)) * np.exp(-0.5 * ((cols - self.x) / 0.035) ** 2)
+        return glow

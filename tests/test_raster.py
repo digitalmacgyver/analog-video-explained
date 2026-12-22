@@ -257,7 +257,7 @@ def test_phosphor_fades_to_near_black_before_repaint(m):
 def test_phosphor_exposure_averages(m):
     tau = 2.5 * m.period
     sharp = m.phosphor(tau, 80)
-    blurred = m.phosphor(tau, 80, exposure=m.period, samples=64)
+    blurred = m.phosphor(tau, 80, exposure=m.period)
     assert blurred.shape == sharp.shape
     assert blurred.std() < sharp.std()                              # a whole-frame exposure evens the rows out
     assert np.all(blurred[1:-1, 40:].min(axis=1) > 0)               # every full row is lit at once
@@ -307,3 +307,74 @@ def test_latest_pass_changes_over_at_the_sync_edge(m):
     in_window = m.paint_spans(m.period + 1.0, m.period + 3.0)
     assert [round(s.slot0 - m.period) for s in in_window] == [1, 2]
     assert m.vsync_spans(0.5, m.period) == [(0.0, 1.0), (m.field_len, m.field_len + 1.0)]
+
+
+# ------------------------------------------------ models for the early acts
+
+def test_line_loop_can_leave_out_sync_and_burst():
+    from avlib.raster import LineLoop
+    full, plain, no_burst = LineLoop(), LineLoop(sync=False, burst=False), LineLoop(burst=False)
+    t = np.linspace(0, 1, 2001, endpoint=False)
+    assert plain.level(t).min() == ntsc.IRE_BLANK                  # nothing dips below blanking
+    assert not plain.burst_amp(t).any() and not no_burst.burst_amp(t).any()
+    assert np.array_equal(no_burst.level(t), full.level(t))        # the sync pulse stays
+    picture = (t >= ntsc.ACTIVE_START) & (t < ntsc.ACTIVE_END)
+    assert np.array_equal(plain.level(t)[picture], full.level(t)[picture])
+    assert np.array_equal(plain.beam_x(t), full.beam_x(t))         # the sweep itself is unchanged
+    assert np.array_equal(plain.beam_on(t), full.beam_on(t))
+
+
+def test_switched_model_changes_the_signal_at_a_set_time():
+    from avlib.raster import LineLoop, Switched
+    plain, full = LineLoop(sync=False, burst=False), LineLoop()
+    m = Switched([(-np.inf, plain), (6.0, full)])
+    assert (m.period, m.rows) == (plain.period, plain.rows)
+    assert m.level(5.03) == ntsc.IRE_BLANK and m.level(6.03) == ntsc.IRE_SYNC
+    assert m.level(np.array([5.03, 6.03])).tolist() == [ntsc.IRE_BLANK, ntsc.IRE_SYNC]
+    assert m.burst_amp(5.1) == 0.0 and m.burst_amp(6.1) == ntsc.IRE_BURST_PEAK
+    assert m.burst_spans(4.0, 8.0) == full.burst_spans(6.0, 8.0)
+    vt, vv = m.waveform_vertices(4.3, 7.6)
+    assert vt[0] == pytest.approx(4.3) and vt[-1] == pytest.approx(7.6) and np.all(np.diff(vt) >= 0)
+    probe = np.random.default_rng(5).uniform(4.3, 7.6, 800)
+    edges = vt[:-1][np.diff(vt) == 0]
+    probe = probe[np.min(np.abs(probe[:, None] - edges[None, :]), axis=1) > 1e-6]
+    assert np.allclose(np.interp(probe, vt, vv), m.level(probe), atol=1e-6)
+    t = np.linspace(4, 8, 401)
+    assert np.array_equal(m.beam_x(t), plain.beam_x(t)) and np.array_equal(m.beam_on(t), plain.beam_on(t))
+    assert m.luma(6.5) == pytest.approx(full.luma(6.5))
+    assert m.phosphor(6.5, 50).shape == (plain.rows, 50)
+    with pytest.raises(ValueError):
+        Switched([(0.0, plain)])                                   # the first variant must cover all earlier time
+
+
+def test_parked_dot_only_changes_brightness():
+    from avlib.raster import ParkedDot
+    d = ParkedDot(rows=8, row=3)
+    t = np.linspace(0, 2 * d.period, 601)
+    assert np.all(d.beam_x(t) == 0.5) and np.all(d.beam_y(t) == 3) and np.all(d.beam_on(t))
+    level = d.level(t)
+    assert level.min() == ntsc.IRE_BLACK and level.max() == ntsc.IRE_WHITE
+    assert np.allclose(d.level(t + d.period), level)
+    white = t[np.argmax(level)]
+    img = d.phosphor(white, 200)
+    assert img.shape == (8, 200)
+    assert img[3, 100] == pytest.approx(1.0, abs=0.02)             # a bright patch where the dot is...
+    assert img[3, 20] < 0.01 and not np.any(np.delete(img, 3, axis=0))   # ...and nowhere else
+    black = t[np.argmin(level)]
+    assert d.phosphor(black, 200).max() < 0.01
+    assert d.luma(white) == pytest.approx(1.0) and d.luma(black) == pytest.approx(0.0)
+
+
+def test_exposure_is_the_exact_average_over_the_shutter_time(m):
+    width, fine = 60, 4000
+
+    def brute(tau, exposure, t_start):
+        return np.mean([m.phosphor(tau - exposure * (i + 0.5) / fine, width, t_start=t_start) for i in range(fine)], axis=0)
+
+    for tau, exposure, t_start in ((12.3, 0.3, -1e9), (12.3, 2.0, -1e9), (12.3, m.period, -1e9), (2.9, 1.5, 1.0),
+                                   (10.4, 3.0, 1.0)):
+        assert np.allclose(m.phosphor(tau, width, t_start=t_start, exposure=exposure), brute(tau, exposure, t_start),
+                           atol=2e-3), (tau, exposure, t_start)
+    whole = m.phosphor(12.3, width, t_start=-1e9, exposure=m.period)
+    assert np.allclose(whole, m.phosphor(15.77, width, t_start=-1e9, exposure=m.period))      # steady: no flicker at all
+    assert np.allclose(whole, m.phosphor(12.3, width, t_start=-1e9, exposure=40.0))           # longer changes nothing

@@ -9,7 +9,7 @@ from manim import Group, ValueTracker, VGroup
 from . import layout, style
 from .charts import DeflectionGauge, ScopeTrace, StripChart
 from .crt import CRTScreen
-from .draw import path, set_polyline
+from .draw import Panel, path, set_polyline
 from .qa import LintItem
 from .raster import ScanModel
 from .table import LinesTable, StatusColumn
@@ -38,13 +38,17 @@ class Stage:
     """
 
     def __init__(self, model: ScanModel, hz: float = 1.0, panels: Iterable[str] = ALL_PANELS,
-                 t_start: float = 0.0, color_by_field: bool = True, h_span: float = 3.0):
+                 t_start: float = 0.0, color_by_field: bool = True, h_span: float = 3.0,
+                 hidden: Iterable[str] = (), extras: Iterable[Panel] = (), signal_window: float | None = None):
         if not hz > 0:
             raise ValueError(f"hz must be greater than zero (got {hz!r})")
-        panels = tuple(panels)
+        panels, hidden, extras = tuple(panels), tuple(hidden), tuple(extras)
         unknown = [name for name in panels if name not in ALL_PANELS]
         if unknown:
             raise ValueError(f"unknown panel {unknown[0]!r}; choose from {', '.join(ALL_PANELS)}")
+        absent = [name for name in hidden if name not in panels]
+        if absent:
+            raise ValueError(f"cannot hide {absent[0]!r}: it is not one of this stage's panels")
         self.model, self.hz, self.t_start = model, float(hz), t_start
         self.clock = ValueTracker(t_start)
         self.exposure = ValueTracker(0.0)
@@ -67,24 +71,27 @@ class Stage:
             self.v_history = StripChart("v_history", layout.V_HISTORY, model, self.y_map, "y", style.VDEF,
                                         max(model.period / 2 + 1.0, 4.0), y_extent, t_start)
         if "signal" in panels:
-            self.signal = ScopeTrace(layout.SIGNAL_PLOT, model, layout.TIME_AXIS, layout.IRE_AXIS, t_start=t_start)
+            if signal_window is None:                       # two lines side by side, the left one over the table
+                self.signal = ScopeTrace(layout.SIGNAL_PLOT, model, layout.TIME_AXIS, layout.IRE_AXIS, t_start=t_start)
+            else:                                           # one sweep of the plot is `signal_window` line periods
+                across = layout.AxisMap(0.0, signal_window, layout.SLOT_A.left, layout.SLOT_B.right)
+                self.signal = ScopeTrace(layout.SIGNAL_PLOT, model, across, layout.IRE_AXIS, window=signal_window,
+                                         t_start=t_start, dividers=False)
         if "table" in panels:
             self.table = LinesTable(layout.LINES_CELLS, model, layout.TIME_AXIS, self.y_map, t_start, color_by_field)
         if "status" in panels:
             self.status = StatusColumn(layout.STATUS, model)
 
         self.panels = {name: getattr(self, name) for name in ALL_PANELS if getattr(self, name) is not None}
-        self._lint: list[LintItem] = []
+        self.extras = extras
         for name, panel in self.panels.items():
             for i, (text, x, y) in enumerate(HEADINGS.get(name, [])):
-                heading = style.put(style.label(text, size=style.SIZE_HEADING), x, y)
-                panel.static.add(heading)
-                self._lint.append(LintItem(f"{name}:heading{i}", heading, "text"))
+                panel._add_text(f"heading{i}", style.put(style.label(text, size=style.SIZE_HEADING), x, y))
             if name == "signal":
                 note = style.label(SIGNAL_UNIT_NOTE, size=style.MIN_FONT, color=style.MUTED)
-                style.put(note, layout.SIGNAL_PLOT.right, layout.HEADING_Y, anchor="right")
-                panel.static.add(note)
-                self._lint.append(LintItem("signal:unit", note, "text"))
+                panel._add_text("unit", style.put(note, layout.SIGNAL_PLOT.right, layout.HEADING_Y, anchor="right"))
+        for name in hidden:
+            self.panels[name].set_presence(0.0)
 
         # Thin lines tying each gauge's marker to the beam.
         self.guides = {}
@@ -94,9 +101,9 @@ class Stage:
                     self.guides[key] = path(color, 1.3)
         self.guide_opacity = 0.35
 
-        self.static = VGroup(*(p.static for p in self.panels.values()))
+        self.static = VGroup(*(p.static for p in (*self.panels.values(), *extras)))
         order = [n for n in ("table", "status", "signal", "h_history", "v_history", "h_gauge", "v_gauge") if n in self.panels]
-        parts = [self.panels[n].dynamic for n in order]
+        parts = [self.panels[n].dynamic for n in order] + [extra.dynamic for extra in extras]
         if self.crt is not None:
             # The screen's image first, then the guides, then the beam marker on top of both.
             parts = [self.crt.image, *parts, *self.guides.values(), self.crt.spot]
@@ -123,6 +130,8 @@ class Stage:
                 panel.refresh(tau, exposure=self.exposure.get_value())
             else:
                 panel.refresh(tau)
+        for extra in self.extras:
+            extra.refresh(tau)
         if self.guides:
             x, y, _ = self.crt.spot.get_center()
             alpha = self.guide_opacity * self.crt.alpha.get_value()
@@ -134,7 +143,9 @@ class Stage:
                 self.guides["v"].set_stroke(opacity=alpha * self.v_gauge.alpha.get_value())
 
     def lint_items(self) -> list[LintItem]:
-        items = list(self._lint)
-        for panel in self.panels.values():
-            items += panel.lint_items()
+        """What the layout lint should check now: everything belonging to panels that are showing."""
+        items = []
+        for panel in (*self.panels.values(), *self.extras):
+            if panel.presence > 0:
+                items += panel.lint_items()
         return items

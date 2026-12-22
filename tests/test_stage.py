@@ -312,3 +312,123 @@ def test_render_still_and_contact_sheet(tmp_path):
     sheet = qa.contact_sheet([one, two], tmp_path / "sheet.png", columns=2, labels=["2.6", "4.1"])
     with Image.open(sheet) as im:
         assert im.width >= 2 * 480 and im.height >= 270
+
+
+# ------------------------------------------------- staged reveals and extras
+
+def opacities(group):
+    return [(m.get_fill_opacity(), m.get_stroke_opacity()) for m in group.family_members_with_points()]
+
+
+def test_hidden_panel_shows_nothing_until_revealed():
+    reference = Stage(MiniRaster(9))
+    reference.seek(3.4)
+    st = Stage(MiniRaster(9), hidden=("table", "status"))
+    st.seek(3.4)
+    assert all(fill == 0 and edge == 0 for fill, edge in opacities(st.table.static))
+    assert st.table.sparks[1].get_stroke_opacity() == 0 and st.status.chips["field1"].plate.get_fill_opacity() == 0
+    assert not any(item.name.startswith(("table", "status")) for item in st.lint_items())   # not linted while hidden
+    assert qa.lint(st.lint_items()) == []
+    st.table.set_presence(0.5)
+    st.refresh()
+    assert np.allclose(opacities(st.table.static), np.array(opacities(reference.table.static)) / 2)
+    st.table.set_presence(1.0)
+    st.refresh()
+    assert np.allclose(opacities(st.table.static), opacities(reference.table.static))
+    assert st.table.sparks[1].get_stroke_opacity() == pytest.approx(reference.table.sparks[1].get_stroke_opacity())
+    assert any(item.name.startswith("table") for item in st.lint_items())
+    with pytest.raises(ValueError):
+        Stage(MiniRaster(9), panels=("crt",), hidden=("table",))    # cannot hide what is not there
+
+
+def test_row_numbers_take_field_colours_on_request():
+    st = Stage(MiniRaster(9), color_by_field=False)
+
+    def colours():
+        return {row: text.get_fill_color().to_hex().upper() for row, text in st.table.row_labels.items()}
+
+    assert set(colours().values()) == {style.MUTED}
+    st.table.color_rows(True)
+    assert colours()[0] == style.FIELD2 and colours()[1] == style.FIELD1    # top row is field 2's; next is field 1's
+    st.table.color_rows(False)
+    assert set(colours().values()) == {style.MUTED}
+
+
+def test_aligned_trace_marks_the_signal_above_the_dot():
+    from avlib.charts import AlignedTrace
+    model = LineLoop(sync=False, burst=False)
+    aligned = AlignedTrace(model, layout.row_axis(model.rows))
+    st = Stage(model, panels=("crt", "signal"), extras=[aligned])
+    assert qa.lint(st.lint_items()) == []
+    curve = anchors(aligned.curve)                                  # the whole line, laid over the picture's width
+    assert curve[:, 0].min() == pytest.approx(layout.PICTURE.left) and curve[:, 0].max() == pytest.approx(layout.PICTURE.right)
+    for tau in (0.3, 0.6, 0.95, 4.5):
+        st.seek(tau)
+        marker, spot = aligned.marker.get_center(), st.crt.spot.get_center()
+        assert marker[0] == pytest.approx(spot[0], abs=1e-9)        # directly above the dot
+        assert marker[1] == pytest.approx(aligned.ire_axis(model.level(tau)))
+        done = anchors(aligned.done)
+        assert done[:, 0].min() == pytest.approx(layout.PICTURE.left) and done[:, 0].max() == pytest.approx(marker[0])
+        drop = anchors(aligned.drop)
+        assert np.allclose(drop[:, 0], spot[0]) and drop[:, 1].min() > spot[1]
+    st.seek(4.05)                                                   # flyback: no signal is being painted
+    assert aligned.marker.get_fill_opacity() == 0 and len(anchors(aligned.done)) == 0
+
+
+def test_extras_and_stage_panels_may_not_share_a_box_while_both_show():
+    from avlib.charts import AlignedTrace
+    model = LineLoop()
+    aligned = AlignedTrace(model, layout.row_axis(model.rows))
+    st = Stage(model, panels=("crt", "signal", "h_gauge", "h_history"), extras=[aligned], hidden=("h_history", "h_gauge"))
+    assert qa.lint(st.lint_items()) == []
+    st.h_history.set_presence(1.0)                                  # both in the same place at once: the lint objects
+    assert any("overlap" in problem for problem in qa.lint(st.lint_items()))
+    aligned.set_presence(0.0)
+    assert qa.lint(st.lint_items()) == []
+
+
+def test_beam_marker_fades_out_as_the_picture_speeds_up():
+    st = Stage(MiniRaster(9), t_start=-1e9)
+    span = st.model.row_spans()[2]
+    tau = (span.t0 + span.t1) / 2
+    seen = []
+    for exposure in (0.0, 0.25, 0.375, 0.5, 9.0):
+        st.exposure.set_value(exposure)
+        st.seek(tau)
+        seen.append(st.crt.spot[-1].get_stroke_opacity())           # the ring
+    assert seen[0] == seen[1] > 0.5 and seen[1] > seen[2] > 0 and seen[3] == seen[4] == 0
+    image = st.crt.image.pixel_array[:, :, :3].max(axis=2) / 255.0  # a whole frame per exposure: a steady picture
+    height, width = image.shape
+    for row in range(1, st.model.rows - 1):
+        centre = int((row + 0.5) / st.model.rows * height)
+        assert image[centre, int(0.95 * width)] > 0.85 and image[centre, int(0.5 * width)] == pytest.approx(0.5, abs=0.08)
+
+
+def test_exposure_turns_on_smoothly_with_speed():
+    from avlib.crt import exposure_for
+    assert exposure_for(1 / 60) == 0.0 and exposure_for(0.05) == 0.0          # a dot you can follow: no blur at all
+    assert exposure_for(0.25) == 0.25 and exposure_for(7.0) == 7.0            # fast: the whole video frame's worth
+    steps = [exposure_for(v) for v in np.linspace(0, 1, 201)]
+    assert np.all(np.diff(steps) >= 0) and max(np.diff(steps)) < 0.02          # no jump anywhere in between
+
+
+def test_aligned_trace_heading_fits_over_its_box():
+    from avlib.charts import AlignedTrace
+    model = LineLoop()
+    aligned = AlignedTrace(model, layout.row_axis(model.rows))
+    heading = next(item.mobject for item in aligned.lint_items() if item.name == "aligned:heading0")
+    assert heading.get_right()[0] <= layout.H_HISTORY.right and heading.get_left()[0] == pytest.approx(layout.H_HISTORY.left)
+
+
+def test_signal_window_can_cover_a_whole_demonstration():
+    from avlib.raster import ParkedDot
+    model = ParkedDot(rows=8, row=3)
+    st = Stage(model, panels=("crt", "signal"), signal_window=model.period)
+    assert qa.lint(st.lint_items()) == []
+    st.seek(model.period - 1e-6)                                    # one sweep of the plot shows the whole rise and fall
+    trace = anchors(st.signal.trace)
+    assert trace[:, 0].min() == pytest.approx(layout.SLOT_A.left) and trace[:, 0].max() == pytest.approx(layout.SLOT_B.right, abs=1e-4)
+    assert trace[:, 1].max() == pytest.approx(layout.IRE_AXIS(100)) and trace[:, 1].min() == pytest.approx(layout.IRE_AXIS(7.5))
+    st.seek(2.5)                                                    # white: the dot is at its brightest
+    image = st.crt.image.pixel_array[:, :, :3].max(axis=2)
+    assert image.max() > 240

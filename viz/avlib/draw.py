@@ -81,6 +81,29 @@ class Panel:
         self.dynamic = Group()
         self.alpha = ValueTracker(1.0)
         self._lint: list[LintItem] = []
+        self._full: dict[int, tuple] = {}      # each fixed part's own opacities, at full presence
+
+    @property
+    def presence(self) -> float:
+        return self.alpha.get_value()
+
+    def set_presence(self, value: float) -> None:
+        """How strongly the panel shows: 0 is hidden, 1 is fully drawn.
+
+        The fixed parts change at once; the redrawn parts follow on the next
+        refresh. A hidden panel is left out of the layout lint.
+        """
+        value = float(np.clip(value, 0.0, 1.0))
+        was = self.alpha.get_value()
+        for part in self.static.family_members_with_points():
+            if id(part) not in self._full:
+                if was <= 0:
+                    raise RuntimeError("a part was added to a hidden panel; add parts before hiding it")
+                self._full[id(part)] = (part.get_fill_opacity() / was, part.get_stroke_opacity() / was)
+            fill, edge = self._full[id(part)]
+            part.set_fill(opacity=fill * value, family=False)
+            part.set_stroke(opacity=edge * value, family=False)
+        self.alpha.set_value(value)
 
     def _add_text(self, tag: str, text, inside: str | None = None):
         self.static.add(text)
