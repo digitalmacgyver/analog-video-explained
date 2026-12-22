@@ -139,8 +139,9 @@ class ScopeTrace(Panel):
     GAP = 0.08                # blank stretch kept ahead of the head, in line periods
 
     def __init__(self, box: Box, model, time_axis: AxisMap, ire_axis: AxisMap, window: float = 2,
-                 t_start: float = 0.0, dividers: bool = True):
+                 t_start: float = 0.0, dividers: bool = True, label_x: float | None = None):
         super().__init__()
+        label_x = layout.GUTTER.right - 0.04 if label_x is None else label_x     # right-hand edge of the scale's figures
         self.box, self.model, self.time_axis, self.ire_axis = box, model, time_axis, ire_axis
         self.window, self.t_start = window, t_start
         self._add_frame("frame", frame(box))
@@ -152,7 +153,7 @@ class ScopeTrace(Panel):
             y = ire_axis(ire)
             self.static.add(_rule(box.left, y, box.right, y, opacity=0.9))
             tag = style.label(text, size=style.MIN_FONT, color=style.MUTED)
-            style.put(tag, layout.GUTTER.right - 0.04, y, anchor="right")
+            style.put(tag, label_x, y, anchor="right")
             tag.shift([0, -tag.height / 2, 0])               # centre the figures on their guide line
             self.guides[ire] = self._add_text(f"ire{text}", tag)
 

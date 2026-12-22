@@ -274,3 +274,36 @@ class NumbersCard(Card):
             self._text(0, f"what{i}", style.put(style.label(what, size=style.SIZE_HEADING, color=style.MUTED), self.LABEL_X, y))
             self._text(0, f"toy{i}", style.put(style.label(toy, size=style.SIZE_CAPTION), self.TOY_X, y, anchor="center"))
             self._text(0, f"real{i}", style.put(style.label(real, size=style.SIZE_CAPTION), self.REAL_X, y, anchor="center"))
+
+
+class TableCard(Card):
+    """A heading, column heads and rows of figures: for putting the toy next to the real thing.
+
+    `heads` names the columns of figures; each row is the thing measured
+    followed by one figure for each column. The block is centred on the
+    frame, as `NumbersCard` is.
+    """
+
+    name = "table"
+    LABEL_X, PITCH = -5.55, 0.72
+    COLUMNS = {1: (3.0,), 2: (0.35, 3.625)}          # where each column of figures is centred
+
+    def __init__(self, heading: str, heads, rows, xs=None):
+        super().__init__()
+        heads, rows = tuple(heads), [tuple(row) for row in rows]
+        xs = self.COLUMNS[len(heads)] if xs is None else tuple(xs)
+        for row in rows:
+            if len(row) != len(heads) + 1:
+                raise ValueError(f"each row needs a name and {len(heads)} values (got {row!r})")
+        self.rows = rows
+        top = -0.4 + (len(rows) - 1) * self.PITCH / 2
+        self._text(0, "heading", style.put(style.label(heading, size=style.SIZE_CAPTION), self.LABEL_X, top + 1.2))
+        for j, (head, x) in enumerate(zip(heads, xs)):
+            self._text(0, f"head{j}", style.put(style.label(head, size=style.SIZE_HEADING, color=style.MUTED),
+                                               x, top + self.PITCH, anchor="center"))
+        for i, (what, *figures) in enumerate(rows):
+            y = top - i * self.PITCH
+            self._draw(0, _segment(self.LABEL_X, y + 0.46, -self.LABEL_X, y + 0.46, color=style.PANEL, px=1.2))
+            self._text(0, f"what{i}", style.put(style.label(what, size=style.SIZE_HEADING, color=style.MUTED), self.LABEL_X, y))
+            for j, (figure, x) in enumerate(zip(figures, xs)):
+                self._text(0, f"figure{i}_{j}", style.put(style.label(figure, size=style.SIZE_CAPTION), x, y, anchor="center"))

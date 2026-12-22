@@ -58,6 +58,20 @@ def set_rects(curve: VMobject, rects) -> None:
     curve.set_points(_lines(starts, ends))
 
 
+def set_polygons(curve: VMobject, polygons) -> None:
+    """Make the curve a set of separate filled polygons, each a list of (x, y) corners."""
+    starts, ends = [], []
+    for corners in polygons:
+        corners = np.asarray(corners, dtype=float).reshape(-1, 2)
+        if len(corners) >= 3:
+            starts.append(corners)
+            ends.append(np.roll(corners, -1, axis=0))
+    if not starts:
+        curve.clear_points()
+        return
+    curve.set_points(_lines(np.vstack(starts), np.vstack(ends)))
+
+
 def frame(box: Box, radius: float = 0.06, fill: str = style.SURFACE, edge: str = style.PANEL,
           px: float = 1.5, fill_opacity: float = 1.0) -> RoundedRectangle:
     """A panel outline filling a layout box."""
@@ -123,9 +137,9 @@ class Panel:
         self._lint.append(LintItem(f"{self.name}:{tag}", text, "text", inside))
         return text
 
-    def _add_mark(self, tag: str, shape):
+    def _add_mark(self, tag: str, shape, inside: str | None = None):
         self.static.add(shape)
-        self._lint.append(LintItem(f"{self.name}:{tag}", shape, "mark"))
+        self._lint.append(LintItem(f"{self.name}:{tag}", shape, "mark", inside))
         return shape
 
     def _add_frame(self, tag: str, shape):

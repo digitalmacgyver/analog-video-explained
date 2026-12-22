@@ -283,14 +283,18 @@ class ActScene(Scene):
         """What the clock will read `seconds` of video from now, at the speed it is running at."""
         return self.stage.clock.get_value() + seconds * self.speed
 
-    def line_after(self, seconds: float = 0.0) -> float:
-        """The first line to start at least `seconds` after the next caption can be up.
+    def moment_after(self, seconds: float = 0.0) -> float:
+        """What the clock will read `seconds` after the next caption can be up.
 
         For timing the thing a caption is about to announce: say the caption,
-        and that line arrives just after it.
+        and the thing begins just after it.
         """
         wait = self._reading_left() + CAPTION_OUT + CAPTION_IN + seconds
-        return float(math.ceil(self.stage.clock.get_value() + wait * self.speed))
+        return self.stage.clock.get_value() + wait * self.speed
+
+    def line_after(self, seconds: float = 0.0) -> float:
+        """The first line to start at least `seconds` after the next caption can be up."""
+        return float(math.ceil(self.moment_after(seconds)))
 
     def drive(self, seconds: float, speed_from: float, speed_to: float, on_speed=None, land_on: float | None = None) -> None:
         """Advance the clock for `seconds` while its speed slides between two values (lines per second).

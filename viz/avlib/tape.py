@@ -19,6 +19,7 @@ from __future__ import annotations
 import numpy as np
 
 from . import ntsc
+from .raster import phase_of_x
 
 _PICTURE_IRE = ntsc.IRE_WHITE - ntsc.IRE_BLACK
 
@@ -61,6 +62,21 @@ class Rate:
         i = np.clip(np.searchsorted(self._t, t, side="right") - 1, 0, len(self._t) - 1)
         since = t - self._t[i]
         return self._sum[i] + (self._r[i] + self.at(t)) / 2 * since
+
+    def when(self, total):
+        """The time at which the running total reaches `total`: the exact inverse of `total`."""
+        total = np.asarray(total, dtype=float)
+        last = len(self._t) - 1
+        i = np.clip(np.searchsorted(self._sum, total, side="right") - 1, 0, last)
+        nxt = np.minimum(i + 1, last)
+        span = self._t[nxt] - self._t[i]
+        need = total - self._sum[i]
+        # Within a ramp the speed changes steadily; before the first change and after the last it is constant.
+        ramping = (span > 0) & (need > 0) & (self._r[nxt] != self._r[i])
+        slope = np.where(ramping, (self._r[nxt] - self._r[i]) / np.where(span > 0, span, 1.0), 1.0)
+        r0 = self._r[i]
+        curved = (np.sqrt(np.maximum(r0 * r0 + 2 * slope * need, 0.0)) - r0) / slope       # need = r0 dt + slope dt^2 / 2
+        return self._t[i] + np.where(ramping, curved, need / r0)
 
 
 def _ease(x):
@@ -162,6 +178,14 @@ class Deck:
         extra = self._knots_l[-1] - self._knots_s[-1]
         return np.where(length <= self._knots_l[0], length, np.where(length >= self._knots_l[-1], length - extra, inside))
 
+    def stretched(self, tau):
+        """How long the tape under the head is for what it holds: 1 where it is as recorded, 1.5 where half as long again."""
+        sigma = np.asarray(self.tape_time(tau), dtype=float)
+        out = np.ones(sigma.shape)
+        for s0, s1, factor in self._stretches:
+            out = np.where((sigma >= s0) & (sigma < s1), factor, out)
+        return out
+
     def wobble(self, start: float, parts, ramp: float = 1.0) -> None:
         """From `start` on the head runs late by a sum of sines, eased in over `ramp` line periods.
 
@@ -245,6 +269,24 @@ class Deck:
         self.tape.ramp(start, start + ramp, factor)
         self.tape.ramp(start + ramp + hold, start + 2 * ramp + hold, 1.0)
         return start + 2 * ramp + hold
+
+    def settle_tape(self, after: float, ramp: float = 1.0) -> float:
+        """Bring a tape that is running ahead back to the drum's speed. Returns when it is over.
+
+        It slows, over `ramp` line periods, at the first moment from `after`
+        on that leaves it a whole number of stripes ahead: the head ends up
+        in the middle of a stripe again, as the machine's own control would
+        put it.
+        """
+        after = max(float(after), self.tape.end, self.drum.end)
+        drum = float(self.drum.at(after))
+        gain = float(self.tape.at(after)) - drum                    # line lengths gained each line period
+        if not gain > 0:
+            raise ValueError(f"the tape is not running ahead of the drum at {after:g}")
+        ahead = float(self._ahead(after)) + gain * ramp / 2 / self.field_len     # where it would end up if it slowed now
+        start = after + (np.ceil(ahead - 1e-9) - ahead) * self.field_len / gain
+        self.tape.ramp(start, start + ramp, drum)
+        return float(start + ramp)
 
     def stretch_patch(self, start_sigma: float, factor: float, back_in_step: float) -> float:
         """Stretch the tape from recorded moment `start_sigma` for long enough to add `back_in_step` lines of lag.
@@ -369,6 +411,26 @@ class SteadyTV(OffTape):
             raise AttributeError(name)
         return getattr(self.raster, name)
 
+    def lateness(self, row: int, tau: float, since: float = -np.inf):
+        """How late the line most recently painted on `row` arrived, in line periods.
+
+        None if no line has been painted on that row since the time `since`.
+        """
+        found = None
+        for span in self.raster.row_spans():
+            if span.row != row:
+                continue
+            ahead = self.period * np.floor((tau - span.t1) / self.period)
+            if span.t0 + ahead >= since:
+                middle = self.deck.time_of(span.slot0 + ahead + phase_of_x(0.5))    # when the middle of its picture came off the tape
+                found = float(self.deck.lag(middle))
+        return found
+
+    def bend(self, tau: float) -> float:
+        """How unevenly the lines now on the screen's full rows arrived: the latest less the earliest, in line periods."""
+        late = [self.lateness(row, tau) for row in range(1, self.rows - 1)]
+        return max(late) - min(late)
+
     def luma(self, tau):
         """Brightness being painted, 0..1: what is coming off the tape, or 0 while the beam is on its way back."""
         return np.where(self.raster.beam_on(tau), self.brightness(tau), 0.0)
@@ -385,13 +447,15 @@ class Writing:
     `tape` how fast the tape passes the head (lengths per line period).
     A head cannot make a mark much shorter than `LIMIT`: where the wiggles
     come closer together than that along the tape, they are not recorded.
+    `since` is when recording began.
     """
 
     LIMIT = 0.12
 
-    def __init__(self, pitch: float = 0.5, speed: float = 0.3):
+    def __init__(self, pitch: float = 0.5, speed: float = 0.3, since: float = -np.inf):
         self.pitch = Rate(pitch)
         self.tape = Rate(speed)
+        self.since = float(since)            # when recording began: tape that passed the head earlier is blank
 
     def signal(self, tau):
         """The signal at the head, -1 to 1."""
@@ -403,18 +467,7 @@ class Writing:
 
     def written_at(self, length):
         """When the point of the tape now `length` along passed the head: the inverse of `gone`."""
-        target = np.asarray(length, dtype=float)
-        lo, hi = np.full(target.shape, -1.0), np.full(target.shape, 1.0)
-        for _ in range(60):
-            low, high = self.gone(lo) > target, self.gone(hi) < target
-            if not (np.any(low) or np.any(high)):
-                break
-            lo, hi = np.where(low, lo - 2 * (hi - lo), lo), np.where(high, hi + 2 * (hi - lo), hi)
-        for _ in range(60):
-            mid = (lo + hi) / 2
-            below = self.gone(mid) < target
-            lo, hi = np.where(below, mid, lo), np.where(below, hi, mid)
-        return (lo + hi) / 2
+        return self.tape.when(length)
 
     def wavelength(self, tau):
         """Length of tape one wiggle of the signal takes up when written at `tau`."""
@@ -427,4 +480,4 @@ class Writing:
     def mark(self, length):
         """What is recorded at `length` along the tape, -1 to 1."""
         when = self.written_at(length)
-        return self.signal(when) * self.strength(when)
+        return np.where(when >= self.since, self.signal(when) * self.strength(when), 0.0)

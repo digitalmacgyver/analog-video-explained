@@ -23,6 +23,15 @@ def test_rate_total_is_the_exact_area_under_its_ramps():
     assert rate.end == 6.0
 
 
+def test_rate_when_undoes_total_across_ramps_and_before_time_zero():
+    rate = Rate(1.0)
+    rate.ramp(4.0, 6.0, 0.5)
+    rate.ramp(9.0, 10.0, 3.0)
+    t = np.array([-3.0, 0.0, 2.5, 4.0, 4.7, 6.0, 8.2, 9.5, 10.0, 14.0])
+    assert np.allclose(rate.when(rate.total(t)), t)
+    assert float(Rate(2.0).when(5.0)) == 2.5 and float(Rate(2.0).when(-1.0)) == -0.5
+
+
 def test_rate_changes_are_added_in_time_order_so_the_past_never_changes():
     rate = Rate(1.0)
     rate.ramp(4.0, 6.0, 2.0)
@@ -79,6 +88,13 @@ def test_stretched_tape_holds_the_same_lines_over_a_longer_length():
         deck.stretch(20.0, 24.0, 0.9)
 
 
+def test_stretched_says_how_long_the_tape_under_the_head_is_for_what_it_holds():
+    deck = Deck(F)
+    end = deck.stretch_patch(6.0, 1.5, back_in_step=3.0)
+    assert [float(deck.stretched(t)) for t in (2.0, 5.9, 6.1, 10.0, end - 0.1, end + 0.1, 30.0)] == [1, 1, 1.5, 1.5, 1.5, 1, 1]
+    assert float(Deck(F).stretched(4.0)) == 1.0
+
+
 def test_stretch_patch_adds_a_whole_number_of_lines():
     deck = Deck(F)
     end = deck.stretch_patch(8.0, 1.5, back_in_step=3.0)       # six recorded lines, half as long again
@@ -108,6 +124,33 @@ def test_fast_tape_ends_centred_on_a_stripe_whatever_the_speed(factor, stripes):
     end = deck.fast_tape(3.0, factor, stripes=stripes)
     assert deck.slip(end + 2.0) == stripes and deck.off_track(end + 2.0) == pytest.approx(0.0, abs=1e-9)
     assert deck.quality(end + 2.0) == 1.0
+
+
+@pytest.mark.parametrize("factor, after", [(2.0, 14.0), (1.25, 9.3), (3.0, 30.0), (2.0, 5.2)])
+def test_settle_tape_brings_the_tape_back_a_whole_number_of_stripes_ahead(factor, after):
+    deck = Deck(F)
+    deck.tape.ramp(4.0, 5.0, factor)                              # the tape runs away...
+    end = deck.settle_tape(after)                                 # ...and is brought back, no sooner than `after`
+    assert end >= after + 1.0 and end < after + 1.0 + F / (factor - 1.0) + 1e-9      # at the first chance, after a ramp of one line
+    assert float(deck.tape.at(end)) == 1.0 and float(deck.tape.at(after)) == pytest.approx(factor)
+    assert float(deck.slip(end)) >= 1 and float(deck.off_track(end)) == pytest.approx(0.0, abs=1e-9)
+    assert float(deck.off_track(end + 20.0)) == pytest.approx(0.0, abs=1e-9)         # and it stays there
+    with pytest.raises(ValueError, match="not running ahead"):
+        Deck(F).settle_tape(3.0)
+
+
+def test_steady_tv_says_how_late_the_line_on_each_row_arrived():
+    deck = Deck(F)
+    end = deck.slow_drum(20.0, 0.5, back_in_step=1.0)
+    tv = SteadyTV(MiniRaster(9), deck)
+    assert [tv.lateness(row, 18.0) for row in range(tv.rows)] == pytest.approx([0.0] * tv.rows, abs=1e-9)
+    done = 9.0 * np.ceil(end / 9.0) + 9.0                         # a whole picture after the drum is back to speed
+    assert [tv.lateness(row, done) for row in range(tv.rows)] == pytest.approx([1.0] * tv.rows)
+    assert tv.lateness(3, 2.0, since=1.5) is None                 # nothing painted on that row since then
+    assert tv.bend(18.0) == 0.0 and tv.bend(done) == pytest.approx(0.0, abs=1e-9)
+    wobbly = Deck(F)
+    wobbly.wobble(0.0, [(0.1, F, 0.0)])
+    assert 0.1 < SteadyTV(MiniRaster(9), wobbly).bend(27.0) <= 0.2          # the rows are spread by up to twice the wobble
 
 
 def test_wobble_makes_lines_a_little_early_and_a_little_late():
@@ -247,6 +290,17 @@ def test_steady_tv_keeps_its_own_beat_whatever_the_tape_does():
 
 
 # -------------------------------------------------------------------- writing
+
+def test_tape_that_passed_the_head_before_recording_began_is_blank():
+    writing, always = Writing(pitch=0.5, speed=0.3, since=10.0), Writing(pitch=0.5, speed=0.3)
+    gone = float(writing.gone(10.0))                              # the length of tape that had gone by when recording began
+    before = np.array([gone - 2.0, gone - 0.15])                  # (the second, half a line period before: a peak of the signal)
+    after = np.array([gone + 0.15, gone + 0.75])                  # a quarter and five quarters of a swing after it began
+    assert list(writing.mark(before)) == [0.0, 0.0]
+    assert np.all(writing.mark(after) > 0.9)
+    assert abs(float(always.mark(gone - 0.15))) > 0.9             # with no start given, the tape was always being written
+    assert np.allclose(always.mark(after), writing.mark(after))
+
 
 def test_marks_blur_away_when_the_signal_is_too_fast_for_the_tape_speed():
     writing = Writing(pitch=0.5, speed=0.3)

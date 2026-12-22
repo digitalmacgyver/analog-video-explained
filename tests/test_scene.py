@@ -1,6 +1,7 @@
 """The shared scene engine: a stage of any panels on one clock, and an act running on it."""
 
 import json
+import math
 
 import pytest
 from manim import Square
@@ -55,6 +56,8 @@ class TinyAct(scene.ActScene):
         self.open()
         self.say("A caption that is long enough to take a while to read.")
         self.marks = {"after": self.after(2.0), "from": self.stage.clock.get_value()}
+        self.marks["moment"], self.marks["line"] = self.moment_after(0.5), self.line_after(0.5)
+        self.marks["left"] = self._reading_left()
         self.marks["watch"] = self.watch(phase=0.5, every=1.0, until=30.0)
         self.beat("watched")
         self.say("Another.")
@@ -80,6 +83,9 @@ def test_an_act_on_a_panel_stage_keeps_time_and_never_stands_still(tmp_path, mon
     assert stalls == [] and len(moves) >= 6
     assert act.marks["after"] == pytest.approx(act.marks["from"] + 4.0)       # two seconds at two lines a second
     assert act.marks["watch"] == pytest.approx(30.5)                          # not before `until`, then on to the landmark
+    # The moment the next caption can be up, and half a second: what is left to read, a fade out, a fade in, at two lines a second.
+    assert act.marks["moment"] == pytest.approx(act.marks["from"] + 2.0 * (act.marks["left"] + 0.2 + 0.3 + 0.5))
+    assert act.marks["line"] == math.ceil(act.marks["moment"]) and act.marks["left"] > 3.0
     record = json.loads((tmp_path / "beats" / "tiny.json").read_text())
     assert record["hz"] == 2.0 and record["pace"] == 1.5 and record["act"] == "1"
     assert record["beats"][0]["clock"] == pytest.approx(30.5) and record["beats"][0]["lint"] == []
