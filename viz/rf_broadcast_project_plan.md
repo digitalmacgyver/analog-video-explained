@@ -178,13 +178,13 @@ blogs/rf_broadcast/          article.md, build_script.py, script.md, media -> th
 - `Carrier(..., following=False)` with `follow_from(at, over)` is how act 1 starts with a plain wave; `Station.switch_on(at, ramp)` is how the recorder comes on the air in act 4.
 - `PlainRaster` is part 1's miniature without the colorburst. Every signal in this appendix is one: a toy carrier of 30 waves to a line is slower than the burst would be, and a carrier cannot carry something faster than itself. Said in the article.
 - `town()` and `recorder()` build the toy's three stations (channels 2, 4 and 5, with three different pictures) and the recorder on channel 3. `Sound`, `Sway` and `Heard` are the toy sound: what is sent, how far it nudges its carrier, and what a set tuned to a station hears.
-- A tuner between two slots lets a little of each neighbor through (a triangle, one slot wide each side) and counts as "on" a station once it is at least half way onto it. Sliding from 2 to 5 therefore shows a glimpse of channel 4 going by. Kept: it is what a real dial did.
+- A tuner lets a station through in proportion to how much of that station's slot is inside its window, and the set takes it for a picture once more than half of it is. Sliding from 2 to 5 therefore shows a glimpse of channel 4 going by. Kept: it is what turning a real dial did.
 
 **Panels and layout** (`avlib/rf_panels.py`, `avlib/rf_layout.py`). As sketched, except:
 - The dial's heading is "The dial", not "The air, as a dial".
 - The map's axis runs from 2.4 MHz below the slot to 0.6 above it. The lower side of the uncut picture band runs off the map's left edge; that is the point of the beat ("both will not fit").
 - Each carrier's mark on the dial and on the map rises and falls with the carrier's strength, to tie the dial back to act 1. A toy liberty, said in the article.
-- The screens use part 1's afterglow (0.03 of the glow left after one picture), not a longer one: a newly tuned picture has to replace the old one within a field.
+- The screens use part 1's afterglow (a point of the screen is down to 0.03 of its brightness when the dot returns to it), not a longer one: a newly tuned picture has to replace the old one within a field.
 - `BandMap` is general (slots, bands, carriers, brackets, each shown or hidden by key, each able to move with the clock) and `rf.Morph.move` moves a band along it; the dial and the channel map are two uses of it. That is what the color-under appendix was asked to be given.
 
 **The acts** (`viz/rf_broadcast.py`).
