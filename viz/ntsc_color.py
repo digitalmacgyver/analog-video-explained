@@ -244,8 +244,8 @@ class Act1(ActScene):
         self.run_to(at)
         self.sweep(self.fade(stage.names), until=at + over + 1.0)       # a whole line painted since the color was all there
         self.beat("a ripple on top")
-        # Color "is added in such a way that it is ignored by a black-and-white receiver": Color Television
-        # Fundamentals (1955), p.73.
+        # Color "is added in such a way that it is ignored by a black-and-white receiver": Pritchard, "U.S. color
+        # television fundamentals: a review", RCA Engineer (1977), p.73.
         self.say("A black-and-white set ignores the ripple, so the old sets went on working.")
         self.sweep()
         self.beat("old sets still work")
