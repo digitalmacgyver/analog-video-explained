@@ -88,7 +88,7 @@ from avlib.color_scene import ActScene  # noqa: E402
 from avlib.comb import AdaptiveComb, Comb2D, FrameComb, LineComb, MovingSignal  # noqa: E402
 from avlib.production import QUALITIES, join  # noqa: E402
 from avlib.raster import phase_of_x  # noqa: E402
-from avlib.scene import CAPTION_IN, CAPTION_OUT, reading_time  # noqa: E402
+from avlib.scene import CAPTION_IN, CAPTION_OUT, Change, reading_time  # noqa: E402
 
 DEFAULT_OUT = "/wintmp/analog_video/blog/comb_filters"
 NAME = "comb_filters"
@@ -205,6 +205,7 @@ class CombAct(ActScene):
     """
 
     SPEEDING_UP = 2.0             # seconds from walking pace to whole pictures, before the pace stretches it
+    HAND_OVER = 1.6               # seconds for one stage's panels to leave and the next one's to arrive
     IN_PATCH = 0.85               # of the picture's width: where the dot is, inside a patch of color, for a still of the ripple
     PICTURE_DONE = 0.25           # of a line before a picture ends: where stills of whole pictures are taken
 
@@ -248,13 +249,9 @@ class CombAct(ActScene):
             return "top" if not above else "last" if not below else "inside"
         return "under" if above else "over" if below else "plain"
 
-    def edge(self, tau: float) -> bool:
-        """True on a line where a line comb fails: this line and the one before it are not alike."""
-        return self.kind(tau) in ("top", "under")
-
-    def leaning(self, tau: float) -> bool:
-        """True on a line at a patch's edge where a 2D comb has one neighbor like it, and leans on that one."""
-        return self.kind(tau) in ("top", "last")
+    def top(self, tau: float) -> bool:
+        """True on the top line of a patch: the line before is plain (a line comb fails), the line after is alike."""
+        return self.kind(tau) == "top"
 
     def colored(self, tau: float) -> bool:
         return self.kind(tau) in ("top", "inside", "last")
@@ -308,11 +305,27 @@ class CombAct(ActScene):
         return ([self.fade(panels[f"{part}{old}"], 0.0) for part in PLOTS]
                 + [self.fade(panels[f"{part}{new}"]) for part in PLOTS])
 
+    def hand_over(self, old, new, seconds: float) -> list[Change]:
+        """The `old` panels leave in the first half of `seconds` and the `new` ones arrive in the second.
+
+        One stretch, played without a pause: the two sets are never on screen
+        together, and the stage is never left empty for the clock to run
+        unseen (a stretch with nothing on it is a still picture).
+        """
+        def leave(panel) -> Change:
+            start = panel.presence
+            return Change(panel.static, lambda a: panel.set_presence(start * max(0.0, 1.0 - 2.0 * a)), seconds)
+
+        def arrive(panel) -> Change:
+            return Change(panel.static, lambda a: panel.set_presence(max(0.0, 2.0 * a - 1.0)), seconds)
+
+        return [*(leave(panel) for panel in old), *(arrive(panel) for panel in new)]
+
     def side_by_side(self) -> None:
         """From one line at walking pace to whole pictures, two of them, at speed."""
         panels, built = self.stage.panels, self.built
-        self.linger(0.8, *(self.fade(panels[name], 0.0) for name in built.slow if panels[name].presence > 0))
-        self.linger(0.8, *(self.fade(panels[name]) for name in built.fast))
+        old = [panels[name] for name in built.slow if panels[name].presence > 0]
+        self.run(self.HAND_OVER * self.speed, *self.hand_over(old, [panels[name] for name in built.fast], self.HAND_OVER))
         self.drive(self.SPEEDING_UP * self.pace, self.speed, self.fast)
 
 
@@ -426,7 +439,7 @@ class Act2(CombAct):
 
     def construct(self):
         built = self.make()
-        start = self.start_on(self.lead_line(self.EDGE, self.edge), self.HARDER)
+        start = self.start_on(self.lead_line(self.EDGE, self.top), self.HARDER)
         self.stage_of(built.panels, period=self.s.lines, clock=start,
                       hidden=(*(f"{part}2" for part in PLOTS), *built.fast))
         self.open()
@@ -436,11 +449,13 @@ class Act2(CombAct):
         # "Uncancelled chroma breaks through onto the luminance signal and causes dots at vertical transitions":
         # Watkinson, The Engineer's Guide to Decoding and Encoding, p.40.
         self.say(self.EDGE)
-        self.sweep(ok=self.edge)
+        self.sweep(ok=self.top)                                   # the top line of a patch: the line before is plain
         self.beat("an edge")
+        # "an adaptive filter which selects the line above or the line below for combining with the line of
+        # interest": U.S. patent 4,845,547 (reference index, web_comb_filters).
         self.say("The cure: look at the line below as well, and lean on whichever is more alike.")
         built.cure.at = self.clock
-        self.sweep(*self.swap("1", "2"), ok=self.leaning)
+        self.sweep(*self.swap("1", "2"), ok=self.top)             # a top line again: now it leans on the line below
         self.beat("the more alike neighbor")
         self.say("Whole pictures. On the left, dots hang along the edges. On the right, none.")
         self.side_by_side()
@@ -494,7 +509,7 @@ class Act3(CombAct):
         self.beat("upside down again")
         # "Frame-comb filtering can actually provide perfect decoding but only if there is no movement": Snell &
         # Wilcox, Composite Decoder white paper, p.5.
-        self.say("If nothing has moved, the two pictures cancel exactly, fine stripes and all.")
+        self.say("If nothing has moved, the result is exact: no false color, fine stripes and all.")
         self.side_by_side()
         self.watch(**self.picture_done)
         self.beat("side by side")

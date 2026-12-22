@@ -45,7 +45,8 @@ def stills_of(argv, out):
     """Run every act for its stills, watching each stretch that is played.
 
     Returns (the timing record, the acts by name, the stretches in which the clock stood still while the stage
-    could be seen, the number of stretches in which it ran).
+    could be seen or which began or ended with nothing on the stage to see, the number of stretches in which the
+    clock ran).
     """
     kept, stalls, moves = {}, [], []
     real_tear_down, real_play = cli.ActScene.tear_down, cli.ActScene.play
@@ -58,14 +59,19 @@ def stills_of(argv, out):
         card = act._card
         return card is not None and card.backdrop in act.mobjects and card.backdrop.get_fill_opacity() == 1.0
 
+    def empty(act):                         # no panel to be seen: a running clock moves nothing then
+        return not any(panel.presence > 0.0 for panel in act.stage.panels.values())
+
     def play(act, *args, **kwargs):         # (Scene.wait goes through play as well)
         if act.stage is None:
             return real_play(act, *args, **kwargs)
-        before, was_hidden = act.stage.clock.get_value(), hidden(act)
+        before, was_hidden, was_empty = act.stage.clock.get_value(), hidden(act), empty(act)
         real_play(act, *args, **kwargs)
         if not (was_hidden and hidden(act)):
             moved = act.stage.clock.get_value() > before
             (moves if moved else stalls).append((act.act, round(act.now, 2), act._caption_text))
+            if was_empty or empty(act):     # one set of panels must hand over to the next within one stretch
+                stalls.append((act.act, round(act.now, 2), "the stage is empty"))
 
     argv = ["--act", "all", "--stills-only", "--quality", "draft", *argv, "--out", str(out), "--media-dir", str(out / "media")]
     said, errors = io.StringIO(), io.StringIO()
@@ -152,17 +158,19 @@ def check_the_stills(record, kept, lines, hz, step):
     assert act.stage.sent.paint == b.signal.rgb
     assert act.speed == fast and act.stage.left.presence == 1.0 and act.stage.two.presence == 0.0
 
-    # Act 2: patches with a top and a bottom. The fault is shown on a line at an edge, where the line comb is out by
-    # half a ripple; the cure on a line where the 2D comb leans on a neighbor, and is exact.
+    # Act 2: patches with a top and a bottom. The fault is shown on the top line of a patch, where the line comb is
+    # out by half a ripple; the cure on a top line too, where the 2D comb leans on the line below, and is exact.
     act, beats = kept["2"], by_act["2"]
     b = act.built
     top, bottom = b.signal.film.patch_rows
     assert 0 < top < bottom < lines - 1 and b.signal.film.lean == 0.0 and b.signal.film.frames == 1
     edge = beats["an edge"]["clock"]
-    assert act.kind(edge) in ("top", "under") and edge < b.cure.at
+    assert act.kind(edge) == "top" and edge < b.cure.at
+    assert b.line.compared(edge) == -1.0                                        # held against the line before, which is plain
     assert 20.0 < error(b.line, b.signal, edge) < 32.0                          # half a ripple (and a little more where colors meet)
     cured = beats["the more alike neighbor"]["clock"]
-    assert act.kind(cured) in ("top", "last") and cured >= b.cure.at + 0.9
+    assert act.kind(cured) == "top" and cured >= b.cure.at + 0.9
+    assert b.two.compared(cured) == 1.0 and b.line.compared(cured) == -1.0      # the new thing: it looks at the line below
     assert error(b.two, b.signal, cured) < 1e-6 and error(b.two, b.signal, edge) < 1e-6
     assert act.stage.left.paint == b.line.rgb and act.stage.right.paint == b.two.rgb
     assert act.speed == fast and act.stage.right.presence == 1.0 and act.stage.two2.presence == 0.0

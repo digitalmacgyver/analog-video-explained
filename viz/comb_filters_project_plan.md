@@ -75,6 +75,12 @@ All from `/wintmp/analog_video/docs/_index`. Page numbers are PDF pages; a web s
 | The names | "1D/2D/3D NTSC ... Chroma-Decoders (Comb-Filter)"; "The 1D decoder is a simple notch filter" | the card in act 5 | `decode_projects` (01_vhs-decode_wiki_home.md, 22_ld-decode-tools_docs_ld-analyse.md) |
 | It needs steady timing | "Line and field based separation cannot be used on PAL or NTSC signals unless they are perfectly stable. Unstable signals such as from colour-under VCRs can only be separated with a notch filter."; "Chroma decoding cannot correct ... poor time-base correction" | one caption | `engineer_guide_encoding_decoding` p.36; `decode_projects` (25_decode-orc_docs_chroma-decoder-guide.md) |
 | Two wires | "A choice of Y/C input can help maintain the quality if the VTR is equipped with an S-VHS connector or equivalent Y/C feed." | one caption | `composite_decoder_wp` p.2 |
+| Half a ripple at an edge (added 2026-12-22) | the sum of a plain line and a colored one carries "a chrominance ripple thereon having an amplitude C/2" | the line comb's error at an edge is half the ripple: tested | `web_comb_filters` (01_us_patent_4845547_non_linear_comb_filter.md) |
+| Picking a neighbor (added) | "an adaptive filter which selects the line above or the line below for combining with the line of interest in accordance with the color transitions about the line of interest" | `comb.Comb2D` | `web_comb_filters` (01) |
+| A frame comb, still and moving (added) | "For still pictures, luminance and chrominance separation is substantially perfect."; under movement "dual images in the areas of image feature motion"; the line comb's share "varies from zero for no motion to one for a large degree of motion" | `comb.FrameComb`, `comb.AdaptiveComb` and its smooth weights | `web_comb_filters` (02_us_patent_4617589_adaptive_frame_comb_filter.md) |
+| The names on things you can buy (added) | "Supports 3D Y/C Separation, or 2D 5-Line (5H) Adaptive Comb and Chroma Trap Filter"; the same list has "Line-Based Time Base Correction (TBC)" as a feature of its own; a television's menu item "3D Y/C filter" | the article only | `web_comb_filters` (03_ti_tvp5160_product_page.md, 05_panasonic_plasma_tv_manual_3d_yc_filter.md) |
+| Why "comb" (added) | the ideal response is a row of "teeth" | the article only | `engineer_guide_encoding_decoding` p.37 |
+| Pictures a second (added) | "NTSC, 525 lines, 59.94 fields, 2:1 interlace" | the pay-offs run at two pictures a second | `smpte_170m` p.1 |
 
 ### The model (`avlib/comb.py`), all in line periods and IRE units
 

@@ -105,8 +105,8 @@ LINES = {
         ("A picture has five hundred and twenty-five lines, an odd number. So there, too, the ripple is upside down.",
          "The dot is on a colored patch. In the close-up the two ripples are mirror images again, and the white "
          "line between them is level."),
-    "If nothing has moved, the two pictures cancel exactly, fine stripes and all.":
-        ("If nothing has moved, the two pictures cancel exactly, fine stripes and all.",
+    "If nothing has moved, the result is exact: no false color, fine stripes and all.":
+        ("If nothing has moved, the result is exact. There is no false color, fine stripes and all.",
          "Two large screens. Left, a 2D comb: the leaning stripes are bands of false color. Right, comparing with the "
          "picture before: every stripe clean."),
     "It looks back in time as well. Engineers call it a 3D comb.":
