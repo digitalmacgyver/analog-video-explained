@@ -133,14 +133,14 @@ blogs/s_video/                article.md, build_script.py, script.md, media -> t
 - [x] Read the project guide, the briefs, appendix B and the engine; look at appendix B's finished stills.
 - [x] Find primary sources on the web for the plug, its pins, the sizes of the two signals and where it came from.
 - [x] Write this plan. Commit.
-- [ ] File the web sources in the knowledge base (`web_sources/web_s_video/`, `_index/docs/web_s_video/`), every quotation cut from the text as fetched.
+- [x] File the web sources in the knowledge base (`web_sources/web_s_video/`, `_index/docs/web_s_video/`), every quotation cut from the text as fetched.
 
 ### Task 1: The model
 
 **Files:** Create `viz/avlib/svideo.py`. Test: `tests/test_svideo.py`.
 
-- [ ] Step 1: Tests first, red. The one-wire signal is exactly the sum of the two; the brightness wire has the sync pulses and no ripple, the color wire the burst and no sync; `vertices` is exact at steps; the mix runs from apart to added and ends as exactly the sum; a television on two wires gets the brightness back exactly everywhere and the color exactly except within half a ripple of a color edge, fine stripes included; the simple way on one wire is wrong on every stripe and at the color edge and right everywhere farther than one ripple from a change in the picture; a picture taken apart the simple way and then sent on two wires is painted exactly as the simple way paints it; a feed changes at its moment and not before.
-- [ ] Step 2: Implement. Run green. Commit.
+- [x] Step 1: Tests first, red. The one-wire signal is exactly the sum of the two; the brightness wire has the sync pulses and no ripple, the color wire the burst and no sync; `vertices` is exact at steps; the mix runs from apart to added and ends as exactly the sum; a television on two wires gets the brightness back exactly everywhere and the color exactly except within half a ripple of a color edge, fine stripes included; the simple way on one wire is wrong on every stripe and at the color edge and right everywhere farther than one ripple from a change in the picture; a picture taken apart the simple way and then sent on two wires is painted exactly as the simple way paints it; a feed changes at its moment and not before.
+- [x] Step 2: Implement. Run green. Commit.
 
 ### Task 2: Layout and panels
 
@@ -179,7 +179,7 @@ blogs/s_video/                article.md, build_script.py, script.md, media -> t
 
 | Check | Result |
 |---|---|
-| `tests/test_svideo.py` | not yet run |
+| `tests/test_svideo.py` | 31 passed (3 s) |
 | `tests/test_svideo_panels.py` | not yet run |
 | `tests/test_s_video_cli.py` | not yet run |
 | The shared tests named in task 6 | not yet run |
