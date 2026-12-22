@@ -62,14 +62,16 @@ class PanelStage:
     """A set of panels drawn from one clock.
 
     `clock` holds tau, the model time in line periods; `exposure` (line
-    periods) is the shutter time a screen panel is drawn with at speed.
+    periods) is the shutter time a screen panel is drawn with at speed, and
+    `speed` how fast the clock is running (line periods a second), which
+    every panel is told before it is drawn.
     `panels` is drawn in the order given, later ones on top, and each is also
     an attribute under its name. `period` is one repeat of the model, the
     default spacing of landmarks.
     """
 
     def __init__(self, panels: dict, period: float, clock: float = 0.0, hidden=()):
-        taken = [name for name in panels if hasattr(self, name) or name in ("clock", "exposure", "period", "panels")]
+        taken = [name for name in panels if hasattr(self, name) or name in ("clock", "exposure", "period", "panels", "speed")]
         if taken:
             raise ValueError(f"a panel cannot be called {taken[0]!r}")
         absent = [name for name in hidden if name not in panels]
@@ -79,6 +81,7 @@ class PanelStage:
         self.period = float(period)
         self.clock = ValueTracker(clock)
         self.exposure = ValueTracker(0.0)
+        self.speed = 0.0
         for name, panel in self.panels.items():
             setattr(self, name, panel)
         for name in hidden:
@@ -99,6 +102,7 @@ class PanelStage:
     def refresh(self) -> None:
         tau = self.clock.get_value()
         for panel in self.panels.values():
+            panel.speed = self.speed
             if isinstance(panel, CRTScreen):
                 panel.refresh(tau, exposure=self.exposure.get_value())
             else:
@@ -165,6 +169,7 @@ class ActScene(Scene):
     def set_speed(self, lines_per_second: float) -> None:
         """Run the clock at this speed from now on. Too fast to follow, the screen is drawn as a camera would record it."""
         self.speed = float(lines_per_second)
+        self.stage.speed = self.speed
         self.stage.exposure.set_value(exposure_for(self.speed / self.fps))
         self.stage.refresh()
 
@@ -318,6 +323,7 @@ class ActScene(Scene):
             lines = speed_from * length * (a if k == 0 else math.expm1(k * a) / k)
             speed = speed_from * math.exp(k * a)
             self.stage.clock.set_value(start + lines)
+            self.stage.speed = speed
             self.stage.exposure.set_value(exposure_for(speed / self.fps))
             if on_speed:
                 on_speed(speed)

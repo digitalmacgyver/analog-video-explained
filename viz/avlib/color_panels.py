@@ -166,6 +166,7 @@ class ColorScreen(CRTScreen):
     def refresh(self, tau: float, exposure: float = 0.0) -> None:
         super().refresh(tau, exposure)                     # the dot's marker, and the glow in one color
         model = self.model
+        exposure = self.shutter(exposure)                  # held longer where the screen would flash, as the glow above was
         shutter = min(exposure, model.period)
         gain = shutter / (model.persistence * (1 - float(model.decay(shutter)))) if shutter > 0 else 1.0
         pixels = self.image.pixel_array.copy()
