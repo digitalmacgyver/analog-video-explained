@@ -154,3 +154,15 @@ def test_axes_map_the_picture():
     assert rows(0) > rows(1)                                # row 0 is the top row
     assert layout.IRE_AXIS(100) > layout.IRE_AXIS(0) > layout.IRE_AXIS(-40) > layout.SIGNAL_PLOT.bottom
     assert layout.IRE_AXIS(100) < layout.SIGNAL_PLOT.top
+
+
+@pytest.mark.parametrize("words", ["odd rows", "even rows", "back to the top", "rows 2, 4, 6, 8", "Horizontal sweep",
+                                   "a real television", "Signal in. Two sweeps steering. One dot painting.",
+                                   "  two  spaces", "sweep"])
+def test_words_sit_on_the_line_they_are_put_on(words):
+    text = style.put(style.label(words, size=20), 0.3, 1.0)
+    assert len(text.submobjects) == len(words)                     # one glyph per character, spaces included
+    flat_footed = [g for ch, g in zip(words, text.submobjects) if ch in "rnmhiklxzwvHITLEFAMNK1"]
+    assert flat_footed
+    for glyph in flat_footed:                                      # letters with flat feet rest exactly on the line
+        assert glyph.get_bottom()[1] == pytest.approx(1.0, abs=0.004), words

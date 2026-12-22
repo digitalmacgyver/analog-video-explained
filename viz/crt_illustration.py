@@ -584,12 +584,14 @@ class Act4(ActScene):
     def construct(self):
         model = MiniRaster(self.s.lines)
         half = self.s.lines // 2
-        stage = self.make_stage(model, t_start=1.0, color_by_field=False, hidden=("v_gauge", "v_history", "table"),
+        start = 2.0 if half >= 3 else 1.0                    # with lines to spare, open on one stripe already drawn
+        stage = self.make_stage(model, t_start=1.0, clock=start, color_by_field=False,
+                                hidden=("v_gauge", "v_history", "table"),
                                 panels=("crt", "signal", "h_gauge", "h_history", "v_gauge", "v_history", "table"))
         self.open()
         self.say("One stripe is not a picture. A second, slower push moves the dot down.")
         self.hold(2.0, self.fade(stage.v_gauge), self.fade(stage.v_history))
-        first = 1.0 + max(1, half // 2)                      # watch this many lines before the table comes in
+        first = start + max(1, (half - int(start)) // 2)     # the table comes in once this line has been drawn
         self.run_to(first - 0.3)
         self.beat("moving down")
         self.run_to(first)

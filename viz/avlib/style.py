@@ -46,7 +46,12 @@ def label(text: str, size: float = SIZE_LABEL, color: str = TEXT, weight: str = 
 
 def baseline_y(text: Text) -> float:
     """The y of the line the letters sit on."""
-    glyphs = [(ch, g) for ch, g in zip(text.text, text.submobjects) if not ch.isspace() and g.has_points()]
+    # Manim keeps one glyph per character, spaces included, but its `text` attribute drops the
+    # spaces; `original_text` is the string the glyphs actually line up with.
+    written = text.original_text
+    if len(written) != len(text.submobjects):
+        raise ValueError(f"cannot match the letters of {written!r} to its glyphs; is disable_ligatures on?")
+    glyphs = [(ch, g) for ch, g in zip(written, text.submobjects) if not ch.isspace() and g.has_points()]
     for wanted in (lambda ch: ch in _FLAT_FOOT, lambda ch: ch not in _HANGS_BELOW):
         feet = [g.get_bottom()[1] for ch, g in glyphs if wanted(ch)]
         if feet:
