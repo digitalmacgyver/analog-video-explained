@@ -239,11 +239,11 @@ class ColorSignal:
         self.burst_length = BURST_CYCLES / self.cycles
 
     @classmethod
-    def line(cls, picture: ColorPicture, cycles: float = CYCLES, afterglow: float = 0.5) -> "ColorSignal":
+    def line(cls, picture: ColorPicture, cycles: float = CYCLES, afterglow: float = 0.8) -> "ColorSignal":
         """One picture line over and over, painted on a screen one row tall.
 
         `afterglow` is how bright a point still is when the dot comes back to
-        it a line later: the whole row stays in view.
+        it a line later: high, so the whole row stays in view and its colors can be read.
         """
         def scan_of(luma):
             model = LineLoop(rows=1, row=0, picture=luma)

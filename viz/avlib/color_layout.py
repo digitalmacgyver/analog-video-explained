@@ -58,7 +58,7 @@ def _row(top: float) -> tuple[Box, Box]:
 COLOR_HEADING_Y = SUBHEADING_Y
 COLOR_ROW, COLOR_PICTURE = _row(COLOR_HEADING_Y - HEADING_UP)
 NAMES_Y = COLOR_ROW.bottom - 0.30                # baseline of the bars' names
-MONO_HEADING_Y = -1.30
+MONO_HEADING_Y = -1.50
 MONO_ROW, MONO_PICTURE = _row(MONO_HEADING_Y - HEADING_UP)
 
 

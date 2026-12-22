@@ -106,7 +106,7 @@ def test_the_plot_draws_the_signal_up_to_the_pen_and_the_brightness_under_it():
     assert cl.PLOT.bottom < points[:, 1].min() and crest < cl.PLOT.top
     under = plot.under.points
     assert under[:, 1].max() == pytest.approx(cl.PLOT_IRE(76.875), abs=1e-6)       # the white bar: the top of the staircase
-    ahead = plot.old_band.points                                  # what is left of the last sweep, ahead of the pen
+    ahead = plot.old_trace.points                                 # what is left of the last sweep, ahead of the pen
     assert ahead[:, 0].min() > cl.LINE_AXIS(tau - 6.0)
     assert plot.window == 1.0 and plot.window_start(tau) == 6.0 and plot.x_of(6.5, tau) == pytest.approx(cl.LINE_AXIS(0.5))
 

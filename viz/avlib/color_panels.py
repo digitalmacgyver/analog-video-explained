@@ -18,7 +18,7 @@ from . import color_layout as cl
 from .charts import _dot, _rule
 from .color import ColorPicture, ColorSignal, Separator
 from .crt import CRTScreen
-from .draw import Panel, frame, path, set_polygons, set_polyline, stroke
+from .draw import Panel, frame, path, set_polyline
 from .layout import AxisMap, Box
 from .overlay import VideoTitle
 from .qa import LintItem
@@ -36,12 +36,9 @@ class WavePlot(Panel):
     the pen rides: on the brightness, not on the ripple, which is too quick
     for a dot to follow.
 
-    What is left of the previous sweep stays, dimmed, ahead of the pen. For a
-    signal with a ripple, give `band(t0, t1)` (the room the ripple takes up)
-    and `under(t0, t1)` (the brightness under it): the leftover is then drawn
-    as that band, because the ripple itself turns over from each line to the
-    next and would flicker. With `under_live` the brightness is also drawn as
-    a thin line under the ripple the pen has just written.
+    What is left of the previous sweep stays, dimmed, ahead of the pen.
+    `under(t0, t1)`, if given, is a second curve drawn as a thin line with
+    the first: the brightness inside the ripple the pen has just written.
     """
 
     GAP = 0.08                # blank stretch kept ahead of the pen, in line periods
@@ -49,12 +46,11 @@ class WavePlot(Panel):
 
     def __init__(self, name: str, box: Box, time_axis: AxisMap, value_axis: AxisMap, trace, level, heading: str,
                  heading_y: float = layout.HEADING_Y, color: str = style.SIGNAL, window: float = 1.0,
-                 t_start: float = -math.inf, guides=IRE_GUIDES, label_x: float | None = None, band=None, under=None,
-                 under_live: bool = True):
+                 t_start: float = -math.inf, guides=IRE_GUIDES, label_x: float | None = None, under=None):
         super().__init__()
         self.name, self.box, self.time_axis, self.value_axis = name, box, time_axis, value_axis
-        self.curve, self.level, self.band_of, self.under_of = trace, level, band, under
-        self.color, self.window, self.t_start, self.under_live = color, float(window), t_start, under_live
+        self.curve, self.level, self.under_of = trace, level, under
+        self.color, self.window, self.t_start = color, float(window), t_start
         self._add_frame("frame", frame(box))
         label_x = box.left - 0.14 if label_x is None else label_x
         self.guides = {}
@@ -66,14 +62,12 @@ class WavePlot(Panel):
             self.guides[value] = self._add_text(f"ire{text}", tag)
         self._add_text("heading0", style.put(style.label(heading, size=style.SIZE_HEADING), box.left, heading_y))
 
-        self.old_band = path(color, 0, fill=0.22)
-        self.old_under = path(color, 2.0)
         self.old_trace = path(color, 2.4)
         self.trace = path(color, 3.0)
         self.under = path(style.TEXT, 1.6)
         self.head = path(style.TEXT, 1.5)
         self.dot = _dot(color, radius=0.075)
-        self.dynamic.add(self.old_band, self.old_under, self.old_trace, self.trace, self.under, self.head, self.dot)
+        self.dynamic.add(self.old_trace, self.trace, self.under, self.head, self.dot)
         self.look = None              # a "look here" frame round one stretch of the signal: see look_at
         self._look_shown = 0.0
 
@@ -129,32 +123,21 @@ class WavePlot(Panel):
             set_polyline(self.trace, *self._place(*self.curve(a, tau), start))
         else:
             self.trace.clear_points()
-        if self.under_live and self.under_of is not None and tau > a:
+        if self.under_of is not None and tau > a:
             set_polyline(self.under, *self._place(*self.under_of(a, tau), start))
         else:
             self.under.clear_points()
         # What is left of the previous sweep, ahead of the pen.
         b, before = max(tau + self.GAP - self.window, self.t_start), start - self.window
-        self.old_band.clear_points()
-        self.old_under.clear_points()
-        self.old_trace.clear_points()
-        if start > b and self.band_of is not None:
-            shapes = []
-            for times, low, high in self.band_of(b, start):
-                x, top = self._place(times, high, before)
-                _, bottom = self._place(times, low, before)
-                shapes.append(np.column_stack([np.concatenate([x, x[::-1]]), np.concatenate([top, bottom[::-1]])]))
-            set_polygons(self.old_band, shapes)
-            set_polyline(self.old_under, *self._place(*self.under_of(b, start), before))
-        elif start > b:
+        if start > b:
             set_polyline(self.old_trace, *self._place(*self.curve(b, start), before))
+        else:
+            self.old_trace.clear_points()
         x = float(self.time_axis(tau - start))
         set_polyline(self.head, [x, x], [self.box.bottom, self.box.top])
         self.dot.move_to([x, float(self._place(0.0, float(self.level(tau)), 0.0)[1]), 0])
         self.trace.set_stroke(opacity=alpha)
         self.under.set_stroke(opacity=0.75 * alpha)
-        self.old_band.set_fill(opacity=0.20 * alpha)
-        self.old_under.set_stroke(opacity=0.32 * alpha)
         self.old_trace.set_stroke(opacity=0.32 * alpha)
         self.head.set_stroke(opacity=0.55 * alpha)
         self.dot.set_fill(opacity=alpha).set_stroke(opacity=alpha)
@@ -316,7 +299,7 @@ def line_stage(signal: ColorSignal, below: str = "mono", names=True) -> dict:
     scan = signal.scan
     panels = {
         "plot": WavePlot("plot", cl.PLOT, cl.LINE_AXIS, cl.PLOT_IRE, signal.vertices, signal.level, "Signal on the wire",
-                         label_x=cl.IRE_LABEL_X, band=signal.band, under=signal.level_vertices),
+                         label_x=cl.IRE_LABEL_X, under=signal.level_vertices),
         "row": ColorScreen("row", scan, signal.rgb, cl.ROW_X, cl.strip_axis(cl.COLOR_PICTURE), cl.COLOR_ROW,
                            cl.COLOR_PICTURE, heading="A color television paints",
                            heading_at=(cl.PLOT.left, cl.COLOR_HEADING_Y)),
@@ -343,8 +326,7 @@ def separation_stage(signal: ColorSignal, apart: Separator) -> dict:
         "painted": ColorScreen("painted", scan, apart.rgb, painted_x, painted_y, cl.PAINTED, cl.PAINTED_PICTURE,
                                heading="Picture painted", heading_at=(cl.PAINTED.left, cl.PAINTED_HEADING_Y)),
         "wire": WavePlot("wire", cl.WIRE, cl.SEP_AXIS, cl.ire_axis(cl.WIRE), signal.vertices, signal.level,
-                         "Signal on the wire", label_x=cl.SEP_LABEL_X, band=signal.band, under=signal.level_vertices,
-                         under_live=False),
+                         "Signal on the wire", label_x=cl.SEP_LABEL_X),
         "bright": WavePlot("bright", cl.BRIGHT, cl.SEP_AXIS, cl.ire_axis(cl.BRIGHT), partial(apart.vertices, "brightness"),
                            apart.brightness, "Taken as brightness", heading_y=cl.BRIGHT.top + cl.HEADING_UP,
                            color=cl.BRIGHT_PART, label_x=cl.SEP_LABEL_X),
@@ -358,7 +340,7 @@ def hook_stage(signal: ColorSignal, title: str, subtitle: str) -> dict:
     """The opening: chapter 1's screen, in color, the video's name over it, and two lamps for what the wire is carrying."""
     scan = signal.scan
     lamps = ChipColumn("carries", cl.SOURCE, "One wire carries",
-                       [("bright", "Brightness", "a black-and-white picture", style.PHOSPHOR),
+                       [("bright", "Brightness", "black and white", style.PHOSPHOR),
                         ("color", "Brightness and color", "a color picture", style.SIGNAL)],
                        lambda tau: "color" if float(signal.gain(tau)) >= 0.5 else "bright", heading_y=cl.SOURCE.top + 0.31)
     return {"crt": ColorScreen("crt", scan, signal.rgb, layout.X_AXIS, layout.row_axis(scan.rows), layout.CRT,
