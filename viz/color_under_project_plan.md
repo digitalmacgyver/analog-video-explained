@@ -118,20 +118,21 @@ blogs/color_under/                 article.md, build_script.py, script.md, media
 - [x] Read the index: `decode_projects` section 5, Ampex pp.15, 68-69, 90-93, `tbc_description_pngs` p.52.
 - [x] Research what the index lacks from primary sources (the carrier's two speeds, the widths of the two bands on tape, the detail that survives).
 - [x] This plan. Commit.
-- [ ] Knowledge base: `web_sources/web_color_under/` and `_index/docs/web_color_under/`, quotes cut and checked by script.
+- [x] Knowledge base: `web_sources/web_color_under/` (4 source files, one raw copy) and `_index/docs/web_color_under/` (`manifest.json`, `summary.md`, `facts.json` with 30 facts of topic `color_under`). 29 quotations cut by script from the text as fetched and checked against it; the patent's 10 came through a fetch tool and are marked medium.
+- [x] Merge main (commits 79f7ae6, 23e7aad: the flash check, screens that hold a picture at speed).
 
 ### Task 1: The model
 
 **Files:** Create `viz/avlib/color_under.py`. Test: `tests/test_color_under.py`.
 
-- [ ] Tests first, red: the carrier's speed at the sync tip and at white are the two given and every level between maps in a straight line; `level_of` undoes `speed_of`; the toy carrier's phase is exact (waves in a line, continuity, a plain carrier before it follows); reading the speed back returns the picture signal, both at once and counted from zero crossings; a weak patch halves the carrier's strength and moves no crossing, so the reading is unchanged, while a directly recorded signal is halved there; the tape's patch comes and goes when told; the television paints what it is given; the bands (color kept is inside color broadcast; slid down it lies wholly below the brightness carrier's band and inside the road; slid back it is where it began; the brightness kept is 3 of 4.2 MHz; the home road is narrower than the studio's and holds the carrier's band); bad arguments refused.
-- [ ] Implement. Run green. Commit.
+- [x] Tests first, red: the carrier's speed at the sync tip and at white are the two given and every level between maps in a straight line; `level_of` undoes `speed_of`; the toy carrier's phase is exact (waves in a line, continuity, a plain carrier before it follows); reading the speed back returns the picture signal, both at once and counted from zero crossings; a weak patch halves the carrier's strength and moves no crossing, so the reading is unchanged, while a directly recorded signal is halved there; the tape's patch comes and goes when told; the television paints what it is given; the bands (color kept is inside color broadcast; slid down it lies wholly below the brightness carrier's band and inside the road; slid back it is where it began; the brightness kept is 3 of 4.2 MHz; the home road is narrower than the studio's and holds the carrier's band); bad arguments refused.
+- [x] Implement. Run green (30 tests). Commit.
 
 ### Task 2: Layout and panels
 
 **Files:** Create `viz/avlib/color_under_layout.py`, `viz/avlib/color_under_panels.py`. Test: `tests/test_color_under_panels.py`.
 
-- [ ] Tests first, red: boxes in the safe frame and clear of each other within each stage; the three plots of the carrier stage hold the one time axis and the weak patch is shaded at the same x in each; the carrier's waves are closest together under white and furthest apart under the sync pulse, and half as tall (no closer, no further) in the weak patch; the two maps hold the one megahertz axis; the color's tick is under 3.58 MHz in one and 0.63 MHz in the other; the color band is drawn where the slide says; the carrier's mark stays between 3.4 and 4.4 MHz; labels stay put; the box's wires join its sides; no new colors; every stage lint-clean while it runs and with its later parts hidden.
+- [ ] Tests first, red: boxes in the safe frame and clear of each other within each stage; the three plots of the carrier stage hold the one time axis and the weak patch is shaded at the same x in each; the carrier's waves are closest together under white and furthest apart under the sync pulse, and half as tall (no closer, no further) in the weak patch; the two maps hold the one megahertz axis; the color's tick is under 3.58 MHz in one and 0.63 MHz in the other; the color band is drawn where the slide says; the carrier's mark stays between 3.4 and 4.4 MHz; labels stay put; the box's wires join its sides; no new colors; every stage lint-clean while it runs and with its later parts hidden; and, as `tests/test_flash_safety.py` does for the other videos, the carrier stage and the sliding color band driven as the acts drive them and put through the flash check.
 - [ ] Implement. Run green.
 - [ ] Render one still of each stage, look at them at full and half size, fix what is wrong. Commit.
 
