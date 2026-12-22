@@ -12,6 +12,8 @@ are made with [Manim Community Edition](https://www.manim.community/).
 | 1 | How a television draws a picture: the video signal, the two sweeps, interlace | `simple_cvbs_signals/crt_illustration.mp4` | [article](blogs/simple_cvbs_signals/article.md) | [script](blogs/simple_cvbs_signals/script.md) | [`viz/crt_illustration.py`](viz/crt_illustration.py) | [plan](viz/crt_illustration_project_plan.md) |
 | 2 | Why videotape wobbles: spinning heads, slanted stripes, and how speed and stretch become timing errors | `helical_scan_timing/helical_scan.mp4` | [article](blogs/helical_scan_timing/article.md) | [script](blogs/helical_scan_timing/script.md) | [`viz/helical_scan.py`](viz/helical_scan.py) | [plan](viz/helical_scan_project_plan.md) |
 | 3 | The time base corrector: make every line wait in a store, then let each one go on a steady beat; why the size of the store matters; how it patches a gap where the tape lost the signal | `time_base_correction/time_base_corrector.mp4` | [article](blogs/time_base_correction/article.md) | [script](blogs/time_base_correction/script.md) | [`viz/time_base_corrector.py`](viz/time_base_corrector.py) | [plan](viz/time_base_corrector_project_plan.md) |
+| B | Color on one wire: color rides on the black-and-white signal as a small fast ripple (its size is how strong, its timing is which color), and why a television has trouble pulling the two apart again | `ntsc_color/ntsc_color.mp4` | [article](blogs/ntsc_color/article.md) | [script](blogs/ntsc_color/script.md) | [`viz/ntsc_color.py`](viz/ntsc_color.py) | [plan](viz/ntsc_color_project_plan.md) |
+| E | Sending the picture through the air: the picture signal sets the strength of a much faster wave, every station has a slot of the dial, what is inside one slot, and how a tuner picks one | `rf_broadcast/rf_broadcast.mp4` | [article](blogs/rf_broadcast/article.md) | [script](blogs/rf_broadcast/script.md) | [`viz/rf_broadcast.py`](viz/rf_broadcast.py) | [plan](viz/rf_broadcast_project_plan.md) |
 
 Rendered media is not kept in git. It lives under
 `/wintmp/analog_video/blog/<topic>/` (videos, a still per story beat, and a
@@ -22,6 +24,8 @@ topic folder there:
 ln -s /wintmp/analog_video/blog/simple_cvbs_signals blogs/simple_cvbs_signals/media
 ln -s /wintmp/analog_video/blog/helical_scan_timing blogs/helical_scan_timing/media
 ln -s /wintmp/analog_video/blog/time_base_correction blogs/time_base_correction/media
+ln -s /wintmp/analog_video/blog/ntsc_color blogs/ntsc_color/media
+ln -s /wintmp/analog_video/blog/rf_broadcast blogs/rf_broadcast/media
 ```
 
 ## Roadmap
@@ -38,8 +42,9 @@ Three chapters, each one video with an article and a narration script:
 3. **The time base corrector** (done). A late line cannot be hurried, but any
    line can be made to wait: every line goes into a store and leaves on a
    steady beat. A slip bigger than the store's reserve gets through; a bigger
-   store rides it out. What a corrector changes (when) and what it does not
-   (what).
+   store rides it out. A gap where the tape lost the signal is patched from
+   the line before. What a corrector mends (timing, and gaps) and what it
+   cannot (a noisy picture).
 
 Appendices go further than a newcomer needs. Each is a video of its own with
 an article and a narration script, and a row is added to the index above as
@@ -48,11 +53,11 @@ each is finished:
 | | Appendix | Status |
 |---|---|---|
 | A | Kinds of time base corrector, by the size of the store: a sliver of a line, a few lines, a whole field or frame, and software that corrects a whole capture after the fact | being built |
-| B | Color in the composite signal, and the problem of getting it back out (Y/C separation) | being built |
-| C | Comb filters: separating color from brightness with one line, with neighboring lines (2D), with neighboring frames (3D), and adaptively | planned, on B |
-| D | S-Video: keeping brightness and color on separate wires | planned, on B |
-| E | Broadcasting the signal: carriers, channels and what is inside one | being built |
-| F | Color-under: how a home video recorder shifts the color down to fit on tape | planned, on E |
+| B | Color in the composite signal, and the problem of getting it back out (Y/C separation) | done |
+| C | Comb filters: separating color from brightness with one line, with neighboring lines (2D), with neighboring frames (3D), and adaptively | being built, on B |
+| D | S-Video: keeping brightness and color on separate wires | being built, on B |
+| E | Broadcasting the signal: carriers, channels and what is inside one | done |
+| F | Color-under: how a home video recorder shifts the color down to fit on tape | being built, on E |
 
 A note on names. "Line", "2D", "3D" and "adaptive" are terms for comb
 filters, the circuits that separate color from brightness (appendix C). Time

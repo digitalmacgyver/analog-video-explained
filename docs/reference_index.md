@@ -22,9 +22,31 @@ nobody has to re-read a long PDF to find one timing chart:
 ```
 
 As built on 2026-12-21: 19 documents, 1,366 pages, 1,081 facts, 230 figures.
+As of 2026-12-22, with two collections of web sources added: 21 entries,
+1,166 facts.
 
 Topics: `cvbs_line`, `vertical_interval`, `crt_scanning`, `color_basics`,
-`helical_scan`, `timebase_errors`, `tbc`, `dropouts`, `measurement`.
+`helical_scan`, `timebase_errors`, `tbc`, `dropouts`, `measurement`,
+`rf_broadcast`, `yc_separation`, `color_under`.
+
+## Web sources
+
+Where the papers do not cover something (how software decoders correct a
+capture, the broadcast rules, a plug's pins), it is researched from primary
+sources on the web and filed the same way:
+
+```
+/wintmp/analog_video/docs/web_sources/<slug>/   the pages as read, one plain file each
+/wintmp/analog_video/docs/_index/docs/<slug>/
+      manifest.json          every saved file with its URL and license
+      summary.md             what the sources are, what they say, what may and may not be said from them
+      facts.json             checkable facts: statement, quote, the saved file it was read in, confidence
+```
+
+So far: `decode_projects` (vhs-decode and ld-decode: software time base
+correction, dropouts, comb filters) and `web_rf_broadcast` (the U.S.
+broadcast rules, a recorder's manual, a patent). Cite these by slug and saved
+file name. `build_index.py` lists them in `INDEX.md` beside the papers.
 
 ## Using it
 

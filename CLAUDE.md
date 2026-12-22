@@ -12,8 +12,9 @@ Three chapters: 1, how a television draws a picture (`viz/crt_illustration.py`,
 done); 2, why videotape wobbles (`viz/helical_scan.py`, done); 3, the time base
 corrector (`viz/time_base_corrector.py`, done). Appendices A to F go further
 (kinds of corrector, color, comb filters, S-Video, broadcasting, color-under);
-the author's request for them is `viz/series_prompt_2026-12-22.txt`. The
-README's index and roadmap say where each stands.
+the author's request for them is `viz/series_prompt_2026-12-22.txt`. B
+(`viz/ntsc_color.py`) and E (`viz/rf_broadcast.py`) are done. The README's
+index and roadmap say where each stands.
 
 **The audience rule governs everything.** Viewers have no signal theory, no
 electronics, no communications background. Explain big ideas visually, at the
@@ -76,10 +77,14 @@ Always run from the repo root with the venv's interpreter.
 ./venv/bin/python viz/time_base_corrector.py --help # chapter 3: the same options, plus --store --bigger --slip --wobble
 ./venv/bin/python viz/time_base_corrector.py --act 3 --stills-only --quality medium --out /wintmp/analog_video/blog/time_base_correction/drafts
 ./venv/bin/python viz/time_base_corrector.py --jobs 3   # final 1080p60 to the share
+./venv/bin/python viz/ntsc_color.py --help          # appendix B: the same options, plus --ripples --slip
+./venv/bin/python viz/ntsc_color.py --jobs 2        # final 1080p60 to the share, about 14 minutes
+./venv/bin/python viz/rf_broadcast.py --help        # appendix E: the same options, plus --cycles --swing
+./venv/bin/python viz/rf_broadcast.py --jobs 2      # final 1080p60 to the share, about 10 minutes
 ./venv/bin/python blogs/helical_scan_timing/build_script.py   # rebuild a chapter's script.md after any render that changes timing
 ./venv/bin/python tools/qa/stalls.py VIDEO.mp4 BEATS.json   # list every stretch of a finished 60 fps video in which nothing moves
 ./venv/bin/python tools/docs_index/extract_pages.py # (re)extract reference pages
-./venv/bin/python tools/docs_index/build_index.py   # regenerate INDEX.md from agent output
+./venv/bin/python tools/docs_index/build_index.py   # regenerate INDEX.md, topics/ and all_facts.json from every entry
 ```
 
 ## How a scene is put together
@@ -143,6 +148,28 @@ Always run from the repo root with the venv's interpreter.
   it.
 - Two plots on one stage need different names (`OffTapeTrace(name=...)`): the
   lint tells panels' items apart by name.
+- The videos about color start from `avlib/color_scene.py`: an `ActScene`
+  round one `ColorSignal` (`avlib/color.py`: `ColorPicture`, `encode`,
+  `decode`, and the `Separator`s a television takes the signal apart with),
+  its panels in `avlib/color_panels.py` on the grid in `avlib/color_layout.py`.
+  The color is "a ripple" in every caption; it is drawn far fatter than the
+  real one (`--ripples`, 36.5 to a line against the real 227.5).
+- The videos about radio start from `avlib/rf_scene.py`: an `ActScene` with
+  `sweep`, `reveal`, `swap` and `bring`. The model is `avlib/rf.py` (`Carrier`,
+  `Station`, `Air`, `Tuner`; `Band` and `Morph` for a band that is moved or
+  reshaped), the panels `avlib/rf_panels.py` (`WaveTrace`, `BandMap`) on the
+  grid in `avlib/rf_layout.py`.
+- Never give a `Change` the stage's own `dynamic` group; give it the panel's.
+  Panels that share a place on the grid swap in turn (`swap`), the first gone
+  before the second arrives.
+- A still should not land on a line of vertical sync: it shows a flat plot
+  beside a dark screen. Ask for an ordinary line (`sweep` does, or pass `ok=`).
+- A steady picture at full speed is the same on every frame, and the stall
+  check reports it. Run a screen slowly enough for the dot to be seen.
+- Facts found on the web go in the reference index too: the pages as read
+  under `/wintmp/analog_video/docs/web_sources/<slug>/`, and an entry
+  `_index/docs/<slug>/` (`manifest.json` with each URL and license,
+  `summary.md`, `facts.json`), then `build_index.py`.
 - Each project plan (`viz/<name>_project_plan.md`) ends with "As built" (what
   changed from the plan, and why) and "Known loose ends".
 - User-facing text uses American spelling (color, colorburst, labeled).
