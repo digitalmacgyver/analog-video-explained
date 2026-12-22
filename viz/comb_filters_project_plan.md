@@ -176,7 +176,7 @@ blogs/comb_filters/          article.md, build_script.py, script.md, media -> th
 ### Task 4: Final render and checks
 
 - [x] Render 1080p60 to `/wintmp/analog_video/blog/comb_filters/` with `--jobs 2`. Commit.
-- [ ] Checks, each with its result written under "Checks" below: `ffprobe` frame count equals the timing file; `tools/qa/stalls.py`; `tools/qa/flashes.py`; every beat still read at full and half size.
+- [x] Checks, each with its result written under "Checks" below: `ffprobe` frame count equals the timing file; `tools/qa/stalls.py`; `tools/qa/flashes.py`; every beat still read at full and half size.
 
 ### Task 5: Words
 
@@ -184,11 +184,25 @@ blogs/comb_filters/          article.md, build_script.py, script.md, media -> th
 
 ### Task 6: Finish
 
-- [ ] The three new test files with `tests/test_shared_scenes.py`, `tests/test_scene.py`, `tests/test_color.py`, `tests/test_color_panels.py`, `tests/test_ntsc_color_cli.py`, `tests/test_flash_safety.py` and `tests/test_flashes.py`. Fill in "Checks", "As built" and "Known loose ends". Commit.
+- [x] The three new test files with `tests/test_shared_scenes.py`, `tests/test_scene.py`, `tests/test_color.py`, `tests/test_color_panels.py`, `tests/test_ntsc_color_cli.py`, `tests/test_flash_safety.py` and `tests/test_flashes.py`. Fill in "Checks", "As built" and "Known loose ends". Commit.
 
 ## Checks
 
-(Filled in as each is run.)
+Run on 2026-12-22, on the finished file `/wintmp/analog_video/blog/comb_filters/comb_filters.mp4` and the code as committed.
+
+- **Tests.** 211 passed, none failed, in ten files:
+  - this video's three, 81 passed in 155 s: `tests/test_comb.py` 32, `tests/test_comb_panels.py` 20, `tests/test_comb_filters_cli.py` 29;
+  - `tests/test_shared_scenes.py` 3, `tests/test_color_panels.py` 24, `tests/test_ntsc_color_cli.py` 26 and `tests/test_flash_safety.py` 11: 64 passed in 159 s;
+  - `tests/test_color.py` 50, `tests/test_scene.py` 6 and `tests/test_flashes.py` 10: 66 passed in 13 s.
+  The whole suite was not run: no file that existed before this branch was edited.
+- **Layout lint.** 33 beats, no problem at any of them; the render printed no layout warning. 33 captions, none up for less than its reading time.
+- **`ffprobe`.** h264, 1920 by 1080, yuv420p, 60 frames a second, 20,306 frames, 338.43 s (5:38.4), 47.3 MB. The timing file says 338.4333 s, which is 20,306 frames.
+- **Stall check** (`tools/qa/stalls.py`). Eight still runs of 0.2 s or more, every one behind the closing card (310.5 s to the end). None with the stage in view.
+- **Flash check** (`tools/qa/flashes.py`). "0 stretches flash more than 3 times a second over too large an area", exit 0. The opening alone, rendered at 1080p60 before the acts were finished, gave the same answer, and `tests/test_comb_filters_cli.py` puts each act's fast run through the same check (five acts, at the test's small size).
+- **Stills read.** All 33 beat stills at half size, four to a sheet, and at full size: every act's pay-off, the three plots of act 2, the map and the closing card from this render, and the rest from the first render (the sheets of every act but act 2 are the same in both, pixel for pixel). Six frames across act 1's change from plots to screens (93.8 to 95.1 s) were read too: the plots fade out, the screens fade in, the dot keeps sweeping.
+- **Two final renders.** The first (27 min 4 s with `--jobs 2`; 334.0 s, 20,041 frames) passed `ffprobe` and the lint, but the stall check listed three stretches of 0.48 s with the stage in view (at 94.0, 145.0 and 208.2 s): an empty stage between one set of panels and the next. It was not put through the flash check. After the fix ("As built") the video was rendered again (24 min 50 s) and every check above is of that second file.
+- **Reference entry.** A script compared every quotation in the four pages kept as files with the text as fetched: 38 quotations, none missing. Each of the 21 facts' quotations was checked against its page. The fifth page (a television manual) could not be kept as a file and is marked medium confidence.
+- **Disk.** Manim's `media/` in the worktree was removed after each render; the scratch files were removed at the end.
 
 ## Risks
 
