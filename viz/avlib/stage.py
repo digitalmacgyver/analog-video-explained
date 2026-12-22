@@ -120,6 +120,11 @@ class Stage:
         self.dynamic.add_updater(lambda _mobject, _dt=0: self.refresh())
         self.refresh()
 
+    @property
+    def period(self) -> float:
+        """One repeat of the model, in line periods: the default spacing of an act's landmarks."""
+        return self.model.period
+
     def mobjects(self) -> list:
         """What to add to a scene, in drawing order: the fixed parts, then the moving parts."""
         return [self.static, self.dynamic]

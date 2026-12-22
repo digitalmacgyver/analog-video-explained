@@ -1,0 +1,108 @@
+PROMPT RECORD: viz/helical_scan.py (chapter 2 of the analog video explainers)
+==============================================================================
+
+This file records what was asked for, so the animation can be regenerated or
+revised later from the same brief. The series brief is INITIAL_VIZ_PROMPT.txt
+in the project root; what follows is the part that governs chapter 2.
+
+1. FROM THE SERIES BRIEF (INITIAL_VIZ_PROMPT.txt), VERBATIM
+------------------------------------------------------------
+
+Topics the series must cover, of which chapter 2 takes the middle two:
+
+    The basics of CVBS signals, e.g. luma intuition - chroma not so much we can
+    hand wave it
+    How a CRT renders that CVBS signal
+    How a helical scan tape system reads the picture data
+    How timing errors are endemic to helical scan systems
+    How a TBC corrects for the timing errors
+
+    Note 1: I'd like to skip over (or just handwave) the facts about FM
+    modulation, FM subcarrier downshifting and the like, e.g. just "... after
+    the stored FM data is read, it is converted to CVBS for playback".  Ia m
+    interested in how the heads read the helical scans, maybe timing track
+    information, track widths, how minor errors in geometry and speed, tape
+    stretch, etc. can cause issues in playback aginst the strict timing
+    requirements for NTSC
+
+    Note 2: Regarding the TBC, I'd like to treat the actual TBC logic as a
+    magic black box that buffers and then re-emits regularly timed output
+    rather than irregular input
+
+The audience rule from the same brief governs everything: viewers have no
+signal theory, communications or electronics background; explain big ideas
+visually, at the level of a PBS programme on how a dam makes electricity.
+
+2. THE REQUEST FOR CHAPTER 2 (2026-12-21), VERBATIM
+---------------------------------------------------
+
+After reviewing the first cut of chapter 1 the author wrote (the three
+"minor tweaks" are recorded in viz/crt_illustration_prompt.txt, items 15-17):
+
+    After completing those minor tweaks, I think you're ready to proceed on a
+    similar exercise in chapter 2: Helical Scan Systems and time base errors.
+    A similar depth explainer showing how a helica scan system reads a tape,
+    and the variuos errors in timing common to those systems, e.g. tape
+    stretch, imperfect tape speed, imperfect head speed. Simialar to our CRT
+    the movements will need to be dramatically slowed down and/or exagerated
+    to show the user the impact of a tape stretch, ro for insatnce a head
+    rotation may have to drop by 50% or more to be clearly visible as "oh the
+    heads are reading too slow" or tape feed may have to speed up by 50% or 2x
+    etc.
+
+    Is there an intermediate timing chapter you'd introduce before jumping
+    straight to helical scan? It seems the video you just mad,e then a similar
+    one on helical scan and timing errors, and then one one time base
+    corrector basisc makes a nice 3 chapter explainer.
+
+3. STANDING INSTRUCTIONS THAT APPLY (from the same review)
+----------------------------------------------------------
+
+ a. "At various transition points where new text appears the animations stop,
+    this is disorienting, they should keep going whenever they are on screen."
+    The clock never stops while the stage can be seen.
+ b. "The overall pace of presentation is a bit fast, I'd slow it down by maybe
+    50% ... Ideally this would be parametertized in the generation script so
+    we can A/B test different paces." --pace, default 1.5.
+ c. "The 1 Hz pace is a bit too frenetic - we want people to be able to see a
+    line and _anticipate_ what will happen next ... let's try slowing it down
+    to 1/2 a Hz." --hz, default 0.5.
+ d. Earlier attempts failed on finish: "text would be unreadable, things would
+    overlap oddly, peaks and lows would arrive at different places." Polish
+    and signal accuracy are the bar. Clean room: no earlier attempt is opened.
+
+4. HOW THE REQUEST WAS READ (decisions made without a further question)
+-----------------------------------------------------------------------
+
+ 1. No separate intermediate chapter. The series stays three chapters, as the
+    author proposed. Chapter 2 carries the two bridging ideas itself: it opens
+    with "why spin the heads at all" and closes with "a television keeps its
+    own steady beat, so a late line lands in the wrong place". If the chapter
+    proves too long, the closing act is the natural place to split it.
+ 2. The machine shown is the two-head, half-wrap, one-field-per-stripe kind
+    (the home VCR layout), reduced like chapter 1's television: the same
+    9-line picture, so one stripe holds 4 1/2 lines instead of 262 1/2.
+ 3. FM, color-under and azimuth are not mentioned. "The signal comes back off
+    the tape" is all that is said about the electronics.
+ 4. The three faults the author named are each shown hugely exaggerated, and
+    their sizes are command-line options so they can be compared:
+    --drum 0.5 (drum at half speed), --tape 2 (tape at double speed),
+    --stretch 1.5 (tape half as long again), --wobble 0.12 (the everyday
+    leftover error, as a fraction of a line).
+ 5. Tape running fast is shown for what it mostly does: the head slides off
+    its stripe and cuts across two (the picture-search look). That is also
+    where the control track ("timing track information") comes in: it is how
+    the machine keeps tape and drum in step. Drum speed and tape stretch are
+    then shown for what they do to timing: every line comes off the tape late
+    and long.
+ 6. The time-base error itself is defined on screen as "lines arriving a
+    little early, a little late" against a steady beat, and the chapter ends
+    by naming the cure (catch each line, send it out on the beat) without
+    explaining it: that is chapter 3.
+ 7. Every number is from the reference index, cited in the project plan.
+ 8. User-facing text uses American spelling.
+
+Files: viz/helical_scan.py (the animation; --help prints its header),
+viz/helical_scan_project_plan.md (design and build plan),
+blogs/helical_scan_timing/ (article, narration script and its generator).
+Output: /wintmp/analog_video/blog/helical_scan_timing/.

@@ -11,15 +11,17 @@ BEATS_JSON defaults to media/beats/crt_illustration.json beside this file
 It refuses to write if a caption has no narration, if a narration line is no
 longer used, or if a line is too long to say while its caption is up.
 """
-import json
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1] / "viz"))
+
+from avlib import narration  # noqa: E402
+
 BEATS = HERE / "media" / "beats" / "crt_illustration.json"
 OUT = HERE / "script.md"
 
-WORDS_PER_SECOND = 2.6
 
 # caption on screen -> (narration, what the picture is doing)
 LINES = {
@@ -119,66 +121,15 @@ LINES = {
 }
 
 
-def clock(t: float) -> str:
-    return f"{int(t // 60)}:{t % 60:04.1f}"
-
-
 def build(record: dict) -> tuple[str, list[str]]:
     """The script as Markdown, and a list of problems (empty if it is fit to write)."""
-    used, problems = set(), []
-    out = [
-        "# Narration script: How a television draws a picture",
-        "",
-        "Narration for `crt_illustration.mp4`, keyed to the video's clock. Times are minutes:seconds.",
-        "",
-        "This file is generated. The narration text is in `build_script.py` beside it, and the times come from",
-        "`media/beats/crt_illustration.json`, which the renderer writes. After changing either, run",
-        "`./venv/bin/python blogs/simple_cvbs_signals/build_script.py`.",
-        "",
-        f"- Length: {clock(record['seconds'])}. Default settings: 9 lines, one line every two seconds, pace 1.5, 1080p60.",
-        "- The picture never pauses. Captions change while it keeps running, so a line may be started a little early or",
-        "  finished a little late without anything on screen waiting for it.",
-        f"- Each narration line fits the time its caption is on screen at an unhurried {WORDS_PER_SECOND} words a second.",
-        "- The caption column is the text on screen; the narration says the same thing in a speaking voice.",
-        "- Say IRE as three letters. Say NTSC as four letters.",
-        "- There is no recorded voice-over yet. The video is complete without sound: the captions carry it.",
-        "",
-    ]
-    for act in record["acts"]:
-        out += [f"## {act['title'] or 'Opening'}  ({clock(act['start'])} to {clock(act['start'] + act['seconds'])})", "",
-                "| Time | On screen | Caption | Narration |", "|---|---|---|---|"]
-        for caption in act["captions"]:
-            text = caption["text"]
-            if text not in LINES:
-                problems.append(f"no narration for caption: {text!r}")
-                continue
-            used.add(text)
-            narration, picture = LINES[text]
-            room = (caption["end"] - caption["start"]) * WORDS_PER_SECOND
-            if len(narration.split()) > room + 0.5:
-                problems.append(f"too long ({len(narration.split())} words, room for {room:.0f}): {narration!r}")
-            out.append(f"| {clock(caption['start'])} to {clock(caption['end'])} | {picture} | {text} | {narration} |")
-        out.append("")
-    problems += [f"narration never used: {text!r}" for text in LINES if text not in used]
-    return "\n".join(out), problems
+    return narration.build(record, LINES, "How a television draws a picture", "crt_illustration", "simple_cvbs_signals",
+                           "9 lines, one line every two seconds, pace 1.5",
+                           notes=["Say IRE as three letters. Say NTSC as four letters."])
 
 
 def main(argv=None) -> int:
-    argv = sys.argv[1:] if argv is None else argv
-    beats = Path(argv[0]) if argv else BEATS
-    target = Path(argv[1]) if len(argv) > 1 else OUT
-    try:
-        record = json.loads(beats.read_text())
-    except OSError as exc:
-        print(f"error: cannot read the timing file {beats}: {exc.strerror or exc}", file=sys.stderr)
-        return 1
-    text, problems = build(record)
-    if problems:
-        print("\n".join(problems), file=sys.stderr)
-        return 1
-    target.write_text(text, encoding="utf-8")
-    print(f"wrote {target} ({sum(len(narration.split()) for narration, _ in LINES.values())} words of narration)")
-    return 0
+    return narration.main(argv, BEATS, OUT, LINES, build)
 
 
 if __name__ == "__main__":
