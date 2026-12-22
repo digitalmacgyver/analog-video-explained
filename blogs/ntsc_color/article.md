@@ -237,7 +237,7 @@ same information read off that dial.
 - **Every line of the picture is the same.** Real pictures change from line
   to line, which matters a great deal to the comb filter of appendix C.
 - **The opening's screen runs at about a picture a second,** so that the dot
-  can be seen painting it. A real set paints thirty.
+  can be seen painting it. A real set paints about thirty.
 - **The colors are the ones a camera sends.** How a camera and a screen deal
   with brightness in between (gamma) is left out.
 
