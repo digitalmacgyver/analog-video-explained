@@ -98,14 +98,14 @@ class Panel:
     """Base for the panels: fixed parts, parts redrawn each frame, and what the lint should check.
 
     `alpha` scales the opacity of the redrawn parts, so a scene can fade a
-    panel in while it is already running. `speed` is how fast the clock is
-    running, in line periods a second, as the stage last told the panel (0
-    until one has): a panel that would flash if drawn as it is at speed uses
-    it to hold or blur what it draws.
+    panel in while it is already running. `lines_per_second` is how fast the
+    clock is running, as the stage last told the panel (0 until one has): a
+    panel that would flash if drawn as it is at speed uses it to hold or blur
+    what it draws.
     """
 
     name = "panel"
-    speed = 0.0
+    lines_per_second = 0.0
 
     def __init__(self):
         self.static = VGroup()
