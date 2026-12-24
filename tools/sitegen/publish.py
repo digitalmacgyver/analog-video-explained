@@ -55,7 +55,8 @@ def publish(repo: Path, site: Path, branch: str = "gh-pages", message: str = "Th
                            f"that GitHub Pages allows")
     with tempfile.TemporaryDirectory() as scratch:
         env = dict(os.environ, GIT_INDEX_FILE=str(Path(scratch) / "index"), GIT_WORK_TREE=str(site))
-        _git(repo, "add", "--all", "--force", ".", env=env, cwd=site)
+        # core.fileMode off: the share marks every file executable, and a web page is not a program
+        _git(repo, "-c", "core.fileMode=false", "add", "--all", "--force", ".", env=env, cwd=site)
         tree = _git(repo, "write-tree", env=env, cwd=site)
     commit = _git(repo, "commit-tree", tree, "-m", message)
     _git(repo, "update-ref", f"refs/heads/{branch}", commit)

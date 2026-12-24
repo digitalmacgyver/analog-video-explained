@@ -313,3 +313,13 @@ def test_the_preview_refuses_a_part_that_is_not_in_the_file(served):
 def test_the_preview_listens_on_this_machine_only(served):
     from sitegen import preview
     assert preview.HOST == "127.0.0.1"
+
+
+def test_no_published_file_is_marked_as_a_program(repo, site):
+    """The share the site is built on marks every file executable; a web page is not a program."""
+    for path in site.rglob("*"):
+        if path.is_file():
+            path.chmod(0o755)
+    publish.publish(repo, site, branch="gh-pages", message="Site")
+    modes = {line.split()[0] for line in git(repo, "ls-tree", "-r", "gh-pages").splitlines()}
+    assert modes == {"100644"}
