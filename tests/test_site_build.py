@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 from bs4 import BeautifulSoup
 
-from sitegen import build
+from sitegen import build, favicon
 
 from test_site_render import SITE_YML, SOURCES_YML
 
@@ -279,3 +279,24 @@ def test_a_page_names_its_own_address_once_the_site_has_one_and_that_is_not_a_lo
         "</head>", '<link rel="stylesheet" href="https://example.org/x.css"></head>'))
     assert any("loads https://example.org/x.css from another site" in p
                for p in build.check_output(out, names=[], media=False))
+
+
+def test_every_page_names_the_sites_icon_twice_and_both_files_are_built(tiny, tmp_path):
+    out = tmp_path / "out"
+    report = build.build(tiny, out, media=False)
+    home = page(out, "index.html").find_all("link", rel="icon")
+    assert [(link["href"], link.get("sizes"), link.get("type")) for link in home] \
+        == [("favicon.ico", "16x16 32x32 48x48", None), ("assets/icon.svg", "any", "image/svg+xml")]
+    deeper = page(out, "explainers/comb-filters.html").find_all("link", rel="icon")
+    assert [link["href"] for link in deeper] == ["../favicon.ico", "../assets/icon.svg"]
+    assert (out / "favicon.ico").read_bytes() == favicon.ico()               # at the root, where one is looked for
+    assert (out / "assets" / "icon.svg").read_text(encoding="utf-8") == favicon.svg()
+    assert report.problems == [] and build.check_output(out, names=[], media=False) == []
+
+
+def test_the_page_for_an_address_that_does_not_exist_names_the_icon_by_its_whole_address(tiny, tmp_path):
+    yml = tiny / "site" / "site.yml"
+    yml.write_text(yml.read_text().replace('base_url: ""', 'base_url: "https://example.github.io/analog-video/"'))
+    build.build(tiny, tmp_path / "out", media=False)
+    link = page(tmp_path / "out", "404.html").find("link", rel="icon")
+    assert link["href"] == "https://example.github.io/analog-video/favicon.ico"

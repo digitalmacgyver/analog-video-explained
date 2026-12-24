@@ -22,7 +22,7 @@ from bs4 import BeautifulSoup
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from PIL import Image
 
-from . import config, evaldata, render
+from . import config, evaldata, favicon, render
 from .sources import ACCESS, HOST_KINDS, Source, load_sources, refused
 
 ACT_NAMES = {"hook": "Opening", "capstone": "All together"}
@@ -332,7 +332,8 @@ class Builder:
             site=self.site, page=page, rel=rel, nav=nav, toc=done.toc, body=done.body, kicker=self._kicker(page),
             notice_html=done.notice_html, sources_html=done.sources_html, video=self.video_info.get(page.id),
             onward=self._onward(page), license=getattr(self, "license", ""), shelf_links=shelf_links,
-            canonical=(self.site.base_url.rstrip("/") + "/" + page.url) if self.site.base_url else "")
+            canonical=(self.site.base_url.rstrip("/") + "/" + page.url) if self.site.base_url else "",
+            icon_sizes=favicon.ICO_SIZES)
         target = self.out / page.url
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(html, encoding="utf-8")
@@ -385,6 +386,7 @@ class Builder:
             "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
             f"<title>Page not found | {escape(site.title)}</title>"
             "<meta name=\"description\" content=\"There is no page at this address.\">"
+            f"<link rel=\"icon\" href=\"{base}favicon.ico\" sizes=\"{favicon.ICO_SIZES}\">"
             f"<link rel=\"stylesheet\" href=\"{base}assets/site.css\"></head><body><div class=\"frame\"><main><article>"
             "<header class=\"title\"><h1>There is no page at this address</h1></header><div class=\"prose\">"
             f"<p>It may have moved. Every page is listed on <a href=\"{base}index.html\">"
@@ -395,6 +397,7 @@ class Builder:
         for path in sorted(static.rglob("*")):
             if path.is_file():
                 report.copied += _copy(path, self.out / "assets" / path.relative_to(static))
+        report.copied += favicon.write(self.out)        # the icon is drawn, not copied: favicon.ico and assets/icon.svg
         if self.media:
             for still, where in dict.fromkeys(self.posters):
                 report.copied += poster(still, self.out / where)

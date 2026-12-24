@@ -6,7 +6,8 @@
 <title>{% if page.id == 'home' %}{{ site.title }}{% else %}{{ page.title }} | {{ site.title }}{% endif %}</title>
 <meta name="description" content="{{ page.summary }}">
 {% if canonical %}<link rel="canonical" href="{{ canonical }}">
-{% endif %}<link rel="icon" href="{{ rel('assets/icon.svg') }}" type="image/svg+xml">
+{% endif %}<link rel="icon" href="{{ rel('favicon.ico') }}" sizes="{{ icon_sizes }}">
+<link rel="icon" href="{{ rel('assets/icon.svg') }}" type="image/svg+xml" sizes="any">
 <link rel="preload" href="{{ rel('assets/fonts/NotoSans-Regular.woff2') }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ rel('assets/site.css') }}">
 </head>

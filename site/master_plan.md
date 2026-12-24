@@ -57,6 +57,14 @@ measurement file by a fresh reviewer, and its findings are corrected. The
 written pages follow `blogs/STYLE_GUIDE.md`. What is still open is listed
 by `tools/build_site.py --todo`: the nine YouTube ids and the Part 2 pages.
 
+**The icon** (2026-12-24, at the author's request) is the picture the videos
+show a tape's fault with: a white post on gray, each line landing early or
+late, so the post goes wavy. The build draws it (`tools/sitegen/favicon.py`)
+as `favicon.ico` at the site's root and as an SVG, and every page names
+both: a browser looks for `/favicon.ico` unasked only at the root of a
+domain, and this site sits in a folder of one. The small waveform beside the
+site's name in the header is unchanged.
+
 **Before the first push the history was cleaned** (2026-12-24), because a
 push shows every old commit as well as the newest:
 

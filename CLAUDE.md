@@ -326,6 +326,11 @@ Always run from the repo root with the venv's interpreter.
 - No personal name, email or local path on any page: the check reads the
   name and email from `git config` and fails if either appears.
 - The line rate is written 15,734.26 everywhere on the site.
+- The site's icon is drawn by the build, not kept as a file
+  (`tools/sitegen/favicon.py`): the wobbling picture that opens chapters 2
+  and 3, as `favicon.ico` at the site's root and `assets/icon.svg`. Every
+  page names both, because a browser looks for `/favicon.ico` by itself
+  only at the root of a domain and this site sits in a folder of one.
 - Looking at a page: `serve_site.py`, then a browser at desktop and phone
   widths, light and dark. A full-page screenshot shows pictures far down the
   page as black boxes (they are decoded lazily); scroll to them instead.

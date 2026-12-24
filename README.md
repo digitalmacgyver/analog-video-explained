@@ -64,6 +64,7 @@ that the act buttons cannot jump.
 | Pages, their order and what is still open | `site/site.yml` |
 | Every source, with the link that was checked | `site/sources/*.yml` |
 | Template, stylesheet, script, fonts | `site/templates/`, `site/static/` |
+| The site's icon (drawn by the build) | `tools/sitegen/favicon.py` |
 | The measurements behind the evaluation pages | `site/data/sw2_2026-12-20/` |
 | The evaluation and reference pages | `blogs/evaluation/`, `blogs/reference/` |
 | The build | `tools/sitegen/` |
