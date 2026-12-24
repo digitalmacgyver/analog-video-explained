@@ -45,8 +45,12 @@ written). `site/site.yml` is the record; this table is the summary.
 **Where it stands (2026-12-24).** All 21 pages are written and built; the
 three Part 2 pages are named as planned. The build's own check finds no
 problem, all 86 outside links answer (`site/link_check.json`), and every
-video plays and jumps to its acts from the preview server. Nothing has been
-pushed. What is still open is listed by `tools/build_site.py --todo`: the
+video plays and jumps to its acts from the preview server. The eight
+evaluation pages were checked sentence by sentence against the measurement
+file by a fresh reviewer; its findings (a wrong count, a quotation given to
+the wrong input, inferences worded as fact, faults laid at two devices that
+were recorded through the card's analog inputs) are corrected. Nothing has
+been pushed. What is still open is listed by `tools/build_site.py --todo`: the
 site's address, the repo's address, a license for the articles and videos,
 the nine YouTube ids, and the Part 2 pages.
 

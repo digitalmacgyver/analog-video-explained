@@ -291,6 +291,16 @@ Always run from the repo root with the venv's interpreter.
   (`tools/sitegen/evaldata.py`); a test fails on a typed number with a unit
   that is not one of the allowed constants in `devices.yml`. An explainer
   states no figure from the evaluation at all: it links to the page.
+  A count of captures is looked up as well (`{{count figure band-or-words
+  rows=...}}`); the one typed count on the site was the one that was wrong.
+- **Say only what a recording can show.** A figure belongs to a recording,
+  not to a device's design: two devices (Panasonic ES35V, DataVideo
+  standards converter) reached the capture card through its analog
+  component inputs, so their levels, clipping and color include the card's
+  share. "The false color" on still detail is the worse of two slanted
+  bursts and on upright detail the worst of five; a pair of captures that
+  differ in a setting may differ in other things too. Word a cause as
+  possible unless it was measured.
 - Every Part 1 page opens with the notice that the test is on a perfect
   signal and does not test time base correction. The build puts it there
   (`NOTICES` in `tools/sitegen/render.py`).

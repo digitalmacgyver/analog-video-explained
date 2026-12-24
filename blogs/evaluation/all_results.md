@@ -67,7 +67,7 @@ Three things follow from how it is made.
 So the tables are not advice on what to buy. Read the columns that matter for
 the signal you have. For a composite source, start with the false color and
 slanted-detail columns. For any source, look at the clipping column, since
-clipping is the one fault here that cannot be put right afterward. And for a
+clipping is the one fault of level that cannot be put right afterward. And for a
 tape, the thing that matters most is not in these tables at all, because
 nothing here tests how a device steadies a wobbling picture.
 
@@ -149,8 +149,8 @@ few are larger.
 
 ## The figures as data
 
-Every figure on these pages is looked up from one file when the site is
-built, and none is typed by hand. The file is published with the site:
+Every measured figure on these pages is looked up from one file when the
+site is built, not typed. The file is published with the site:
 {{data "the figures for all thirty-five recordings"}}. For each recording it
 holds the fifteen figures and their grades, the report's notes, the measured
 response at each frequency of the chart, and the picture's position.

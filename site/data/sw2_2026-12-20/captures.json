@@ -40,7 +40,7 @@
    "id": "clipping",
    "group": "Luma levels",
    "column": "clipping",
-   "meaning": "Whether white, black or color is clipped or compressed in this capture..",
+   "meaning": "Whether white, black or color is clipped or compressed in this capture.",
    "band": ""
   },
   {
@@ -54,7 +54,7 @@
    "id": "cc_moving",
    "group": "Y/C separation",
    "column": "cross-color, moving",
-   "meaning": "The same on the moving zone plate..",
+   "meaning": "The same on the moving zone plate.",
    "band": ""
   },
   {

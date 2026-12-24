@@ -9,8 +9,9 @@ wiring and the measuring behind every figure in Part 1.
 ## The chain
 
 One test pattern generator made one chart. The chart went into each device
-twice, once as composite and once as S-Video. Each device's output was
-recorded, and software measured the recordings.
+as composite and again as S-Video, except for one device that has no
+S-Video input. Each device's output was recorded, and software measured the
+recordings.
 
 1. **The generator** is a Snell & Wilcox TPG21. It makes its composite
    signal with numbers, to a resolution of ten bits, and puts out the
@@ -53,13 +54,13 @@ makers had in mind.[@video-compare]
 |---|---|---|---|
 | 1 | Frequency wedge | Upright stripes, finer down the picture, from 1.5 MHz to 5.5 MHz | How much fine brightness detail comes through |
 | 2 | Slanted and upright bursts | Stripes at 300 and 400 TV lines, upright and on the slant | Fine detail on the slant, and false color made from it |
-| 3 | Upright burst at 3.58 MHz | Stripes at the color ripple's own frequency | False color from detail a decoder cannot tell from color |
+| 3 | Upright burst at 3.58 MHz | Stripes at the color ripple's own frequency | False color from detail a decoder cannot tell from color. The report measures this and four other upright bursts and gives the worst |
 | 4 | Moving zone plate | Rings that travel across the picture | The same, on something that moves |
-| 5 | Color patches and gray steps | Blocks of color at 75% strength over steps of gray | Color strength, hue, brightness scale and black level |
+| 5 | Color patches and gray steps | Blocks of color at 75% strength over steps of gray. Boxes of full-strength red and magenta are elsewhere on the chart | Color strength, hue, brightness scale and black level |
 | 6 | Color bursts | Stripes of two colors at 1.0, 0.5 and 1.5 MHz | How fine a color detail comes through, and whether color lines up with brightness |
-| 7 | Pulses | Thin lines, white on black and black on white | Ringing beside a sharp edge |
+| 7 | Pulses | Thin lines: white on black, black on white, and white on dark gray | Ringing, but only where too few of the grid's lines are in the picture |
 | 8 | Nearly level stripes | Bursts at 100, 200 and 300 TV lines | Detail from top to bottom of the picture |
-| | Grid and circle | Thin black lines on gray, all over the chart | Where the picture sits, and whether any of it is missing |
+| | Grid and circle | Thin black lines on gray, all over the chart | Where the picture sits, whether any of it is missing, and ringing beside a sharp edge |
 
 The chart's description was written for more than one television system,
 and a few of its figures do not agree with each other or with the chart as

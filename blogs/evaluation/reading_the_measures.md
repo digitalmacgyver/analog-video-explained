@@ -33,7 +33,7 @@ In these tables the reference is each recording's own span from black to
 white, measured on large flat areas. A recording that is a little dim still
 reads 0 dB wherever it has kept all of its detail.[@video-compare]
 
-Three of the fifteen figures are in decibels or are found with them:
+Four of the fifteen figures are in decibels or are found with them:
 
 - **Luma −6 dB point.** The frequency at which upright detail has fallen to
   half strength. Higher is better.
@@ -41,6 +41,8 @@ Three of the fifteen figures are in decibels or are found with them:
   broadcast carries.[@watkinson p.11]
 - **Diagonal luma.** How much slanted detail is left near the frequency of
   the color ripple, which is where a comb filter does its work.
+- **Chroma −3 dB point.** The frequency at which color detail has fallen to
+  71% of its strength. Higher is better.
 
 A figure above 0 dB means the device has made fine detail stronger than it
 was. That is sharpening, and it is a change to the picture like any other.
@@ -124,7 +126,7 @@ recordings lasts 74 ns, and there are 720 pixels to a line.[@bt601 p.9]
 positive figure means the color is late, which on the screen is to the
 right. At +74 ns the color is one sample to the right of its outline.
 
-{{examples ns caption="A burst of red and cyan stripes from the chart, with the color in place and moved to the right by three amounts."}}
+{{examples ns caption="A burst of red and cyan stripes from the chart, with the color in place and moved to the right by three amounts. The labels are the report's own, and they round the length of one sample up by a nanosecond."}}
 
 ## Percent and degrees: how strong a color, and which
 

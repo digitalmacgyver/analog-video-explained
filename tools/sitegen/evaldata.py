@@ -13,6 +13,8 @@ An evaluation article never types a measured figure. It writes
     {{results rows=composite cols=luma_m6db,cc_still}}   a table (rows: all, composite, svideo or ids)
     {{crops radial a/composite b/svideo label=cc_still caption="..."}}   pictures side by side
     {{span cc_still a/composite b/composite}}     the lowest and highest of a figure: "0.0% to 0.3%" (or rows=svideo)
+    {{count luma_m6db ">5.4 MHz" rows=svideo}}    how many captures print a figure as these words, or have it in a
+                                                  band (good, warn, out), as a word: "fourteen"
     {{bands}}                                     the fifteen measures and their bands
     {{examples db caption="..."}}                 the report's drawings of one unit (db, mhz, levels, rms, ns, color, ringing)
     {{overview caption="..."}}                    one whole frame, small, with each measured part numbered and named
@@ -51,11 +53,13 @@ NAMES = {"luma_m6db": "luma −6 dB point", "luma_4p2": "luma at 4.2 MHz", "luma
          "v300": "vertical 300 TVL"}
 WORDED = {"clipping"}       # the figures that are a verdict in words
 BAND_WORDS = {"good": "", "warn": "in the warning band", "out": "outside both bands"}
+# A column's meaning for when the column it refers to ("the same on ...") may not be beside it.
+ALONE = {"cc_moving": "Color created from luma detail on the moving zone plate, as a percentage of a 100% color."}
 CROPS = {
     "wedge": "the frequency wedge",
     "radial": "the radial pattern",
-    "levels": "the gray steps and color patches",
-    "chroma_bursts": "the color bursts at 1.0, 0.5 and 1.5 MHz",
+    "levels": "the white, gray and black cells",
+    "chroma_bursts": "the color bursts at 0.5, 1.0 and 1.5 MHz, from left to right",
     "pulses": "the pulse and bar",
     "vertical": "the vertical bursts",
     "burst_3p58": "the 3.58 MHz burst",
@@ -82,6 +86,18 @@ TYPED = re.compile(r"(?<![\w.])[+\-−]?\d+(?:\.\d+)?\s?(?:%|dB\b|MHz\b|kHz\b|IR
 
 def _minus(text: str) -> str:
     return text.replace("-", "−")
+
+
+def in_words(n: int) -> str:
+    """A count as a sentence writes it: 14 -> 'fourteen'."""
+    small = ("none one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
+             "sixteen seventeen eighteen nineteen").split()
+    tens = "twenty thirty forty fifty sixty seventy eighty ninety".split()
+    if not 0 <= n < 100:
+        raise ValueError(f"{n} is not a count these pages write as a word")
+    if n < 20:
+        return small[n]
+    return tens[n // 10 - 2] + (f"-{small[n % 10]}" if n % 10 else "")
 
 
 def _ordinal(n: int) -> str:
@@ -227,6 +243,17 @@ class Evaluation:
         low, high = self.figure(ordered[0], what), self.figure(ordered[-1], what)
         return low if low == high else f"{low} to {high}"
 
+    def count(self, what: str, wanted: str, rows: str = "all") -> str:
+        """How many captures have this figure in a band ('good', 'warn', 'out') or printed as these
+        exact words, as a word: 'fourteen'. Finding none is an error, so a slip cannot read as 'none'."""
+        if what not in self.measure_ids:
+            raise RenderError(f"the evaluation has no measure called {what!r}")
+        key = "band" if wanted in BAND_WORDS else "text"
+        n = sum(cap["figures"][what][key] == wanted for cap in self._rows(rows))
+        if n == 0:
+            raise RenderError(f"no capture among {rows!r} has {what} {key} {wanted!r}")
+        return in_words(n)
+
     # ---- tables --------------------------------------------------------------------
 
     def _rows(self, rows: str) -> list[dict]:
@@ -252,7 +279,7 @@ class Evaluation:
                 'figures. Lower is better.">Rank</th>']
         for col in cols:
             m = by_id[col]
-            title = escape(f"{NAMES[col]}. {m['meaning']} {m['band']}".strip(), quote=True)
+            title = escape(f"{NAMES[col]}. {ALONE.get(col, m['meaning'])} {m['band']}".strip(), quote=True)
             head.append(f'<th scope="col" data-sort="num" title="{title}">{escape(SHORT[col])}</th>')
         body = []
         for cap in self._rows(rows):
@@ -277,7 +304,8 @@ class Evaluation:
 
     def bands_table(self) -> str:
         """The fifteen figures with their bands, as the briefing states them, and where each band comes
-        from in its authors' words (the report prints that beside twelve of them)."""
+        from in its authors' words (the report prints that beside twelve of them; for the other three
+        devices.yml gives the measuring code's word, with this site's own words in square brackets)."""
         if len(self.bands) != len(self.measures):
             raise RenderError("the briefing's table of bands is missing (run tools/sitegen/eval_extract.py)")
         stated = self.devices.get("band_sources", {})
@@ -289,8 +317,10 @@ class Evaluation:
                         f"<td>{escape(good)}</td><td>{escape(warn)}</td><td>{escape(source)}</td></tr>")
         return ('<div class="table-wrap"><table>\n<thead><tr><th scope="col">Figure</th><th scope="col">What it '
                 'is</th><th scope="col">Good</th><th scope="col">Warning</th><th scope="col">Where the band '
-                'comes from, in its authors\' words</th></tr></thead>\n<tbody>\n' + "\n".join(rows)
-                + "\n</tbody></table></div>")
+                'comes from</th></tr></thead>\n<tbody>\n' + "\n".join(rows)
+                + "\n</tbody></table></div>\n"
+                '<p class="table-note">The last column is in the words of the measuring project. Words in '
+                'square brackets are this site\'s.</p>')
 
     def settings_table(self) -> str:
         rows = []
@@ -433,7 +463,13 @@ class Evaluation:
             plain, named = split(args)
             return charts.shortcode(self, plain, named)
 
-        return {"m": m, "results": results, "crops": crops, "chart": chart, "span": span,
+        def count(args: list[str], ctx: Context) -> str:
+            plain, named = split(args)
+            if len(plain) != 2:
+                raise RenderError("{{count}} needs a figure and a band or the figure's printed words")
+            return self.count(plain[0], plain[1], named.get("rows", "all"))
+
+        return {"m": m, "results": results, "crops": crops, "chart": chart, "span": span, "count": count,
                 "bands": lambda args, ctx: self.bands_table(),
                 "positions": lambda args, ctx: self.positions_table(),
                 "data": lambda args, ctx: self.data_link(ctx, " ".join(split(args)[0])),

@@ -161,6 +161,7 @@ figcaption { margin-top: 0.55rem; max-width: var(--text); font-size: 0.88rem; li
 .callout p:last-child { margin-bottom: 0; }
 
 /* ---- tables ---------------------------------------------------------------------------- */
+.prose .table-note { max-width: var(--text); margin: -1.3rem 0 2rem; font-size: 0.88rem; color: var(--muted); }
 .table-wrap { position: relative; margin: 1.5rem 0 2rem; width: fit-content; max-width: 100%; overflow-x: auto; border: 1px solid var(--line);
   border-radius: 6px; background: var(--surface); }
 table { border-collapse: collapse; font-size: 0.9rem; line-height: 1.4; font-variant-numeric: tabular-nums; }

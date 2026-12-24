@@ -65,6 +65,11 @@ def _unmarked(text: str) -> str:
     return re.sub(r"^[✓▲✕]\s*", "", text).strip()
 
 
+def first_sentence(title: str) -> str:
+    """A column's hover title is its meaning, then its band: the meaning is the first sentence."""
+    return title.split(". ")[0].rstrip(".") + "."
+
+
 def glance_table(report_html: Path) -> tuple[list[dict], list[dict]]:
     """The fifteen measures and the 35 rows of the report's first table."""
     head = report_html.open(encoding="utf-8", errors="replace").read(400_000)
@@ -76,7 +81,7 @@ def glance_table(report_html: Path) -> tuple[list[dict], list[dict]]:
     for mid, group, th in zip(MEASURES, GROUPS, heads, strict=True):
         title = th.get("title", "")
         band = re.search(r"\. ([^.]*?: good .*)$", title)
-        measures.append({"id": mid, "group": group, "column": _text(th), "meaning": title.split(". ")[0] + ".",
+        measures.append({"id": mid, "group": group, "column": _text(th), "meaning": first_sentence(title),
                          "band": band.group(1) if band else ""})
     captures = []
     body = rows[2:]

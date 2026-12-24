@@ -81,8 +81,8 @@ constants:
 # From the measurement code's own table of bands.
 band_sources:
   luma_4p2: proposal
-  cc_moving: proposal (the same band as on still detail)
-  clipping: a verdict, not a number
+  cc_moving: "proposal [the same band as on still detail]"
+  clipping: "[a verdict in words, not a number]"
 
 # Figures that only "Reading the measures" may type: they define the units, and none is a measurement.
 landmarks:

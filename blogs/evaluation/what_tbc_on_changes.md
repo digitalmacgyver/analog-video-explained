@@ -11,9 +11,11 @@ setting on or off.
 
 Four devices in this evaluation were recorded both ways, on the same chart
 from the same generator. On one of them the setting changes nothing that can
-be measured except where the picture sits. On the other three it changes how
-the signal is decoded, and on two of those it costs about half of the fine
-detail.
+be measured except where the picture sits. The other three come out
+differently with it on: on composite each has a hole or a dip in its fine
+detail, and two have lost about half of that detail. For two of the three
+the setting was not the only thing that differed between the recordings,
+and the sections below say what else did.
 
 None of this says how well any of them steadies a tape. No tape was played.
 It says what else comes with the setting.
@@ -32,7 +34,8 @@ over a name for its settings, or see the key at the foot of this page.
 ### Leitch X50: no change but the picture's place
 
 With the setting off and on, the X50's two composite captures agree in every
-column above (the one difference, in false color, is in the last digit), and
+measured figure above (the one difference, in false color, is in the last
+digit), and
 their response curves are the same line. What changes is where the picture
 sits. The report's note on the first capture reads
 "{{m leitch-x50-1/composite position}}", and on the second
@@ -68,20 +71,23 @@ unit offers to correct a composite signal.
 ### Leitch X75: the same hole
 
 The other X75 is a different machine with a different input card, by its
-owner's account, and it was recorded with only its TBC setting changed. With
-the setting off its response is flat
+owner's account. Its two captures are named only for their TBC setting, so
+that is the one known difference between them. With the setting off its
+response is flat
 ({{m leitch-x75-1/composite luma_4p2}} at 4.2 MHz). With it on there is a
 hole around the frequency of the color ripple, reaching
 {{m leitch-x75-2/composite curve.low}} at
 {{m leitch-x75-2/composite curve.low_mhz}}, and detail is at half strength by
 {{m leitch-x75-2/composite luma_m6db}}.
 {{page eval-composite "Composite in"}} shows what that hole looks like on the
-chart.
+chart. The report flags this one capture as placed a little less surely
+than the others, and that page quotes its note.
 
 ### DPS-470: softer, and it rings
 
-The DPS-470's two captures differ in two settings at once: its sync mode
-("Syn" or "TBC") and its TBC strength ("normal" or "extreme"). In the second
+The DPS-470's two captures differ in two settings at once. Their file names
+give a sync mode ("Syn" or "TBC") and a TBC setting ("normal" or "extreme"),
+and what each control does inside the machine is not recorded. In the second
 group the response at 4.2 MHz goes from
 {{m dps-470-1/composite luma_4p2}} to {{m dps-470-2/composite luma_4p2}},
 with a dip near the ripple's frequency that reaches
@@ -100,9 +106,13 @@ has to be separated, so there is less for a setting to change.
 
 - **Leitch X50 and DPS-470.** The setting changes nothing here beyond the
   last digit. On the X50 the picture moves, as it does on composite.
-- **Leitch X75-A3d.** The brightness hardly changes
+- **Leitch X75-A3d.** The fine detail in the brightness hardly changes
   ({{m leitch-x75-a3d-3/svideo luma_4p2}} and
-  {{m leitch-x75-a3d-4/svideo luma_4p2}} at 4.2 MHz). The color does: its
+  {{m leitch-x75-a3d-4/svideo luma_4p2}} at 4.2 MHz). The levels do: the
+  brightness gain goes from {{m leitch-x75-a3d-3/svideo luma_gain}} to
+  {{m leitch-x75-a3d-4/svideo luma_gain}} and the color gain from
+  {{m leitch-x75-a3d-3/svideo c_gain}} to
+  {{m leitch-x75-a3d-4/svideo c_gain}}. So does the color's detail: its
   finest detail drops from {{m leitch-x75-a3d-3/svideo c_m3db}} to
   {{m leitch-x75-a3d-4/svideo c_m3db}}, it moves
   {{m leitch-x75-a3d-4/svideo yc_delay}} against the brightness, and the
@@ -115,7 +125,7 @@ has to be separated, so there is less for a setting to change.
 
 {{crops chroma_bursts leitch-x75-a3d-3/svideo leitch-x75-a3d-4/svideo label=c_m3db scale=1 caption="The chart's three bursts of color stripes, at 0.5, 1.0 and 1.5 MHz, through the Leitch X75-A3d on S-Video with its TBC off and then on. With it on, the two finer bursts fade toward gray."}}
 
-The X75's S-Video captures hold the one result nobody can explain. On the
+The X75's S-Video captures hold a result the report leaves unexplained. On the
 moving zone plate they show {{m leitch-x75-1/svideo cc_moving}} false color,
 with the setting off or on. Every other S-Video capture measures
 {{span cc_moving rows=svideo not=leitch-x75-1/svideo,leitch-x75-2/svideo}}.
@@ -137,17 +147,20 @@ A videotape recorder is the usual source of an unsteady signal
 ([part 2](../helical_scan_timing/article.md) shows why). So a machine that
 is told to expect one, by switching its TBC on, could reasonably put its
 combs aside and fall back on the simple way of separating color. That would
-produce the hole measured in the two X75s.
+produce a hole like the one measured in the two X75s.
 
 This is a possible explanation and no more. It was not confirmed from either
-unit's documents, and it does not account for the softer color on S-Video,
-where no separating is needed.
+unit's documents. It does not account for the softer color on S-Video,
+where no separating is needed. And it fits only the hole: the X75-A3d's
+false color with the setting on is a line comb's, not a notch filter's, as
+{{page eval-composite "Composite in"}} shows.
 
 ## What to take from this
 
 - **"TBC" on a front panel names a setting, not one function.** On one of
-  four devices it does only what the name says. On the others it also
-  changes the decoder, the color filters or both.
+  four devices nothing that was measured changed with it but the picture's
+  place. On the other three the fine detail, the false color or the
+  sharpness of the color changed as well.
 - **On a clean signal, check what the setting costs before leaving it on.**
   On the X75-A3d, on composite, off and on are the difference between the
   top of the table and the bottom.

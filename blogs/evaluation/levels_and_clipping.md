@@ -4,7 +4,7 @@
 
 Most of Part 1 is about fine detail and false color. This page is about
 something plainer: how dark black is, how bright white is, and how strong the
-colors are. Faults of level are the commonest in the table. Most of them can
+colors are. Faults of level are common in the table. Most of them can
 be put right after the recording is made. One kind cannot, and this page is
 mostly about telling the two apart.
 
@@ -40,10 +40,14 @@ black by that step afterward puts it back.
 
 Whether this is how these three devices always behave, or a setting left in
 the wrong position, the recordings do not say. Their file names record no
-settings. On one other device it is known to be a setting: the Snell
-MachHD's recordings were made with its "pedestal" setting on, and its black
-measures {{span black snell-machhd/svideo snell-machhd/composite}}, which is
-as good as correct.
+settings. Two of the three, the Panasonic and the DataVideo converter,
+reached the capture card through its analog component inputs, so their
+recordings also include whatever those inputs do to levels.
+
+On one other device it is known to be a setting: the Snell MachHD's
+recordings were made with its "pedestal" setting on, and its black measures
+{{span black snell-machhd/svideo snell-machhd/composite}}, which is as good
+as correct.
 
 ## Gain: the span from black to white
 
@@ -53,7 +57,9 @@ three devices are short here too.
 {{results rows=fora-fa-9100/svideo,fora-fa-9100/composite,panasonic-es35v/svideo,panasonic-es35v/composite,datavideo-standardsconverter/svideo,datavideo-standardsconverter/composite,hotronic-at61/composite,leitch-x75-a3d-3/svideo,snell-iq/svideo cols=luma_gain,black,clipping,c_gain,hue}}
 
 The Snell IQ on S-Video is in the table for comparison. It is the recording
-with the best rank of the thirty-five.
+with the best rank of the thirty-five. The Hotronic AT61 chain is there
+too: its black is {{m hotronic-at61/composite black}} from where it belongs,
+a smaller step than the setup.
 
 A gain error on its own is like a black error: every level is still there,
 scaled. It can be scaled back. The Leitch X75-A3d (3) shows the other
@@ -72,8 +78,10 @@ The report's notes say where it happened.
 
 - **Panasonic ES35V, composite input:**
   "{{m panasonic-es35v/composite note "white is clipped"}}".
-- **DataVideo standards converter, both inputs:**
+- **DataVideo standards converter, composite input:**
   "{{m datavideo-standardsconverter/composite note "white is clipped"}}".
+  On S-Video its note differs only in the figures:
+  "{{m datavideo-standardsconverter/svideo note "white is clipped"}}".
 - **Hotronic AT61 chain:**
   "{{m hotronic-at61/composite note "white is clipped"}}".
 
@@ -84,26 +92,33 @@ card on its own on S-Video. The note on the card reads
 
 The chart has a check for this built in. Its white cell holds a small
 square at a slightly different level of white from its
-surround.[@chart2 p.3] While white is whole, the square can be seen. When white is clipped, the square and its surround
-come out the same, and it vanishes. The pictures above show both.
+surround.[@chart2 p.3] While white is whole, the square can be seen. When
+white is clipped, the square and its surround come out the same, and it
+vanishes. The pictures above show both.
 
 A device that leaves the setup in has moved the whole picture up by that
 step, so the top of the picture has that much less room. Of the three
-devices with black left high, two clip or compress white. The third, the
-FORA FA-9100, does not, and it is also the one with the lowest gain
-({{m fora-fa-9100/composite luma_gain}} on composite).
+devices with black left high, two clip or compress white and the third, the
+FORA FA-9100, does not.
+
+The two that do are also the two recorded through the capture card's analog
+component inputs. The card's own S-Video input compresses white a little
+with no device in front of it, as the note above shows, and its component
+inputs were not measured on their own. So these recordings cannot say how
+much of that clipping belongs to each device and how much to the card.
 
 ## Color: too strong, and clipped
 
-Color has its own gain, and one device runs it far too high. The DataVideo
-standards converter's colors are
+Color has its own gain, and in one device's recordings it is far too high.
+The DataVideo standards converter's colors are
 {{span c_gain datavideo-standardsconverter/svideo datavideo-standardsconverter/composite}}
 too strong, and the strongest of them are clipped:
 "{{m datavideo-standardsconverter/svideo note "chroma is clipped"}}".
-Its color also sits well to the left of the brightness it belongs to, by
-{{m datavideo-standardsconverter/svideo yc_delay}} on S-Video and
-{{m datavideo-standardsconverter/composite yc_delay}} on composite. One
-sample of these recordings is 74 ns.
+Its color also sits well to the left of the brightness it belongs to. The
+report gives {{m datavideo-standardsconverter/svideo yc_delay}} on S-Video
+and {{m datavideo-standardsconverter/composite yc_delay}} on composite,
+where a minus sign means the color comes early. One sample of these
+recordings is 74 ns.
 
 {{crops chroma_bursts snell-iq/svideo datavideo-standardsconverter/svideo label=c_gain scale=1.5 caption="The chart's three bursts of color stripes through the Snell IQ and through the DataVideo standards converter, both on S-Video input."}}
 
@@ -125,7 +140,7 @@ can be put right.
 | Black too high (setup left in) | FORA FA-9100, Panasonic ES35V, DataVideo standards converter | Yes. Lower black by the same step. |
 | Gain a little low or high | FORA FA-9100, Panasonic ES35V, Leitch X75-A3d (3) | Yes. Scale it back. |
 | Color too strong or too weak, hue turned | DataVideo standards converter, FORA FA-9100 | Yes, where the color was not also clipped. |
-| White clipped or compressed | Panasonic ES35V, DataVideo standards converter, Hotronic AT61 chain, the capture card alone on S-Video | No. What was above the clip is gone. |
+| White clipped or compressed | Panasonic ES35V, DataVideo standards converter, Hotronic AT61 chain, the capture card alone on S-Video | No, where it was clipped: what was above the clip is gone. Where white was only compressed, the detail near white has been reduced, not removed. |
 | Color clipped | DataVideo standards converter, Leitch X75-A3d (4), Leitch X75 on S-Video | No. |
 
 The measuring project puts the rule in one line: gain and hue "can be
@@ -144,6 +159,11 @@ setting of a knob, and a later knob can undo it.
 - **What happens above white.** The chart stays between black and white. Real
   tapes often go past white, and how much room a device leaves up there is a
   question for Part 2.
+- **Whether two devices' faults are all their own.** The Panasonic ES35V
+  and the DataVideo standards converter were recorded through the capture
+  card's analog component inputs, not as a digital signal. Their levels,
+  their clipping and the strength and place of their color include whatever
+  those inputs do, and no recording here separates the two.
 - **Which box of the Hotronic chain clipped.** The briefing behind these
   pages reads the chain's levels as the Hotronic's and leaves its figures
   for false color unattributed, because the Snell MachHD decoded its output.

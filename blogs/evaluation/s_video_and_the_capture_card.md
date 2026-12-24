@@ -23,9 +23,10 @@ of the seventeen. Nothing had to be told apart, so nothing was mistaken.
 
 {{results rows=svideo cols=luma_m6db,luma_4p2,cc_still,cc_moving,diag_luma,c_m3db,yc_delay}}
 
-The same goes for fine detail. In fifteen of the seventeen, upright detail
+The same goes for fine detail. In
+{{count luma_m6db ">5.4 MHz" rows=svideo}} of the seventeen, upright detail
 is still above half strength at the top of the chart's wedge, which the
-table prints as "beyond 5.4 MHz". The report's grades say it in one line:
+table prints as ">5.4 MHz". The report's grades say it in one line:
 four S-Video recordings have all fifteen figures in the "good" band, and
 five more have nothing worse than a warning. No composite recording manages
 either.
@@ -38,12 +39,14 @@ The largest difference left is in the color. The chart has three bursts of
 colored stripes, at 0.5, 1.0 and 1.5 MHz, and the finest of them comes
 through some devices whole and through others hardly at all. The figure is
 the chroma −3 dB point, and on S-Video it runs from
-{{m aja-fs1/svideo c_m3db}} to "beyond 1.5 MHz".
+{{m aja-fs1/svideo c_m3db}} to beyond 1.5 MHz.
 
 {{crops chroma_bursts snell-iq/svideo snell-machmsc/svideo aja-fs1/svideo datavideo-se-900/svideo label=c_m3db scale=1.5 caption="The chart's three bursts of color stripes on S-Video input. The finest burst, at 1.5 MHz, is the one on the right of each picture."}}
 
-This is a choice made inside each device, about how much color detail to
-keep. It is not a fault in the way false color is.
+The report grades the lower of these figures as warnings. Narrow color is
+not a fault of the kind false color is: nothing is put into the picture
+that was not there. Whether a device's figure is its makers' choice, these
+measurements cannot say.
 ["Why is the color still less sharp than the brightness?"](../s_video/article.md#why-is-the-color-still-less-sharp-than-the-brightness)
 explains why color has less detail than brightness to begin with.
 
@@ -52,8 +55,9 @@ explains why color has less detail than brightness to begin with.
 Two results on S-Video look like the work of a comb filter, where no comb
 filter should have anything to do.
 
-- **DPS-470.** Slanted detail near the color ripple's frequency is down by
-  {{m dps-470-1/svideo diag_luma}} on S-Video, at both of its settings. In every
+- **DPS-470.** Slanted detail near the color ripple's frequency comes
+  through at {{m dps-470-1/svideo diag_luma}} on S-Video, at both of its
+  settings. In every
   other S-Video recording that figure is
   {{span diag_luma rows=svideo not=dps-470-1/svideo,dps-470-2/svideo}}. Its
   color is also late, by {{m dps-470-1/svideo yc_delay}}.
@@ -69,8 +73,12 @@ device does this, the measurements do not say.
 ### Levels
 
 Several S-Video recordings are marked down for black level, gain or
-clipping. Those faults have nothing to do with the kind of input, and
-{{page eval-levels "Levels: setup, gain and clipping"}} covers them.
+clipping. For some devices the fault is the same on both inputs: the FORA
+FA-9100 and the DataVideo standards converter leave black high either way.
+For others the inputs differ. The Leitch X75 clips strong color on S-Video
+and not on composite, and the capture card alone compresses white on S-Video
+only. {{page eval-levels "Levels: setup, gain and clipping"}} covers all of
+them.
 
 ## The capture card on its own
 
@@ -96,13 +104,14 @@ the report's note on it reads
 **On composite it is held back by how it separates color.** Its figures are
 those of a line comb: clean on upright detail, wrong on slanted detail.
 
-{{crops burst_300TVL blackmagicdecklinkstudio4k/svideo blackmagicdecklinkstudio4k/composite snell-machhd/composite label=cc_still scale=1.5 caption="The chart's slanted stripes at 300 TV lines. From left: S-Video straight into the card; composite straight into the card; composite through the Snell MachHD and into the card digitally."}}
+{{crops burst_300TVL blackmagicdecklinkstudio4k/svideo blackmagicdecklinkstudio4k/composite snell-machhd/composite label=cc_still scale=1.5 caption="The chart's slanted stripes at 300 TV lines. From left: S-Video straight into the card; composite straight into the card; composite through the Snell MachHD and into the card digitally. The figure under each is the report's for still slanted detail, the worse of the chart's two slanted bursts, so it can be more than this one burst shows."}}
 
-So for a clean composite source, a processor with a frame comb in it does
-improve on the card. The Snell MachHD turns
-{{m blackmagicdecklinkstudio4k/composite cc_still}} false color on those
-stripes into {{m snell-machhd/composite cc_still}}. For a clean S-Video
-source, a processor adds little that these measurements can show.
+So for a clean composite source, a processor can improve on the card.
+Through the Snell MachHD, which the report takes to have a frame comb, the
+false color on the chart's still slanted detail falls from
+{{m blackmagicdecklinkstudio4k/composite cc_still}} to
+{{m snell-machhd/composite cc_still}}. For a clean S-Video source, a
+processor adds little that these measurements can show.
 
 That is a statement about clean signals and nothing more. The reason to put
 a processor in front of a capture card is usually a tape whose timing
@@ -121,7 +130,7 @@ Take fine detail at 4.2 MHz. The Snell IQ measures
 in twenty in the contrast of the very finest stripes. The report's authors
 give a rule of thumb that the eye needs a change of roughly 1 to 2 dB before
 it notices. By that rule these two are the same picture, and so are a color
-figure of {{m snell-machhd/svideo c_m3db}} and one of "beyond 1.5 MHz". The
+figure of {{m snell-machhd/svideo c_m3db}} and one beyond 1.5 MHz. The
 ranking counts them as different places all the same.
 
 The safer reading is by group. On S-Video the Snell IQ, the Snell MachHD,
@@ -131,8 +140,8 @@ viewer would see.
 
 ## What this page cannot tell you
 
-- **What a tape's S-Video looks like.** The generator's S-Video is as good
-  as the format allows. A videocassette recorder's S-Video output has been
+- **What a tape's S-Video looks like.** The S-Video here came straight from
+  a generator. A videocassette recorder's S-Video output has been
   through the tape first, where the color was stored in a narrower form.
   [Appendix F](../color_under/article.md) explains that.
 - **Anything about unsteady signals.** As on every page of Part 1.

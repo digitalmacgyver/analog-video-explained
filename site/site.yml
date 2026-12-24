@@ -127,7 +127,7 @@ shelves:
         title: "Composite in: three ways to split color from brightness, measured"
         slug: evaluation/composite-decoding
         source: blogs/evaluation/composite_decoding.md
-        summary: A notch filter, a line comb and a frame comb each leave a signature on the test chart. Which device does which, and what it costs.
+        summary: A notch filter, a line comb and a frame comb each leave a signature on the test chart. Which device shows which, and what it costs.
         series: eval-part-1
         related: [comb]
       - id: eval-tbc-on

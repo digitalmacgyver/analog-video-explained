@@ -21,8 +21,8 @@ a set of them does, in two parts.
 **Part 1: on a perfect signal.** Does a device pass brightness and color
 faithfully? Does it keep fine detail? Does it add faults of its own, such as
 false color? One test chart was sent through fourteen devices, as composite
-and again as S-Video, and thirty-five recordings were measured against a
-perfect copy of the chart.
+and, for all but one of them, again as S-Video. Thirty-five recordings were
+measured against a perfect copy of the chart.
 
 **Part 2: on real tapes.** How do the same devices cope with what a
 videotape recorder gives them, from a well mastered commercial tape to a
@@ -85,17 +85,18 @@ read in any order.
 It is one frame of one chart, through one unit of each device at the
 settings named, and the chart is a still picture apart from one moving
 pattern. It says nothing about jitter, dropouts, weak sync, noise or
-movement in real scenes. The ranking in the table averages fifteen figures
-with equal weight, and is not advice on what to buy.
+movement in real scenes. The ranking in the table averages each recording's
+place on fifteen figures, with equal weight, and is not advice on what to
+buy.
 {{page eval-results "All results"}} sets these limits out in full.
 
 ## Where the method and the numbers come from
 
 The measuring was done by software that finds the chart in each recording
 and compares it with a perfect chart. The code is public, with its table of
-tolerance bands and an explanation of every unit.[@video-compare] The
-figures on these pages are looked up from the measurement files when the
-site is built. None is typed by hand.
+tolerance bands and an explanation of every unit.[@video-compare] Each
+measured figure on these pages is looked up from the measurement files when
+the site is built, not typed.
 
 The device names are the labels their owner gave the recordings. They are
 not verified model designations, and no model numbers have been added.

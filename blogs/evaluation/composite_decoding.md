@@ -24,9 +24,10 @@ decoders".[@chart2 p.2] Four parts of it do that work here.
 - **The frequency wedge.** Upright stripes that get finer down the picture,
   from 1.5 MHz to 5.5 MHz.[@chart2 p.2] It shows how much fine brightness
   detail comes through. Its stripes are the same on every line.
-- **A burst of upright stripes at 3.58 MHz**, the frequency of the color
-  ripple itself.[@chart2 p.2] To a decoder that sorts by frequency alone,
-  this is color.
+- **Bursts of upright stripes** near the color ripple's frequency, one of
+  them at 3.58 MHz, the frequency of the ripple itself.[@chart2 p.2] To a
+  decoder that sorts by frequency alone, these are color. The report
+  measures five such bursts and gives the false color on the worst of them.
 - **Slanted bursts** at 300 and 400 TV lines.[@chart2 p.2] Detail this fine
   sits close to the ripple's frequency, and because it slants, it changes
   from one line to the next the way color does.
@@ -41,7 +42,7 @@ Brightness detail that goes missing is given as a loss in dB.
 
 ## One pattern, four pictures
 
-{{crops burst_300TVL snell-iq/svideo snell-machhd/composite aja-fs1/composite leitch-x75-2/composite label=cc_still scale=1.25 caption="The slanted burst at 300 TV lines, cut from four recordings. The figure under each is the false color the report measured on the chart's still slanted detail."}}
+{{crops burst_300TVL snell-iq/svideo snell-machhd/composite aja-fs1/composite leitch-x75-2/composite label=cc_still scale=1.25 caption="The slanted burst at 300 TV lines, cut from four recordings. The figure under each is the false color the report measured on the chart's still slanted detail: the worse of its two slanted bursts, so it can be more than this one burst shows."}}
 
 The first picture is the chart sent as S-Video. Color has a wire of its own
 there, nothing has to be separated, and the stripes come out black and white
@@ -80,8 +81,9 @@ false color. Where something moves, this picture and the one before are no
 longer alike, and the sum goes wrong. One textbook is blunt about it: "even
 the slightest image motion will result in cross effects and
 blur."[@watkinson p.36] A practical frame comb watches for movement and
-falls back on another method where it finds some.[@sw-decoder p.5] These
-figures are what was left after each device did so.
+falls back on another method where it finds some.[@sw-decoder p.5] Whether
+these six do so was not measured. The figures are what was left in the
+picture, whatever each device did about the movement.
 
 ## The line comb: clean on upright detail, wrong on slanted
 
@@ -89,9 +91,9 @@ Five captures share a different signature: the capture card on its own, the
 AJA FS1, the DPS-470 in its "Syn" mode, the Leitch X75 with its corrector
 off, and the Hotronic AT61 chain. On the still slanted detail they measure
 {{span cc_still blackmagicdecklinkstudio4k/composite aja-fs1/composite dps-470-1/composite leitch-x75-1/composite hotronic-at61/composite}}
-false color, and the slanted detail has lost
+false color, and the slanted detail itself comes through at
 {{span diag_luma blackmagicdecklinkstudio4k/composite aja-fs1/composite dps-470-1/composite leitch-x75-1/composite hotronic-at61/composite}}
-of its strength. Four more show the same false color with a deeper loss
+against the chart as drawn. Four more show the same false color with a deeper loss
 ({{span diag_luma snell-iq/composite snell-machmsc/composite datavideo-se-900/composite datavideo-standardsconverter/composite}}):
 the Snell IQ, the Snell MachMSc, the DataVideo SE-900 and the DataVideo
 standards converter.
@@ -99,7 +101,7 @@ standards converter.
 The same nine captures are nearly untouched on upright detail. At 4.2 MHz,
 the finest detail a broadcast carries, the wedge comes through at
 {{span luma_4p2 blackmagicdecklinkstudio4k/composite aja-fs1/composite dps-470-1/composite leitch-x75-1/composite hotronic-at61/composite snell-iq/composite snell-machmsc/composite datavideo-se-900/composite datavideo-standardsconverter/composite}},
-and the upright burst at 3.58 MHz shows
+and the worst of the upright bursts shows
 {{span yc.cc_vertical_pct blackmagicdecklinkstudio4k/composite aja-fs1/composite dps-470-1/composite leitch-x75-1/composite hotronic-at61/composite snell-iq/composite snell-machmsc/composite datavideo-se-900/composite datavideo-standardsconverter/composite}}
 false color.
 
@@ -127,7 +129,7 @@ signature.
 
 ## The notch: a hole in the detail
 
-{{chart response snell-machhd/composite aja-fs1/composite leitch-x75-2/composite caption="How much of the wedge's detail comes through, against how fine the detail is. 0 dB is all of it. The MachHD and the AJA FS1 lie on top of one another near the top: on upright stripes a frame comb and a line comb cannot be told apart."}}
+{{chart response snell-machhd/composite aja-fs1/composite leitch-x75-2/composite caption="How much of the wedge's detail comes through, against how fine the detail is. 0 dB is all of it. The MachHD and the AJA FS1 lie on top of one another near the top: upright stripes do not tell these two apart."}}
 
 One capture is unlike all the others: the Leitch X75 with its corrector on.
 Its response has a hole centered on the ripple's frequency, reaching
@@ -139,12 +141,12 @@ strength by {{m leitch-x75-2/composite luma_m6db}} (about
 
 {{crops wedge snell-machhd/composite leitch-x75-2/composite scale=0.5 caption="The frequency wedge through the MachHD and through the Leitch X75 with its corrector on. The marks at the right are the report's frequency scale."}}
 
-The hole does not buy clean color. The upright burst at 3.58 MHz, which
-every other composite capture leaves almost untouched
-({{span yc.cc_vertical_pct rows=composite not=leitch-x75-2/composite}}),
-comes out here with {{m leitch-x75-2/composite yc.cc_vertical_pct}} false
-color, and the slanted detail with
-{{m leitch-x75-2/composite cc_still}}.
+The hole does not buy clean color. The upright bursts, which every other
+composite capture leaves almost untouched
+({{span yc.cc_vertical_pct rows=composite not=leitch-x75-2/composite}} on
+the worst of them), come out here with as much as
+{{m leitch-x75-2/composite yc.cc_vertical_pct}} false color, and the slanted
+detail with {{m leitch-x75-2/composite cc_still}}.
 
 This is the signature of the simple way: brightness through a **notch
 filter**, which cuts out a band around the ripple, and color through a
@@ -166,8 +168,8 @@ mode ({{m dps-470-2/composite curve.low}} at
 {{m dps-470-2/composite curve.low_mhz}}, and
 {{m dps-470-2/composite luma_4p2}} at 4.2 MHz).
 
-Their false color is not the notch's, though. The upright burst is clean
-({{span yc.cc_vertical_pct leitch-x75-a3d-1/composite dps-470-2/composite}})
+Their false color is not the notch's, though. The upright bursts are clean
+({{span yc.cc_vertical_pct leitch-x75-a3d-1/composite dps-470-2/composite}} on the worst of them)
 and the slanted detail is not
 ({{span cc_still leitch-x75-a3d-1/composite dps-470-2/composite}}), which is
 the line comb's pattern. The report's automatic label for both is "2D (line)
@@ -176,7 +178,8 @@ line comb's false color. Whether that is a comb followed by a filter, or
 something else, these measurements cannot say.
 
 All three of the captures with a hole were made with a setting named "TBC"
-switched on, and the same devices measure very differently with it off.
+selected, and the same devices measure very differently at their other
+setting.
 That is the subject of
 {{page eval-tbc-on "What \"TBC on\" does to a clean signal"}}.
 
@@ -214,6 +217,10 @@ nothing.
   unit, at the settings its capture is named for. The Leitch X75's captures
   record only whether its corrector was on, so whether that unit has a
   better comb that was not switched on is unknown.
+- **How surely one capture was placed.** The notch is read from the Leitch
+  X75's capture with its corrector on, and the report flags that capture:
+  "{{m leitch-x75-2/composite note "chart position degraded"}}". Its figures
+  were read from a chart found a little less surely than the others'.
 - **Anything about tape.** The signal came from a generator and was steady.
   A decoder's behavior on a signal that wobbles is a different question, and
   it is the one Part 2 will ask.

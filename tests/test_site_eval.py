@@ -345,3 +345,54 @@ def test_the_figures_are_offered_as_a_file_a_reader_can_take(tmp_path, ev):
     assert link["href"] == "../data/sw2_2026-12-20/captures.json"
     copied = dict((rel, src) for src, rel in out.assets)
     assert copied["data/sw2_2026-12-20/captures.json"] == DATA / "captures.json"
+
+
+# ---- found by the review of the evaluation pages ---------------------------------------------
+
+def test_no_measure_is_described_with_a_doubled_full_stop(ev):
+    assert [m["id"] for m in ev.measures if m["meaning"].endswith("..")] == []
+
+
+def test_the_first_sentence_of_a_column_title_ends_with_one_full_stop():
+    from sitegen import eval_extract
+    assert eval_extract.first_sentence("The same on the moving zone plate.") == "The same on the moving zone plate."
+    assert eval_extract.first_sentence("Black level error in IRE. Black level error: good within 1 IRE") \
+        == "Black level error in IRE."
+
+
+def test_a_column_shown_without_its_neighbor_is_described_in_full(ev):
+    """'The same on the moving zone plate' means nothing in a table that has no column for the still bursts."""
+    soup = BeautifulSoup(ev.results_table("svideo", ["luma_4p2", "cc_moving"]), "html.parser")
+    title = soup.find("th", string="CC moving")["title"]
+    assert "The same" not in title and "moving zone plate" in title and "100% color" in title
+
+
+def test_the_bands_table_marks_which_words_are_not_the_reports(ev):
+    html = ev.bands_table()
+    rows = bands_rows(ev)
+    assert rows["luma at 4.2 MHz"][3] == "proposal"                       # the measuring code's own word
+    assert rows["cross-color, moving"][3] == "proposal [the same band as on still detail]"
+    assert rows["clipping"][3].startswith("[") and rows["clipping"][3].endswith("]")
+    assert "authors' words" not in BeautifulSoup(html, "html.parser").find("thead").get_text()
+    assert "square brackets" in html
+
+
+def test_a_crop_is_described_as_what_it_shows():
+    assert evaldata.CROPS["levels"] == "the white, gray and black cells"
+    assert "0.5, 1.0 and 1.5 MHz" in evaldata.CROPS["chroma_bursts"]
+
+
+def test_a_count_of_captures_is_looked_up_and_written_as_a_word(ev):
+    """A count typed into a sentence was the one wrong figure the review found."""
+    assert ev.count("luma_m6db", ">5.4 MHz", "svideo") == "fourteen"
+    by_band = sum(c["figures"]["cc_still"]["band"] == "out" for c in ev.captures if c["input"] == "composite")
+    assert ev.count("cc_still", "out", "composite") == evaldata.in_words(by_band) == "twelve"
+    assert [evaldata.in_words(n) for n in (1, 9, 17, 20, 21, 35)] == ["one", "nine", "seventeen", "twenty",
+                                                                    "twenty-one", "thirty-five"]
+    with pytest.raises(render.RenderError, match="no capture"):
+        ev.count("luma_m6db", "5.4 Mhz", "svideo")                      # a slip of the pen must not read as "none"
+
+
+def test_a_count_is_asked_for_from_an_article(ev):
+    out = ev.shortcodes()["count"](["luma_m6db", ">5.4 MHz", "rows=svideo"], None)
+    assert out == "fourteen"

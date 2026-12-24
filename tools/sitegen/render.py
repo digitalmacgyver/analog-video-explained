@@ -38,7 +38,7 @@ class RenderError(ValueError):
 # test on ideal inputs, and no page of it may be read without knowing that.
 NOTICES = {
     "eval-part-1": (
-        "<strong>This is a test on a perfect signal.</strong> Every figure on this page was measured on a "
+        "<strong>This is a test on a perfect signal.</strong> Every figure in Part 1 was measured on a "
         "clean, stable test chart from a signal generator. It shows the ceiling of each device: how "
         "faithfully it passes brightness, color and fine detail when nothing is wrong with what it is given. "
         "<strong>It does not test time base correction.</strong> No tape was played, so there was no "
