@@ -1,0 +1,51 @@
+# Names and settings of the devices in the evaluation of 2026-12-20.
+#
+# The report labels each device with a piece of its capture's file name. Those
+# labels are the owner's own and are not verified model designations; `names`
+# gives the form used in sentences. Nothing here is a measurement.
+
+names:
+  Snell-IQ: Snell IQ
+  Snell-MachHD: Snell MachHD
+  Snell-MachMSc: Snell MachMSc
+  Leitch-X50: Leitch X50
+  Leitch-X75: Leitch X75
+  Leitch-X75-A3d: Leitch X75-A3d
+  BlackMagicDecklinkStudio4k: DeckLink Studio 4K alone
+  AJA-FS1: AJA FS1
+  DPS-470: DPS-470
+  DataVideo-SE-900: DataVideo SE-900
+  DataVideo-StandardsConverter: DataVideo standards converter
+  FORA-FA-9100: FORA FA-9100
+  Panasonic-ES35V: Panasonic ES35V
+  Hotronic-AT61: Hotronic AT61
+
+# The settings behind each numbered capture, as the file names record them.
+settings:
+  "DPS-470 (1)": 'sync mode "Syn", TBC normal'
+  "DPS-470 (2)": 'sync mode "TBC", TBC extreme'
+  "Leitch-X50 (1)": comb on, TBC off
+  "Leitch-X50 (2)": comb on, TBC on
+  "Leitch-X75 (1)": TBC off
+  "Leitch-X75 (2)": TBC on
+  "Leitch-X75-A3d (1)": "composite input: frame, field and line combs off, TBC on"
+  "Leitch-X75-A3d (2)": "composite input: frame, field and line combs on, TBC off"
+  "Leitch-X75-A3d (3)": "S-Video input: TBC off"
+  "Leitch-X75-A3d (4)": "S-Video input: TBC on"
+  "Snell-MachHD": pedestal on, comb on, ACC on, CTI off, noise reduction off
+  "Hotronic-AT61": '"normal" on, field on, frame on; its composite output was then decoded by the Snell MachHD'
+  "BlackMagicDecklinkStudio4k": "no processor: the generator fed the capture card's own analog inputs, pedestal on"
+
+# Figures that may be typed in an evaluation article because they are not
+# measurements of a device: limits, sampling facts and the edges of the bands.
+constants:
+  - 4.2 MHz      # the NTSC broadcast limit for brightness detail
+  - 5.4 MHz      # the top of the chart's frequency wedge
+  - 3.58 MHz     # the color subcarrier, rounded
+  - 13.5 MHz     # the sampling rate of the recordings
+  - 74 ns        # one sample at 13.5 MHz
+  - 1 MHz        # 79 TV lines
+  - 7.5 IRE      # NTSC setup
+  - 100%         # a fully saturated color, the yardstick for false color
+  - 100 IRE
+  - 0 IRE

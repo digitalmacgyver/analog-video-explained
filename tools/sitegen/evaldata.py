@@ -1,0 +1,287 @@
+"""The processor evaluation's figures, looked up by name.
+
+An evaluation article never types a measured figure. It writes
+
+    {{m leitch-x75-2/composite luma_m6db}}        a headline figure, as the report prints it
+    {{m leitch-x75-2/composite luma_m6db tvl}}    the same in TV lines, where the report gives it
+    {{m leitch-x75-2/composite yc.notch_depth_db}}   a figure from the capture's measurement file
+    {{m leitch-x75-2/composite resp.3.58}}        the luma response at a frequency (3, 3.58, 4.2, 5)
+    {{m snell-iq/composite place}}                "8th"; also rank, position, settings, name
+    {{results rows=composite cols=luma_m6db,cc_still}}   a table (rows: all, composite, svideo or ids)
+    {{crops radial a/composite b/svideo label=cc_still caption="..."}}   pictures side by side
+    {{bands}}                                     the fifteen measures and their bands
+
+and the build fills each in from site/data/sw2_2026-12-20/captures.json, which
+tools/sitegen/eval_extract.py copied from the report. An unknown name stops the build.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from html import escape
+from pathlib import Path
+
+import yaml
+from PIL import Image
+
+from .render import CITE, CODE, SHORTCODE, Context, RenderError, Shortcode
+
+REPORT = "sw2_2026-12-20"
+SHORT = {"luma_m6db": "−6 dB", "luma_4p2": "4.2 MHz", "luma_gain": "gain", "black": "black",
+         "clipping": "clipping", "cc_still": "CC still", "cc_moving": "CC moving", "diag_luma": "diag luma",
+         "c_gain": "C gain", "hue": "hue", "c_err": "C err", "c_m3db": "C −3 dB", "yc_delay": "Y/C dly",
+         "ring": "ring", "v300": "V 300"}
+NAMES = {"luma_m6db": "luma −6 dB point", "luma_4p2": "luma at 4.2 MHz", "luma_gain": "luma gain",
+         "black": "black level", "clipping": "clipping", "cc_still": "cross-color, still",
+         "cc_moving": "cross-color, moving", "diag_luma": "diagonal luma", "c_gain": "color gain", "hue": "hue",
+         "c_err": "color error", "c_m3db": "chroma −3 dB point", "yc_delay": "Y/C delay", "ring": "2T ringing",
+         "v300": "vertical 300 TVL"}
+BAND_WORDS = {"good": "", "warn": "in the warning band", "out": "outside both bands"}
+CROPS = {
+    "wedge": "the frequency wedge",
+    "radial": "the radial pattern",
+    "levels": "the gray steps and color patches",
+    "chroma_bursts": "the color bursts at 1.0, 0.5 and 1.5 MHz",
+    "pulses": "the pulse and bar",
+    "vertical": "the vertical bursts",
+    "burst_3p58": "the 3.58 MHz burst",
+    "burst_300TVL": "the 300 TV-line burst",
+    "burst_400TVL": "the 400 TV-line burst",
+    "zone": "the moving zone plate",
+    "diagonals": "the diagonal bursts",
+    "frame": "the whole chart",
+}
+TYPED = re.compile(r"(?<![\w.])[+\-−]?\d+(?:\.\d+)?\s?(?:%|dB\b|MHz\b|kHz\b|IRE\b|ns\b|°|TV lines\b|TVL\b|px\b|pixels?\b)")
+
+
+def _minus(text: str) -> str:
+    return text.replace("-", "−")
+
+
+def _ordinal(n: int) -> str:
+    if 10 <= n % 100 <= 20:
+        return f"{n}th"
+    return f"{n}{ {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th') }"
+
+
+def typed_figures(markdown: str, allowed: list[str]) -> list[str]:
+    """Figures with a unit that were typed into an article's text, apart from the allowed constants."""
+    text = "".join(part for i, part in enumerate(CODE.split(markdown)) if i % 2 == 0)
+    text = CITE.sub("", SHORTCODE.sub("", text))
+    ok = {_minus(a).replace(" ", "") for a in allowed}
+    return [m.group(0) for m in TYPED.finditer(text) if _minus(m.group(0)).replace(" ", "") not in ok]
+
+
+class Evaluation:
+    def __init__(self, data: dict, devices: dict, media: Path):
+        self.report = data["report"]
+        self.measures = data["measures"]
+        self.measure_ids = [m["id"] for m in self.measures]
+        self.captures = data["captures"]
+        self.devices = devices
+        self.media = media
+        self._by_id = {c["id"]: c for c in self.captures}
+        places = [c["place"] for c in self.captures]
+        self._tied = {p for p in places if places.count(p) > 1}
+
+    @classmethod
+    def load(cls, root: Path) -> "Evaluation":
+        folder = Path(root) / "site" / "data" / REPORT
+        return cls(json.loads((folder / "captures.json").read_text(encoding="utf-8")),
+                   yaml.safe_load((folder / "devices.yml").read_text(encoding="utf-8")),
+                   Path(root) / "blogs" / "evaluation" / "media")
+
+    @property
+    def constants(self) -> list[str]:
+        return [str(c) for c in self.devices.get("constants", [])]
+
+    # ---- one capture ---------------------------------------------------------------
+
+    def capture(self, cap_id: str) -> dict:
+        if cap_id not in self._by_id:
+            raise RenderError(f"the evaluation has no capture called {cap_id!r}")
+        return self._by_id[cap_id]
+
+    def name(self, cap_id: str) -> str:
+        """The device as a sentence names it: 'Leitch X75 (2)'."""
+        label = self.capture(cap_id)["device"]
+        base, _, number = label.partition(" (")
+        shown = self.devices["names"].get(base)
+        if shown is None:
+            raise RenderError(f"devices.yml has no name for {base!r}")
+        return shown + (f" ({number}" if number else "")
+
+    def settings(self, cap_id: str) -> str:
+        return self.devices["settings"].get(self.capture(cap_id)["device"], "")
+
+    def figure(self, cap_id: str, what: str, form: str = "") -> str:
+        cap = self.capture(cap_id)
+        if what in cap["figures"]:
+            fig = cap["figures"][what]
+            if form == "tvl":
+                if "tvl" not in fig:
+                    raise RenderError(f"{cap_id} {what}: the report gives no TV-line figure")
+                return fig["tvl"].replace(">", "beyond ")
+            return fig["text"].replace(">", "beyond ")
+        if what == "place":
+            return _ordinal(cap["place"])
+        if what == "rank":
+            return f"{cap['rank']:.1f}"
+        if what == "position":
+            return cap["position"]
+        if what == "settings":
+            return self.settings(cap_id)
+        if what == "name":
+            return self.name(cap_id)
+        if what == "decoder_guess":
+            return cap["detail"]["decoder_guess"]
+        detail = cap["detail"]
+        if what.startswith("resp."):
+            at = what[len("resp."):]
+            if at not in detail["response_at"]:
+                raise RenderError(f"{cap_id}: no luma response recorded at {at} MHz")
+            return _minus(f"{detail['response_at'][at]:+.1f} dB").lstrip("+")
+        if what.startswith("yc.") and "yc" in detail and what[3:] in detail["yc"]:
+            value, key = detail["yc"][what[3:]], what[3:]
+            if value is None:
+                raise RenderError(f"{cap_id}: {what} was not measured")
+            if key.endswith("_pct"):
+                return f"{value:g}%"
+            if key.endswith("_mhz"):
+                return f"{value:.2f} MHz"
+            return _minus(f"{value:.1f} dB")
+        raise RenderError(f"{cap_id}: the evaluation has no figure called {what!r}")
+
+    # ---- tables --------------------------------------------------------------------
+
+    def _rows(self, rows: str) -> list[dict]:
+        if rows == "all":
+            return list(self.captures)
+        if rows in ("composite", "svideo"):
+            want = "composite" if rows == "composite" else "S-Video"
+            return [c for c in self.captures if c["input"] == want]
+        ids = [r.strip() for r in rows.split(",") if r.strip()]
+        for cap_id in ids:
+            self.capture(cap_id)
+        return [c for c in self.captures if c["id"] in ids]
+
+    def results_table(self, rows: str = "all", cols: list[str] | None = None) -> str:
+        cols = cols or self.measure_ids
+        for col in cols:
+            if col not in self.measure_ids:
+                raise RenderError(f"the evaluation has no measure called {col!r}")
+        by_id = {m["id"]: m for m in self.measures}
+        head = ['<th scope="col" data-sort="num">#</th>', '<th scope="col" data-sort="text">Device</th>',
+                '<th scope="col" data-sort="text">Input</th>',
+                '<th scope="col" data-sort="num" title="The average of a capture\'s place in each of the fifteen '
+                'figures. Lower is better.">Rank</th>']
+        for col in cols:
+            m = by_id[col]
+            title = escape(f"{NAMES[col]}. {m['meaning']} {m['band']}".strip(), quote=True)
+            head.append(f'<th scope="col" data-sort="num" title="{title}">{escape(SHORT[col])}</th>')
+        body = []
+        for cap in self._rows(rows):
+            place = f"{cap['place']}=" if cap["place"] in self._tied else str(cap["place"])
+            setting = self.settings(cap["id"])
+            title = f' title="{escape(setting, quote=True)}"' if setting else ""
+            cells = [f'<td class="num" data-v="{cap["place"]}">{place}</td>',
+                     f'<th scope="row"{title}>{escape(self.name(cap["id"]))}</th>',
+                     f'<td data-v="{cap["input"].lower()}">{cap["input"]}</td>',
+                     f'<td class="num" data-v="{cap["rank"]}">{cap["rank"]:.1f}</td>']
+            for col in cols:
+                fig = cap["figures"][col]
+                words = BAND_WORDS[fig["band"]]
+                extra = f' title="{words}"' if words else ""
+                mark = f'<span class="vh"> ({words})</span>' if words else ""
+                cells.append(f'<td class="num band-{fig["band"]}" data-v="{fig["value"]}"{extra}>'
+                             f'{escape(fig["text"])}{mark}</td>')
+            body.append("<tr>" + "".join(cells) + "</tr>")
+        return ('<div class="table-wrap results"><table class="sortable">\n<thead><tr>' + "".join(head)
+                + "</tr></thead>\n<tbody>\n" + "\n".join(body) + "\n</tbody></table></div>")
+
+    def bands_table(self) -> str:
+        rows = []
+        for m in self.measures:
+            band = re.match(r"(.*?): good (.*?), warn (.*?) \((.*)\)$", m["band"])
+            if band:
+                good, warn, source = band.group(2), band.group(3), band.group(4)
+            else:
+                good, warn, source = "none", "at risk or compressed", "proposal"
+            rows.append(f"<tr><th scope=\"row\">{escape(NAMES[m['id']])}</th><td>{escape(m['meaning'])}</td>"
+                        f"<td>{escape(good)}</td><td>{escape(warn)}</td><td>{escape(source)}</td></tr>")
+        return ('<div class="table-wrap"><table>\n<thead><tr><th scope="col">Figure</th><th scope="col">What it '
+                'is</th><th scope="col">Good</th><th scope="col">Warning</th><th scope="col">Where the band '
+                'comes from</th></tr></thead>\n<tbody>\n' + "\n".join(rows) + "\n</tbody></table></div>")
+
+    def settings_table(self) -> str:
+        rows = []
+        seen = set()
+        for cap in sorted(self.captures, key=lambda c: c["device"]):
+            if cap["device"] in seen or not self.settings(cap["id"]):
+                continue
+            seen.add(cap["device"])
+            rows.append(f'<tr><th scope="row">{escape(self.name(cap["id"]))}</th>'
+                        f'<td>{escape(self.settings(cap["id"]))}</td></tr>')
+        return ('<div class="table-wrap"><table>\n<thead><tr><th scope="col">Device in the tables</th>'
+                '<th scope="col">Settings</th></tr></thead>\n<tbody>\n' + "\n".join(rows) + "\n</tbody></table></div>")
+
+    # ---- pictures -------------------------------------------------------------------
+
+    def crops(self, kind: str, ids: list[str], ctx: Context, label: str = "", caption: str = "",
+              scale: float = 2.0) -> str:
+        if kind not in CROPS:
+            raise RenderError(f"no kind of crop called {kind!r} (there are: {', '.join(CROPS)})")
+        folder = "frames" if kind == "frame" else "crops"
+        blocks = []
+        for cap_id in ids:
+            cap = self.capture(cap_id)
+            stem = cap_id.replace("/", "_")
+            name = f"{stem}.png" if kind == "frame" else f"{stem}_{kind}.png"
+            path = self.media / folder / name
+            if not path.exists():
+                raise RenderError(f"the picture {folder}/{name} is not on the share (run tools/sitegen/eval_extract.py)")
+            out_rel = f"assets/img/evaluation/{folder}/{name}"
+            ctx.assets.append((path, out_rel))
+            with Image.open(path) as picture:
+                w, h = picture.width, picture.height
+            alt = f"{CROPS[kind].capitalize()} as recorded through the {self.name(cap_id)}, {cap['input']} input"
+            under = f'<span class="crop-name">{escape(self.name(cap_id))}</span> ' \
+                    f'<span class="crop-input">{cap["input"]} in</span>'
+            if label:
+                under += f'<span class="crop-fig">{escape(NAMES.get(label, label))}: ' \
+                         f'{escape(self.figure(cap_id, label))}</span>'
+            blocks.append(f'<div class="crop"><img src="{escape(ctx.link_to(out_rel))}" width="{round(w * scale)}" '
+                          f'height="{round(h * scale)}" alt="{escape(alt, quote=True)}" loading="lazy">'
+                          f'<div class="crop-under">{under}</div></div>')
+        cap_html = f"<figcaption>{caption}</figcaption>" if caption else ""
+        return f'<figure class="crops crops-{kind}"><div class="crop-row">{"".join(blocks)}</div>{cap_html}</figure>'
+
+    # ---- placeholders ---------------------------------------------------------------
+
+    def shortcodes(self) -> dict[str, Shortcode]:
+        def split(args: list[str]) -> tuple[list[str], dict[str, str]]:
+            plain = [a for a in args if "=" not in a or a.startswith("=")]
+            named = dict(a.split("=", 1) for a in args if "=" in a and not a.startswith("="))
+            return plain, named
+
+        def m(args: list[str], ctx: Context) -> str:
+            if len(args) < 2:
+                raise RenderError(f"{ctx.page.id}: {{{{m}}}} needs a capture and a figure")
+            return escape(self.figure(args[0], args[1], args[2] if len(args) > 2 else ""))
+
+        def results(args: list[str], ctx: Context) -> str:
+            _, named = split(args)
+            cols = named["cols"].split(",") if named.get("cols") else None
+            return self.results_table(named.get("rows", "all"), cols)
+
+        def crops(args: list[str], ctx: Context) -> str:
+            plain, named = split(args)
+            if len(plain) < 2:
+                raise RenderError(f"{ctx.page.id}: {{{{crops}}}} needs a kind and at least one capture")
+            return self.crops(plain[0], plain[1:], ctx, named.get("label", ""), named.get("caption", ""),
+                              float(named.get("scale", 2)))
+
+        return {"m": m, "results": results, "crops": crops,
+                "bands": lambda args, ctx: self.bands_table(),
+                "settings": lambda args, ctx: self.settings_table()}

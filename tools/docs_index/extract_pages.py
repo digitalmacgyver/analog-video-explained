@@ -63,10 +63,15 @@ DOCUMENTS = {
     "att_tv_signal_analysis_1963": "Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf",
     "ennes_tv_broadcasting_systems_maintenance": "Television-Broadcasting-Systems-Maintenance-Ennes.pdf",
     "itu_r_rep_bt2575": "R-REP-BT.2575-2026-PDF-E.pdf",
+    "sw_test_chart_2": "The_Snell_and_Wilcox_Test_Chart_2_What_is_it.pdf",
 }
 
-# Byte-identical copies of a document under another name (indexed once).
-ALIASES = {"sw_tpg20_manual": ["tpg20_21_page_58.pdf"]}
+# Other files that belong to a document's entry (indexed once): a
+# byte-identical copy under another name, or a second source read with it.
+ALIASES = {
+    "sw_tpg20_manual": ["tpg20_21_page_58.pdf"],
+    "sw_test_chart_2": ["tp2_description_updated_ntsc.txt"],   # the same web page saved as text
+}
 
 # Loose images that belong in the index: slug -> {page number: filename}.
 IMAGE_SETS = {

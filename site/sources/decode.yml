@@ -1,0 +1,291 @@
+# The open-source decoding projects (vhs-decode, ld-decode and their tools),
+# recorded in the reference index as decode_projects: one entry for each saved
+# file. Source code is linked at the commit that was read. `verified` is the
+# day the page was fetched and read.
+vhs-decode-wiki:
+  short: vhs-decode wiki, "Home"
+  cite: 'vhs-decode project. *Wiki: Home.*'
+  url: https://github.com/oyvindln/vhs-decode/wiki
+  host: project
+  verified: '2026-12-22'
+  index: decode_projects/01
+vhs-decode-wiki-faq:
+  short: vhs-decode wiki, "FAQ"
+  cite: 'vhs-decode project. *Wiki: FAQ.*'
+  url: https://github.com/oyvindln/vhs-decode/wiki/FAQ
+  host: project
+  verified: '2026-12-22'
+  index: decode_projects/02
+vhs-decode-wiki-acronyms:
+  short: vhs-decode wiki, "Acronyms Guide"
+  cite: 'vhs-decode project. *Wiki: Acronyms Guide.*'
+  url: https://github.com/oyvindln/vhs-decode/wiki/Acronyms-Guide
+  host: project
+  verified: '2026-12-22'
+  index: decode_projects/03
+vhs-decode-wiki-formats:
+  short: vhs-decode wiki, "File & Data Formats"
+  cite: 'vhs-decode project. *Wiki: File & Data Formats.*'
+  url: https://github.com/oyvindln/vhs-decode/wiki/File-&-Data-Formats
+  host: project
+  verified: '2026-12-22'
+  index: decode_projects/04
+vhs-decode-wiki-technical:
+  short: vhs-decode wiki, "Technical Breakdowns"
+  cite: 'vhs-decode project. *Wiki: Technical Breakdowns.*'
+  url: https://github.com/oyvindln/vhs-decode/wiki/Technical-Breakdowns
+  host: project
+  verified: '2026-12-22'
+  index: decode_projects/05
+vhs-decode-wiki-code:
+  short: vhs-decode wiki, "Technical Code Breakdowns"
+  cite: 'vhs-decode project. *Wiki: Technical Code Breakdowns.*'
+  url: https://github.com/oyvindln/vhs-decode/wiki/Technical-Code-Breakdowns
+  host: project
+  verified: '2026-12-22'
+  index: decode_projects/06
+vhs-decode-wiki-commands:
+  short: vhs-decode wiki, "Command List"
+  cite: 'vhs-decode project. *Wiki: Command List.*'
+  url: https://github.com/oyvindln/vhs-decode/wiki/Command-List
+  host: project
+  verified: '2026-12-22'
+  index: decode_projects/07
+vhs-decode-wiki-chroma-decoder:
+  short: vhs-decode wiki, "ld-chroma-decoder"
+  cite: 'vhs-decode project. *Wiki: ld-chroma-decoder.*'
+  url: https://github.com/oyvindln/vhs-decode/wiki/ld-chroma-decoder
+  host: project
+  verified: '2026-12-22'
+  index: decode_projects/08
+vhs-decode-wiki-export:
+  short: vhs-decode wiki, "TBC to Video Export Guide"
+  cite: 'vhs-decode project. *Wiki: TBC to Video Export Guide.*'
+  url: https://github.com/oyvindln/vhs-decode/wiki/TBC-to-Video-Export-Guide
+  host: project
+  verified: '2026-12-22'
+  index: decode_projects/09
+vhs-decode-wiki-cvbs:
+  short: vhs-decode wiki, "CVBS Composite Decode"
+  cite: 'vhs-decode project. *Wiki: CVBS Composite Decode.*'
+  url: https://github.com/oyvindln/vhs-decode/wiki/CVBS-Composite-Decode
+  host: project
+  verified: '2026-12-22'
+  index: decode_projects/10
+vhs-decode-wiki-colour-under:
+  short: vhs-decode wiki, "Colour Under Tape Signal Chain"
+  cite: 'vhs-decode project. *Wiki: Colour Under Tape Signal Chain.*'
+  url: https://github.com/oyvindln/vhs-decode/wiki/Colour-Under-Tape-Signal-Chain
+  host: project
+  verified: '2026-12-22'
+  index: decode_projects/11
+vhs-decode-wiki-json:
+  short: vhs-decode wiki, "JSON Metadata format"
+  cite: 'vhs-decode project. *Wiki: JSON Metadata format.*'
+  url: https://github.com/oyvindln/vhs-decode/wiki/JSON-Metadata-format
+  host: project
+  verified: '2026-12-22'
+  index: decode_projects/12
+vhs-decode-wiki-sampling:
+  short: vhs-decode wiki, "Signal Sampling"
+  cite: 'vhs-decode project. *Wiki: Signal Sampling.*'
+  url: https://github.com/oyvindln/vhs-decode/wiki/Signal-Sampling
+  host: project
+  verified: '2026-12-22'
+  index: decode_projects/13
+vhs-decode-wiki-errors:
+  short: vhs-decode wiki, "Visual Video Signal Errors"
+  cite: 'vhs-decode project. *Wiki: Visual Video Signal Errors.*'
+  url: https://github.com/oyvindln/vhs-decode/wiki/Visual-Video-Signal-Errors
+  host: project
+  verified: '2026-12-22'
+  index: decode_projects/14
+vhs-decode-wiki-tools:
+  short: vhs-decode wiki, "ld-decode-tools"
+  cite: 'vhs-decode project. *Wiki: ld-decode-tools.*'
+  url: https://github.com/oyvindln/vhs-decode/wiki/ld-decode-tools
+  host: project
+  verified: '2026-12-22'
+  index: decode_projects/15
+vhs-decode-readme:
+  short: vhs-decode, README
+  cite: vhs-decode project. *README.*
+  url: https://github.com/oyvindln/vhs-decode
+  host: project
+  verified: '2026-12-22'
+  index: decode_projects/16
+ld-decode-readme:
+  short: ld-decode, README
+  cite: ld-decode project. *README.*
+  url: https://github.com/happycube/ld-decode
+  host: project
+  verified: '2026-12-22'
+  index: decode_projects/17
+ld-decode-docs:
+  short: ld-decode documentation
+  cite: 'ld-decode project. *Documentation.*'
+  url: https://happycube.github.io/ld-decode/
+  host: project
+  verified: '2026-12-22'
+  index: decode_projects/18
+ld-decode-docs-overview:
+  short: ld-decode documentation, "overview"
+  cite: 'ld-decode project. *Documentation: overview.*'
+  url: https://happycube.github.io/ld-decode/user-guide/overview/
+  host: project
+  verified: '2026-12-22'
+  index: decode_projects/19
+ld-decode-docs-formats:
+  short: ld-decode documentation, "file formats"
+  cite: 'ld-decode project. *Documentation: file formats.*'
+  url: https://happycube.github.io/ld-decode/technical/file-formats/
+  host: project
+  verified: '2026-12-22'
+  index: decode_projects/20
+ld-decode-docs-command:
+  short: ld-decode documentation, "command"
+  cite: 'ld-decode project. *Documentation: command.*'
+  url: https://happycube.github.io/ld-decode/user-guide/command/
+  host: project
+  verified: '2026-12-22'
+  index: decode_projects/21
+ld-analyse-docs:
+  short: ld-decode tools documentation, "ld-analyse"
+  cite: 'ld-decode tools project. *Documentation: ld-analyse.*'
+  url: https://github.com/simoninns/ld-decode-tools/blob/main/docs/Tools/ld-analyse.md
+  host: project
+  verified: '2026-12-22'
+  index: decode_projects/22
+ld-chroma-decoder-docs:
+  short: ld-decode tools documentation, "ld-chroma-decoder"
+  cite: 'ld-decode tools project. *Documentation: ld-chroma-decoder.*'
+  url: https://github.com/simoninns/ld-decode-tools/blob/main/docs/Tools/ld-chroma-decoder.md
+  host: project
+  verified: '2026-12-22'
+  index: decode_projects/23
+ld-dropout-correct-docs:
+  short: ld-decode tools documentation, "ld-dropout-correct"
+  cite: 'ld-decode tools project. *Documentation: ld-dropout-correct.*'
+  url: https://github.com/simoninns/ld-decode-tools/blob/main/docs/Tools/ld-dropout-correct.md
+  host: project
+  verified: '2026-12-22'
+  index: decode_projects/24
+decode-orc-chroma-guide:
+  short: decode-orc documentation, "chroma decoder guide"
+  cite: 'decode-orc project. *Documentation: chroma decoder guide.*'
+  url: https://decode-orc.github.io/decode-orc/gui-user-guide/stages/chroma-decoder-guide/
+  host: project
+  verified: '2026-12-22'
+  index: decode_projects/25
+tbc-chroma-decoder-docs:
+  short: tbc-tools documentation, "tbc-chroma-decoder"
+  cite: 'tbc-tools project. *Documentation: tbc-chroma-decoder.*'
+  url: https://github.com/harrypm/tbc-tools/blob/main/docs/Tools/tbc-chroma-decoder.md
+  host: project
+  verified: '2026-12-22'
+  index: decode_projects/26
+src-lddecode-core:
+  short: vhs-decode, `core.py`
+  cite: vhs-decode project. *lddecode/core.py* (source code), commit 15e480a.
+  url: https://github.com/oyvindln/vhs-decode/blob/15e480ac00941d135f283fbfa1b98dd420097a74/lddecode/core.py
+  host: project
+  verified: '2026-12-22'
+  index: decode_projects/30
+src-lddecode-utils:
+  short: vhs-decode, `utils.py`
+  cite: vhs-decode project. *lddecode/utils.py* (source code), commit 15e480a.
+  url: https://github.com/oyvindln/vhs-decode/blob/15e480ac00941d135f283fbfa1b98dd420097a74/lddecode/utils.py
+  host: project
+  verified: '2026-12-22'
+  index: decode_projects/31
+src-vhsdecode-field:
+  short: vhs-decode, `field.py`
+  cite: vhs-decode project. *vhsdecode/field.py* (source code), commit 15e480a.
+  url: https://github.com/oyvindln/vhs-decode/blob/15e480ac00941d135f283fbfa1b98dd420097a74/vhsdecode/field.py
+  host: project
+  verified: '2026-12-22'
+  index: decode_projects/32
+src-vhsdecode-sync:
+  short: vhs-decode, `sync.pyx`
+  cite: vhs-decode project. *vhsdecode/sync.pyx* (source code), commit 15e480a.
+  url: https://github.com/oyvindln/vhs-decode/blob/15e480ac00941d135f283fbfa1b98dd420097a74/vhsdecode/sync.pyx
+  host: project
+  verified: '2026-12-22'
+  index: decode_projects/33
+src-vhsdecode-main:
+  short: vhs-decode, `main.py`, `cmdcommons.py`
+  cite: vhs-decode project. *vhsdecode/main.py; vhsdecode/cmdcommons.py* (source code), commit 15e480a.
+  url: https://github.com/oyvindln/vhs-decode/tree/15e480ac00941d135f283fbfa1b98dd420097a74
+  host: project
+  verified: '2026-12-22'
+  index: decode_projects/34
+src-vhsdecode-doc:
+  short: vhs-decode, `doc.py`
+  cite: vhs-decode project. *vhsdecode/doc.py* (source code), commit 15e480a.
+  url: https://github.com/oyvindln/vhs-decode/blob/15e480ac00941d135f283fbfa1b98dd420097a74/vhsdecode/doc.py
+  host: project
+  verified: '2026-12-22'
+  index: decode_projects/35
+src-vhsdecode-chroma:
+  short: vhs-decode, `chroma.py`
+  cite: vhs-decode project. *vhsdecode/chroma.py* (source code), commit 15e480a.
+  url: https://github.com/oyvindln/vhs-decode/blob/15e480ac00941d135f283fbfa1b98dd420097a74/vhsdecode/chroma.py
+  host: project
+  verified: '2026-12-22'
+  index: decode_projects/36
+src-vhsdecode-process:
+  short: vhs-decode, `process.py`, `vhs.py`
+  cite: vhs-decode project. *vhsdecode/process.py; vhsdecode/format_defs/vhs.py* (source code), commit 15e480a.
+  url: https://github.com/oyvindln/vhs-decode/tree/15e480ac00941d135f283fbfa1b98dd420097a74
+  host: project
+  verified: '2026-12-22'
+  index: decode_projects/37
+src-lddecode-field-upstream:
+  short: ld-decode, `field.py`
+  cite: ld-decode project. *lddecode/field.py* (source code), commit 432b7e5.
+  url: https://github.com/happycube/ld-decode/blob/432b7e57b54663eed6bfaa30040b10f430345b6e/lddecode/field.py
+  host: project
+  verified: '2026-12-22'
+  index: decode_projects/38
+src-ld-chroma-decoder-comb:
+  short: ld-decode tools, `comb.cpp`
+  cite: ld-decode tools project. *src/ld-chroma-decoder/comb.cpp* (source code), commit f8182c7.
+  url: https://github.com/simoninns/ld-decode-tools/blob/f8182c7d6bcc50c77b1fe512c588b32f03134e6d/src/ld-chroma-decoder/comb.cpp
+  host: project
+  verified: '2026-12-22'
+  index: decode_projects/39
+src-ld-chroma-decoder-comb-h:
+  short: ld-decode tools, `comb.h`, `main.cpp`
+  cite: ld-decode tools project. *src/ld-chroma-decoder/comb.h; src/ld-chroma-decoder/main.cpp* (source code), commit f8182c7.
+  url: https://github.com/simoninns/ld-decode-tools/tree/f8182c7d6bcc50c77b1fe512c588b32f03134e6d
+  host: project
+  verified: '2026-12-22'
+  index: decode_projects/40
+src-ld-chroma-decoder-pal:
+  short: ld-decode tools, `palcolour.cpp`, `transformpal3d.cpp`, `transformpal3d.h`
+  cite: ld-decode tools project. *src/ld-chroma-decoder/palcolour.cpp; src/ld-chroma-decoder/transformpal3d.cpp; src/ld-chroma-decoder/transformpal3d.h* (source code), commit f8182c7.
+  url: https://github.com/simoninns/ld-decode-tools/tree/f8182c7d6bcc50c77b1fe512c588b32f03134e6d
+  host: project
+  verified: '2026-12-22'
+  index: decode_projects/41
+src-ld-dropout-correct:
+  short: ld-decode tools, `dropoutcorrect.cpp`
+  cite: ld-decode tools project. *src/ld-dropout-correct/dropoutcorrect.cpp* (source code), commit f8182c7.
+  url: https://github.com/simoninns/ld-decode-tools/blob/f8182c7d6bcc50c77b1fe512c588b32f03134e6d/src/ld-dropout-correct/dropoutcorrect.cpp
+  host: project
+  verified: '2026-12-22'
+  index: decode_projects/42
+src-tbc-video-export:
+  short: tbc-video-export, `wrapper_ld_chroma_decoder.py`, `program_state.py`, `wrapper_ffmpeg.py`, `video_system.py`
+  cite: tbc-video-export project. *src/tbc_video_export/process/wrapper/wrapper_ld_chroma_decoder.py; src/tbc_video_export/program_state.py; src/tbc_video_export/process/wrapper/wrapper_ffmpeg.py; src/tbc_video_export/common/video_system.py* (source code), commit 3e725ca.
+  url: https://github.com/JuniorIsAJitterbug/tbc-video-export/tree/3e725ca93992e69c6152710400679f86f773025d
+  host: project
+  verified: '2026-12-22'
+  index: decode_projects/43
+src-decode-orc-ntsc3d-comb:
+  short: decode-orc, `ntsc3d_comb.h`
+  cite: decode-orc project. *orc/plugins/stages/sinks/common/decoders/ntsc3d_comb.h* (source code), commit f3b9add.
+  url: https://github.com/decode-orc/decode-orc/blob/f3b9adde39f804d82db75382b6e479f27cd68a85/orc/plugins/stages/sinks/common/decoders/ntsc3d_comb.h
+  host: project
+  verified: '2026-12-22'
+  index: decode_projects/44

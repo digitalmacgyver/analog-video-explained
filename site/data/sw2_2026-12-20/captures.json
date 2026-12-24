@@ -1,0 +1,10689 @@
+{
+ "report": {
+  "name": "Snell & Wilcox chart comparison",
+  "made": "2026-12-20",
+  "captures": 35,
+  "frame": 60,
+  "sampling_mhz": 13.5,
+  "code": "https://github.com/digitalmacgyver/video-compare"
+ },
+ "measures": [
+  {
+   "id": "luma_m6db",
+   "group": "Luma resolution",
+   "column": "−6 dB point",
+   "meaning": "Frequency at which luma detail has fallen to half amplitude, from the frequency wedge.",
+   "band": "Luma -6 dB point: good at or above 4.2 MHz, warn at or above 3 MHz (proposal (4.2 MHz is the NTSC broadcast luma bandwidth))"
+  },
+  {
+   "id": "luma_4p2",
+   "group": "Luma resolution",
+   "column": "at 4.2 MHz",
+   "meaning": "Luma response at 4.2 MHz (the NTSC broadcast limit, about 333 TVL).",
+   "band": ""
+  },
+  {
+   "id": "luma_gain",
+   "group": "Luma levels",
+   "column": "gain",
+   "meaning": "Luma gain error: negative is darker than nominal.",
+   "band": "Luma gain error: good within 2 %, warn within 5 % (proposal)"
+  },
+  {
+   "id": "black",
+   "group": "Luma levels",
+   "column": "black",
+   "meaning": "Black level error in IRE.",
+   "band": "Black level error: good within 1 IRE, warn within 2.5 IRE (SMPTE 170M setup tolerance; FCC 7.5 +/- 2.5 IRE)"
+  },
+  {
+   "id": "clipping",
+   "group": "Luma levels",
+   "column": "clipping",
+   "meaning": "Whether white, black or color is clipped or compressed in this capture..",
+   "band": ""
+  },
+  {
+   "id": "cc_still",
+   "group": "Y/C separation",
+   "column": "cross-color, still",
+   "meaning": "Color created from luma detail on the still bursts, as a percentage of a 100% color.",
+   "band": "Cross-color (chroma made from luma detail): good under 2 %, warn under 10 % (proposal)"
+  },
+  {
+   "id": "cc_moving",
+   "group": "Y/C separation",
+   "column": "cross-color, moving",
+   "meaning": "The same on the moving zone plate..",
+   "band": ""
+  },
+  {
+   "id": "diag_luma",
+   "group": "Y/C separation",
+   "column": "diagonal luma",
+   "meaning": "Luma detail kept on the diagonal bursts (lost when a comb filter takes it for color).",
+   "band": "Luma detail kept near the subcarrier: good at or above -1 dB, warn at or above -3 dB (proposal)"
+  },
+  {
+   "id": "c_gain",
+   "group": "Color",
+   "column": "gain",
+   "meaning": "Chroma gain (saturation) error.",
+   "band": "Chroma gain error: good within 5 %, warn within 10 % (proposal (NTSC 1953 allows 20%))"
+  },
+  {
+   "id": "hue",
+   "group": "Color",
+   "column": "hue",
+   "meaning": "Hue error in degrees.",
+   "band": "Hue error: good within 2 deg, warn within 5 deg (proposal (FCC limit 10 degrees))"
+  },
+  {
+   "id": "c_err",
+   "group": "Color",
+   "column": "error",
+   "meaning": "Largest color error left after removing the gain and hue errors, as a percentage of a 100% color.",
+   "band": "Color vector error after normalization: good under 2.5 %, warn under 5 % (proposal)"
+  },
+  {
+   "id": "c_m3db",
+   "group": "Chroma",
+   "column": "−3 dB point",
+   "meaning": "Chroma bandwidth, from the 0.5 / 1.0 / 1.5 MHz color bursts.",
+   "band": "Chroma -3 dB point: good at or above 1 MHz, warn at or above 0.5 MHz (proposal; NTSC chroma is nominally 1.3 MHz (I) / 0.5 MHz (Q))"
+  },
+  {
+   "id": "yc_delay",
+   "group": "Chroma",
+   "column": "Y/C delay",
+   "meaning": "Chroma position against luma: positive is chroma late (to the right).",
+   "band": "Chroma to luma delay: good within 40 ns, warn within 75 ns (unverified; needs a primary source)"
+  },
+  {
+   "id": "ring",
+   "group": "Transient",
+   "column": "2T ringing",
+   "meaning": "Ringing beside the chart's 2T grid lines, pooled (the pulse on gray when too few of them are in the picture).",
+   "band": "2T line ringing: good under 2 %, warn under 5 % (Tektronix graticule marks)"
+  },
+  {
+   "id": "v300",
+   "group": "Vertical",
+   "column": "300 TVL",
+   "meaning": "Amplitude of the 300 TVL vertical burst.",
+   "band": "Vertical response at 300 TVL: good at or above 90 %, warn at or above 70 % (proposal)"
+  }
+ ],
+ "captures": [
+  {
+   "id": "snell-iq/svideo",
+   "device": "Snell-IQ",
+   "input": "S-Video",
+   "settings_in_file_name": "no settings named",
+   "rank": 5.5333,
+   "capture": "svideo_snell-iq_sdi",
+   "notes": "S-Video input: luma and color arrived apart",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good",
+     "tvl": ">426 TVL"
+    },
+    "luma_4p2": {
+     "text": "−0.1 dB",
+     "value": -0.1,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+1.6%",
+     "value": 1.6,
+     "band": "good"
+    },
+    "black": {
+     "text": "−0.1 IRE",
+     "value": -0.1,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.2%",
+     "value": 0.2,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "0.2%",
+     "value": 0.2,
+     "band": "good"
+    },
+    "diag_luma": {
+     "text": "−0.1 dB",
+     "value": -0.1,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "+1.3%",
+     "value": 1.3,
+     "band": "good"
+    },
+    "hue": {
+     "text": "+0.2°",
+     "value": 0.2,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "0.8%",
+     "value": 0.8,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": ">1.5 MHz",
+     "value": 1.491,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+5 ns",
+     "value": 5.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.0%",
+     "value": 0.0,
+     "band": "good"
+    },
+    "v300": {
+     "text": "100%",
+     "value": 100.0,
+     "band": "good"
+    }
+   },
+   "position": "in place, whole",
+   "detail": {
+    "frame": 60,
+    "curve": [
+     [
+      1.616,
+      -0.09
+     ],
+     [
+      1.707,
+      -0.1
+     ],
+     [
+      1.799,
+      -0.11
+     ],
+     [
+      1.89,
+      -0.12
+     ],
+     [
+      1.982,
+      -0.1
+     ],
+     [
+      2.073,
+      -0.11
+     ],
+     [
+      2.165,
+      -0.11
+     ],
+     [
+      2.256,
+      -0.13
+     ],
+     [
+      2.348,
+      -0.13
+     ],
+     [
+      2.439,
+      -0.15
+     ],
+     [
+      2.531,
+      -0.12
+     ],
+     [
+      2.622,
+      -0.12
+     ],
+     [
+      2.714,
+      -0.15
+     ],
+     [
+      2.805,
+      -0.13
+     ],
+     [
+      2.897,
+      -0.12
+     ],
+     [
+      2.988,
+      -0.12
+     ],
+     [
+      3.08,
+      -0.12
+     ],
+     [
+      3.171,
+      -0.14
+     ],
+     [
+      3.263,
+      -0.12
+     ],
+     [
+      3.354,
+      -0.09
+     ],
+     [
+      3.446,
+      -0.09
+     ],
+     [
+      3.537,
+      -0.13
+     ],
+     [
+      3.629,
+      -0.14
+     ],
+     [
+      3.72,
+      -0.13
+     ],
+     [
+      3.812,
+      -0.09
+     ],
+     [
+      3.903,
+      -0.06
+     ],
+     [
+      3.995,
+      -0.05
+     ],
+     [
+      4.086,
+      -0.09
+     ],
+     [
+      4.178,
+      -0.12
+     ],
+     [
+      4.269,
+      -0.16
+     ],
+     [
+      4.361,
+      -0.16
+     ],
+     [
+      4.453,
+      -0.13
+     ],
+     [
+      4.544,
+      -0.05
+     ],
+     [
+      4.636,
+      0.02
+     ],
+     [
+      4.727,
+      0.03
+     ],
+     [
+      4.819,
+      -0.0
+     ],
+     [
+      4.91,
+      -0.2
+     ],
+     [
+      5.002,
+      -0.25
+     ],
+     [
+      5.093,
+      -0.34
+     ],
+     [
+      5.185,
+      -0.41
+     ],
+     [
+      5.276,
+      -0.48
+     ],
+     [
+      5.368,
+      -0.43
+     ]
+    ],
+    "response_at": {
+     "3": -0.12,
+     "3.58": -0.13,
+     "4.2": -0.13,
+     "5": -0.25
+    },
+    "decoder_guess": "no composite decoding seen",
+    "raster": {
+     "shift_y_lines": 0,
+     "shift_x_px": 0.0,
+     "field_parity_swapped": false,
+     "lines_lost": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_off_raster": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_blanked": {
+      "top": 0,
+      "bottom": 0
+     },
+     "px_lost": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "yc": {
+     "cc_diagonal_pct": 0.2,
+     "cc_vertical_pct": 0.2,
+     "cc_radial_pct": 0.2,
+     "cc_moving_pct": 0.2,
+     "diagonal_300_db": -0.1,
+     "diagonal_400_db": -0.1,
+     "notch_depth_db": 0.0,
+     "notch_mhz": 3.63,
+     "dot_crawl_pct": 0.25,
+     "hanging_dots_pct": 0.26
+    }
+   },
+   "place": 1
+  },
+  {
+   "id": "snell-machhd/svideo",
+   "device": "Snell-MachHD",
+   "input": "S-Video",
+   "settings_in_file_name": "pedOn, combOn, accOn, ctiOff, nrOff",
+   "rank": 9.0667,
+   "capture": "svideo_snell-machhd_pedon_combon_accon_ctioff_nroff_sdi",
+   "notes": "S-Video input: luma and color arrived apart",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good",
+     "tvl": ">426 TVL"
+    },
+    "luma_4p2": {
+     "text": "−0.5 dB",
+     "value": -0.5,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+1.9%",
+     "value": 1.9,
+     "band": "good"
+    },
+    "black": {
+     "text": "−0.2 IRE",
+     "value": -0.2,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.2%",
+     "value": 0.2,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "0.1%",
+     "value": 0.1,
+     "band": "good"
+    },
+    "diag_luma": {
+     "text": "−0.4 dB",
+     "value": -0.4,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "+2.0%",
+     "value": 2.0,
+     "band": "good"
+    },
+    "hue": {
+     "text": "0.0°",
+     "value": 0.0,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "0.9%",
+     "value": 0.9,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.45 MHz",
+     "value": 1.45,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+1 ns",
+     "value": 1.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.1%",
+     "value": 0.1,
+     "band": "good"
+    },
+    "v300": {
+     "text": "99%",
+     "value": 99.0,
+     "band": "good"
+    }
+   },
+   "position": "in place, whole",
+   "detail": {
+    "frame": 60,
+    "curve": [
+     [
+      1.616,
+      -0.19
+     ],
+     [
+      1.707,
+      -0.2
+     ],
+     [
+      1.799,
+      -0.21
+     ],
+     [
+      1.89,
+      -0.23
+     ],
+     [
+      1.982,
+      -0.23
+     ],
+     [
+      2.073,
+      -0.25
+     ],
+     [
+      2.165,
+      -0.26
+     ],
+     [
+      2.256,
+      -0.29
+     ],
+     [
+      2.348,
+      -0.31
+     ],
+     [
+      2.439,
+      -0.34
+     ],
+     [
+      2.531,
+      -0.33
+     ],
+     [
+      2.622,
+      -0.34
+     ],
+     [
+      2.714,
+      -0.38
+     ],
+     [
+      2.805,
+      -0.38
+     ],
+     [
+      2.897,
+      -0.38
+     ],
+     [
+      2.988,
+      -0.4
+     ],
+     [
+      3.08,
+      -0.42
+     ],
+     [
+      3.171,
+      -0.42
+     ],
+     [
+      3.263,
+      -0.42
+     ],
+     [
+      3.354,
+      -0.38
+     ],
+     [
+      3.446,
+      -0.39
+     ],
+     [
+      3.537,
+      -0.43
+     ],
+     [
+      3.629,
+      -0.45
+     ],
+     [
+      3.72,
+      -0.44
+     ],
+     [
+      3.812,
+      -0.39
+     ],
+     [
+      3.903,
+      -0.35
+     ],
+     [
+      3.995,
+      -0.35
+     ],
+     [
+      4.086,
+      -0.42
+     ],
+     [
+      4.178,
+      -0.47
+     ],
+     [
+      4.269,
+      -0.53
+     ],
+     [
+      4.361,
+      -0.55
+     ],
+     [
+      4.452,
+      -0.56
+     ],
+     [
+      4.544,
+      -0.55
+     ],
+     [
+      4.635,
+      -0.59
+     ],
+     [
+      4.727,
+      -0.68
+     ],
+     [
+      4.818,
+      -0.85
+     ],
+     [
+      4.91,
+      -1.2
+     ],
+     [
+      5.001,
+      -1.42
+     ],
+     [
+      5.093,
+      -1.71
+     ],
+     [
+      5.184,
+      -2.07
+     ],
+     [
+      5.276,
+      -2.42
+     ],
+     [
+      5.367,
+      -2.77
+     ]
+    ],
+    "response_at": {
+     "3": -0.4,
+     "3.58": -0.44,
+     "4.2": -0.49,
+     "5": -1.42
+    },
+    "decoder_guess": "no composite decoding seen",
+    "raster": {
+     "shift_y_lines": 0,
+     "shift_x_px": -0.06,
+     "field_parity_swapped": false,
+     "lines_lost": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_off_raster": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_blanked": {
+      "top": 0,
+      "bottom": 0
+     },
+     "px_lost": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "yc": {
+     "cc_diagonal_pct": 0.2,
+     "cc_vertical_pct": 0.1,
+     "cc_radial_pct": 0.1,
+     "cc_moving_pct": 0.1,
+     "diagonal_300_db": -0.3,
+     "diagonal_400_db": -0.4,
+     "notch_depth_db": 0.0,
+     "notch_mhz": 3.26,
+     "dot_crawl_pct": 0.19,
+     "hanging_dots_pct": 0.23
+    }
+   },
+   "place": 2
+  },
+  {
+   "id": "leitch-x75-a3d-2/composite",
+   "device": "Leitch-X75-A3d (2)",
+   "input": "composite",
+   "settings_in_file_name": "frameCombOn, fieldCombOn, lineCombOn, tbcOff",
+   "rank": 9.4,
+   "capture": "composite_leitch-x75-a3d_framecombon_fieldcombon_linecombon_tbcoff_sdi",
+   "notes": "decoder guess: 3D (frame) comb",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good",
+     "tvl": ">426 TVL"
+    },
+    "luma_4p2": {
+     "text": "0.0 dB",
+     "value": 0.0,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+1.7%",
+     "value": 1.7,
+     "band": "good"
+    },
+    "black": {
+     "text": "−0.2 IRE",
+     "value": -0.2,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.2%",
+     "value": 0.2,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "38%",
+     "value": 38.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "0.0 dB",
+     "value": 0.0,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "+2.0%",
+     "value": 2.0,
+     "band": "good"
+    },
+    "hue": {
+     "text": "−0.3°",
+     "value": -0.3,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "0.8%",
+     "value": 0.8,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.41 MHz",
+     "value": 1.41,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+5 ns",
+     "value": 5.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.3%",
+     "value": 0.3,
+     "band": "good"
+    },
+    "v300": {
+     "text": "100%",
+     "value": 100.0,
+     "band": "good"
+    }
+   },
+   "position": "in place, whole",
+   "detail": {
+    "frame": 60,
+    "curve": [
+     [
+      1.616,
+      -0.04
+     ],
+     [
+      1.707,
+      -0.05
+     ],
+     [
+      1.799,
+      -0.06
+     ],
+     [
+      1.89,
+      -0.06
+     ],
+     [
+      1.982,
+      -0.05
+     ],
+     [
+      2.073,
+      -0.06
+     ],
+     [
+      2.165,
+      -0.07
+     ],
+     [
+      2.256,
+      -0.07
+     ],
+     [
+      2.348,
+      -0.08
+     ],
+     [
+      2.439,
+      -0.08
+     ],
+     [
+      2.531,
+      -0.05
+     ],
+     [
+      2.622,
+      -0.05
+     ],
+     [
+      2.714,
+      -0.06
+     ],
+     [
+      2.805,
+      -0.04
+     ],
+     [
+      2.897,
+      -0.05
+     ],
+     [
+      2.988,
+      -0.07
+     ],
+     [
+      3.08,
+      -0.05
+     ],
+     [
+      3.171,
+      -0.04
+     ],
+     [
+      3.263,
+      -0.06
+     ],
+     [
+      3.354,
+      -0.05
+     ],
+     [
+      3.446,
+      -0.04
+     ],
+     [
+      3.537,
+      -0.05
+     ],
+     [
+      3.629,
+      -0.03
+     ],
+     [
+      3.72,
+      -0.02
+     ],
+     [
+      3.812,
+      -0.02
+     ],
+     [
+      3.903,
+      -0.03
+     ],
+     [
+      3.995,
+      -0.05
+     ],
+     [
+      4.086,
+      -0.03
+     ],
+     [
+      4.178,
+      0.02
+     ],
+     [
+      4.269,
+      0.04
+     ],
+     [
+      4.361,
+      0.05
+     ],
+     [
+      4.452,
+      0.02
+     ],
+     [
+      4.544,
+      0.01
+     ],
+     [
+      4.635,
+      -0.01
+     ],
+     [
+      4.727,
+      -0.01
+     ],
+     [
+      4.818,
+      0.0
+     ],
+     [
+      4.91,
+      0.03
+     ],
+     [
+      5.001,
+      0.09
+     ],
+     [
+      5.093,
+      0.17
+     ],
+     [
+      5.184,
+      0.23
+     ],
+     [
+      5.276,
+      0.21
+     ],
+     [
+      5.367,
+      0.2
+     ]
+    ],
+    "response_at": {
+     "3": -0.07,
+     "3.58": -0.04,
+     "4.2": 0.03,
+     "5": 0.09
+    },
+    "decoder_guess": "3D (frame) comb",
+    "raster": {
+     "shift_y_lines": 0,
+     "shift_x_px": 0.47,
+     "field_parity_swapped": false,
+     "lines_lost": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_off_raster": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_blanked": {
+      "top": 0,
+      "bottom": 0
+     },
+     "px_lost": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "yc": {
+     "cc_diagonal_pct": 0.2,
+     "cc_vertical_pct": 0.2,
+     "cc_radial_pct": 0.1,
+     "cc_moving_pct": 37.9,
+     "diagonal_300_db": -0.0,
+     "diagonal_400_db": -0.0,
+     "notch_depth_db": 0.1,
+     "notch_mhz": 3.99,
+     "dot_crawl_pct": 0.19,
+     "hanging_dots_pct": 0.2
+    }
+   },
+   "place": 3
+  },
+  {
+   "id": "snell-machhd/composite",
+   "device": "Snell-MachHD",
+   "input": "composite",
+   "settings_in_file_name": "pedOn, combOn, accOn, ctiOff, nrOff",
+   "rank": 9.4,
+   "capture": "composite_snell-machhd_pedon_combon_accon_ctioff_nroff_sdi",
+   "notes": "decoder guess: 3D (frame) comb",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good",
+     "tvl": ">426 TVL"
+    },
+    "luma_4p2": {
+     "text": "−0.5 dB",
+     "value": -0.5,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+1.1%",
+     "value": 1.1,
+     "band": "good"
+    },
+    "black": {
+     "text": "−0.1 IRE",
+     "value": -0.1,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.3%",
+     "value": 0.3,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "27%",
+     "value": 27.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−0.4 dB",
+     "value": -0.4,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "+1.8%",
+     "value": 1.8,
+     "band": "good"
+    },
+    "hue": {
+     "text": "−0.1°",
+     "value": -0.1,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "0.8%",
+     "value": 0.8,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.45 MHz",
+     "value": 1.45,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+3 ns",
+     "value": 3.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.1%",
+     "value": 0.1,
+     "band": "good"
+    },
+    "v300": {
+     "text": "99%",
+     "value": 99.0,
+     "band": "good"
+    }
+   },
+   "position": "in place, whole",
+   "detail": {
+    "frame": 60,
+    "curve": [
+     [
+      1.616,
+      -0.18
+     ],
+     [
+      1.707,
+      -0.2
+     ],
+     [
+      1.799,
+      -0.21
+     ],
+     [
+      1.89,
+      -0.24
+     ],
+     [
+      1.982,
+      -0.23
+     ],
+     [
+      2.073,
+      -0.25
+     ],
+     [
+      2.165,
+      -0.26
+     ],
+     [
+      2.256,
+      -0.28
+     ],
+     [
+      2.348,
+      -0.29
+     ],
+     [
+      2.439,
+      -0.32
+     ],
+     [
+      2.531,
+      -0.31
+     ],
+     [
+      2.622,
+      -0.31
+     ],
+     [
+      2.714,
+      -0.37
+     ],
+     [
+      2.805,
+      -0.36
+     ],
+     [
+      2.897,
+      -0.36
+     ],
+     [
+      2.988,
+      -0.37
+     ],
+     [
+      3.08,
+      -0.39
+     ],
+     [
+      3.171,
+      -0.4
+     ],
+     [
+      3.263,
+      -0.4
+     ],
+     [
+      3.354,
+      -0.36
+     ],
+     [
+      3.446,
+      -0.38
+     ],
+     [
+      3.537,
+      -0.41
+     ],
+     [
+      3.629,
+      -0.44
+     ],
+     [
+      3.72,
+      -0.43
+     ],
+     [
+      3.812,
+      -0.37
+     ],
+     [
+      3.903,
+      -0.34
+     ],
+     [
+      3.995,
+      -0.34
+     ],
+     [
+      4.086,
+      -0.41
+     ],
+     [
+      4.178,
+      -0.46
+     ],
+     [
+      4.269,
+      -0.52
+     ],
+     [
+      4.361,
+      -0.54
+     ],
+     [
+      4.452,
+      -0.56
+     ],
+     [
+      4.544,
+      -0.54
+     ],
+     [
+      4.635,
+      -0.58
+     ],
+     [
+      4.727,
+      -0.66
+     ],
+     [
+      4.818,
+      -0.85
+     ],
+     [
+      4.91,
+      -1.19
+     ],
+     [
+      5.001,
+      -1.4
+     ],
+     [
+      5.093,
+      -1.72
+     ],
+     [
+      5.184,
+      -2.05
+     ],
+     [
+      5.276,
+      -2.43
+     ],
+     [
+      5.367,
+      -2.75
+     ]
+    ],
+    "response_at": {
+     "3": -0.37,
+     "3.58": -0.42,
+     "4.2": -0.48,
+     "5": -1.4
+    },
+    "decoder_guess": "3D (frame) comb",
+    "raster": {
+     "shift_y_lines": 0,
+     "shift_x_px": -0.06,
+     "field_parity_swapped": false,
+     "lines_lost": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_off_raster": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_blanked": {
+      "top": 0,
+      "bottom": 0
+     },
+     "px_lost": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "yc": {
+     "cc_diagonal_pct": 0.3,
+     "cc_vertical_pct": 0.3,
+     "cc_radial_pct": 0.1,
+     "cc_moving_pct": 27.3,
+     "diagonal_300_db": -0.3,
+     "diagonal_400_db": -0.4,
+     "notch_depth_db": 0.0,
+     "notch_mhz": 3.26,
+     "dot_crawl_pct": 0.38,
+     "hanging_dots_pct": 0.63
+    }
+   },
+   "place": 3
+  },
+  {
+   "id": "leitch-x50-1/svideo",
+   "device": "Leitch-X50 (1)",
+   "input": "S-Video",
+   "settings_in_file_name": "combOn, tbcOff",
+   "rank": 9.4,
+   "capture": "svideo_leitch-x50_combon_tbcoff_sdi",
+   "notes": "picture 1.0 px right · S-Video input: luma and color arrived apart",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good",
+     "tvl": ">426 TVL"
+    },
+    "luma_4p2": {
+     "text": "+0.4 dB",
+     "value": 0.4,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+0.5%",
+     "value": 0.5,
+     "band": "good"
+    },
+    "black": {
+     "text": "−0.3 IRE",
+     "value": -0.3,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.1%",
+     "value": 0.1,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "0.2%",
+     "value": 0.2,
+     "band": "good"
+    },
+    "diag_luma": {
+     "text": "+0.2 dB",
+     "value": 0.2,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "+1.8%",
+     "value": 1.8,
+     "band": "good"
+    },
+    "hue": {
+     "text": "+0.3°",
+     "value": 0.3,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.2%",
+     "value": 1.2,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.36 MHz",
+     "value": 1.36,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+10 ns",
+     "value": 10.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.8%",
+     "value": 0.8,
+     "band": "good"
+    },
+    "v300": {
+     "text": "100%",
+     "value": 100.0,
+     "band": "good"
+    }
+   },
+   "position": "picture 1.0 px right",
+   "detail": {
+    "frame": 60,
+    "curve": [
+     [
+      1.616,
+      0.13
+     ],
+     [
+      1.707,
+      0.12
+     ],
+     [
+      1.799,
+      0.12
+     ],
+     [
+      1.89,
+      0.11
+     ],
+     [
+      1.982,
+      0.13
+     ],
+     [
+      2.073,
+      0.12
+     ],
+     [
+      2.165,
+      0.13
+     ],
+     [
+      2.256,
+      0.12
+     ],
+     [
+      2.348,
+      0.14
+     ],
+     [
+      2.439,
+      0.13
+     ],
+     [
+      2.531,
+      0.16
+     ],
+     [
+      2.622,
+      0.19
+     ],
+     [
+      2.714,
+      0.17
+     ],
+     [
+      2.805,
+      0.19
+     ],
+     [
+      2.897,
+      0.24
+     ],
+     [
+      2.988,
+      0.23
+     ],
+     [
+      3.08,
+      0.24
+     ],
+     [
+      3.172,
+      0.26
+     ],
+     [
+      3.263,
+      0.29
+     ],
+     [
+      3.355,
+      0.33
+     ],
+     [
+      3.446,
+      0.35
+     ],
+     [
+      3.538,
+      0.32
+     ],
+     [
+      3.629,
+      0.33
+     ],
+     [
+      3.721,
+      0.36
+     ],
+     [
+      3.812,
+      0.43
+     ],
+     [
+      3.904,
+      0.45
+     ],
+     [
+      3.995,
+      0.45
+     ],
+     [
+      4.087,
+      0.42
+     ],
+     [
+      4.178,
+      0.39
+     ],
+     [
+      4.27,
+      0.35
+     ],
+     [
+      4.361,
+      0.36
+     ],
+     [
+      4.453,
+      0.34
+     ],
+     [
+      4.544,
+      0.34
+     ],
+     [
+      4.636,
+      0.28
+     ],
+     [
+      4.727,
+      0.19
+     ],
+     [
+      4.819,
+      0.06
+     ],
+     [
+      4.91,
+      -0.25
+     ],
+     [
+      5.002,
+      -0.44
+     ],
+     [
+      5.093,
+      -0.74
+     ],
+     [
+      5.185,
+      -1.1
+     ],
+     [
+      5.276,
+      -1.52
+     ],
+     [
+      5.368,
+      -1.89
+     ]
+    ],
+    "response_at": {
+     "3": 0.23,
+     "3.58": 0.33,
+     "4.2": 0.38,
+     "5": -0.44
+    },
+    "decoder_guess": "no composite decoding seen",
+    "raster": {
+     "shift_y_lines": 0,
+     "shift_x_px": 1.01,
+     "field_parity_swapped": false,
+     "lines_lost": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_off_raster": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_blanked": {
+      "top": 0,
+      "bottom": 0
+     },
+     "px_lost": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "yc": {
+     "cc_diagonal_pct": 0.1,
+     "cc_vertical_pct": 0.1,
+     "cc_radial_pct": 0.1,
+     "cc_moving_pct": 0.2,
+     "diagonal_300_db": 0.2,
+     "diagonal_400_db": 0.3,
+     "notch_depth_db": 0.0,
+     "notch_mhz": 3.26,
+     "dot_crawl_pct": 0.18,
+     "hanging_dots_pct": 0.23
+    }
+   },
+   "place": 3
+  },
+  {
+   "id": "leitch-x75-a3d-3/svideo",
+   "device": "Leitch-X75-A3d (3)",
+   "input": "S-Video",
+   "settings_in_file_name": "tbcOff",
+   "rank": 9.6667,
+   "capture": "svideo_leitch-x75-a3d_tbcoff_sdi",
+   "notes": "picture 1.3 px right · white is not clipped on the chart, but source levels above 104.4% would be: 95.8% of the recordable range (unity gain passes 109.0%) · S-Video input: luma and color arrived apart",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good",
+     "tvl": ">426 TVL"
+    },
+    "luma_4p2": {
+     "text": "0.0 dB",
+     "value": 0.0,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+4.4%",
+     "value": 4.4,
+     "band": "warn"
+    },
+    "black": {
+     "text": "0.0 IRE",
+     "value": 0.0,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.4%",
+     "value": 0.4,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "0.3%",
+     "value": 0.3,
+     "band": "good"
+    },
+    "diag_luma": {
+     "text": "0.0 dB",
+     "value": 0.0,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "+8.3%",
+     "value": 8.3,
+     "band": "warn"
+    },
+    "hue": {
+     "text": "−0.5°",
+     "value": -0.5,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.0%",
+     "value": 1.0,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": ">1.5 MHz",
+     "value": 1.491,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "0 ns",
+     "value": 0.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.3%",
+     "value": 0.3,
+     "band": "good"
+    },
+    "v300": {
+     "text": "100%",
+     "value": 100.0,
+     "band": "good"
+    }
+   },
+   "position": "picture 1.3 px right",
+   "detail": {
+    "frame": 60,
+    "curve": [
+     [
+      1.616,
+      -0.03
+     ],
+     [
+      1.707,
+      -0.04
+     ],
+     [
+      1.799,
+      -0.05
+     ],
+     [
+      1.89,
+      -0.06
+     ],
+     [
+      1.982,
+      -0.05
+     ],
+     [
+      2.073,
+      -0.06
+     ],
+     [
+      2.165,
+      -0.07
+     ],
+     [
+      2.256,
+      -0.07
+     ],
+     [
+      2.348,
+      -0.09
+     ],
+     [
+      2.439,
+      -0.09
+     ],
+     [
+      2.531,
+      -0.07
+     ],
+     [
+      2.622,
+      -0.07
+     ],
+     [
+      2.714,
+      -0.07
+     ],
+     [
+      2.805,
+      -0.06
+     ],
+     [
+      2.897,
+      -0.07
+     ],
+     [
+      2.988,
+      -0.08
+     ],
+     [
+      3.08,
+      -0.06
+     ],
+     [
+      3.171,
+      -0.06
+     ],
+     [
+      3.263,
+      -0.07
+     ],
+     [
+      3.354,
+      -0.06
+     ],
+     [
+      3.446,
+      -0.06
+     ],
+     [
+      3.537,
+      -0.06
+     ],
+     [
+      3.629,
+      -0.04
+     ],
+     [
+      3.72,
+      -0.03
+     ],
+     [
+      3.812,
+      -0.03
+     ],
+     [
+      3.903,
+      -0.03
+     ],
+     [
+      3.995,
+      -0.04
+     ],
+     [
+      4.086,
+      -0.03
+     ],
+     [
+      4.178,
+      0.02
+     ],
+     [
+      4.269,
+      0.02
+     ],
+     [
+      4.361,
+      0.03
+     ],
+     [
+      4.452,
+      0.02
+     ],
+     [
+      4.544,
+      0.02
+     ],
+     [
+      4.635,
+      -0.0
+     ],
+     [
+      4.726,
+      -0.0
+     ],
+     [
+      4.818,
+      0.0
+     ],
+     [
+      4.909,
+      0.02
+     ],
+     [
+      5.001,
+      0.09
+     ],
+     [
+      5.092,
+      0.16
+     ],
+     [
+      5.184,
+      0.2
+     ],
+     [
+      5.275,
+      0.19
+     ],
+     [
+      5.367,
+      0.21
+     ]
+    ],
+    "response_at": {
+     "3": -0.08,
+     "3.58": -0.05,
+     "4.2": 0.02,
+     "5": 0.09
+    },
+    "decoder_guess": "no composite decoding seen",
+    "raster": {
+     "shift_y_lines": 0,
+     "shift_x_px": 1.28,
+     "field_parity_swapped": false,
+     "lines_lost": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_off_raster": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_blanked": {
+      "top": 0,
+      "bottom": 0
+     },
+     "px_lost": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "yc": {
+     "cc_diagonal_pct": 0.3,
+     "cc_vertical_pct": 0.4,
+     "cc_radial_pct": 0.3,
+     "cc_moving_pct": 0.3,
+     "diagonal_300_db": -0.0,
+     "diagonal_400_db": -0.0,
+     "notch_depth_db": 0.0,
+     "notch_mhz": 3.99,
+     "dot_crawl_pct": 0.14,
+     "hanging_dots_pct": 0.17
+    }
+   },
+   "place": 6
+  },
+  {
+   "id": "blackmagicdecklinkstudio4k/svideo",
+   "device": "BlackMagicDecklinkStudio4k",
+   "input": "S-Video",
+   "settings_in_file_name": "pedestalOn",
+   "rank": 9.8667,
+   "capture": "svideo_blackmagicdecklinkstudio4k_pedestalon_svideo",
+   "notes": "top 2 chart lines missing (2 off-raster) · picture 2 lines high · picture 1.1 px left · white is compressed near code 940: detail above 98.9% is reduced · S-Video input: luma and color arrived apart",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good",
+     "tvl": ">426 TVL"
+    },
+    "luma_4p2": {
+     "text": "−0.3 dB",
+     "value": -0.3,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+1.1%",
+     "value": 1.1,
+     "band": "good"
+    },
+    "black": {
+     "text": "0.0 IRE",
+     "value": 0.0,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "white compressed",
+     "value": 1.0,
+     "band": "warn"
+    },
+    "cc_still": {
+     "text": "0.4%",
+     "value": 0.4,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "0.3%",
+     "value": 0.3,
+     "band": "good"
+    },
+    "diag_luma": {
+     "text": "−0.3 dB",
+     "value": -0.3,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "+1.9%",
+     "value": 1.9,
+     "band": "good"
+    },
+    "hue": {
+     "text": "0.0°",
+     "value": 0.0,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.0%",
+     "value": 1.0,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": ">1.5 MHz",
+     "value": 1.491,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+2 ns",
+     "value": 2.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.1%",
+     "value": 0.1,
+     "band": "good"
+    },
+    "v300": {
+     "text": "99%",
+     "value": 99.0,
+     "band": "good"
+    }
+   },
+   "position": "top 2 chart lines missing (2 off-raster); picture 2 lines high; picture 1.1 px left",
+   "detail": {
+    "frame": 60,
+    "curve": [
+     [
+      1.616,
+      -0.15
+     ],
+     [
+      1.707,
+      -0.18
+     ],
+     [
+      1.799,
+      -0.18
+     ],
+     [
+      1.89,
+      -0.22
+     ],
+     [
+      1.982,
+      -0.19
+     ],
+     [
+      2.073,
+      -0.21
+     ],
+     [
+      2.165,
+      -0.22
+     ],
+     [
+      2.256,
+      -0.25
+     ],
+     [
+      2.348,
+      -0.25
+     ],
+     [
+      2.439,
+      -0.27
+     ],
+     [
+      2.531,
+      -0.27
+     ],
+     [
+      2.622,
+      -0.27
+     ],
+     [
+      2.714,
+      -0.31
+     ],
+     [
+      2.805,
+      -0.31
+     ],
+     [
+      2.897,
+      -0.28
+     ],
+     [
+      2.988,
+      -0.3
+     ],
+     [
+      3.08,
+      -0.31
+     ],
+     [
+      3.171,
+      -0.32
+     ],
+     [
+      3.263,
+      -0.3
+     ],
+     [
+      3.354,
+      -0.25
+     ],
+     [
+      3.446,
+      -0.26
+     ],
+     [
+      3.537,
+      -0.29
+     ],
+     [
+      3.629,
+      -0.31
+     ],
+     [
+      3.72,
+      -0.28
+     ],
+     [
+      3.812,
+      -0.22
+     ],
+     [
+      3.903,
+      -0.18
+     ],
+     [
+      3.995,
+      -0.18
+     ],
+     [
+      4.086,
+      -0.23
+     ],
+     [
+      4.178,
+      -0.29
+     ],
+     [
+      4.269,
+      -0.33
+     ],
+     [
+      4.361,
+      -0.35
+     ],
+     [
+      4.452,
+      -0.36
+     ],
+     [
+      4.544,
+      -0.32
+     ],
+     [
+      4.635,
+      -0.33
+     ],
+     [
+      4.727,
+      -0.39
+     ],
+     [
+      4.818,
+      -0.58
+     ],
+     [
+      4.91,
+      -0.92
+     ],
+     [
+      5.001,
+      -1.12
+     ],
+     [
+      5.093,
+      -1.42
+     ],
+     [
+      5.184,
+      -1.76
+     ],
+     [
+      5.276,
+      -2.11
+     ],
+     [
+      5.367,
+      -2.44
+     ]
+    ],
+    "response_at": {
+     "3": -0.3,
+     "3.58": -0.3,
+     "4.2": -0.3,
+     "5": -1.12
+    },
+    "decoder_guess": "no composite decoding seen",
+    "raster": {
+     "shift_y_lines": -2,
+     "shift_x_px": -1.09,
+     "field_parity_swapped": false,
+     "lines_lost": {
+      "top": 2,
+      "bottom": 0
+     },
+     "lines_off_raster": {
+      "top": 2,
+      "bottom": 0
+     },
+     "lines_blanked": {
+      "top": 0,
+      "bottom": 0
+     },
+     "px_lost": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "yc": {
+     "cc_diagonal_pct": 0.4,
+     "cc_vertical_pct": 0.3,
+     "cc_radial_pct": 0.3,
+     "cc_moving_pct": 0.3,
+     "diagonal_300_db": -0.3,
+     "diagonal_400_db": -0.3,
+     "notch_depth_db": 0.0,
+     "notch_mhz": 3.26,
+     "dot_crawl_pct": 0.04,
+     "hanging_dots_pct": 0.07
+    }
+   },
+   "place": 7
+  },
+  {
+   "id": "snell-iq/composite",
+   "device": "Snell-IQ",
+   "input": "composite",
+   "settings_in_file_name": "no settings named",
+   "rank": 10.6667,
+   "capture": "composite_snell-iq_sdi",
+   "notes": "decoder guess: 2D (line) comb",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good",
+     "tvl": ">426 TVL"
+    },
+    "luma_4p2": {
+     "text": "−0.1 dB",
+     "value": -0.1,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+0.9%",
+     "value": 0.9,
+     "band": "good"
+    },
+    "black": {
+     "text": "−0.1 IRE",
+     "value": -0.1,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "99%",
+     "value": 99.0,
+     "band": "out"
+    },
+    "cc_moving": {
+     "text": "53%",
+     "value": 53.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−65 dB",
+     "value": -65.0,
+     "band": "out"
+    },
+    "c_gain": {
+     "text": "+0.4%",
+     "value": 0.4,
+     "band": "good"
+    },
+    "hue": {
+     "text": "+0.3°",
+     "value": 0.3,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "0.7%",
+     "value": 0.7,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": ">1.5 MHz",
+     "value": 1.491,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+7 ns",
+     "value": 7.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.0%",
+     "value": 0.0,
+     "band": "good"
+    },
+    "v300": {
+     "text": "100%",
+     "value": 100.0,
+     "band": "good"
+    }
+   },
+   "position": "in place, whole",
+   "detail": {
+    "frame": 60,
+    "curve": [
+     [
+      1.616,
+      -0.12
+     ],
+     [
+      1.707,
+      -0.12
+     ],
+     [
+      1.799,
+      -0.13
+     ],
+     [
+      1.89,
+      -0.13
+     ],
+     [
+      1.982,
+      -0.13
+     ],
+     [
+      2.073,
+      -0.12
+     ],
+     [
+      2.165,
+      -0.13
+     ],
+     [
+      2.256,
+      -0.12
+     ],
+     [
+      2.348,
+      -0.13
+     ],
+     [
+      2.439,
+      -0.14
+     ],
+     [
+      2.531,
+      -0.12
+     ],
+     [
+      2.622,
+      -0.11
+     ],
+     [
+      2.714,
+      -0.12
+     ],
+     [
+      2.805,
+      -0.11
+     ],
+     [
+      2.897,
+      -0.09
+     ],
+     [
+      2.988,
+      -0.11
+     ],
+     [
+      3.08,
+      -0.09
+     ],
+     [
+      3.171,
+      -0.11
+     ],
+     [
+      3.263,
+      -0.09
+     ],
+     [
+      3.354,
+      -0.07
+     ],
+     [
+      3.446,
+      -0.06
+     ],
+     [
+      3.537,
+      -0.08
+     ],
+     [
+      3.629,
+      -0.11
+     ],
+     [
+      3.72,
+      -0.1
+     ],
+     [
+      3.812,
+      -0.06
+     ],
+     [
+      3.904,
+      -0.03
+     ],
+     [
+      3.995,
+      -0.01
+     ],
+     [
+      4.087,
+      -0.05
+     ],
+     [
+      4.178,
+      -0.08
+     ],
+     [
+      4.27,
+      -0.11
+     ],
+     [
+      4.361,
+      -0.12
+     ],
+     [
+      4.453,
+      -0.09
+     ],
+     [
+      4.544,
+      0.01
+     ],
+     [
+      4.636,
+      0.07
+     ],
+     [
+      4.727,
+      0.08
+     ],
+     [
+      4.819,
+      0.06
+     ],
+     [
+      4.91,
+      -0.14
+     ],
+     [
+      5.002,
+      -0.18
+     ],
+     [
+      5.093,
+      -0.27
+     ],
+     [
+      5.185,
+      -0.36
+     ],
+     [
+      5.276,
+      -0.42
+     ],
+     [
+      5.368,
+      -0.39
+     ]
+    ],
+    "response_at": {
+     "3": -0.11,
+     "3.58": -0.1,
+     "4.2": -0.09,
+     "5": -0.18
+    },
+    "decoder_guess": "2D (line) comb",
+    "raster": {
+     "shift_y_lines": 0,
+     "shift_x_px": -0.02,
+     "field_parity_swapped": false,
+     "lines_lost": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_off_raster": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_blanked": {
+      "top": 0,
+      "bottom": 0
+     },
+     "px_lost": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "yc": {
+     "cc_diagonal_pct": 99.3,
+     "cc_vertical_pct": 0.2,
+     "cc_radial_pct": 29.4,
+     "cc_moving_pct": 52.7,
+     "diagonal_300_db": -21.5,
+     "diagonal_400_db": -64.8,
+     "notch_depth_db": 0.0,
+     "notch_mhz": 3.63,
+     "dot_crawl_pct": 0.13,
+     "hanging_dots_pct": 0.23
+    }
+   },
+   "place": 8
+  },
+  {
+   "id": "leitch-x50-1/composite",
+   "device": "Leitch-X50 (1)",
+   "input": "composite",
+   "settings_in_file_name": "combOn, tbcOff",
+   "rank": 11.0667,
+   "capture": "composite_leitch-x50_combon_tbcoff_sdi",
+   "notes": "picture 1.0 px right · decoder guess: 3D (frame) comb",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good",
+     "tvl": ">426 TVL"
+    },
+    "luma_4p2": {
+     "text": "+0.4 dB",
+     "value": 0.4,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+0.5%",
+     "value": 0.5,
+     "band": "good"
+    },
+    "black": {
+     "text": "−0.3 IRE",
+     "value": -0.3,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.0%",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "23%",
+     "value": 23.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "+0.2 dB",
+     "value": 0.2,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "+1.7%",
+     "value": 1.7,
+     "band": "good"
+    },
+    "hue": {
+     "text": "+0.4°",
+     "value": 0.4,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.3%",
+     "value": 1.3,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.35 MHz",
+     "value": 1.35,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+15 ns",
+     "value": 15.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.9%",
+     "value": 0.9,
+     "band": "good"
+    },
+    "v300": {
+     "text": "100%",
+     "value": 100.0,
+     "band": "good"
+    }
+   },
+   "position": "picture 1.0 px right",
+   "detail": {
+    "frame": 60,
+    "curve": [
+     [
+      1.616,
+      0.12
+     ],
+     [
+      1.707,
+      0.11
+     ],
+     [
+      1.799,
+      0.11
+     ],
+     [
+      1.89,
+      0.1
+     ],
+     [
+      1.982,
+      0.12
+     ],
+     [
+      2.073,
+      0.11
+     ],
+     [
+      2.165,
+      0.13
+     ],
+     [
+      2.256,
+      0.12
+     ],
+     [
+      2.348,
+      0.14
+     ],
+     [
+      2.439,
+      0.13
+     ],
+     [
+      2.531,
+      0.16
+     ],
+     [
+      2.622,
+      0.2
+     ],
+     [
+      2.714,
+      0.17
+     ],
+     [
+      2.805,
+      0.2
+     ],
+     [
+      2.897,
+      0.24
+     ],
+     [
+      2.989,
+      0.23
+     ],
+     [
+      3.08,
+      0.25
+     ],
+     [
+      3.172,
+      0.26
+     ],
+     [
+      3.263,
+      0.29
+     ],
+     [
+      3.355,
+      0.33
+     ],
+     [
+      3.446,
+      0.34
+     ],
+     [
+      3.538,
+      0.32
+     ],
+     [
+      3.629,
+      0.33
+     ],
+     [
+      3.721,
+      0.34
+     ],
+     [
+      3.812,
+      0.41
+     ],
+     [
+      3.904,
+      0.43
+     ],
+     [
+      3.995,
+      0.43
+     ],
+     [
+      4.087,
+      0.42
+     ],
+     [
+      4.178,
+      0.38
+     ],
+     [
+      4.27,
+      0.34
+     ],
+     [
+      4.361,
+      0.34
+     ],
+     [
+      4.453,
+      0.32
+     ],
+     [
+      4.544,
+      0.33
+     ],
+     [
+      4.636,
+      0.26
+     ],
+     [
+      4.727,
+      0.17
+     ],
+     [
+      4.819,
+      0.04
+     ],
+     [
+      4.91,
+      -0.26
+     ],
+     [
+      5.002,
+      -0.46
+     ],
+     [
+      5.093,
+      -0.78
+     ],
+     [
+      5.185,
+      -1.13
+     ],
+     [
+      5.276,
+      -1.54
+     ],
+     [
+      5.368,
+      -1.94
+     ]
+    ],
+    "response_at": {
+     "3": 0.23,
+     "3.58": 0.32,
+     "4.2": 0.37,
+     "5": -0.46
+    },
+    "decoder_guess": "3D (frame) comb",
+    "raster": {
+     "shift_y_lines": 0,
+     "shift_x_px": 1.01,
+     "field_parity_swapped": false,
+     "lines_lost": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_off_raster": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_blanked": {
+      "top": 0,
+      "bottom": 0
+     },
+     "px_lost": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "yc": {
+     "cc_diagonal_pct": 0.0,
+     "cc_vertical_pct": 0.0,
+     "cc_radial_pct": 0.0,
+     "cc_moving_pct": 23.4,
+     "diagonal_300_db": 0.2,
+     "diagonal_400_db": 0.3,
+     "notch_depth_db": 0.0,
+     "notch_mhz": 3.26,
+     "dot_crawl_pct": 0.13,
+     "hanging_dots_pct": 0.26
+    }
+   },
+   "place": 9
+  },
+  {
+   "id": "leitch-x50-2/svideo",
+   "device": "Leitch-X50 (2)",
+   "input": "S-Video",
+   "settings_in_file_name": "combOn, tbcOn",
+   "rank": 11.0667,
+   "capture": "svideo_leitch-x50_combon_tbcon_sdi",
+   "notes": "picture 11.0 px right · S-Video input: luma and color arrived apart",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good",
+     "tvl": ">426 TVL"
+    },
+    "luma_4p2": {
+     "text": "+0.4 dB",
+     "value": 0.4,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+0.5%",
+     "value": 0.5,
+     "band": "good"
+    },
+    "black": {
+     "text": "−0.4 IRE",
+     "value": -0.4,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.3%",
+     "value": 0.3,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "0.4%",
+     "value": 0.4,
+     "band": "good"
+    },
+    "diag_luma": {
+     "text": "+0.2 dB",
+     "value": 0.2,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "+1.8%",
+     "value": 1.8,
+     "band": "good"
+    },
+    "hue": {
+     "text": "+0.4°",
+     "value": 0.4,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.3%",
+     "value": 1.3,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.36 MHz",
+     "value": 1.36,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+10 ns",
+     "value": 10.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.8%",
+     "value": 0.8,
+     "band": "good"
+    },
+    "v300": {
+     "text": "100%",
+     "value": 100.0,
+     "band": "good"
+    }
+   },
+   "position": "picture 11.0 px right",
+   "detail": {
+    "frame": 60,
+    "curve": [
+     [
+      1.616,
+      0.12
+     ],
+     [
+      1.707,
+      0.11
+     ],
+     [
+      1.799,
+      0.11
+     ],
+     [
+      1.89,
+      0.11
+     ],
+     [
+      1.982,
+      0.12
+     ],
+     [
+      2.073,
+      0.12
+     ],
+     [
+      2.165,
+      0.13
+     ],
+     [
+      2.256,
+      0.12
+     ],
+     [
+      2.348,
+      0.13
+     ],
+     [
+      2.439,
+      0.13
+     ],
+     [
+      2.531,
+      0.15
+     ],
+     [
+      2.622,
+      0.19
+     ],
+     [
+      2.714,
+      0.16
+     ],
+     [
+      2.805,
+      0.18
+     ],
+     [
+      2.897,
+      0.23
+     ],
+     [
+      2.988,
+      0.22
+     ],
+     [
+      3.08,
+      0.23
+     ],
+     [
+      3.171,
+      0.25
+     ],
+     [
+      3.263,
+      0.28
+     ],
+     [
+      3.354,
+      0.32
+     ],
+     [
+      3.446,
+      0.34
+     ],
+     [
+      3.537,
+      0.31
+     ],
+     [
+      3.629,
+      0.33
+     ],
+     [
+      3.72,
+      0.35
+     ],
+     [
+      3.812,
+      0.41
+     ],
+     [
+      3.903,
+      0.43
+     ],
+     [
+      3.995,
+      0.45
+     ],
+     [
+      4.086,
+      0.42
+     ],
+     [
+      4.178,
+      0.39
+     ],
+     [
+      4.269,
+      0.35
+     ],
+     [
+      4.361,
+      0.35
+     ],
+     [
+      4.452,
+      0.34
+     ],
+     [
+      4.544,
+      0.35
+     ],
+     [
+      4.635,
+      0.28
+     ],
+     [
+      4.727,
+      0.2
+     ],
+     [
+      4.818,
+      0.07
+     ],
+     [
+      4.91,
+      -0.25
+     ],
+     [
+      5.001,
+      -0.45
+     ],
+     [
+      5.093,
+      -0.75
+     ],
+     [
+      5.184,
+      -1.11
+     ],
+     [
+      5.276,
+      -1.52
+     ],
+     [
+      5.367,
+      -1.89
+     ]
+    ],
+    "response_at": {
+     "3": 0.22,
+     "3.58": 0.32,
+     "4.2": 0.38,
+     "5": -0.45
+    },
+    "decoder_guess": "no composite decoding seen",
+    "raster": {
+     "shift_y_lines": 0,
+     "shift_x_px": 11.01,
+     "field_parity_swapped": false,
+     "lines_lost": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_off_raster": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_blanked": {
+      "top": 0,
+      "bottom": 0
+     },
+     "px_lost": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "yc": {
+     "cc_diagonal_pct": 0.3,
+     "cc_vertical_pct": 0.3,
+     "cc_radial_pct": 0.3,
+     "cc_moving_pct": 0.4,
+     "diagonal_300_db": 0.2,
+     "diagonal_400_db": 0.3,
+     "notch_depth_db": 0.0,
+     "notch_mhz": 3.26,
+     "dot_crawl_pct": 0.15,
+     "hanging_dots_pct": 0.22
+    }
+   },
+   "place": 9
+  },
+  {
+   "id": "leitch-x50-2/composite",
+   "device": "Leitch-X50 (2)",
+   "input": "composite",
+   "settings_in_file_name": "combOn, tbcOn",
+   "rank": 11.2667,
+   "capture": "composite_leitch-x50_combon_tbcon_sdi",
+   "notes": "picture 11.0 px right · decoder guess: 3D (frame) comb",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good",
+     "tvl": ">426 TVL"
+    },
+    "luma_4p2": {
+     "text": "+0.4 dB",
+     "value": 0.4,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+0.5%",
+     "value": 0.5,
+     "band": "good"
+    },
+    "black": {
+     "text": "−0.3 IRE",
+     "value": -0.3,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.1%",
+     "value": 0.1,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "24%",
+     "value": 24.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "+0.2 dB",
+     "value": 0.2,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "+1.6%",
+     "value": 1.6,
+     "band": "good"
+    },
+    "hue": {
+     "text": "+0.4°",
+     "value": 0.4,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.4%",
+     "value": 1.4,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.35 MHz",
+     "value": 1.35,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+15 ns",
+     "value": 15.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.9%",
+     "value": 0.9,
+     "band": "good"
+    },
+    "v300": {
+     "text": "100%",
+     "value": 100.0,
+     "band": "good"
+    }
+   },
+   "position": "picture 11.0 px right",
+   "detail": {
+    "frame": 60,
+    "curve": [
+     [
+      1.616,
+      0.12
+     ],
+     [
+      1.707,
+      0.12
+     ],
+     [
+      1.799,
+      0.11
+     ],
+     [
+      1.89,
+      0.11
+     ],
+     [
+      1.982,
+      0.13
+     ],
+     [
+      2.073,
+      0.12
+     ],
+     [
+      2.165,
+      0.13
+     ],
+     [
+      2.256,
+      0.12
+     ],
+     [
+      2.348,
+      0.14
+     ],
+     [
+      2.439,
+      0.14
+     ],
+     [
+      2.531,
+      0.16
+     ],
+     [
+      2.622,
+      0.2
+     ],
+     [
+      2.714,
+      0.17
+     ],
+     [
+      2.805,
+      0.2
+     ],
+     [
+      2.897,
+      0.24
+     ],
+     [
+      2.988,
+      0.23
+     ],
+     [
+      3.08,
+      0.25
+     ],
+     [
+      3.171,
+      0.26
+     ],
+     [
+      3.263,
+      0.29
+     ],
+     [
+      3.354,
+      0.33
+     ],
+     [
+      3.446,
+      0.34
+     ],
+     [
+      3.537,
+      0.32
+     ],
+     [
+      3.629,
+      0.33
+     ],
+     [
+      3.72,
+      0.35
+     ],
+     [
+      3.812,
+      0.41
+     ],
+     [
+      3.903,
+      0.43
+     ],
+     [
+      3.995,
+      0.44
+     ],
+     [
+      4.086,
+      0.42
+     ],
+     [
+      4.178,
+      0.39
+     ],
+     [
+      4.269,
+      0.34
+     ],
+     [
+      4.361,
+      0.34
+     ],
+     [
+      4.452,
+      0.32
+     ],
+     [
+      4.544,
+      0.33
+     ],
+     [
+      4.635,
+      0.25
+     ],
+     [
+      4.727,
+      0.17
+     ],
+     [
+      4.818,
+      0.03
+     ],
+     [
+      4.91,
+      -0.26
+     ],
+     [
+      5.001,
+      -0.47
+     ],
+     [
+      5.093,
+      -0.76
+     ],
+     [
+      5.184,
+      -1.14
+     ],
+     [
+      5.276,
+      -1.54
+     ],
+     [
+      5.368,
+      -1.95
+     ]
+    ],
+    "response_at": {
+     "3": 0.23,
+     "3.58": 0.32,
+     "4.2": 0.38,
+     "5": -0.47
+    },
+    "decoder_guess": "3D (frame) comb",
+    "raster": {
+     "shift_y_lines": 0,
+     "shift_x_px": 11.02,
+     "field_parity_swapped": false,
+     "lines_lost": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_off_raster": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_blanked": {
+      "top": 0,
+      "bottom": 0
+     },
+     "px_lost": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "yc": {
+     "cc_diagonal_pct": 0.1,
+     "cc_vertical_pct": 0.1,
+     "cc_radial_pct": 0.1,
+     "cc_moving_pct": 24.0,
+     "diagonal_300_db": 0.2,
+     "diagonal_400_db": 0.3,
+     "notch_depth_db": 0.0,
+     "notch_mhz": 3.26,
+     "dot_crawl_pct": 0.11,
+     "hanging_dots_pct": 0.18
+    }
+   },
+   "place": 11
+  },
+  {
+   "id": "aja-fs1/svideo",
+   "device": "AJA-FS1",
+   "input": "S-Video",
+   "settings_in_file_name": "no settings named",
+   "rank": 11.9333,
+   "capture": "svideo_aja-fs1_sdi",
+   "notes": "picture 1.5 px left · S-Video input: luma and color arrived apart",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good",
+     "tvl": ">426 TVL"
+    },
+    "luma_4p2": {
+     "text": "−0.1 dB",
+     "value": -0.1,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "0.0%",
+     "value": 0.0,
+     "band": "good"
+    },
+    "black": {
+     "text": "0.0 IRE",
+     "value": 0.0,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.2%",
+     "value": 0.2,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "0.1%",
+     "value": 0.1,
+     "band": "good"
+    },
+    "diag_luma": {
+     "text": "−0.2 dB",
+     "value": -0.2,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "−4.2%",
+     "value": -4.2,
+     "band": "good"
+    },
+    "hue": {
+     "text": "−1.6°",
+     "value": -1.6,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.2%",
+     "value": 1.2,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "0.61 MHz",
+     "value": 0.61,
+     "band": "warn"
+    },
+    "yc_delay": {
+     "text": "+10 ns",
+     "value": 10.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.2%",
+     "value": 0.2,
+     "band": "good"
+    },
+    "v300": {
+     "text": "98%",
+     "value": 98.0,
+     "band": "good"
+    }
+   },
+   "position": "picture 1.5 px left",
+   "detail": {
+    "frame": 60,
+    "curve": [
+     [
+      1.616,
+      -0.28
+     ],
+     [
+      1.707,
+      -0.29
+     ],
+     [
+      1.799,
+      -0.29
+     ],
+     [
+      1.89,
+      -0.29
+     ],
+     [
+      1.982,
+      -0.27
+     ],
+     [
+      2.073,
+      -0.28
+     ],
+     [
+      2.165,
+      -0.27
+     ],
+     [
+      2.256,
+      -0.27
+     ],
+     [
+      2.348,
+      -0.28
+     ],
+     [
+      2.439,
+      -0.27
+     ],
+     [
+      2.531,
+      -0.25
+     ],
+     [
+      2.622,
+      -0.25
+     ],
+     [
+      2.714,
+      -0.25
+     ],
+     [
+      2.805,
+      -0.23
+     ],
+     [
+      2.897,
+      -0.23
+     ],
+     [
+      2.988,
+      -0.24
+     ],
+     [
+      3.08,
+      -0.21
+     ],
+     [
+      3.171,
+      -0.2
+     ],
+     [
+      3.262,
+      -0.21
+     ],
+     [
+      3.354,
+      -0.21
+     ],
+     [
+      3.445,
+      -0.19
+     ],
+     [
+      3.537,
+      -0.18
+     ],
+     [
+      3.628,
+      -0.16
+     ],
+     [
+      3.72,
+      -0.16
+     ],
+     [
+      3.811,
+      -0.16
+     ],
+     [
+      3.903,
+      -0.16
+     ],
+     [
+      3.994,
+      -0.17
+     ],
+     [
+      4.086,
+      -0.16
+     ],
+     [
+      4.177,
+      -0.09
+     ],
+     [
+      4.269,
+      -0.09
+     ],
+     [
+      4.36,
+      -0.09
+     ],
+     [
+      4.452,
+      -0.13
+     ],
+     [
+      4.543,
+      -0.14
+     ],
+     [
+      4.635,
+      -0.18
+     ],
+     [
+      4.726,
+      -0.17
+     ],
+     [
+      4.818,
+      -0.17
+     ],
+     [
+      4.909,
+      -0.19
+     ],
+     [
+      5.001,
+      -0.13
+     ],
+     [
+      5.092,
+      -0.14
+     ],
+     [
+      5.184,
+      -0.14
+     ],
+     [
+      5.275,
+      -0.23
+     ],
+     [
+      5.367,
+      -0.29
+     ]
+    ],
+    "response_at": {
+     "3": -0.24,
+     "3.58": -0.17,
+     "4.2": -0.09,
+     "5": -0.13
+    },
+    "decoder_guess": "no composite decoding seen",
+    "raster": {
+     "shift_y_lines": 0,
+     "shift_x_px": -1.54,
+     "field_parity_swapped": false,
+     "lines_lost": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_off_raster": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_blanked": {
+      "top": 0,
+      "bottom": 0
+     },
+     "px_lost": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "yc": {
+     "cc_diagonal_pct": 0.2,
+     "cc_vertical_pct": 0.2,
+     "cc_radial_pct": 0.1,
+     "cc_moving_pct": 0.1,
+     "diagonal_300_db": -0.2,
+     "diagonal_400_db": -0.2,
+     "notch_depth_db": 0.0,
+     "notch_mhz": 3.99,
+     "dot_crawl_pct": 0.23,
+     "hanging_dots_pct": 0.26
+    }
+   },
+   "place": 12
+  },
+  {
+   "id": "dps-470-1/composite",
+   "device": "DPS-470 (1)",
+   "input": "composite",
+   "settings_in_file_name": "syncmodeSyn, tbcNormal",
+   "rank": 13.6,
+   "capture": "composite_dps-470_syncmodesyn_tbcnormal_sdi",
+   "notes": "picture 2.1 px right · decoder guess: 2D (line) comb",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good",
+     "tvl": ">426 TVL"
+    },
+    "luma_4p2": {
+     "text": "0.0 dB",
+     "value": 0.0,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "−0.5%",
+     "value": -0.5,
+     "band": "good"
+    },
+    "black": {
+     "text": "0.0 IRE",
+     "value": 0.0,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "93%",
+     "value": 93.0,
+     "band": "out"
+    },
+    "cc_moving": {
+     "text": "39%",
+     "value": 39.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−24 dB",
+     "value": -24.0,
+     "band": "out"
+    },
+    "c_gain": {
+     "text": "−5.1%",
+     "value": -5.1,
+     "band": "warn"
+    },
+    "hue": {
+     "text": "+0.5°",
+     "value": 0.5,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "0.9%",
+     "value": 0.9,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.18 MHz",
+     "value": 1.18,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "−7 ns",
+     "value": -7.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.2%",
+     "value": 0.2,
+     "band": "good"
+    },
+    "v300": {
+     "text": "99%",
+     "value": 99.0,
+     "band": "good"
+    }
+   },
+   "position": "picture 2.1 px right",
+   "detail": {
+    "frame": 60,
+    "curve": [
+     [
+      1.616,
+      -0.08
+     ],
+     [
+      1.707,
+      -0.12
+     ],
+     [
+      1.799,
+      -0.14
+     ],
+     [
+      1.89,
+      -0.15
+     ],
+     [
+      1.982,
+      -0.13
+     ],
+     [
+      2.073,
+      -0.13
+     ],
+     [
+      2.165,
+      -0.11
+     ],
+     [
+      2.256,
+      -0.09
+     ],
+     [
+      2.348,
+      -0.08
+     ],
+     [
+      2.439,
+      -0.08
+     ],
+     [
+      2.531,
+      -0.06
+     ],
+     [
+      2.622,
+      -0.06
+     ],
+     [
+      2.714,
+      -0.1
+     ],
+     [
+      2.805,
+      -0.11
+     ],
+     [
+      2.897,
+      -0.11
+     ],
+     [
+      2.988,
+      -0.15
+     ],
+     [
+      3.08,
+      -0.16
+     ],
+     [
+      3.171,
+      -0.19
+     ],
+     [
+      3.263,
+      -0.19
+     ],
+     [
+      3.354,
+      -0.19
+     ],
+     [
+      3.446,
+      -0.18
+     ],
+     [
+      3.537,
+      -0.21
+     ],
+     [
+      3.629,
+      -0.22
+     ],
+     [
+      3.72,
+      -0.19
+     ],
+     [
+      3.812,
+      -0.12
+     ],
+     [
+      3.903,
+      -0.07
+     ],
+     [
+      3.995,
+      -0.02
+     ],
+     [
+      4.086,
+      -0.01
+     ],
+     [
+      4.178,
+      -0.04
+     ],
+     [
+      4.269,
+      -0.05
+     ],
+     [
+      4.361,
+      -0.01
+     ],
+     [
+      4.452,
+      0.03
+     ],
+     [
+      4.544,
+      0.14
+     ],
+     [
+      4.635,
+      0.16
+     ],
+     [
+      4.727,
+      0.15
+     ],
+     [
+      4.818,
+      0.12
+     ],
+     [
+      4.91,
+      0.01
+     ],
+     [
+      5.001,
+      -0.04
+     ],
+     [
+      5.093,
+      -0.08
+     ],
+     [
+      5.184,
+      -0.14
+     ],
+     [
+      5.276,
+      -0.2
+     ],
+     [
+      5.367,
+      -0.18
+     ]
+    ],
+    "response_at": {
+     "3": -0.16,
+     "3.58": -0.22,
+     "4.2": -0.05,
+     "5": -0.04
+    },
+    "decoder_guess": "2D (line) comb",
+    "raster": {
+     "shift_y_lines": 0,
+     "shift_x_px": 2.1,
+     "field_parity_swapped": false,
+     "lines_lost": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_off_raster": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_blanked": {
+      "top": 0,
+      "bottom": 0
+     },
+     "px_lost": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "yc": {
+     "cc_diagonal_pct": 93.4,
+     "cc_vertical_pct": 0.3,
+     "cc_radial_pct": 21.4,
+     "cc_moving_pct": 39.0,
+     "diagonal_300_db": -17.2,
+     "diagonal_400_db": -24.1,
+     "notch_depth_db": 0.2,
+     "notch_mhz": 3.63,
+     "dot_crawl_pct": 0.14,
+     "hanging_dots_pct": 10.73
+    }
+   },
+   "place": 13
+  },
+  {
+   "id": "snell-machmsc/svideo",
+   "device": "Snell-MachMSc",
+   "input": "S-Video",
+   "settings_in_file_name": "no settings named",
+   "rank": 13.9333,
+   "capture": "svideo_snell-machmsc_sdi",
+   "notes": "white is not clipped on the chart, but source levels above 106.9% would be: 98.0% of the recordable range (unity gain passes 109.0%) · S-Video input: luma and color arrived apart",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good",
+     "tvl": ">426 TVL"
+    },
+    "luma_4p2": {
+     "text": "−0.5 dB",
+     "value": -0.5,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+1.7%",
+     "value": 1.7,
+     "band": "good"
+    },
+    "black": {
+     "text": "+0.3 IRE",
+     "value": 0.3,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "1.0%",
+     "value": 1.0,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "1.0%",
+     "value": 1.0,
+     "band": "good"
+    },
+    "diag_luma": {
+     "text": "−0.5 dB",
+     "value": -0.5,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "−1.6%",
+     "value": -1.6,
+     "band": "good"
+    },
+    "hue": {
+     "text": "−0.3°",
+     "value": -0.3,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.1%",
+     "value": 1.1,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "0.99 MHz",
+     "value": 0.99,
+     "band": "warn"
+    },
+    "yc_delay": {
+     "text": "−4 ns",
+     "value": -4.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.3%",
+     "value": 0.3,
+     "band": "good"
+    },
+    "v300": {
+     "text": "99%",
+     "value": 99.0,
+     "band": "good"
+    }
+   },
+   "position": "in place, whole",
+   "detail": {
+    "frame": 60,
+    "curve": [
+     [
+      1.616,
+      -0.38
+     ],
+     [
+      1.708,
+      -0.41
+     ],
+     [
+      1.799,
+      -0.42
+     ],
+     [
+      1.891,
+      -0.45
+     ],
+     [
+      1.982,
+      -0.44
+     ],
+     [
+      2.074,
+      -0.47
+     ],
+     [
+      2.165,
+      -0.46
+     ],
+     [
+      2.257,
+      -0.48
+     ],
+     [
+      2.348,
+      -0.49
+     ],
+     [
+      2.44,
+      -0.52
+     ],
+     [
+      2.531,
+      -0.49
+     ],
+     [
+      2.623,
+      -0.49
+     ],
+     [
+      2.714,
+      -0.52
+     ],
+     [
+      2.806,
+      -0.5
+     ],
+     [
+      2.897,
+      -0.49
+     ],
+     [
+      2.989,
+      -0.49
+     ],
+     [
+      3.08,
+      -0.5
+     ],
+     [
+      3.172,
+      -0.49
+     ],
+     [
+      3.263,
+      -0.47
+     ],
+     [
+      3.355,
+      -0.44
+     ],
+     [
+      3.446,
+      -0.42
+     ],
+     [
+      3.538,
+      -0.48
+     ],
+     [
+      3.629,
+      -0.54
+     ],
+     [
+      3.721,
+      -0.53
+     ],
+     [
+      3.812,
+      -0.48
+     ],
+     [
+      3.904,
+      -0.44
+     ],
+     [
+      3.995,
+      -0.45
+     ],
+     [
+      4.087,
+      -0.52
+     ],
+     [
+      4.178,
+      -0.53
+     ],
+     [
+      4.27,
+      -0.6
+     ],
+     [
+      4.361,
+      -0.59
+     ],
+     [
+      4.453,
+      -0.54
+     ],
+     [
+      4.544,
+      -0.48
+     ],
+     [
+      4.636,
+      -0.43
+     ],
+     [
+      4.727,
+      -0.43
+     ],
+     [
+      4.819,
+      -0.44
+     ],
+     [
+      4.91,
+      -0.59
+     ],
+     [
+      5.002,
+      -0.65
+     ],
+     [
+      5.093,
+      -0.74
+     ],
+     [
+      5.185,
+      -0.86
+     ],
+     [
+      5.276,
+      -0.93
+     ],
+     [
+      5.368,
+      -0.89
+     ]
+    ],
+    "response_at": {
+     "3": -0.49,
+     "3.58": -0.51,
+     "4.2": -0.55,
+     "5": -0.65
+    },
+    "decoder_guess": "no composite decoding seen",
+    "raster": {
+     "shift_y_lines": 0,
+     "shift_x_px": 0.05,
+     "field_parity_swapped": false,
+     "lines_lost": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_off_raster": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_blanked": {
+      "top": 0,
+      "bottom": 0
+     },
+     "px_lost": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "yc": {
+     "cc_diagonal_pct": 1.0,
+     "cc_vertical_pct": 1.0,
+     "cc_radial_pct": 1.0,
+     "cc_moving_pct": 1.0,
+     "diagonal_300_db": -0.5,
+     "diagonal_400_db": -0.5,
+     "notch_depth_db": 0.0,
+     "notch_mhz": 3.63,
+     "dot_crawl_pct": 0.16,
+     "hanging_dots_pct": 0.23
+    }
+   },
+   "place": 14
+  },
+  {
+   "id": "aja-fs1/composite",
+   "device": "AJA-FS1",
+   "input": "composite",
+   "settings_in_file_name": "no settings named",
+   "rank": 14.0,
+   "capture": "composite_aja-fs1_sdi",
+   "notes": "picture 1.6 px left · decoder guess: 2D (line) comb",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good",
+     "tvl": ">426 TVL"
+    },
+    "luma_4p2": {
+     "text": "−0.1 dB",
+     "value": -0.1,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "−0.1%",
+     "value": -0.1,
+     "band": "good"
+    },
+    "black": {
+     "text": "0.0 IRE",
+     "value": 0.0,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "83%",
+     "value": 83.0,
+     "band": "out"
+    },
+    "cc_moving": {
+     "text": "35%",
+     "value": 35.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−24 dB",
+     "value": -24.0,
+     "band": "out"
+    },
+    "c_gain": {
+     "text": "−4.6%",
+     "value": -4.6,
+     "band": "good"
+    },
+    "hue": {
+     "text": "−1.6°",
+     "value": -1.6,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.1%",
+     "value": 1.1,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.41 MHz",
+     "value": 1.41,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+11 ns",
+     "value": 11.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.0%",
+     "value": 0.0,
+     "band": "good"
+    },
+    "v300": {
+     "text": "97%",
+     "value": 97.0,
+     "band": "good"
+    }
+   },
+   "position": "picture 1.6 px left",
+   "detail": {
+    "frame": 60,
+    "curve": [
+     [
+      1.616,
+      -0.26
+     ],
+     [
+      1.707,
+      -0.28
+     ],
+     [
+      1.799,
+      -0.29
+     ],
+     [
+      1.89,
+      -0.31
+     ],
+     [
+      1.982,
+      -0.3
+     ],
+     [
+      2.073,
+      -0.32
+     ],
+     [
+      2.165,
+      -0.32
+     ],
+     [
+      2.256,
+      -0.33
+     ],
+     [
+      2.348,
+      -0.32
+     ],
+     [
+      2.439,
+      -0.31
+     ],
+     [
+      2.531,
+      -0.3
+     ],
+     [
+      2.622,
+      -0.29
+     ],
+     [
+      2.714,
+      -0.29
+     ],
+     [
+      2.805,
+      -0.27
+     ],
+     [
+      2.896,
+      -0.26
+     ],
+     [
+      2.988,
+      -0.3
+     ],
+     [
+      3.079,
+      -0.27
+     ],
+     [
+      3.171,
+      -0.25
+     ],
+     [
+      3.262,
+      -0.28
+     ],
+     [
+      3.354,
+      -0.26
+     ],
+     [
+      3.445,
+      -0.26
+     ],
+     [
+      3.537,
+      -0.24
+     ],
+     [
+      3.628,
+      -0.21
+     ],
+     [
+      3.72,
+      -0.21
+     ],
+     [
+      3.811,
+      -0.23
+     ],
+     [
+      3.903,
+      -0.23
+     ],
+     [
+      3.994,
+      -0.22
+     ],
+     [
+      4.086,
+      -0.2
+     ],
+     [
+      4.177,
+      -0.13
+     ],
+     [
+      4.269,
+      -0.15
+     ],
+     [
+      4.36,
+      -0.15
+     ],
+     [
+      4.452,
+      -0.19
+     ],
+     [
+      4.543,
+      -0.22
+     ],
+     [
+      4.635,
+      -0.26
+     ],
+     [
+      4.726,
+      -0.27
+     ],
+     [
+      4.818,
+      -0.27
+     ],
+     [
+      4.909,
+      -0.4
+     ],
+     [
+      5.001,
+      -0.43
+     ],
+     [
+      5.092,
+      -0.59
+     ],
+     [
+      5.184,
+      -0.88
+     ],
+     [
+      5.275,
+      -1.23
+     ],
+     [
+      5.367,
+      -1.56
+     ]
+    ],
+    "response_at": {
+     "3": -0.29,
+     "3.58": -0.22,
+     "4.2": -0.13,
+     "5": -0.43
+    },
+    "decoder_guess": "2D (line) comb",
+    "raster": {
+     "shift_y_lines": 0,
+     "shift_x_px": -1.55,
+     "field_parity_swapped": false,
+     "lines_lost": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_off_raster": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_blanked": {
+      "top": 0,
+      "bottom": 0
+     },
+     "px_lost": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "yc": {
+     "cc_diagonal_pct": 82.7,
+     "cc_vertical_pct": 0.3,
+     "cc_radial_pct": 18.7,
+     "cc_moving_pct": 35.1,
+     "diagonal_300_db": -19.8,
+     "diagonal_400_db": -23.7,
+     "notch_depth_db": 0.0,
+     "notch_mhz": 3.9,
+     "dot_crawl_pct": 0.22,
+     "hanging_dots_pct": 0.94
+    }
+   },
+   "place": 15
+  },
+  {
+   "id": "blackmagicdecklinkstudio4k/composite",
+   "device": "BlackMagicDecklinkStudio4k",
+   "input": "composite",
+   "settings_in_file_name": "pedestalOn",
+   "rank": 14.1333,
+   "capture": "composite_blackmagicdecklinkstudio4k_pedestalon_composite",
+   "notes": "top 2 chart lines missing (2 off-raster) · picture 2 lines high · picture 1.0 px left · no chart color is clipped, but color above 98% saturation would be · decoder guess: 2D (line) comb",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good",
+     "tvl": ">426 TVL"
+    },
+    "luma_4p2": {
+     "text": "−0.4 dB",
+     "value": -0.4,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+1.1%",
+     "value": 1.1,
+     "band": "good"
+    },
+    "black": {
+     "text": "−0.2 IRE",
+     "value": -0.2,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "91%",
+     "value": 91.0,
+     "band": "out"
+    },
+    "cc_moving": {
+     "text": "27%",
+     "value": 27.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−24 dB",
+     "value": -24.0,
+     "band": "out"
+    },
+    "c_gain": {
+     "text": "+1.8%",
+     "value": 1.8,
+     "band": "good"
+    },
+    "hue": {
+     "text": "−0.1°",
+     "value": -0.1,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.0%",
+     "value": 1.0,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "0.56 MHz",
+     "value": 0.56,
+     "band": "warn"
+    },
+    "yc_delay": {
+     "text": "+18 ns",
+     "value": 18.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.2%",
+     "value": 0.2,
+     "band": "good"
+    },
+    "v300": {
+     "text": "100%",
+     "value": 100.0,
+     "band": "good"
+    }
+   },
+   "position": "top 2 chart lines missing (2 off-raster); picture 2 lines high; picture 1.0 px left",
+   "detail": {
+    "frame": 60,
+    "curve": [
+     [
+      1.616,
+      -0.18
+     ],
+     [
+      1.708,
+      -0.18
+     ],
+     [
+      1.799,
+      -0.15
+     ],
+     [
+      1.891,
+      -0.15
+     ],
+     [
+      1.982,
+      -0.11
+     ],
+     [
+      2.074,
+      -0.11
+     ],
+     [
+      2.165,
+      -0.14
+     ],
+     [
+      2.257,
+      -0.33
+     ],
+     [
+      2.348,
+      -0.56
+     ],
+     [
+      2.44,
+      -0.64
+     ],
+     [
+      2.531,
+      -0.64
+     ],
+     [
+      2.623,
+      -0.64
+     ],
+     [
+      2.714,
+      -0.57
+     ],
+     [
+      2.806,
+      -0.39
+     ],
+     [
+      2.897,
+      -0.38
+     ],
+     [
+      2.989,
+      -0.42
+     ],
+     [
+      3.08,
+      -0.32
+     ],
+     [
+      3.172,
+      -0.27
+     ],
+     [
+      3.263,
+      -0.3
+     ],
+     [
+      3.355,
+      -0.25
+     ],
+     [
+      3.446,
+      -0.19
+     ],
+     [
+      3.538,
+      -0.18
+     ],
+     [
+      3.629,
+      -0.23
+     ],
+     [
+      3.721,
+      -0.28
+     ],
+     [
+      3.812,
+      -0.27
+     ],
+     [
+      3.904,
+      -0.65
+     ],
+     [
+      3.995,
+      -0.38
+     ],
+     [
+      4.087,
+      -0.39
+     ],
+     [
+      4.178,
+      -0.42
+     ],
+     [
+      4.27,
+      -0.5
+     ],
+     [
+      4.361,
+      -0.56
+     ],
+     [
+      4.453,
+      -0.48
+     ],
+     [
+      4.544,
+      -0.4
+     ],
+     [
+      4.636,
+      -0.29
+     ],
+     [
+      4.727,
+      -0.27
+     ],
+     [
+      4.819,
+      -0.45
+     ],
+     [
+      4.91,
+      -0.75
+     ],
+     [
+      5.002,
+      -1.0
+     ],
+     [
+      5.093,
+      -1.27
+     ],
+     [
+      5.185,
+      -1.57
+     ],
+     [
+      5.276,
+      -2.02
+     ],
+     [
+      5.368,
+      -2.34
+     ]
+    ],
+    "response_at": {
+     "3": -0.41,
+     "3.58": -0.21,
+     "4.2": -0.44,
+     "5": -0.99
+    },
+    "decoder_guess": "2D (line) comb",
+    "raster": {
+     "shift_y_lines": -2,
+     "shift_x_px": -1.0,
+     "field_parity_swapped": false,
+     "lines_lost": {
+      "top": 2,
+      "bottom": 0
+     },
+     "lines_off_raster": {
+      "top": 2,
+      "bottom": 0
+     },
+     "lines_blanked": {
+      "top": 0,
+      "bottom": 0
+     },
+     "px_lost": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "yc": {
+     "cc_diagonal_pct": 90.7,
+     "cc_vertical_pct": 0.4,
+     "cc_radial_pct": 13.5,
+     "cc_moving_pct": 27.3,
+     "diagonal_300_db": -23.5,
+     "diagonal_400_db": -24.5,
+     "notch_depth_db": 0.2,
+     "notch_mhz": 3.9,
+     "dot_crawl_pct": 0.03,
+     "hanging_dots_pct": 0.06
+    }
+   },
+   "place": 16
+  },
+  {
+   "id": "datavideo-se-900/svideo",
+   "device": "DataVideo-SE-900",
+   "input": "S-Video",
+   "settings_in_file_name": "no settings named",
+   "rank": 14.6,
+   "capture": "svideo_datavideo-se-900_sdi",
+   "notes": "top 3 chart lines missing (3 blanked) · bottom 3 chart lines missing (3 blanked) · S-Video input: luma and color arrived apart",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good",
+     "tvl": ">426 TVL"
+    },
+    "luma_4p2": {
+     "text": "−0.8 dB",
+     "value": -0.8,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "−0.5%",
+     "value": -0.5,
+     "band": "good"
+    },
+    "black": {
+     "text": "−0.9 IRE",
+     "value": -0.9,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.5%",
+     "value": 0.5,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "0.4%",
+     "value": 0.4,
+     "band": "good"
+    },
+    "diag_luma": {
+     "text": "−0.5 dB",
+     "value": -0.5,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "+1.2%",
+     "value": 1.2,
+     "band": "good"
+    },
+    "hue": {
+     "text": "−1.3°",
+     "value": -1.3,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "2.3%",
+     "value": 2.3,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "0.62 MHz",
+     "value": 0.62,
+     "band": "warn"
+    },
+    "yc_delay": {
+     "text": "+5 ns",
+     "value": 5.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.1%",
+     "value": 0.1,
+     "band": "good"
+    },
+    "v300": {
+     "text": "100%",
+     "value": 100.0,
+     "band": "good"
+    }
+   },
+   "position": "top 3 chart lines missing (3 blanked); bottom 3 chart lines missing (3 blanked)",
+   "detail": {
+    "frame": 60,
+    "curve": [
+     [
+      1.616,
+      -0.23
+     ],
+     [
+      1.707,
+      -0.28
+     ],
+     [
+      1.799,
+      -0.3
+     ],
+     [
+      1.89,
+      -0.31
+     ],
+     [
+      1.982,
+      -0.32
+     ],
+     [
+      2.073,
+      -0.36
+     ],
+     [
+      2.165,
+      -0.37
+     ],
+     [
+      2.256,
+      -0.4
+     ],
+     [
+      2.348,
+      -0.42
+     ],
+     [
+      2.439,
+      -0.43
+     ],
+     [
+      2.531,
+      -0.44
+     ],
+     [
+      2.622,
+      -0.44
+     ],
+     [
+      2.714,
+      -0.49
+     ],
+     [
+      2.805,
+      -0.48
+     ],
+     [
+      2.897,
+      -0.49
+     ],
+     [
+      2.988,
+      -0.49
+     ],
+     [
+      3.08,
+      -0.51
+     ],
+     [
+      3.171,
+      -0.52
+     ],
+     [
+      3.263,
+      -0.51
+     ],
+     [
+      3.354,
+      -0.53
+     ],
+     [
+      3.446,
+      -0.52
+     ],
+     [
+      3.538,
+      -0.57
+     ],
+     [
+      3.629,
+      -0.59
+     ],
+     [
+      3.721,
+      -0.62
+     ],
+     [
+      3.812,
+      -0.62
+     ],
+     [
+      3.904,
+      -0.63
+     ],
+     [
+      3.995,
+      -0.67
+     ],
+     [
+      4.087,
+      -0.71
+     ],
+     [
+      4.178,
+      -0.79
+     ],
+     [
+      4.27,
+      -0.86
+     ],
+     [
+      4.361,
+      -0.92
+     ],
+     [
+      4.453,
+      -0.95
+     ],
+     [
+      4.544,
+      -1.0
+     ],
+     [
+      4.636,
+      -1.07
+     ],
+     [
+      4.727,
+      -1.15
+     ],
+     [
+      4.819,
+      -1.24
+     ],
+     [
+      4.91,
+      -1.44
+     ],
+     [
+      5.002,
+      -1.55
+     ],
+     [
+      5.093,
+      -1.73
+     ],
+     [
+      5.185,
+      -1.86
+     ],
+     [
+      5.276,
+      -2.02
+     ],
+     [
+      5.368,
+      -2.09
+     ]
+    ],
+    "response_at": {
+     "3": -0.5,
+     "3.58": -0.58,
+     "4.2": -0.8,
+     "5": -1.55
+    },
+    "decoder_guess": "no composite decoding seen",
+    "raster": {
+     "shift_y_lines": 0,
+     "shift_x_px": 0.12,
+     "field_parity_swapped": false,
+     "lines_lost": {
+      "top": 3,
+      "bottom": 3
+     },
+     "lines_off_raster": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_blanked": {
+      "top": 3,
+      "bottom": 3
+     },
+     "px_lost": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "yc": {
+     "cc_diagonal_pct": 0.4,
+     "cc_vertical_pct": 0.5,
+     "cc_radial_pct": 0.4,
+     "cc_moving_pct": 0.4,
+     "diagonal_300_db": -0.4,
+     "diagonal_400_db": -0.5,
+     "notch_depth_db": 0.0,
+     "notch_mhz": 3.26,
+     "dot_crawl_pct": 0.16,
+     "hanging_dots_pct": 0.23
+    }
+   },
+   "place": 17
+  },
+  {
+   "id": "snell-machmsc/composite",
+   "device": "Snell-MachMSc",
+   "input": "composite",
+   "settings_in_file_name": "no settings named",
+   "rank": 14.9333,
+   "capture": "composite_snell-machmsc_sdi",
+   "notes": "decoder guess: 2D (line) comb",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good",
+     "tvl": ">426 TVL"
+    },
+    "luma_4p2": {
+     "text": "−0.4 dB",
+     "value": -0.4,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+1.0%",
+     "value": 1.0,
+     "band": "good"
+    },
+    "black": {
+     "text": "+0.4 IRE",
+     "value": 0.4,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "98%",
+     "value": 98.0,
+     "band": "out"
+    },
+    "cc_moving": {
+     "text": "41%",
+     "value": 41.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−50 dB",
+     "value": -50.0,
+     "band": "out"
+    },
+    "c_gain": {
+     "text": "−1.1%",
+     "value": -1.1,
+     "band": "good"
+    },
+    "hue": {
+     "text": "−0.1°",
+     "value": -0.1,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.1%",
+     "value": 1.1,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "0.98 MHz",
+     "value": 0.98,
+     "band": "warn"
+    },
+    "yc_delay": {
+     "text": "+1 ns",
+     "value": 1.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.2%",
+     "value": 0.2,
+     "band": "good"
+    },
+    "v300": {
+     "text": "99%",
+     "value": 99.0,
+     "band": "good"
+    }
+   },
+   "position": "in place, whole",
+   "detail": {
+    "frame": 60,
+    "curve": [
+     [
+      1.616,
+      -0.37
+     ],
+     [
+      1.708,
+      -0.37
+     ],
+     [
+      1.799,
+      -0.38
+     ],
+     [
+      1.891,
+      -0.4
+     ],
+     [
+      1.982,
+      -0.38
+     ],
+     [
+      2.074,
+      -0.36
+     ],
+     [
+      2.165,
+      -0.35
+     ],
+     [
+      2.257,
+      -0.36
+     ],
+     [
+      2.348,
+      -0.36
+     ],
+     [
+      2.44,
+      -0.38
+     ],
+     [
+      2.531,
+      -0.33
+     ],
+     [
+      2.623,
+      -0.34
+     ],
+     [
+      2.714,
+      -0.38
+     ],
+     [
+      2.806,
+      -0.34
+     ],
+     [
+      2.897,
+      -0.34
+     ],
+     [
+      2.989,
+      -0.31
+     ],
+     [
+      3.08,
+      -0.31
+     ],
+     [
+      3.172,
+      -0.36
+     ],
+     [
+      3.263,
+      -0.36
+     ],
+     [
+      3.355,
+      -0.31
+     ],
+     [
+      3.446,
+      -0.29
+     ],
+     [
+      3.538,
+      -0.27
+     ],
+     [
+      3.629,
+      -0.32
+     ],
+     [
+      3.721,
+      -0.36
+     ],
+     [
+      3.812,
+      -0.39
+     ],
+     [
+      3.904,
+      -0.32
+     ],
+     [
+      3.995,
+      -0.37
+     ],
+     [
+      4.087,
+      -0.41
+     ],
+     [
+      4.178,
+      -0.41
+     ],
+     [
+      4.27,
+      -0.43
+     ],
+     [
+      4.361,
+      -0.4
+     ],
+     [
+      4.453,
+      -0.35
+     ],
+     [
+      4.544,
+      -0.31
+     ],
+     [
+      4.636,
+      -0.25
+     ],
+     [
+      4.727,
+      -0.26
+     ],
+     [
+      4.819,
+      -0.31
+     ],
+     [
+      4.91,
+      -0.45
+     ],
+     [
+      5.002,
+      -0.43
+     ],
+     [
+      5.093,
+      -0.63
+     ],
+     [
+      5.185,
+      -0.79
+     ],
+     [
+      5.276,
+      -0.87
+     ],
+     [
+      5.368,
+      -0.83
+     ]
+    ],
+    "response_at": {
+     "3": -0.31,
+     "3.58": -0.29,
+     "4.2": -0.41,
+     "5": -0.43
+    },
+    "decoder_guess": "2D (line) comb",
+    "raster": {
+     "shift_y_lines": 0,
+     "shift_x_px": -0.03,
+     "field_parity_swapped": false,
+     "lines_lost": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_off_raster": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_blanked": {
+      "top": 0,
+      "bottom": 0
+     },
+     "px_lost": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "yc": {
+     "cc_diagonal_pct": 97.8,
+     "cc_vertical_pct": 0.9,
+     "cc_radial_pct": 21.3,
+     "cc_moving_pct": 41.3,
+     "diagonal_300_db": -11.5,
+     "diagonal_400_db": -49.7,
+     "notch_depth_db": 0.0,
+     "notch_mhz": 3.81,
+     "dot_crawl_pct": 0.27,
+     "hanging_dots_pct": 0.54
+    }
+   },
+   "place": 18
+  },
+  {
+   "id": "leitch-x75-1/composite",
+   "device": "Leitch-X75 (1)",
+   "input": "composite",
+   "settings_in_file_name": "tbcOff",
+   "rank": 15.8,
+   "capture": "composite_leitch-x75_tbcoff_sdi",
+   "notes": "picture 1.1 px right · decoder guess: 2D (line) comb",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good",
+     "tvl": ">426 TVL"
+    },
+    "luma_4p2": {
+     "text": "−0.5 dB",
+     "value": -0.5,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "−0.3%",
+     "value": -0.3,
+     "band": "good"
+    },
+    "black": {
+     "text": "+0.2 IRE",
+     "value": 0.2,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "93%",
+     "value": 93.0,
+     "band": "out"
+    },
+    "cc_moving": {
+     "text": "41%",
+     "value": 41.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−24 dB",
+     "value": -24.0,
+     "band": "out"
+    },
+    "c_gain": {
+     "text": "−5.8%",
+     "value": -5.8,
+     "band": "warn"
+    },
+    "hue": {
+     "text": "−0.4°",
+     "value": -0.4,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.4%",
+     "value": 1.4,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.03 MHz",
+     "value": 1.03,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+4 ns",
+     "value": 4.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.0%",
+     "value": 0.0,
+     "band": "good"
+    },
+    "v300": {
+     "text": "96%",
+     "value": 96.0,
+     "band": "good"
+    }
+   },
+   "position": "picture 1.1 px right",
+   "detail": {
+    "frame": 60,
+    "curve": [
+     [
+      1.616,
+      -0.33
+     ],
+     [
+      1.708,
+      -0.35
+     ],
+     [
+      1.799,
+      -0.34
+     ],
+     [
+      1.891,
+      -0.35
+     ],
+     [
+      1.982,
+      -0.35
+     ],
+     [
+      2.074,
+      -0.36
+     ],
+     [
+      2.165,
+      -0.37
+     ],
+     [
+      2.257,
+      -0.39
+     ],
+     [
+      2.348,
+      -0.4
+     ],
+     [
+      2.44,
+      -0.41
+     ],
+     [
+      2.531,
+      -0.41
+     ],
+     [
+      2.623,
+      -0.42
+     ],
+     [
+      2.714,
+      -0.45
+     ],
+     [
+      2.806,
+      -0.45
+     ],
+     [
+      2.897,
+      -0.43
+     ],
+     [
+      2.989,
+      -0.43
+     ],
+     [
+      3.08,
+      -0.4
+     ],
+     [
+      3.172,
+      -0.43
+     ],
+     [
+      3.263,
+      -0.43
+     ],
+     [
+      3.355,
+      -0.41
+     ],
+     [
+      3.446,
+      -0.41
+     ],
+     [
+      3.538,
+      -0.44
+     ],
+     [
+      3.629,
+      -0.43
+     ],
+     [
+      3.721,
+      -0.43
+     ],
+     [
+      3.812,
+      -0.42
+     ],
+     [
+      3.904,
+      -0.37
+     ],
+     [
+      3.995,
+      -0.39
+     ],
+     [
+      4.087,
+      -0.43
+     ],
+     [
+      4.178,
+      -0.44
+     ],
+     [
+      4.27,
+      -0.55
+     ],
+     [
+      4.361,
+      -0.53
+     ],
+     [
+      4.453,
+      -0.49
+     ],
+     [
+      4.544,
+      -0.4
+     ],
+     [
+      4.636,
+      -0.33
+     ],
+     [
+      4.727,
+      -0.29
+     ],
+     [
+      4.819,
+      -0.33
+     ],
+     [
+      4.91,
+      -0.48
+     ],
+     [
+      5.002,
+      -0.52
+     ],
+     [
+      5.093,
+      -0.61
+     ],
+     [
+      5.185,
+      -0.64
+     ],
+     [
+      5.276,
+      -0.67
+     ],
+     [
+      5.368,
+      -0.58
+     ]
+    ],
+    "response_at": {
+     "3": -0.43,
+     "3.58": -0.43,
+     "4.2": -0.47,
+     "5": -0.52
+    },
+    "decoder_guess": "2D (line) comb",
+    "raster": {
+     "shift_y_lines": 0,
+     "shift_x_px": 1.06,
+     "field_parity_swapped": false,
+     "lines_lost": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_off_raster": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_blanked": {
+      "top": 0,
+      "bottom": 0
+     },
+     "px_lost": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "yc": {
+     "cc_diagonal_pct": 93.1,
+     "cc_vertical_pct": 0.4,
+     "cc_radial_pct": 20.6,
+     "cc_moving_pct": 41.2,
+     "diagonal_300_db": -11.7,
+     "diagonal_400_db": -24.1,
+     "notch_depth_db": 0.0,
+     "notch_mhz": 3.26,
+     "dot_crawl_pct": 0.18,
+     "hanging_dots_pct": 0.36
+    }
+   },
+   "place": 19
+  },
+  {
+   "id": "fora-fa-9100/svideo",
+   "device": "FORA-FA-9100",
+   "input": "S-Video",
+   "settings_in_file_name": "no settings named",
+   "rank": 15.8667,
+   "capture": "svideo_fora-fa-9100_sdi",
+   "notes": "black sits at +7.2 IRE: NTSC setup (7.5 IRE) was not removed · S-Video input: luma and color arrived apart",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good",
+     "tvl": ">426 TVL"
+    },
+    "luma_4p2": {
+     "text": "−0.5 dB",
+     "value": -0.5,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "−5.5%",
+     "value": -5.5,
+     "band": "out"
+    },
+    "black": {
+     "text": "+7.2 IRE",
+     "value": 7.2,
+     "band": "out"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.2%",
+     "value": 0.2,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "0.2%",
+     "value": 0.2,
+     "band": "good"
+    },
+    "diag_luma": {
+     "text": "−0.3 dB",
+     "value": -0.3,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "−2.9%",
+     "value": -2.9,
+     "band": "good"
+    },
+    "hue": {
+     "text": "−2.7°",
+     "value": -2.7,
+     "band": "warn"
+    },
+    "c_err": {
+     "text": "1.9%",
+     "value": 1.9,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.04 MHz",
+     "value": 1.04,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "−3 ns",
+     "value": -3.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.4%",
+     "value": 0.4,
+     "band": "good"
+    },
+    "v300": {
+     "text": "100%",
+     "value": 100.0,
+     "band": "good"
+    }
+   },
+   "position": "in place, whole",
+   "detail": {
+    "frame": 60,
+    "curve": [
+     [
+      1.616,
+      -0.12
+     ],
+     [
+      1.707,
+      -0.14
+     ],
+     [
+      1.799,
+      -0.15
+     ],
+     [
+      1.89,
+      -0.16
+     ],
+     [
+      1.982,
+      -0.16
+     ],
+     [
+      2.073,
+      -0.18
+     ],
+     [
+      2.165,
+      -0.19
+     ],
+     [
+      2.256,
+      -0.22
+     ],
+     [
+      2.348,
+      -0.23
+     ],
+     [
+      2.439,
+      -0.26
+     ],
+     [
+      2.531,
+      -0.25
+     ],
+     [
+      2.622,
+      -0.26
+     ],
+     [
+      2.714,
+      -0.3
+     ],
+     [
+      2.805,
+      -0.31
+     ],
+     [
+      2.897,
+      -0.3
+     ],
+     [
+      2.988,
+      -0.32
+     ],
+     [
+      3.08,
+      -0.32
+     ],
+     [
+      3.171,
+      -0.35
+     ],
+     [
+      3.263,
+      -0.34
+     ],
+     [
+      3.354,
+      -0.32
+     ],
+     [
+      3.446,
+      -0.34
+     ],
+     [
+      3.537,
+      -0.38
+     ],
+     [
+      3.629,
+      -0.4
+     ],
+     [
+      3.72,
+      -0.41
+     ],
+     [
+      3.812,
+      -0.37
+     ],
+     [
+      3.903,
+      -0.34
+     ],
+     [
+      3.995,
+      -0.34
+     ],
+     [
+      4.086,
+      -0.4
+     ],
+     [
+      4.178,
+      -0.44
+     ],
+     [
+      4.269,
+      -0.49
+     ],
+     [
+      4.361,
+      -0.51
+     ],
+     [
+      4.452,
+      -0.48
+     ],
+     [
+      4.544,
+      -0.4
+     ],
+     [
+      4.635,
+      -0.31
+     ],
+     [
+      4.727,
+      -0.25
+     ],
+     [
+      4.818,
+      -0.33
+     ],
+     [
+      4.91,
+      -0.56
+     ],
+     [
+      5.001,
+      -0.62
+     ],
+     [
+      5.093,
+      -0.69
+     ],
+     [
+      5.184,
+      -0.73
+     ],
+     [
+      5.276,
+      -0.77
+     ],
+     [
+      5.367,
+      -0.69
+     ]
+    ],
+    "response_at": {
+     "3": -0.32,
+     "3.58": -0.39,
+     "4.2": -0.46,
+     "5": -0.62
+    },
+    "decoder_guess": "no composite decoding seen",
+    "raster": {
+     "shift_y_lines": 0,
+     "shift_x_px": -0.16,
+     "field_parity_swapped": false,
+     "lines_lost": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_off_raster": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_blanked": {
+      "top": 0,
+      "bottom": 0
+     },
+     "px_lost": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "yc": {
+     "cc_diagonal_pct": 0.2,
+     "cc_vertical_pct": 0.2,
+     "cc_radial_pct": 0.2,
+     "cc_moving_pct": 0.2,
+     "diagonal_300_db": -0.2,
+     "diagonal_400_db": -0.3,
+     "notch_depth_db": 0.0,
+     "notch_mhz": 3.63,
+     "dot_crawl_pct": 0.21,
+     "hanging_dots_pct": 0.23
+    }
+   },
+   "place": 20
+  },
+  {
+   "id": "dps-470-1/svideo",
+   "device": "DPS-470 (1)",
+   "input": "S-Video",
+   "settings_in_file_name": "syncmodeSyn, tbcNormal",
+   "rank": 16.0667,
+   "capture": "svideo_dps-470_syncmodesyn_tbcnormal_sdi",
+   "notes": "picture 1.9 px right · S-Video input: luma and color arrived apart, yet the Y/C figures resemble a 2D (line) comb",
+   "figures": {
+    "luma_m6db": {
+     "text": "4.97 MHz",
+     "value": 4.97,
+     "band": "good",
+     "tvl": "394 TVL"
+    },
+    "luma_4p2": {
+     "text": "−2.3 dB",
+     "value": -2.3,
+     "band": "warn"
+    },
+    "luma_gain": {
+     "text": "+0.5%",
+     "value": 0.5,
+     "band": "good"
+    },
+    "black": {
+     "text": "+0.2 IRE",
+     "value": 0.2,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.1%",
+     "value": 0.1,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "0.0%",
+     "value": 0.0,
+     "band": "good"
+    },
+    "diag_luma": {
+     "text": "−12 dB",
+     "value": -12.0,
+     "band": "out"
+    },
+    "c_gain": {
+     "text": "−0.9%",
+     "value": -0.9,
+     "band": "good"
+    },
+    "hue": {
+     "text": "+0.1°",
+     "value": 0.1,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.5%",
+     "value": 1.5,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "0.81 MHz",
+     "value": 0.81,
+     "band": "warn"
+    },
+    "yc_delay": {
+     "text": "+56 ns",
+     "value": 56.0,
+     "band": "warn"
+    },
+    "ring": {
+     "text": "0.8%",
+     "value": 0.8,
+     "band": "good"
+    },
+    "v300": {
+     "text": "96%",
+     "value": 96.0,
+     "band": "good"
+    }
+   },
+   "position": "picture 1.9 px right",
+   "detail": {
+    "frame": 60,
+    "curve": [
+     [
+      1.616,
+      -0.16
+     ],
+     [
+      1.707,
+      -0.15
+     ],
+     [
+      1.799,
+      -0.13
+     ],
+     [
+      1.89,
+      -0.12
+     ],
+     [
+      1.982,
+      -0.08
+     ],
+     [
+      2.073,
+      -0.08
+     ],
+     [
+      2.165,
+      -0.06
+     ],
+     [
+      2.256,
+      -0.06
+     ],
+     [
+      2.348,
+      -0.04
+     ],
+     [
+      2.439,
+      -0.03
+     ],
+     [
+      2.531,
+      -0.03
+     ],
+     [
+      2.623,
+      0.0
+     ],
+     [
+      2.714,
+      -0.03
+     ],
+     [
+      2.806,
+      -0.05
+     ],
+     [
+      2.897,
+      -0.04
+     ],
+     [
+      2.989,
+      -0.1
+     ],
+     [
+      3.08,
+      -0.16
+     ],
+     [
+      3.172,
+      -0.22
+     ],
+     [
+      3.263,
+      -0.26
+     ],
+     [
+      3.355,
+      -0.3
+     ],
+     [
+      3.446,
+      -0.52
+     ],
+     [
+      3.538,
+      -0.66
+     ],
+     [
+      3.629,
+      -0.82
+     ],
+     [
+      3.721,
+      -0.97
+     ],
+     [
+      3.812,
+      -1.11
+     ],
+     [
+      3.904,
+      -1.31
+     ],
+     [
+      3.995,
+      -1.55
+     ],
+     [
+      4.087,
+      -1.89
+     ],
+     [
+      4.178,
+      -2.19
+     ],
+     [
+      4.27,
+      -2.51
+     ],
+     [
+      4.361,
+      -2.92
+     ],
+     [
+      4.453,
+      -3.31
+     ],
+     [
+      4.544,
+      -3.65
+     ],
+     [
+      4.636,
+      -4.08
+     ],
+     [
+      4.727,
+      -4.53
+     ],
+     [
+      4.819,
+      -5.09
+     ],
+     [
+      4.91,
+      -5.55
+     ],
+     [
+      5.002,
+      -6.27
+     ],
+     [
+      5.093,
+      -6.92
+     ],
+     [
+      5.185,
+      -7.7
+     ],
+     [
+      5.276,
+      -8.52
+     ],
+     [
+      5.368,
+      -9.2
+     ]
+    ],
+    "response_at": {
+     "3": -0.1,
+     "3.58": -0.73,
+     "4.2": -2.27,
+     "5": -6.26
+    },
+    "decoder_guess": "2D (line) comb",
+    "raster": {
+     "shift_y_lines": 0,
+     "shift_x_px": 1.95,
+     "field_parity_swapped": false,
+     "lines_lost": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_off_raster": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_blanked": {
+      "top": 0,
+      "bottom": 0
+     },
+     "px_lost": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "yc": {
+     "cc_diagonal_pct": 0.1,
+     "cc_vertical_pct": 0.0,
+     "cc_radial_pct": 0.0,
+     "cc_moving_pct": 0.0,
+     "diagonal_300_db": -12.1,
+     "diagonal_400_db": -12.2,
+     "notch_depth_db": 0.0,
+     "notch_mhz": 3.26,
+     "dot_crawl_pct": 0.27,
+     "hanging_dots_pct": 0.46
+    }
+   },
+   "place": 21
+  },
+  {
+   "id": "dps-470-2/svideo",
+   "device": "DPS-470 (2)",
+   "input": "S-Video",
+   "settings_in_file_name": "syncmodeTbc, tbcExtreme",
+   "rank": 16.2667,
+   "capture": "svideo_dps-470_syncmodetbc_tbcextreme_sdi",
+   "notes": "picture 1.9 px right · S-Video input: luma and color arrived apart, yet the Y/C figures resemble a 2D (line) comb",
+   "figures": {
+    "luma_m6db": {
+     "text": "4.97 MHz",
+     "value": 4.97,
+     "band": "good",
+     "tvl": "394 TVL"
+    },
+    "luma_4p2": {
+     "text": "−2.3 dB",
+     "value": -2.3,
+     "band": "warn"
+    },
+    "luma_gain": {
+     "text": "+0.6%",
+     "value": 0.6,
+     "band": "good"
+    },
+    "black": {
+     "text": "+0.2 IRE",
+     "value": 0.2,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.0%",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "0.0%",
+     "value": 0.0,
+     "band": "good"
+    },
+    "diag_luma": {
+     "text": "−12 dB",
+     "value": -12.0,
+     "band": "out"
+    },
+    "c_gain": {
+     "text": "−0.9%",
+     "value": -0.9,
+     "band": "good"
+    },
+    "hue": {
+     "text": "+0.1°",
+     "value": 0.1,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.5%",
+     "value": 1.5,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "0.81 MHz",
+     "value": 0.81,
+     "band": "warn"
+    },
+    "yc_delay": {
+     "text": "+56 ns",
+     "value": 56.0,
+     "band": "warn"
+    },
+    "ring": {
+     "text": "0.6%",
+     "value": 0.6,
+     "band": "good"
+    },
+    "v300": {
+     "text": "96%",
+     "value": 96.0,
+     "band": "good"
+    }
+   },
+   "position": "picture 1.9 px right",
+   "detail": {
+    "frame": 60,
+    "curve": [
+     [
+      1.616,
+      -0.17
+     ],
+     [
+      1.707,
+      -0.15
+     ],
+     [
+      1.799,
+      -0.13
+     ],
+     [
+      1.89,
+      -0.12
+     ],
+     [
+      1.982,
+      -0.08
+     ],
+     [
+      2.073,
+      -0.08
+     ],
+     [
+      2.165,
+      -0.06
+     ],
+     [
+      2.256,
+      -0.06
+     ],
+     [
+      2.348,
+      -0.05
+     ],
+     [
+      2.439,
+      -0.04
+     ],
+     [
+      2.531,
+      -0.02
+     ],
+     [
+      2.622,
+      -0.01
+     ],
+     [
+      2.714,
+      -0.05
+     ],
+     [
+      2.805,
+      -0.06
+     ],
+     [
+      2.897,
+      -0.05
+     ],
+     [
+      2.988,
+      -0.11
+     ],
+     [
+      3.08,
+      -0.16
+     ],
+     [
+      3.171,
+      -0.21
+     ],
+     [
+      3.263,
+      -0.27
+     ],
+     [
+      3.354,
+      -0.32
+     ],
+     [
+      3.446,
+      -0.53
+     ],
+     [
+      3.537,
+      -0.67
+     ],
+     [
+      3.629,
+      -0.84
+     ],
+     [
+      3.72,
+      -0.97
+     ],
+     [
+      3.812,
+      -1.12
+     ],
+     [
+      3.903,
+      -1.3
+     ],
+     [
+      3.995,
+      -1.56
+     ],
+     [
+      4.086,
+      -1.91
+     ],
+     [
+      4.178,
+      -2.17
+     ],
+     [
+      4.27,
+      -2.54
+     ],
+     [
+      4.361,
+      -2.93
+     ],
+     [
+      4.453,
+      -3.3
+     ],
+     [
+      4.544,
+      -3.63
+     ],
+     [
+      4.636,
+      -4.09
+     ],
+     [
+      4.727,
+      -4.56
+     ],
+     [
+      4.819,
+      -5.09
+     ],
+     [
+      4.91,
+      -5.59
+     ],
+     [
+      5.002,
+      -6.26
+     ],
+     [
+      5.093,
+      -6.95
+     ],
+     [
+      5.185,
+      -7.72
+     ],
+     [
+      5.276,
+      -8.49
+     ],
+     [
+      5.368,
+      -9.26
+     ]
+    ],
+    "response_at": {
+     "3": -0.12,
+     "3.58": -0.75,
+     "4.2": -2.26,
+     "5": -6.24
+    },
+    "decoder_guess": "2D (line) comb",
+    "raster": {
+     "shift_y_lines": 0,
+     "shift_x_px": 1.95,
+     "field_parity_swapped": false,
+     "lines_lost": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_off_raster": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_blanked": {
+      "top": 0,
+      "bottom": 0
+     },
+     "px_lost": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "yc": {
+     "cc_diagonal_pct": 0.0,
+     "cc_vertical_pct": 0.0,
+     "cc_radial_pct": 0.0,
+     "cc_moving_pct": 0.0,
+     "diagonal_300_db": -12.2,
+     "diagonal_400_db": -12.2,
+     "notch_depth_db": 0.0,
+     "notch_mhz": 3.26,
+     "dot_crawl_pct": 0.26,
+     "hanging_dots_pct": 0.4
+    }
+   },
+   "place": 22
+  },
+  {
+   "id": "panasonic-es35v/svideo",
+   "device": "Panasonic-ES35V",
+   "input": "S-Video",
+   "settings_in_file_name": "no settings named",
+   "rank": 18.0,
+   "capture": "svideo_panasonic-es35v_component",
+   "notes": "top 5 chart lines missing (1 off-raster, 4 blanked) · picture 1 line high · black sits at +8.4 IRE: NTSC setup (7.5 IRE) was not removed · white is compressed near code 940: detail above 98.1% is reduced · S-Video input: luma and color arrived apart",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good",
+     "tvl": ">426 TVL"
+    },
+    "luma_4p2": {
+     "text": "−0.1 dB",
+     "value": -0.1,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "−6.6%",
+     "value": -6.6,
+     "band": "out"
+    },
+    "black": {
+     "text": "+8.4 IRE",
+     "value": 8.4,
+     "band": "out"
+    },
+    "clipping": {
+     "text": "white compressed",
+     "value": 1.0,
+     "band": "warn"
+    },
+    "cc_still": {
+     "text": "0.8%",
+     "value": 0.8,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "0.8%",
+     "value": 0.8,
+     "band": "good"
+    },
+    "diag_luma": {
+     "text": "+0.1 dB",
+     "value": 0.1,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "−2.3%",
+     "value": -2.3,
+     "band": "good"
+    },
+    "hue": {
+     "text": "−0.7°",
+     "value": -0.7,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "0.9%",
+     "value": 0.9,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.17 MHz",
+     "value": 1.17,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+78 ns",
+     "value": 78.0,
+     "band": "out"
+    },
+    "ring": {
+     "text": "1.9%",
+     "value": 1.9,
+     "band": "good"
+    },
+    "v300": {
+     "text": "100%",
+     "value": 100.0,
+     "band": "good"
+    }
+   },
+   "position": "top 5 chart lines missing (1 off-raster, 4 blanked); picture 1 line high; field parity reversed",
+   "detail": {
+    "frame": 60,
+    "curve": [
+     [
+      1.616,
+      0.2
+     ],
+     [
+      1.708,
+      0.16
+     ],
+     [
+      1.799,
+      0.19
+     ],
+     [
+      1.891,
+      0.13
+     ],
+     [
+      1.982,
+      0.16
+     ],
+     [
+      2.074,
+      0.18
+     ],
+     [
+      2.165,
+      0.13
+     ],
+     [
+      2.257,
+      0.08
+     ],
+     [
+      2.348,
+      0.08
+     ],
+     [
+      2.44,
+      0.09
+     ],
+     [
+      2.531,
+      0.06
+     ],
+     [
+      2.623,
+      0.06
+     ],
+     [
+      2.714,
+      -0.0
+     ],
+     [
+      2.806,
+      0.04
+     ],
+     [
+      2.897,
+      0.08
+     ],
+     [
+      2.989,
+      0.07
+     ],
+     [
+      3.08,
+      0.06
+     ],
+     [
+      3.172,
+      0.02
+     ],
+     [
+      3.263,
+      0.03
+     ],
+     [
+      3.355,
+      0.05
+     ],
+     [
+      3.446,
+      0.04
+     ],
+     [
+      3.538,
+      0.03
+     ],
+     [
+      3.629,
+      0.06
+     ],
+     [
+      3.721,
+      0.08
+     ],
+     [
+      3.812,
+      0.13
+     ],
+     [
+      3.904,
+      0.15
+     ],
+     [
+      3.995,
+      0.14
+     ],
+     [
+      4.087,
+      0.07
+     ],
+     [
+      4.178,
+      -0.06
+     ],
+     [
+      4.27,
+      -0.16
+     ],
+     [
+      4.361,
+      -0.19
+     ],
+     [
+      4.453,
+      -0.2
+     ],
+     [
+      4.544,
+      -0.18
+     ],
+     [
+      4.636,
+      -0.21
+     ],
+     [
+      4.727,
+      -0.24
+     ],
+     [
+      4.819,
+      -0.42
+     ],
+     [
+      4.91,
+      -0.76
+     ],
+     [
+      5.002,
+      -1.01
+     ],
+     [
+      5.093,
+      -1.34
+     ],
+     [
+      5.185,
+      -1.72
+     ],
+     [
+      5.276,
+      -2.09
+     ],
+     [
+      5.368,
+      -2.53
+     ]
+    ],
+    "response_at": {
+     "3": 0.07,
+     "3.58": 0.04,
+     "4.2": -0.08,
+     "5": -1.01
+    },
+    "decoder_guess": "no composite decoding seen",
+    "raster": {
+     "shift_y_lines": -1,
+     "shift_x_px": -0.28,
+     "field_parity_swapped": true,
+     "lines_lost": {
+      "top": 5,
+      "bottom": 0
+     },
+     "lines_off_raster": {
+      "top": 1,
+      "bottom": 0
+     },
+     "lines_blanked": {
+      "top": 4,
+      "bottom": 0
+     },
+     "px_lost": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "yc": {
+     "cc_diagonal_pct": 0.8,
+     "cc_vertical_pct": 0.8,
+     "cc_radial_pct": 0.8,
+     "cc_moving_pct": 0.8,
+     "diagonal_300_db": 0.1,
+     "diagonal_400_db": 0.1,
+     "notch_depth_db": 0.0,
+     "notch_mhz": 3.26,
+     "dot_crawl_pct": 0.29,
+     "hanging_dots_pct": 0.57
+    }
+   },
+   "place": 23
+  },
+  {
+   "id": "hotronic-at61/composite",
+   "device": "Hotronic-AT61",
+   "input": "composite",
+   "settings_in_file_name": "normalOn, fieldOn, frameOn",
+   "rank": 18.3333,
+   "capture": "composite_hotronic-at61_normalon_fieldon_frameon_machhdcomposite2sdi",
+   "notes": "top 2 chart lines missing (2 off-raster) · right 3 px of the chart missing · picture 2 lines high · picture 2.5 px right · white is clipped at code 940: source levels above 97.1% are lost (2.9% of the range) · no chart color is clipped, but color above 97% saturation would be · decoder guess: 2D (line) comb",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good",
+     "tvl": ">426 TVL"
+    },
+    "luma_4p2": {
+     "text": "−0.2 dB",
+     "value": -0.2,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "0.0%",
+     "value": 0.0,
+     "band": "good"
+    },
+    "black": {
+     "text": "+2.9 IRE",
+     "value": 2.9,
+     "band": "out"
+    },
+    "clipping": {
+     "text": "white clipped",
+     "value": 2.0,
+     "band": "out"
+    },
+    "cc_still": {
+     "text": "90%",
+     "value": 90.0,
+     "band": "out"
+    },
+    "cc_moving": {
+     "text": "28%",
+     "value": 28.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−24 dB",
+     "value": -24.0,
+     "band": "out"
+    },
+    "c_gain": {
+     "text": "+2.8%",
+     "value": 2.8,
+     "band": "good"
+    },
+    "hue": {
+     "text": "+1.4°",
+     "value": 1.4,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.0%",
+     "value": 1.0,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "0.56 MHz",
+     "value": 0.56,
+     "band": "warn"
+    },
+    "yc_delay": {
+     "text": "+10 ns",
+     "value": 10.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.5%",
+     "value": 0.5,
+     "band": "good"
+    },
+    "v300": {
+     "text": "100%",
+     "value": 100.0,
+     "band": "good"
+    }
+   },
+   "position": "top 2 chart lines missing (2 off-raster); right 3 px of the chart missing; picture 2 lines high; picture 2.5 px right",
+   "detail": {
+    "frame": 60,
+    "curve": [
+     [
+      1.616,
+      -0.13
+     ],
+     [
+      1.707,
+      -0.08
+     ],
+     [
+      1.799,
+      -0.07
+     ],
+     [
+      1.89,
+      0.03
+     ],
+     [
+      1.982,
+      0.06
+     ],
+     [
+      2.073,
+      0.03
+     ],
+     [
+      2.165,
+      0.06
+     ],
+     [
+      2.256,
+      -0.09
+     ],
+     [
+      2.348,
+      -0.3
+     ],
+     [
+      2.439,
+      -0.34
+     ],
+     [
+      2.531,
+      -0.33
+     ],
+     [
+      2.622,
+      -0.32
+     ],
+     [
+      2.714,
+      -0.27
+     ],
+     [
+      2.805,
+      -0.12
+     ],
+     [
+      2.897,
+      -0.16
+     ],
+     [
+      2.988,
+      -0.15
+     ],
+     [
+      3.08,
+      -0.04
+     ],
+     [
+      3.171,
+      0.0
+     ],
+     [
+      3.263,
+      0.04
+     ],
+     [
+      3.354,
+      0.08
+     ],
+     [
+      3.446,
+      0.08
+     ],
+     [
+      3.537,
+      0.09
+     ],
+     [
+      3.629,
+      0.0
+     ],
+     [
+      3.72,
+      -0.04
+     ],
+     [
+      3.812,
+      -0.13
+     ],
+     [
+      3.903,
+      -0.61
+     ],
+     [
+      3.995,
+      -0.4
+     ],
+     [
+      4.086,
+      -0.23
+     ],
+     [
+      4.178,
+      -0.19
+     ],
+     [
+      4.269,
+      -0.34
+     ],
+     [
+      4.361,
+      -0.51
+     ],
+     [
+      4.452,
+      -0.6
+     ],
+     [
+      4.544,
+      -0.62
+     ],
+     [
+      4.635,
+      -0.54
+     ],
+     [
+      4.727,
+      -0.55
+     ],
+     [
+      4.818,
+      -0.72
+     ],
+     [
+      4.91,
+      -1.0
+     ],
+     [
+      5.001,
+      -1.38
+     ],
+     [
+      5.093,
+      -1.79
+     ],
+     [
+      5.184,
+      -2.39
+     ],
+     [
+      5.276,
+      -3.0
+     ],
+     [
+      5.367,
+      -3.75
+     ]
+    ],
+    "response_at": {
+     "3": -0.14,
+     "3.58": 0.05,
+     "4.2": -0.23,
+     "5": -1.37
+    },
+    "decoder_guess": "2D (line) comb",
+    "raster": {
+     "shift_y_lines": -2,
+     "shift_x_px": 2.53,
+     "field_parity_swapped": false,
+     "lines_lost": {
+      "top": 2,
+      "bottom": 0
+     },
+     "lines_off_raster": {
+      "top": 2,
+      "bottom": 0
+     },
+     "lines_blanked": {
+      "top": 0,
+      "bottom": 0
+     },
+     "px_lost": {
+      "left": 0,
+      "right": 3
+     }
+    },
+    "yc": {
+     "cc_diagonal_pct": 90.4,
+     "cc_vertical_pct": 0.3,
+     "cc_radial_pct": 13.4,
+     "cc_moving_pct": 27.7,
+     "diagonal_300_db": -23.1,
+     "diagonal_400_db": -24.5,
+     "notch_depth_db": 0.3,
+     "notch_mhz": 3.9,
+     "dot_crawl_pct": 0.03,
+     "hanging_dots_pct": 0.07
+    }
+   },
+   "place": 24
+  },
+  {
+   "id": "leitch-x75-a3d-4/svideo",
+   "device": "Leitch-X75-A3d (4)",
+   "input": "S-Video",
+   "settings_in_file_name": "tbcOn",
+   "rank": 18.5333,
+   "capture": "svideo_leitch-x75-a3d_tbcon_sdi",
+   "notes": "picture 0.9 px left · chroma is clipped at code 898: color above 89% saturation is lost (seen on RED_100) · S-Video input: luma and color arrived apart",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good",
+     "tvl": ">426 TVL"
+    },
+    "luma_4p2": {
+     "text": "−0.5 dB",
+     "value": -0.5,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+1.0%",
+     "value": 1.0,
+     "band": "good"
+    },
+    "black": {
+     "text": "−1.0 IRE",
+     "value": -1.0,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "chroma clipped",
+     "value": 2.0,
+     "band": "out"
+    },
+    "cc_still": {
+     "text": "0.3%",
+     "value": 0.3,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "0.2%",
+     "value": 0.2,
+     "band": "good"
+    },
+    "diag_luma": {
+     "text": "−0.5 dB",
+     "value": -0.5,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "−2.8%",
+     "value": -2.8,
+     "band": "good"
+    },
+    "hue": {
+     "text": "−0.9°",
+     "value": -0.9,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.8%",
+     "value": 1.8,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "0.61 MHz",
+     "value": 0.61,
+     "band": "warn"
+    },
+    "yc_delay": {
+     "text": "−67 ns",
+     "value": -67.0,
+     "band": "warn"
+    },
+    "ring": {
+     "text": "0.1%",
+     "value": 0.1,
+     "band": "good"
+    },
+    "v300": {
+     "text": "99%",
+     "value": 99.0,
+     "band": "good"
+    }
+   },
+   "position": "picture 0.9 px left",
+   "detail": {
+    "frame": 60,
+    "curve": [
+     [
+      1.616,
+      -0.23
+     ],
+     [
+      1.707,
+      -0.27
+     ],
+     [
+      1.799,
+      -0.3
+     ],
+     [
+      1.89,
+      -0.31
+     ],
+     [
+      1.982,
+      -0.32
+     ],
+     [
+      2.073,
+      -0.35
+     ],
+     [
+      2.165,
+      -0.36
+     ],
+     [
+      2.256,
+      -0.39
+     ],
+     [
+      2.348,
+      -0.45
+     ],
+     [
+      2.439,
+      -0.48
+     ],
+     [
+      2.531,
+      -0.47
+     ],
+     [
+      2.622,
+      -0.49
+     ],
+     [
+      2.714,
+      -0.52
+     ],
+     [
+      2.805,
+      -0.51
+     ],
+     [
+      2.897,
+      -0.52
+     ],
+     [
+      2.988,
+      -0.56
+     ],
+     [
+      3.08,
+      -0.54
+     ],
+     [
+      3.171,
+      -0.56
+     ],
+     [
+      3.263,
+      -0.55
+     ],
+     [
+      3.354,
+      -0.53
+     ],
+     [
+      3.446,
+      -0.51
+     ],
+     [
+      3.537,
+      -0.54
+     ],
+     [
+      3.629,
+      -0.53
+     ],
+     [
+      3.72,
+      -0.51
+     ],
+     [
+      3.812,
+      -0.5
+     ],
+     [
+      3.903,
+      -0.47
+     ],
+     [
+      3.995,
+      -0.43
+     ],
+     [
+      4.086,
+      -0.46
+     ],
+     [
+      4.178,
+      -0.47
+     ],
+     [
+      4.269,
+      -0.44
+     ],
+     [
+      4.361,
+      -0.45
+     ],
+     [
+      4.452,
+      -0.41
+     ],
+     [
+      4.544,
+      -0.37
+     ],
+     [
+      4.635,
+      -0.37
+     ],
+     [
+      4.727,
+      -0.36
+     ],
+     [
+      4.818,
+      -0.4
+     ],
+     [
+      4.91,
+      -0.42
+     ],
+     [
+      5.001,
+      -0.36
+     ],
+     [
+      5.093,
+      -0.32
+     ],
+     [
+      5.184,
+      -0.3
+     ],
+     [
+      5.276,
+      -0.31
+     ],
+     [
+      5.367,
+      -0.31
+     ]
+    ],
+    "response_at": {
+     "3": -0.55,
+     "3.58": -0.54,
+     "4.2": -0.46,
+     "5": -0.36
+    },
+    "decoder_guess": "no composite decoding seen",
+    "raster": {
+     "shift_y_lines": 0,
+     "shift_x_px": -0.87,
+     "field_parity_swapped": false,
+     "lines_lost": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_off_raster": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_blanked": {
+      "top": 0,
+      "bottom": 0
+     },
+     "px_lost": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "yc": {
+     "cc_diagonal_pct": 0.2,
+     "cc_vertical_pct": 0.3,
+     "cc_radial_pct": 0.3,
+     "cc_moving_pct": 0.2,
+     "diagonal_300_db": -0.5,
+     "diagonal_400_db": -0.5,
+     "notch_depth_db": 0.1,
+     "notch_mhz": 3.54,
+     "dot_crawl_pct": 0.21,
+     "hanging_dots_pct": 0.21
+    }
+   },
+   "place": 25
+  },
+  {
+   "id": "datavideo-se-900/composite",
+   "device": "DataVideo-SE-900",
+   "input": "composite",
+   "settings_in_file_name": "no settings named",
+   "rank": 18.6667,
+   "capture": "composite_datavideo-se-900_sdi",
+   "notes": "top 3 chart lines missing (3 blanked) · bottom 3 chart lines missing (3 blanked) · decoder guess: 2D (line) comb",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good",
+     "tvl": ">426 TVL"
+    },
+    "luma_4p2": {
+     "text": "−0.9 dB",
+     "value": -0.9,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+1.3%",
+     "value": 1.3,
+     "band": "good"
+    },
+    "black": {
+     "text": "−1.1 IRE",
+     "value": -1.1,
+     "band": "warn"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "94%",
+     "value": 94.0,
+     "band": "out"
+    },
+    "cc_moving": {
+     "text": "32%",
+     "value": 32.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−49 dB",
+     "value": -49.0,
+     "band": "out"
+    },
+    "c_gain": {
+     "text": "+2.1%",
+     "value": 2.1,
+     "band": "good"
+    },
+    "hue": {
+     "text": "−0.4°",
+     "value": -0.4,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "2.1%",
+     "value": 2.1,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "0.62 MHz",
+     "value": 0.62,
+     "band": "warn"
+    },
+    "yc_delay": {
+     "text": "+7 ns",
+     "value": 7.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.0%",
+     "value": 0.0,
+     "band": "good"
+    },
+    "v300": {
+     "text": "99%",
+     "value": 99.0,
+     "band": "good"
+    }
+   },
+   "position": "top 3 chart lines missing (3 blanked); bottom 3 chart lines missing (3 blanked)",
+   "detail": {
+    "frame": 60,
+    "curve": [
+     [
+      1.616,
+      -0.3
+     ],
+     [
+      1.708,
+      -0.34
+     ],
+     [
+      1.799,
+      -0.34
+     ],
+     [
+      1.891,
+      -0.38
+     ],
+     [
+      1.982,
+      -0.36
+     ],
+     [
+      2.074,
+      -0.38
+     ],
+     [
+      2.165,
+      -0.38
+     ],
+     [
+      2.257,
+      -0.41
+     ],
+     [
+      2.348,
+      -0.42
+     ],
+     [
+      2.44,
+      -0.44
+     ],
+     [
+      2.531,
+      -0.43
+     ],
+     [
+      2.623,
+      -0.44
+     ],
+     [
+      2.714,
+      -0.47
+     ],
+     [
+      2.806,
+      -0.47
+     ],
+     [
+      2.897,
+      -0.48
+     ],
+     [
+      2.989,
+      -0.47
+     ],
+     [
+      3.08,
+      -0.49
+     ],
+     [
+      3.172,
+      -0.55
+     ],
+     [
+      3.263,
+      -0.57
+     ],
+     [
+      3.355,
+      -0.57
+     ],
+     [
+      3.446,
+      -0.53
+     ],
+     [
+      3.538,
+      -0.53
+     ],
+     [
+      3.629,
+      -0.57
+     ],
+     [
+      3.721,
+      -0.61
+     ],
+     [
+      3.812,
+      -0.65
+     ],
+     [
+      3.904,
+      -0.7
+     ],
+     [
+      3.995,
+      -0.75
+     ],
+     [
+      4.087,
+      -0.77
+     ],
+     [
+      4.178,
+      -0.84
+     ],
+     [
+      4.27,
+      -0.9
+     ],
+     [
+      4.361,
+      -0.96
+     ],
+     [
+      4.453,
+      -0.96
+     ],
+     [
+      4.544,
+      -1.08
+     ],
+     [
+      4.636,
+      -1.18
+     ],
+     [
+      4.727,
+      -1.25
+     ],
+     [
+      4.819,
+      -1.37
+     ],
+     [
+      4.91,
+      -1.54
+     ],
+     [
+      5.002,
+      -1.53
+     ],
+     [
+      5.093,
+      -1.82
+     ],
+     [
+      5.185,
+      -1.94
+     ],
+     [
+      5.276,
+      -2.1
+     ],
+     [
+      5.368,
+      -2.21
+     ]
+    ],
+    "response_at": {
+     "3": -0.48,
+     "3.58": -0.55,
+     "4.2": -0.86,
+     "5": -1.53
+    },
+    "decoder_guess": "2D (line) comb",
+    "raster": {
+     "shift_y_lines": 0,
+     "shift_x_px": 0.11,
+     "field_parity_swapped": false,
+     "lines_lost": {
+      "top": 3,
+      "bottom": 3
+     },
+     "lines_off_raster": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_blanked": {
+      "top": 3,
+      "bottom": 3
+     },
+     "px_lost": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "yc": {
+     "cc_diagonal_pct": 94.3,
+     "cc_vertical_pct": 0.9,
+     "cc_radial_pct": 15.0,
+     "cc_moving_pct": 31.7,
+     "diagonal_300_db": -9.8,
+     "diagonal_400_db": -48.9,
+     "notch_depth_db": 0.0,
+     "notch_mhz": 3.26,
+     "dot_crawl_pct": 0.7,
+     "hanging_dots_pct": 1.08
+    }
+   },
+   "place": 26
+  },
+  {
+   "id": "panasonic-es35v/composite",
+   "device": "Panasonic-ES35V",
+   "input": "composite",
+   "settings_in_file_name": "no settings named",
+   "rank": 18.9333,
+   "capture": "composite_panasonic-es35v_component",
+   "notes": "top 5 chart lines missing (1 off-raster, 4 blanked) · picture 1 line high · black sits at +8.0 IRE: NTSC setup (7.5 IRE) was not removed · white is clipped at code 940: source levels above 95.4% are lost (4.6% of the range) · decoder guess: 3D (frame) comb",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good",
+     "tvl": ">426 TVL"
+    },
+    "luma_4p2": {
+     "text": "−0.3 dB",
+     "value": -0.3,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "−3.6%",
+     "value": -3.6,
+     "band": "warn"
+    },
+    "black": {
+     "text": "+8.0 IRE",
+     "value": 8.0,
+     "band": "out"
+    },
+    "clipping": {
+     "text": "white clipped",
+     "value": 2.0,
+     "band": "out"
+    },
+    "cc_still": {
+     "text": "0.9%",
+     "value": 0.9,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "38%",
+     "value": 38.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−0.1 dB",
+     "value": -0.1,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "−2.6%",
+     "value": -2.6,
+     "band": "good"
+    },
+    "hue": {
+     "text": "+0.1°",
+     "value": 0.1,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "0.8%",
+     "value": 0.8,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.19 MHz",
+     "value": 1.19,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+83 ns",
+     "value": 83.0,
+     "band": "out"
+    },
+    "ring": {
+     "text": "1.6%",
+     "value": 1.6,
+     "band": "good"
+    },
+    "v300": {
+     "text": "98%",
+     "value": 98.0,
+     "band": "good"
+    }
+   },
+   "position": "top 5 chart lines missing (1 off-raster, 4 blanked); picture 1 line high; field parity reversed",
+   "detail": {
+    "frame": 60,
+    "curve": [
+     [
+      1.616,
+      -0.01
+     ],
+     [
+      1.708,
+      -0.03
+     ],
+     [
+      1.799,
+      -0.02
+     ],
+     [
+      1.891,
+      -0.05
+     ],
+     [
+      1.982,
+      -0.03
+     ],
+     [
+      2.074,
+      -0.03
+     ],
+     [
+      2.165,
+      -0.06
+     ],
+     [
+      2.257,
+      -0.12
+     ],
+     [
+      2.348,
+      -0.1
+     ],
+     [
+      2.44,
+      -0.09
+     ],
+     [
+      2.531,
+      -0.1
+     ],
+     [
+      2.623,
+      -0.11
+     ],
+     [
+      2.714,
+      -0.19
+     ],
+     [
+      2.806,
+      -0.13
+     ],
+     [
+      2.897,
+      -0.08
+     ],
+     [
+      2.989,
+      -0.06
+     ],
+     [
+      3.08,
+      -0.11
+     ],
+     [
+      3.172,
+      -0.15
+     ],
+     [
+      3.263,
+      -0.14
+     ],
+     [
+      3.355,
+      -0.16
+     ],
+     [
+      3.446,
+      -0.13
+     ],
+     [
+      3.538,
+      -0.14
+     ],
+     [
+      3.629,
+      -0.13
+     ],
+     [
+      3.721,
+      -0.04
+     ],
+     [
+      3.812,
+      -0.01
+     ],
+     [
+      3.904,
+      0.02
+     ],
+     [
+      3.995,
+      -0.02
+     ],
+     [
+      4.087,
+      -0.14
+     ],
+     [
+      4.178,
+      -0.26
+     ],
+     [
+      4.27,
+      -0.34
+     ],
+     [
+      4.361,
+      -0.39
+     ],
+     [
+      4.453,
+      -0.45
+     ],
+     [
+      4.544,
+      -0.41
+     ],
+     [
+      4.636,
+      -0.46
+     ],
+     [
+      4.727,
+      -0.5
+     ],
+     [
+      4.819,
+      -0.62
+     ],
+     [
+      4.91,
+      -0.86
+     ],
+     [
+      5.002,
+      -1.1
+     ],
+     [
+      5.093,
+      -1.42
+     ],
+     [
+      5.185,
+      -1.76
+     ],
+     [
+      5.276,
+      -2.19
+     ],
+     [
+      5.368,
+      -2.48
+     ]
+    ],
+    "response_at": {
+     "3": -0.07,
+     "3.58": -0.13,
+     "4.2": -0.28,
+     "5": -1.1
+    },
+    "decoder_guess": "3D (frame) comb",
+    "raster": {
+     "shift_y_lines": -1,
+     "shift_x_px": -0.3,
+     "field_parity_swapped": true,
+     "lines_lost": {
+      "top": 5,
+      "bottom": 0
+     },
+     "lines_off_raster": {
+      "top": 1,
+      "bottom": 0
+     },
+     "lines_blanked": {
+      "top": 4,
+      "bottom": 0
+     },
+     "px_lost": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "yc": {
+     "cc_diagonal_pct": 0.8,
+     "cc_vertical_pct": 0.9,
+     "cc_radial_pct": 0.8,
+     "cc_moving_pct": 37.7,
+     "diagonal_300_db": -0.1,
+     "diagonal_400_db": -0.1,
+     "notch_depth_db": 0.0,
+     "notch_mhz": 3.26,
+     "dot_crawl_pct": 0.45,
+     "hanging_dots_pct": 0.61
+    }
+   },
+   "place": 27
+  },
+  {
+   "id": "leitch-x75-2/svideo",
+   "device": "Leitch-X75 (2)",
+   "input": "S-Video",
+   "settings_in_file_name": "tbcOn",
+   "rank": 19.5333,
+   "capture": "svideo_leitch-x75_tbcon_sdi",
+   "notes": "picture 1.0 px right · chroma is clipped at code 940: color above 92% saturation is lost (seen on RED_100) · S-Video input: luma and color arrived apart, yet the Y/C figures resemble a 3D (frame) comb",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good",
+     "tvl": ">426 TVL"
+    },
+    "luma_4p2": {
+     "text": "−0.8 dB",
+     "value": -0.8,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "−0.6%",
+     "value": -0.6,
+     "band": "good"
+    },
+    "black": {
+     "text": "+1.2 IRE",
+     "value": 1.2,
+     "band": "warn"
+    },
+    "clipping": {
+     "text": "chroma clipped",
+     "value": 2.0,
+     "band": "out"
+    },
+    "cc_still": {
+     "text": "0.4%",
+     "value": 0.4,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "24%",
+     "value": 24.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−0.8 dB",
+     "value": -0.8,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "+3.4%",
+     "value": 3.4,
+     "band": "good"
+    },
+    "hue": {
+     "text": "−0.5°",
+     "value": -0.5,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.4%",
+     "value": 1.4,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "0.61 MHz",
+     "value": 0.61,
+     "band": "warn"
+    },
+    "yc_delay": {
+     "text": "−69 ns",
+     "value": -69.0,
+     "band": "warn"
+    },
+    "ring": {
+     "text": "0.0%",
+     "value": 0.0,
+     "band": "good"
+    },
+    "v300": {
+     "text": "98%",
+     "value": 98.0,
+     "band": "good"
+    }
+   },
+   "position": "picture 1.0 px right",
+   "detail": {
+    "frame": 60,
+    "curve": [
+     [
+      1.616,
+      -0.5
+     ],
+     [
+      1.707,
+      -0.54
+     ],
+     [
+      1.799,
+      -0.57
+     ],
+     [
+      1.89,
+      -0.61
+     ],
+     [
+      1.982,
+      -0.61
+     ],
+     [
+      2.073,
+      -0.66
+     ],
+     [
+      2.165,
+      -0.7
+     ],
+     [
+      2.256,
+      -0.75
+     ],
+     [
+      2.348,
+      -0.76
+     ],
+     [
+      2.439,
+      -0.81
+     ],
+     [
+      2.531,
+      -0.81
+     ],
+     [
+      2.623,
+      -0.83
+     ],
+     [
+      2.714,
+      -0.87
+     ],
+     [
+      2.806,
+      -0.87
+     ],
+     [
+      2.897,
+      -0.87
+     ],
+     [
+      2.989,
+      -0.88
+     ],
+     [
+      3.08,
+      -0.91
+     ],
+     [
+      3.172,
+      -0.92
+     ],
+     [
+      3.263,
+      -0.88
+     ],
+     [
+      3.355,
+      -0.85
+     ],
+     [
+      3.446,
+      -0.85
+     ],
+     [
+      3.538,
+      -0.88
+     ],
+     [
+      3.629,
+      -0.9
+     ],
+     [
+      3.721,
+      -0.87
+     ],
+     [
+      3.812,
+      -0.82
+     ],
+     [
+      3.904,
+      -0.75
+     ],
+     [
+      3.995,
+      -0.72
+     ],
+     [
+      4.087,
+      -0.76
+     ],
+     [
+      4.178,
+      -0.78
+     ],
+     [
+      4.27,
+      -0.82
+     ],
+     [
+      4.361,
+      -0.78
+     ],
+     [
+      4.453,
+      -0.72
+     ],
+     [
+      4.544,
+      -0.58
+     ],
+     [
+      4.636,
+      -0.52
+     ],
+     [
+      4.727,
+      -0.54
+     ],
+     [
+      4.819,
+      -0.56
+     ],
+     [
+      4.91,
+      -0.68
+     ],
+     [
+      5.002,
+      -0.71
+     ],
+     [
+      5.093,
+      -0.76
+     ],
+     [
+      5.185,
+      -0.77
+     ],
+     [
+      5.276,
+      -0.83
+     ],
+     [
+      5.368,
+      -0.76
+     ]
+    ],
+    "response_at": {
+     "3": -0.89,
+     "3.58": -0.89,
+     "4.2": -0.79,
+     "5": -0.71
+    },
+    "decoder_guess": "3D (frame) comb",
+    "raster": {
+     "shift_y_lines": 0,
+     "shift_x_px": 0.97,
+     "field_parity_swapped": false,
+     "lines_lost": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_off_raster": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_blanked": {
+      "top": 0,
+      "bottom": 0
+     },
+     "px_lost": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "yc": {
+     "cc_diagonal_pct": 0.4,
+     "cc_vertical_pct": 0.4,
+     "cc_radial_pct": 0.4,
+     "cc_moving_pct": 24.5,
+     "diagonal_300_db": -0.8,
+     "diagonal_400_db": -0.8,
+     "notch_depth_db": 0.1,
+     "notch_mhz": 3.63,
+     "dot_crawl_pct": 0.17,
+     "hanging_dots_pct": 0.2
+    }
+   },
+   "place": 28
+  },
+  {
+   "id": "leitch-x75-1/svideo",
+   "device": "Leitch-X75 (1)",
+   "input": "S-Video",
+   "settings_in_file_name": "tbcOff",
+   "rank": 19.8667,
+   "capture": "svideo_leitch-x75_tbcoff_sdi",
+   "notes": "picture 1.0 px right · chroma is clipped at code 940: color above 92% saturation is lost (seen on RED_100) · S-Video input: luma and color arrived apart, yet the Y/C figures resemble a 3D (frame) comb",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good",
+     "tvl": ">426 TVL"
+    },
+    "luma_4p2": {
+     "text": "−0.8 dB",
+     "value": -0.8,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "−0.7%",
+     "value": -0.7,
+     "band": "good"
+    },
+    "black": {
+     "text": "+1.1 IRE",
+     "value": 1.1,
+     "band": "warn"
+    },
+    "clipping": {
+     "text": "chroma clipped",
+     "value": 2.0,
+     "band": "out"
+    },
+    "cc_still": {
+     "text": "0.4%",
+     "value": 0.4,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "24%",
+     "value": 24.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−0.8 dB",
+     "value": -0.8,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "+3.4%",
+     "value": 3.4,
+     "band": "good"
+    },
+    "hue": {
+     "text": "−0.6°",
+     "value": -0.6,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.4%",
+     "value": 1.4,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "0.61 MHz",
+     "value": 0.61,
+     "band": "warn"
+    },
+    "yc_delay": {
+     "text": "−70 ns",
+     "value": -70.0,
+     "band": "warn"
+    },
+    "ring": {
+     "text": "0.0%",
+     "value": 0.0,
+     "band": "good"
+    },
+    "v300": {
+     "text": "98%",
+     "value": 98.0,
+     "band": "good"
+    }
+   },
+   "position": "picture 1.0 px right",
+   "detail": {
+    "frame": 60,
+    "curve": [
+     [
+      1.616,
+      -0.5
+     ],
+     [
+      1.707,
+      -0.55
+     ],
+     [
+      1.799,
+      -0.57
+     ],
+     [
+      1.89,
+      -0.61
+     ],
+     [
+      1.982,
+      -0.63
+     ],
+     [
+      2.073,
+      -0.67
+     ],
+     [
+      2.165,
+      -0.71
+     ],
+     [
+      2.256,
+      -0.75
+     ],
+     [
+      2.348,
+      -0.76
+     ],
+     [
+      2.439,
+      -0.82
+     ],
+     [
+      2.531,
+      -0.83
+     ],
+     [
+      2.622,
+      -0.83
+     ],
+     [
+      2.714,
+      -0.88
+     ],
+     [
+      2.805,
+      -0.88
+     ],
+     [
+      2.897,
+      -0.87
+     ],
+     [
+      2.988,
+      -0.88
+     ],
+     [
+      3.08,
+      -0.9
+     ],
+     [
+      3.171,
+      -0.93
+     ],
+     [
+      3.263,
+      -0.89
+     ],
+     [
+      3.354,
+      -0.83
+     ],
+     [
+      3.446,
+      -0.85
+     ],
+     [
+      3.537,
+      -0.88
+     ],
+     [
+      3.629,
+      -0.89
+     ],
+     [
+      3.72,
+      -0.87
+     ],
+     [
+      3.812,
+      -0.8
+     ],
+     [
+      3.903,
+      -0.73
+     ],
+     [
+      3.995,
+      -0.73
+     ],
+     [
+      4.086,
+      -0.76
+     ],
+     [
+      4.178,
+      -0.78
+     ],
+     [
+      4.269,
+      -0.79
+     ],
+     [
+      4.361,
+      -0.78
+     ],
+     [
+      4.452,
+      -0.71
+     ],
+     [
+      4.544,
+      -0.61
+     ],
+     [
+      4.635,
+      -0.51
+     ],
+     [
+      4.727,
+      -0.48
+     ],
+     [
+      4.818,
+      -0.53
+     ],
+     [
+      4.91,
+      -0.68
+     ],
+     [
+      5.001,
+      -0.68
+     ],
+     [
+      5.093,
+      -0.75
+     ],
+     [
+      5.184,
+      -0.81
+     ],
+     [
+      5.276,
+      -0.82
+     ],
+     [
+      5.368,
+      -0.79
+     ]
+    ],
+    "response_at": {
+     "3": -0.88,
+     "3.58": -0.89,
+     "4.2": -0.78,
+     "5": -0.68
+    },
+    "decoder_guess": "3D (frame) comb",
+    "raster": {
+     "shift_y_lines": 0,
+     "shift_x_px": 0.98,
+     "field_parity_swapped": false,
+     "lines_lost": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_off_raster": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_blanked": {
+      "top": 0,
+      "bottom": 0
+     },
+     "px_lost": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "yc": {
+     "cc_diagonal_pct": 0.4,
+     "cc_vertical_pct": 0.4,
+     "cc_radial_pct": 0.4,
+     "cc_moving_pct": 24.4,
+     "diagonal_300_db": -0.8,
+     "diagonal_400_db": -0.8,
+     "notch_depth_db": 0.1,
+     "notch_mhz": 3.63,
+     "dot_crawl_pct": 0.18,
+     "hanging_dots_pct": 0.21
+    }
+   },
+   "place": 29
+  },
+  {
+   "id": "leitch-x75-2/composite",
+   "device": "Leitch-X75 (2)",
+   "input": "composite",
+   "settings_in_file_name": "tbcOn",
+   "rank": 20.8,
+   "capture": "composite_leitch-x75_tbcon_sdi",
+   "notes": "chart position degraded: landmark fit disagrees with the picture locator by 6.7 px · picture 1.1 px right · decoder guess: notch filter",
+   "figures": {
+    "luma_m6db": {
+     "text": "1.80 MHz",
+     "value": 1.8,
+     "band": "out",
+     "tvl": "143 TVL"
+    },
+    "luma_4p2": {
+     "text": "−21.0 dB",
+     "value": -21.0,
+     "band": "out"
+    },
+    "luma_gain": {
+     "text": "−0.3%",
+     "value": -0.3,
+     "band": "good"
+    },
+    "black": {
+     "text": "+0.2 IRE",
+     "value": 0.2,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "100%",
+     "value": 100.0,
+     "band": "out"
+    },
+    "cc_moving": {
+     "text": "63%",
+     "value": 63.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−66 dB",
+     "value": -66.0,
+     "band": "out"
+    },
+    "c_gain": {
+     "text": "−5.8%",
+     "value": -5.8,
+     "band": "warn"
+    },
+    "hue": {
+     "text": "−0.5°",
+     "value": -0.5,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.4%",
+     "value": 1.4,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.11 MHz",
+     "value": 1.11,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+4 ns",
+     "value": 4.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.0%",
+     "value": 0.0,
+     "band": "good"
+    },
+    "v300": {
+     "text": "96%",
+     "value": 96.0,
+     "band": "good"
+    }
+   },
+   "position": "picture 1.1 px right; position found with less confidence (degraded)",
+   "detail": {
+    "frame": 60,
+    "curve": [
+     [
+      1.616,
+      -4.71
+     ],
+     [
+      1.708,
+      -5.29
+     ],
+     [
+      1.799,
+      -5.95
+     ],
+     [
+      1.891,
+      -6.69
+     ],
+     [
+      1.982,
+      -7.42
+     ],
+     [
+      2.074,
+      -8.26
+     ],
+     [
+      2.165,
+      -9.18
+     ],
+     [
+      2.257,
+      -10.15
+     ],
+     [
+      2.348,
+      -11.28
+     ],
+     [
+      2.44,
+      -12.51
+     ],
+     [
+      2.531,
+      -13.76
+     ],
+     [
+      2.623,
+      -15.24
+     ],
+     [
+      2.714,
+      -16.86
+     ],
+     [
+      2.806,
+      -18.73
+     ],
+     [
+      2.897,
+      -20.9
+     ],
+     [
+      2.989,
+      -23.23
+     ],
+     [
+      3.08,
+      -26.08
+     ],
+     [
+      3.172,
+      -29.72
+     ],
+     [
+      3.263,
+      -34.05
+     ],
+     [
+      3.355,
+      -40.15
+     ],
+     [
+      3.446,
+      -41.67
+     ],
+     [
+      3.538,
+      -46.67
+     ],
+     [
+      3.629,
+      -51.18
+     ],
+     [
+      3.721,
+      -44.19
+     ],
+     [
+      3.812,
+      -36.06
+     ],
+     [
+      3.904,
+      -29.87
+     ],
+     [
+      3.995,
+      -25.51
+     ],
+     [
+      4.087,
+      -23.85
+     ],
+     [
+      4.178,
+      -21.62
+     ],
+     [
+      4.27,
+      -19.34
+     ],
+     [
+      4.361,
+      -17.41
+     ],
+     [
+      4.453,
+      -15.42
+     ],
+     [
+      4.544,
+      -13.42
+     ],
+     [
+      4.636,
+      -12.0
+     ],
+     [
+      4.727,
+      -10.84
+     ],
+     [
+      4.819,
+      -9.81
+     ],
+     [
+      4.91,
+      -9.18
+     ],
+     [
+      5.002,
+      -8.23
+     ],
+     [
+      5.093,
+      -7.52
+     ],
+     [
+      5.185,
+      -6.77
+     ],
+     [
+      5.276,
+      -6.0
+     ],
+     [
+      5.368,
+      -5.17
+     ]
+    ],
+    "response_at": {
+     "3": -23.53,
+     "3.58": -48.47,
+     "4.2": -21.02,
+     "5": -8.24
+    },
+    "decoder_guess": "notch filter",
+    "raster": {
+     "shift_y_lines": 0,
+     "shift_x_px": 1.07,
+     "field_parity_swapped": false,
+     "lines_lost": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_off_raster": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_blanked": {
+      "top": 0,
+      "bottom": 0
+     },
+     "px_lost": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "yc": {
+     "cc_diagonal_pct": 99.7,
+     "cc_vertical_pct": 99.1,
+     "cc_radial_pct": 43.6,
+     "cc_moving_pct": 62.5,
+     "diagonal_300_db": -15.9,
+     "diagonal_400_db": -66.0,
+     "notch_depth_db": 31.9,
+     "notch_mhz": 3.63,
+     "dot_crawl_pct": 0.06,
+     "hanging_dots_pct": 0.1
+    }
+   },
+   "place": 30
+  },
+  {
+   "id": "fora-fa-9100/composite",
+   "device": "FORA-FA-9100",
+   "input": "composite",
+   "settings_in_file_name": "no settings named",
+   "rank": 21.4667,
+   "capture": "composite_fora-fa-9100_sdi",
+   "notes": "black sits at +7.3 IRE: NTSC setup (7.5 IRE) was not removed · decoder guess: 3D (frame) comb",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good",
+     "tvl": ">426 TVL"
+    },
+    "luma_4p2": {
+     "text": "−0.6 dB",
+     "value": -0.6,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "−8.4%",
+     "value": -8.4,
+     "band": "out"
+    },
+    "black": {
+     "text": "+7.3 IRE",
+     "value": 7.3,
+     "band": "out"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.3%",
+     "value": 0.3,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "33%",
+     "value": 33.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−0.6 dB",
+     "value": -0.6,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "−11.3%",
+     "value": -11.3,
+     "band": "out"
+    },
+    "hue": {
+     "text": "−3.3°",
+     "value": -3.3,
+     "band": "warn"
+    },
+    "c_err": {
+     "text": "2.2%",
+     "value": 2.2,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "0.78 MHz",
+     "value": 0.78,
+     "band": "warn"
+    },
+    "yc_delay": {
+     "text": "−50 ns",
+     "value": -50.0,
+     "band": "warn"
+    },
+    "ring": {
+     "text": "0.0%",
+     "value": 0.0,
+     "band": "good"
+    },
+    "v300": {
+     "text": "98%",
+     "value": 98.0,
+     "band": "good"
+    }
+   },
+   "position": "in place, whole",
+   "detail": {
+    "frame": 60,
+    "curve": [
+     [
+      1.616,
+      -0.4
+     ],
+     [
+      1.707,
+      -0.41
+     ],
+     [
+      1.799,
+      -0.43
+     ],
+     [
+      1.89,
+      -0.44
+     ],
+     [
+      1.982,
+      -0.43
+     ],
+     [
+      2.073,
+      -0.45
+     ],
+     [
+      2.165,
+      -0.45
+     ],
+     [
+      2.256,
+      -0.47
+     ],
+     [
+      2.348,
+      -0.49
+     ],
+     [
+      2.439,
+      -0.5
+     ],
+     [
+      2.531,
+      -0.48
+     ],
+     [
+      2.622,
+      -0.49
+     ],
+     [
+      2.714,
+      -0.52
+     ],
+     [
+      2.805,
+      -0.52
+     ],
+     [
+      2.897,
+      -0.53
+     ],
+     [
+      2.988,
+      -0.56
+     ],
+     [
+      3.08,
+      -0.55
+     ],
+     [
+      3.171,
+      -0.57
+     ],
+     [
+      3.263,
+      -0.6
+     ],
+     [
+      3.354,
+      -0.61
+     ],
+     [
+      3.446,
+      -0.62
+     ],
+     [
+      3.537,
+      -0.64
+     ],
+     [
+      3.629,
+      -0.62
+     ],
+     [
+      3.72,
+      -0.63
+     ],
+     [
+      3.812,
+      -0.65
+     ],
+     [
+      3.903,
+      -0.66
+     ],
+     [
+      3.995,
+      -0.68
+     ],
+     [
+      4.086,
+      -0.66
+     ],
+     [
+      4.178,
+      -0.6
+     ],
+     [
+      4.269,
+      -0.55
+     ],
+     [
+      4.361,
+      -0.55
+     ],
+     [
+      4.452,
+      -0.6
+     ],
+     [
+      4.544,
+      -0.62
+     ],
+     [
+      4.635,
+      -0.63
+     ],
+     [
+      4.727,
+      -0.61
+     ],
+     [
+      4.818,
+      -0.59
+     ],
+     [
+      4.91,
+      -0.57
+     ],
+     [
+      5.001,
+      -0.48
+     ],
+     [
+      5.092,
+      -0.43
+     ],
+     [
+      5.184,
+      -0.43
+     ],
+     [
+      5.275,
+      -0.52
+     ],
+     [
+      5.367,
+      -0.63
+     ]
+    ],
+    "response_at": {
+     "3": -0.56,
+     "3.58": -0.63,
+     "4.2": -0.59,
+     "5": -0.48
+    },
+    "decoder_guess": "3D (frame) comb",
+    "raster": {
+     "shift_y_lines": 0,
+     "shift_x_px": 0.33,
+     "field_parity_swapped": false,
+     "lines_lost": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_off_raster": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_blanked": {
+      "top": 0,
+      "bottom": 0
+     },
+     "px_lost": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "yc": {
+     "cc_diagonal_pct": 0.3,
+     "cc_vertical_pct": 0.3,
+     "cc_radial_pct": 0.2,
+     "cc_moving_pct": 32.6,
+     "diagonal_300_db": -0.5,
+     "diagonal_400_db": -0.6,
+     "notch_depth_db": 0.1,
+     "notch_mhz": 3.99,
+     "dot_crawl_pct": 0.19,
+     "hanging_dots_pct": 0.26
+    }
+   },
+   "place": 31
+  },
+  {
+   "id": "dps-470-2/composite",
+   "device": "DPS-470 (2)",
+   "input": "composite",
+   "settings_in_file_name": "syncmodeTbc, tbcExtreme",
+   "rank": 22.9333,
+   "capture": "composite_dps-470_syncmodetbc_tbcextreme_sdi",
+   "notes": "picture 1.9 px right · decoder guess: 2D (line) comb",
+   "figures": {
+    "luma_m6db": {
+     "text": "3.11 MHz",
+     "value": 3.11,
+     "band": "warn",
+     "tvl": "247 TVL"
+    },
+    "luma_4p2": {
+     "text": "−4.1 dB",
+     "value": -4.1,
+     "band": "out"
+    },
+    "luma_gain": {
+     "text": "−0.5%",
+     "value": -0.5,
+     "band": "good"
+    },
+    "black": {
+     "text": "0.0 IRE",
+     "value": 0.0,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "96%",
+     "value": 96.0,
+     "band": "out"
+    },
+    "cc_moving": {
+     "text": "37%",
+     "value": 37.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−49 dB",
+     "value": -49.0,
+     "band": "out"
+    },
+    "c_gain": {
+     "text": "−6.3%",
+     "value": -6.3,
+     "band": "warn"
+    },
+    "hue": {
+     "text": "−0.3°",
+     "value": -0.3,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.8%",
+     "value": 1.8,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "0.67 MHz",
+     "value": 0.67,
+     "band": "warn"
+    },
+    "yc_delay": {
+     "text": "−15 ns",
+     "value": -15.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "5.4%",
+     "value": 5.4,
+     "band": "out"
+    },
+    "v300": {
+     "text": "96%",
+     "value": 96.0,
+     "band": "good"
+    }
+   },
+   "position": "picture 1.9 px right",
+   "detail": {
+    "frame": 60,
+    "curve": [
+     [
+      1.616,
+      0.0
+     ],
+     [
+      1.707,
+      0.08
+     ],
+     [
+      1.799,
+      0.11
+     ],
+     [
+      1.89,
+      0.12
+     ],
+     [
+      1.982,
+      0.17
+     ],
+     [
+      2.073,
+      0.15
+     ],
+     [
+      2.165,
+      0.11
+     ],
+     [
+      2.256,
+      0.01
+     ],
+     [
+      2.348,
+      -0.13
+     ],
+     [
+      2.439,
+      -0.38
+     ],
+     [
+      2.531,
+      -0.65
+     ],
+     [
+      2.622,
+      -1.04
+     ],
+     [
+      2.714,
+      -1.56
+     ],
+     [
+      2.805,
+      -2.23
+     ],
+     [
+      2.897,
+      -3.03
+     ],
+     [
+      2.988,
+      -4.08
+     ],
+     [
+      3.08,
+      -5.36
+     ],
+     [
+      3.171,
+      -7.15
+     ],
+     [
+      3.263,
+      -9.35
+     ],
+     [
+      3.354,
+      -12.72
+     ],
+     [
+      3.446,
+      -18.37
+     ],
+     [
+      3.537,
+      -30.82
+     ],
+     [
+      3.629,
+      -20.92
+     ],
+     [
+      3.72,
+      -14.23
+     ],
+     [
+      3.812,
+      -10.39
+     ],
+     [
+      3.903,
+      -8.12
+     ],
+     [
+      3.995,
+      -6.22
+     ],
+     [
+      4.086,
+      -5.08
+     ],
+     [
+      4.178,
+      -4.27
+     ],
+     [
+      4.269,
+      -3.53
+     ],
+     [
+      4.361,
+      -2.98
+     ],
+     [
+      4.452,
+      -2.5
+     ],
+     [
+      4.544,
+      -2.19
+     ],
+     [
+      4.635,
+      -2.07
+     ],
+     [
+      4.727,
+      -2.13
+     ],
+     [
+      4.818,
+      -2.34
+     ],
+     [
+      4.91,
+      -2.42
+     ],
+     [
+      5.001,
+      -2.9
+     ],
+     [
+      5.093,
+      -3.2
+     ],
+     [
+      5.184,
+      -3.62
+     ],
+     [
+      5.276,
+      -4.13
+     ],
+     [
+      5.367,
+      -4.56
+     ]
+    ],
+    "response_at": {
+     "3": -4.24,
+     "3.58": -24.83,
+     "4.2": -4.09,
+     "5": -2.9
+    },
+    "decoder_guess": "2D (line) comb",
+    "raster": {
+     "shift_y_lines": 0,
+     "shift_x_px": 1.9,
+     "field_parity_swapped": false,
+     "lines_lost": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_off_raster": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_blanked": {
+      "top": 0,
+      "bottom": 0
+     },
+     "px_lost": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "yc": {
+     "cc_diagonal_pct": 96.0,
+     "cc_vertical_pct": 0.1,
+     "cc_radial_pct": 19.7,
+     "cc_moving_pct": 37.0,
+     "diagonal_300_db": -13.2,
+     "diagonal_400_db": -48.7,
+     "notch_depth_db": 27.6,
+     "notch_mhz": 3.54,
+     "dot_crawl_pct": 0.23,
+     "hanging_dots_pct": 0.41
+    }
+   },
+   "place": 32
+  },
+  {
+   "id": "leitch-x75-a3d-1/composite",
+   "device": "Leitch-X75-A3d (1)",
+   "input": "composite",
+   "settings_in_file_name": "frameCombOff, fieldCombOff, lineCombOff, tbcOn",
+   "rank": 24.7333,
+   "capture": "composite_leitch-x75-a3d_framecomboff_fieldcomboff_linecomboff_tbcon_sdi",
+   "notes": "picture 0.9 px left · decoder guess: 2D (line) comb",
+   "figures": {
+    "luma_m6db": {
+     "text": "2.29 MHz",
+     "value": 2.29,
+     "band": "out",
+     "tvl": "181 TVL"
+    },
+    "luma_4p2": {
+     "text": "−11.9 dB",
+     "value": -11.9,
+     "band": "out"
+    },
+    "luma_gain": {
+     "text": "+1.4%",
+     "value": 1.4,
+     "band": "good"
+    },
+    "black": {
+     "text": "−1.2 IRE",
+     "value": -1.2,
+     "band": "warn"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "95%",
+     "value": 95.0,
+     "band": "out"
+    },
+    "cc_moving": {
+     "text": "35%",
+     "value": 35.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−51 dB",
+     "value": -51.0,
+     "band": "out"
+    },
+    "c_gain": {
+     "text": "−3.0%",
+     "value": -3.0,
+     "band": "good"
+    },
+    "hue": {
+     "text": "−0.9°",
+     "value": -0.9,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.6%",
+     "value": 1.6,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "0.61 MHz",
+     "value": 0.61,
+     "band": "warn"
+    },
+    "yc_delay": {
+     "text": "−62 ns",
+     "value": -62.0,
+     "band": "warn"
+    },
+    "ring": {
+     "text": "0.0%",
+     "value": 0.0,
+     "band": "good"
+    },
+    "v300": {
+     "text": "97%",
+     "value": 97.0,
+     "band": "good"
+    }
+   },
+   "position": "picture 0.9 px left",
+   "detail": {
+    "frame": 60,
+    "curve": [
+     [
+      1.616,
+      -2.73
+     ],
+     [
+      1.707,
+      -3.05
+     ],
+     [
+      1.799,
+      -3.46
+     ],
+     [
+      1.89,
+      -3.86
+     ],
+     [
+      1.982,
+      -4.25
+     ],
+     [
+      2.073,
+      -4.73
+     ],
+     [
+      2.165,
+      -5.24
+     ],
+     [
+      2.256,
+      -5.78
+     ],
+     [
+      2.348,
+      -6.44
+     ],
+     [
+      2.439,
+      -7.08
+     ],
+     [
+      2.531,
+      -7.79
+     ],
+     [
+      2.622,
+      -8.56
+     ],
+     [
+      2.714,
+      -9.44
+     ],
+     [
+      2.805,
+      -10.43
+     ],
+     [
+      2.897,
+      -11.58
+     ],
+     [
+      2.988,
+      -12.89
+     ],
+     [
+      3.08,
+      -14.42
+     ],
+     [
+      3.171,
+      -16.29
+     ],
+     [
+      3.263,
+      -18.65
+     ],
+     [
+      3.354,
+      -22.07
+     ],
+     [
+      3.446,
+      -27.42
+     ],
+     [
+      3.537,
+      -43.92
+     ],
+     [
+      3.629,
+      -30.82
+     ],
+     [
+      3.72,
+      -23.58
+     ],
+     [
+      3.812,
+      -19.68
+     ],
+     [
+      3.903,
+      -16.99
+     ],
+     [
+      3.995,
+      -15.04
+     ],
+     [
+      4.086,
+      -13.4
+     ],
+     [
+      4.178,
+      -12.23
+     ],
+     [
+      4.269,
+      -11.0
+     ],
+     [
+      4.361,
+      -10.06
+     ],
+     [
+      4.452,
+      -9.11
+     ],
+     [
+      4.544,
+      -8.26
+     ],
+     [
+      4.635,
+      -7.67
+     ],
+     [
+      4.727,
+      -7.01
+     ],
+     [
+      4.818,
+      -6.5
+     ],
+     [
+      4.91,
+      -6.17
+     ],
+     [
+      5.001,
+      -5.55
+     ],
+     [
+      5.093,
+      -5.12
+     ],
+     [
+      5.184,
+      -4.72
+     ],
+     [
+      5.276,
+      -4.35
+     ],
+     [
+      5.367,
+      -3.99
+     ]
+    ],
+    "response_at": {
+     "3": -13.07,
+     "3.58": -35.5,
+     "4.2": -11.92,
+     "5": -5.56
+    },
+    "decoder_guess": "2D (line) comb",
+    "raster": {
+     "shift_y_lines": 0,
+     "shift_x_px": -0.88,
+     "field_parity_swapped": false,
+     "lines_lost": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_off_raster": {
+      "top": 0,
+      "bottom": 0
+     },
+     "lines_blanked": {
+      "top": 0,
+      "bottom": 0
+     },
+     "px_lost": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "yc": {
+     "cc_diagonal_pct": 95.0,
+     "cc_vertical_pct": 0.6,
+     "cc_radial_pct": 17.9,
+     "cc_moving_pct": 34.6,
+     "diagonal_300_db": -8.9,
+     "diagonal_400_db": -51.4,
+     "notch_depth_db": 32.8,
+     "notch_mhz": 3.54,
+     "dot_crawl_pct": 0.16,
+     "hanging_dots_pct": 0.17
+    }
+   },
+   "place": 33
+  },
+  {
+   "id": "datavideo-standardsconverter/svideo",
+   "device": "DataVideo-StandardsConverter",
+   "input": "S-Video",
+   "settings_in_file_name": "no settings named",
+   "rank": 27.3333,
+   "capture": "svideo_datavideo-standardsconverter_component",
+   "notes": "top 6 chart lines missing (3 off-raster, 1 blanked, 2 carrying other content) · bottom 6 chart lines missing (6 blanked) · left 10 px of the chart missing · picture 3 lines high · black sits at +6.9 IRE: NTSC setup (7.5 IRE) was not removed · white is clipped at code 940: source levels above 94.7% are lost (5.3% of the range) · chroma is clipped at code 960: color above 77% saturation is lost (seen on MAG_100, RED_100) · S-Video input: luma and color arrived apart",
+   "figures": {
+    "luma_m6db": {
+     "text": "5.27 MHz",
+     "value": 5.27,
+     "band": "good",
+     "tvl": "418 TVL"
+    },
+    "luma_4p2": {
+     "text": "−2.0 dB",
+     "value": -2.0,
+     "band": "warn"
+    },
+    "luma_gain": {
+     "text": "−1.7%",
+     "value": -1.7,
+     "band": "good"
+    },
+    "black": {
+     "text": "+6.9 IRE",
+     "value": 6.9,
+     "band": "out"
+    },
+    "clipping": {
+     "text": "white clipped, chroma clipped",
+     "value": 4.0,
+     "band": "out"
+    },
+    "cc_still": {
+     "text": "0.6%",
+     "value": 0.6,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "0.6%",
+     "value": 0.6,
+     "band": "good"
+    },
+    "diag_luma": {
+     "text": "−1.3 dB",
+     "value": -1.3,
+     "band": "warn"
+    },
+    "c_gain": {
+     "text": "+30.5%",
+     "value": 30.5,
+     "band": "out"
+    },
+    "hue": {
+     "text": "−1.9°",
+     "value": -1.9,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "2.1%",
+     "value": 2.1,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.03 MHz",
+     "value": 1.03,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "−173 ns",
+     "value": -173.0,
+     "band": "out"
+    },
+    "ring": {
+     "text": "0.7%",
+     "value": 0.7,
+     "band": "good"
+    },
+    "v300": {
+     "text": "96%",
+     "value": 96.0,
+     "band": "good"
+    }
+   },
+   "position": "top 6 chart lines missing (3 off-raster, 1 blanked, 2 carrying other content); bottom 6 chart lines missing (6 blanked); left 10 px of the chart missing; picture 3 lines high; field parity reversed",
+   "detail": {
+    "frame": 60,
+    "curve": [
+     [
+      1.616,
+      -0.38
+     ],
+     [
+      1.707,
+      -0.4
+     ],
+     [
+      1.799,
+      -0.46
+     ],
+     [
+      1.89,
+      -0.42
+     ],
+     [
+      1.982,
+      -0.47
+     ],
+     [
+      2.073,
+      -0.51
+     ],
+     [
+      2.165,
+      -0.52
+     ],
+     [
+      2.256,
+      -0.52
+     ],
+     [
+      2.348,
+      -0.6
+     ],
+     [
+      2.439,
+      -0.66
+     ],
+     [
+      2.531,
+      -0.66
+     ],
+     [
+      2.622,
+      -0.69
+     ],
+     [
+      2.714,
+      -0.73
+     ],
+     [
+      2.805,
+      -0.77
+     ],
+     [
+      2.897,
+      -0.84
+     ],
+     [
+      2.988,
+      -0.89
+     ],
+     [
+      3.08,
+      -0.93
+     ],
+     [
+      3.171,
+      -0.96
+     ],
+     [
+      3.263,
+      -1.02
+     ],
+     [
+      3.354,
+      -1.08
+     ],
+     [
+      3.446,
+      -1.16
+     ],
+     [
+      3.537,
+      -1.2
+     ],
+     [
+      3.629,
+      -1.32
+     ],
+     [
+      3.72,
+      -1.4
+     ],
+     [
+      3.812,
+      -1.51
+     ],
+     [
+      3.903,
+      -1.64
+     ],
+     [
+      3.995,
+      -1.77
+     ],
+     [
+      4.086,
+      -1.85
+     ],
+     [
+      4.178,
+      -1.98
+     ],
+     [
+      4.269,
+      -2.18
+     ],
+     [
+      4.361,
+      -2.38
+     ],
+     [
+      4.452,
+      -2.66
+     ],
+     [
+      4.544,
+      -2.89
+     ],
+     [
+      4.635,
+      -3.14
+     ],
+     [
+      4.727,
+      -3.39
+     ],
+     [
+      4.818,
+      -3.68
+     ],
+     [
+      4.91,
+      -4.04
+     ],
+     [
+      5.001,
+      -4.48
+     ],
+     [
+      5.093,
+      -4.96
+     ],
+     [
+      5.184,
+      -5.48
+     ],
+     [
+      5.276,
+      -6.05
+     ],
+     [
+      5.367,
+      -6.65
+     ]
+    ],
+    "response_at": {
+     "3": -0.89,
+     "3.58": -1.26,
+     "4.2": -2.03,
+     "5": -4.48
+    },
+    "decoder_guess": "no composite decoding seen",
+    "raster": {
+     "shift_y_lines": -3,
+     "shift_x_px": -0.39,
+     "field_parity_swapped": true,
+     "lines_lost": {
+      "top": 6,
+      "bottom": 6
+     },
+     "lines_off_raster": {
+      "top": 3,
+      "bottom": 0
+     },
+     "lines_blanked": {
+      "top": 1,
+      "bottom": 6
+     },
+     "px_lost": {
+      "left": 10,
+      "right": 0
+     }
+    },
+    "yc": {
+     "cc_diagonal_pct": 0.6,
+     "cc_vertical_pct": 0.5,
+     "cc_radial_pct": 0.6,
+     "cc_moving_pct": 0.6,
+     "diagonal_300_db": -0.8,
+     "diagonal_400_db": -1.3,
+     "notch_depth_db": 0.0,
+     "notch_mhz": 3.26,
+     "dot_crawl_pct": 0.68,
+     "hanging_dots_pct": 0.76
+    }
+   },
+   "place": 34
+  },
+  {
+   "id": "datavideo-standardsconverter/composite",
+   "device": "DataVideo-StandardsConverter",
+   "input": "composite",
+   "settings_in_file_name": "no settings named",
+   "rank": 28.2,
+   "capture": "composite_datavideo-standardsconverter_component",
+   "notes": "top 6 chart lines missing (3 off-raster, 1 blanked, 2 carrying other content) · bottom 6 chart lines missing (6 blanked) · left 10 px of the chart missing · picture 3 lines high · black sits at +7.2 IRE: NTSC setup (7.5 IRE) was not removed · white is clipped at code 940: source levels above 93.8% are lost (6.2% of the range) · chroma is clipped at code 960: color above 76% saturation is lost (seen on MAG_100, RED_100) · decoder guess: 2D (line) comb",
+   "figures": {
+    "luma_m6db": {
+     "text": "5.29 MHz",
+     "value": 5.29,
+     "band": "good",
+     "tvl": "419 TVL"
+    },
+    "luma_4p2": {
+     "text": "−1.9 dB",
+     "value": -1.9,
+     "band": "warn"
+    },
+    "luma_gain": {
+     "text": "−1.1%",
+     "value": -1.1,
+     "band": "good"
+    },
+    "black": {
+     "text": "+7.2 IRE",
+     "value": 7.2,
+     "band": "out"
+    },
+    "clipping": {
+     "text": "white clipped, chroma clipped",
+     "value": 4.0,
+     "band": "out"
+    },
+    "cc_still": {
+     "text": "82%",
+     "value": 82.0,
+     "band": "out"
+    },
+    "cc_moving": {
+     "text": "35%",
+     "value": 35.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−43 dB",
+     "value": -43.0,
+     "band": "out"
+    },
+    "c_gain": {
+     "text": "+31.6%",
+     "value": 31.6,
+     "band": "out"
+    },
+    "hue": {
+     "text": "−1.0°",
+     "value": -1.0,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "2.1%",
+     "value": 2.1,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.03 MHz",
+     "value": 1.03,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "−177 ns",
+     "value": -177.0,
+     "band": "out"
+    },
+    "ring": {
+     "text": "0.7%",
+     "value": 0.7,
+     "band": "good"
+    },
+    "v300": {
+     "text": "96%",
+     "value": 96.0,
+     "band": "good"
+    }
+   },
+   "position": "top 6 chart lines missing (3 off-raster, 1 blanked, 2 carrying other content); bottom 6 chart lines missing (6 blanked); left 10 px of the chart missing; picture 3 lines high; field parity reversed",
+   "detail": {
+    "frame": 60,
+    "curve": [
+     [
+      1.616,
+      -0.43
+     ],
+     [
+      1.707,
+      -0.42
+     ],
+     [
+      1.799,
+      -0.47
+     ],
+     [
+      1.89,
+      -0.45
+     ],
+     [
+      1.982,
+      -0.47
+     ],
+     [
+      2.073,
+      -0.5
+     ],
+     [
+      2.165,
+      -0.49
+     ],
+     [
+      2.256,
+      -0.47
+     ],
+     [
+      2.348,
+      -0.56
+     ],
+     [
+      2.439,
+      -0.64
+     ],
+     [
+      2.531,
+      -0.62
+     ],
+     [
+      2.622,
+      -0.61
+     ],
+     [
+      2.714,
+      -0.61
+     ],
+     [
+      2.805,
+      -0.7
+     ],
+     [
+      2.897,
+      -0.79
+     ],
+     [
+      2.988,
+      -0.86
+     ],
+     [
+      3.08,
+      -0.84
+     ],
+     [
+      3.171,
+      -0.87
+     ],
+     [
+      3.263,
+      -0.94
+     ],
+     [
+      3.354,
+      -0.98
+     ],
+     [
+      3.446,
+      -1.0
+     ],
+     [
+      3.537,
+      -1.04
+     ],
+     [
+      3.629,
+      -1.16
+     ],
+     [
+      3.72,
+      -1.25
+     ],
+     [
+      3.812,
+      -1.36
+     ],
+     [
+      3.903,
+      -1.54
+     ],
+     [
+      3.995,
+      -1.63
+     ],
+     [
+      4.086,
+      -1.75
+     ],
+     [
+      4.178,
+      -1.85
+     ],
+     [
+      4.269,
+      -2.03
+     ],
+     [
+      4.361,
+      -2.23
+     ],
+     [
+      4.452,
+      -2.48
+     ],
+     [
+      4.544,
+      -2.77
+     ],
+     [
+      4.635,
+      -3.05
+     ],
+     [
+      4.727,
+      -3.25
+     ],
+     [
+      4.818,
+      -3.58
+     ],
+     [
+      4.91,
+      -3.91
+     ],
+     [
+      5.001,
+      -4.21
+     ],
+     [
+      5.092,
+      -4.78
+     ],
+     [
+      5.184,
+      -5.32
+     ],
+     [
+      5.275,
+      -5.91
+     ],
+     [
+      5.367,
+      -6.48
+     ]
+    ],
+    "response_at": {
+     "3": -0.86,
+     "3.58": -1.1,
+     "4.2": -1.9,
+     "5": -4.21
+    },
+    "decoder_guess": "2D (line) comb",
+    "raster": {
+     "shift_y_lines": -3,
+     "shift_x_px": -0.46,
+     "field_parity_swapped": true,
+     "lines_lost": {
+      "top": 6,
+      "bottom": 6
+     },
+     "lines_off_raster": {
+      "top": 3,
+      "bottom": 0
+     },
+     "lines_blanked": {
+      "top": 1,
+      "bottom": 6
+     },
+     "px_lost": {
+      "left": 10,
+      "right": 0
+     }
+    },
+    "yc": {
+     "cc_diagonal_pct": 82.3,
+     "cc_vertical_pct": 0.8,
+     "cc_radial_pct": 19.0,
+     "cc_moving_pct": 35.2,
+     "diagonal_300_db": -12.7,
+     "diagonal_400_db": -43.1,
+     "notch_depth_db": 0.0,
+     "notch_mhz": 3.26,
+     "dot_crawl_pct": 0.81,
+     "hanging_dots_pct": 0.93
+    }
+   },
+   "place": 35
+  }
+ ]
+}

@@ -17,3 +17,4 @@ blogs/*/media
 
 # Local Claude Code settings (machine-specific permissions)
 .claude/settings.local.json
+.playwright-mcp/

@@ -1,0 +1,153 @@
+"""Building a whole (small) site: what is written, and what the checker catches."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+from bs4 import BeautifulSoup
+
+from sitegen import build
+
+from test_site_render import SITE_YML, SOURCES_YML
+
+ROOT = Path(__file__).resolve().parents[1]
+HOME = """
+  - id: home
+    title: Home
+    pages:
+      - id: home
+        title: Test site
+        slug: index
+        source: blogs/home.md
+        summary: The front page.
+"""
+
+
+@pytest.fixture
+def tiny(tmp_path):
+    root = tmp_path / "repo"
+    (root / "site" / "sources").mkdir(parents=True)
+    (root / "site" / "site.yml").write_text(SITE_YML.replace("shelves:\n", "shelves:\n" + HOME.strip("\n") + "\n", 1))
+    (root / "site" / "sources" / "all.yml").write_text(SOURCES_YML)
+    for folder in ("templates", "static"):
+        (root / "site" / folder).symlink_to(ROOT / "site" / folder)
+    files = {
+        "blogs/home.md": "# Test site\n\nWelcome.\n\n## Explainers\n\n{{shelf explainers}}\n\n"
+                         "## Measuring video processors\n\n{{shelf eval-part-1}}\n\n## Reference\n\nNone yet.\n",
+        "blogs/comb_filters/article.md": "# Comb filters\n\nSee [color](../ntsc_color/article.md#a-ripple) "
+                                         "and {{page eval-composite}}. A fact [@gvg p.24].\n\n## One\n\n## Two\n",
+        "blogs/ntsc_color/article.md": "# Color on one wire\n\n## A ripple\n\ntext\n",
+        "blogs/evaluation/composite.md": "# Composite in\n\nFirst paragraph.\n",
+    }
+    for rel, text in files.items():
+        (root / rel).parent.mkdir(parents=True, exist_ok=True)
+        (root / rel).write_text(text)
+    return root
+
+
+def page(out: Path, rel: str) -> BeautifulSoup:
+    return BeautifulSoup((out / rel).read_text(encoding="utf-8"), "html.parser")
+
+
+def test_every_published_page_is_written_and_nothing_else(tiny, tmp_path):
+    report = build.build(tiny, tmp_path / "out", media=False)
+    written = sorted(str(p.relative_to(tmp_path / "out")) for p in (tmp_path / "out").rglob("*.html"))
+    assert written == ["404.html", "evaluation/composite-decoding.html", "explainers/color-on-one-wire.html",
+                       "explainers/comb-filters.html", "index.html"]
+    assert (tmp_path / "out" / ".nojekyll").exists()
+    assert (tmp_path / "out" / "assets" / "site.css").exists()
+    assert report.problems == []
+
+
+def test_a_built_site_passes_its_own_check(tiny, tmp_path):
+    build.build(tiny, tmp_path / "out", media=False)
+    assert build.check_output(tmp_path / "out", names=["A. Person"], media=False) == []
+
+
+def test_links_are_relative_so_the_site_opens_from_a_folder(tiny, tmp_path):
+    build.build(tiny, tmp_path / "out", media=False)
+    soup = page(tmp_path / "out", "explainers/comb-filters.html")
+    hrefs = [a["href"] for a in soup.find_all("a") if not a["href"].startswith(("#", "https://"))]
+    assert hrefs and all(not h.startswith("/") for h in hrefs)
+    assert soup.find("link", rel="stylesheet")["href"] == "../assets/site.css"
+    assert soup.select_one("a.site-name")["href"] == "../index.html"
+
+
+def test_the_home_page_lists_each_shelf_and_marks_what_is_planned(tiny, tmp_path):
+    build.build(tiny, tmp_path / "out", media=False)
+    soup = page(tmp_path / "out", "index.html")
+    lists = soup.select("ol.shelf-list")
+    assert [a.get_text() for a in lists[0].select(".shelf-title a")] == ["Comb filters", "Color on one wire"]
+    assert lists[0].select_one(".shelf-label").get_text() == "Appendix C"
+    planned = lists[1].select(".planned")
+    assert [p.get_text() for p in planned] == ["A well mastered tape (planned)"]
+
+
+def test_the_part_1_notice_comes_before_the_article(tiny, tmp_path):
+    build.build(tiny, tmp_path / "out", media=False)
+    soup = page(tmp_path / "out", "evaluation/composite-decoding.html")
+    notice = soup.select_one("aside.notice")
+    assert notice is not None and "perfect signal" in notice.get_text()
+    assert notice.find_next("div", class_="prose") is not None
+    assert notice.find_previous("div", class_="prose") is None
+    assert page(tmp_path / "out", "explainers/comb-filters.html").select_one("aside.notice") is None
+
+
+def test_each_page_says_where_to_go_next(tiny, tmp_path):
+    build.build(tiny, tmp_path / "out", media=False)
+    soup = page(tmp_path / "out", "explainers/comb-filters.html")
+    onward = {li.select_one(".onward-why").get_text(): li for li in soup.select("nav.onward li")}
+    assert onward["Next"].find("a")["href"] == "color-on-one-wire.html"
+    assert onward["All pages"].find("a")["href"] == "../index.html"
+
+
+def test_what_is_still_open_is_listed(tiny, tmp_path):
+    report = build.build(tiny, tmp_path / "out", media=False)
+    joined = "\n".join(report.todos)
+    assert "base_url" in joined and "repo_url" in joined and "license" in joined
+    assert "eval-good-tape" in joined          # a planned page
+    assert "YouTube" in joined                 # the comb filter video has no id yet
+
+
+def test_the_check_finds_a_broken_link_a_missing_anchor_and_private_text(tiny, tmp_path):
+    out = tmp_path / "out"
+    build.build(tiny, out, media=False)
+    target = out / "explainers" / "comb-filters.html"
+    html = target.read_text(encoding="utf-8")
+    target.write_text(html.replace("color-on-one-wire.html#a-ripple", "color-on-one-wire.html#no-such-anchor")
+                      .replace("</article>", '<a href="gone.html">x</a><p>by A. Person, /home/someone/x</p></article>'))
+    problems = "\n".join(build.check_output(out, names=["A. Person"], media=False))
+    assert "no-such-anchor" in problems and "gone.html" in problems
+    assert "A. Person" in problems and "/home/" in problems
+
+
+def test_a_draft_page_is_not_built_and_is_listed(tiny, tmp_path):
+    yml = (tiny / "site" / "site.yml").read_text().replace(
+        "        summary: A ripple on the brightness.\n", "        summary: A ripple on the brightness.\n        status: draft\n")
+    (tiny / "site" / "site.yml").write_text(yml)
+    report = build.build(tiny, tmp_path / "out", media=False)
+    assert not (tmp_path / "out" / "explainers" / "color-on-one-wire.html").exists()
+    assert any("draft" in t and "color" in t for t in report.todos)
+    assert any("draft" in p for p in build.check_output(tmp_path / "out", names=[], media=False, drafts=report.drafts))
+
+
+def test_the_home_page_opens_with_a_loop_cut_from_a_video_that_can_be_paused(tiny, tmp_path):
+    home = tiny / "blogs" / "home.md"
+    home.write_text(home.read_text().replace(
+        "Welcome.", '{{hero comb_filters comb_filters.mp4 246 12 "One dot of light." "Slowed down."}}'))
+    report = build.build(tiny, tmp_path / "out", media=False)
+    assert report.problems == []
+    hero = page(tmp_path / "out", "index.html").select_one("div.hero")
+    video = hero.find("video")
+    assert video.has_attr("controls") and video.has_attr("muted") and video.has_attr("loop")
+    assert video["poster"] == "media/home_loop.jpg"
+    assert video.find("source")["src"] == "media/home_loop.mp4"
+    assert [p.get_text() for p in hero.select(".hero-words p")] == ["One dot of light.", "Slowed down."]
+
+
+def test_a_loop_needs_a_start_and_a_length(tiny, tmp_path):
+    home = tiny / "blogs" / "home.md"
+    home.write_text(home.read_text().replace("Welcome.", '{{hero comb_filters comb_filters.mp4 "words"}}'))
+    with pytest.raises(Exception, match="hero"):
+        build.build(tiny, tmp_path / "out", media=False)

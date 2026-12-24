@@ -1,0 +1,212 @@
+# The site map of "Analog video from the ground up".
+#
+# Every page of the website is listed here: where its Markdown is, where it is
+# written, and whether it is published, planned (named on the site, not yet
+# written) or a draft (not built). Things that are not known yet are left
+# empty and show up in `./venv/bin/python tools/build_site.py --todo`:
+#
+#   base_url   the address the site is served at, once the GitHub repo exists
+#   repo_url   the GitHub repo; links to code and plans stay plain text until then
+#   youtube    each video's YouTube id, once it is uploaded
+#   license    how the articles and videos may be reused (the author's choice)
+
+title: Analog video from the ground up
+tagline: From one moving dot on a picture tube to what a time base corrector does to a videotape signal.
+base_url: ""
+repo_url: ""
+license: ""
+player: mp4          # mp4: the site's own player; youtube: link out instead (if traffic ever outgrows GitHub Pages)
+
+shelves:
+  - id: home
+    title: Home
+    pages:
+      - id: home
+        title: Analog video from the ground up
+        slug: index
+        source: blogs/home.md
+        summary: Nine short animated explainers and the articles that go with them, from how a television draws a picture to what a time base corrector does, with measurements of real video processors.
+
+  - id: explainers
+    title: Explainers
+    intro: Three parts that build on each other, then six appendices that each take one idea further. Every page has its video at the top.
+    pages:
+      - id: television
+        label: Part 1
+        title: How a television draws a picture
+        slug: explainers/how-a-television-draws-a-picture
+        source: blogs/simple_cvbs_signals/article.md
+        summary: One wire and one moving dot. How a changing voltage becomes lines, two interleaved passes and a picture.
+        video: {topic: simple_cvbs_signals, file: crt_illustration.mp4, beats: crt_illustration.json, poster: stills/crt_illustration_act6/01_first_picture.png, youtube: ""}
+        related: [numbers]
+      - id: videotape
+        label: Part 2
+        title: Why videotape wobbles
+        slug: explainers/why-videotape-wobbles
+        source: blogs/helical_scan_timing/article.md
+        summary: Why the heads spin, how a slanted stripe of tape holds one pass of the picture, and why every line comes off the tape a little early or late.
+        video: {topic: helical_scan_timing, file: helical_scan.mp4, beats: helical_scan.json, youtube: ""}
+      - id: tbc
+        label: Part 3
+        title: The time base corrector
+        slug: explainers/the-time-base-corrector
+        source: blogs/time_base_correction/article.md
+        summary: A box that makes every line wait, then sends them on at a steady beat. What it can absorb, what gets through, and how it patches a gap.
+        video: {topic: time_base_correction, file: time_base_corrector.mp4, beats: time_base_corrector.json, poster: stills/time_base_corrector_act6/05_side_by_side.png, youtube: ""}
+        related: [eval-tbc-on]
+      - id: tbc-kinds
+        label: Appendix A
+        title: Kinds of time base corrector
+        slug: explainers/kinds-of-time-base-corrector
+        source: blogs/tbc_kinds/article.md
+        summary: Correctors sorted by how much they can store, from a fraction of a line to a whole capture corrected afterward in software.
+        video: {topic: tbc_kinds, file: tbc_kinds.mp4, beats: tbc_kinds.json, poster: stills/tbc_kinds_act5/06_rung_4.png, youtube: ""}
+      - id: color
+        label: Appendix B
+        title: Color on one wire
+        slug: explainers/color-on-one-wire
+        source: blogs/ntsc_color/article.md
+        summary: How color rides on the black-and-white signal as a small fast ripple, and why pulling the two apart again is hard.
+        video: {topic: ntsc_color, file: ntsc_color.mp4, beats: ntsc_color.json, youtube: ""}
+      - id: comb
+        label: Appendix C
+        title: "Comb filters: telling color from detail"
+        slug: explainers/comb-filters
+        source: blogs/comb_filters/article.md
+        summary: A television tells color from fine detail by comparing each line with its neighbors, with the picture before, or with whichever suits each spot.
+        video: {topic: comb_filters, file: comb_filters.mp4, beats: comb_filters.json, poster: stills/comb_filters_act3/05_side_by_side.png, youtube: ""}
+        related: [eval-composite]
+      - id: s-video
+        label: Appendix D
+        title: "S-Video: color on a wire of its own"
+        slug: explainers/s-video
+        source: blogs/s_video/article.md
+        summary: Keep brightness and color on two wires and there is nothing to pull apart. What each wire carries, and what the plug is.
+        video: {topic: s_video, file: s_video.mp4, beats: s_video.json, youtube: ""}
+        related: [eval-svideo]
+      - id: broadcast
+        label: Appendix E
+        title: Sending the picture through the air
+        slug: explainers/sending-the-picture-through-the-air
+        source: blogs/rf_broadcast/article.md
+        summary: How the picture rides on a radio wave, how stations share the air, and what is inside one channel.
+        video: {topic: rf_broadcast, file: rf_broadcast.mp4, beats: rf_broadcast.json, youtube: ""}
+      - id: color-under
+        label: Appendix F
+        title: Fitting a color picture onto tape
+        slug: explainers/fitting-a-color-picture-onto-tape
+        source: blogs/color_under/article.md
+        summary: A home recorder stores brightness as the speed of a wave and moves the color down below it, the scheme called color-under.
+        video: {topic: color_under, file: color_under.mp4, beats: color_under.json, youtube: ""}
+
+  - id: evaluation
+    title: Measuring video processors
+    intro: "Part 1: fourteen devices given a perfect signal, to find the ceiling of each."
+    pages:
+      - id: eval
+        title: Measuring video processors
+        slug: evaluation/index
+        source: blogs/evaluation/index.md
+        summary: How we test time base correctors, synchronizers and decoders, in two parts. Part 1 finds the ceiling on a perfect signal. Part 2, planned, plays real tapes.
+        status: draft
+      - id: eval-test
+        label: Part 1
+        title: "The test: one chart, one generator, 35 captures"
+        slug: evaluation/the-test
+        source: blogs/evaluation/the_test.md
+        summary: What was sent into each device, how the recordings were measured against a perfect copy of the chart, and how the figures are graded.
+        series: eval-part-1
+        status: draft
+      - id: eval-measures
+        label: Part 1
+        title: Reading the measures
+        slug: evaluation/reading-the-measures
+        source: blogs/evaluation/reading_the_measures.md
+        summary: Decibels, megahertz and TV lines, IRE, nanoseconds, degrees of hue and ringing, each with what it looks like in a picture.
+        series: eval-part-1
+        status: draft
+      - id: eval-composite
+        label: Part 1
+        title: "Composite in: three ways to split color from brightness, measured"
+        slug: evaluation/composite-decoding
+        source: blogs/evaluation/composite_decoding.md
+        summary: A notch filter, a line comb and a frame comb each leave a signature on the test chart. Which device does which, and what it costs.
+        series: eval-part-1
+        related: [comb]
+        status: draft
+      - id: eval-tbc-on
+        label: Part 1
+        title: What "TBC on" does to a clean signal
+        slug: evaluation/what-tbc-on-changes
+        source: blogs/evaluation/what_tbc_on_changes.md
+        summary: On one device, switching the corrector on changes nothing but the picture's position. On another it costs half the fine detail.
+        series: eval-part-1
+        related: [tbc]
+        status: draft
+      - id: eval-levels
+        label: Part 1
+        title: "Levels: setup, gain and clipping"
+        slug: evaluation/levels-and-clipping
+        source: blogs/evaluation/levels_and_clipping.md
+        summary: Black set too high, color run too hot, white clipped off. Which of these can be put right afterward, and which cannot.
+        series: eval-part-1
+        status: draft
+      - id: eval-svideo
+        label: Part 1
+        title: S-Video in, and the capture card alone
+        slug: evaluation/s-video-and-the-capture-card
+        source: blogs/evaluation/s_video_and_the_capture_card.md
+        summary: With brightness and color on separate wires most devices do well, and a capture card on its own is a baseline worth knowing.
+        series: eval-part-1
+        related: [s-video]
+        status: draft
+      - id: eval-results
+        label: Part 1
+        title: All results
+        slug: evaluation/all-results
+        source: blogs/evaluation/all_results.md
+        summary: The full table for all 35 captures, the settings behind each, where the picture sat, how the bands were set, and what none of this shows.
+        series: eval-part-1
+        status: draft
+
+  - id: evaluation-part-2
+    title: "Part 2: real tapes"
+    intro: Planned. These will show how the same devices cope when the signal is not perfect.
+    pages:
+      - id: eval-good-tape
+        title: A well mastered commercial tape
+        slug: evaluation/a-well-mastered-tape
+        summary: A good source that mostly keeps to the standard. Does a processor still hold a steady picture, and does it cost anything?
+        status: planned
+      - id: eval-wild-tape
+        title: A "wild" tape
+        slug: evaluation/a-wild-tape
+        summary: A consumer copy of a copy of handheld camcorder footage. Jitter, weak sync and dropouts, where a corrector earns its keep or fails.
+        status: planned
+      - id: eval-two-methods
+        title: "Two ways to measure: a chart, and real footage with no reference"
+        slug: evaluation/two-ways-to-measure
+        summary: What a test chart can tell you and a real tape cannot, and the reverse.
+        status: planned
+
+  - id: reference
+    title: Reference
+    pages:
+      - id: glossary
+        title: Glossary
+        slug: reference/glossary
+        source: blogs/reference/glossary.md
+        summary: The plain words the videos use, beside the words engineers use for the same things.
+        status: draft
+      - id: numbers
+        title: NTSC in numbers
+        slug: reference/ntsc-numbers
+        source: blogs/reference/ntsc_numbers.md
+        summary: The figures of the 525-line NTSC signal on one page, each with its source.
+        status: draft
+      - id: sources
+        title: Sources
+        slug: reference/sources
+        source: blogs/reference/sources.md
+        summary: Every document the articles cite, what each is good for, and where to read it.
+        status: draft

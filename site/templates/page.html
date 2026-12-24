@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.id == 'home' %}{{ site.title }}{% else %}{{ page.title }} | {{ site.title }}{% endif %}</title>
+<meta name="description" content="{{ page.summary }}">
+{% if canonical %}<link rel="canonical" href="{{ canonical }}">
+{% endif %}<link rel="icon" href="{{ rel('assets/icon.svg') }}" type="image/svg+xml">
+<link rel="preload" href="{{ rel('assets/fonts/NotoSans-Regular.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ rel('assets/site.css') }}">
+</head>
+<body class="shelf-{{ page.shelf }}{% if page.id == 'home' %} is-home{% endif %}">
+<a class="skip" href="#main">Skip to the article</a>
+<header class="site-head">
+  <a class="site-name" href="{{ rel('index.html') }}">
+    <svg class="mark" viewBox="0 0 64 24" width="48" height="18" aria-hidden="true"><path d="M1 13h6v8h5v-8h4l1-3 1 6 1-6 1 6 1-6 1 3h3l26-11v11h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <span>{{ site.title }}</span>
+  </a>
+  <nav class="site-nav" aria-label="Sections">
+    {% for item in nav %}<a href="{{ rel(item.url) }}"{% if item.current %} aria-current="true"{% endif %}>{{ item.title }}</a>
+    {% endfor %}
+  </nav>
+</header>
+{% set has_rail = toc|length > 1 and page.id != 'home' %}
+<div class="frame{% if has_rail %} has-rail{% endif %}">
+  {% if has_rail %}
+  <nav class="rail" aria-label="On this page">
+    <p class="rail-title">On this page</p>
+    <ol>
+      {% if video %}<li><a href="#video">The video</a></li>{% endif %}
+      {% for anchor, words in toc %}<li><a href="#{{ anchor }}">{{ words }}</a></li>
+      {% endfor %}{% if sources_html %}<li><a href="#sources">Sources</a></li>{% endif %}
+    </ol>
+  </nav>
+  {% endif %}
+  <main id="main">
+    <article>
+      <header class="title">
+        {% if kicker %}<p class="kicker">{{ kicker }}</p>{% endif %}
+        <h1>{{ page.title }}</h1>
+        {% if page.id != 'home' %}<p class="standfirst">{{ page.summary }}</p>{% endif %}
+      </header>
+      {% if notice_html %}<aside class="notice" role="note">{{ notice_html|safe }}</aside>{% endif %}
+      {% if has_rail %}
+      <details class="contents">
+        <summary>On this page</summary>
+        <ol>
+          {% if video %}<li><a href="#video">The video</a></li>{% endif %}
+          {% for anchor, words in toc %}<li><a href="#{{ anchor }}">{{ words }}</a></li>
+          {% endfor %}{% if sources_html %}<li><a href="#sources">Sources</a></li>{% endif %}
+        </ol>
+      </details>
+      {% endif %}
+      {% if video %}
+      <figure class="video" id="video">
+        {% if site.player == 'mp4' %}
+        <video controls preload="none" playsinline width="1920" height="1080" poster="{{ rel(video.poster) }}">
+          <source src="{{ rel(video.src) }}" type="video/mp4">
+        </video>
+        {% if video.acts %}
+        <div class="acts" role="group" aria-label="Jump to a part of the video">
+          {% for act in video.acts %}<button type="button" data-t="{{ act.start }}"><span class="act-time">{{ act.clock }}</span> {{ act.title }}</button>
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% else %}
+        <a class="video-out" href="https://www.youtube.com/watch?v={{ video.youtube }}" rel="noopener"><img src="{{ rel(video.poster) }}" alt="A frame of the video" width="1280" height="720"> Watch the video on YouTube</a>
+        {% endif %}
+        <figcaption>{{ video.length }}, silent, with captions on screen.{% if video.youtube and site.player == 'mp4' %} <a href="https://www.youtube.com/watch?v={{ video.youtube }}" rel="noopener">Watch on YouTube</a>.{% endif %}</figcaption>
+      </figure>
+      {% endif %}
+      <div class="prose">
+{{ body|safe }}
+      </div>
+      {% if sources_html %}
+      <section class="sources-block" aria-labelledby="sources">
+        <h2 id="sources">Sources</h2>
+        <p class="sources-note">Page numbers are those of the copies in this project's reference library, counted from the first page of the file. Where a linked copy numbers its pages differently, the link opens the right page.{% if shelf_links.sources %} Every source the series uses is on the <a href="{{ rel(shelf_links.sources) }}">sources page</a>.{% endif %}</p>
+{{ sources_html|safe }}
+      </section>
+      {% endif %}
+      {% if onward %}
+      <nav class="onward" aria-labelledby="where-next">
+        <h2 id="where-next">Where next</h2>
+        <ul>
+          {% for item in onward %}<li><span class="onward-why">{{ item.why }}</span> {% if item.url %}<a href="{{ rel(item.url) }}">{{ item.title }}</a>{% else %}<span class="planned">{{ item.title }} (planned)</span>{% endif %}{% if item.summary %}<span class="onward-what">{{ item.summary }}</span>{% endif %}</li>
+          {% endfor %}
+        </ul>
+      </nav>
+      {% endif %}
+    </article>
+  </main>
+</div>
+<footer class="site-foot">
+  <p><a href="{{ rel('index.html') }}">{{ site.title }}</a>.{% if shelf_links.sources %} Every figure is cited: see the <a href="{{ rel(shelf_links.sources) }}">sources</a>.{% endif %}{% if shelf_links.glossary %} The plain words and the engineers' words are in the <a href="{{ rel(shelf_links.glossary) }}">glossary</a>.{% endif %}</p>
+  {% if site.repo_url %}<p>The animations are made with <a href="https://www.manim.community/" rel="noopener">Manim</a>. Code, plans and article sources: <a href="{{ site.repo_url }}" rel="noopener">{{ site.repo_url|replace('https://', '') }}</a>.</p>{% endif %}
+  {% if license %}<p>{{ license }}</p>{% endif %}
+  <p class="quiet">This site sets no cookies and loads nothing from other sites.</p>
+</footer>
+<script src="{{ rel('assets/site.js') }}" defer></script>
+</body>
+</html>

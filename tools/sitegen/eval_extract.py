@@ -1,0 +1,223 @@
+"""Copies the processor evaluation's figures into the repo, and its pictures onto the share.
+
+Run once per report (it needs the share):
+
+    ./venv/bin/python tools/sitegen/eval_extract.py
+
+It reads the report made by the video-compare tools
+(/wintmp/analog_video/tp_compare/processor_compare/sw2_report_2026-12-20/):
+the at-a-glance table of report.html, the scoreboard, and each capture's
+measurement file. It writes
+
+    site/data/sw2_2026-12-20/captures.json      every figure the articles use (no local paths)
+    site/data/sw2_2026-12-20/briefing_table.md  the results table of the co-agent's briefing, as a cross-check
+    /wintmp/analog_video/blog/evaluation/crops/   the report's picture crops, renamed by capture
+    /wintmp/analog_video/blog/evaluation/frames/  frame 60 of each capture, whole
+
+Figures in the articles are looked up in captures.json by name; none is typed.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+from bs4 import BeautifulSoup
+
+REPORT = Path("/wintmp/analog_video/tp_compare/processor_compare/sw2_report_2026-12-20")
+CAPTURES = REPORT.parent
+BRIEFING = CAPTURES / "VIDEO_COMPARE_SUMMARY.md"
+SHARE = Path("/wintmp/analog_video/blog/evaluation")
+ROOT = Path(__file__).resolve().parents[2]
+DATA = ROOT / "site" / "data" / "sw2_2026-12-20"
+
+# The fifteen columns of the at-a-glance table, in order, by the names the articles use.
+MEASURES = ["luma_m6db", "luma_4p2", "luma_gain", "black", "clipping", "cc_still", "cc_moving", "diag_luma",
+            "c_gain", "hue", "c_err", "c_m3db", "yc_delay", "ring", "v300"]
+GROUPS = ["Luma resolution"] * 2 + ["Luma levels"] * 3 + ["Y/C separation"] * 3 + ["Color"] * 3 \
+    + ["Chroma"] * 2 + ["Transient"] + ["Vertical"]
+BANDS = {"g-good": "good", "g-warn": "warn", "g-bad": "out"}
+CROP_KINDS = ["wedge", "overview_radial", "overview_levels", "overview_chroma_bursts", "overview_pulses",
+              "overview_vertical", "overview_burst_3p58", "overview_burst_300TVL", "overview_burst_400TVL"]
+FRAME = 60
+
+
+def capture_id(device: str, signal: str) -> str:
+    """'Leitch-X75 (2)', 'composite' -> 'leitch-x75-2/composite'."""
+    name = re.sub(r"[^a-z0-9]+", "-", device.lower()).strip("-")
+    return f"{name}/{'svideo' if signal.lower().startswith('s') else 'composite'}"
+
+
+def _text(cell) -> str:
+    return cell.get_text("", strip=True)
+
+
+def _unmarked(text: str) -> str:
+    return re.sub(r"^[✓▲✕]\s*", "", text).strip()
+
+
+def glance_table(report_html: Path) -> tuple[list[dict], list[dict]]:
+    """The fifteen measures and the 35 rows of the report's first table."""
+    head = report_html.open(encoding="utf-8", errors="replace").read(400_000)
+    start = head.find('<table class="data glance sortable">')
+    table = BeautifulSoup(head[start:head.find("</table>", start) + 8], "html.parser")
+    rows = table.find_all("tr")
+    heads = [th for th in rows[1].find_all("th")]
+    measures = []
+    for mid, group, th in zip(MEASURES, GROUPS, heads, strict=True):
+        title = th.get("title", "")
+        band = re.search(r"\. ([^.]*?: good .*)$", title)
+        measures.append({"id": mid, "group": group, "column": _text(th), "meaning": title.split(". ")[0] + ".",
+                         "band": band.group(1) if band else ""})
+    captures = []
+    body = rows[2:]
+    for row, notes in zip(body[0::2], body[1::2], strict=True):
+        cells = row.find_all(["th", "td"])
+        device, signal = _text(cells[0]), _text(cells[1])
+        key = capture_id(cells[0]["data-v"], cells[1]["data-v"])
+        figures = {}
+        for mid, cell in zip(MEASURES, cells[3:18], strict=True):
+            band = next(BANDS[c] for c in cell.get("class", []) if c in BANDS)
+            text = _unmarked(_text(cell))
+            fig = {"text": re.sub(r"\s*\(.*TVL\)$", "", text), "value": float(cell["data-v"]), "band": band}
+            tvl = re.search(r"\((.*TVL)\)$", text)
+            if tvl:
+                fig["tvl"] = tvl.group(1)
+            figures[mid] = fig
+        captures.append({
+            "id": key,
+            "device": device,
+            "input": "S-Video" if signal.lower().startswith("s") else "composite",
+            "settings_in_file_name": cells[0].get("title", ""),
+            "rank": round(float(cells[2]["data-v"]), 4),
+            "capture": cells[18]["data-v"],
+            "notes": re.sub(r"^Notes\s*", "", notes.get_text(" ", strip=True)),
+            "figures": figures,
+        })
+    return measures, captures
+
+
+def scoreboard(path: Path) -> dict[str, dict]:
+    """Precise Rank and picture position of each capture, from the one-table summary."""
+    table = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser").find("table")
+    out = {}
+    for row in table.find_all("tr")[1:]:
+        cells = row.find_all(["th", "td"])
+        out[capture_id(cells[1]["data-v"], cells[2]["data-v"])] = {
+            "rank": float(cells[3]["data-v"]),
+            "position": cells[8].get_text(" ", strip=True),
+        }
+    return out
+
+
+def _find_json(report: Path, capture: str) -> Path:
+    wanted = f"tpgsw2_{capture}_stage2.json"
+    for path in report.glob("*_stage2.json"):
+        if path.name.lower() == wanted:
+            return path
+    raise FileNotFoundError(f"no measurement file for {capture}")
+
+
+def details(path: Path) -> dict:
+    """What the articles use from one capture's measurement file, rounded, with nothing local in it."""
+    d = json.loads(path.read_text())
+    res, yc, raster = d["resolution"], d["yc_separation"], d["_meta"]["raster"]
+    out = {
+        "frame": d["_meta"]["frame_index"],
+        "curve": [[round(p["mhz"], 3), round(p["response_db"], 2)] for p in res["curve"]],
+        "response_at": {k: round(v["response_db"], 2) for k, v in res["response_at"].items()},
+        "decoder_guess": d["decoder_class"]["label"],
+        "raster": {k: raster[k] for k in ("shift_y_lines", "shift_x_px", "field_parity_swapped", "lines_lost",
+                                          "lines_off_raster", "lines_blanked", "px_lost")},
+    }
+    out["raster"]["shift_x_px"] = round(out["raster"]["shift_x_px"], 2)
+    if yc.get("applicable"):
+        cc, loss, luma = yc["cross_color"], yc["luma_loss"], yc["cross_luma"]
+        out["yc"] = {
+            "cc_diagonal_pct": round(cc["static_diagonal_pct"], 1),
+            "cc_vertical_pct": round(cc["static_vertical_pct"], 1),
+            "cc_radial_pct": round(cc["radial_wedge_pct"], 1),
+            "cc_moving_pct": round(cc["moving_pct"], 1),
+            "diagonal_300_db": round(loss["diagonal_300tvl_db"], 1),
+            "diagonal_400_db": round(loss["diagonal_400tvl_db"], 1),
+            "notch_depth_db": None if loss.get("notch_depth_db") is None else round(loss["notch_depth_db"], 1),
+            "notch_mhz": None if loss.get("notch_mhz") is None else round(loss["notch_mhz"], 2),
+            "dot_crawl_pct": round(luma["flat_color_pct"], 2),
+            "hanging_dots_pct": round(luma["hanging_dots_pct"], 2),
+        }
+    return out
+
+
+def briefing_table(path: Path) -> str:
+    """The 35-row results table of the briefing, with its heading row."""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    start = next(i for i, line in enumerate(lines) if line.startswith("| # | Device | Input | Rank |"))
+    end = start
+    while end < len(lines) and lines[end].startswith("|"):
+        end += 1
+    return "\n".join(lines[start:end]) + "\n"
+
+
+def copy_pictures(captures: list[dict], report: Path, share: Path) -> int:
+    (share / "crops").mkdir(parents=True, exist_ok=True)
+    (share / "frames").mkdir(parents=True, exist_ok=True)
+    copied = 0
+    for cap in captures:
+        stem = _find_json(report, cap["capture"]).name[:-len(".json")]
+        name = cap["id"].replace("/", "_")
+        for kind in CROP_KINDS:
+            src = report / f"{stem}_{kind}.png"
+            if src.exists():
+                shutil.copyfile(src, share / "crops" / f"{name}_{kind.replace('overview_', '')}.png")
+                copied += 1
+        frame = share / "frames" / f"{name}.png"
+        if not frame.exists():
+            video = next(p for p in CAPTURES.iterdir()
+                         if p.suffix in (".avi", ".mov") and p.stem.lower() == f"tpgsw2_{cap['capture']}")
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-vf", f"select=eq(n\\,{FRAME})",
+                            "-frames:v", "1", str(frame)], check=True)
+    return copied
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--no-pictures", action="store_true", help="write the figures only")
+    args = ap.parse_args(argv)
+    measures, captures = glance_table(REPORT / "report.html")
+    board = scoreboard(REPORT / "scoreboard.html")
+    for cap in captures:
+        cap.update(board[cap["id"]])
+        cap["detail"] = details(_find_json(REPORT, cap["capture"]))
+    # Captures with the same Rank share a place, and the next one counts everyone ahead of it
+    # (the scoreboard itself only numbers its rows).
+    order = [c["id"] for c in captures]
+    for cap in captures:
+        cap["place"] = 1 + sum(other["rank"] < cap["rank"] for other in captures)
+    captures.sort(key=lambda c: (c["place"], order.index(c["id"])))
+    out = {
+        "report": {"name": "Snell & Wilcox chart comparison", "made": "2026-12-20", "captures": len(captures),
+                   "frame": FRAME, "sampling_mhz": 13.5,
+                   "code": "https://github.com/digitalmacgyver/video-compare"},
+        "measures": measures,
+        "captures": captures,
+    }
+    text = json.dumps(out, indent=1, ensure_ascii=False)
+    for private in ("/wintmp", "/home/"):
+        if private in text:
+            raise SystemExit(f"a local path ({private}) got into the figures")
+    DATA.mkdir(parents=True, exist_ok=True)
+    (DATA / "captures.json").write_text(text + "\n", encoding="utf-8")
+    (DATA / "briefing_table.md").write_text(briefing_table(BRIEFING), encoding="utf-8")
+    print(f"{len(captures)} captures, {len(measures)} measures -> {DATA / 'captures.json'}")
+    if not args.no_pictures:
+        print(f"{copy_pictures(captures, REPORT, SHARE)} crops and {len(captures)} frames -> {SHARE}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

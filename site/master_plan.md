@@ -1,0 +1,153 @@
+# The articles master plan
+
+The website that goes with the nine videos: what is on it, where each page
+comes from, what is still to write, and how the videos will point to it. The
+request this answers is `site/prompt_2026-12-24.txt`.
+
+## The site
+
+**Analog video from the ground up.** One public GitHub repo: code, plans and
+article sources on `main`, the built site on `gh-pages`, served by GitHub
+Pages. The site is plain files with relative links, built by
+`tools/build_site.py`, so it opens from a folder exactly as it will online.
+
+Three shelves, all reached from one home page. Status: **live** (built),
+**draft** (being written; not built), **planned** (named on the site, not
+written). `site/site.yml` is the record; this table is the summary.
+
+| Shelf | Page | Source | Status |
+|---|---|---|---|
+| Home | The map of everything | `blogs/home.md` | live |
+| Explainers | Part 1, How a television draws a picture | `blogs/simple_cvbs_signals/article.md` | live, upgrade owed |
+| | Part 2, Why videotape wobbles | `blogs/helical_scan_timing/article.md` | live, upgrade owed |
+| | Part 3, The time base corrector | `blogs/time_base_correction/article.md` | live, upgrade owed |
+| | Appendix A, Kinds of time base corrector | `blogs/tbc_kinds/article.md` | live, upgrade owed |
+| | Appendix B, Color on one wire | `blogs/ntsc_color/article.md` | live, upgrade owed |
+| | Appendix C, Comb filters | `blogs/comb_filters/article.md` | live, upgrade owed (the pattern page) |
+| | Appendix D, S-Video | `blogs/s_video/article.md` | live, upgrade owed |
+| | Appendix E, Sending the picture through the air | `blogs/rf_broadcast/article.md` | live, upgrade owed |
+| | Appendix F, Fitting a color picture onto tape | `blogs/color_under/article.md` | live, upgrade owed |
+| Measuring video processors, Part 1 | The evaluation's own front page | `blogs/evaluation/index.md` | draft |
+| | The test: one chart, one generator, 35 captures | `blogs/evaluation/the_test.md` | draft |
+| | Reading the measures | `blogs/evaluation/reading_the_measures.md` | draft |
+| | Composite in: three ways to split color from brightness, measured | `blogs/evaluation/composite_decoding.md` | draft (the pattern page) |
+| | What "TBC on" does to a clean signal | `blogs/evaluation/what_tbc_on_changes.md` | draft |
+| | Levels: setup, gain and clipping | `blogs/evaluation/levels_and_clipping.md` | draft |
+| | S-Video in, and the capture card alone | `blogs/evaluation/s_video_and_the_capture_card.md` | draft |
+| | All results | `blogs/evaluation/all_results.md` | draft |
+| Part 2: real tapes | A well mastered commercial tape | | planned |
+| | A "wild" tape | | planned |
+| | Two ways to measure: a chart, and real footage with no reference | | planned |
+| Reference | Glossary | `blogs/reference/glossary.md` | draft |
+| | NTSC in numbers | `blogs/reference/ntsc_numbers.md` | draft |
+| | Sources | `blogs/reference/sources.md` | draft |
+
+## The practical discussion of time base correctors
+
+The explainers teach the theory. The evaluation then asks what real machines
+do, in parts that must not be confused with each other.
+
+**Part 1 (written now): how a processor performs in ideal circumstances.**
+Fourteen devices were handed a clean, stable test chart from a signal
+generator. This finds each one's ceiling: does it pass brightness and color
+faithfully, does it keep fine detail, does it add false color, dot crawl or
+color noise? It says nothing about time base correction, because a perfect
+signal has no timing errors. Every Part 1 page opens with a notice saying so;
+the build puts it there (`NOTICES` in `tools/sitegen/render.py`), so it
+cannot be left off.
+
+**Part 2 and later (planned): how a processor performs on real tapes.**
+- A high quality source that mostly keeps to the standard: a professionally
+  mastered commercial VHS tape. Does the picture stay stable, and what does
+  the processing cost?
+- A low quality "wild" source: a consumer copy of a copy of handheld
+  camcorder footage. Jitter, weak sync, dropouts. Does the processor hold a
+  stable picture at all?
+- A page on method: what a chart can measure and real footage cannot, and
+  the reverse (measures that need no reference).
+
+Part 2 pages will carry their own notice (a new entry in `NOTICES`), and
+each will link back to the Part 1 page that shows the same device's ceiling.
+Nothing in Part 1 may be worded as a forecast of Part 2.
+
+## What every explainer page has
+
+1. The video, with a button for each act (times from the video's timing file).
+2. The walk-through of the video, as before, with its stills.
+3. A "going deeper" layer for readers who want more than the video gives: the
+   engineers' terms, the real numbers with units, a formula or a diagram
+   where it explains something. More technical than the video, never more
+   than the reader needs to follow the next page.
+4. Every factual claim cited, `[@key p.N]`, to the reference index by
+   document and page. The build numbers the notes, links each to an
+   authoritative copy where one is verified, and lists the sources.
+5. "Where next" (made by the build): the next page, the one before, the
+   matching evaluation page, the home page.
+
+The rules for writing are in `site/writing_guide.md`.
+
+## Sources and links
+
+Every source is an entry in `site/sources/*.yml`. A source is linked only to
+the publisher or maker, a standards body, a government site, a patent
+office, the Internet Archive, TekWiki, Bitsavers, World Radio History, or an
+open-source project's own pages. Never to a site that copies manuals behind
+advertising (the list is `REFUSED_HOSTS` in `tools/sitegen/sources.py`; the
+build fails on one). A link counts only after it has been fetched and shown
+to be the same document; the entry records the date. A source with no
+acceptable copy is cited in full and says "not linked", with the reason.
+
+## Placeholders
+
+Anything not known yet is an empty entry in `site/site.yml`, never loose
+text in an article: the site's address, the repo's address, the license,
+each video's YouTube id, and every planned page. A page refers to a planned
+page by its id (`{{page eval-good-tape}}`), which shows as plain text marked
+"planned" until the page exists and as a link from then on.
+`./venv/bin/python tools/build_site.py --todo` lists everything open.
+
+## The evaluation's figures
+
+No measured figure is typed into an article. `tools/sitegen/eval_extract.py`
+reads the co-agent's report into `site/data/sw2_2026-12-20/captures.json`;
+tables are generated from it and a figure in a sentence is looked up by name
+(`{{m snell-iq/svideo luma_m6db}}`). A test checks all 35 rows against the
+briefing's table. The device names are the owner's labels from the capture
+file names; no model number is added from general knowledge.
+
+## Videos
+
+Each page plays its video from the site (the same MP4, rewrapped so it
+starts at once; nothing is re-encoded). GitHub Pages serves these free: a
+site may be 1 GB, and the traffic limit is a soft 100 GB a month, about
+4,000 complete plays of all nine. `player: youtube` in `site/site.yml`
+switches every page to a YouTube link if that is ever outgrown. YouTube
+appears as a plain link, never an embedded frame, so the pages load nothing
+from other sites.
+
+## After the site is live: end cards and YouTube
+
+Waits for the live address, so that no video carries a link that does not
+work.
+
+- **End card.** One closing card per video, about 15 seconds: the article's
+  title, the site's short address, a QR code to the article, and the next
+  video. The right-hand third is left clear for YouTube's end-screen
+  buttons. It is rendered as its own clip and joined on
+  (`production.join`), so no act is rendered again.
+- **YouTube descriptions.** `tools/sitegen/youtube_meta.py` (to write) makes
+  each video's description: one paragraph, the article's address, the
+  series list with addresses, and a chapter list from the timing file.
+- **Ids.** Each video's id goes in `site/site.yml` when it is uploaded; the
+  page then shows "Watch on YouTube" under its player.
+
+## Needed from the author before publishing
+
+- The repo's name (suggested: `analog-video`).
+- Whether the commit author email already in this repo's history may be
+  public (GitHub offers a private address instead).
+- A look at what the push makes public: the prompts, plans and session
+  notes that are in the repo.
+- A license for the articles and videos.
+- If wanted on the results page: exact model names, firmware and wiring for
+  the fourteen devices.

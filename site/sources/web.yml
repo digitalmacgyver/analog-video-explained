@@ -1,0 +1,165 @@
+# Sources read on the web and recorded in the reference index (the entries
+# web_comb_filters, web_rf_broadcast, web_s_video and web_color_under).
+# `verified` is the day the page was fetched and read. `index` is the index
+# entry and the number of the saved file, so a claim can be traced back.
+pat-4845547:
+  short: U.S. patent 4,845,547
+  cite: Naimpally, Saiprasad V. *Non-linear comb filter for color TV receivers.* U.S. patent 4,845,547, assigned to North American Philips Corporation, granted July 4, 1989.
+  url: https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4845547
+  host: patent
+  verified: '2026-12-22'
+  index: web_comb_filters/01
+  note: A line comb that switches itself off where two lines differ, described by its inventor.
+pat-4617589:
+  short: U.S. patent 4,617,589
+  cite: Weckenbrock, Hermann J. *Adaptive frame comb filter system.* U.S. patent 4,617,589, assigned to RCA Corporation, granted October 14, 1986.
+  url: https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4617589
+  host: patent
+  verified: '2026-12-22'
+  index: web_comb_filters/02
+  note: A frame comb that gives way to a line comb by degrees where the picture moves.
+ti-tvp5160:
+  short: Texas Instruments, TVP5160 product page
+  cite: Texas Instruments. *TVP5160 data sheet, product information and support.* Product page of a video decoder chip.
+  url: https://www.ti.com/product/TVP5160
+  host: maker
+  verified: '2026-12-22'
+  index: web_comb_filters/03
+  note: How a maker sells "3D", "2D" and "adaptive" combs, with time base correction listed as a separate feature.
+ti-tvp5151:
+  short: Texas Instruments, TVP5151 product page
+  cite: Texas Instruments. *TVP5151 data sheet, product information and support.* Product page of a video decoder chip.
+  url: https://www.ti.com/product/TVP5151
+  host: maker
+  verified: '2026-12-22'
+  index: web_comb_filters/04
+  note: A smaller chip whose comb is sold by its count of lines.
+cfr-73-603:
+  short: 47 CFR 73.603
+  cite: '*Code of Federal Regulations*, title 47, revised as of October 1, 2008, section 73.603, "Numerical designation of television channels".'
+  url: https://www.govinfo.gov/content/pkg/CFR-2008-title47-vol4/xml/CFR-2008-title47-vol4-sec73-603.xml
+  host: government
+  verified: '2026-12-22'
+  index: web_rf_broadcast/01
+  note: The table of U.S. television channel numbers and their frequencies.
+cfr-73-681:
+  short: 47 CFR 73.681
+  cite: '*Code of Federal Regulations*, title 47, revised as of October 1, 2008, section 73.681, "Definitions".'
+  url: https://www.govinfo.gov/content/pkg/CFR-2008-title47-vol4/xml/CFR-2008-title47-vol4-sec73-681.xml
+  host: government
+  verified: '2026-12-22'
+  index: web_rf_broadcast/02
+  note: Definitions for the transmission standards, with the table tying picture levels to carrier strength.
+cfr-73-682:
+  short: 47 CFR 73.682
+  cite: '*Code of Federal Regulations*, title 47, revised as of October 1, 2008, section 73.682, "TV transmission standards".'
+  url: https://www.govinfo.gov/content/pkg/CFR-2008-title47-vol4/xml/CFR-2008-title47-vol4-sec73-682.xml
+  host: government
+  verified: '2026-12-22'
+  index: web_rf_broadcast/03
+  note: The U.S. analog television transmission standards themselves.
+cfr-73-699:
+  short: 47 CFR 73.699
+  cite: '*Code of Federal Regulations*, title 47, revised as of October 1, 2008, section 73.699, "TV engineering charts".'
+  url: https://www.govinfo.gov/content/pkg/CFR-2008-title47-vol4/xml/CFR-2008-title47-vol4-sec73-699.xml
+  host: government
+  verified: '2026-12-22'
+  index: web_rf_broadcast/04
+  note: The standards' drawings (named in the text; the drawings are images).
+cfr-15-3:
+  short: 47 CFR 15.3
+  cite: '*Code of Federal Regulations*, title 47, revised as of October 1, 2008, section 15.3, "Definitions".'
+  url: https://www.govinfo.gov/content/pkg/CFR-2008-title47-vol1/xml/CFR-2008-title47-vol1-sec15-3.xml
+  host: government
+  verified: '2026-12-22'
+  index: web_rf_broadcast/05
+  note: Defines the "TV interface device" inside a recorder or console.
+cfr-15-115:
+  short: 47 CFR 15.115
+  cite: '*Code of Federal Regulations*, title 47, revised as of October 1, 2008, section 15.115, "TV interface devices, including cable system terminal devices".'
+  url: https://www.govinfo.gov/content/pkg/CFR-2008-title47-vol1/xml/CFR-2008-title47-vol1-sec15-115.xml
+  host: government
+  verified: '2026-12-22'
+  index: web_rf_broadcast/06
+  note: The rules such a device had to meet.
+sylvania-ssv6001a:
+  short: Sylvania SSV6001A owner's manual
+  cite: Sylvania. *Owner's manual, SSV6001A video cassette recorder.*
+  url: https://archive.org/details/manualzilla-id-7262373
+  host: archive
+  verified: '2026-12-22'
+  index: web_rf_broadcast/07
+  note: A recorder's own instructions for its channel 3 or 4 output.
+pat-2254435:
+  short: U.S. patent 2,254,435
+  cite: Loughren, Arthur V. *Television broadcast system.* U.S. patent 2,254,435, granted September 2, 1941.
+  url: https://patents.google.com/patent/US2254435A/en
+  host: patentsearch
+  verified: '2026-12-22'
+  index: web_rf_broadcast/08
+  note: An early account of why the picture goes out upside down on its carrier.
+iec-60933-5:
+  short: IEC 60933-5:1992
+  cite: 'International Electrotechnical Commission. *IEC 60933-5:1992, Audio, video and audiovisual systems: Interconnections and matching values. Part 5: Y/C connector for video systems; electrical matching values and description of the connector.* 1992.'
+  url: https://webstore.iec.ch/publication/3932
+  host: standards
+  access: catalog
+  verified: '2026-12-22'
+  index: web_s_video/01
+  note: The standard that defines the S-Video connection. Only its catalog page and abstract were read; the standard is sold.
+sony-pvm14l4:
+  short: Sony PVM-14L4 operating instructions
+  cite: 'Sony Corporation. *Operating instructions: PVM-14L4, PVM-20L4 and PVM-14L3 Trinitron color video monitors.* Part number 4-086-475-16 (1), 2001.'
+  url: https://archive.org/details/sony-pdf-repository-cea53ed298dc
+  host: archive
+  verified: '2026-12-22'
+  index: web_s_video/02
+  note: A studio monitor's Y/C input, as its maker describes it.
+sony-svo9500:
+  short: Sony SVO-9500MDP operating instructions
+  cite: 'Sony Corporation. *Operating instructions: SVO-9500MDP S-VHS videocassette recorder.* 1992.'
+  url: https://archive.org/details/sony-svo-9500mdp-svhs-vhs-manual
+  host: archive
+  verified: '2026-12-22'
+  index: web_s_video/03
+  note: An S-VHS recorder's S-Video connections.
+jvc-hrs3800:
+  short: JVC HR-S3800U instructions
+  cite: 'JVC. *Instructions: HR-S3800U and HR-S4800U S-VHS video cassette recorders.* Part number LPT0348-001A.'
+  url: https://archive.org/details/jvc-hr-s-3800-u-vcr-manual
+  host: archive
+  verified: '2026-12-22'
+  index: web_s_video/04
+  note: A late home S-VHS recorder's S-Video output.
+pat-5032900:
+  short: U.S. patent 5,032,900
+  cite: Sendelweck, Gene K. *Television receiver with auxiliary input connector for video signals of a separated Y-C format.* U.S. patent 5,032,900, assigned to Thomson Consumer Electronics, granted July 16, 1991.
+  url: https://patents.google.com/patent/US5032900A/en
+  host: patentsearch
+  verified: '2026-12-22'
+  index: web_s_video/05
+  note: Why a television gained a separate Y/C input.
+pat-4922331:
+  short: U.S. patent 4,922,331
+  cite: Ezaki, Tadashi. *Color video signal reproducing apparatus having trap circuit and comb-filter for filtering a chrominance signal band of a wide band luminance signal.* U.S. patent 4,922,331, assigned to Sony Corporation, granted May 1, 1990.
+  url: https://patents.google.com/patent/US4922331A/en
+  host: patentsearch
+  verified: '2026-12-22'
+  index: web_s_video/06
+  note: A recorder with an S output terminal beside its composite output.
+vhs-decode-vhs-py:
+  short: vhs-decode, `format_defs/vhs.py`
+  cite: vhs-decode project. *vhsdecode/format_defs/vhs.py* (source code), commit 15e480a.
+  url: https://github.com/oyvindln/vhs-decode/blob/15e480ac00941d135f283fbfa1b98dd420097a74/vhsdecode/format_defs/vhs.py
+  host: project
+  verified: '2026-12-22'
+  index: web_color_under/01
+  note: The numbers of the VHS format as a working decoder uses them.
+pat-5606423:
+  short: U.S. patent 5,606,423
+  cite: Wedam, Werner F. *Compatible high-resolution video recording format.* U.S. patent 5,606,423, assigned to Samsung Electronics, granted February 25, 1997.
+  url: https://patents.google.com/patent/US5606423A/en
+  host: patentsearch
+  verified: '2026-12-22'
+  index: web_color_under/04
+  note: Its background section describes the standard VHS recording format.

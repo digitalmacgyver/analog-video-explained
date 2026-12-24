@@ -1,0 +1,53 @@
+The author's request for the article website, 2026-12-24, verbatim (typos included).
+Answers to the three questions asked before planning follow it.
+
+----------------------------------------------------------------------------
+
+Plan and write either a single or a series of blog / reference / explainer type articles hosted on github's sister documentation site where HTML filles etc. are rendereed in tbe browser as a page not as source code, which serve as accompanying explainers to these videos  we've made.
+
+Decide on the structure and number of blog posts / artiles - e.g. should there be one large document with sections, or a series of documents with a small linking index etc.
+
+The articles should be focused on a single concept or topic.
+
+Where the articles reference topics described in depth in our refereence materiel they should cite them, and ideally link to an authorotative online source like archive.org, a manufacturer like tektronix own site, or well regarded high reputation documentation centers like tekwiki - not add riddled legally questionablle sites like manualslib or scribd.
+
+These areticles can be a bit more technically detailed than the videoes in terms of anticipated reader sophistication and the ability to link to sources.
+
+Also incorporate into the articles master plan an explainer on the practical evaluation of TBC capabillities described by our co-agent in: /wintmp/analog_video/tp_compare/processor_compare/VIDEO_COMPARE_SUMMARY.md
+
+Be sure to clarify / highlight at the top for that/thohse articles that this analysis is of TBCs/processors on _ideal inputs_ - e.g. what is the ceiling of their performance on signals withh regard  to thhinks like luma/chroma fidelity on a _stable valid test signal_.
+
+Future articles/reports will see how this contacts with reality in terms of these processors working on high quality sources (e.g. a professionally mastered commercial VHS tape) and how they handle low quality sources (e.g. a consumer multi-generaetional dub of handheld video camera footage) in terms of their ability to maintain a stable picture
+
+So broadly our practical discussion of TBCs once we teeach the theory will be structured as:
+
+Part 1: How a TBC performs in ideal circumstances - e.g. does it faithfully transmit luma/chroma and does it preserve high frequency information and does it introduce artifacts like dot crawl or chroma noise. (this is the material we have ready today)
+
+Part(s) 2 (or more): How a TBC performs with real world content - from high quality mostly standards compliant sources, to low quality "wild" sources.
+
+----------------------------------------------------------------------------
+
+Question 1. The repo already has one companion article per video (nine of them,
+2,300 to 4,000 words each, written at newcomer level, citing sources by document
+and page but with no links). How should the website's articles relate to those
+nine? Options: upgrade the nine; two tiers; write fresh.
+
+Answer: Let's upgrade the nine as recommended, but keep in mind either remaining todos or placeholders in the articles which link them to a central hub of documentation, and also  plan for end cards on the videos which link to the relevant article series.  The videos will evventually be hosted on YouTube.
+
+Question 2. This repo has no GitHub remote, and I cannot create a GitHub repo
+from here. How should the site reach GitHub Pages? Options: one public repo
+(code, plans and article sources on main, the built site on a gh-pages branch);
+a site-only public repo; local only for now.
+
+Answer: One public repo (Recommended)
+
+Question 3. How should the nine videos be shown on the pages? Options: host the
+MP4s on the site; YouTube embeds; both.
+
+Answer: Hmm -  I think eventually we'll havev both - but I didn't know github pages would potentially servve these for us. Do they offer that at the sort of "free tier" or would serving video files of this size trigger subscriptios etc.? If so we'll probably just go with #2 youtube embeds.  If it's free we'll do both (mp4s on github pages is a better UX for people on the page,s but we want the broader reach of youtube audience efor people to pass the link around or discovery
+
+(Checked against GitHub's documentation on 2026-12-24: Pages is free, with a
+published site of at most 1 GB and a soft limit of 100 GB of traffic a month;
+going over brings an email or throttling, not a charge. So: both.)
+
+The plan that was approved is site/master_plan.md.
