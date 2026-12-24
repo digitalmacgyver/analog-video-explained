@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -52,12 +53,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--check", action="store_true", help="check the built site; exit 1 if anything is wrong")
     args = ap.parse_args(argv)
 
-    report = build.build(ROOT, args.out, media=not args.no_media and not args.todo)
     if args.todo:
+        with tempfile.TemporaryDirectory() as scratch:       # the list comes from building; keep nothing of it
+            report = build.build(ROOT, Path(scratch), media=False)
         print(f"{len(report.todos)} things still open:")
         for todo in report.todos:
             print("  -", todo)
         return 0
+    report = build.build(ROOT, args.out, media=not args.no_media)
     print(f"{len(report.pages)} pages, {report.copied} files copied or made -> {args.out}")
     if report.todos:
         print(f"{len(report.todos)} things still open (see --todo)")

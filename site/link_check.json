@@ -1,0 +1,884 @@
+{
+ "checked": "2026-12-24",
+ "summary": {
+  "ok": 86
+ },
+ "links": [
+  {
+   "url": "https://archive.org/details/JL10335",
+   "pages": [
+    "explainers/color-on-one-wire.html",
+    "explainers/comb-filters.html",
+    "explainers/how-a-television-draws-a-picture.html",
+    "explainers/kinds-of-time-base-corrector.html",
+    "explainers/the-time-base-corrector.html",
+    "reference/ntsc-numbers.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://archive.org/details/jvc-hr-s-3800-u-vcr-manual",
+   "pages": [
+    "explainers/fitting-a-color-picture-onto-tape.html",
+    "explainers/s-video.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://archive.org/details/manualzilla-id-7262373",
+   "pages": [
+    "explainers/sending-the-picture-through-the-air.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://archive.org/details/sony-pdf-repository-cea53ed298dc",
+   "pages": [
+    "explainers/s-video.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://archive.org/details/sony-svo-9500mdp-svhs-vhs-manual",
+   "pages": [
+    "explainers/fitting-a-color-picture-onto-tape.html",
+    "explainers/s-video.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://archive.org/download/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf",
+   "pages": [
+    "explainers/color-on-one-wire.html",
+    "explainers/comb-filters.html",
+    "explainers/how-a-television-draws-a-picture.html",
+    "explainers/kinds-of-time-base-corrector.html",
+    "explainers/the-time-base-corrector.html",
+    "reference/ntsc-numbers.html"
+   ],
+   "status": 200,
+   "result": "ok",
+   "moved_to": "https://dn720002.ca.archive.org/0/items/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf"
+  },
+  {
+   "url": "https://archive.org/download/tech-tip-index-6-93/TT189p%20-%20Comparison%20Of%20VCR%20Formats.pdf",
+   "pages": [
+    "explainers/fitting-a-color-picture-onto-tape.html",
+    "explainers/s-video.html",
+    "explainers/sending-the-picture-through-the-air.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok",
+   "moved_to": "https://dn720900.ca.archive.org/0/items/tech-tip-index-6-93/TT189p%20-%20Comparison%20Of%20VCR%20Formats.pdf"
+  },
+  {
+   "url": "https://archive.org/download/tech-tip-index-6-93/TT198p%20-%20Troubleshooting%20VCR%20Chroma%20Circuits%20Using%20The%20VC93.pdf",
+   "pages": [
+    "explainers/fitting-a-color-picture-onto-tape.html",
+    "explainers/s-video.html",
+    "explainers/why-videotape-wobbles.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok",
+   "moved_to": "https://ia801909.us.archive.org/5/items/tech-tip-index-6-93/TT198p%20-%20Troubleshooting%20VCR%20Chroma%20Circuits%20Using%20The%20VC93.pdf"
+  },
+  {
+   "url": "https://decode-orc.github.io/decode-orc/gui-user-guide/stages/chroma-decoder-guide/",
+   "pages": [
+    "explainers/comb-filters.html",
+    "explainers/kinds-of-time-base-corrector.html",
+    "explainers/s-video.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://doi.org/10.5594/SMPTE.EG27.2004",
+   "pages": [
+    "explainers/color-on-one-wire.html",
+    "explainers/sending-the-picture-through-the-air.html",
+    "reference/ntsc-numbers.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok",
+   "moved_to": "https://pub.smpte.org/doc/eg27/20041108-pub/"
+  },
+  {
+   "url": "https://doi.org/10.5594/SMPTE.ST170.2004",
+   "pages": [
+    "evaluation/levels-and-clipping.html",
+    "evaluation/reading-the-measures.html",
+    "explainers/color-on-one-wire.html",
+    "explainers/comb-filters.html",
+    "explainers/fitting-a-color-picture-onto-tape.html",
+    "explainers/how-a-television-draws-a-picture.html",
+    "explainers/kinds-of-time-base-corrector.html",
+    "explainers/s-video.html",
+    "explainers/the-time-base-corrector.html",
+    "explainers/why-videotape-wobbles.html",
+    "reference/ntsc-numbers.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok",
+   "moved_to": "https://pub.smpte.org/doc/st170/20041130-pub/"
+  },
+  {
+   "url": "https://download.tek.com/document/25W_7247_1_rfs.pdf",
+   "pages": [
+    "evaluation/reading-the-measures.html",
+    "explainers/color-on-one-wire.html",
+    "explainers/how-a-television-draws-a-picture.html",
+    "explainers/kinds-of-time-base-corrector.html",
+    "explainers/s-video.html",
+    "explainers/the-time-base-corrector.html",
+    "reference/ntsc-numbers.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://download.tek.com/manual/070893802.pdf",
+   "pages": [
+    "evaluation/levels-and-clipping.html",
+    "evaluation/the-test.html",
+    "explainers/how-a-television-draws-a-picture.html",
+    "reference/ntsc-numbers.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/JuniorIsAJitterbug/tbc-video-export/tree/3e725ca93992e69c6152710400679f86f773025d",
+   "pages": [
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/decode-orc/decode-orc/blob/f3b9adde39f804d82db75382b6e479f27cd68a85/orc/plugins/stages/sinks/common/decoders/ntsc3d_comb.h",
+   "pages": [
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/digitalmacgyver/video-compare",
+   "pages": [
+    "evaluation/all-results.html",
+    "evaluation/index.html",
+    "evaluation/levels-and-clipping.html",
+    "evaluation/reading-the-measures.html",
+    "evaluation/the-test.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/happycube/ld-decode",
+   "pages": [
+    "explainers/kinds-of-time-base-corrector.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/happycube/ld-decode/blob/432b7e57b54663eed6bfaa30040b10f430345b6e/lddecode/field.py",
+   "pages": [
+    "explainers/kinds-of-time-base-corrector.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/harrypm/tbc-tools/blob/main/docs/Tools/tbc-chroma-decoder.md",
+   "pages": [
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/oyvindln/vhs-decode",
+   "pages": [
+    "explainers/kinds-of-time-base-corrector.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/oyvindln/vhs-decode/blob/15e480ac00941d135f283fbfa1b98dd420097a74/lddecode/core.py",
+   "pages": [
+    "explainers/kinds-of-time-base-corrector.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/oyvindln/vhs-decode/blob/15e480ac00941d135f283fbfa1b98dd420097a74/lddecode/utils.py",
+   "pages": [
+    "explainers/kinds-of-time-base-corrector.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/oyvindln/vhs-decode/blob/15e480ac00941d135f283fbfa1b98dd420097a74/vhsdecode/chroma.py",
+   "pages": [
+    "explainers/fitting-a-color-picture-onto-tape.html",
+    "explainers/why-videotape-wobbles.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/oyvindln/vhs-decode/blob/15e480ac00941d135f283fbfa1b98dd420097a74/vhsdecode/doc.py",
+   "pages": [
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/oyvindln/vhs-decode/blob/15e480ac00941d135f283fbfa1b98dd420097a74/vhsdecode/field.py",
+   "pages": [
+    "explainers/kinds-of-time-base-corrector.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/oyvindln/vhs-decode/blob/15e480ac00941d135f283fbfa1b98dd420097a74/vhsdecode/format_defs/vhs.py",
+   "pages": [
+    "explainers/fitting-a-color-picture-onto-tape.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/oyvindln/vhs-decode/blob/15e480ac00941d135f283fbfa1b98dd420097a74/vhsdecode/sync.pyx",
+   "pages": [
+    "explainers/kinds-of-time-base-corrector.html",
+    "explainers/the-time-base-corrector.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/oyvindln/vhs-decode/tree/15e480ac00941d135f283fbfa1b98dd420097a74",
+   "pages": [
+    "explainers/kinds-of-time-base-corrector.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/oyvindln/vhs-decode/wiki",
+   "pages": [
+    "explainers/comb-filters.html",
+    "explainers/kinds-of-time-base-corrector.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/oyvindln/vhs-decode/wiki/Acronyms-Guide",
+   "pages": [
+    "explainers/kinds-of-time-base-corrector.html",
+    "explainers/the-time-base-corrector.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/oyvindln/vhs-decode/wiki/CVBS-Composite-Decode",
+   "pages": [
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/oyvindln/vhs-decode/wiki/Colour-Under-Tape-Signal-Chain",
+   "pages": [
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/oyvindln/vhs-decode/wiki/Command-List",
+   "pages": [
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/oyvindln/vhs-decode/wiki/FAQ",
+   "pages": [
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/oyvindln/vhs-decode/wiki/File-&-Data-Formats",
+   "pages": [
+    "explainers/kinds-of-time-base-corrector.html",
+    "explainers/why-videotape-wobbles.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/oyvindln/vhs-decode/wiki/JSON-Metadata-format",
+   "pages": [
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/oyvindln/vhs-decode/wiki/Signal-Sampling",
+   "pages": [
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/oyvindln/vhs-decode/wiki/TBC-to-Video-Export-Guide",
+   "pages": [
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/oyvindln/vhs-decode/wiki/Technical-Breakdowns",
+   "pages": [
+    "explainers/kinds-of-time-base-corrector.html",
+    "explainers/the-time-base-corrector.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/oyvindln/vhs-decode/wiki/Technical-Code-Breakdowns",
+   "pages": [
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/oyvindln/vhs-decode/wiki/Visual-Video-Signal-Errors",
+   "pages": [
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/oyvindln/vhs-decode/wiki/ld-chroma-decoder",
+   "pages": [
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/oyvindln/vhs-decode/wiki/ld-decode-tools",
+   "pages": [
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/simoninns/ld-decode-tools/blob/f8182c7d6bcc50c77b1fe512c588b32f03134e6d/src/ld-chroma-decoder/comb.cpp",
+   "pages": [
+    "explainers/comb-filters.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/simoninns/ld-decode-tools/blob/f8182c7d6bcc50c77b1fe512c588b32f03134e6d/src/ld-dropout-correct/dropoutcorrect.cpp",
+   "pages": [
+    "explainers/the-time-base-corrector.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/simoninns/ld-decode-tools/blob/main/docs/Tools/ld-analyse.md",
+   "pages": [
+    "explainers/comb-filters.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/simoninns/ld-decode-tools/blob/main/docs/Tools/ld-chroma-decoder.md",
+   "pages": [
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/simoninns/ld-decode-tools/blob/main/docs/Tools/ld-dropout-correct.md",
+   "pages": [
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/simoninns/ld-decode-tools/tree/f8182c7d6bcc50c77b1fe512c588b32f03134e6d",
+   "pages": [
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://happycube.github.io/ld-decode/",
+   "pages": [
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://happycube.github.io/ld-decode/technical/file-formats/",
+   "pages": [
+    "explainers/kinds-of-time-base-corrector.html",
+    "explainers/the-time-base-corrector.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://happycube.github.io/ld-decode/user-guide/command/",
+   "pages": [
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://happycube.github.io/ld-decode/user-guide/overview/",
+   "pages": [
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://help.na.panasonic.com/wp-content/uploads/2023/02/TH42PZ700_50PZ700_58PZ700_TQB2AA0761_ENG_ESP.pdf",
+   "pages": [
+    "explainers/comb-filters.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4617589",
+   "pages": [
+    "explainers/comb-filters.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4845547",
+   "pages": [
+    "explainers/comb-filters.html",
+    "explainers/s-video.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://patents.google.com/patent/US2254435A/en",
+   "pages": [
+    "explainers/sending-the-picture-through-the-air.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://patents.google.com/patent/US4922331A/en",
+   "pages": [
+    "explainers/fitting-a-color-picture-onto-tape.html",
+    "explainers/s-video.html",
+    "explainers/sending-the-picture-through-the-air.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://patents.google.com/patent/US5032900A/en",
+   "pages": [
+    "explainers/s-video.html",
+    "explainers/sending-the-picture-through-the-air.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://patents.google.com/patent/US5606423A/en",
+   "pages": [
+    "explainers/fitting-a-color-picture-onto-tape.html",
+    "explainers/s-video.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://pub.smpte.org/doc/eg27/20041108-pub/eg0027-2004_stable2010.pdf",
+   "pages": [
+    "explainers/color-on-one-wire.html",
+    "explainers/sending-the-picture-through-the-air.html",
+    "reference/ntsc-numbers.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf",
+   "pages": [
+    "evaluation/levels-and-clipping.html",
+    "evaluation/reading-the-measures.html",
+    "explainers/color-on-one-wire.html",
+    "explainers/comb-filters.html",
+    "explainers/fitting-a-color-picture-onto-tape.html",
+    "explainers/how-a-television-draws-a-picture.html",
+    "explainers/kinds-of-time-base-corrector.html",
+    "explainers/s-video.html",
+    "explainers/the-time-base-corrector.html",
+    "explainers/why-videotape-wobbles.html",
+    "reference/ntsc-numbers.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://shop.elsevier.com/books/video-and-camcorder-servicing-and-technology/beeching/978-0-08-052051-3",
+   "pages": [
+    "explainers/fitting-a-color-picture-onto-tape.html",
+    "explainers/kinds-of-time-base-corrector.html",
+    "explainers/the-time-base-corrector.html",
+    "explainers/why-videotape-wobbles.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf",
+   "pages": [
+    "evaluation/composite-decoding.html",
+    "evaluation/reading-the-measures.html",
+    "evaluation/what-tbc-on-changes.html",
+    "explainers/color-on-one-wire.html",
+    "explainers/comb-filters.html",
+    "explainers/fitting-a-color-picture-onto-tape.html",
+    "explainers/how-a-television-draws-a-picture.html",
+    "explainers/kinds-of-time-base-corrector.html",
+    "explainers/s-video.html",
+    "explainers/why-videotape-wobbles.html",
+    "reference/ntsc-numbers.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://web.archive.org/web/20060321214825/http://www.snellwilcox.com/knowledge_center/engineering_guides/compositedecoder_wp.pdf",
+   "pages": [
+    "evaluation/composite-decoding.html",
+    "explainers/color-on-one-wire.html",
+    "explainers/comb-filters.html",
+    "explainers/fitting-a-color-picture-onto-tape.html",
+    "explainers/s-video.html",
+    "explainers/why-videotape-wobbles.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://web.archive.org/web/20060411195406/http://www.snellwilcox.com/community/knowledge_center/engineering_guides/testchart.php",
+   "pages": [
+    "evaluation/composite-decoding.html",
+    "evaluation/levels-and-clipping.html",
+    "evaluation/reading-the-measures.html",
+    "evaluation/the-test.html",
+    "explainers/s-video.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://web.archive.org/web/20110716204711/http://www.tek.com/Measurement/App_Notes/25_7049/eng/?wt=480",
+   "pages": [
+    "explainers/color-on-one-wire.html",
+    "explainers/how-a-television-draws-a-picture.html",
+    "explainers/sending-the-picture-through-the-air.html",
+    "reference/ntsc-numbers.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://web.archive.org/web/20140308200950/http://www.analog.com/static/imported-files/application_notes/237557357AN_850.pdf",
+   "pages": [
+    "explainers/kinds-of-time-base-corrector.html",
+    "explainers/why-videotape-wobbles.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://web.archive.org/web/20220629212239/http://www.vtoldboys.com/pdf/AVR2TBC.pdf",
+   "pages": [
+    "explainers/kinds-of-time-base-corrector.html",
+    "explainers/the-time-base-corrector.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://webstore.iec.ch/publication/3932",
+   "pages": [
+    "explainers/s-video.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok",
+   "moved_to": "https://webstore.iec.ch/en/publication/3932"
+  },
+  {
+   "url": "https://www.digiommel.fi/images/Video%20Signal%20Dropouts%20in%20Analog%20VCRs.pdf",
+   "pages": [
+    "explainers/fitting-a-color-picture-onto-tape.html",
+    "explainers/the-time-base-corrector.html",
+    "explainers/why-videotape-wobbles.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2008-title47-vol1/xml/CFR-2008-title47-vol1-sec15-115.xml",
+   "pages": [
+    "explainers/sending-the-picture-through-the-air.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2008-title47-vol1/xml/CFR-2008-title47-vol1-sec15-3.xml",
+   "pages": [
+    "explainers/sending-the-picture-through-the-air.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2008-title47-vol4/xml/CFR-2008-title47-vol4-sec73-603.xml",
+   "pages": [
+    "explainers/sending-the-picture-through-the-air.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2008-title47-vol4/xml/CFR-2008-title47-vol4-sec73-681.xml",
+   "pages": [
+    "explainers/fitting-a-color-picture-onto-tape.html",
+    "explainers/sending-the-picture-through-the-air.html",
+    "reference/ntsc-numbers.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2008-title47-vol4/xml/CFR-2008-title47-vol4-sec73-682.xml",
+   "pages": [
+    "explainers/how-a-television-draws-a-picture.html",
+    "explainers/sending-the-picture-through-the-air.html",
+    "reference/ntsc-numbers.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2008-title47-vol4/xml/CFR-2008-title47-vol4-sec73-699.xml",
+   "pages": [
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.601-7-201103-I!!PDF-E.pdf",
+   "pages": [
+    "evaluation/levels-and-clipping.html",
+    "evaluation/reading-the-measures.html",
+    "evaluation/the-test.html",
+    "reference/ntsc-numbers.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://www.itu.int/pub/R-REP-BT.2575-2026",
+   "pages": [
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://www.itu.int/rec/R-REC-BT.601-7-201103-I/en",
+   "pages": [
+    "evaluation/levels-and-clipping.html",
+    "evaluation/reading-the-measures.html",
+    "evaluation/the-test.html",
+    "reference/ntsc-numbers.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://www.ti.com/product/TVP5151",
+   "pages": [
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://www.ti.com/product/TVP5160",
+   "pages": [
+    "explainers/comb-filters.html",
+    "explainers/kinds-of-time-base-corrector.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://www.worldradiohistory.com/ARCHIVE-RCA/RCA-Engineer/1977-06-07.pdf",
+   "pages": [
+    "explainers/color-on-one-wire.html",
+    "explainers/how-a-television-draws-a-picture.html",
+    "explainers/s-video.html",
+    "explainers/sending-the-picture-through-the-air.html",
+    "reference/ntsc-numbers.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf",
+   "pages": [
+    "explainers/color-on-one-wire.html",
+    "explainers/fitting-a-color-picture-onto-tape.html",
+    "explainers/kinds-of-time-base-corrector.html",
+    "explainers/the-time-base-corrector.html",
+    "explainers/why-videotape-wobbles.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Broadcasting-Systems-Maintenance-Ennes.pdf",
+   "pages": [
+    "evaluation/reading-the-measures.html",
+    "explainers/color-on-one-wire.html",
+    "explainers/fitting-a-color-picture-onto-tape.html",
+    "explainers/how-a-television-draws-a-picture.html",
+    "explainers/s-video.html",
+    "explainers/sending-the-picture-through-the-air.html",
+    "reference/ntsc-numbers.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf",
+   "pages": [
+    "explainers/color-on-one-wire.html",
+    "explainers/how-a-television-draws-a-picture.html",
+    "explainers/sending-the-picture-through-the-air.html",
+    "reference/ntsc-numbers.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  }
+ ]
+}
