@@ -71,7 +71,10 @@ docs/reference_index.md        how the reference index is organised and rebuilt
 5. **A render is not done until it has been looked at.** Run the layout lint,
    pull stills, read them at full and half size. Tests passing is not enough.
    Run `tools/qa/stalls.py` and `tools/qa/flashes.py` on the finished file.
-6. Commit at milestones. Never push; there is no remote.
+6. Commit at milestones. **Push only when the author says so** (the remote
+   is `origin`, the GitHub repo `digitalmacgyver/analog-video-explained`;
+   sources on `main`, the built site on `gh-pages`). The first push was
+   2026-12-24.
 
 ## Commands
 
@@ -111,7 +114,7 @@ Always run from the repo root with the venv's interpreter.
 ./venv/bin/python tools/build_site.py --todo        # what is still open on the site; builds nothing
 ./venv/bin/python tools/serve_site.py               # preview at http://127.0.0.1:8765/ (serves parts of files, so videos can be jumped about in)
 ./venv/bin/python tools/check_links.py              # fetch every outside link once -> site/link_check.json
-./venv/bin/python tools/publish_site.py             # the built folder as one commit on gh-pages; never pushes
+./venv/bin/python tools/publish_site.py             # the built folder as one commit on gh-pages; never pushes (then, on the author's word: git push --force origin gh-pages)
 ./venv/bin/python tools/docs_index/extract_pages.py # (re)extract reference pages
 ./venv/bin/python tools/docs_index/build_index.py   # regenerate INDEX.md, topics/ and all_facts.json from every entry
 ```
@@ -326,7 +329,12 @@ Always run from the repo root with the venv's interpreter.
 - Looking at a page: `serve_site.py`, then a browser at desktop and phone
   widths, light and dark. A full-page screenshot shows pictures far down the
   page as black boxes (they are decoded lazily); scroll to them instead.
-- `publish_site.py` makes a local branch only. Pushing is the author's step.
+- `publish_site.py` makes a local branch only. It is sent with
+  `git push --force origin gh-pages` (the branch is replaced each time), and
+  like every push only on the author's word. Before one, look at what it
+  makes public: no local path, login name or private address in any file or
+  commit, and no camera metadata in a picture (the history was cleaned of
+  all three before the first push).
 
 ## Verified environment facts (2026-12-21)
 

@@ -447,7 +447,8 @@ def check_output(out: Path, names: list[str], media: bool = True, drafts: list[s
             if ref.startswith(("https://", "http://")):
                 if refused(ref):
                     problems.append(f"{name}: a link to {refused(ref)}, which is never linked")
-                if tag.name != "a":
+                named_only = tag.name == "link" and set(tag.get("rel") or []) == {"canonical"}   # the page's own address
+                if tag.name != "a" and not named_only:
                     problems.append(f"{name}: loads {ref} from another site")
                 continue
             if ref.startswith("mailto:"):

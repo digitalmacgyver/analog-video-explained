@@ -263,3 +263,19 @@ def test_the_footer_states_the_license_and_links_to_its_text_once_the_repo_is_kn
     foot = page(tmp_path / "two", "index.html").select_one("footer.site-foot")
     assert [a["href"] for a in foot.find_all("a") if "LICENSE" in a["href"]] \
         == ["https://github.com/example/analog-video/blob/main/LICENSE"]
+
+
+def test_a_page_names_its_own_address_once_the_site_has_one_and_that_is_not_a_load_from_another_site(tiny, tmp_path):
+    yml = tiny / "site" / "site.yml"
+    yml.write_text(yml.read_text().replace('base_url: ""', 'base_url: "https://example.github.io/analog-video/"'))
+    out = tmp_path / "out"
+    build.build(tiny, out, media=False)
+    link = page(out, "explainers/comb-filters.html").find("link", rel="canonical")
+    assert link["href"] == "https://example.github.io/analog-video/explainers/comb-filters.html"
+    assert build.check_output(out, names=[], media=False) == []
+    # a stylesheet or a picture fetched from elsewhere is still a problem
+    target = out / "explainers" / "comb-filters.html"
+    target.write_text(target.read_text(encoding="utf-8").replace(
+        "</head>", '<link rel="stylesheet" href="https://example.org/x.css"></head>'))
+    assert any("loads https://example.org/x.css from another site" in p
+               for p in build.check_output(out, names=[], media=False))

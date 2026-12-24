@@ -5,16 +5,16 @@
 # written) or a draft (not built). Things that are not known yet are left
 # empty and show up in `./venv/bin/python tools/build_site.py --todo`:
 #
-#   base_url   the address the site is served at, once the GitHub repo exists
-#   repo_url   the GitHub repo; links to code and plans stay plain text until then
+#   base_url   the address the site is served at (GitHub Pages, from the repo's branch gh-pages)
+#   repo_url   the GitHub repo (the author made it on 2026-12-24); links to code and plans go there
 #   youtube    each video's YouTube id, once it is uploaded
 #   license    how the articles and videos may be reused (the author's choice, 2026-12-24: the most
 #              permissive well-known kind, so the MIT License that already covers the code)
 
 title: Analog video from the ground up
 tagline: From one moving dot on a picture tube to what a time base corrector does to a videotape signal.
-base_url: ""
-repo_url: ""
+base_url: "https://digitalmacgyver.github.io/analog-video-explained/"
+repo_url: "https://github.com/digitalmacgyver/analog-video-explained"
 license: "The articles, the videos and the code are free to reuse under the MIT License. Quoted passages and the test chart belong to their owners."
 player: mp4          # mp4: the site's own player; youtube: link out instead (if traffic ever outgrows GitHub Pages)
 

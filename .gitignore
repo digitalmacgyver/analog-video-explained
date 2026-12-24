@@ -17,4 +17,6 @@ blogs/*/media
 
 # Local Claude Code settings (machine-specific permissions)
 .claude/settings.local.json
+# Working copies that agents leave behind
+.claude/worktrees/
 .playwright-mcp/
