@@ -5,17 +5,22 @@
 [Part 1](../simple_cvbs_signals/article.md) built a picture signal: one wire
 whose voltage says, moment by moment, how bright the dot on the screen should
 be, with a pulse at the start of every line to keep the television in step.
+It left one thing open. That signal lives on a wire. For most of television's
+history, though, the picture did not arrive on a wire. It came through the
+air from a transmitter miles away, and every station in town was in the same
+air at the same time.
 
-That signal lives on a wire. For most of television's history, though, the
-picture did not arrive on a wire. It came through the air from a transmitter
-miles away, and every station in town was in the same air at the same time.
+The video at the top of this page shows how that was done in the American
+system. No electronics background is needed. By the end you will know what a
+*carrier* is, what a *channel* is, what a tuner does, where the picture, the
+color and the sound sit inside one channel, and why a video recorder asked
+you to turn the television to channel 3.
 
-This post walks through the animation
-[`rf_broadcast.mp4`](media/rf_broadcast.mp4), which shows how that was done in
-the American system. No electronics background is needed. By the end you will
-know what a *carrier* is, what a *channel* is, what a tuner does, where the
-picture, the color and the sound sit inside one channel, and why a video
-recorder asked you to turn the television to channel 3.
+The page then goes a step further than the video.
+[Going deeper](#going-deeper) gives the real carriers of a real channel, says
+how deep the picture swings its carrier, and follows the sound and the tuner
+inside a real set. It ends with the reason a line lasts one 15,734th of a
+second.
 
 The toy is the television of part 1: a 9-line picture, painted at half a line
 a second. The radio wave is slowed down far more than that, so that you can
@@ -64,9 +69,9 @@ outline is the message.
 
 Engineers call the outline the *envelope*, and call this way of sending a
 signal *amplitude modulation*. The rule book for American television defines
-it in almost the same words as the caption: "A system of modulation in which
+it in almost the same words as the caption: a system of modulation "in which
 the envelope of the transmitted wave contains a component similar to the wave
-form of the signal to be transmitted."
+form of the signal to be transmitted."[@cfr-73-681]
 
 ![Strongest in the sync pulse, weakest at white](media/stills/rf_broadcast_act1/05_upside_down.png)
 
@@ -75,15 +80,17 @@ signal dips, for the sync pulse, the carrier is at its strongest. Where the
 picture is brightest, the carrier is at its weakest. In the American system
 the carrier is at full strength during the sync pulse, at three quarters of
 that on the flat steps beside the pulse (part 1's porches, a shade darker
-than black), and at one eighth for full white. It never quite goes away.
-Engineers call this *negative modulation*.
+than black), and at one eighth for full white.[@cfr-73-681; @eg27 p.11] It
+never quite goes away.[@ennes p.427] Engineers call this *negative
+modulation*.[@eg27 p.11]
 
 ![The toy against a real channel 2](media/stills/rf_broadcast_act1/06_the_real_numbers.png)
 
 The strengths in the toy are the real ones. The speed is not. The toy
 carrier makes 30 waves in the time of one line of picture, so that you can
 see the waves and their outline at once. A real carrier on channel 2 makes
-about 3,500 waves in one line, and 55 million in a second.
+about 3,500 waves in one line, and 55 million in a
+second.[@cfr-73-603; @cfr-73-682]
 
 ### Why upside down?
 
@@ -92,11 +99,12 @@ of radio noise from somewhere else arrives as extra carrier. If more carrier
 meant *brighter*, each burst would paint a white speck on the picture. With
 more carrier meaning *darker*, it paints a black one. A patent filed in 1938
 puts it in one line: under negative modulation noise appears "as black
-spots", and "The white spots are usually the more annoying to an observer".
+spots", and "The white spots are usually the more annoying to an
+observer".[@pat-2254435]
 
 You will often read a second reason: that this arrangement protects the sync
-pulses. The same patent argues the opposite, and none of this project's
-sources back the claim, so this post does not make it.
+pulses. The same patent argues the opposite,[@pat-2254435] and none of this
+project's sources back the claim, so this post does not make it.
 
 ## Sharing the air
 
@@ -125,8 +133,9 @@ number on the television's knob is the name of a slot.
 The speed of a wave, counted in waves each second, is its *frequency*, and a
 million waves a second is one *megahertz* (MHz). Channel 2's slot runs from 54
 to 60 megahertz, channel 3's from 60 to 66, channel 4's from 66 to 72,
-channel 5's from 76 to 82 and channel 6's from 82 to 88. The dial in the video
-is drawn to that scale, which is why there is a gap between 4 and 5.
+channel 5's from 76 to 82 and channel 6's from 82 to 88.[@cfr-73-603] The
+dial in the video is drawn to that scale, which is why there is a gap between
+4 and 5.
 
 ![A tuner is a window one slot wide](media/stills/rf_broadcast_act2/05_the_tuner.png)
 
@@ -144,56 +153,60 @@ That is all that changing channels is.
 
 ![One slot enlarged: six megahertz wide](media/stills/rf_broadcast_act3/01_six_megahertz.png)
 
-Now enlarge one slot. Every slot is 6 megahertz wide, and a station has to
-fit everything it sends inside it: picture, color and sound.
+Now enlarge one slot. Every slot is 6 megahertz wide,[@cfr-73-682] and a
+station has to fit everything it sends inside it: picture, color and sound.
 
 ![A band on each side of the picture carrier](media/stills/rf_broadcast_act3/03_both_sides.png)
 
 The picture's carrier sits near the slow end of the slot, 1.25 megahertz in
-from the edge. You might expect the picture to need no room at all: a carrier
-is one speed, one thin mark on the dial. But a carrier whose strength keeps
-changing is no longer a single pure wave, and the changes take up room on the
-dial on *both* sides of the carrier. The finer the detail in the picture, the
-further out it reaches. Engineers call the two sides *sidebands*.
+from the edge.[@cfr-73-682] You might expect the picture to need no room at
+all: a carrier is one speed, one thin mark on the dial. But a carrier whose
+strength keeps changing is no longer a single pure wave, and the changes take
+up room on the dial on *both* sides of the carrier. The finer the detail in
+the picture, the further out it reaches. Engineers call the two sides
+*sidebands*.[@ennes p.58]
 
 For a television picture, each side would need about 4 megahertz. Two
 sides, the sound and a little spare room would take 9, and the slot is only
-6. In this still the left side runs right out of the slot.
+6.[@ennes p.58] In this still the left side runs right out of the slot.
 
 ![Most of one side is cut off](media/stills/rf_broadcast_act3/04_one_side_cut.png)
 
 The way out is that the two sides are mirror images: each holds the whole
-picture. So the transmitter keeps one side and cuts off most of the other.
-The upper side is sent in full, out to 4.2 megahertz above the carrier. Of
-the lower side only a stub is left: it is whole for the first 0.75 megahertz
-and gone by 1.25. A stub has to stay because a filter sharp enough to remove
-one side completely would damage the part of the signal right next to the
-carrier. The engineering name is *vestigial sideband*: one side, plus a
-vestige of the other.
+picture.[@ennes p.58] So the transmitter keeps one side and cuts off most of
+the other. The upper side is sent in full, out to 4.2 megahertz above the
+carrier. Of the lower side only a stub is left: it is whole for the first
+0.75 megahertz and gone by 1.25.[@ennes pp.60-61] A stub has to stay because
+a filter sharp enough to remove one side completely would damage the part of
+the signal right next to the carrier.[@ennes p.60] The engineering name is
+*vestigial sideband*: one side, plus a vestige of the
+other.[@cfr-73-681]
 
 The saving was worth having. One broadcasting textbook reckons that it
 allowed "almost 50 percent" more channels than sending both sides would
-have.
+have.[@ennes p.60]
 
 ![Color near the fast end of the picture's band](media/stills/rf_broadcast_act3/05_color.png)
 
 Color was added to this system later, and it had to fit in the room already
-taken by the picture. It rides near the fast end of the picture's band, on a
-small carrier of its own that is always the same distance from the picture's
-carrier: 3.58 megahertz. (That is the same 3.58 megahertz as the short burst
-of color reference in part 1's signal.)
+taken by the picture.[@pritchard p.77] It rides near the fast end of the
+picture's band, on a small carrier of its own that is always the same
+distance from the picture's carrier: 3.58
+megahertz.[@pritchard p.77; @eg27 p.10] (That is the same 3.58 megahertz as
+the short burst of color reference in part 1's signal.)
 
 ![Sound has a carrier of its own](media/stills/rf_broadcast_act3/07_sound_nudges.png)
 
 Sound gets a carrier of its own, 4.5 megahertz faster than the picture's,
-which puts it just inside the top of the slot. And sound is sent a different
-way. It does not change its carrier's strength. It nudges the carrier a
-little faster and a little slower, and the size of the nudge is the sound. In
-the video the sound carrier's mark sways from side to side while the picture
-carrier's mark bobs up and down. This second method is *frequency
-modulation*, the FM of FM radio. The loudest sound allowed moves the carrier
-by 25 kilohertz either way, which is one 240th of the slot. The video draws
-the sway four times bigger than that, or you would not see it.
+which puts it just inside the top of the slot.[@cfr-73-682] And sound is sent
+a different way. It does not change its carrier's strength. It nudges the
+carrier a little faster and a little slower, and the size of the nudge is the
+sound. In the video the sound carrier's mark sways from side to side while
+the picture carrier's mark bobs up and down. This second method is *frequency
+modulation*, the FM of FM radio.[@cfr-73-681] The loudest sound allowed moves
+the carrier by 25 kilohertz either way, which is one 240th of the
+slot.[@cfr-73-681; @eg27 p.10] The video draws the sway four times bigger
+than that, or you would not see it.
 
 ## Back to a picture
 
@@ -225,9 +238,9 @@ Slide the tuner to another slot and all of it changes together: a different
 carrier, a different outline, a different picture.
 
 A real tuner does not actually slide a window along the dial. It does
-something equivalent that is easier to build: it shifts the whole dial so
-that the channel you chose lands on one fixed window. Engineers call the
-place where that window sits the *intermediate frequency*.
+something equivalent: it shifts the whole dial so that the channel you chose
+lands on one fixed window.[@ennes p.61] Engineers call the place where that
+window sits the *intermediate frequency*.
 
 ### A video recorder is a tiny station
 
@@ -236,43 +249,168 @@ place where that window sits the *intermediate frequency*.
 Many televisions had only one way in: the antenna connection. So a video
 recorder pretended to be a broadcast. Inside it was a tiny transmitter that
 put the picture on a carrier in the slot of channel 3 and sent it down a
-cable to the antenna connection. Turn the television to channel 3 and there
-was the tape. (The regulations had a name for such a thing, a "TV interface
-device", and gave "video cassette recorders" as their first example.)
+cable to the antenna connection.[@cfr-15-3; @sylvania-ssv6001a] Turn the
+television to channel 3 and there was the tape. (The regulations had a name
+for such a thing, a "TV interface device", and gave "video cassette
+recorders" as their first example.[@cfr-15-3])
 
-One recorder's manual, under the heading "If your TV does not have A/V
-terminals", puts it like this: "your TV will receive signals from
-the VCR on either channel 3 or 4. To use the VCR with your TV, set the
-selector switch to CH3 or CH4 (which is located in the back of your VCR),
-whichever is not used for normal broadcasts in your area. Then set your TV to
-the same channel." The switch was there so you could pick whichever of the
-two slots was empty in your town. In the toy town the stations are on 2, 4
-and 5, so the recorder takes 3.
+One recorder's manual, where it tells the owner how to set a switch on the
+back of the machine, puts it like this: "your TV will receive signals from
+the VCR on either channel 3 or 4." The owner sets the switch to CH3 or CH4,
+"whichever is not used for normal broadcasts in your area", and is then told:
+"set your TV to the same channel."[@sylvania-ssv6001a] The switch was
+there so you could pick whichever of the two slots was empty in your town. In
+the toy town the stations are on 2, 4 and 5, so the recorder takes 3.
 
 ## One door out
 
 Tape cannot hold a signal arranged like this, any more than it could hold
 part 1's signal with its timing intact ([part 2](../helical_scan_timing/article.md)).
 A home video recorder rearranged the signal before recording it, and moved
-the color down to the slow end of the dial to do so. That is
+the color down to the slow end of the dial to do so.[@sencore-189] That is
 [the next appendix](../color_under/article.md).
 
-## A footnote: why 15,734 lines a second
+## Going deeper
+
+The video stops at where things sit inside a channel. This part gives the
+real numbers, and a look inside a real set.
+
+### The real carriers
+
+The video's dial stops at channel 6. The real table went on. Channels 7 to
+13 run from 174 to 216 MHz. In the 2008 edition of the rules, channels 14 to
+69 run from 470 to 806 MHz. Channel 37 carries no television: it "is
+reserved exclusively for the radio astronomy service."[@cfr-73-603]
+
+Inside every slot the layout is the same. Take channel 3, the one a video
+recorder borrows. Its slot is 60 to 66 MHz.[@cfr-73-603] The picture's
+carrier is 1.25 MHz up, at 61.25 MHz, and the sound's is 4.5 MHz above that,
+at 65.75 MHz.[@cfr-73-682] The color's carrier (engineers call it the
+**color subcarrier**) is 3.579545 MHz above the picture's, at about
+64.83 MHz.[@eg27 p.10] The picture's band is whole from 60.5 to
+65.45 MHz.[@pritchard p.77]
+
+### How deep the picture swings the carrier
+
+The rules tie the carrier's strength to the picture signal's own scale,
+counted in **IRE units**. It reads 0 on the flat steps beside the sync
+pulse, the **blanking level**, and 100 at white.[@cfr-73-681]
+
+| Level | IRE units | Carrier strength |
+|---|---|---|
+| No carrier at all | 120 | 0% |
+| White | 100 | 12.5% |
+| Blanking | 0 | 75% |
+| Bottom of the sync pulse | −40 | 100% |
+
+The four rows lie on one straight line:
+
+```
+carrier strength in percent  =  (120 - IRE units) / 160 x 100
+```
+
+The toy uses exactly this. Sync is the strongest part because it is the
+lowest part of the picture signal, and the picture goes out upside down. The
+rules define a transmitter's peak power as the power "corresponding in
+amplitude to synchronizing peaks."[@cfr-73-681]
+
+The carrier is never allowed to reach zero. One handbook is firm: "The
+carrier must never be modulated to zero value".[@ennes p.427] Its first
+reason is the sound, described below.
+
+### What the stub does to the picture
+
+The limits are set in decibels (dB), a measure of how much weaker one signal
+is than another: 20 dB down is a tenth of the strength.[@tek-tv p.66] The
+lower side must be within 2 dB out to 0.75 MHz below the carrier and at
+least 20 dB down by 1.25 MHz.[@ennes p.60] The upper side must be within
+2 dB out to 4.2 MHz and at least 20 dB down at 4.5 MHz, where the sound's
+carrier sits.[@ennes p.61]
+
+So a picture's broad areas, its slow changes, are sent on both sides, and
+its fine detail on one. Followed as it arrives, the outline would show fine
+detail at half strength.[@ennes p.60]
+
+A real television's window puts this right. At the picture's carrier it has
+no sharp edge. It slopes from least at 0.75 MHz below the carrier to full at
+0.75 MHz above, and is half-way up at the carrier. Broad areas and fine
+detail then come out equally strong.[@ennes p.60]
+
+### How a set finds the sound
+
+The sound that nudges its carrier covers 50 to 15,000 waves a second
+(Hz).[@ennes p.475] The sound transmitter is the weaker of the two, and the
+rule for it changed. The 1953 specification asked for 50 to 70 percent of
+the picture transmitter's peak power.[@eg27 p.10] By the 2008 edition of
+the rules the limit was 22 percent.[@cfr-73-682]
+
+One method of getting the sound back uses the picture's carrier. The two
+carriers are always 4.5 MHz apart. Mix them in the set and a new wave
+appears at that gap, 4.5 MHz, still carrying the sound's nudges. Engineers
+call this **intercarrier sound**.[@tek-tv p.67] It is the
+handbook's first reason for never letting the picture's carrier vanish:
+"Carrier cutoff causes severe buzz in intercarrier-type
+receivers".[@ennes p.427]
+
+### Where the tuner's window really sits
+
+A real tuner makes a steady wave of its own, 45.75 MHz faster than the
+picture carrier of the channel wanted. That moves the channel to one fixed
+place, back to front: its picture carrier lands at 45.75 MHz, its color at
+42.17 MHz and its sound at 41.25 MHz.[@ennes p.61] This is the intermediate
+frequency, which handbooks write as IF. At the sound's place the picture's
+window is cut by at least 50 dB, to keep the sound out of the
+picture.[@ennes p.61]
+
+A recorder's other outputs skip all of this. Its composite output (part 1's
+one wire) and, on some machines, an S-Video output
+([appendix D](../s_video/article.md)'s two) hand over the picture signal
+itself, on no channel.[@pat-4922331; @pat-5032900] Engineers call a picture
+signal that is on no carrier **baseband**.[@tek-tv p.66]
+{{page eval "Measuring video processors"}} feeds its devices that way.
+
+### Why 15,734 lines a second
 
 Part 1 said that a line lasts one 15,734th of a second and that pictures
 come at 59.94 fields a second. The odd numbers come from this appendix's
 subject.
 
 Before color, the line rate was a round 15,750 a second and the field rate a
-round 60. When color was added, its small carrier and the sound carrier were
-close enough together to make a faint pattern on the picture. The pattern is
-least visible when the distance between the sound and picture carriers is a
-whole number of line rates. The designers could have moved the sound carrier.
-But the sets already in people's homes expected it 4.5 megahertz from the
-picture, so they left it where it was and moved the line rate instead: 4.5
-megahertz divided by 286 is 15,734.26. The field rate went with it, to 59.94.
-Both were close enough to the old values to be within what existing sets
-accepted.
+round 60.[@att1963 pp.8-12] When color was added, its small carrier and the
+sound carrier were close enough together to make a faint pattern on the
+picture. The pattern is least visible when the distance between the sound
+and picture carriers is a whole number of line rates.[@pritchard p.77] The
+designers could have moved the sound carrier. But the sets already in
+people's homes expected it 4.5 megahertz from the picture, so they left it
+where it was and moved the line rate instead: 4.5 megahertz divided by 286
+is 15,734.26.[@pritchard p.77] The field rate went with it, to 59.94. Both
+were close enough to the old values to be within what existing sets
+accepted.[@pritchard p.77]
+
+## What the engineers call it
+
+The video uses plain words. If you read further you will meet these:
+
+| In the video | The engineers' word | Source |
+|---|---|---|
+| the wave the picture rides on | the carrier; the picture's is the visual carrier | [@cfr-73-681] |
+| how tall the waves are | amplitude | [@tek-tv p.66] |
+| the speed of a wave | its frequency | [@cfr-73-681] |
+| the outline of the waves | the envelope | [@cfr-73-681] |
+| the signal sets the carrier's strength | amplitude modulation, or AM | [@cfr-73-681; @tek-tv p.66] |
+| stronger for darker | negative modulation, or negative transmission | [@eg27 p.11; @cfr-73-682] |
+| a slot of the dial | a channel | [@cfr-73-603] |
+| the band on each side of the carrier | a sideband: the upper and the lower | [@ennes p.58] |
+| one side and a stub of the other | vestigial sideband transmission, or VSB | [@cfr-73-681; @ennes p.60] |
+| the color's small carrier | the color subcarrier, or chrominance subcarrier | [@pritchard p.77; @cfr-73-682] |
+| the sound's carrier | the aural carrier | [@ennes p.61] |
+| nudging the carrier faster and slower | frequency modulation, or FM | [@cfr-73-681] |
+| the size of the nudge | frequency deviation | [@cfr-73-681] |
+| following the outline | envelope detection | [@tek-tv p.66] |
+| the tuner's fixed window | the intermediate frequency, written IF | [@ennes p.61] |
+| finding the sound from the gap between the two carriers | intercarrier sound | [@tek-tv p.67] |
+| a picture signal on no carrier | baseband | [@tek-tv p.66] |
+| a recorder's tiny transmitter | an RF modulator; in the regulations, a TV interface device | [@cfr-15-3] |
 
 ## What we simplified
 
@@ -307,34 +445,59 @@ The animation is a faithful miniature, but a miniature all the same.
 
 | Quantity | Value | Source |
 |---|---|---|
-| The outline of the wave is the signal | "the envelope of the transmitted wave contains a component similar to the wave form of the signal to be transmitted" | 47 CFR 73.681, "Amplitude modulation" (2008 edition) |
-| Darker means stronger | "An increase in initial light intensity shall correspond to a decrease in the amplitude of the carrier envelope (negative modulation)." | SMPTE EG 27-2004, p. 11; 47 CFR 73.682(a)(10) |
-| Carrier strength in the sync pulse, on the porches (blanking level) and at white | 100%, 75% and 12½% of full strength | 47 CFR 73.681, note to "IRE standard scale"; 73.682(a)(12), (13); SMPTE EG 27-2004, p. 11; Ennes, *Television Broadcasting: Systems Maintenance*, p. 428 |
-| Interference shows as black spots; white ones are "the more annoying" | | U.S. patent 2,254,435 (filed 1938, granted 1941) |
-| Channel slots | 2: 54-60 MHz, 3: 60-66, 4: 66-72, 5: 76-82, 6: 82-88 | 47 CFR 73.603(a) |
-| Width of a channel | 6 MHz | 47 CFR 73.682(a)(1); SMPTE EG 27-2004, p. 9 |
-| Picture carrier | 1.25 MHz above the lower edge of the channel | 47 CFR 73.682(a)(2); SMPTE EG 27-2004, p. 9 |
-| Both sides carry the same picture; both sides and sound would need 9 MHz | | Ennes, p. 58 |
-| What is kept of each side | lower: whole to 0.75 MHz, gone by 1.25; upper: whole to 4.2 MHz, gone by 4.5 | Ennes, pp. 60-61 |
-| Channels gained by cutting one side | "almost 50 percent" | Ennes, p. 60 |
-| Color's carrier, fitted into the same channel as before | 3.579545 MHz from the picture carrier | "U.S. color television fundamentals: a review", *RCA Engineer* 23-1 (1977), p. 77 of the indexed issue; 47 CFR 73.682(a)(5) |
-| Sound carrier | 4.5 MHz above the picture carrier | 47 CFR 73.682(a)(3); SMPTE EG 27-2004, p. 10 |
-| Sound is sent by nudging its carrier's speed | at most 25 kHz either way | SMPTE EG 27-2004, p. 10; 47 CFR 73.681, "Percentage modulation"; Ennes, p. 475 |
-| A real tuner shifts the chosen channel to a fixed place | | Ennes, p. 61, Fig. 2-3 |
-| A recorder's output is a television channel, fed to the antenna connection | "on either channel 3 or 4 ... whichever is not used for normal broadcasts in your area" | owner's manual of a Sylvania SSV6001A video cassette recorder; 47 CFR 15.3(y), "TV interface device"; 15.115(c) |
-| Line rate and field rate | 15,734.264 and 59.94 a second; before color, 15,750 and 60 | 47 CFR 73.682(a)(6) |
-| Why those rates | the sound carrier "for reasons of compatibility, remained at 4.5 MHz"; line rate = 4.5 MHz / 286; the new rates "fell within the previous tolerance ranges" | "U.S. color television fundamentals: a review", p. 77 |
+| The outline of the wave is the signal | "the envelope of the transmitted wave contains a component similar to the wave form of the signal to be transmitted" | [@cfr-73-681] |
+| Darker means stronger | "An increase in initial light intensity shall correspond to a decrease in the amplitude of the carrier envelope (negative modulation)." | [@eg27 p.11; @cfr-73-682] |
+| Carrier strength in the sync pulse, on the porches (blanking level) and at white | 100%, 75% and 12½% of full strength | [@cfr-73-681; @cfr-73-682; @eg27 p.11; @ennes p.428] |
+| The whole scale | no carrier at 120 IRE units, white at 100, blanking at 0, sync peaks at −40 | [@cfr-73-681; @tek-tv p.65] |
+| Sync is the strongest part | peak power is "The power over a radio frequency cycle corresponding in amplitude to synchronizing peaks."; the signal "reaches its maximum peak-to-peak amplitude at sync tip (100%)" | [@cfr-73-681; @tek-tv p.65] |
+| The carrier never falls to nothing | "The carrier must never be modulated to zero value"; white may be from 10 to 15 percent of full carrier | [@ennes pp.427-428] |
+| Interference shows as black spots; white ones are "the more annoying" | | [@pat-2254435] |
+| Channel slots | 2: 54-60 MHz, 3: 60-66, 4: 66-72, 5: 76-82, 6: 82-88 | [@cfr-73-603] |
+| The rest of the dial | 7 to 13: 174-216 MHz; 14 to 69: 470-806 MHz in 2008; channel 37 "is reserved exclusively for the radio astronomy service" | [@cfr-73-603] |
+| Width of a channel | 6 MHz | [@cfr-73-682; @eg27 p.9] |
+| Picture carrier | 1.25 MHz above the lower edge of the channel | [@cfr-73-682; @eg27 p.9] |
+| Both sides carry the same picture; both sides and sound would need 9 MHz | | [@ennes p.58] |
+| What is kept of each side | lower: within 2 dB to 0.75 MHz, at least 20 dB down at 1.25; upper: within 2 dB to 4.2 MHz, at least 20 dB down at 4.5 | [@ennes pp.60-61] |
+| Why a stub is kept | removing one side completely "produces excessive distortion adjacent to the carrier frequency" | [@ennes p.60] |
+| Where the picture's band is whole, counted from the bottom of the slot | 0.5 to 5.45 MHz | [@pritchard p.77] |
+| A decibel | for voltages, dB = 20 log10 (V1 / V2), so 20 dB is ten to one | [@tek-tv p.66] |
+| Fine detail, sent on one side only | "reduced 6 dB, or 50 percent" | [@ennes p.60] |
+| The slope of a television's window | from least at 0.75 MHz below the picture carrier to full at 0.75 MHz above, and half at the carrier | [@ennes p.60] |
+| Channels gained by cutting one side | "almost 50 percent" | [@ennes p.60] |
+| Color's carrier, fitted into the same channel as before | 3.579545 MHz from the picture carrier | [@pritchard p.77; @eg27 p.10; @cfr-73-682] |
+| Sound carrier | 4.5 MHz above the picture carrier | [@cfr-73-682; @eg27 p.10] |
+| Sound is sent by nudging its carrier's speed | at most 25 kHz either way | [@eg27 p.10; @cfr-73-681; @ennes p.475] |
+| The sound that is sent | 50 to 15,000 Hz | [@ennes p.475] |
+| The sound transmitter's power | 50 to 70 percent of the picture transmitter's peak power in 1953; at most 22 percent in 2008 | [@eg27 p.10; @cfr-73-682] |
+| Finding the sound from the gap between the carriers | "beating the sound carrier against the video carrier, producing a 4.5 MHz IF" | [@tek-tv p.67] |
+| Why the picture's carrier must not vanish | "Carrier cutoff causes severe buzz in intercarrier-type receivers" | [@ennes p.427] |
+| A real tuner shifts the chosen channel to a fixed place | its oscillator runs 45.75 MHz above the picture carrier; the picture's carrier lands at 45.75 MHz, the color's at 42.17, the sound's at 41.25 | [@ennes p.61] |
+| The sound is kept out of the picture | "attenuated at least 50 dB" at the sound carrier | [@ennes p.61] |
+| A recorder's output is a television channel, fed to the antenna connection | "on either channel 3 or 4 ... whichever is not used for normal broadcasts in your area" | [@sylvania-ssv6001a; @cfr-15-3; @cfr-15-115] |
+| A recorder's outputs that use no channel | "a composite color video signal"; a connector that "provides separated luminance and chrominance output signals" | [@pat-4922331; @pat-5032900] |
+| A signal on no carrier | baseband is "the composite video signal as it exists before modulating the picture carrier" | [@tek-tv p.66] |
+| A recorder moves the color down | "The color under format is made up of the FM modulated luminance signal and down-converted chroma." | [@sencore-189] |
+| Line rate and field rate | the rules print 15,734.264 and 59.94 a second, "nominally" 15,750 and 60 | [@cfr-73-682] |
+| Before color | 15,750 lines and 60 fields a second | [@att1963 pp.8-12] |
+| Why those rates | the sound carrier "for reasons of compatibility, remained at 4.5 MHz"; line rate = 4.5 MHz / 286 = 15,734.26; the new rates "fell within the previous tolerance ranges" | [@pritchard p.77] |
+| The faint pattern | an "approximate average beat of 920 kHz between the color subcarrier and the sound carrier" | [@pritchard p.77] |
 
-Three figures are arithmetic on the rows above. Channel 2's picture carrier
+Some figures are arithmetic on the rows above. Channel 2's picture carrier
 is 54 + 1.25 = 55.25 megahertz, and 55,250,000 waves a second divided by
-15,734.264 lines a second is about 3,511 waves in one line. The sound's
+15,734.26 lines a second is about 3,511 waves in one line. The sound's
 carrier is 1.25 + 4.5 = 5.75 megahertz up a 6 megahertz slot. And 25
-kilohertz is one 240th of 6 megahertz.
+kilohertz is one 240th of 6 megahertz. Channel 3's carriers are the same
+sums on its slot: 60 + 1.25 = 61.25 MHz for the picture, 61.25 + 3.579545 =
+64.83 MHz for the color and 61.25 + 4.5 = 65.75 MHz for the sound. Its
+picture band is whole from 60 + 0.5 to 60 + 5.45 MHz. The straight line
+through the scale can be checked by putting each row in: 120 gives 0, 100
+gives 12.5, 0 gives 75 and −40 gives 100.
 
 Page numbers are pages of the PDF. The project's reference index (see
 `docs/reference_index.md`) has the page text behind each row. The
-regulations, the manual and the patent are in the index as
-`web_rf_broadcast`, with the exact words quoted here. The patent could only
+regulations are quoted from the edition revised as of October 1, 2008. They,
+the recorder's manual and the patents were read on 22 December 2026, and are
+in the index with the exact words quoted here. The 1941 patent could only
 be read through a web page whose text was machine-read from the printed
 original, so its wording is the least certain in this post.
 
