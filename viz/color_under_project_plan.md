@@ -122,7 +122,7 @@ blogs/color_under/                 article.md, build_script.py, script.md, media
 - [x] Research what the index lacks from primary sources (the carrier's two speeds, the widths of the two bands on tape, the detail that survives).
 - [x] This plan. Commit.
 - [x] Knowledge base: `web_sources/web_color_under/` (4 source files, one raw copy) and `_index/docs/web_color_under/` (`manifest.json`, `summary.md`, `facts.json` with 30 facts of topic `color_under`). 29 quotations cut by script from the text as fetched and checked against it; the patent's 10 came through a fetch tool and are marked medium.
-- [x] Merge main (commits 79f7ae6, 23e7aad: the flash check, screens that hold a picture at speed).
+- [x] Merge main (commits dac9437, b3a5d1b: the flash check, screens that hold a picture at speed).
 
 ### Task 1: The model
 
@@ -188,7 +188,7 @@ Finished 2026-12-22. `/wintmp/analog_video/blog/color_under/color_under.mp4`: 19
 - **`Recorder`** (one tape, one signal recorded both ways, two televisions) and **`Reading`** were added to the model so that each act builds its machine in one line. `Tape` gained `worn=True` for acts that open with the weak patch already there.
 - **The color kept** (half a megahertz either side) is drawn in act 3 as the band is trimmed, with no caption of its own; the article says what the trimming is.
 - **"VHS" is on screen only on the card**, as the heading of the real numbers' column. Captions say "a home recorder".
-- **Flash safety** arrived while this was being built (main's `tools/qa/flashes.py`, screens that hold a picture at speed, `Panel.lines_per_second`). Main was merged twice (c147507, fdfb77a). No panel here needed to blur itself: the carrier is a thin line that moves less than a wave's width in a frame, and the small televisions are `CRTScreen`s, which hold. The panel tests film the carrier stage at `--hz` 0.5 and 2.5 and the sliding color band, and put them through the flash check.
+- **Flash safety** arrived while this was being built (main's `tools/qa/flashes.py`, screens that hold a picture at speed, `Panel.lines_per_second`). Main was merged twice (b603716, 2172dde). No panel here needed to blur itself: the carrier is a thin line that moves less than a wave's width in a frame, and the small televisions are `CRTScreen`s, which hold. The panel tests film the carrier stage at `--hz` 0.5 and 2.5 and the sliding color band, and put them through the flash check.
 - **No existing file was edited.** Everything this appendix needed from appendix E (`rf.Band`, `rf.Morph`, `rf.PlainRaster`, `rp.BandMap`, `rp.WaveTrace`, `rf_scene.ActScene`) it could use as it stood.
 
 ### Checks, and what they found
