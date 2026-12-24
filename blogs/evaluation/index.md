@@ -1,0 +1,107 @@
+# Measuring video processors
+
+*Analog video from the ground up. What the theory looks like in real equipment.*
+
+The [explainers](../home.md#explainers) end with a box that takes in a
+wobbling picture from a videotape and hands on a steady one: the time base
+corrector. Real boxes that do this also decode color, filter the picture and
+set its levels, and each of those can help or harm. These pages measure what
+a set of them does, in two parts.
+
+> [!IMPORTANT]
+> **Part 1, which is what exists today, tests these devices on an ideal
+> input.** The signal is a clean, stable test chart from a generator. It
+> shows the ceiling of each device: how faithfully it passes brightness,
+> color and fine detail when nothing is wrong with what it is given. It does
+> not test time base correction at all, because no tape was played. A device
+> can do well here and cope badly with a poor tape, and the reverse.
+
+## The plan
+
+**Part 1: on a perfect signal.** Does a device pass brightness and color
+faithfully? Does it keep fine detail? Does it add faults of its own, such as
+false color? One test chart was sent through fourteen devices, as composite
+and again as S-Video, and thirty-five recordings were measured against a
+perfect copy of the chart.
+
+**Part 2: on real tapes.** How do the same devices cope with what a
+videotape recorder gives them, from a well mastered commercial tape to a
+home recording copied several times over? That is the question a time base
+corrector exists to answer, and it needs different methods. It is planned
+and not yet written.
+
+## Part 1, page by page
+
+Start with the first two if the units are new to you. The other pages can be
+read in any order.
+
+- {{page eval-test "The test: one chart, one generator, 35 captures"}}.
+  What was connected to what, how the chart is measured, and which devices
+  were in the room.
+- {{page eval-measures "Reading the measures"}}. What a decibel, an IRE, a
+  TV line and a nanosecond of color delay mean on a screen.
+- {{page eval-composite "Composite in: three ways to split color from brightness, measured"}}.
+  Where the devices differ most. A notch filter, a line comb and a frame
+  comb each leave a signature on the chart.
+- {{page eval-tbc-on "What \"TBC on\" does to a clean signal"}}. On one
+  device the setting changes nothing but the picture's place. On another it
+  costs half the fine detail.
+- {{page eval-levels "Levels: setup, gain and clipping"}}. Black that comes
+  out gray, and the faults that can be put right afterward against the ones
+  that cannot.
+- {{page eval-svideo "S-Video in, and the capture card alone"}}. Why
+  S-Video is easy, and what a processor adds to a capture card that the
+  card could not do alone.
+- {{page eval-results "All results"}}. The whole table, the settings behind
+  every name, the tolerance bands and where they come from, and the limits
+  of the test in full.
+
+## What Part 1 found, in five sentences
+
+1. **On S-Video most devices are faithful.** Four of the seventeen S-Video
+   captures have every one of the report's fifteen figures in its "good"
+   band, and five more have nothing worse than a warning.
+2. **On composite the devices separate, and the cause is how each splits
+   color from brightness.** Six captures show
+   {{span cc_still snell-machhd/composite leitch-x50-1/composite leitch-x50-2/composite leitch-x75-a3d-2/composite panasonic-es35v/composite fora-fa-9100/composite}}
+   false color on still slanted detail. The other twelve show
+   {{span cc_still rows=composite not=snell-machhd/composite,leitch-x50-1/composite,leitch-x50-2/composite,leitch-x75-a3d-2/composite,panasonic-es35v/composite,fora-fa-9100/composite}}.
+3. **"TBC on" is not one thing.** On the Leitch X50 it changes nothing that
+   was measured except the picture's position. On the Leitch X75-A3d, on
+   composite, it moves the point where fine detail is at half strength from
+   {{m leitch-x75-a3d-2/composite luma_m6db}} to
+   {{m leitch-x75-a3d-1/composite luma_m6db}}.
+4. **The capture card alone is a fair baseline.** With no processor at all
+   it is {{m blackmagicdecklinkstudio4k/svideo place}} of thirty-five on
+   S-Video and {{m blackmagicdecklinkstudio4k/composite place}} on
+   composite.
+5. **Level faults are common and are a different kind of fault.** Three
+   devices leave black {{span black fora-fa-9100/svideo fora-fa-9100/composite panasonic-es35v/svideo panasonic-es35v/composite datavideo-standardsconverter/svideo datavideo-standardsconverter/composite}}
+   too high. A wrong level can be corrected afterward. Clipped white or
+   clipped color cannot.
+
+## What Part 1 cannot tell you
+
+It is one frame of one chart, through one unit of each device at the
+settings named, and the chart is a still picture apart from one moving
+pattern. It says nothing about jitter, dropouts, weak sync, noise or
+movement in real scenes. The ranking in the table averages fifteen figures
+with equal weight, and is not advice on what to buy.
+{{page eval-results "All results"}} sets these limits out in full.
+
+## Where the method and the numbers come from
+
+The measuring was done by software that finds the chart in each recording
+and compares it with a perfect chart. The code is public, with its table of
+tolerance bands and an explanation of every unit.[@video-compare] The
+figures on these pages are looked up from the measurement files when the
+site is built. None is typed by hand.
+
+The device names are the labels their owner gave the recordings. They are
+not verified model designations, and no model numbers have been added.
+
+## Part 2 and later
+
+These are planned. Their names may change.
+
+{{shelf evaluation-part-2}}

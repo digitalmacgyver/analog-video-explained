@@ -13,6 +13,9 @@ An evaluation article never types a measured figure. It writes
     {{crops radial a/composite b/svideo label=cc_still caption="..."}}   pictures side by side
     {{span cc_still a/composite b/composite}}     the lowest and highest of a figure: "0.0% to 0.3%" (or rows=svideo)
     {{bands}}                                     the fifteen measures and their bands
+    {{overview caption="..."}}                    one whole frame, small, with each measured part numbered and named
+    {{positions}}                                 where the chart sits, for every capture in which it is not in place
+    {{settings}}                                  the settings behind each numbered device
     {{chart response a/composite b/composite}}    luma response against frequency (see charts.py)
     {{chart false-color rows=composite}}          false color, still and moving, a row for each capture
 
@@ -58,6 +61,18 @@ CROPS = {
     "diagonals": "the diagonal bursts",
     "frame": "the whole chart",
 }
+# The parts of the chart that Part 1 measures, and where each is in the frame (fractions across and down).
+# A number is put beside its part, on plain gray, not on top of it.
+PARTS = [
+    ("Frequency wedge", [(0.715, 0.495)]),
+    ("Slanted and upright bursts at 300 and 400 TV lines", [(0.34, 0.265), (0.665, 0.265)]),
+    ("Upright burst at 3.58 MHz", [(0.042, 0.165)]),
+    ("Moving zone plate", [(0.48, 0.38)]),
+    ("Color patches and gray steps", [(0.086, 0.052)]),
+    ("Color bursts at 1.0, 0.5 and 1.5 MHz", [(0.30, 0.936)]),
+    ("Pulses", [(0.882, 0.463)]),
+    ("Nearly level stripes at 100, 200 and 300 TV lines", [(0.108, 0.494)]),
+]
 TYPED = re.compile(r"(?<![\w.])[+\-−]?\d+(?:\.\d+)?\s?(?:%|dB\b|MHz\b|kHz\b|IRE\b|ns\b|°|TV lines\b|TVL\b|px\b|pixels?\b)")
 
 
@@ -258,6 +273,15 @@ class Evaluation:
         return ('<div class="table-wrap"><table>\n<thead><tr><th scope="col">Device in the tables</th>'
                 '<th scope="col">Settings</th></tr></thead>\n<tbody>\n' + "\n".join(rows) + "\n</tbody></table></div>")
 
+    def positions_table(self) -> str:
+        """Where the chart was found, for every capture in which it is not exactly in place and whole."""
+        rows = [f'<tr><th scope="row">{escape(self.name(cap["id"]))}</th><td>{cap["input"]}</td>'
+                f'<td>{escape(cap["position"])}</td></tr>'
+                for cap in self.captures if cap["position"] != "in place, whole"]
+        return ('<div class="table-wrap"><table>\n<thead><tr><th scope="col">Device</th><th scope="col">Input</th>'
+                '<th scope="col">What the report found</th></tr></thead>\n<tbody>\n' + "\n".join(rows)
+                + "\n</tbody></table></div>")
+
     # ---- pictures -------------------------------------------------------------------
 
     def crops(self, kind: str, ids: list[str], ctx: Context, label: str = "", caption: str = "",
@@ -288,6 +312,24 @@ class Evaluation:
                           f'<div class="crop-under">{under}</div></div>')
         cap_html = f"<figcaption>{caption}</figcaption>" if caption else ""
         return f'<figure class="crops crops-{kind}"><div class="crop-row">{"".join(blocks)}</div>{cap_html}</figure>'
+
+    def overview(self, ctx: Context, caption: str = "") -> str:
+        """One whole frame, small, with a number beside each part of the chart and the parts named below."""
+        path = self.media / "overview.png"
+        if not path.exists():
+            raise RenderError("the picture overview.png is not on the share (run tools/sitegen/eval_extract.py)")
+        out_rel = "assets/img/evaluation/overview.png"
+        ctx.assets.append((path, out_rel))
+        with Image.open(path) as picture:
+            w, h = picture.width, picture.height
+        pins = "".join(f'<span class="pin" aria-hidden="true" style="left:{x * 100:.1f}%;top:{y * 100:.1f}%">{n}</span>'
+                       for n, (_, places) in enumerate(PARTS, start=1) for x, y in places)
+        key = "".join(f"<li>{escape(name)}</li>" for name, _ in PARTS)
+        cap_html = f"<figcaption>{caption}</figcaption>" if caption else ""
+        return (f'<figure class="overview"><div class="overview-picture">'
+                f'<img src="{escape(ctx.link_to(out_rel))}" width="{w}" height="{h}" '
+                f'alt="The whole test chart in one recorded frame, with a number beside each part that is measured">'
+                f'{pins}</div><ol class="overview-key">{key}</ol>{cap_html}</figure>')
 
     # ---- placeholders ---------------------------------------------------------------
 
@@ -330,4 +372,6 @@ class Evaluation:
 
         return {"m": m, "results": results, "crops": crops, "chart": chart, "span": span,
                 "bands": lambda args, ctx: self.bands_table(),
+                "positions": lambda args, ctx: self.positions_table(),
+                "overview": lambda args, ctx: self.overview(ctx, split(args)[1].get("caption", "")),
                 "settings": lambda args, ctx: self.settings_table()}

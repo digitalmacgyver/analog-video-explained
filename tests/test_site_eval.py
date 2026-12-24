@@ -166,3 +166,52 @@ def test_the_lowest_point_of_a_response_is_looked_up(ev):
 def test_tv_lines_are_spelled_out_for_a_sentence(ev):
     assert ev.figure("leitch-x75-2/composite", "luma_m6db", "tvl") == "143 TVL"
     assert ev.figure("leitch-x75-2/composite", "luma_m6db", "tv-lines") == "143 TV lines"
+
+
+def test_the_positions_table_lists_every_capture_that_is_not_in_place(ev):
+    soup = BeautifulSoup(ev.positions_table(), "html.parser")
+    rows = soup.select("tbody tr")
+    moved = [c for c in ev.captures if c["position"] != "in place, whole"]
+    assert len(rows) == len(moved) > 0
+    first = [cell.get_text(strip=True) for cell in rows[0].find_all(["th", "td"])]
+    assert first == [ev.name(moved[0]["id"]), moved[0]["input"], moved[0]["position"]]
+    assert "positions" in ev.shortcodes()
+
+
+# ---- the small overview of the chart ------------------------------------------------
+
+def test_the_overview_is_a_small_copy_of_one_frame(tmp_path):
+    from PIL import Image
+    from sitegen import eval_extract
+    (tmp_path / "frames").mkdir()
+    Image.new("RGB", (720, 486), (128, 128, 128)).save(tmp_path / "frames" / "snell-iq_svideo.png")
+    made = eval_extract.overview(tmp_path)
+    assert made == tmp_path / "overview.png"
+    with Image.open(made) as picture:
+        assert picture.size == eval_extract.OVERVIEW_SIZE
+        assert picture.width < 720 and abs(picture.width / picture.height - 4 / 3) < 0.02   # shown as a screen shows it
+
+
+def test_the_overview_numbers_each_part_and_names_it_in_words(tmp_path, ev):
+    (tmp_path / "site" / "sources").mkdir(parents=True)
+    (tmp_path / "site" / "site.yml").write_text(
+        "title: T\nshelves:\n  - id: eval\n    title: E\n    pages:\n"
+        "      - {id: a, title: A, slug: evaluation/a, source: blogs/evaluation/a.md, series: eval-part-1}\n")
+    (tmp_path / "blogs" / "evaluation").mkdir(parents=True)
+    (tmp_path / "blogs" / "evaluation" / "a.md").write_text('# A\n\n{{overview caption="One frame."}}\n')
+    site = config.load_site(tmp_path)
+    out = render.render_page(site.pages["a"], site, {}, shortcodes=ev.shortcodes())
+    soup = BeautifulSoup(out.body, "html.parser")
+    figure = soup.select_one("figure.overview")
+    pins = figure.select(".overview-picture .pin")
+    key = figure.select("ol.overview-key li")
+    assert len(key) == len(evaldata.PARTS) >= 6
+    assert sorted({int(p.get_text()) for p in pins}) == list(range(1, len(key) + 1))    # every number is on the picture
+    for pin in pins:
+        left, top = (float(v) for v in re.findall(r"(?:left|top):([\d.]+)%", pin["style"]))
+        assert 0 < left < 100 and 0 < top < 100
+        assert pin.get("aria-hidden") == "true"                                         # the list says it in words
+    image = figure.find("img")
+    assert image["alt"] and int(image["width"]) < 720
+    assert figure.find("figcaption").get_text() == "One frame."
+    assert any(rel.endswith("overview.png") for _, rel in out.assets)

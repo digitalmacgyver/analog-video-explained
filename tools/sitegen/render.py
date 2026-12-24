@@ -50,8 +50,11 @@ NOTICES = {
 SERIES_LINE = re.compile(r"^Analog video from the ground up\b")
 CITE = re.compile(r"\[@([^\]\n]+)\]")
 # {{name plain "two words" key=value key="two words"}}
-SHORTCODE = re.compile(r"\{\{\s*([a-z][a-z0-9-]*)((?:\s+(?:[a-z_]+=\"[^\"]*\"|\"[^\"]*\"|[^\s}\"]+))*)\s*\}\}")
-ARG = re.compile(r"([a-z_]+=)\"([^\"]*)\"|\"([^\"]*)\"|([^\s\"]+)")
+# Inside quotation marks, \" is a quotation mark that is part of the words.
+QUOTED = r"\"((?:[^\"\\]|\\.)*)\""
+SHORTCODE = re.compile(r"\{\{\s*([a-z][a-z0-9-]*)((?:\s+(?:[a-z_]+=" + QUOTED.replace("(", "(?:", 1) + "|"
+                       + QUOTED.replace("(", "(?:", 1) + r"|[^\s}\"]+))*)\s*\}\}")
+ARG = re.compile(r"([a-z_]+=)" + QUOTED + "|" + QUOTED + r"|([^\s\"]+)")
 CODE = re.compile(r"(^```.*?^```[^\n]*$|^~~~.*?^~~~[^\n]*$|`[^`\n]+`)", re.S | re.M)
 ALERT = re.compile(r"^\s*\[!(NOTE|IMPORTANT|WARNING|TIP)\]\s*")
 LOCAL_PATH = re.compile(r"(?<![\w./:~-])/(?:wintmp|home|tmp|mnt|root|Users)/")
@@ -137,6 +140,10 @@ def _youtube(args: list[str], ctx: Context) -> str:
 
 
 BUILT_IN: dict[str, Shortcode] = {"page": _page_link, "youtube": _youtube}
+
+
+def _unescape(words: str) -> str:
+    return re.sub(r"\\(.)", r"\1", words)
 
 
 def _outside_code(text: str, change: Callable[[str], str]) -> str:
@@ -244,11 +251,19 @@ def render_page(page: config.Page, site: config.Site, sources: dict[str, Source]
         name = match.group(1)
         if name not in codes:
             raise RenderError(f"{page.id}: {{{{{name}}}}} is not a placeholder this site knows")
-        args = [key + value if key else quoted or bare for key, value, quoted, bare in ARG.findall(match.group(2))]
+        args = [key + _unescape(value) if key else _unescape(quoted) or bare
+                for key, value, quoted, bare in ARG.findall(match.group(2))]
         held.append(codes[name](args, ctx))
         return f"SITEGENHELD{len(held) - 1:04d}X"
 
-    text = _outside_code(text, lambda part: SHORTCODE.sub(hold, part))
+    def held_or_refused(part: str) -> str:
+        part = SHORTCODE.sub(hold, part)
+        left = re.search(r"\{\{[^\n]{0,60}", part)
+        if left:
+            raise RenderError(f"{page.id}: a placeholder cannot be read: {left.group(0)}")
+        return part
+
+    text = _outside_code(text, held_or_refused)
     soup = BeautifulSoup(_markdown().render(text), "html.parser")
 
     # The title is the site map's; the article's own must agree with it.

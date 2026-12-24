@@ -163,3 +163,11 @@ pat-5606423:
   verified: '2026-12-22'
   index: web_color_under/04
   note: Its background section describes the standard VHS recording format.
+video-compare:
+  short: video-compare (the measurement code)
+  cite: "video-compare project. *Tools for comparing video captures against a test chart, and without a reference* (source code and documentation)."
+  url: https://github.com/digitalmacgyver/video-compare
+  host: project
+  verified: '2026-12-24'
+  checked: The address is the origin of the local copy of the code that produced the measurements on these pages.
+  note: The code that located the chart in each recording and measured it, with the table of tolerance bands and an explanation of every unit.

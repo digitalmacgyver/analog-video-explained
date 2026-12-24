@@ -108,7 +108,6 @@ shelves:
         slug: evaluation/index
         source: blogs/evaluation/index.md
         summary: How we test time base correctors, synchronizers and decoders, in two parts. Part 1 finds the ceiling on a perfect signal. Part 2, planned, plays real tapes.
-        status: draft
       - id: eval-test
         label: Part 1
         title: "The test: one chart, one generator, 35 captures"
@@ -116,7 +115,6 @@ shelves:
         source: blogs/evaluation/the_test.md
         summary: What was sent into each device, how the recordings were measured against a perfect copy of the chart, and how the figures are graded.
         series: eval-part-1
-        status: draft
       - id: eval-measures
         label: Part 1
         title: Reading the measures
@@ -141,7 +139,6 @@ shelves:
         summary: On one device, switching the corrector on changes nothing but the picture's position. On another it costs half the fine detail.
         series: eval-part-1
         related: [tbc]
-        status: draft
       - id: eval-levels
         label: Part 1
         title: "Levels: setup, gain and clipping"

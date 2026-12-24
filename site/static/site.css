@@ -182,6 +182,18 @@ td.band-out { background: var(--out-bg); color: var(--out-ink); font-weight: 700
 td.band-out::before { content: "\2715\00A0"; font-size: 0.8em; }
 .table-key { max-width: var(--text); font-size: 0.88rem; color: var(--muted); margin: -1.2rem 0 2rem; }
 
+/* ---- the chart, small, with its parts numbered ---------------------------------------------- */
+.prose figure.overview { width: fit-content; max-width: min(100%, 35rem); }
+.overview-picture { position: relative; display: block; width: fit-content; max-width: 100%; }
+.overview-picture img { display: block; max-width: 100%; height: auto; border-radius: 4px; }
+/* The pins sit on a picture that is the same in light and dark, so their colors are fixed. */
+.overview-picture .pin { position: absolute; transform: translate(-50%, -50%); width: 1.45rem; height: 1.45rem;
+  border-radius: 50%; display: grid; place-items: center; background: #11161d; color: #fff;
+  box-shadow: 0 0 0 2px #fff; font-size: 0.82rem; font-weight: 700; line-height: 1; }
+.overview-key { columns: 2 14rem; column-gap: 1.6rem; margin: 0.9rem 0 0; padding-left: 1.6rem; font-size: 0.92rem; }
+.overview-key li { break-inside: avoid; margin: 0 0 0.25rem; }
+.overview-key li::marker { font-weight: 700; }
+
 /* ---- pictures side by side (the evaluation's crops) --------------------------------------- */
 .crop-row { display: flex; flex-wrap: wrap; gap: 1.1rem 1.2rem; align-items: flex-start; }
 .crop { max-width: 100%; }
@@ -206,7 +218,7 @@ td.band-out::before { content: "\2715\00A0"; font-size: 0.8em; }
 .chart-legend .key.ref { border-top: 2px dashed var(--muted); opacity: 0.75; }
 .prose figure.chart.panels-1 { width: 35rem; }  .chart.panels-1 .chart-panel, .chart.panels-1 svg { width: 100%; }
 .prose figure.chart.panels-2 { width: 60rem; }
-.chart figcaption, .chart .chart-note { max-width: none; }
+.chart figcaption, .chart .chart-note { max-width: var(--text); }
 .chart-panels { display: flex; flex-wrap: wrap; gap: 1.2rem 1.6rem; }
 .chart-panel { position: relative; max-width: 100%; }
 .chart-panel-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.2rem; }

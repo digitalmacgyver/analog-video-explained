@@ -49,7 +49,25 @@ constants:
   - 100%         # a fully saturated color, the yardstick for false color
   - 100 IRE
   - 0 IRE
+  # units and yardsticks, explained on "Reading the measures"
+  - -6 dB        # half amplitude
+  - -3 dB        # about 71% of the amplitude
+  - 6 dB
+  - 3 dB
+  - 1 dB
+  - 2 dB
+  - 0 dB
+  - 50%
+  - 71%
+  - 79 TV lines  # 1 MHz at this sampling
+  - 333 TV lines # 4.2 MHz
+  - 426 TV lines # 5.4 MHz
+  - 140 IRE      # sync tip to white: one volt
+  - -40 IRE      # sync tip
+  - 720 pixels   # one line of the recording
+  - 250 ns       # the chart's 2T pulse on the NTSC chart
   # features of the test chart, from its description
+  - 75%          # the strength of the chart's color patches
   - 1.5 MHz      # the frequency wedge starts here; also the finest color burst
   - 5.5 MHz      # and ends here
   - 0.5 MHz      # the coarsest color burst

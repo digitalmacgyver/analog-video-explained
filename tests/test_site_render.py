@@ -360,3 +360,13 @@ def test_private_text_is_found(tmp_path):
     assert "/wintmp/" in found and "/home/" in found and "a.person@example.org" in found
     assert render.private_text("<p>Written by A. Person</p>", names=["A. Person"]) == ["A. Person"]
     assert render.private_text("<p>nothing here; see https://example.org/home/page</p>", names=["A. Person"]) == []
+
+
+def test_a_placeholders_words_can_hold_quotation_marks(tmp_path):
+    _, soup = rendered(tmp_path, '# Comb filters\n\nSee {{page eval-composite "What \\"TBC on\\" does"}}.\n')
+    assert soup.find("a").get_text() == 'What "TBC on" does'
+
+
+def test_a_placeholder_that_cannot_be_read_stops_the_build(tmp_path):
+    with pytest.raises(render.RenderError, match="cannot be read"):
+        rendered(tmp_path, '# Comb filters\n\nSee {{page eval-composite "unclosed}}.\n')

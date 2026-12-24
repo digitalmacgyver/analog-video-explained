@@ -45,6 +45,8 @@ BANDS = {"g-good": "good", "g-warn": "warn", "g-bad": "out"}
 CROP_KINDS = ["wedge", "overview_radial", "overview_levels", "overview_chroma_bursts", "overview_pulses",
               "overview_vertical", "overview_burst_3p58", "overview_burst_300TVL", "overview_burst_400TVL"]
 FRAME = 60
+OVERVIEW_OF = "snell-iq/svideo"     # the capture whose frame is shown small on "The test"
+OVERVIEW_SIZE = (560, 416)          # a 720 by 486 frame as a screen shows it (its pixels are narrower than tall)
 ZONE_FIELD = (184, 112, 540, 378)   # the chart's open center in a 720 by 486 frame: where the zone plate travels
 ZONE_SIZE = (176, 160)              # the plate with a little room round it
 
@@ -186,6 +188,16 @@ def copy_pictures(captures: list[dict], report: Path, share: Path) -> int:
     return copied
 
 
+def overview(share: Path) -> Path:
+    """A small copy of one whole frame, for the labeled overview of the chart. The site shows the chart
+    as crops and this one reduced picture, never as a full-size copy."""
+    from PIL import Image
+    made = share / "overview.png"
+    with Image.open(share / "frames" / f"{OVERVIEW_OF.replace('/', '_')}.png") as picture:
+        picture.convert("RGB").resize(OVERVIEW_SIZE, Image.LANCZOS).save(made, optimize=True)
+    return made
+
+
 def find_zone_plate(frame: Path) -> tuple[int, int]:
     """Where the moving zone plate is in one frame: the middle of the busiest patch of the chart's
     open center. The plate travels, and the captures did not start together, so it is somewhere
@@ -259,6 +271,7 @@ def main(argv: list[str] | None = None) -> int:
     if not args.no_pictures:
         print(f"{copy_pictures(captures, REPORT, SHARE)} crops and {len(captures)} frames -> {SHARE}")
         print(f"{zone_crops(captures, SHARE)} zone plates cut from the frames")
+        print(f"the overview of the chart -> {overview(SHARE)}")
     return 0
 
 
