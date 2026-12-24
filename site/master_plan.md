@@ -18,29 +18,42 @@ written). `site/site.yml` is the record; this table is the summary.
 | Shelf | Page | Source | Status |
 |---|---|---|---|
 | Home | The map of everything | `blogs/home.md` | live |
-| Explainers | Part 1, How a television draws a picture | `blogs/simple_cvbs_signals/article.md` | live, upgrade owed |
-| | Part 2, Why videotape wobbles | `blogs/helical_scan_timing/article.md` | live, upgrade owed |
-| | Part 3, The time base corrector | `blogs/time_base_correction/article.md` | live, upgrade owed |
-| | Appendix A, Kinds of time base corrector | `blogs/tbc_kinds/article.md` | live, upgrade owed |
-| | Appendix B, Color on one wire | `blogs/ntsc_color/article.md` | live, upgrade owed |
-| | Appendix C, Comb filters | `blogs/comb_filters/article.md` | live, upgrade owed (the pattern page) |
-| | Appendix D, S-Video | `blogs/s_video/article.md` | live, upgrade owed |
-| | Appendix E, Sending the picture through the air | `blogs/rf_broadcast/article.md` | live, upgrade owed |
-| | Appendix F, Fitting a color picture onto tape | `blogs/color_under/article.md` | live, upgrade owed |
-| Measuring video processors, Part 1 | The evaluation's own front page | `blogs/evaluation/index.md` | draft |
-| | The test: one chart, one generator, 35 captures | `blogs/evaluation/the_test.md` | draft |
-| | Reading the measures | `blogs/evaluation/reading_the_measures.md` | draft |
-| | Composite in: three ways to split color from brightness, measured | `blogs/evaluation/composite_decoding.md` | draft (the pattern page) |
-| | What "TBC on" does to a clean signal | `blogs/evaluation/what_tbc_on_changes.md` | draft |
-| | Levels: setup, gain and clipping | `blogs/evaluation/levels_and_clipping.md` | draft |
-| | S-Video in, and the capture card alone | `blogs/evaluation/s_video_and_the_capture_card.md` | draft |
-| | All results | `blogs/evaluation/all_results.md` | draft |
+| Explainers | Part 1, How a television draws a picture | `blogs/simple_cvbs_signals/article.md` | live |
+| | Part 2, Why videotape wobbles | `blogs/helical_scan_timing/article.md` | live |
+| | Part 3, The time base corrector | `blogs/time_base_correction/article.md` | live |
+| | Appendix A, Kinds of time base corrector | `blogs/tbc_kinds/article.md` | live |
+| | Appendix B, Color on one wire | `blogs/ntsc_color/article.md` | live |
+| | Appendix C, Comb filters | `blogs/comb_filters/article.md` | live (the pattern page) |
+| | Appendix D, S-Video | `blogs/s_video/article.md` | live |
+| | Appendix E, Sending the picture through the air | `blogs/rf_broadcast/article.md` | live |
+| | Appendix F, Fitting a color picture onto tape | `blogs/color_under/article.md` | live |
+| Measuring video processors, Part 1 | The evaluation's own front page | `blogs/evaluation/index.md` | live |
+| | The test: one chart, one generator, 35 captures | `blogs/evaluation/the_test.md` | live |
+| | Reading the measures | `blogs/evaluation/reading_the_measures.md` | live |
+| | Composite in: three ways to split color from brightness, measured | `blogs/evaluation/composite_decoding.md` | live (the pattern page) |
+| | What "TBC on" does to a clean signal | `blogs/evaluation/what_tbc_on_changes.md` | live |
+| | Levels: setup, gain and clipping | `blogs/evaluation/levels_and_clipping.md` | live |
+| | S-Video in, and the capture card alone | `blogs/evaluation/s_video_and_the_capture_card.md` | live |
+| | All results | `blogs/evaluation/all_results.md` | live |
 | Part 2: real tapes | A well mastered commercial tape | | planned |
 | | A "wild" tape | | planned |
 | | Two ways to measure: a chart, and real footage with no reference | | planned |
-| Reference | Glossary | `blogs/reference/glossary.md` | draft |
-| | NTSC in numbers | `blogs/reference/ntsc_numbers.md` | draft |
-| | Sources | `blogs/reference/sources.md` | draft |
+| Reference | Glossary | `blogs/reference/glossary.md` | live |
+| | NTSC in numbers | `blogs/reference/ntsc_numbers.md` | live |
+| | Sources | `blogs/reference/sources.md` | live |
+
+**Where it stands (2026-12-24).** All 21 pages are written and built; the
+three Part 2 pages are named as planned. The build's own check finds no
+problem, all 86 outside links answer (`site/link_check.json`), and every
+video plays and jumps to its acts from the preview server. Nothing has been
+pushed. What is still open is listed by `tools/build_site.py --todo`: the
+site's address, the repo's address, a license for the articles and videos,
+the nine YouTube ids, and the Part 2 pages.
+
+**To publish** (only on the author's word): build with
+`tools/build_site.py --check`, run `tools/check_links.py`, then
+`tools/publish_site.py`, which makes the branch `gh-pages` as one commit
+holding exactly the built folder. It never pushes; it prints the command.
 
 ## The practical discussion of time base correctors
 

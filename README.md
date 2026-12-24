@@ -36,6 +36,41 @@ ln -s /wintmp/analog_video/blog/rf_broadcast blogs/rf_broadcast/media
 ln -s /wintmp/analog_video/blog/color_under blogs/color_under/media
 ```
 
+## The website
+
+The articles are also a website, **Analog video from the ground up**: the
+nine explainers with their videos, a set of pages that measure real video
+processors on a perfect test signal, a glossary, the NTSC numbers on one
+page, and every source with a link. Its plan is
+[site/master_plan.md](site/master_plan.md).
+
+```bash
+./venv/bin/python tools/build_site.py --check   # build all of it to /wintmp/analog_video/blog/site and check it
+./venv/bin/python tools/build_site.py --todo    # what is still open (addresses, YouTube ids, planned pages)
+./venv/bin/python tools/serve_site.py           # look at it: http://127.0.0.1:8765/
+./venv/bin/python tools/check_links.py          # fetch every outside link once; the record is site/link_check.json
+./venv/bin/python tools/publish_site.py         # make the branch gh-pages from the built folder; it never pushes
+```
+
+The pages are plain files with relative links, so the built folder also
+opens straight from disk. Use `serve_site.py` to try the videos: it answers
+a browser's request for part of a file, as GitHub Pages does, and without
+that the act buttons cannot jump.
+
+| What | Where |
+|---|---|
+| Pages, their order and what is still open | `site/site.yml` |
+| Every source, with the link that was checked | `site/sources/*.yml` |
+| Template, stylesheet, script, fonts | `site/templates/`, `site/static/` |
+| The measurements behind the evaluation pages | `site/data/sw2_2026-12-20/` |
+| The evaluation and reference pages | `blogs/evaluation/`, `blogs/reference/` |
+| The build | `tools/sitegen/` |
+
+An article cites a source as `[@key p.8]`; the build numbers it, links it
+to the page where the host allows, and stops on a key it does not know. No
+measured figure on an evaluation page is typed by hand: each is looked up in
+the data when the site is built.
+
 ## Roadmap
 
 Three chapters, each one video with an article and a narration script:
@@ -143,6 +178,10 @@ viz/avlib/                    shared library
     qa.py                     layout lint, stills, contact sheets
 tests/                        model invariants, alignment between panels, layout lint, command line
 blogs/<topic>/                article.md, script.md, and build_script.py, which writes script.md
+blogs/evaluation/, blogs/reference/    the website's other pages
+site/                         the website: pages and order (site.yml), sources, template, the evaluation's data
+tools/sitegen/                the website's build: citations, placeholders, charts, tables from the data
+tools/build_site.py, serve_site.py, check_links.py, publish_site.py    build, preview, link check, publish
 tools/docs_index/             scripts that build the reference index
 docs/reference_index.md       how the reference index is organised
 ```

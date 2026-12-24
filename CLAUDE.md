@@ -18,6 +18,12 @@ the author's request for them is `viz/series_prompt_2026-12-22.txt`. A
 all are done. The README's index lists every video with its article, script
 and plan.
 
+The articles are also a website (`site/`, built by `tools/build_site.py`):
+the nine explainers, an evaluation of real video processors on a perfect
+test signal (Part 1; Part 2, on real tapes, is planned), a glossary, the
+NTSC numbers and the sources. Its plan and status are `site/master_plan.md`;
+the author's request for it is `site/prompt_2026-12-24.txt`.
+
 **The audience rule governs everything.** Viewers have no signal theory, no
 electronics, no communications background. Explain big ideas visually, at the
 level of a PBS programme on how a dam makes electricity. Never add detail an
@@ -31,6 +37,8 @@ engineer would want but a newcomer does not need.
 | Rendered videos, stills, QA sheets | `/wintmp/analog_video/blog/<topic>/` |
 | Reference PDFs (read-only originals) | `/wintmp/analog_video/docs/` |
 | Reference index (open `INDEX.md` first) | `/wintmp/analog_video/docs/_index/` |
+| The built website | `/wintmp/analog_video/blog/site/` |
+| The evaluation's pictures (crops of each capture) | `/wintmp/analog_video/blog/evaluation/` |
 | Manim working cache | `./media/` (gitignored, safe to delete) |
 
 Repo layout:
@@ -43,6 +51,9 @@ viz/avlib/                     shared library: signal model, style, panels, QA
 tests/                         pytest: model invariants, alignment, layout lint
 tools/docs_index/              scripts and agent brief that build the reference index
 blogs/<topic>/article.md       blog post;  script.md = narration script (written by build_script.py there)
+blogs/evaluation/, blogs/reference/   the website's other pages
+site/                          the website: site.yml (pages, order, what is open), sources/, templates/, static/, data/
+tools/sitegen/                 the website's build; tools/build_site.py, serve_site.py, check_links.py, publish_site.py run it
 docs/reference_index.md        how the reference index is organised and rebuilt
 ```
 
@@ -95,6 +106,12 @@ Always run from the repo root with the venv's interpreter.
 ./venv/bin/python blogs/helical_scan_timing/build_script.py   # rebuild a chapter's script.md after any render that changes timing
 ./venv/bin/python tools/qa/stalls.py VIDEO.mp4 BEATS.json   # list every stretch of a finished 60 fps video in which nothing moves
 ./venv/bin/python tools/qa/flashes.py VIDEO.mp4 [...]       # list every stretch that flashes more than three times a second (must be none)
+./venv/bin/python -m pytest tests/test_site_*.py    # the website's tests alone (seconds)
+./venv/bin/python tools/build_site.py --check       # build the website to /wintmp/analog_video/blog/site and check it (--no-media skips the videos)
+./venv/bin/python tools/build_site.py --todo        # what is still open on the site; builds nothing
+./venv/bin/python tools/serve_site.py               # preview at http://127.0.0.1:8765/ (serves parts of files, so videos can be jumped about in)
+./venv/bin/python tools/check_links.py              # fetch every outside link once -> site/link_check.json
+./venv/bin/python tools/publish_site.py             # the built folder as one commit on gh-pages; never pushes
 ./venv/bin/python tools/docs_index/extract_pages.py # (re)extract reference pages
 ./venv/bin/python tools/docs_index/build_index.py   # regenerate INDEX.md, topics/ and all_facts.json from every entry
 ```
@@ -253,6 +270,45 @@ Always run from the repo root with the venv's interpreter.
 - Each project plan (`viz/<name>_project_plan.md`) ends with "As built" (what
   changed from the plan, and why) and "Known loose ends".
 - User-facing text uses American spelling (color, colorburst, labeled).
+
+## The website
+
+- `site/site.yml` is the record of pages, their order and what is open. A
+  page is `published`, `draft` (not built) or `planned` (named, not written).
+  Anything not ready (a YouTube id, a planned page, the site's address) is a
+  placeholder there, never loose text; `build_site.py --todo` lists them.
+- A claim is cited as `[@key p.8]` (`[@a p.3; @b pp.5-6]`), `key` being a
+  file in `site/sources/`. The build stops on an unknown key or an
+  unreadable `{{placeholder}}`. In a table cell a citation is written out by
+  name, for a Source column.
+- **Links go only to acceptable hosts**: the publisher or maker, standards
+  bodies, government sites, patent offices, archive.org, TekWiki, Bitsavers,
+  World Radio History, an open-source project's own pages. Never manualslib,
+  scribd or similar. A link counts only after it was fetched and shown to be
+  the same document; otherwise the source is cited in full with no link.
+- **No measured figure on an evaluation page is typed.** Write
+  `{{m capture measure}}`, `{{span ...}}`, `{{results ...}}` and the rest
+  (`tools/sitegen/evaldata.py`); a test fails on a typed number with a unit
+  that is not one of the allowed constants in `devices.yml`. An explainer
+  states no figure from the evaluation at all: it links to the page.
+- Every Part 1 page opens with the notice that the test is on a perfect
+  signal and does not test time base correction. The build puts it there
+  (`NOTICES` in `tools/sitegen/render.py`).
+  Keep measured and inferred apart (the kind of decoder is inferred); never
+  word Rank as a buying guide or the bands as industry standards; device
+  names are the owner's file-name labels, with nothing added from general
+  knowledge.
+- The glossary is gathered at build time from each explainer's
+  `## What the engineers call it` table (plain words, the engineers' word,
+  an optional Source column). Rows that start with the same word before a
+  semicolon share a row, so word a table's cells to match.
+- No personal name, email or local path on any page: the check reads the
+  name and email from `git config` and fails if either appears.
+- The line rate is written 15,734.26 everywhere on the site.
+- Looking at a page: `serve_site.py`, then a browser at desktop and phone
+  widths, light and dark. A full-page screenshot shows pictures far down the
+  page as black boxes (they are decoded lazily); scroll to them instead.
+- `publish_site.py` makes a local branch only. Pushing is the author's step.
 
 ## Verified environment facts (2026-12-21)
 

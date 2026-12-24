@@ -49,6 +49,7 @@ NOTICES = {
 
 SERIES_LINE = re.compile(r"^Analog video from the ground up\b")
 CITE = re.compile(r"\[@([^\]\n]+)\]")
+WORD_JOINER = "\u2060"      # no line may break on either side of it
 # {{name plain "two words" key=value key="two words"}}
 # Inside quotation marks, \" is a quotation mark that is part of the words.
 QUOTED = r"\"((?:[^\"\\]|\\.)*)\""
@@ -165,6 +166,25 @@ def _locator(text: str) -> tuple[str, int | None]:
     return f"p. {m.group(2)}", int(m.group(2))
 
 
+def _in_page_order(places: list[str]) -> str:
+    """'p. 66', 'p. 14', 'pp. 14–15' -> 'pp. 14, 14–15, 66'. A place that is not a page keeps its words
+    and comes last."""
+    numbered, worded = [], []
+    for place in places:
+        m = re.fullmatch(r"pp?\. (\d+)(?:–(\d+))?", place)
+        if m:
+            numbered.append((int(m.group(1)), int(m.group(2) or m.group(1)), place.split(" ", 1)[1]))
+        else:
+            worded.append(place)
+    numbered.sort()
+    if len(numbered) == 1:
+        first, last, shown = numbered[0]
+        pages = [("p. " if first == last else "pp. ") + shown]
+    else:
+        pages = ["pp. " + ", ".join(shown for _, _, shown in numbered)] if numbered else []
+    return ", ".join(pages + worded)
+
+
 class _Citations:
     def __init__(self, sources: dict[str, Source], page: config.Page):
         self.sources, self.page = sources, page
@@ -218,7 +238,7 @@ class _Citations:
                          f'Read it at {escape(place)}</a>{escape(access)}.')
             else:
                 line += f' <span class="source-nolink">Not linked: {escape(src.why_no_link)}</span>'
-            pages = f'Cited here: {", ".join(self.places[key])}.' if self.places[key] else ""
+            pages = f"Cited here: {_in_page_order(self.places[key])}." if self.places[key] else ""
             if pages or src.pages_note:
                 line += f' <span class="source-pages">{escape(" ".join(x for x in (pages, src.pages_note) if x))}</span>'
             items.append(f'<li id="src-{n}">{line}</li>')
@@ -377,6 +397,8 @@ def render_page(page: config.Page, site: config.Site, sources: dict[str, Source]
             before = str(node)[last:m.start()]
             # the note sits against the word before it, not after a space
             html += escape(before.rstrip(" ") if not spelled_out else before, quote=False)
+            if not spelled_out:
+                html += WORD_JOINER      # so the note never starts a line by itself, parted from its sentence
             html += cites.html(m.group(1), spelled_out)
             last = m.end()
         html += escape(str(node)[last:], quote=False)

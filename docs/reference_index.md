@@ -24,6 +24,9 @@ nobody has to re-read a long PDF to find one timing chart:
 As built on 2026-12-21: 19 documents, 1,366 pages, 1,081 facts, 230 figures.
 As of 2026-12-22, with five collections of web sources added: 24 entries,
 1,244 facts.
+As of 2026-12-24, with the makers' description of the Snell & Wilcox test
+chart added for the website: 25 entries, 1,370 pages, 1,305 facts, 247
+figures. `INDEX.md` carries the current totals.
 
 Topics: `cvbs_line`, `vertical_interval`, `crt_scanning`, `color_basics`,
 `helical_scan`, `timebase_errors`, `tbc`, `dropouts`, `measurement`,

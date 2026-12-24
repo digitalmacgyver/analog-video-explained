@@ -255,3 +255,61 @@ def test_an_address_that_gave_no_answer_is_asked_once_more_and_more_patiently(bu
     assert "second" in record["https://example.com/gone"]["note"]
     assert record["http://example.net/shut"]["result"] == "no answer"
     assert "timed out again" in record["http://example.net/shut"]["note"]
+
+
+# ---- the preview server ------------------------------------------------------------------
+
+@pytest.fixture
+def served(tmp_path):
+    """A folder served on this machine only, on a port the system picks."""
+    import threading
+    from sitegen import preview
+    folder = tmp_path / "served"
+    write(folder, "index.html", "<h1>home</h1>")
+    (folder / "clip.mp4").write_bytes(bytes(range(256)) * 40)          # 10,240 bytes
+    server = preview.server(folder, port=0)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    yield f"http://127.0.0.1:{server.server_address[1]}", folder
+    server.shutdown()
+    server.server_close()
+
+
+def ask(url: str, **headers) -> tuple[int, dict, bytes]:
+    import urllib.error
+    import urllib.request
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=10) as answer:
+            return answer.status, dict(answer.headers), answer.read()
+    except urllib.error.HTTPError as error:
+        return error.code, dict(error.headers), error.read()
+
+
+def test_the_preview_serves_a_whole_file_and_says_it_takes_ranges(served):
+    base, folder = served
+    status, headers, body = ask(base + "/clip.mp4")
+    assert status == 200 and body == (folder / "clip.mp4").read_bytes()
+    assert headers["Accept-Ranges"] == "bytes"
+    assert ask(base + "/")[2] == b"<h1>home</h1>"
+
+
+def test_the_preview_serves_the_part_of_a_file_a_player_asks_for(served):
+    """Without this a browser cannot jump about in a video: it can only play from the start."""
+    base, folder = served
+    whole = (folder / "clip.mp4").read_bytes()
+    status, headers, body = ask(base + "/clip.mp4", Range="bytes=1000-1999")
+    assert status == 206 and body == whole[1000:2000]
+    assert headers["Content-Range"] == "bytes 1000-1999/10240" and headers["Content-Length"] == "1000"
+    assert ask(base + "/clip.mp4", Range="bytes=10000-")[2] == whole[10000:]
+    assert ask(base + "/clip.mp4", Range="bytes=-240")[2] == whole[-240:]
+
+
+def test_the_preview_refuses_a_part_that_is_not_in_the_file(served):
+    base, _ = served
+    status, headers, _ = ask(base + "/clip.mp4", Range="bytes=20000-")
+    assert status == 416 and headers["Content-Range"] == "bytes */10240"
+
+
+def test_the_preview_listens_on_this_machine_only(served):
+    from sitegen import preview
+    assert preview.HOST == "127.0.0.1"

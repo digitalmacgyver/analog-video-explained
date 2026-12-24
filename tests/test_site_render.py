@@ -370,3 +370,23 @@ def test_a_placeholders_words_can_hold_quotation_marks(tmp_path):
 def test_a_placeholder_that_cannot_be_read_stops_the_build(tmp_path):
     with pytest.raises(render.RenderError, match="cannot be read"):
         rendered(tmp_path, '# Comb filters\n\nSee {{page eval-composite "unclosed}}.\n')
+
+
+def test_the_pages_cited_from_a_source_are_listed_in_page_order(tmp_path):
+    """Listed in the order they were cited, a long list (66, 14, 15, 99, 21) cannot be scanned."""
+    out, _ = rendered(tmp_path, "# Comb filters\n\nA [@gvg p.66]. B [@gvg p.14]. C [@gvg pp.14-15]. D [@gvg p.9]. "
+                                "E [@gvg p.66]. F [@gvg pp.112-113].\n")
+    item = BeautifulSoup(out.sources_html, "html.parser").select_one("ol.sources > li")
+    assert item.select_one(".source-pages").get_text() == "Cited here: pp. 9, 14, 14–15, 66, 112–113."
+    assert [src.key for src, _ in out.cited] == ["gvg"]
+
+
+def test_a_citation_mark_cannot_be_parted_from_the_word_it_follows(tmp_path):
+    """Without this a mark can start a line by itself, cut off from the sentence it belongs to."""
+    out, _ = rendered(tmp_path, "# Comb filters\n\nOne claim.[@gvg p.24] Another, spaced. [@gvg p.25] In a table:\n\n"
+                                "| a | b |\n|---|---|\n| x | [@gvg p.26] |\n")
+    joiner = "\u2060"
+    assert out.body.count(joiner + '<sup class="cite">') == 2
+    assert "claim." + joiner + "<sup" in out.body
+    assert "spaced." + joiner + "<sup" in out.body          # and the space before a mark is taken up
+    assert joiner not in BeautifulSoup(out.body, "html.parser").find("table").decode()
