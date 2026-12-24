@@ -17,7 +17,7 @@ color and the sound sit inside one channel, and why a video recorder asked
 you to turn the television to channel 3.
 
 The page then goes a step further than the video.
-[Going deeper](#going-deeper) gives the real carriers of a real channel, says
+[Broadcast television in detail](#broadcast-television-in-detail) gives the real carriers of a real channel, says
 how deep the picture swings its carrier, and follows the sound and the tuner
 inside a real set. It ends with the reason a line lasts one 15,734th of a
 second.
@@ -26,7 +26,7 @@ The toy is the television of part 1: a 9-line picture, painted at half a line
 a second. The radio wave is slowed down far more than that, so that you can
 see its individual waves. How much more is in the table further down.
 
-## A signal with nowhere to go
+## Overview: from picture signal to radio wave
 
 ![Part 1's television and the signal that steers it, down a wire](media/stills/rf_broadcast_hook/01_down_a_wire.png)
 
@@ -40,7 +40,7 @@ picture signal has to ride on it. The blue wave in this still is carrying the
 same lines of picture as the yellow signal it replaced. The rest of the
 video is about how.
 
-## A wave to ride on
+## The carrier wave: amplitude modulation
 
 ![One line of the picture signal, over and over](media/stills/rf_broadcast_act1/01_the_signal.png)
 
@@ -92,7 +92,7 @@ see the waves and their outline at once. A real carrier on channel 2 makes
 about 3,500 waves in one line, and 55 million in a
 second.[@cfr-73-603; @cfr-73-682]
 
-### Why upside down?
+### Negative modulation: why more carrier means darker
 
 One reason given at the time is about what interference looks like. A burst
 of radio noise from somewhere else arrives as extra carrier. If more carrier
@@ -106,7 +106,7 @@ You will often read a second reason: that this arrangement protects the sync
 pulses. The same patent argues the opposite,[@pat-2254435] and none of this
 project's sources back the claim, so this post does not make it.
 
-## Sharing the air
+## Channels: a carrier frequency for each station
 
 ![Three stations, three carriers](media/stills/rf_broadcast_act2/01_three_stations.png)
 
@@ -149,7 +149,7 @@ even though the air is still full of all three.
 Slide the window to slot 4 and channel 4's carrier comes through instead.
 That is all that changing channels is.
 
-## Inside one channel
+## The layout of one channel: picture, color and sound
 
 ![One slot enlarged: six megahertz wide](media/stills/rf_broadcast_act3/01_six_megahertz.png)
 
@@ -208,7 +208,7 @@ the carrier by 25 kilohertz either way, which is one 240th of the
 slot.[@cfr-73-681; @eg27 p.10] The video draws the sway four times bigger
 than that, or you would not see it.
 
-## Back to a picture
+## Reception: from one channel back to a picture
 
 ![The tuner picks one slot](media/stills/rf_broadcast_act4/01_pick_a_slot.png)
 
@@ -242,7 +242,7 @@ something equivalent: it shifts the whole dial so that the channel you chose
 lands on one fixed window.[@ennes p.61] Engineers call the place where that
 window sits the *intermediate frequency*.
 
-### A video recorder is a tiny station
+### The antenna output of a video recorder
 
 ![A video recorder appears on channel 3](media/stills/rf_broadcast_act4/06_on_channel_3.png)
 
@@ -262,7 +262,7 @@ the VCR on either channel 3 or 4." The owner sets the switch to CH3 or CH4,
 there so you could pick whichever of the two slots was empty in your town. In
 the toy town the stations are on 2, 4 and 5, so the recorder takes 3.
 
-## One door out
+## Related topic: color on videotape
 
 Tape cannot hold a signal arranged like this, any more than it could hold
 part 1's signal with its timing intact ([part 2](../helical_scan_timing/article.md)).
@@ -270,12 +270,12 @@ A home video recorder rearranged the signal before recording it, and moved
 the color down to the slow end of the dial to do so.[@sencore-189] That is
 [the next appendix](../color_under/article.md).
 
-## Going deeper
+## Broadcast television in detail
 
 The video stops at where things sit inside a channel. This part gives the
 real numbers, and a look inside a real set.
 
-### The real carriers
+### Channel and carrier frequencies
 
 The video's dial stops at channel 6. The real table went on. Channels 7 to
 13 run from 174 to 216 MHz. In the 2008 edition of the rules, channels 14 to
@@ -290,7 +290,7 @@ at 65.75 MHz.[@cfr-73-682] The color's carrier (engineers call it the
 64.83 MHz.[@eg27 p.10] The picture's band is whole from 60.5 to
 65.45 MHz.[@pritchard p.77]
 
-### How deep the picture swings the carrier
+### Modulation depth: carrier strength at each picture level
 
 The rules tie the carrier's strength to the picture signal's own scale,
 counted in **IRE units**. It reads 0 on the flat steps beside the sync
@@ -318,7 +318,7 @@ The carrier is never allowed to reach zero. One handbook is firm: "The
 carrier must never be modulated to zero value".[@ennes p.427] Its first
 reason is the sound, described below.
 
-### What the stub does to the picture
+### The vestigial sideband and its effect on the picture
 
 The limits are set in decibels (dB), a measure of how much weaker one signal
 is than another: 20 dB down is a tenth of the strength.[@tek-tv p.66] The
@@ -336,7 +336,7 @@ no sharp edge. It slopes from least at 0.75 MHz below the carrier to full at
 0.75 MHz above, and is half-way up at the carrier. Broad areas and fine
 detail then come out equally strong.[@ennes p.60]
 
-### How a set finds the sound
+### The sound carrier
 
 The sound that nudges its carrier covers 50 to 15,000 waves a second
 (Hz).[@ennes p.475] The sound transmitter is the weaker of the two, and the
@@ -352,7 +352,7 @@ handbook's first reason for never letting the picture's carrier vanish:
 "Carrier cutoff causes severe buzz in intercarrier-type
 receivers".[@ennes p.427]
 
-### Where the tuner's window really sits
+### The intermediate frequency of a real tuner
 
 A real tuner makes a steady wave of its own, 45.75 MHz faster than the
 picture carrier of the channel wanted. That moves the channel to one fixed
@@ -369,7 +369,7 @@ itself, on no channel.[@pat-4922331; @pat-5032900] Engineers call a picture
 signal that is on no carrier **baseband**.[@tek-tv p.66]
 {{page eval "Measuring video processors"}} feeds its devices that way.
 
-### Why 15,734 lines a second
+### The origin of the line rate, 15,734 lines a second
 
 Part 1 said that a line lasts one 15,734th of a second and that pictures
 come at 59.94 fields a second. The odd numbers come from this appendix's
@@ -387,7 +387,7 @@ is 15,734.26.[@pritchard p.77] The field rate went with it, to 59.94. Both
 were close enough to the old values to be within what existing sets
 accepted.[@pritchard p.77]
 
-## What the engineers call it
+## Glossary
 
 The video uses plain words. If you read further you will meet these:
 
@@ -412,7 +412,7 @@ The video uses plain words. If you read further you will meet these:
 | a picture signal on no carrier | baseband | [@tek-tv p.66] |
 | a recorder's tiny transmitter | an RF modulator; in the regulations, a TV interface device | [@cfr-15-3] |
 
-## What we simplified
+## Simplifications in the video
 
 The animation is a faithful miniature, but a miniature all the same.
 
@@ -441,7 +441,7 @@ The animation is a faithful miniature, but a miniature all the same.
 - **American television only.** Other countries' systems differ in their
   details.
 
-## The real numbers, and where they come from
+## Reference values
 
 | Quantity | Value | Source |
 |---|---|---|
@@ -501,7 +501,7 @@ in the index with the exact words quoted here. The 1941 patent could only
 be read through a web page whose text was machine-read from the printed
 original, so its wording is the least certain in this post.
 
-## Make it yourself
+## Rendering the video
 
 ```bash
 ./venv/bin/python viz/rf_broadcast.py --help

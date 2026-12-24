@@ -112,15 +112,18 @@ Nothing in Part 1 may be worded as a forecast of Part 2.
 ## What every explainer page has
 
 1. The video, with a button for each act (times from the video's timing file).
-2. The walk-through of the video, as before, with its stills.
-3. A "going deeper" layer for readers who want more than the video gives: the
+2. The walk-through of the video, as before, with its stills. Its headings
+   describe each section as an outline would (`blogs/STYLE_GUIDE.md`); the
+   act buttons keep the video's own titles.
+3. A layer of detail ("*Subject* in detail") for readers who want more than
+   the video gives: the
    engineers' terms, the real numbers with units, a formula or a diagram
    where it explains something. More technical than the video, never more
    than the reader needs to follow the next page.
 4. Every factual claim cited, `[@key p.N]`, to the reference index by
    document and page. The build numbers the notes, links each to an
    authoritative copy where one is verified, and lists the sources.
-5. "Where next" (made by the build): the next page, the one before, the
+5. "See also" (made by the build): the next page, the one before, the
    matching evaluation page, the home page.
 
 The rules for writing are in `site/writing_guide.md`.

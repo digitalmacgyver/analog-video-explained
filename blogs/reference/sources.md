@@ -5,7 +5,7 @@
 Every document the articles cite is listed here once, with where it can be
 read. Each article also ends with a list of the sources it cites, by page.
 
-## How the links were chosen
+## Link policy
 
 A link goes to a copy held by someone with a right to hold it or a record
 of care: the publisher or the maker, a standards body, a government site, a
@@ -28,6 +28,6 @@ A page number is a page of the document as it was read, which for a
 scanned book is the page of the scan. Where that differs from the number
 printed on the page, the entry says so.
 
-## The list
+## List of sources
 
 {{all-sources}}

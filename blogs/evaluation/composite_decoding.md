@@ -15,7 +15,7 @@ measured before it says what that suggests. The units are explained in
 {{page eval-measures "Reading the measures"}}, and the whole table is in
 {{page eval-results "All results"}}.
 
-## What the chart asks of a decoder
+## The chart patterns that test a decoder
 
 The picture is Snell & Wilcox Test Chart #2. Its makers list among its uses
 the "evaluation of cross-colour effects with conventional and comb type
@@ -40,7 +40,7 @@ Two faults are measured on them. Brightness detail painted as color is
 saturated color, so 100% means the false color is as strong as color gets.
 Brightness detail that goes missing is given as a loss in dB.
 
-## One pattern, four pictures
+## One slanted burst through four devices
 
 {{crops burst_300TVL snell-iq/svideo snell-machhd/composite aja-fs1/composite leitch-x75-2/composite label=cc_still scale=1.25 caption="The slanted burst at 300 TV lines, cut from four recordings. The figure under each is the false color the report measured on the chart's still slanted detail: the worse of its two slanted bursts, so it can be more than this one burst shows."}}
 
@@ -157,7 +157,7 @@ soft",[@watkinson p.35] and with simple filters "all luminance information
 cross-color".[@sw-decoder p.4] The report infers a notch filter for this
 capture.
 
-### A hole and a comb together
+### A dip in the response with a line comb's false color
 
 Two more captures have a hole in the same place: the Leitch X75-A3d with its
 corrector on and its combs off
@@ -183,7 +183,7 @@ setting.
 That is the subject of
 {{page eval-tbc-on "What \"TBC on\" does to a clean signal"}}.
 
-## All eighteen at once
+## All eighteen composite recordings compared
 
 {{chart false-color rows=composite caption="False color on the still slanted detail and on the moving zone plate, for every composite capture."}}
 
@@ -202,7 +202,9 @@ The bands are the report's own working thresholds, not an industry standard;
 and explains what Rank averages and why small differences in it mean
 nothing.
 
-## What this page cannot tell you
+## Limitations
+
+This page cannot tell you:
 
 - **What is inside any device.** "Frame comb", "line comb" and "notch" are
   readings of a signature. A device might reach the same picture another

@@ -270,6 +270,11 @@ Always run from the repo root with the venv's interpreter.
 - Each project plan (`viz/<name>_project_plan.md`) ends with "As built" (what
   changed from the plan, and why) and "Known loose ends".
 - User-facing text uses American spelling (color, colorburst, labeled).
+- **The written posts follow `blogs/STYLE_GUIDE.md`** (the author's, begun
+  2026-12-24; mandatory for every page under `blogs/`, optional for the
+  videos). Its first rule: a heading describes its section as an outline
+  would, and is never a beat in a story or a question. A test holds the
+  posts to it. Read the guide before writing or renaming a heading.
 
 ## The website
 
@@ -312,7 +317,7 @@ Always run from the repo root with the venv's interpreter.
   knowledge. After changing one, run `tools/sitegen/eval_extract.py --index`
   (it rewrites `device_index.md`, the recordings by file name).
 - The glossary is gathered at build time from each explainer's
-  `## What the engineers call it` table (plain words, the engineers' word,
+  `## Glossary` table (plain words, the engineers' word,
   an optional Source column). Rows that start with the same word before a
   semicolon share a row, so word a table's cells to match.
 - No personal name, email or local path on any page: the check reads the

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 from pathlib import Path
 
@@ -118,3 +119,50 @@ def test_the_buttons_for_each_act_carry_the_times_in_the_timing_file(site, built
         assert float(buttons[0]["data-t"]) < 1.0 and len(buttons) >= 4, page.id
         seen += 1
     assert seen == 9
+
+
+# ---- headings: blogs/STYLE_GUIDE.md, entry 1 ----------------------------------------------------
+
+FENCED = re.compile(r"^```.*?^```", re.S | re.M)
+HEADING = re.compile(r"^(#{2,4}) (.+?)[ \t]*$", re.M)
+# Phrases the rule was written against: a beat in a narrative, or a label that could head any page.
+NOT_AN_OUTLINE = re.compile(
+    r"^(two passes|the whole machine|going deeper|what (the )?engineers call it|make it yourself|what we simplified"
+    r"|the real numbers.*|where next|(one|two) doors? out|the ladder.*|the tables?|the list|the plan|the chain"
+    r"|what .* (cannot|does not|can not) (tell|show).*|what .* leaves out|what to take from this)$", re.I)
+SHARED = ["Glossary", "Simplifications in the video", "Reference values", "Rendering the video"]
+
+
+def headings(page: config.Page, level: int | None = None) -> list[str]:
+    text = FENCED.sub("", (ROOT / page.source).read_text(encoding="utf-8"))
+    return [words for marks, words in HEADING.findall(text) if level is None or len(marks) == level]
+
+
+def written(site) -> list[config.Page]:
+    return [p for p in site.pages.values() if p.status == "published" and p.source]
+
+
+def test_no_heading_is_a_question_or_a_beat_in_a_story(site):
+    poor = [(p.id, h) for p in written(site) for h in headings(p) if h.endswith("?") or NOT_AN_OUTLINE.match(h)]
+    assert poor == []
+
+
+def test_no_heading_is_used_twice_on_a_page(site):
+    twice = [(p.id, h) for p in written(site) for h in set(headings(p)) if headings(p).count(h) > 1]
+    assert twice == []
+
+
+def test_every_explainer_ends_with_the_same_four_sections_after_its_details(site):
+    explainers = [p for p in written(site) if p.shelf == "explainers"]
+    assert len(explainers) == 9
+    for p in explainers:
+        top = headings(p, level=2)
+        assert top[-4:] == SHARED, p.id
+        assert top[-5].endswith(" in detail"), (p.id, top[-5])
+
+
+def test_what_the_build_adds_to_a_page_is_headed_as_an_outline_would(built, site):
+    out, _ = built
+    soup = BeautifulSoup(page_file(out, site.pages["comb"]).read_text(encoding="utf-8"), "html.parser")
+    made = [h.get_text() for h in soup.find_all("h2") if h.get("id") in ("sources", "see-also", "where-next")]
+    assert made == ["Sources", "See also"]

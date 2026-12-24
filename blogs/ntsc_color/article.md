@@ -16,7 +16,7 @@ the color back out again is harder than putting it in. That last problem is
 taken further in [appendix C](../comb_filters/article.md) (comb filters) and [appendix D](../s_video/article.md) (S-Video).
 
 The page then goes a step further than the video.
-[Going deeper](#going-deeper) gives the ripple's real frequency and says how
+[The NTSC color signal in detail](#the-ntsc-color-signal-in-detail) gives the ripple's real frequency and says how
 it was chosen, measures the colorburst, shows how one ripple carries two
 color signals at once, and says why televisions had a hue control.
 {{page numbers "NTSC in numbers"}} keeps the figures on one page.
@@ -24,9 +24,9 @@ color signals at once, and says why televisions had a hue control.
 The toy is the one from part 1: a single line of picture drawn slowly, half a
 line each second. The color signal is drawn much coarser than the real one so
 that it can be seen. What was changed is listed under
-[What we simplified](#what-we-simplified).
+[Simplifications in the video](#simplifications-in-the-video).
 
-## One wire, and it was full
+## The constraint: color in a black-and-white channel
 
 ![Color bars on the toy screen, in black and white](media/stills/ntsc_color_hook/01_how_bright.png)
 
@@ -41,7 +41,7 @@ color.[@watkinson p.5; @pritchard p.72]
 
 ![The same bars in color](media/stills/ntsc_color_hook/02_color_on_the_same_wire.png)
 
-## A ripple on top
+## The color subcarrier: a ripple added to the brightness
 
 ![One line of color bars as a brightness signal: a staircase](media/stills/ntsc_color_act1/01_brightness.png)
 
@@ -66,7 +66,7 @@ to every line of the picture, about three and a half million a
 second.[@smpte170m pp.7-8] The
 toy has 36½ to a line.
 
-## How big: how strong the color is
+## Ripple size: the strength of the color (saturation)
 
 ![A line that goes from gray to strong red: the ripple grows across it](media/stills/ntsc_color_act2/02_pale_to_strong.png)
 
@@ -79,7 +79,7 @@ changes: none at all at the left, small in the middle, big at the right. No
 ripple means no color. The bigger the ripple, the stronger the
 color.[@smpte170m p.5; @watkinson p.9]
 
-## When: which color
+## Ripple timing: which color (hue), and the colorburst
 
 The second thing is the ripple's timing: when its crests come.
 
@@ -112,7 +112,7 @@ runs through every color in turn while the ripple stays the same size.
 The color bars use both at once. Each bar's ripple has its own size and its
 own timing.
 
-## Getting it back out
+## Decoding: separating color from brightness
 
 Putting the two together was the easy half. The television is handed one
 signal, brightness and ripple added together, and has to work out which part
@@ -170,7 +170,7 @@ There are three ways of dealing with the problem.
   the way from the player to the television. This is S-Video, the subject of
   [appendix D](../s_video/article.md).[@sw-decoder p.2]
 
-## Timing is color
+## Timing errors become color errors
 
 One consequence ties this appendix back to the main story.
 
@@ -197,12 +197,12 @@ machines, "orders of magnitude greater than an electromechanical servo can
 deliver".[@ampex1986 p.78] So color on tape needed tricks of its own, on top of the time base
 corrector of part 3.
 
-## Going deeper
+## The NTSC color signal in detail
 
 The video shows how the color rides on the brightness. This part gives the
 real sizes and the engineers' names.
 
-### How fast is the real ripple?
+### Subcarrier frequency
 
 The ripple (engineers call it the **color subcarrier**) runs at
 3.579545 MHz: about 3.58 million cycles a second. The standard gives it as
@@ -223,7 +223,7 @@ second.[@att1963 pp.11-12; @pritchard p.77]
 [Part 1](../simple_cvbs_signals/article.md) and
 [appendix E](../rf_broadcast/article.md) tell that story.
 
-### What exactly is the burst?
+### The colorburst
 
 The burst is 9 cycles of the ripple, give or take one.[@smpte170m p.9] From
 trough to crest it is as tall as the sync pulse is deep: 40 IRE, on the
@@ -240,7 +240,7 @@ reference subcarrier separately."[@watkinson p.10] A television's oscillator
 locks to each burst and "continues to run for the rest of the
 line".[@watkinson p.10]
 
-### How does one ripple carry two signals?
+### Two color signals on one subcarrier
 
 A color takes three numbers, and brightness is one. For the other two the
 engineers chose blue minus brightness and red minus brightness, written B−Y
@@ -266,7 +266,7 @@ The 1953 standard turned the pair by 33 degrees to make two signals called
 0.5 MHz.[@smpte170m p.17; @eg27 p.4; @pritchard p.73] Many sets ignored the
 difference, and the rule was later dropped.[@watkinson p.12]
 
-### How much of each color is in the brightness?
+### Brightness as a weighted sum of red, green and blue
 
 ```
 Y = 0.299 R + 0.587 G + 0.114 B
@@ -279,9 +279,10 @@ about 11%. That is why color bars make a staircase of unequal
 steps.[@tek-ntsc p.44] Yellow is red and green together, so it has 0.886 of
 white's brightness. Blue alone has 0.114.
 
-### How far does the ripple swing?
+### Signal limits with color added
 
-Past white and past black. On a strong yellow the crests rise above white,
+With color added, the signal swings past white and past black. On a strong
+yellow the crests rise above white,
 and on a strong red or blue the troughs fall below
 black.[@smpte170m p.17] At full size the ripple would have swung the signal
 from about −66 IRE to +173 IRE, more than the transmitters and sets of the
@@ -290,10 +291,10 @@ the ripple: B−Y to 0.492 of its size and R−Y to
 0.877.[@smpte170m p.16] The strongest color bars then reach 130.8 IRE at the
 top and −23.3 IRE at the bottom.[@smpte170m p.17]
 
-### Why did televisions have a hue control?
+### Hue errors and the hue control
 
-Because which color is painted (engineers call it the **hue**) depends on
-very fine timing. Engineers measure the ripple's timing in degrees, 360 to a
+Televisions had a hue control because which color is painted (engineers
+call it the **hue**) depends on very fine timing. Engineers measure the ripple's timing in degrees, 360 to a
 cycle, and one degree is 0.776 ns (billionths of a second).[@gvg p.30] An
 error of 10 degrees is enough to notice.[@ennes p.150] In a studio a foot of
 cable is about 2 degrees, so cables carrying color were cut to the same
@@ -311,7 +312,7 @@ But where the ripple's timing changes with the brightness it rides on
 control".[@watkinson p.12] The later European system, PAL, was designed to
 need no hue control.[@watkinson p.7; @watkinson p.12]
 
-## What the engineers call it
+## Glossary
 
 The video uses plain words. If you read further you will meet these:
 
@@ -333,10 +334,10 @@ Inside the ripple the color travels as two numbers at once, one a quarter of
 a cycle behind the other. Engineers call that quadrature modulation and draw
 it on a dial called a vectorscope.[@watkinson pp.8-10; @tek-ntsc p.17] Size
 and timing, as used here, are the same information read off that dial.
-[How does one ripple carry two signals?](#how-does-one-ripple-carry-two-signals)
+[Two color signals on one subcarrier](#two-color-signals-on-one-subcarrier)
 has more.
 
-## What we simplified
+## Simplifications in the video
 
 - **The ripple is fat.** The toy has 36½ ripples to a line, where the real
   signal has 227½. Everything that follows from the ripple's size is fat too:
@@ -349,7 +350,7 @@ has more.
   hard to see. Drawn at the toy's scale they would be bold stripes, so the
   toy's black-and-white row paints the brightness alone.
 - **The color television in the first three acts is perfect.** It is handed
-  the answer. Only "Getting it back out" makes a television work it out from
+  the answer. Only the act "Getting it back out" makes a television work it out from
   the signal.
 - **The simple method is the simplest that works.** It takes the average over
   exactly one ripple as the brightness, and whatever is left as the color.
@@ -358,7 +359,7 @@ has more.
   the same.
 - **The close-up stands still.** Both ripples are racing by. The panel draws
   them as the television sees them, against its own ripple.
-- **The timing error is tidy.** In "Timing is color" the picture's ripple
+- **The timing error is tidy.** In the act "Timing is color" the picture's ripple
   slides slowly late and early while the burst stays put. A real tape's error
   is neither slow nor tidy. And the slip in the brightness that would go with
   it is too small to draw.
@@ -369,7 +370,7 @@ has more.
 - **The colors are the ones a camera sends.** How a camera and a screen deal
   with brightness in between (gamma) is left out.
 
-## The real numbers, and where they come from
+## Reference values
 
 | Quantity | Value | Source |
 |---|---|---|
@@ -433,7 +434,7 @@ color bars, to four decimal places (`tests/test_color.py`).
 
 S-Video itself is sourced in [appendix D](../s_video/article.md).
 
-## Make it yourself
+## Rendering the video
 
 ```bash
 ./venv/bin/python viz/ntsc_color.py --help

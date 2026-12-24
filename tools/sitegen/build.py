@@ -102,7 +102,7 @@ def loop(src: Path, start: float, seconds: float, clip: Path, still: Path) -> bo
     return True
 
 
-WORDS_HEADING = "What the engineers call it"
+WORDS_HEADING = "Glossary"
 
 
 def words_table(markdown: str) -> list[tuple[str, str]]:

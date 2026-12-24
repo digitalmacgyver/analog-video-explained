@@ -133,7 +133,7 @@ right. At +74 ns the color is one sample to the right of its outline.
 A color in a video signal is two numbers, and together they make an arrow
 that points away from gray. The arrow's length is how strong the color is.
 Its direction is which color it is.
-["Timing is color"](../ntsc_color/article.md#timing-is-color) shows where
+[Timing errors become color errors](../ntsc_color/article.md#timing-errors-become-color-errors) shows where
 the direction comes from.
 
 - **Chroma gain** is the error in length, in percent. Every color is paler,

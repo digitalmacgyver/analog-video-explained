@@ -6,7 +6,7 @@ To learn what a device does to a picture, give it a picture you know
 exactly, and compare what comes out. This page describes the picture, the
 wiring and the measuring behind every figure in Part 1.
 
-## The chain
+## The signal chain
 
 One test pattern generator made one chart. The chart went into each device
 as composite and again as S-Video, except for one device that has no
@@ -37,7 +37,7 @@ generator was plugged straight into the capture card's own analog inputs.
 They show what the card does unaided, and they are the baseline in
 {{page eval-svideo "S-Video in, and the capture card alone"}}.
 
-## The chart
+## The test chart
 
 {{overview caption="Snell & Wilcox Test Chart #2 in its NTSC version: one frame as recorded through one of the devices on S-Video input, shown small. The numbers are the parts of the chart that Part 1 measures."}}
 
@@ -68,7 +68,7 @@ recorded. None of those figures is used here. Every measurement compares a
 recording with a perfect chart drawn by the measuring software, not with a
 number in the description.
 
-## The measuring, in five steps
+## The measurement procedure
 
 The order matters, because one fault must not be counted five times.
 
@@ -91,7 +91,7 @@ The order matters, because one fault must not be counted five times.
    outside both. {{page eval-results "All results"}} gives every band and
    where it comes from. Most are the report's own working thresholds.
 
-## The devices
+## The devices under test
 
 Fourteen names appear in the tables: Snell IQ, Snell MachHD, Snell MachMSc,
 Leitch X50, Leitch X75, Leitch X75-A3d, AJA FS1, DPS-470, DataVideo SE-900,
@@ -124,7 +124,9 @@ Three things about the hardware come from its owner and are in no file.
   after it has to decode its output, and here that was the Snell MachHD. Its
   row in the tables describes the two together.
 
-## What this test leaves out
+## Limitations
+
+The test leaves these out:
 
 - **Time base correction.** The source is steady. Jitter, dropouts, the
   disturbance where the heads change over, and weak sync are what a

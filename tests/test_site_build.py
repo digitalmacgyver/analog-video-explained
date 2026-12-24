@@ -156,7 +156,7 @@ def test_a_loop_needs_a_start_and_a_length(tiny, tmp_path):
 # ---- the glossary, gathered from the explainers' own tables --------------------------
 
 WORDS_C = """
-## What the engineers call it
+## Glossary
 
 | In the video | The engineers' word | Source |
 |---|---|---|
@@ -167,7 +167,7 @@ WORDS_C = """
 ## After
 """
 WORDS_B = """
-## What the engineers call it
+## Glossary
 
 | In the video | The engineers' word |
 |---|---|
@@ -217,8 +217,8 @@ def test_a_word_two_explainers_share_is_one_row_that_links_to_both(worded, tmp_p
     luma = next(row for row in table.select("tbody tr") if "luminance" in row.get_text())
     assert luma.find_all("td")[0].get_text(strip=True) == "brightness"
     links = [(a.get_text(strip=True), a["href"]) for a in luma.find_all("a")]
-    assert links == [("Appendix C", "../explainers/comb-filters.html#what-the-engineers-call-it"),
-                     ("Appendix B", "../explainers/color-on-one-wire.html#what-the-engineers-call-it")]
+    assert links == [("Appendix C", "../explainers/comb-filters.html#glossary"),
+                     ("Appendix B", "../explainers/color-on-one-wire.html#glossary")]
 
 
 def test_the_glossary_leaves_the_sources_to_the_explainers(worded, tmp_path):

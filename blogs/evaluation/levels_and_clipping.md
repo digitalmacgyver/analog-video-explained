@@ -10,7 +10,7 @@ mostly about telling the two apart.
 
 {{page eval-measures "Reading the measures"}} explains the units used here.
 
-## Where black belongs
+## Black level and setup
 
 The test chart leaves its generator as an NTSC signal, and in NTSC black does
 not sit at the bottom of the picture's range. It is raised a little, to
@@ -22,7 +22,7 @@ level and white another.[@bt601 p.10] So every device in this test has a
 small job to do on the way from analog to digital: take the setup out, so
 that the signal's black lands on digital black.
 
-## Three devices leave black high
+## Black level errors: setup left in by three devices
 
 On both inputs, the FORA FA-9100, the Panasonic ES35V and the DataVideo
 standards converter put black
@@ -107,7 +107,7 @@ with no device in front of it, as the note above shows, and its component
 inputs were not measured on their own. So these recordings cannot say how
 much of that clipping belongs to each device and how much to the card.
 
-## Color: too strong, and clipped
+## Color: gain, clipping and hue
 
 Color has its own gain, and in one device's recordings it is far too high.
 The DataVideo standards converter's colors are
@@ -133,7 +133,7 @@ band, at {{m fora-fa-9100/svideo hue}} on S-Video and
 also {{m fora-fa-9100/composite c_gain}} weak. Neither is clipped, so both
 can be put right.
 
-## What can be put right afterward
+## Which faults can be corrected afterward
 
 | Fault | Where it was measured | Can it be corrected later? |
 |---|---|---|
@@ -151,7 +151,9 @@ false color in the picture. Those are made by how a device decodes, and they
 are in the recording for good. A wrong level that has not clipped is a wrong
 setting of a knob, and a later knob can undo it.
 
-## What this page cannot tell you
+## Limitations
+
+This page cannot tell you:
 
 - **Whether a setting would cure it.** One unit of each device was recorded,
   at the settings named in its file name, and for several devices no setting

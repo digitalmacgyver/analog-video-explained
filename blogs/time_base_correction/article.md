@@ -21,13 +21,13 @@ exaggerated: the same toy television with a 9-line picture, half a line
 arriving each second, and timing errors that swing far more from one line to
 the next than a healthy recorder's.
 
-The page then goes a step further than the video. [Going deeper](#going-deeper)
+The page then goes a step further than the video. [Time base correctors in detail](#time-base-correctors-in-detail)
 says how a real corrector knows when to write and when to read, how much
 real stores hold, how an error inside a line and a gap in the signal are
 dealt with, and what a corrector leaves alone. {{page eval-tbc-on}} measures
 that last point on real devices.
 
-## The same tape, twice
+## Overview: one tape, with and without a corrector
 
 ![The picture off the tape: the post is bent](media/stills/time_base_corrector_hook/01_wobbling.png)
 
@@ -47,7 +47,7 @@ Here are the two side by side, fed from the same tape at the same moment.
 The rest of this post is about what is inside the box that makes the
 difference.
 
-## Late lines, early lines
+## The fault: lines that arrive early or late
 
 ![The television painting lines that arrive early and late](media/stills/time_base_corrector_act1/03_bent.png)
 
@@ -68,7 +68,7 @@ you have to do is hold on to it for a while.[@gvg p.11]
 So that is the plan. Hold *every* line back a little, and then let each one
 go exactly on the beat.
 
-## Make every line wait
+## The principle: store every line and send it on a steady beat
 
 ![The signal off the tape, with each line's sync pulse early or late](media/stills/time_base_corrector_act2/01_off_the_tape.png)
 
@@ -104,7 +104,7 @@ beat. A television fed with it paints every row in its place:
 
 ![A small television fed from the corrector shows a straight post](media/stills/time_base_corrector_act2/06_in_place.png)
 
-## When the store runs dry
+## The limit of a store: its correction range
 
 ![A gauge shows how much is waiting in the store](media/stills/time_base_corrector_act3/02_half_full.png)
 
@@ -136,7 +136,7 @@ As the tape catches up, the store fills again and the lines are back on the
 beat. So a store of one line, kept half full, can make up for half a line
 either way, and no more.
 
-## A bigger store
+## A larger store and what it costs
 
 ![A store three times the size, with longer bars](media/stills/time_base_corrector_act4/02_waits_longer.png)
 
@@ -166,7 +166,7 @@ stored 32 lines and could make up for 28 in all.[@tbc6 p.24; @tbc6 p.21] A
 *frame synchronizer* stores a whole picture, and can make up for a whole
 picture's worth of lateness.[@ampex1986 p.92]
 
-## Patching a gap
+## Dropouts: patching a gap in the signal
 
 ![A stretch of the signal off the tape has turned to noise](media/stills/time_base_corrector_act5/01_a_gap.png)
 
@@ -205,7 +205,7 @@ ones, on its own beat, for every line it sends.[@tek-ntsc p.25; @tbc6 p.23]
 When a pulse goes missing off the tape, all it has to do is assume that line
 arrived about when its neighbors say it should have.[@src-vhsdecode-sync]
 
-## A steady picture
+## The result: a steady picture
 
 ![Back at the television: the post is bent](media/stills/time_base_corrector_act6/01_bent.png)
 
@@ -234,9 +234,9 @@ anything or brighten anything. It changed *when* each line arrives, and that
 is what the name means: the "time base" is the beat the lines are supposed
 to keep, and the box corrects it.
 
-## What a corrector cannot do
+## Limits of time base correction
 
-It cannot make a poor picture good. Noise in the picture stays noise, and a
+A corrector cannot make a poor picture good. Noise in the picture stays noise, and a
 blurred picture stays blurred: one maker's specification says outright that
 the noise of the recorder-plus-corrector "is determined primarily by" the
 recorder.[@tbc6 p.21]
@@ -249,14 +249,14 @@ And it can only make up for as much lateness as its store allows. That is
 why the size of the store matters so much, and why there are so many kinds
 of corrector ([appendix A](../tbc_kinds/article.md) takes them in turn).
 
-## Going deeper
+## Time base correctors in detail
 
 This part says how real machines carry out the video's idea, and with what
 numbers. Two of its examples are Ampex correctors in their versions for
 Europe's PAL system, the one inside the AVR-2 recorder and the
 TBC-6.[@avr2 p.2; @tbc6 p.17] Their figures are marked PAL.
 
-### Two clocks
+### Write clock and read clock
 
 A digital corrector measures the signal many times along each line and
 stores the measurements as numbers (engineers call this
@@ -283,7 +283,7 @@ a corrector is often **black burst**: sync pulses and colorburst with a
 black picture.[@tek-ntsc pp.23-24] A lower-cost corrector may instead take
 its steady clock from the tape's own average pace.[@ampex1986 p.81]
 
-### How big real stores are
+### Store size in real machines (the window)
 
 How much lateness a store can make up for is called its **window**, or
 correction range.[@tbc6 p.17; @tbc6 p.21] The recorders of part 2 need a big
@@ -299,7 +299,7 @@ professional recorder on the North American system is "slightly more than
 five horizontal lines" out by the end of each field, so its corrector needs
 at least six lines of memory.[@ampex1986 p.88]
 
-### An error inside the line
+### Velocity error: timing drift within a line
 
 The toy times each line by its start. A real tape's timing also drifts
 within a line, because the head's speed over the tape is not quite what it
@@ -316,7 +316,7 @@ possible, and spread the change evenly along the line in
 between.[@ampex1986 p.83] The AVR-2 and the TBC-6 do it by speeding up or
 slowing the read clock along the line.[@avr2 p.13; @tbc6 p.23]
 
-### How a real gap is found and patched
+### Dropout detection and compensation
 
 A real machine watches the strength of the signal off the tape: the
 detector in Ampex's textbook of 1986 trips when it falls by more than 16 dB,
@@ -334,7 +334,7 @@ A patch is a repeat, and on a badly damaged tape a cassette recorder's
 patching circuit may repeat one piece five to eight times, leaving "a
 blurred slice of picture".[@backman pp.4-5]
 
-### What a corrector leaves alone
+### What a corrector does not change
 
 A corrector changes when each line arrives. It does not sharpen the picture
 or clean up its noise, and all its correcting does for color is steady the
@@ -356,7 +356,7 @@ costs: "quantizing errors", the rounding of each sample to one of 256
 levels.[@avr2 p.2; @avr2 p.3] {{page eval-tbc-on}} measures this on real
 devices.
 
-## What the engineers call it
+## Glossary
 
 The video uses plain words. If you read further you will meet these:
 
@@ -379,7 +379,7 @@ The video uses plain words. If you read further you will meet these:
 | patching a gap | dropout compensation; the circuit is a dropout compensator, or DOC |
 | a corrector that stores a whole picture | a frame synchronizer |
 
-## What we simplified
+## Simplifications in the video
 
 - **The errors are sudden.** The toy's lines are up to an eighth of a line
   early or late, and the slip is four fifths of a line, in a picture of only
@@ -436,7 +436,7 @@ The video uses plain words. If you read further you will meet these:
 - **Sound and color are skipped,** as in parts 1 and 2. Color makes timing
   far more demanding,[@ampex1986 pp.78-79] and is the subject of an appendix.
 
-## The real numbers, and where they come from
+## Reference values
 
 | Quantity | Value | Source |
 |---|---|---|
@@ -493,7 +493,7 @@ of one line.[@smpte170m p.8] A fall of 16 dB in strength is a fall to less
 than a sixth, and 20 dB is a fall to a tenth. The software projects' pages
 were read on 22 December 2026.
 
-## Make it yourself
+## Rendering the video
 
 ```bash
 ./venv/bin/python viz/time_base_corrector.py --help

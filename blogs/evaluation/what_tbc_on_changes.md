@@ -20,7 +20,7 @@ and the sections below say what else did.
 None of this says how well any of them steadies a tape. No tape was played.
 It says what else comes with the setting.
 
-## The four devices, on composite
+## Composite input: the four devices
 
 {{chart response leitch-x50-1/composite leitch-x50-2/composite | leitch-x75-a3d-2/composite leitch-x75-a3d-1/composite | leitch-x75-1/composite leitch-x75-2/composite names="TBC off,TBC on" titles="Leitch X50,Leitch X75-A3d,Leitch X75" caption="How much of the fine upright detail comes through on composite input, with each device's TBC setting off and on. 0 dB is all of it. On the X50 the two lines lie on top of one another."}}
 
@@ -68,7 +68,7 @@ how the test was run. According to the unit's owner, its comb filters cannot
 be switched on while its TBC is on. "Combs off, TBC on" is the only way this
 unit offers to correct a composite signal.
 
-### Leitch X75: the same hole
+### Leitch X75: a hole at the color ripple's frequency
 
 The other X75 is a different machine with a different input card, by its
 owner's account. Its two captures are named only for their TBC setting, so
@@ -97,7 +97,7 @@ figure in that column of the whole table that is outside both of the
 report's bands. Which of the two settings is responsible, these two captures
 cannot say.
 
-## The same devices on S-Video
+## S-Video input: the same devices
 
 On S-Video the brightness and the color arrive on separate wires and nothing
 has to be separated, so there is less for a setting to change.
@@ -133,10 +133,10 @@ Something in that unit's S-Video path
 mixes brightness into color when the picture moves. What it is, the
 measurements do not show.
 
-## Why would a corrector change the decoding?
+## A possible reason for a corrector to change the decoding
 
-Nothing measured here answers that. One textbook offers a reason a designer
-might do it on purpose. Comb filters separate color from brightness by
+Why a corrector should change the decoding at all, nothing measured here
+says. One textbook offers a reason a designer might do it on purpose. Comb filters separate color from brightness by
 comparing one line, or one picture, with the next, and that only works if
 the lines arrive exactly when they should. Such separation "cannot be used
 on PAL or NTSC signals unless they are perfectly stable", the book says, and
@@ -155,7 +155,7 @@ where no separating is needed. And it fits only the hole: the X75-A3d's
 false color with the setting on is a line comb's, not a notch filter's, as
 {{page eval-composite "Composite in"}} shows.
 
-## What to take from this
+## Summary
 
 - **"TBC" on a front panel names a setting, not one function.** On one of
   four devices nothing that was measured changed with it but the picture's
@@ -169,7 +169,7 @@ false color with the setting on is a line comb's, not a notch filter's, as
   all, and a soft, steady picture beats a sharp one that tears. That trade
   can only be judged on real tapes, which is what Part 2 is for.
 
-## The settings behind each name
+## Settings of each recording
 
 {{settings}}
 

@@ -19,7 +19,7 @@ so. No electronics background is needed, but it leans on part 3, so read
 that first.
 
 The page then goes a step further than the video.
-[Going deeper](#going-deeper) gives the size of the store in real machines
+[Real correctors in detail](#real-correctors-in-detail) gives the size of the store in real machines
 of each kind, says what else a real frame synchronizer has to do and what
 the small corrector inside a recorder or a chip does, follows the software
 through its steps, and sorts out the names: "line" and "frame" on one side,
@@ -31,7 +31,7 @@ The toy is the one from parts 1 to 3: a 9-line picture of a white post on
 gray, slowed until half a line goes by each second. The faults are made
 enormous so that you can see them.
 
-## A tape that keeps losing time
+## The limit of a small store: a source that drifts
 
 ![Part 3's corrector at work: a steady picture, the store half full](media/stills/tbc_kinds_hook/01_steady.png)
 
@@ -73,7 +73,7 @@ With the store dry, the corrector can only pass lines on as they arrive, each
 one later than the last. On the screen the post slides sideways from row to
 row.
 
-## Way out one: steer the tape machine
+## Method 1: steering the tape machine
 
 ![The machine is given the beat and runs fast to catch up](media/stills/tbc_kinds_act2/02_catching_up.png)
 
@@ -110,7 +110,7 @@ beat is called *genlock*.)[@ampex1986 p.78; @tek-ntsc p.23]
 
 It only works if the machine takes orders.
 
-## Way out two: store a whole picture
+## Method 2: storing a whole picture
 
 Plenty of sources take no orders. A tape machine that was never built to be
 steered is one. A picture arriving from a satellite, or over a radio link
@@ -164,9 +164,9 @@ back.[@ampex1986 p.93]
 This is the **frame synchronizer**. ("Frame" is the engineer's word for one
 whole picture.) It keeps any source on the beat, whatever that source
 does.[@ampex1986 p.92] What else a real one has to do is under
-[How a frame synchronizer differs from a corrector](#how-a-frame-synchronizer-differs-from-a-corrector).
+[Frame synchronizer and time base corrector: the difference](#frame-synchronizer-and-time-base-corrector-the-difference).
 
-## Way out three: correct it afterwards
+## Method 3: correcting a recording afterward
 
 Both of those correctors work while the tape plays, with a television waiting
 for every line. The third way out is to not do that.
@@ -209,12 +209,13 @@ Free programs work this way: vhs-decode, for videotape, and ld-decode, for
 LaserDisc, which it grew out
 of.[@vhs-decode-readme; @ld-decode-readme; @src-lddecode-core] Their
 steps are set out under
-[What the software measures and redraws](#what-the-software-measures-and-redraws).
+[Software correction: what is measured and redrawn](#software-correction-what-is-measured-and-redrawn).
 
-## The ladder
+## Comparison of the kinds of corrector
 
 Every one of these is part 3's idea: a store, and a steady beat. They differ
-in how much they store, and in whether the machine can be steered.
+in how much they store, and in whether the machine can be steered. Set out
+in order of the size of the store, they make a ladder with four rungs.
 
 ![The ladder: four kinds of corrector, smallest store first](media/stills/tbc_kinds_act5/06_rung_4.png)
 
@@ -229,7 +230,7 @@ The first rung is not in the animation. The earliest correctors could hold a
 line back by only about a millionth of a second, which is a sixtieth of one
 line. They relied completely on the machine being steered very
 well.[@ampex1986 p.112] The real machines behind each rung are under
-[How big the store is in real machines](#how-big-the-store-is-in-real-machines).
+[Store sizes in real machines](#store-sizes-in-real-machines).
 
 One more thing. In descriptions of video equipment you will meet the words
 "2D", "3D" and "adaptive". They are not rungs of this ladder. They sort the
@@ -238,15 +239,15 @@ different job, done after the timing has been put
 right.[@vhs-decode-wiki; @vhs-decode-wiki-technical] That is the subject of
 [Appendix C](../comb_filters/article.md). The words "line" and "frame" are
 used of both jobs, which is where the muddle starts:
-[Line, frame, 2D and 3D: which names are whose](#line-frame-2d-and-3d-which-names-are-whose)
+[Terminology: line, frame, 2D and 3D](#terminology-line-frame-2d-and-3d)
 sorts them out.
 
-## Going deeper
+## Real correctors in detail
 
 This part puts real machines on each rung and sorts out the names they are
 sold under.
 
-### How big the store is in real machines
+### Store sizes in real machines
 
 The first electronic correctors were an adjustable delay with a range of 2.5
 to 3.5 µs (millionths of a second): "only one microsecond" of
@@ -272,7 +273,7 @@ needs at least six.[@ampex1986 p.81; @ampex1986 p.88]
 A synchronizer's range is "one field or one frame", and a frame is 525
 lines.[@ampex1986 p.92; @smpte170m p.8]
 
-### How a frame synchronizer differs from a corrector
+### Frame synchronizer and time base corrector: the difference
 
 A studio corrector counts on a machine steered until the store sits half
 full.[@ampex1986 p.81] A synchronizer counts on nothing: the rate coming in
@@ -292,7 +293,7 @@ off by 10 Hz either way in 3,579,545 Hz.[@smpte170m pp.7-8] Two sources at
 opposite ends of that allowance drift one picture apart in about 100
 minutes. That is arithmetic, not a measurement.
 
-### The corrector inside a recorder or a chip
+### Correctors built into recorders and chips
 
 Away from a studio there may be no outside beat to keep. A cheaper corrector
 makes its own from the tape: "the stable frequency may be derived from the
@@ -316,7 +317,7 @@ signal, within 5 percent either way, and only the quick wobble is smoothed
 out.[@an850 p.6] {{page eval-tbc-on "The measurements"}} show what a real
 device's corrector does to a signal that needs none.
 
-### What the software measures and redraws
+### Software correction: what is measured and redrawn
 
 vhs-decode and ld-decode work through one field at a time, in five
 steps.[@src-lddecode-core; @src-lddecode-field-upstream]
@@ -342,7 +343,7 @@ missing from the tape stays missing.[@vhs-decode-wiki-formats] The most
 vhs-decode does is repeat or drop one field, to keep the two kinds of field
 in turn.[@src-vhsdecode-main]
 
-### Line, frame, 2D and 3D: which names are whose
+### Terminology: line, frame, 2D and 3D
 
 The words that sort correctors say how much is stored. A Texas Instruments
 chip has a "Line-Based" corrector, and Ampex gives a synchronizer's range as
@@ -362,7 +363,7 @@ engineers' name for that job.[@servicing p.52] And comparing lines or
 pictures "cannot be used on PAL or NTSC signals unless they are perfectly
 stable", so the timing has to be put right first.[@watkinson p.36]
 
-## What the engineers call it
+## Glossary
 
 The video uses plain words. If you read further you will meet these:
 
@@ -381,7 +382,7 @@ The video uses plain words. If you read further you will meet these:
 | redrawing a line onto the grid | resampling |
 | telling color from brightness (a different job) | Y/C separation; a comb filter is one way of doing it |
 
-## What we simplified
+## Simplifications in the video
 
 The animation is a faithful miniature, but a miniature all the same.
 
@@ -389,7 +390,7 @@ The animation is a faithful miniature, but a miniature all the same.
   five is sent twice. A real source is off by a tiny fraction, and a real
   frame synchronizer goes a long time between one repeated picture and the
   next. The arithmetic for two studio sources is under
-  [How a frame synchronizer differs from a corrector](#how-a-frame-synchronizer-differs-from-a-corrector).
+  [Frame synchronizer and time base corrector: the difference](#frame-synchronizer-and-time-base-corrector-the-difference).
 - **The toy's television cannot follow a drift.** A real set follows a slow,
   steady change of timing by itself,[@ampex1986 p.78] so a tape that is
   merely a little slow would not slide across a real screen like this. The
@@ -434,7 +435,7 @@ The animation is a faithful miniature, but a miniature all the same.
 - **"A millionth of a second" and "1 to 32 lines" are examples,** taken from
   the machines in our references, not limits.
 
-## The real numbers, and where they come from
+## Reference values
 
 | Quantity | Value | Source |
 |---|---|---|
@@ -501,7 +502,7 @@ here as examples of scale.
 The project's reference index (see `docs/reference_index.md`) has the page
 text behind each of these.
 
-## Make it yourself
+## Rendering the video
 
 ```bash
 ./venv/bin/python viz/tbc_kinds.py --help

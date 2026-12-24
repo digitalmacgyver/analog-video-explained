@@ -8,7 +8,7 @@ sat in the frame, how the grades were set, and the limits of the test in
 full. The other pages of Part 1 each take one finding from these figures and
 explain it.
 
-## The tables
+## Results tables
 
 Each row is one recording: one device, on one input, at one group of
 settings. The fifteen figures are split between two tables, because
@@ -32,7 +32,7 @@ A figure with no mark is in the report's "good" band. A triangle marks the
 {{page eval-measures "Reading the measures"}} explains each unit, with
 pictures of what a small and a large error look like.
 
-## What the columns are, and where the bands come from
+## Columns and bands
 
 {{bands}}
 
@@ -43,7 +43,7 @@ graticule. Most of the others are the report's own proposals, and the last
 column of this table says so in its authors' words. The band for Y/C
 delay is marked by its authors as unverified.
 
-## Rank, and why it is not a buying guide
+## Rank: how it is made, and why it is not a buying guide
 
 Rank is an average of places. In each of the fifteen columns the recordings
 are put in order, with 1 for the best figure. Recordings that tie share a
@@ -71,7 +71,7 @@ clipping is the one fault of level that cannot be put right afterward. And for a
 tape, the thing that matters most is not in these tables at all, because
 nothing here tests how a device steadies a wobbling picture.
 
-## The device and settings behind each name
+## Devices and settings behind each name
 
 The device names are short labels taken from the recordings' file names.
 The maker and model behind each label are as their owner states them, and
@@ -88,7 +88,7 @@ The settings come from the recordings' file names and from nowhere else.
 {{page eval-test "The test"}} adds three facts about the hardware that its
 owner supplied.
 
-## Where the picture sat
+## Picture position in each recording
 
 Before anything is measured, the software finds the chart in the frame. It
 records how far the picture is from where it should be, and which lines or
@@ -115,7 +115,7 @@ few are larger.
   with a picture that sits an odd number of lines high. Lines that were sent
   in one of the two interleaved fields are then recorded in the other.
 
-## What Part 1 does not show
+## Limitations of Part 1
 
 - **It does not test time base correction.** The source is a steady
   generator. People buy a time base corrector to rescue an unsteady signal
@@ -151,7 +151,7 @@ few are larger.
 - **The bands and the equal weighting are judgment calls**, as described
   above.
 
-## The figures as data
+## The data file
 
 Every measured figure on these pages is looked up from one file when the
 site is built, not typed. The file is published with the site:

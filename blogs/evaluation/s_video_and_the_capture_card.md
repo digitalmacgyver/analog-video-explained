@@ -11,7 +11,7 @@ It also asks a practical question. The capture card that recorded everything
 has analog inputs of its own. On a clean signal, what does a processor in
 front of it add?
 
-## Nothing to separate
+## False color and fine detail on S-Video input
 
 On composite, the devices in this test are split by how each tells color
 from brightness, and the differences are large.
@@ -31,9 +31,9 @@ four S-Video recordings have all fifteen figures in the "good" band, and
 five more have nothing worse than a warning. No composite recording manages
 either.
 
-## Where S-Video recordings still differ
+## Remaining differences between S-Video recordings
 
-### How fine the color is
+### Color detail
 
 The largest difference left is in the color. The chart has three bursts of
 colored stripes, at 0.5, 1.0 and 1.5 MHz, and the finest of them comes
@@ -47,7 +47,7 @@ The report grades the lower of these figures as warnings. Narrow color is
 not a fault of the kind false color is: nothing is put into the picture
 that was not there. Whether a device's figure is its makers' choice, these
 measurements cannot say.
-["Why is the color still less sharp than the brightness?"](../s_video/article.md#why-is-the-color-still-less-sharp-than-the-brightness)
+[Color bandwidth: why color stays less sharp than brightness](../s_video/article.md#color-bandwidth-why-color-stays-less-sharp-than-brightness)
 explains why color has less detail than brightness to begin with.
 
 ### Two devices that behave as if the signal were composite
@@ -80,7 +80,7 @@ and not on composite, and the capture card alone compresses white on S-Video
 only. {{page eval-levels "Levels: setup, gain and clipping"}} covers all of
 them.
 
-## The capture card on its own
+## The capture card with no processor
 
 Two of the thirty-five recordings have no processor in them. The generator
 was plugged straight into the analog inputs of the capture card, a
@@ -118,7 +118,7 @@ a processor in front of a capture card is usually a tape whose timing
 wobbles, and no tape was played here. Whether the card alone can hold such a
 picture steady is a question for Part 2.
 
-## Differences too small to see
+## Small differences and the ranking
 
 The table's ranking puts the Snell IQ first on S-Video by a clear margin.
 The margin is made of many small wins: slightly flatter detail, slightly
@@ -138,7 +138,9 @@ the Leitch X50, the Leitch X75-A3d with its TBC off, and the capture card
 alone are all in one class, and this test cannot order them in a way a
 viewer would see.
 
-## What this page cannot tell you
+## Limitations
+
+This page cannot tell you:
 
 - **What a tape's S-Video looks like.** The S-Video here came straight from
   a generator. A videocassette recorder's S-Video output has been

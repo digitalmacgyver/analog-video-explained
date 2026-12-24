@@ -15,7 +15,7 @@ is a narrow road, where the color goes, why the scheme is called
 **color under**, and what it costs the picture.
 
 The page then goes a step further than the video.
-[Going deeper](#going-deeper) gives the real frequencies, shows how a signal
+[Color-under recording in detail](#color-under-recording-in-detail) gives the real frequencies, shows how a signal
 is slid down and back, and says how a recorder keeps the neighboring
 stripe's color out, what S-VHS changes, and why a tape's color defeats a
 comb filter. That last point may explain something measured on real video
@@ -27,7 +27,7 @@ and one thing about it is exaggerated, so that you can see it work. Both are
 owned up to in a table further down. The real numbers in this post are those
 of VHS, a home cassette format, in its American version.
 
-## A signal that will not go onto tape
+## Overview: why the picture signal cannot be recorded as it is
 
 ![A television painting the picture a recorder is handed](media/stills/color_under_hook/01_a_picture_to_record.png)
 
@@ -44,7 +44,7 @@ of it. Color rides inside the fast end.
 That signal will not go onto tape as it is, for two separate reasons. The
 video takes them one at a time.
 
-## Speed, not strength
+## Frequency modulation: brightness as a carrier's speed
 
 ![The picture signal, recorded as it is and played back](media/stills/color_under_act1/01_as_it_is.png)
 
@@ -125,7 +125,7 @@ waves in a line, so that you can see them, and it runs three times faster at
 white than in the sync pulse, where a real one runs only 1.3 times faster.
 With the real swing you could hardly see the waves bunch up at all.
 
-## A narrow road
+## The tape's bandwidth: too narrow for the whole signal
 
 ![Two maps on one ruler: the picture signal above, the tape below](media/stills/color_under_act2/01_a_road.png)
 
@@ -176,7 +176,7 @@ detail across the screen where a broadcast could show 330.[@sencore-189]
 So the fast end of the picture signal is left out. And the fast end is
 exactly where the color lives.
 
-## Room for the color
+## Color-under: moving the color below the brightness
 
 ![A box with one wire in and two out: the signal taken apart](media/stills/color_under_act3/01_taken_apart.png)
 
@@ -230,7 +230,7 @@ the move buys, and one item is that "the lower frequency inherently has
 reduced frequency error": a tape's unsteady speed disturbs a slow wave less
 than a fast one.[@sencore-198]
 
-## Playing it back
+## Playback: restoring the color
 
 ![Brightness read back from its carrier's speed](media/stills/color_under_act4/01_brightness_read.png)
 
@@ -252,11 +252,12 @@ wires in and one out. In the servicing note's words, the color is
 brightness, restoring the signal to "its original NTSC
 form".[@sencore-198]
 
-### What it costs
+### What the scheme costs the picture
 
 ![Faint outlines of what was broadcast, behind what came back](media/stills/color_under_act4/04_what_it_costs.png)
 
-Not quite its original form. The faint outlines are the two bands as they
+What comes back is not quite the original form. The faint outlines are the
+two bands as they
 were broadcast. The brightness has lost everything past about 3 megahertz,
 which is the fine detail: a VHS picture is softer than the broadcast it was
 recorded from.[@sencore-189; @servicing p.52] The color kept only its narrow
@@ -282,7 +283,7 @@ profile".[@ampex1986 p.90] The simple corrector of
 [part 3](../time_base_correction/article.md) took one signal with one
 wobble. This is two.
 
-## Two doors out
+## Related topics: S-Video and kinds of corrector
 
 ![The same stage, still running](media/stills/color_under_act4/06_two_doors_out.png)
 
@@ -297,13 +298,13 @@ luminance signals directly to specially equipped monitors."[@sencore-189]
 **Kinds of corrector ([appendix A](../tbc_kinds/article.md)).** What can be done about a signal whose
 timing wanders depends on how much of it a corrector can hold at once.
 
-## Going deeper
+## Color-under recording in detail
 
 The video stops at where each half of the picture goes on the tape. This
 part is for a reader who wants the real numbers, and the two tricks the
 video leaves out.
 
-### The real frequencies
+### Carrier frequencies in VHS
 
 The height of a picture signal is counted in IRE units, with white at 100
 and the bottom of the sync pulse at −40.[@smpte170m p.8] A working VHS
@@ -322,7 +323,7 @@ this way, each with its own numbers.[@sencore-189] The European version of
 VHS is one: its carrier runs from 3.8 to
 4.8 MHz.[@vhs-decode-vhs-py; @servicing p.52]
 
-### How a signal is slid down, and back
+### Frequency conversion: moving the color down and back
 
 Mix a signal with a steady wave and two copies of it come out: one at the
 sum of the two frequencies and one at the
@@ -340,7 +341,7 @@ counts this among the gains of moving the color: it "can be referenced to
 other signals for near-perfect phase and frequency
 reproduction".[@sencore-198]
 
-### Keeping the next stripe's color out
+### Crosstalk: keeping the neighboring stripe's color out
 
 The stripes of [part 2](../helical_scan_timing/article.md) lie side by side,
 and a head picks up a little of its neighbors.[@ampex1986 p.24] VHS leaves
@@ -367,7 +368,7 @@ color, it turns over from each line to the next. That is what a line comb of
 applies such a comb here with the note "VCRs do this to reduce
 crosstalk."[@src-vhsdecode-chroma]
 
-### Why a tape's color defeats a comb filter
+### Comb filters and a tape's color: why they fail
 
 The comb filters of [appendix C](../comb_filters/article.md) depend on a
 count: exactly 227½ ripples of color to every line.[@smpte170m p.8] Off a
@@ -392,7 +393,7 @@ A corrector has both halves to steady. The handbook's plainest method
 separates them, corrects each by its own measure, and puts them together
 again.[@ampex1986 pp.90-91]
 
-### What S-VHS changes
+### S-VHS: what it changes
 
 S-VHS is the same scheme with more room for the brightness. Its carrier
 swings from 5.4 to 7.0 MHz, in the American and European versions
@@ -413,7 +414,7 @@ VHS as a source of unsteady signals.[@sw-decoder p.2] What its recorders add
 is the two-wire connection of
 [appendix D](../s_video/article.md).[@jvc-hrs3800; @sencore-189]
 
-## What the engineers call it
+## Glossary
 
 The video uses plain words. If you read further you will meet these:
 
@@ -442,7 +443,7 @@ The video uses plain words. If you read further you will meet these:
 | color that keeps step with the lines | coherent with horizontal sync | [@ampex1986 p.90] |
 | the two halves handed over apart | Y/C, or S-Video | [@sencore-189; @jvc-hrs3800] |
 
-## What we simplified
+## Simplifications in the video
 
 The animation is a faithful miniature, but a miniature all the same.
 
@@ -477,7 +478,7 @@ The animation is a faithful miniature, but a miniature all the same.
   way on one head's stripes and the other way on the other's: "rotating the
   color phase for each horizontal
   line".[@sencore-198; @src-vhsdecode-chroma]
-  [Keeping the next stripe's color out](#keeping-the-next-stripes-color-out)
+  [Crosstalk: keeping the neighboring stripe's color out](#crosstalk-keeping-the-neighboring-stripes-color-out)
   has more.
 - **"Out of step" is only said.** The video states that the two halves come
   back with different timing. It does not show it.
@@ -486,7 +487,7 @@ The animation is a faithful miniature, but a miniature all the same.
   between 3.6 and 4.8 megahertz, and its color went to 688
   kilohertz.[@sencore-189]
 
-## The real numbers, and where they come from
+## Reference values
 
 | Quantity | Value | Source |
 |---|---|---|
@@ -556,7 +557,9 @@ the color's half megahertz compares with the color detail of a broadcast was
 not confirmed in any source read, which is why this post says only that the
 color keeps far less than the brightness does. The servicing textbook is a
 British one, and the carrier figures it gives for VHS are the European
-ones. Two steps in "Going deeper" are this page's own reasoning from the
+ones. Two steps in
+[Color-under recording in detail](#color-under-recording-in-detail) are this
+page's own reasoning from the
 sources and are not spelled out in them: that the heads' tilt protects the
 color least, which is read off the handbook's formula, and that a neighbor's
 color turns over from line to line, which is arithmetic on the decoder's two
@@ -570,7 +573,7 @@ files, the patents and the two recorders' manuals were read on 22 December
 together or carry stray spaces; "FM modulate a carrier" is printed there as
 "FM modulate acarrier".
 
-## Make it yourself
+## Rendering the video
 
 ```bash
 ./venv/bin/python viz/color_under.py --help

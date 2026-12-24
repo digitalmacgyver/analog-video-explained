@@ -19,7 +19,7 @@ and what a *time base error* is. Fixing it is the job of
 [part 3](../time_base_correction/article.md).
 
 The page then goes a step further than the video.
-[Going deeper](#going-deeper) gives the real speeds of broadcast and home
+[Helical-scan recording in detail](#helical-scan-recording-in-detail) gives the real speeds of broadcast and home
 machines, says what one stripe holds on each, names the kinds of timing error
 as engineers do, says how big they are, and says what a television can and
 cannot follow.
@@ -29,7 +29,7 @@ line coming off the tape each second. The faults it demonstrates are made
 enormous so that you can see them. A real machine's slips in speed are far
 smaller, and still enough to spoil a picture.[@ampex1986 p.66]
 
-## The same picture, twice
+## The symptom: a picture bent by tape playback
 
 ![A steady picture of a white post on gray](media/stills/helical_scan_hook/01_steady_picture.png)
 
@@ -44,7 +44,7 @@ Each has simply been painted a little too far left or a little too far right.
 
 To see why, we need to know how the picture got onto the tape.
 
-## Why the head spins
+## Head-to-tape speed: why the head spins
 
 ![A signal being written onto tape as it slides past a head](media/stills/helical_scan_act1/02_one_mark_each.png)
 
@@ -76,7 +76,7 @@ So a video recorder does something clever. It gets the speed by moving the
 *head* instead. The head spins, fast, and the tape only has to
 creep.[@ampex1986 p.14]
 
-## A slanted stripe
+## Helical scanning: slanted stripes on the tape
 
 ![A drum with two heads, and the first stripe being laid on the tape](media/stills/helical_scan_act2/03_first_stripe.png)
 
@@ -99,7 +99,7 @@ arrives, so nothing is missed.[@ampex1986 p.99] The tape fills up with
 slanted stripes, side by side, each one many times longer than the tape is
 wide.
 
-## One stripe, one field
+## One stripe for each field
 
 ![Playback: the head traces a stripe while the signal plot draws one field](media/stills/helical_scan_act3/02_one_field.png)
 
@@ -130,7 +130,7 @@ faster:[@ampex1986 p.99; @backman p.10]
 | Time for one turn of the drum | 18 seconds | 1/30 of a second |
 | Slant of a stripe | about 32° | about 6° |
 
-## Staying on the stripe
+## Tracking: keeping the head on its stripe
 
 ![The tape running at double speed: the head cuts across stripes and the signal breaks up](media/stills/helical_scan_act4/01_between_stripes.png)
 
@@ -149,7 +149,7 @@ But this guard is slow. It can catch a drift like the one shown here. Small,
 quick slips in speed get through,[@ampex1986 p.145] and they are what the
 rest of this post is about.
 
-## Distance becomes time
+## How distance along a stripe becomes timing
 
 ![One stripe laid out straight, with the signal plotted underneath](media/stills/helical_scan_act5/01_laid_out_straight.png)
 
@@ -186,7 +186,7 @@ little early or a little late, by an amount that is always changing. That is
 a **time base error**.[@ampex1986 p.78]
 (The "time base" is the steady beat the lines are supposed to keep.)
 
-## What the television does
+## The television's response to timing errors
 
 ![The television with perfect timing: the post is straight](media/stills/helical_scan_act6/01_perfect_timing.png)
 
@@ -216,14 +216,14 @@ The cure is a machine called a **time base corrector**. It takes each line as
 it arrives, early or late, and sends it out again exactly on a steady
 beat.[@ampex1986 p.81] How it does that is part 3.
 
-## Going deeper
+## Helical-scan recording in detail
 
 The video stops at the idea: along a stripe, distance is time. This part
 adds real figures and the engineers' names. Most of the figures come from a
 book by the builders of broadcast recorders, so each is labeled with its
 machine. A broadcast machine's figure is not a home recorder's.
 
-### How fast does the head have to go?
+### Head speed and recorded wavelength
 
 The length of one mark on the tape (engineers call it the **wavelength**) is
 the speed of the head over the tape divided by the signal's
@@ -245,7 +245,7 @@ So a home recorder's marks are a third the size of a cassette's, from a head
 moving over a hundred times as fast. The tape itself can crawl: 15 inches
 per second on the quadruplex machine.[@ampex1986 p.64]
 
-### What does one stripe hold on a real tape?
+### What one track holds on real formats
 
 Engineers call a stripe a **track**. On the toy, and on VHS, one track holds
 one field,[@backman p.9] called **field per scan**.[@ampex1986 p.99] The
@@ -268,9 +268,10 @@ change of heads "all video and synchronization is lost", and the top of the
 picture bends ("top curl").[@an850 p.5] The software decoder vhs-decode
 looks for the change at the bottom of each field.[@src-vhsdecode-chroma]
 
-### What do engineers call the errors?
+### Names for the errors: time base error and jitter
 
-All of it together is **time base error**.[@ampex1986 p.78]
+All of a tape's timing error together is called **time base
+error**.[@ampex1986 p.78]
 
 **Jitter** is the part from line to line: each line starts a little early or
 late. A servicing textbook on home machines: "Dragging the video tape
@@ -293,7 +294,7 @@ A repairer's note on home recorders puts the errors down to "changing tape
 tension, friction, and inherent imperfections in the servos" (the control
 loops).[@sencore-198]
 
-### How big are the errors?
+### Size of the errors
 
 On early quadruplex machines, what the machine's own control loops left
 "was on the order of a few microseconds".[@ampex1986 p.78] A line lasts
@@ -312,7 +313,7 @@ broadcast decoders says only that VHS, S-VHS, Hi8 and U-matic "can exhibit a
 far greater degree of instability" than broadcast
 machines.[@sw-decoder p.2]
 
-### What can a television follow?
+### What a television can follow
 
 Real sets of the first videotape years kept time with a **phase-locked
 oscillator**: a steady beat that the sync pulses only steer. It shrugs off
@@ -335,7 +336,7 @@ other pictures in a studio,[@ampex1986 p.79] and a
 it.[@watkinson p.36] Putting every line back on the beat is the job of the
 time base corrector, in [part 3](../time_base_correction/article.md).
 
-## What the engineers call it
+## Glossary
 
 The video uses plain words. If you read further you will meet these:
 
@@ -359,7 +360,7 @@ The capstan is the turning shaft that pulls the tape along, and a servo is a
 control loop: it measures an error and acts to make it
 smaller.[@ampex1986 p.108; @ampex1986 p.113]
 
-## What we simplified
+## Simplifications in the video
 
 The animation is a faithful miniature, but a miniature all the same.
 
@@ -372,7 +373,7 @@ The animation is a faithful miniature, but a miniature all the same.
 - **The everyday wobble is nearer to life.** The toy's lines are up to an
   eighth of a line early or late. An eighth of a real line is about
   8 µs,[@smpte170m p.9] and the broadcast machines under
-  [How big are the errors?](#how-big-are-the-errors) were out by a few
+  [Size of the errors](#size-of-the-errors) were out by a few
   microseconds to tens of microseconds. What the toy overstates is how much
   of that reaches the screen, because its television follows none of it.
 - **Far fewer lines, far slower.** 4½ lines on a stripe and a drum that turns
@@ -388,7 +389,7 @@ The animation is a faithful miniature, but a miniature all the same.
   timing story, so it is left out.
 - **Sound is skipped, and so is color.** A real tape carries
   both.[@ampex1986 p.64; @ampex1986 p.90]
-- **The writing demonstration is a sketch.** In "Why the head spins" the fast
+- **The writing demonstration is a sketch.** In the act "Why the head spins" the fast
   signal is 12 times faster than the slow one. Real video changes hundreds of
   times faster than sound (7 million swings a second against 20
   thousand),[@ampex1986 p.15] and the reason small marks are lost is put very
@@ -396,10 +397,10 @@ The animation is a faithful miniature, but a miniature all the same.
 - **The control ticks do only one job.** Real machines use them in more ways,
   and use more than one control loop to hold the drum and the tape in
   step.[@ampex1986 pp.112-113]
-- **The fast tape is shown as lost signal only.** In "Staying on the stripe"
+- **The fast tape is shown as lost signal only.** In the act "Staying on the stripe"
   the drum is left alone, so the lines stay on time while the head wanders.
   On a real machine the two faults mix.[@ampex1986 p.88]
-- **In "Distance becomes time" every line is the same,** so that the faint
+- **In the act "Distance becomes time" every line is the same,** so that the faint
   "on time" trace can stand still while the live one slips against it. The
   ruler shows three lines at a time, not a whole stripe of four and a half,
   which is why its head is drawn in white rather than in the color of the
@@ -413,7 +414,7 @@ The animation is a faithful miniature, but a miniature all the same.
   so that the bend holds still when slowed down and rolls slowly at full
   speed. Real errors are less regular.[@ampex1986 p.78]
 
-## The real numbers, and where they come from
+## Reference values
 
 | Quantity | Value | Source |
 |---|---|---|
@@ -469,7 +470,7 @@ The vhs-decode pages and the Sencore note were read on 22 December 2026.
 The project's reference index (see `docs/reference_index.md`) has the page
 text and the figures behind each of these.
 
-## Make it yourself
+## Rendering the video
 
 ```bash
 ./venv/bin/python viz/helical_scan.py --help

@@ -15,7 +15,7 @@ know what the wiggly line called a *video signal* actually says, and why its
 is about.
 
 The page then goes a step further than the video.
-[Going deeper](#going-deeper) gives the real times and levels of one line,
+[The NTSC signal in detail](#the-ntsc-signal-in-detail) gives the real times and levels of one line,
 says why a real television sweeps down its screen 59.94 times a second and
 not 60, opens up the gap between one sweep down the screen and the next, and
 works out how fine a detail the signal can carry.
@@ -26,14 +26,15 @@ has 9 lines instead of 525, and draws one line every two seconds instead of
 15,734 lines a second.[@smpte170m p.8]
 The proportions inside each line are the real ones.
 
-## One moving dot
+## Scanning: one moving dot draws the picture
 
 ![A steady picture of eight gray stripes](media/stills/crt_illustration_hook/01_steady_picture.png)
 
 At full speed the toy's picture looks steady: eight stripes, each fading from
 black on the left to white on the right. The top and bottom stripes are only
 half as long as the rest. That is not a mistake; real television does the
-same,[@att1963 p.10] and "Two passes" below explains why. Slow it down about 31,000 times and
+same,[@att1963 p.10] and the section on
+[interlacing](#video-field-structure-interlacing) below explains why. Slow it down about 31,000 times and
 the stripes start to flicker, then roll, and finally you can see what is really
 there: a single dot, sweeping from left to right, leaving a glowing trail that
 fades behind it.
@@ -43,7 +44,7 @@ fades behind it.
 Everything else on this page is about how that dot knows where to go and how
 bright to be.
 
-## Voltage in, brightness out
+## The video signal: voltage sets brightness
 
 ![A dot on the screen and a plot of voltage over time](media/stills/crt_illustration_act1/02_bright_dot.png)
 
@@ -58,7 +59,7 @@ television.[@smpte170m p.19] Near 0 is black and 100 is white. (The signal
 also goes below zero, down to −40. We will see what lives down there
 shortly.)[@smpte170m p.8]
 
-## When becomes where
+## Horizontal scanning: time along a line becomes position
 
 ![The dot sweeping across the screen with the signal plotted above it](media/stills/crt_illustration_act2/03_when_is_where.png)
 
@@ -76,7 +77,7 @@ the screen against position. The marker sits exactly over the dot.
 
 **Timing decides position.** Hold on to that.
 
-## Getting back
+## Horizontal sync and retrace
 
 At the right-hand edge the dot has to return to the left and start again. How
 does the television know when?
@@ -112,7 +113,7 @@ steady ramp to the right, then a quick snap back. Engineers call this steering
 the bottom: the newest position is nearest the screen and older ones drift
 upward, which is why its small arrow labeled *time* points down.
 
-## Stacking lines
+## Vertical scanning: lines stacked into a picture
 
 ![A second sweep moves the dot down the screen, row by row](media/stills/crt_illustration_act4/02_rows.png)
 
@@ -133,11 +134,11 @@ to the top".[@gvg p.9]
 
 ![The long vertical sync pulse, with the dot on its way back to the top](media/stills/crt_illustration_act4/03_vertical_sync.png)
 
-## Two passes
+## Video field structure: interlacing
 
-You may have noticed that the first pass down the screen skipped every other
-row. That is deliberate. The second pass fills in the rows the first one
-missed.
+A full picture in the NTSC system is drawn in two passes down the screen.
+You may have noticed that the first pass skipped every other row. That is
+deliberate. The second pass fills in the rows the first one missed.
 
 ![The second pass filling in the skipped rows](media/stills/crt_illustration_act5/02_fields.png)
 
@@ -159,7 +160,7 @@ every row of the second field half-way between two rows of the first: exactly
 in the gaps. A real television does the same with 262½ lines in each
 field.[@gvg p.8; @att1963 p.10]
 
-## The whole machine
+## Summary: signal, sweeps and dot together
 
 ![All the panels running together](media/stills/crt_illustration_act6/01_first_picture.png)
 
@@ -201,12 +202,12 @@ the wrong place.
 That is exactly what goes wrong with videotape, and it is where [the next part](../helical_scan_timing/article.md)
 picks up.
 
-## Going deeper
+## The NTSC signal in detail
 
 The video shows the shape of the signal. This part gives its real sizes, for
 a reader who wants the numbers and the engineers' names for the parts.
 
-### How long is each part of a line?
+### Line timing: the parts of one line
 
 One line lasts 63.556 µs (millionths of a second).[@smpte170m p.9] The gap
 between two lines
@@ -222,7 +223,7 @@ back before the next line of picture begins.[@att1963 p.10] No edge is
 instant: each takes about 140 ns (billionths of a second) to rise or
 fall.[@smpte170m p.9]
 
-### What is an IRE in volts?
+### Signal levels: IRE units in volts
 
 The unit is named for the Institute of Radio Engineers.[@tek-ntsc p.10] It
 is a relative scale, with no fixed voltage of its own. Zero is the resting
@@ -238,7 +239,7 @@ Black is not at zero. It sits at 7.5 IRE, a small step above the blanking
 level that engineers call **setup**.[@smpte170m p.8; @att1963 p.8] That
 leaves 92.5 IRE for the picture, from black to white.[@att1963 p.9]
 
-### Why 59.94 fields a second, and not 60?
+### Field rate: why 59.94 a second and not 60
 
 A frame has 525 lines, so a field has 262½.[@gvg p.8] Divide the line rate
 by 262½ and you have the field rate: 59.94 fields a
@@ -258,7 +259,7 @@ television.[@pritchard p.77] [Appendix B](../ntsc_color/article.md) is about
 the ripple, and [appendix E](../rf_broadcast/article.md) tells this story
 with the whole broadcast channel in view.
 
-### What is in the gap between two fields?
+### The gap between fields (vertical blanking interval)
 
 The toy spends one line on vertical sync. The real signal sets aside 20
 lines in every field, the **vertical blanking interval**.[@smpte170m p.13]
@@ -281,7 +282,7 @@ The lines that remain give the dot time to get back to the
 top.[@att1963 p.11] Take 20 lines from each field and 485 of the 525 are
 left for picture.
 
-### How fine a detail can the signal carry?
+### Bandwidth: the finest detail the signal can carry
 
 Up and down, detail is fixed by the number of lines.[@att1963 p.59] Along a
 line it depends on how fast the voltage is allowed to change. Engineers call
@@ -299,7 +300,7 @@ MHz, which makes 320 at 4 MHz.[@att1963 p.36; @ennes p.64]
 {{page eval-measures "Reading the measures"}} shows what such figures look
 like in a picture.
 
-## What the engineers call it
+## Glossary
 
 | In the video | The engineers' word | Source |
 |---|---|---|
@@ -326,7 +327,7 @@ like in a picture.
 | how fast the voltage may change | bandwidth | [@ennes p.64] |
 | how many stripes fit across the picture | horizontal resolution, counted in TV lines | [@att1963 p.59; @ennes p.64] |
 
-## What we simplified
+## Simplifications in the video
 
 The animation is a faithful miniature, but a miniature all the same. Here is
 what it leaves out or changes.
@@ -334,14 +335,14 @@ what it leaves out or changes.
 - **Far fewer lines, far slower.** 9 lines and one line every two seconds,
   against 525 lines and 15,734 lines a second.[@smpte170m p.8] The "31,000 times slower" in
   the opening compares line rates only.
-- **The first pass on repeat.** While "Stacking lines" is explained, the
+- **The first pass on repeat.** In the act "Stacking lines" the
   animation draws the first pass over and over, with half a line of nothing
   added so that each repeat lands on the same rows. A real signal goes
-  straight on to the second pass, as the animation does from "Two passes"
-  onward.
+  straight on to the second pass, as the animation does from the act
+  "Two passes" onward.
 - **Rows are flat.** The toy moves the dot down in steps, so each row is
   level. On a real screen the dot sinks steadily, so real rows slope very
-  slightly.[@gvg p.8] The aside in "Two passes" shows the true path.
+  slightly.[@gvg p.8] The aside in the act "Two passes" shows the true path.
 - **Vertical sync is shrunk.** The toy spends one line per field on vertical
   sync, as one long pulse with brief notches in it. The real system sets aside
   20 lines per field: three lines of narrow "equalizing" pulses, three lines
@@ -366,7 +367,7 @@ what it leaves out or changes.
   10.7).[@tek-tv p.13; @att1963 p.12] The
   difference is far too small to see here.
 
-## The real numbers, and where they come from
+## Reference values
 
 | Quantity | Value | Source |
 |---|---|---|
@@ -403,7 +404,7 @@ what it leaves out or changes.
 The project's reference index (see `docs/reference_index.md`) has the page
 text and the figures behind each of these.
 
-## Make it yourself
+## Rendering the video
 
 ```bash
 ./venv/bin/python viz/crt_illustration.py --help

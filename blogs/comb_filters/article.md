@@ -17,7 +17,7 @@ does, what each still gets wrong, and why they were built in that order. No
 electronics background is needed, but appendix B is: this one starts where
 it stopped.
 
-The page then goes a step further than the video. [Going deeper](#going-deeper)
+The page then goes a step further than the video. [Comb filters in detail](#comb-filters-in-detail)
 gives the real frequencies, says where the odd name comes from, and counts
 what each kind costs. {{page eval-composite "The measurements"}} show the
 same three kinds at work inside real machines.
@@ -25,9 +25,9 @@ same three kinds at work inside real machines.
 The toy is the same as before, with more lines so that a picture can change
 from top to bottom: 15 lines to a picture and 36½ ripples to a line, drawn
 slowly. What was changed from the real thing is listed under
-[What we simplified](#what-we-simplified).
+[Simplifications in the video](#simplifications-in-the-video).
 
-## Where appendix B stopped
+## The starting point: simple separation and its faults
 
 ![The toy screen painted the simple way: stripes in false color](media/stills/comb_filters_hook/01_where_appendix_b_ended.png)
 
@@ -44,7 +44,7 @@ Here is the same signal painted by a television with a comb filter. Nothing
 about the signal has changed. The television has only become cleverer about
 which part of it is which.
 
-## The clue in the signal
+## The line comb: comparing a line with the one before
 
 The simple way looks at one moment of the signal and asks: is this fast? A
 comb filter asks a different question. It compares the signal with itself,
@@ -97,9 +97,9 @@ green and magenta is clean too.
 Engineers call this a **line comb**.[@watkinson p.37] The odd name comes
 from a graph the video does not need: drawn the engineers' way, what such a
 filter lets through looks like the teeth of a comb. The graph is under
-[Why it is called a comb](#why-it-is-called-a-comb).
+[The frequency view: why it is called a comb](#the-frequency-view-why-it-is-called-a-comb).
 
-## Where two lines differ
+## Where a line comb fails: edges between lines, and the 2D comb
 
 All of that rested on one line being like the next. In appendix B's picture
 every line was the same. Real pictures change from top to bottom.
@@ -140,7 +140,7 @@ It looks up and down as well as along the line, and engineers call it a
 "selects the line above or the line below" to suit the colors around the
 line it is working on.[@pat-4845547]
 
-## Back in time
+## The 3D comb: comparing with the picture before
 
 A 2D comb still needs some neighbor that is alike. Here is a picture where
 there is none.
@@ -179,7 +179,7 @@ Notice what it has not done. It has not sharpened anything or added any
 detail. Every stripe on the right-hand screen was in the signal all along.
 The comb only stopped mistaking it for color.
 
-## When something moves
+## Motion: where a 3D comb fails
 
 "If nothing has moved" was doing a lot of work in that sentence.
 
@@ -193,7 +193,7 @@ false color, and the mess follows the movement around. Everything that kept
 still is as clean as before. One textbook puts it bluntly: "even the
 slightest image motion will result in cross effects and blur."[@watkinson p.36]
 
-## Spot by spot
+## The adaptive comb: a choice at every spot
 
 No one way of comparing is right everywhere. So a good comb does not pick
 one. It decides again at every spot of the picture.
@@ -222,7 +222,7 @@ The numbers in the names count directions. Working along one line is one
 direction. Looking up and down as well makes two. Looking back in time makes
 three.
 
-## Two doors out
+## Related topics: time base correction and S-Video
 
 Two things about all this lead to other parts of the series.
 
@@ -247,7 +247,7 @@ comes from adding brightness and color together. Keep them on two wires all
 the way and there is nothing to pull apart. That is S-Video, and
 [appendix D](../s_video/article.md).[@sw-decoder p.2]
 
-## The ladder in numbers
+## Measured comparison of the separators
 
 How far out is each television's idea of the brightness, on average over
 the whole picture? This is measured on the toy, in the signal's own units,
@@ -268,12 +268,12 @@ refuses to lean on a neighbor that is not alike, and on those stripes that
 leaves it with the simple way. The line comb leans regardless, which
 happens to help a little there and is what makes the dots at an edge.
 
-## Going deeper
+## Comb filters in detail
 
 The video stops at what each comb does. This part is for a reader who wants
 the real numbers and the engineers' way of looking at it.
 
-### The real frequencies
+### Subcarrier and line frequencies
 
 The ripple is the **color subcarrier**, and it runs at 3.579545 MHz: about
 3.58 million ripples a second. A line lasts 63.556 µs, so there are
@@ -289,7 +289,7 @@ effect cancels "over pairs of lines and over pairs of frames", and the set's
 owner hardly sees it.[@watkinson p.26] A comb filter uses the same property
 for a different purpose.
 
-### Why it is called a comb
+### The frequency view: why it is called a comb
 
 Most of a picture is the same from one line to the next. A signal that
 repeats every line has its energy at the line rate and at whole multiples of
@@ -318,7 +318,7 @@ is the same comb moved half a tooth along. The only part needed to build it
 is a store that holds one line, 63.556 µs, so that a line can be laid over
 the next.[@watkinson p.38]
 
-### What the simple way costs
+### Costs of a notch filter
 
 The simple way has a name too. The brightness is taken through a **notch
 filter**, which cuts out a band around the subcarrier, and the color through
@@ -334,7 +334,7 @@ cross-color".[@sw-decoder p.4] A broadcast signal carries detail up to
 4.2 MHz,[@watkinson p.11] so the band at risk runs from about 2.6 MHz to
 the top: the finest detail the signal holds.
 
-### What a line comb costs
+### Costs of a line comb
 
 A line comb keeps the fine detail and loses the false color, but only where
 two lines are alike. Detail that changes from line to line is the price:
@@ -352,7 +352,7 @@ breaks through onto the luminance signal and causes dots at vertical
 transitions", and a practical comb has to "revert to simple Y/C separation"
 there.[@watkinson p.40]
 
-### What an adaptive comb costs
+### Costs of an adaptive comb
 
 The comb that looks back in time is exact on a still picture and wrong on a
 moving one, so every practical one is adaptive: it must decide, spot by
@@ -366,7 +366,7 @@ from zero for no motion to one for a large degree of motion".[@pat-4617589]
 It also needs far more storage. A line comb holds a line or two. A comb
 that looks back a picture must hold a whole picture: 525 lines.[@smpte170m p.8]
 
-### Telling them apart from outside
+### Identifying a decoder from a test chart
 
 Each kind leaves its own mark on a test chart, so a machine's kind can be
 worked out without opening it. A notch shows as fine detail that is missing
@@ -377,7 +377,7 @@ and a great deal on a pattern that moves.
 {{page eval-composite "Composite in: three ways to split color from brightness, measured"}}
 looks for exactly these marks in fourteen real devices.
 
-## What the engineers call it
+## Glossary
 
 The video uses plain words. If you read further you will meet these:
 
@@ -405,7 +405,7 @@ below, and "3D" already chooses spot by spot; the plain kind that always
 uses the picture before is a separate setting. Their "1D" works along one
 line only, which is this series' simple way.[@ld-analyse-docs]
 
-## What we simplified
+## Simplifications in the video
 
 - **The toy is coarse.** It has 15 lines to a picture where the real signal
   has 525, and 36½ ripples to a line where the real one has 227½. A colored
@@ -444,7 +444,7 @@ line only, which is this series' simple way.[@ld-analyse-docs]
   burst, and a television that reads the color out of the ripple perfectly
   once it has been separated.
 
-## The real numbers, and where they come from
+## Reference values
 
 | Quantity | Value | Source |
 |---|---|---|
@@ -484,10 +484,12 @@ the television's manual were read on 22 December 2026.
 119,437½ is 525 times 227½. The toy keeps both halves: 15 lines of 36½
 ripples make 547½, so its ripple also turns over from one line to the next
 and from one picture to the next. The model is tested for exactly that, and
-the table of "The ladder in numbers" is tested figure by figure
+the table under
+[Measured comparison of the separators](#measured-comparison-of-the-separators)
+is tested figure by figure
 (`tests/test_comb.py`).
 
-## Make it yourself
+## Rendering the video
 
 ```bash
 ./venv/bin/python viz/comb_filters.py --help

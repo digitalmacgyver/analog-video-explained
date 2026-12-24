@@ -16,7 +16,7 @@ what is on each of the two wires, why the television's job becomes easy,
 what the four pins of the plug are for, and what two wires cannot do.
 
 The page then goes a step further than the video.
-[Going deeper](#going-deeper) gives the two signals in volts, says why the
+[S-Video in detail](#s-video-in-detail) gives the two signals in volts, says why the
 color is still less sharp than the brightness, sets S-Video beside its
 three-wire relative, and lists what a second wire cannot put right.
 {{page eval-svideo "S-Video in, and the capture card alone"}} has the
@@ -24,9 +24,9 @@ measurements of real machines fed on two wires.
 
 The toy is the one from [part 1](../simple_cvbs_signals/article.md) and appendix B: a small picture drawn slowly,
 with a color ripple much coarser than the real one so that it can be seen.
-What was changed is listed under [What we simplified](#what-we-simplified).
+What was changed is listed under [Simplifications in the video](#simplifications-in-the-video).
 
-## The same picture, down a different cable
+## Overview: one picture on one wire and on two
 
 ![A television painting bands of false color where fine stripes were sent](media/stills/s_video_hook/01_false_color.png)
 
@@ -41,7 +41,7 @@ stripes are stripes again. Nothing about the television's screen has
 changed, and nothing about the picture. What changed is how the picture got
 there: on two wires in place of one.
 
-## Added together
+## Composite video: brightness and color added together
 
 ![The two signals a color picture starts out as: brightness above, color below](media/stills/s_video_act1/02_the_color.png)
 
@@ -73,7 +73,7 @@ out of parts.
 Nothing has gone wrong yet. Every number in the middle plot is simply the
 number above it plus the number below it.
 
-## Guessed apart
+## Separation in the television: a guess
 
 ![Only the sum is left](media/stills/s_video_act2/01_only_the_sum.png)
 
@@ -101,7 +101,7 @@ meets magenta. The ripple changes suddenly there, and for a moment some of it
 is left behind in the top plot, in the brightness. The screen shows that as
 **dots** along the edge.
 
-## Two wires
+## S-Video: brightness and color on separate wires
 
 Why were the two added in the first place? Only so that they would fit on
 one wire, or, when the picture is broadcast, in one channel on the
@@ -115,7 +115,9 @@ shelf. A cable can have two wires in it as easily as one.
 So the two are never added. One wire carries the brightness, with the sync
 pulses. The other carries the color, with its
 burst.[@iec-60933-5; @sony-pvm14l4 p.25] These are the same two
-plots that "Added together" began with, and the middle of the screen, where
+plots that the section on
+[composite video](#composite-video-brightness-and-color-added-together)
+began with, and the middle of the screen, where
 the sum was, is empty.
 
 ![The picture painted from two wires matches the picture sent](media/stills/s_video_act3/04_nothing_to_pull_apart.png)
@@ -131,7 +133,7 @@ signals "can be input through this connector, eliminating the interference
 between the two signals, which tends to occur in a composite video
 signal".[@sony-pvm14l4 p.5]
 
-## The plug
+## The S-Video connector
 
 ![A drawing of the socket between the two signals it carries](media/stills/s_video_act4/03_the_sizes.png)
 
@@ -160,7 +162,7 @@ Everything appendix B said about timing still holds. An error of a few
 billionths of a second in the ripple's timing is still an error in color,
 whichever wire the ripple is on.[@ennes p.150]
 
-## Side by side
+## Comparison: one wire and two, on the same picture
 
 ![One wire and the simple guess on the left, two wires on the right](media/stills/s_video_act5/02_two_wires.png)
 
@@ -202,12 +204,12 @@ standard that
 defines the connection, published in 1992, is titled for what it carries:
 "Y/C connector for video systems".[@iec-60933-5]
 
-## Going deeper
+## S-Video in detail
 
 The video stops at two wires and a plug. This part gives the real sizes, and
 says what the second wire does and does not buy.
 
-### What is on each wire, in volts?
+### Signals and levels on each wire
 
 The standard's public summary names the two signals. One is "a Y-signal,
 consisting of luminance + blanking + sync". The other is "a C-signal, the
@@ -229,9 +231,10 @@ Seen from the front with the key at the bottom, that monitor's socket has
 its two signal pins on top, color on the left and brightness on the right.
 Under each is its own ground: the signal's return.[@sony-pvm14l4 p.25]
 
-### Why is the color still less sharp than the brightness?
+### Color bandwidth: why color stays less sharp than brightness
 
-Because it was made that way before the two were ever added. The eye sees
+The color is less sharp than the brightness even on a wire of its own,
+because it was made that way before the two were ever added. The eye sees
 fine detail less well in color than in brightness, so the color is sent with
 less.[@tek-ntsc pp.44-45] The standard smooths the color signals to about
 1.3 MHz before they go onto the ripple, where a broadcast carries brightness
@@ -249,7 +252,7 @@ about 3 MHz of brightness detail.[@pat-4845547] On a wire of its own the
 brightness has no ripple in it, so nothing has to be cut
 out.[@iec-60933-5]
 
-### Where does S-Video sit against component video?
+### S-Video compared with component video
 
 Taking a one-wire signal apart is two jobs: "One is to separate the
 chrominance signal from the luminance; the other is to demodulate the
@@ -269,7 +272,7 @@ systems".[@tek-ntsc p.40] S-Video is the middle rung of three. The top rung
 is the one later systems kept: "Digital transmission, DVDs and Internet
 delivery all work in the component domain."[@sw-decoder p.1]
 
-### Why does a tape gain the most?
+### Why tape sources gain the most
 
 The walk-through gave one reason: a recorder has the two signals apart
 inside it.[@pat-4922331] There is a second. The better guesses of
@@ -284,7 +287,7 @@ maintain the quality" when the recorder has the socket.[@sw-decoder p.2]
 How well real machines guess when one wire is all they get is in
 {{page eval-composite "the measurements of composite decoding"}}.
 
-### What can two wires not fix?
+### Limits: what two wires cannot fix
 
 **A guess made earlier.** A home recorder that is given a one-wire signal
 to record, a broadcast for one, takes the color out "by a 3.58 MHz bandpass
@@ -309,7 +312,7 @@ measurements has stripes of color for "Y/C timing tests".[@chart2 p.3]
 {{page eval-svideo "S-Video in, and the capture card alone"}} shows what
 real machines make of a picture that arrives on two wires.
 
-## What the engineers call it
+## Glossary
 
 The video uses plain words. If you read further you will meet these:
 
@@ -329,7 +332,7 @@ The video uses plain words. If you read further you will meet these:
 | a signal's return | ground |
 | the plug | a 4-pin mini-DIN connector |
 
-## What we simplified
+## Simplifications in the video
 
 - **The ripple is fat.** The toy has 36½ ripples to a line, where the real
   signal has 227½.[@smpte170m p.8] The false color on the left-hand screen is
@@ -376,7 +379,7 @@ The video uses plain words. If you read further you will meet these:
   a color signal.[@pritchard p.72; @tek-ntsc p.44] Appendix B has a little
   more on that.
 
-## The real numbers, and where they come from
+## Reference values
 
 | Quantity | Value | Source |
 |---|---|---|
@@ -444,7 +447,7 @@ The 0.286 volt on screen is not typed in. The model works it out from the
 burst's size and the size of a volt in the signal's own units, and the tests
 check it against the monitor's figure (`tests/test_svideo.py`).
 
-## Make it yourself
+## Rendering the video
 
 ```bash
 ./venv/bin/python viz/s_video.py --help

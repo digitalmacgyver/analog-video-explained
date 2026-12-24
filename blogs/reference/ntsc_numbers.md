@@ -31,10 +31,10 @@ exactly 63/88 of 5 MHz gives, and the second is what that figure rounded to
 3.579545 MHz gives. These pages write 15,734.26.
 
 [Part 1](../simple_cvbs_signals/article.md) explains lines, fields and
-frames. [Appendix E](../rf_broadcast/article.md#why-15734-lines-a-second)
+frames. [Appendix E](../rf_broadcast/article.md#the-origin-of-the-line-rate-15734-lines-a-second)
 explains why the rates moved when color arrived.
 
-## Levels
+## Signal levels
 
 Levels are counted in IRE units, on a scale that puts the resting level of
 the signal at 0 and white at 100.
@@ -51,7 +51,7 @@ the signal at 0 and white at 100.
 | White and sync tip in volts | 0.714 V above the resting level and 0.286 V below it | [@smpte170m p.19] |
 | The same unit in an older book | "IEEE units in each direction from blanking level" | [@ennes p.53] |
 
-## One line
+## Line timing
 
 Times are counted from the middle of the falling edge that begins the sync
 pulse.
@@ -71,7 +71,7 @@ in drawings of the earlier studio standard and about 11.1 µs in texts that
 follow the broadcasting rules.[@tek-tv p.13; @att1963 p.12] The differences
 are a fraction of a percent of a line.
 
-## The gap between fields
+## Vertical blanking interval
 
 | Quantity | Value | Source |
 |---|---|---|
@@ -82,7 +82,7 @@ are a fraction of a percent of a line.
 | Colorburst during those nine lines | none | [@smpte170m pp.8-9] |
 | Where each field starts on the screen | the first at the top left, the second at the top center | [@att1963 p.10; @gvg p.8] |
 
-## Color
+## Color encoding
 
 | Quantity | Value | Source |
 |---|---|---|
@@ -96,7 +96,7 @@ are a fraction of a percent of a line.
 [Appendix B](../ntsc_color/article.md) explains how one ripple carries two
 color signals, and what the burst is for.
 
-## Fine detail
+## Bandwidth
 
 | Quantity | Value | Source |
 |---|---|---|
@@ -105,7 +105,7 @@ color signals, and what the burst is for.
 | Color detail in the broadcast standard of 1953 | one of the pair (Q) held to "0.5 MHz less than 6 dB down" | [@eg27 p.4] |
 | TV lines for each megahertz | about 80, so 320 at 4 MHz | [@att1963 p.36; @ennes p.64] |
 
-## On the air
+## Broadcast channel
 
 | Quantity | Value | Source |
 |---|---|---|
@@ -117,7 +117,7 @@ color signals, and what the burst is for.
 
 [Appendix E](../rf_broadcast/article.md) explains the channel.
 
-## As numbers in a digital recording
+## Digital sampling
 
 The digital standard for studio video samples this signal at a fixed rate
 and gives black and white fixed codes.

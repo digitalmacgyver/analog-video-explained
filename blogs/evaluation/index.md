@@ -16,7 +16,7 @@ a set of them does, in two parts.
 > not test time base correction at all, because no tape was played. A device
 > can do well here and cope badly with a poor tape, and the reverse.
 
-## The plan
+## The two parts of the evaluation
 
 **Part 1: on a perfect signal.** Does a device pass brightness and color
 faithfully? Does it keep fine detail? Does it add faults of its own, such as
@@ -30,7 +30,7 @@ home recording copied several times over? That is the question a time base
 corrector exists to answer, and it needs different methods. It is planned
 and not yet written.
 
-## Part 1, page by page
+## Contents of Part 1
 
 Start with the first two if the units are new to you. The other pages can be
 read in any order.
@@ -56,7 +56,7 @@ read in any order.
   every name, the tolerance bands and where they come from, and the limits
   of the test in full.
 
-## What Part 1 found, in five sentences
+## Summary of findings
 
 1. **On S-Video most devices are faithful.** Four of the seventeen S-Video
    captures have every one of the report's fifteen figures in its "good"
@@ -80,9 +80,9 @@ read in any order.
    too high. A wrong level can be corrected afterward. Clipped white or
    clipped color cannot.
 
-## What Part 1 cannot tell you
+## Limitations
 
-It is one frame of one chart, through one unit of each device at the
+Part 1 is one frame of one chart, through one unit of each device at the
 settings named, and the chart is a still picture apart from one moving
 pattern. It says nothing about jitter, dropouts, weak sync, noise or
 movement in real scenes. The ranking in the table averages each recording's
@@ -90,7 +90,7 @@ place on fifteen figures, with equal weight, and is not advice on what to
 buy.
 {{page eval-results "All results"}} sets these limits out in full.
 
-## Where the method and the numbers come from
+## Method and data
 
 The measuring was done by software that finds the chart in each recording
 and compares it with a perfect chart. The code is public, with its table of

@@ -81,8 +81,8 @@
       </section>
       {% endif %}
       {% if onward %}
-      <nav class="onward" aria-labelledby="where-next">
-        <h2 id="where-next">Where next</h2>
+      <nav class="onward" aria-labelledby="see-also">
+        <h2 id="see-also">See also</h2>
         <ul>
           {% for item in onward %}<li><span class="onward-why">{{ item.why }}</span> {% if item.url %}<a href="{{ rel(item.url) }}">{{ item.title }}</a>{% else %}<span class="planned">{{ item.title }} (planned)</span>{% endif %}{% if item.summary %}<span class="onward-what">{{ item.summary }}</span>{% endif %}</li>
           {% endfor %}
