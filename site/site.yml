@@ -145,7 +145,6 @@ shelves:
         source: blogs/evaluation/levels_and_clipping.md
         summary: Black set too high, color run too hot, white clipped off. Which of these can be put right afterward, and which cannot.
         series: eval-part-1
-        status: draft
       - id: eval-svideo
         label: Part 1
         title: S-Video in, and the capture card alone
@@ -154,7 +153,6 @@ shelves:
         summary: With brightness and color on separate wires most devices do well, and a capture card on its own is a baseline worth knowing.
         series: eval-part-1
         related: [s-video]
-        status: draft
       - id: eval-results
         label: Part 1
         title: All results

@@ -9,12 +9,14 @@ An evaluation article never types a measured figure. It writes
     {{m leitch-x75-2/composite curve.low}}        the lowest point of the response curve (curve.low_mhz: where)
     {{m leitch-x75-2/composite luma_m6db tv-lines}}   "143 TV lines", for a sentence
     {{m snell-iq/composite place}}                "8th"; also rank, position, settings, name
+    {{m hotronic-at61/composite note "white is clipped"}}   one of the report's notes on a capture, by its first words
     {{results rows=composite cols=luma_m6db,cc_still}}   a table (rows: all, composite, svideo or ids)
     {{crops radial a/composite b/svideo label=cc_still caption="..."}}   pictures side by side
     {{span cc_still a/composite b/composite}}     the lowest and highest of a figure: "0.0% to 0.3%" (or rows=svideo)
     {{bands}}                                     the fifteen measures and their bands
     {{examples db caption="..."}}                 the report's drawings of one unit (db, mhz, levels, rms, ns, color, ringing)
     {{overview caption="..."}}                    one whole frame, small, with each measured part numbered and named
+    {{data "the figures as a file"}}              a link to captures.json, which is published with the site
     {{positions}}                                 where the chart sits, for every capture in which it is not in place
     {{settings}}                                  the settings behind each numbered device
     {{chart response a/composite b/composite}}    luma response against frequency (see charts.py)
@@ -98,6 +100,7 @@ def typed_figures(markdown: str, allowed: list[str]) -> list[str]:
 class Evaluation:
     def __init__(self, data: dict, devices: dict, media: Path, explain: list[dict] | None = None,
                  bands: str = ""):
+        self.folder: Path | None = None                 # where the figures were read from, once loaded
         self.explain = {e["id"]: e for e in explain or []}
         # The briefing's table of the fifteen figures, a row for each in the order of the results table.
         self.bands = [[c.strip() for c in line.strip().strip("|").split("|")] for line in bands.splitlines()[2:]]
@@ -114,13 +117,15 @@ class Evaluation:
     @classmethod
     def load(cls, root: Path) -> "Evaluation":
         folder = Path(root) / "site" / "data" / REPORT
-        return cls(json.loads((folder / "captures.json").read_text(encoding="utf-8")),
+        ev = cls(json.loads((folder / "captures.json").read_text(encoding="utf-8")),
                    yaml.safe_load((folder / "devices.yml").read_text(encoding="utf-8")),
                    Path(root) / "blogs" / "evaluation" / "media",
                    json.loads((folder / "explain.json").read_text(encoding="utf-8"))
                    if (folder / "explain.json").exists() else None,
                    (folder / "briefing_bands.md").read_text(encoding="utf-8")
                    if (folder / "briefing_bands.md").exists() else "")
+        ev.folder = folder
+        return ev
 
     @property
     def constants(self) -> list[str]:
@@ -172,6 +177,13 @@ class Evaluation:
             return self.name(cap_id)
         if what == "decoder_guess":
             return cap["detail"]["decoder_guess"]
+        if what == "note":
+            if not form:
+                raise RenderError(f"{cap_id}: say which note, by its first words")
+            found = [n for n in cap["notes"].split(" · ") if n.startswith(form)]
+            if len(found) != 1:
+                raise RenderError(f"{cap_id}: no note, or more than one, begins {form!r}")
+            return found[0]
         detail = cap["detail"]
         if what in ("curve.low", "curve.low_mhz"):
             mhz, db = min(detail["curve"], key=lambda point: point[1])
@@ -353,6 +365,14 @@ class Evaluation:
         return (f'<figure class="crops examples"><div class="crop-row" style="--n:{len(blocks)}">'
                 f'{"".join(blocks)}</div>{cap_html}</figure>')
 
+    def data_link(self, ctx: Context, words: str) -> str:
+        """A link to the figures themselves, published with the site as one file."""
+        if self.folder is None:
+            raise RenderError("the evaluation was not loaded from a folder, so it has no file to offer")
+        out_rel = f"data/{REPORT}/captures.json"
+        ctx.assets.append((self.folder / "captures.json", out_rel))
+        return f'<a href="{escape(ctx.link_to(out_rel))}">{escape(words or "the figures as a data file")}</a>'
+
     def overview(self, ctx: Context, caption: str = "") -> str:
         """One whole frame, small, with a number beside each part of the chart and the parts named below."""
         path = self.media / "overview.png"
@@ -413,6 +433,7 @@ class Evaluation:
         return {"m": m, "results": results, "crops": crops, "chart": chart, "span": span,
                 "bands": lambda args, ctx: self.bands_table(),
                 "positions": lambda args, ctx: self.positions_table(),
+                "data": lambda args, ctx: self.data_link(ctx, " ".join(split(args)[0])),
                 "examples": lambda args, ctx: self.examples(split(args)[0][0] if split(args)[0] else "", ctx,
                                                             split(args)[1].get("caption", "")),
                 "overview": lambda args, ctx: self.overview(ctx, split(args)[1].get("caption", "")),

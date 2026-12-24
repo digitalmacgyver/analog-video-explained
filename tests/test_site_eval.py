@@ -300,3 +300,30 @@ def test_the_briefings_bands_agree_with_the_bands_the_report_prints(ev):
         assert numbers(warn) == numbers(printed.group(2)), m["id"]
         checked += 1
     assert checked == 12
+
+
+def test_one_of_a_captures_notes_is_quoted_by_its_first_words(ev):
+    assert ev.figure("panasonic-es35v/composite", "note", "white is clipped") == \
+        "white is clipped at code 940: source levels above 95.4% are lost (4.6% of the range)"
+    assert ev.figure("fora-fa-9100/svideo", "note", "black sits") == \
+        "black sits at +7.2 IRE: NTSC setup (7.5 IRE) was not removed"
+    with pytest.raises(render.RenderError, match="no note"):
+        ev.figure("snell-iq/svideo", "note", "white is clipped")
+    with pytest.raises(render.RenderError, match="which note"):
+        ev.figure("panasonic-es35v/composite", "note", "")
+
+
+def test_the_figures_are_offered_as_a_file_a_reader_can_take(tmp_path, ev):
+    (tmp_path / "site" / "sources").mkdir(parents=True)
+    (tmp_path / "site" / "site.yml").write_text(
+        "title: T\nshelves:\n  - id: eval\n    title: E\n    pages:\n"
+        "      - {id: a, title: A, slug: evaluation/a, source: blogs/evaluation/a.md, series: eval-part-1}\n")
+    (tmp_path / "blogs" / "evaluation").mkdir(parents=True)
+    (tmp_path / "blogs" / "evaluation" / "a.md").write_text('# A\n\nTake {{data "the figures as a file"}}.\n')
+    site = config.load_site(tmp_path)
+    out = render.render_page(site.pages["a"], site, {}, shortcodes=ev.shortcodes())
+    link = BeautifulSoup(out.body, "html.parser").find("a")
+    assert link.get_text() == "the figures as a file"
+    assert link["href"] == "../data/sw2_2026-12-20/captures.json"
+    copied = dict((rel, src) for src, rel in out.assets)
+    assert copied["data/sw2_2026-12-20/captures.json"] == DATA / "captures.json"
