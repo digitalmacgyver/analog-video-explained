@@ -199,6 +199,12 @@ td.band-out::before { content: "\2715\00A0"; font-size: 0.8em; }
 .crop { max-width: 100%; }
 .crop img { display: block; max-width: 100%; height: auto; image-rendering: pixelated; background: var(--screen);
   border: 1px solid var(--line); border-radius: 4px; }
+/* Drawn examples of a unit: one row, however many there are; the pictures shrink to fit it. */
+.examples .crop-row { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, max-content));
+  gap: 1rem 0.9rem; }
+.examples .crop { min-width: 0; }
+.examples .crop img { max-width: 100%; height: auto; image-rendering: auto; }
+@media (max-width: 34rem) { .examples .crop-row { grid-template-columns: repeat(2, minmax(0, max-content)); } }
 .crop-under { margin-top: 0.4rem; font-size: 0.86rem; line-height: 1.35; }
 .crop-name { font-weight: 700; }
 .crop-input { color: var(--muted); }

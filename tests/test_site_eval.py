@@ -215,3 +215,88 @@ def test_the_overview_numbers_each_part_and_names_it_in_words(tmp_path, ev):
     assert image["alt"] and int(image["width"]) < 720
     assert figure.find("figcaption").get_text() == "One frame."
     assert any(rel.endswith("overview.png") for _, rel in out.assets)
+
+
+# ---- the report's pictured examples of each unit --------------------------------------
+
+def _tiny_png() -> str:
+    import base64
+    import io
+    from PIL import Image
+    buffer = io.BytesIO()
+    Image.new("RGB", (8, 6), (200, 10, 10)).save(buffer, "PNG")
+    return "data:image/png;base64," + base64.b64encode(buffer.getvalue()).decode()
+
+
+def test_the_reports_pictured_examples_are_pulled_out(tmp_path):
+    from PIL import Image
+    from sitegen import eval_extract
+    html = ('<section id="measures"><h2>Appendix</h2><h3 id="measure-db">Decibels (dB)</h3><p class="legend">text</p>'
+            '<div class="figs"><div class="figs-title">The burst, reduced</div><div class="figs-row">'
+            f'<figure class="explain"><img src="{_tiny_png()}" alt="0 dB: the chart"><figcaption>0 dB: the chart</figcaption></figure>'
+            f'<figure class="explain"><img src="{_tiny_png()}" alt="x"><figcaption>−6 dB: 50% of the contrast</figcaption></figure>'
+            '</div></div><h3 id="measure-ns">Nanoseconds (ns)</h3><div class="figs"><div class="figs-title">Delayed</div>'
+            f'<div class="figs-row"><figure class="explain"><img src="{_tiny_png()}" alt="y"><figcaption>color 75 ns late (1 px right)</figcaption></figure>'
+            '</div></div></section>')
+    found = eval_extract.explain_pictures(html, tmp_path)
+    assert [e["id"] for e in found] == ["db", "ns"]
+    assert found[0]["title"] == "The burst, reduced"
+    assert found[0]["pictures"] == [{"file": "db_0.png", "label": "0 dB: the chart"},
+                                    {"file": "db_1.png", "label": "−6 dB: 50% of the contrast"}]
+    with Image.open(tmp_path / "explain" / "ns_0.png") as picture:
+        assert picture.size == (8, 6)
+
+
+def test_the_examples_of_a_unit_are_a_row_of_labeled_pictures(tmp_path, ev):
+    (tmp_path / "site" / "sources").mkdir(parents=True)
+    (tmp_path / "site" / "site.yml").write_text(
+        "title: T\nshelves:\n  - id: eval\n    title: E\n    pages:\n"
+        "      - {id: a, title: A, slug: evaluation/a, source: blogs/evaluation/a.md, series: eval-part-1}\n")
+    (tmp_path / "blogs" / "evaluation").mkdir(parents=True)
+    (tmp_path / "blogs" / "evaluation" / "a.md").write_text('# A\n\n{{examples db caption="Drawn, not recorded."}}\n')
+    site = config.load_site(tmp_path)
+    out = render.render_page(site.pages["a"], site, {}, shortcodes=ev.shortcodes())
+    figure = BeautifulSoup(out.body, "html.parser").select_one("figure.examples")
+    labels = [d.get_text() for d in figure.select(".crop-under")]
+    assert len(labels) == 6 and labels[3] == "−6 dB: 50% of the contrast"
+    assert figure.select_one(".crop-row")["style"] == "--n:6"            # the stylesheet keeps them in one row
+    assert all(img["alt"] for img in figure.find_all("img"))
+    assert figure.find("figcaption").get_text() == "Drawn, not recorded."
+    assert sum(rel.startswith("assets/img/evaluation/explain/db_") for _, rel in out.assets) == 6
+    with pytest.raises(render.RenderError, match="no examples"):
+        ev.examples("nothing", None)
+
+
+# ---- the bands ------------------------------------------------------------------------
+
+def bands_rows(ev) -> dict[str, list[str]]:
+    soup = BeautifulSoup(ev.bands_table(), "html.parser")
+    return {r.find("th").get_text(): [c.get_text() for c in r.find_all("td")] for r in soup.select("tbody tr")}
+
+
+def test_the_bands_table_gives_every_figure_the_band_its_authors_state(ev):
+    rows = bands_rows(ev)
+    assert len(rows) == 15
+    assert rows["luma at 4.2 MHz"][1:3] == ["within 1 dB", "within 3 dB"]        # the report's table prints none for
+    assert rows["cross-color, moving"][1:3] == ["under 2%", "under 10%"]         # these three; the briefing does
+    assert rows["clipping"][1:3] == ["none", "at risk or compressed"]
+    assert rows["luma −6 dB point"][1:3] == ["at least 4.2 MHz", "at least 3.0 MHz"]
+    assert all(cells[3].strip() for cells in rows.values())                      # each says where it comes from
+    assert "unverified" in rows["Y/C delay"][3]
+
+
+def test_the_briefings_bands_agree_with_the_bands_the_report_prints(ev):
+    """Two copies of each band: the briefing's table (shown on the site) and the report's own notes."""
+    def numbers(text: str) -> list[float]:
+        return [abs(float(n)) for n in re.findall(r"-?\d+(?:\.\d+)?", text.replace("−", "-"))]
+    rows = bands_rows(ev)
+    checked = 0
+    for m in ev.measures:
+        printed = re.match(r".*?: good (.*?), warn (.*?) \(", m["band"])
+        if not printed:
+            continue
+        good, warn = rows[evaldata.NAMES[m["id"]]][1:3]
+        assert numbers(good) == numbers(printed.group(1)), m["id"]
+        assert numbers(warn) == numbers(printed.group(2)), m["id"]
+        checked += 1
+    assert checked == 12

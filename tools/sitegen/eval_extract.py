@@ -167,6 +167,16 @@ def briefing_table(path: Path) -> str:
     return "\n".join(lines[start:end]) + "\n"
 
 
+def briefing_bands(path: Path) -> str:
+    """The briefing's table of the fifteen figures: what each means, and its good and warning bands."""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    start = next(i for i, line in enumerate(lines) if line.startswith("| Figure (short name"))
+    end = start
+    while end < len(lines) and lines[end].startswith("|"):
+        end += 1
+    return "\n".join(lines[start:end]) + "\n"
+
+
 def copy_pictures(captures: list[dict], report: Path, share: Path) -> int:
     (share / "crops").mkdir(parents=True, exist_ok=True)
     (share / "frames").mkdir(parents=True, exist_ok=True)
@@ -196,6 +206,32 @@ def overview(share: Path) -> Path:
     with Image.open(share / "frames" / f"{OVERVIEW_OF.replace('/', '_')}.png") as picture:
         picture.convert("RGB").resize(OVERVIEW_SIZE, Image.LANCZOS).save(made, optimize=True)
     return made
+
+
+def explain_pictures(html: str, share: Path) -> list[dict]:
+    """The report's appendix "reading the measures" draws each unit on the ideal chart: the burst at
+    full contrast and at -6 dB, color 75 ns late, and so on. Pull those pictures out, with their labels."""
+    import base64
+    start = html.find('<section id="measures">')
+    if start < 0:
+        raise SystemExit("the report has no section called 'measures'")
+    section = BeautifulSoup(html[start:html.find("</section>", start)], "html.parser")
+    (share / "explain").mkdir(parents=True, exist_ok=True)
+    found = []
+    for heading in section.find_all("h3", id=re.compile(r"^measure-")):
+        unit = heading["id"][len("measure-"):]
+        figs = heading.find_next("div", class_="figs")
+        pictures = []
+        for n, figure in enumerate(figs.find_all("figure", class_="explain")):
+            kind, _, data = figure.find("img")["src"].partition(",")
+            if kind != "data:image/png;base64":
+                raise SystemExit(f"a picture of {unit} is not an embedded PNG")
+            name = f"{unit}_{n}.png"
+            (share / "explain" / name).write_bytes(base64.b64decode(data))
+            pictures.append({"file": name, "label": figure.find("figcaption").get_text(strip=True)})
+        found.append({"id": unit, "heading": heading.get_text(strip=True),
+                      "title": figs.find(class_="figs-title").get_text(strip=True), "pictures": pictures})
+    return found
 
 
 def find_zone_plate(frame: Path) -> tuple[int, int]:
@@ -267,11 +303,15 @@ def main(argv: list[str] | None = None) -> int:
     DATA.mkdir(parents=True, exist_ok=True)
     (DATA / "captures.json").write_text(text + "\n", encoding="utf-8")
     (DATA / "briefing_table.md").write_text(briefing_table(BRIEFING), encoding="utf-8")
+    (DATA / "briefing_bands.md").write_text(briefing_bands(BRIEFING), encoding="utf-8")
     print(f"{len(captures)} captures, {len(measures)} measures -> {DATA / 'captures.json'}")
     if not args.no_pictures:
         print(f"{copy_pictures(captures, REPORT, SHARE)} crops and {len(captures)} frames -> {SHARE}")
         print(f"{zone_crops(captures, SHARE)} zone plates cut from the frames")
         print(f"the overview of the chart -> {overview(SHARE)}")
+        explained = explain_pictures((REPORT / "report.html").read_text(encoding="utf-8"), SHARE)
+        (DATA / "explain.json").write_text(json.dumps(explained, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"{sum(len(e['pictures']) for e in explained)} pictured examples of {len(explained)} units -> {SHARE / 'explain'}")
     return 0
 
 

@@ -1,0 +1,179 @@
+[
+ {
+  "id": "db",
+  "heading": "Decibels (dB)",
+  "title": "The chart's 300 TV line burst, at full contrast and reduced",
+  "pictures": [
+   {
+    "file": "db_0.png",
+    "label": "0 dB: the chart"
+   },
+   {
+    "file": "db_1.png",
+    "label": "−1 dB: 89% of the contrast"
+   },
+   {
+    "file": "db_2.png",
+    "label": "−3 dB: 71% of the contrast"
+   },
+   {
+    "file": "db_3.png",
+    "label": "−6 dB: 50% of the contrast"
+   },
+   {
+    "file": "db_4.png",
+    "label": "−12 dB: 25% of the contrast"
+   },
+   {
+    "file": "db_5.png",
+    "label": "−20 dB: 10% of the contrast"
+   }
+  ]
+ },
+ {
+  "id": "mhz",
+  "heading": "Megahertz (MHz) and TV lines",
+  "title": "Slices of the chart's frequency wedge",
+  "pictures": [
+   {
+    "file": "mhz_0.png",
+    "label": "2.5 MHz = 198 TV lines"
+   },
+   {
+    "file": "mhz_1.png",
+    "label": "3.2 MHz = 254 TV lines"
+   },
+   {
+    "file": "mhz_2.png",
+    "label": "3.58 MHz = 284 TV lines"
+   },
+   {
+    "file": "mhz_3.png",
+    "label": "4.2 MHz = 333 TV lines"
+   },
+   {
+    "file": "mhz_4.png",
+    "label": "5.2 MHz = 412 TV lines"
+   }
+  ]
+ },
+ {
+  "id": "levels",
+  "heading": "Percent of range, IRE and code values",
+  "title": "The chart's white, gray and black reference cells",
+  "pictures": [
+   {
+    "file": "levels_0.png",
+    "label": "the chart: gain 0%, black at 0 IRE"
+   },
+   {
+    "file": "levels_1.png",
+    "label": "gain −5%: white reaches 95 IRE"
+   },
+   {
+    "file": "levels_2.png",
+    "label": "gain +7%, clipped at white: the inner white square is gone"
+   },
+   {
+    "file": "levels_3.png",
+    "label": "black at +7.5 IRE (setup left in)"
+   }
+  ]
+ },
+ {
+  "id": "rms",
+  "heading": "RMS (root mean square)",
+  "title": "The chart's 400 TV line diagonal burst, with false color added",
+  "pictures": [
+   {
+    "file": "rms_0.png",
+    "label": "the chart: no color"
+   },
+   {
+    "file": "rms_1.png",
+    "label": "false color 2% RMS"
+   },
+   {
+    "file": "rms_2.png",
+    "label": "false color 10% RMS"
+   },
+   {
+    "file": "rms_3.png",
+    "label": "false color 50% RMS"
+   }
+  ]
+ },
+ {
+  "id": "ns",
+  "heading": "Nanoseconds (ns)",
+  "title": "The chart's 1 MHz red and cyan burst, with its color delayed",
+  "pictures": [
+   {
+    "file": "ns_0.png",
+    "label": "the chart: color on its brightness"
+   },
+   {
+    "file": "ns_1.png",
+    "label": "color 75 ns late (1 px right)"
+   },
+   {
+    "file": "ns_2.png",
+    "label": "color 150 ns late (2 px right)"
+   },
+   {
+    "file": "ns_3.png",
+    "label": "color 300 ns late (4 px right)"
+   }
+  ]
+ },
+ {
+  "id": "color",
+  "heading": "Chroma gain, hue in degrees and color error",
+  "title": "The chart's color bars",
+  "pictures": [
+   {
+    "file": "color_0.png",
+    "label": "the chart"
+   },
+   {
+    "file": "color_1.png",
+    "label": "hue +5°"
+   },
+   {
+    "file": "color_2.png",
+    "label": "hue +15°"
+   },
+   {
+    "file": "color_3.png",
+    "label": "chroma gain −10%"
+   },
+   {
+    "file": "color_4.png",
+    "label": "chroma gain −30%"
+   }
+  ]
+ },
+ {
+  "id": "ringing",
+  "heading": "Ringing, as a percentage",
+  "title": "The chart's 2T pulse on gray, with ringing added either side",
+  "pictures": [
+   {
+    "file": "ringing_0.png",
+    "label": "the chart: no ringing"
+   },
+   {
+    "file": "ringing_1.png",
+    "label": "ringing 2%"
+   },
+   {
+    "file": "ringing_2.png",
+    "label": "ringing 5%"
+   },
+   {
+    "file": "ringing_3.png",
+    "label": "ringing 10%"
+   }
+  ]
+ }
+]

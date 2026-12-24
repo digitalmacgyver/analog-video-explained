@@ -122,7 +122,6 @@ shelves:
         source: blogs/evaluation/reading_the_measures.md
         summary: Decibels, megahertz and TV lines, IRE, nanoseconds, degrees of hue and ringing, each with what it looks like in a picture.
         series: eval-part-1
-        status: draft
       - id: eval-composite
         label: Part 1
         title: "Composite in: three ways to split color from brightness, measured"

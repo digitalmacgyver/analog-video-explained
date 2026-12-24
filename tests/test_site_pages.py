@@ -1,0 +1,120 @@
+"""The real site, built once without its videos: what every page must have before it is handed over."""
+
+from __future__ import annotations
+
+import json
+import subprocess
+from pathlib import Path
+
+import pytest
+from bs4 import BeautifulSoup
+
+from sitegen import build, config, evaldata
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+@pytest.fixture(scope="module")
+def site() -> config.Site:
+    return config.load_site(ROOT)
+
+
+@pytest.fixture(scope="module")
+def built(tmp_path_factory):
+    out = tmp_path_factory.mktemp("site")
+    report = build.build(ROOT, out, media=False)
+    return out, report
+
+
+def page_file(out: Path, page: config.Page) -> Path:
+    return out / f"{page.slug}.html"
+
+
+def git(key: str) -> str:
+    return subprocess.run(["git", "-C", str(ROOT), "config", key], capture_output=True, text=True).stdout.strip()
+
+
+# ---- nothing is left unfinished -----------------------------------------------------
+
+def test_no_page_is_still_a_draft(site):
+    drafts = [p.id for p in site.pages.values() if p.status == "draft"]
+    assert drafts == []
+
+
+def test_the_only_things_left_open_wait_on_publishing(built):
+    """Planned pages, and what cannot be filled in until the repo and the uploads exist."""
+    _, report = built
+    waiting = ("planned page", "YouTube", "repo_url", "base_url", "license:")
+    other = [t for t in report.todos if not any(w in t for w in waiting)]
+    assert other == []
+
+
+def test_the_build_has_no_problems(built):
+    out, report = built
+    names = [git("user.name"), git("user.email")]       # read here, so that neither is written into the repo
+    assert report.problems == []
+    assert build.check_output(out, names, media=False, drafts=report.drafts) == []
+
+
+# ---- the notice --------------------------------------------------------------------
+
+def test_every_part_1_page_opens_with_the_notice_and_no_other_page_has_it(site, built):
+    out, _ = built
+    for page in site.pages.values():
+        if page.status != "published":
+            continue
+        soup = BeautifulSoup(page_file(out, page).read_text(encoding="utf-8"), "html.parser")
+        notice = soup.select_one(".notice")
+        if page.series == "eval-part-1":
+            assert notice is not None, page.id
+            words = notice.get_text(" ", strip=True).lower()
+            assert "perfect signal" in words and "does not test time base correction" in words, page.id
+            first_text = soup.select_one(".prose").find(["p", "h2"])
+            assert notice.sourceline <= first_text.sourceline, f"{page.id}: the notice comes after the text"
+        else:
+            assert notice is None, page.id
+
+
+# ---- measured figures are looked up, never typed --------------------------------------
+
+def test_no_measured_figure_is_typed_into_an_evaluation_page(site):
+    ev = evaldata.Evaluation.load(ROOT)
+    for page in site.pages.values():
+        if page.series != "eval-part-1" or page.status != "published":
+            continue
+        allowed = ev.constants + (ev.landmarks if page.id == "eval-measures" else [])
+        typed = evaldata.typed_figures((ROOT / page.source).read_text(encoding="utf-8"), allowed)
+        assert typed == [], f"{page.id}: typed figures {typed}"
+
+
+def test_an_explainer_states_no_figure_from_the_evaluation(site):
+    """The explainers link the measurements; the numbers stay on the pages that look them up."""
+    ev = evaldata.Evaluation.load(ROOT)
+    measured = {fig["text"] for cap in ev.captures for key, fig in cap["figures"].items()
+                if key in ("cc_still", "cc_moving", "diag_luma", "luma_m6db", "c_m3db") and any(ch.isdigit() for ch in fig["text"])}
+    measured -= {"0.0%", "0.1%", "0.2%", "0.3%", "100%", "99%", ">5.4 MHz", ">1.5 MHz"}
+    for page in site.pages.values():
+        if not page.video:
+            continue
+        text = (ROOT / page.source).read_text(encoding="utf-8")
+        for line in text.splitlines():
+            if "eval-" in line:
+                assert not any(m in line for m in measured), f"{page.id}: {line.strip()[:90]}"
+
+
+# ---- the video's buttons --------------------------------------------------------------
+
+def test_the_buttons_for_each_act_carry_the_times_in_the_timing_file(site, built):
+    out, _ = built
+    seen = 0
+    for page in site.pages.values():
+        if not page.video or page.status != "published":
+            continue
+        beats = ROOT / "blogs" / page.video["topic"] / "media" / "beats" / page.video["beats"]
+        timing = json.loads(beats.read_text())
+        soup = BeautifulSoup(page_file(out, page).read_text(encoding="utf-8"), "html.parser")
+        buttons = soup.select(".acts button")
+        assert [float(b["data-t"]) for b in buttons] == [round(a["start"], 2) for a in timing["acts"]], page.id
+        assert float(buttons[0]["data-t"]) < 1.0 and len(buttons) >= 4, page.id
+        seen += 1
+    assert seen == 9

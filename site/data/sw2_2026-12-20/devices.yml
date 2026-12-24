@@ -76,3 +76,25 @@ constants:
   - 200 TV lines
   - 300 TV lines # also a diagonal burst
   - 400 TV lines # a diagonal burst
+
+# Where a band comes from, for the three figures whose band the report's table prints no note for.
+# From the measurement code's own table of bands.
+band_sources:
+  luma_4p2: proposal
+  cc_moving: proposal (the same band as on still detail)
+  clipping: a verdict, not a number
+
+# Figures that only "Reading the measures" may type: they define the units, and none is a measurement.
+landmarks:
+  - -1 dB
+  - 89%
+  - -12 dB
+  - 25%
+  - -20 dB
+  - 10%
+  - 4 MHz        # the system a textbook's table gives 320 TV lines for
+  - 320 TV lines
+  - 284 TV lines # 3.58 MHz
+  - 300 TVL      # the name of a figure in the tables
+  - +7.5 IRE     # setup left in
+  - +74 ns       # one sample late

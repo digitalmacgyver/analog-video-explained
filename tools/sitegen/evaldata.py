@@ -13,6 +13,7 @@ An evaluation article never types a measured figure. It writes
     {{crops radial a/composite b/svideo label=cc_still caption="..."}}   pictures side by side
     {{span cc_still a/composite b/composite}}     the lowest and highest of a figure: "0.0% to 0.3%" (or rows=svideo)
     {{bands}}                                     the fifteen measures and their bands
+    {{examples db caption="..."}}                 the report's drawings of one unit (db, mhz, levels, rms, ns, color, ringing)
     {{overview caption="..."}}                    one whole frame, small, with each measured part numbered and named
     {{positions}}                                 where the chart sits, for every capture in which it is not in place
     {{settings}}                                  the settings behind each numbered device
@@ -95,7 +96,11 @@ def typed_figures(markdown: str, allowed: list[str]) -> list[str]:
 
 
 class Evaluation:
-    def __init__(self, data: dict, devices: dict, media: Path):
+    def __init__(self, data: dict, devices: dict, media: Path, explain: list[dict] | None = None,
+                 bands: str = ""):
+        self.explain = {e["id"]: e for e in explain or []}
+        # The briefing's table of the fifteen figures, a row for each in the order of the results table.
+        self.bands = [[c.strip() for c in line.strip().strip("|").split("|")] for line in bands.splitlines()[2:]]
         self.report = data["report"]
         self.measures = data["measures"]
         self.measure_ids = [m["id"] for m in self.measures]
@@ -111,11 +116,20 @@ class Evaluation:
         folder = Path(root) / "site" / "data" / REPORT
         return cls(json.loads((folder / "captures.json").read_text(encoding="utf-8")),
                    yaml.safe_load((folder / "devices.yml").read_text(encoding="utf-8")),
-                   Path(root) / "blogs" / "evaluation" / "media")
+                   Path(root) / "blogs" / "evaluation" / "media",
+                   json.loads((folder / "explain.json").read_text(encoding="utf-8"))
+                   if (folder / "explain.json").exists() else None,
+                   (folder / "briefing_bands.md").read_text(encoding="utf-8")
+                   if (folder / "briefing_bands.md").exists() else "")
 
     @property
     def constants(self) -> list[str]:
         return [str(c) for c in self.devices.get("constants", [])]
+
+    @property
+    def landmarks(self) -> list[str]:
+        """Figures that only the page explaining the units may type: what -12 dB is, and the like."""
+        return [str(c) for c in self.devices.get("landmarks", [])]
 
     # ---- one capture ---------------------------------------------------------------
 
@@ -248,18 +262,21 @@ class Evaluation:
                 + "</tr></thead>\n<tbody>\n" + "\n".join(body) + "\n</tbody></table></div>")
 
     def bands_table(self) -> str:
+        """The fifteen figures with their bands, as the briefing states them, and where each band comes
+        from in its authors' words (the report prints that beside twelve of them)."""
+        if len(self.bands) != len(self.measures):
+            raise RenderError("the briefing's table of bands is missing (run tools/sitegen/eval_extract.py)")
+        stated = self.devices.get("band_sources", {})
         rows = []
-        for m in self.measures:
-            band = re.match(r"(.*?): good (.*?), warn (.*?) \((.*)\)$", m["band"])
-            if band:
-                good, warn, source = band.group(2), band.group(3), band.group(4)
-            else:
-                good, warn, source = "none", "at risk or compressed", "proposal"
-            rows.append(f"<tr><th scope=\"row\">{escape(NAMES[m['id']])}</th><td>{escape(m['meaning'])}</td>"
+        for m, (_, meaning, good, warn) in zip(self.measures, self.bands):
+            printed = re.match(r".*?: good .*?, warn .*? \((.*)\)$", m["band"])
+            source = printed.group(1) if printed else stated.get(m["id"], "")
+            rows.append(f"<tr><th scope=\"row\">{escape(NAMES[m['id']])}</th><td>{escape(meaning)}</td>"
                         f"<td>{escape(good)}</td><td>{escape(warn)}</td><td>{escape(source)}</td></tr>")
         return ('<div class="table-wrap"><table>\n<thead><tr><th scope="col">Figure</th><th scope="col">What it '
                 'is</th><th scope="col">Good</th><th scope="col">Warning</th><th scope="col">Where the band '
-                'comes from</th></tr></thead>\n<tbody>\n' + "\n".join(rows) + "\n</tbody></table></div>")
+                'comes from, in its authors\' words</th></tr></thead>\n<tbody>\n' + "\n".join(rows)
+                + "\n</tbody></table></div>")
 
     def settings_table(self) -> str:
         rows = []
@@ -312,6 +329,29 @@ class Evaluation:
                           f'<div class="crop-under">{under}</div></div>')
         cap_html = f"<figcaption>{caption}</figcaption>" if caption else ""
         return f'<figure class="crops crops-{kind}"><div class="crop-row">{"".join(blocks)}</div>{cap_html}</figure>'
+
+    def examples(self, unit: str, ctx: Context, caption: str = "") -> str:
+        """The report's own drawings of one unit: the ideal chart with a known amount of a fault put on it."""
+        if unit not in self.explain:
+            raise RenderError(f"there are no examples called {unit!r} (there are: {', '.join(self.explain)})")
+        entry = self.explain[unit]
+        blocks = []
+        for picture in entry["pictures"]:
+            path = self.media / "explain" / picture["file"]
+            if not path.exists():
+                raise RenderError(f"the picture explain/{picture['file']} is not on the share "
+                                  "(run tools/sitegen/eval_extract.py)")
+            out_rel = f"assets/img/evaluation/explain/{picture['file']}"
+            ctx.assets.append((path, out_rel))
+            with Image.open(path) as image:
+                w, h = image.width, image.height
+            alt = f"{entry['title']}: {picture['label']} (drawn from the ideal chart, not recorded)"
+            blocks.append(f'<div class="crop"><img src="{escape(ctx.link_to(out_rel))}" width="{w}" height="{h}" '
+                          f'alt="{escape(alt, quote=True)}" loading="lazy">'
+                          f'<div class="crop-under">{escape(picture["label"])}</div></div>')
+        cap_html = f"<figcaption>{caption}</figcaption>" if caption else ""
+        return (f'<figure class="crops examples"><div class="crop-row" style="--n:{len(blocks)}">'
+                f'{"".join(blocks)}</div>{cap_html}</figure>')
 
     def overview(self, ctx: Context, caption: str = "") -> str:
         """One whole frame, small, with a number beside each part of the chart and the parts named below."""
@@ -373,5 +413,7 @@ class Evaluation:
         return {"m": m, "results": results, "crops": crops, "chart": chart, "span": span,
                 "bands": lambda args, ctx: self.bands_table(),
                 "positions": lambda args, ctx: self.positions_table(),
+                "examples": lambda args, ctx: self.examples(split(args)[0][0] if split(args)[0] else "", ctx,
+                                                            split(args)[1].get("caption", "")),
                 "overview": lambda args, ctx: self.overview(ctx, split(args)[1].get("caption", "")),
                 "settings": lambda args, ctx: self.settings_table()}
