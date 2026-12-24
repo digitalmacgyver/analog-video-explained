@@ -133,7 +133,6 @@ shelves:
         summary: A notch filter, a line comb and a frame comb each leave a signature on the test chart. Which device does which, and what it costs.
         series: eval-part-1
         related: [comb]
-        status: draft
       - id: eval-tbc-on
         label: Part 1
         title: What "TBC on" does to a clean signal

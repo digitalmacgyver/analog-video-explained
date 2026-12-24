@@ -6,10 +6,15 @@ An evaluation article never types a measured figure. It writes
     {{m leitch-x75-2/composite luma_m6db tvl}}    the same in TV lines, where the report gives it
     {{m leitch-x75-2/composite yc.notch_depth_db}}   a figure from the capture's measurement file
     {{m leitch-x75-2/composite resp.3.58}}        the luma response at a frequency (3, 3.58, 4.2, 5)
+    {{m leitch-x75-2/composite curve.low}}        the lowest point of the response curve (curve.low_mhz: where)
+    {{m leitch-x75-2/composite luma_m6db tv-lines}}   "143 TV lines", for a sentence
     {{m snell-iq/composite place}}                "8th"; also rank, position, settings, name
     {{results rows=composite cols=luma_m6db,cc_still}}   a table (rows: all, composite, svideo or ids)
     {{crops radial a/composite b/svideo label=cc_still caption="..."}}   pictures side by side
+    {{span cc_still a/composite b/composite}}     the lowest and highest of a figure: "0.0% to 0.3%" (or rows=svideo)
     {{bands}}                                     the fifteen measures and their bands
+    {{chart response a/composite b/composite}}    luma response against frequency (see charts.py)
+    {{chart false-color rows=composite}}          false color, still and moving, a row for each capture
 
 and the build fills each in from site/data/sw2_2026-12-20/captures.json, which
 tools/sitegen/eval_extract.py copied from the report. An unknown name stops the build.
@@ -25,6 +30,7 @@ from pathlib import Path
 import yaml
 from PIL import Image
 
+from . import charts
 from .render import CITE, CODE, SHORTCODE, Context, RenderError, Shortcode
 
 REPORT = "sw2_2026-12-20"
@@ -119,10 +125,11 @@ class Evaluation:
         cap = self.capture(cap_id)
         if what in cap["figures"]:
             fig = cap["figures"][what]
-            if form == "tvl":
+            if form in ("tvl", "tv-lines"):
                 if "tvl" not in fig:
                     raise RenderError(f"{cap_id} {what}: the report gives no TV-line figure")
-                return fig["tvl"].replace(">", "beyond ")
+                text = fig["tvl"].replace(">", "beyond ")
+                return text.replace("TVL", "TV lines") if form == "tv-lines" else text
             return fig["text"].replace(">", "beyond ")
         if what == "place":
             return _ordinal(cap["place"])
@@ -137,6 +144,9 @@ class Evaluation:
         if what == "decoder_guess":
             return cap["detail"]["decoder_guess"]
         detail = cap["detail"]
+        if what in ("curve.low", "curve.low_mhz"):
+            mhz, db = min(detail["curve"], key=lambda point: point[1])
+            return f"{mhz:.2f} MHz" if what.endswith("_mhz") else _minus(f"{db:.1f} dB")
         if what.startswith("resp."):
             at = what[len("resp."):]
             if at not in detail["response_at"]:
@@ -152,6 +162,28 @@ class Evaluation:
                 return f"{value:.2f} MHz"
             return _minus(f"{value:.1f} dB")
         raise RenderError(f"{cap_id}: the evaluation has no figure called {what!r}")
+
+    def _number(self, cap_id: str, what: str) -> float:
+        cap = self.capture(cap_id)
+        if what in ("curve.low", "curve.low_mhz"):
+            mhz, db = min(cap["detail"]["curve"], key=lambda point: point[1])
+            return float(mhz if what.endswith("_mhz") else db)
+        if what in cap["figures"]:
+            return float(cap["figures"][what]["value"])
+        detail = cap["detail"]
+        if what.startswith("resp.") and what[5:] in detail["response_at"]:
+            return float(detail["response_at"][what[5:]])
+        if what.startswith("yc.") and detail.get("yc", {}).get(what[3:]) is not None:
+            return float(detail["yc"][what[3:]])
+        raise RenderError(f"{cap_id}: the evaluation has no number called {what!r}")
+
+    def span(self, what: str, ids: list[str]) -> str:
+        """The lowest and the highest of one figure among some captures: '0.0% to 0.3%'."""
+        if not ids:
+            raise RenderError("a span needs at least one capture")
+        ordered = sorted(ids, key=lambda cap_id: self._number(cap_id, what))
+        low, high = self.figure(ordered[0], what), self.figure(ordered[-1], what)
+        return low if low == high else f"{low} to {high}"
 
     # ---- tables --------------------------------------------------------------------
 
@@ -282,6 +314,20 @@ class Evaluation:
             return self.crops(plain[0], plain[1:], ctx, named.get("label", ""), named.get("caption", ""),
                               float(named.get("scale", 2)))
 
-        return {"m": m, "results": results, "crops": crops,
+        def span(args: list[str], ctx: Context) -> str:
+            plain, named = split(args)
+            if not plain:
+                raise RenderError("{{span}} needs a figure, then captures or rows=")
+            ids = plain[1:] or [c["id"] for c in self._rows(named.get("rows", "all"))]
+            left_out = [i.strip() for i in named.get("not", "").split(",") if i.strip()]
+            for cap_id in left_out:
+                self.capture(cap_id)
+            return escape(self.span(plain[0], [i for i in ids if i not in left_out]))
+
+        def chart(args: list[str], ctx: Context) -> str:
+            plain, named = split(args)
+            return charts.shortcode(self, plain, named)
+
+        return {"m": m, "results": results, "crops": crops, "chart": chart, "span": span,
                 "bands": lambda args, ctx: self.bands_table(),
                 "settings": lambda args, ctx: self.settings_table()}

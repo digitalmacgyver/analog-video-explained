@@ -49,8 +49,9 @@ NOTICES = {
 
 SERIES_LINE = re.compile(r"^Analog video from the ground up\b")
 CITE = re.compile(r"\[@([^\]\n]+)\]")
-SHORTCODE = re.compile(r"\{\{\s*([a-z][a-z0-9-]*)((?:\s+(?:\"[^\"]*\"|[^\s}\"]+))*)\s*\}\}")
-ARG = re.compile(r"\"([^\"]*)\"|([^\s\"]+)")
+# {{name plain "two words" key=value key="two words"}}
+SHORTCODE = re.compile(r"\{\{\s*([a-z][a-z0-9-]*)((?:\s+(?:[a-z_]+=\"[^\"]*\"|\"[^\"]*\"|[^\s}\"]+))*)\s*\}\}")
+ARG = re.compile(r"([a-z_]+=)\"([^\"]*)\"|\"([^\"]*)\"|([^\s\"]+)")
 CODE = re.compile(r"(^```.*?^```[^\n]*$|^~~~.*?^~~~[^\n]*$|`[^`\n]+`)", re.S | re.M)
 ALERT = re.compile(r"^\s*\[!(NOTE|IMPORTANT|WARNING|TIP)\]\s*")
 LOCAL_PATH = re.compile(r"(?<![\w./:~-])/(?:wintmp|home|tmp|mnt|root|Users)/")
@@ -243,7 +244,7 @@ def render_page(page: config.Page, site: config.Site, sources: dict[str, Source]
         name = match.group(1)
         if name not in codes:
             raise RenderError(f"{page.id}: {{{{{name}}}}} is not a placeholder this site knows")
-        args = [a or b for a, b in ARG.findall(match.group(2))]
+        args = [key + value if key else quoted or bare for key, value, quoted, bare in ARG.findall(match.group(2))]
         held.append(codes[name](args, ctx))
         return f"SITEGENHELD{len(held) - 1:04d}X"
 

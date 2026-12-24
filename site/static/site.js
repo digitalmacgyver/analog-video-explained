@@ -1,5 +1,6 @@
-// Three small helpers: jump to an act of the video, sort a table, and mark
-// the section being read in the list beside the article. No dependencies.
+// Small helpers: jump to an act of the video, sort a table, mark the section
+// being read in the list beside the article, and read a chart under the pointer.
+// No dependencies.
 (function () {
   "use strict";
 
@@ -75,6 +76,88 @@
     window.addEventListener("resize", mark);
     mark();
   }
+
+  // Charts. One small box shows the figures under the pointer or the keyboard's place;
+  // everything it shows is also in the table under the chart.
+  var tipBox = function (host) {
+    var box = host.querySelector(".chart-tip");
+    if (!box) { box = document.createElement("div"); box.className = "chart-tip"; box.hidden = true; host.appendChild(box); }
+    return box;
+  };
+  var fillTip = function (box, head, rows, note) {
+    box.textContent = "";
+    var h = document.createElement("div"); h.className = "tip-head"; h.textContent = head; box.appendChild(h);
+    if (note) { var n = document.createElement("div"); n.className = "tip-note"; n.textContent = note; box.appendChild(n); }
+    rows.forEach(function (r) {
+      var row = document.createElement("div"); row.className = "tip-row";
+      var key = document.createElement("span"); key.className = "tip-key " + r[0];
+      var value = document.createElement("span"); value.className = "tip-value"; value.textContent = r[1];
+      var name = document.createElement("span"); name.className = "tip-name"; name.textContent = r[2];
+      row.appendChild(key); row.appendChild(value); row.appendChild(name); box.appendChild(row);
+    });
+    box.hidden = false;
+  };
+  var placeTip = function (box, host, x, y) {
+    var room = host.clientWidth, w = box.offsetWidth;
+    box.style.left = Math.max(0, x + 14 + w > room ? x - 14 - w : x + 14) + "px";
+    box.style.top = Math.max(0, y) + "px";
+  };
+
+  // Line charts: a hairline snaps to the nearest measured frequency and every line is read there.
+  document.querySelectorAll(".chart-panel svg[data-chart]").forEach(function (svg) {
+    var d = JSON.parse(svg.dataset.chart), host = svg.parentNode, box = tipBox(host);
+    var hair = svg.querySelector(".crosshair"), dots = svg.querySelectorAll(".dot.follow");
+    var grid = d.series[0].points, at = -1;
+    var show = function (i) {
+      at = Math.max(0, Math.min(grid.length - 1, i));
+      var rect = svg.getBoundingClientRect(), frame = host.getBoundingClientRect(), scale = rect.width / d.w;
+      var px = d.x0 + (grid[at][0] - d.min) / (d.max - d.min) * (d.x1 - d.x0);
+      hair.setAttribute("x1", px); hair.setAttribute("x2", px); hair.setAttribute("visibility", "visible");
+      var rows = d.series.map(function (s, n) {
+        var db = s.points[at][1], py = d.y0 + (d.hi - Math.max(db, d.lo)) / (d.hi - d.lo) * (d.y1 - d.y0);
+        dots[n].setAttribute("cx", px); dots[n].setAttribute("cy", py); dots[n].setAttribute("visibility", "visible");
+        return [s.cls, (db > 0 ? "+" : db < 0 ? "\u2212" : "") + Math.abs(db).toFixed(1) + " dB", s.name];
+      });
+      fillTip(box, grid[at][0].toFixed(2) + " MHz", rows);
+      var x = px * scale + rect.left - frame.left, top = rect.top - frame.top + d.y0 * scale;
+      if (host.clientWidth < 420) {   // a small plot: the box goes above it, over the legend it repeats
+        box.style.left = Math.max(0, Math.min(host.clientWidth - box.offsetWidth, x - box.offsetWidth / 2)) + "px";
+        box.style.top = (top - box.offsetHeight - 4) + "px";
+      } else placeTip(box, host, x, top);
+    };
+    var hide = function () {
+      at = -1; box.hidden = true; hair.setAttribute("visibility", "hidden");
+      dots.forEach(function (dot) { dot.setAttribute("visibility", "hidden"); });
+    };
+    svg.addEventListener("pointermove", function (e) {
+      var rect = svg.getBoundingClientRect();
+      var mhz = d.min + ((e.clientX - rect.left) * d.w / rect.width - d.x0) / (d.x1 - d.x0) * (d.max - d.min);
+      var best = 0;
+      grid.forEach(function (p, i) { if (Math.abs(p[0] - mhz) < Math.abs(grid[best][0] - mhz)) best = i; });
+      show(best);
+    });
+    svg.addEventListener("pointerleave", hide);
+    svg.addEventListener("focus", function () { if (at < 0) show(Math.round(grid.length / 2)); });
+    svg.addEventListener("blur", hide);
+    svg.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); show(at - 1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); show(at + 1); }
+      else if (e.key === "Escape") hide();
+    });
+  });
+
+  // Rows of marks: the whole row is the target.
+  document.querySelectorAll(".dot-rows .row[data-tip]").forEach(function (row) {
+    var host = row.parentNode, box = tipBox(host), tip = JSON.parse(row.dataset.tip);
+    var show = function () {
+      fillTip(box, tip.head, tip.rows, tip.note);
+      var track = row.querySelector(".track");
+      placeTip(box, host, track.offsetLeft + track.offsetWidth / 2, row.offsetTop + row.offsetHeight);
+    };
+    var hide = function () { box.hidden = true; };
+    row.addEventListener("pointerenter", show); row.addEventListener("pointerleave", hide);
+    row.addEventListener("focus", show); row.addEventListener("blur", hide);
+  });
 
   // The opening clip on the home page plays only for readers who have not asked for less motion.
   var hero = document.querySelector("video[data-quiet-loop]");

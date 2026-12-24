@@ -49,3 +49,12 @@ constants:
   - 100%         # a fully saturated color, the yardstick for false color
   - 100 IRE
   - 0 IRE
+  # features of the test chart, from its description
+  - 1.5 MHz      # the frequency wedge starts here; also the finest color burst
+  - 5.5 MHz      # and ends here
+  - 0.5 MHz      # the coarsest color burst
+  - 1.0 MHz      # the middle color burst
+  - 100 TV lines # the vertical bursts
+  - 200 TV lines
+  - 300 TV lines # also a diagonal burst
+  - 400 TV lines # a diagonal burst

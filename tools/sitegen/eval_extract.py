@@ -45,6 +45,8 @@ BANDS = {"g-good": "good", "g-warn": "warn", "g-bad": "out"}
 CROP_KINDS = ["wedge", "overview_radial", "overview_levels", "overview_chroma_bursts", "overview_pulses",
               "overview_vertical", "overview_burst_3p58", "overview_burst_300TVL", "overview_burst_400TVL"]
 FRAME = 60
+ZONE_FIELD = (184, 112, 540, 378)   # the chart's open center in a 720 by 486 frame: where the zone plate travels
+ZONE_SIZE = (176, 160)              # the plate with a little room round it
 
 
 def capture_id(device: str, signal: str) -> str:
@@ -184,6 +186,46 @@ def copy_pictures(captures: list[dict], report: Path, share: Path) -> int:
     return copied
 
 
+def find_zone_plate(frame: Path) -> tuple[int, int]:
+    """Where the moving zone plate is in one frame: the middle of the busiest patch of the chart's
+    open center. The plate travels, and the captures did not start together, so it is somewhere
+    else in each."""
+    import numpy as np
+    from PIL import Image
+
+    with Image.open(frame) as picture:
+        gray = np.asarray(picture.convert("L"), dtype=float)
+    left, top, right, bottom = ZONE_FIELD
+    field = gray[top:bottom, left:right]
+    busy = np.zeros_like(field)
+    busy[:, 1:] += np.abs(np.diff(field, axis=1))
+    busy[1:, :] += np.abs(np.diff(field, axis=0))
+    # the sum over a window the size of the plate, by a running total in each direction
+    h, w = ZONE_SIZE[1], ZONE_SIZE[0]
+    total = np.cumsum(np.cumsum(np.pad(busy, ((1, 0), (1, 0))), axis=0), axis=1)
+    sums = total[h:, w:] - total[:-h, w:] - total[h:, :-w] + total[:-h, :-w]
+    y, x = np.unravel_index(int(np.argmax(sums)), sums.shape)
+    return left + int(x) + w // 2, top + int(y) + h // 2
+
+
+def zone_crops(captures: list[dict], share: Path) -> int:
+    """Cut the zone plate out of each capture's frame, wherever it was at that moment."""
+    from PIL import Image
+
+    made = 0
+    for cap in captures:
+        name = cap["id"].replace("/", "_")
+        frame = share / "frames" / f"{name}.png"
+        cx, cy = find_zone_plate(frame)
+        with Image.open(frame) as picture:
+            w, h = ZONE_SIZE
+            x = min(max(cx - w // 2, 0), picture.width - w)
+            y = min(max(cy - h // 2, 0), picture.height - h)
+            picture.convert("RGB").crop((x, y, x + w, y + h)).save(share / "crops" / f"{name}_zone.png")
+        made += 1
+    return made
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--no-pictures", action="store_true", help="write the figures only")
@@ -216,6 +258,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"{len(captures)} captures, {len(measures)} measures -> {DATA / 'captures.json'}")
     if not args.no_pictures:
         print(f"{copy_pictures(captures, REPORT, SHARE)} crops and {len(captures)} frames -> {SHARE}")
+        print(f"{zone_crops(captures, SHARE)} zone plates cut from the frames")
     return 0
 
 

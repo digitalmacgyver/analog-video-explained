@@ -126,3 +126,43 @@ def test_the_placeholders_render_inside_an_article(tmp_path, ev):
     soup = BeautifulSoup(out.body, "html.parser")
     assert "It fell to 1.80 MHz." in soup.get_text()
     assert soup.find("table") is not None and soup.find("p", string=re.compile("results")) is None
+
+
+def test_a_span_gives_the_lowest_and_the_highest_of_a_figure(ev):
+    frame_combs = ["snell-machhd/composite", "leitch-x50-1/composite", "leitch-x75-a3d-2/composite"]
+    stills = [ev.capture(i)["figures"]["cc_still"] for i in frame_combs]
+    low, high = min(stills, key=lambda f: f["value"]), max(stills, key=lambda f: f["value"])
+    assert ev.span("cc_still", frame_combs) == f"{low['text']} to {high['text']}"
+    assert ev.span("yc.cc_vertical_pct", ["leitch-x75-2/composite"]) == ev.figure("leitch-x75-2/composite",
+                                                                                  "yc.cc_vertical_pct")
+    with pytest.raises(render.RenderError):
+        ev.span("nothing", frame_combs)
+
+
+def test_a_span_is_asked_for_from_an_article(ev):
+    codes = ev.shortcodes()
+    text = codes["span"](["cc_moving", "rows=svideo"], None)
+    values = [c["figures"]["cc_moving"] for c in ev.captures if c["input"] == "S-Video"]
+    assert text == f"{min(values, key=lambda f: f['value'])['text']} to {max(values, key=lambda f: f['value'])['text']}"
+
+
+def test_a_span_can_leave_captures_out(ev):
+    codes = ev.shortcodes()
+    text = codes["span"](["yc.cc_vertical_pct", "rows=composite", "not=leitch-x75-2/composite"], None)
+    others = [c for c in ev.captures if c["input"] == "composite" and c["id"] != "leitch-x75-2/composite"]
+    highest = max(c["detail"]["yc"]["cc_vertical_pct"] for c in others)
+    assert text.endswith(f"to {highest:g}%")
+    with pytest.raises(render.RenderError):
+        codes["span"](["cc_still", "rows=composite", "not=nobody/composite"], None)
+
+
+def test_the_lowest_point_of_a_response_is_looked_up(ev):
+    curve = ev.capture("leitch-x75-2/composite")["detail"]["curve"]
+    mhz, db = min(curve, key=lambda p: p[1])
+    assert ev.figure("leitch-x75-2/composite", "curve.low") == f"{db:.1f} dB".replace("-", "−")
+    assert ev.figure("leitch-x75-2/composite", "curve.low_mhz") == f"{mhz:.2f} MHz"
+
+
+def test_tv_lines_are_spelled_out_for_a_sentence(ev):
+    assert ev.figure("leitch-x75-2/composite", "luma_m6db", "tvl") == "143 TVL"
+    assert ev.figure("leitch-x75-2/composite", "luma_m6db", "tv-lines") == "143 TV lines"
