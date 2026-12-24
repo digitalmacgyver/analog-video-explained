@@ -151,3 +151,84 @@ def test_a_loop_needs_a_start_and_a_length(tiny, tmp_path):
     home.write_text(home.read_text().replace("Welcome.", '{{hero comb_filters comb_filters.mp4 "words"}}'))
     with pytest.raises(Exception, match="hero"):
         build.build(tiny, tmp_path / "out", media=False)
+
+
+# ---- the glossary, gathered from the explainers' own tables --------------------------
+
+WORDS_C = """
+## What the engineers call it
+
+| In the video | The engineers' word | Source |
+|---|---|---|
+| brightness | luminance, or luma; written Y | [@gvg p.24] |
+| the ripple | the color subcarrier | [@gvg p.24] |
+| telling the two apart | Y/C separation | [@gvg p.24] |
+
+## After
+"""
+WORDS_B = """
+## What the engineers call it
+
+| In the video | The engineers' word |
+|---|---|
+| brightness | luminance, or luma; written Y |
+| the short run of ripple | a *burst* |
+"""
+
+
+@pytest.fixture
+def worded(tiny):
+    (tiny / "blogs" / "comb_filters" / "article.md").write_text(
+        "# Comb filters\n\nA fact [@gvg p.24].\n" + WORDS_C)
+    (tiny / "blogs" / "ntsc_color" / "article.md").write_text("# Color on one wire\n\n## A ripple\n\ntext\n" + WORDS_B)
+    site = (tiny / "site" / "site.yml").read_text()
+    (tiny / "site" / "site.yml").write_text(site + """  - id: reference
+    title: Reference
+    pages:
+      - id: glossary
+        title: Glossary
+        slug: reference/glossary
+        source: blogs/reference/glossary.md
+        summary: Words.
+""")
+    (tiny / "blogs" / "reference").mkdir()
+    (tiny / "blogs" / "reference" / "glossary.md").write_text("# Glossary\n\n{{glossary}}\n")
+    return tiny
+
+
+def glossary_rows(out: Path) -> list[list[str]]:
+    table = page(out, "reference/glossary.html").select_one("table.glossary")
+    return [[cell.get_text(" ", strip=True) for cell in row.find_all(["th", "td"])] for row in table.select("tbody tr")]
+
+
+def test_the_glossary_gathers_every_explainers_table_in_order_of_the_engineers_word(worded, tmp_path):
+    report = build.build(worded, tmp_path / "out", media=False)
+    assert report.problems == []
+    rows = glossary_rows(tmp_path / "out")
+    # "a burst" and "the color subcarrier" are filed under b and c, not under a and t
+    assert [r[0] for r in rows] == ["a burst", "the color subcarrier", "luminance, or luma; written Y",
+                                    "Y/C separation"]
+    assert rows[0][1] == "the short run of ripple"
+
+
+def test_a_word_two_explainers_share_is_one_row_that_links_to_both(worded, tmp_path):
+    build.build(worded, tmp_path / "out", media=False)
+    table = page(tmp_path / "out", "reference/glossary.html").select_one("table.glossary")
+    luma = next(row for row in table.select("tbody tr") if "luminance" in row.get_text())
+    assert luma.find_all("td")[0].get_text(strip=True) == "brightness"
+    links = [(a.get_text(strip=True), a["href"]) for a in luma.find_all("a")]
+    assert links == [("Appendix C", "../explainers/comb-filters.html#what-the-engineers-call-it"),
+                     ("Appendix B", "../explainers/color-on-one-wire.html#what-the-engineers-call-it")]
+
+
+def test_the_glossary_leaves_the_sources_to_the_explainers(worded, tmp_path):
+    build.build(worded, tmp_path / "out", media=False)
+    text = page(tmp_path / "out", "reference/glossary.html").select_one("table.glossary").get_text()
+    assert "gvg" not in text and "Grass Valley" not in text and "[@" not in text
+
+
+def test_an_explainer_with_no_table_of_words_is_listed_as_still_open(worded, tmp_path):
+    (worded / "blogs" / "ntsc_color" / "article.md").write_text("# Color on one wire\n\n## A ripple\n\ntext\n")
+    report = build.build(worded, tmp_path / "out", media=False)
+    assert any("color" in todo and "engineers" in todo for todo in report.todos)
+    assert len(glossary_rows(tmp_path / "out")) == 3

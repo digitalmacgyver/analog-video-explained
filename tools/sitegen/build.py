@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import posixpath
+import re
 import shutil
 import subprocess
 from dataclasses import dataclass, field
@@ -101,6 +102,29 @@ def loop(src: Path, start: float, seconds: float, clip: Path, still: Path) -> bo
     return True
 
 
+WORDS_HEADING = "What the engineers call it"
+
+
+def words_table(markdown: str) -> list[tuple[str, str]]:
+    """The rows of an explainer's table of engineers' words: (what the video calls it, the engineers' word)."""
+    section = re.search(rf"^## {re.escape(WORDS_HEADING)}[ \t]*\n(.*?)(?=^## |\Z)", markdown, re.S | re.M)
+    if not section:
+        return []
+    rows = []
+    for line in section.group(1).splitlines():
+        cells = [c.strip() for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
+        if not line.lstrip().startswith("|") or len(cells) < 2 or set(cells[0]) <= set("-: "):
+            continue
+        rows.append((cells[0], cells[1]))
+    return rows[1:]        # the first row is the table's heading
+
+
+def _filed_under(word: str) -> str:
+    """Where a word goes in the alphabet: "a burst" under b, "the color subcarrier" under c."""
+    plain = re.sub(r"[*_`\"“”]", "", word).strip().lower()
+    return re.sub(r"^(?:a|an|the)\s+", "", plain)
+
+
 class Builder:
     def __init__(self, root: Path, out: Path, media: bool):
         self.root, self.out, self.media = Path(root), Path(out), media
@@ -114,7 +138,7 @@ class Builder:
         self.env = Environment(loader=FileSystemLoader(self.root / "site" / "templates"), undefined=StrictUndefined,
                                autoescape=True, trim_blocks=True, lstrip_blocks=True)
         self.codes: dict[str, render.Shortcode] = {"shelf": self._shelf, "hero": self._hero,
-                                                   "all-sources": self._all_sources}
+                                                   "all-sources": self._all_sources, "glossary": self._glossary}
         if (self.root / "site" / "data" / evaldata.REPORT / "captures.json").exists():
             self.codes.update(evaldata.Evaluation.load(self.root).shortcodes())
 
@@ -193,6 +217,40 @@ class Builder:
                 f'aria-label="A toy television drawing a picture, slowed until the moving dot can be seen">'
                 f'<source src="{escape(ctx.link_to("media/home_loop.mp4"))}" type="video/mp4"></video>'
                 f'<div class="hero-words">{text}</div></div>')
+
+    def _glossary(self, args: list[str], ctx: render.Context) -> str:
+        """{{glossary}}: every explainer's table of engineers' words as one table, in order of the engineers'
+        word. A word that several explainers give is one row. The sources stay with the explainers."""
+        name = args[0] if args else "explainers"
+        shelf = next((s for s in self.site.shelves if s.id == name), None)
+        if shelf is None:
+            raise render.RenderError(f"{ctx.page.id}: {{{{glossary}}}} names a shelf that is not in site.yml")
+        rows: dict[str, dict] = {}
+        for p in shelf.pages:
+            if p.status != "published" or not p.source:
+                continue
+            found = words_table((self.root / p.source).read_text(encoding="utf-8"))
+            if not found:
+                ctx.todos.append(f"{p.id!r} has no table under \"{WORDS_HEADING}\", so the glossary has none of "
+                                 f"its engineers' words")
+            for plain, word in found:
+                row = rows.setdefault(_filed_under(word), {"word": word, "plain": [], "pages": []})
+                if plain.lower() not in (x.lower() for x in row["plain"]):
+                    row["plain"].append(plain)
+                if p not in row["pages"]:
+                    row["pages"].append(p)
+        anchor = render.github_anchor(WORDS_HEADING, {})
+        body = []
+        for key in sorted(rows):
+            row = rows[key]
+            links = ", ".join(f'<a href="{escape(ctx.link_to(p.url))}#{anchor}">{escape(p.label or p.title)}</a>'
+                              for p in row["pages"])
+            body.append(f'<tr><th scope="row" data-v="{escape(key, quote=True)}">{render.inline(row["word"])}</th>'
+                        f'<td>{render.inline("; ".join(row["plain"]))}</td><td>{links}</td></tr>')
+        return ('<div class="table-wrap"><table class="sortable glossary">\n<thead><tr>'
+                '<th scope="col" data-sort="text">The engineers\' word</th>'
+                '<th scope="col" data-sort="text">In the videos</th><th scope="col">Explained in</th></tr></thead>\n'
+                '<tbody>\n' + "\n".join(body) + "\n</tbody></table></div>")
 
     def _all_sources(self, args: list[str], ctx: render.Context) -> str:
         items = []

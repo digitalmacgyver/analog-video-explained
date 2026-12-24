@@ -189,16 +189,13 @@ shelves:
         slug: reference/glossary
         source: blogs/reference/glossary.md
         summary: The plain words the videos use, beside the words engineers use for the same things.
-        status: draft
       - id: numbers
         title: NTSC in numbers
         slug: reference/ntsc-numbers
         source: blogs/reference/ntsc_numbers.md
         summary: The figures of the 525-line NTSC signal on one page, each with its source.
-        status: draft
       - id: sources
         title: Sources
         slug: reference/sources
         source: blogs/reference/sources.md
         summary: Every document the articles cite, what each is good for, and where to read it.
-        status: draft
