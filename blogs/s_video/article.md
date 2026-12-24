@@ -7,13 +7,20 @@ travels as one signal, brightness with a ripple of color added on top, and
 the television has to pull the two apart again. Its simple way of doing so
 paints color that was never sent. Appendix B listed three ways of dealing
 with that. The third was not to add the two in the first place, and to give
-each a wire of its own. That is S-Video, and it is the subject of this post.
+each a wire of its own. That is S-Video, and it is the subject of this page.
 
-The post walks through the animation [`s_video.mp4`](media/s_video.mp4). No
-electronics background is needed, but it leans on appendix B: what the
+The video at the top of this page shows it. No electronics background is
+needed, but it leans on appendix B: what the
 ripple is, and what "false color" and "dots" are. By the end you will know
 what is on each of the two wires, why the television's job becomes easy,
 what the four pins of the plug are for, and what two wires cannot do.
+
+The page then goes a step further than the video.
+[Going deeper](#going-deeper) gives the two signals in volts, says why the
+color is still less sharp than the brightness, sets S-Video beside its
+three-wire relative, and lists what a second wire cannot put right.
+{{page eval-svideo "S-Video in, and the capture card alone"}} has the
+measurements of real machines fed on two wires.
 
 The toy is the one from [part 1](../simple_cvbs_signals/article.md) and appendix B: a small picture drawn slowly,
 with a color ripple much coarser than the real one so that it can be seen.
@@ -97,7 +104,8 @@ is left behind in the top plot, in the brightness. The screen shows that as
 ## Two wires
 
 Why were the two added in the first place? Only so that they would fit on
-one wire, or, when the picture is broadcast, in one channel on the air. That
+one wire, or, when the picture is broadcast, in one channel on the
+air.[@watkinson p.5] That
 is a good reason over the air, where a channel is all a station has. It is
 not much of a reason for the short cable between two boxes on the same
 shelf. A cable can have two wires in it as easily as one.
@@ -105,7 +113,8 @@ shelf. A cable can have two wires in it as easily as one.
 ![The sum has gone; the two signals each have a wire](media/stills/s_video_act3/02_two_wires.png)
 
 So the two are never added. One wire carries the brightness, with the sync
-pulses. The other carries the color, with its burst. These are the same two
+pulses. The other carries the color, with its
+burst.[@iec-60933-5; @sony-pvm14l4 p.25] These are the same two
 plots that "Added together" began with, and the middle of the screen, where
 the sum was, is empty.
 
@@ -119,7 +128,8 @@ the false color going as the dot passes.
 
 The maker of one studio monitor put it this way in its instructions: the two
 signals "can be input through this connector, eliminating the interference
-between the two signals, which tends to occur in a composite video signal".
+between the two signals, which tends to occur in a composite video
+signal".[@sony-pvm14l4 p.5]
 
 ## The plug
 
@@ -129,23 +139,26 @@ The cable ends in a small round plug with four pins. Two of them carry the
 two signals. Each of the other two is the return for one of the signals: an
 electrical signal needs a way out and a way back, and here each signal has
 its own. There is a key at the bottom so that the plug goes in only one way
-round. There is no pin for sound: the four are all spoken for.
+round. There is no pin for sound: the four are all spoken
+for.[@sony-pvm14l4 p.25]
 
 On equipment the two signals are lettered **Y**, for brightness, and **C**,
 for color. One home recorder's manual sets the two kinds of socket side by
-side: "VIDEO (composite)" and "S VIDEO (Y/C separate signals)".
+side: "VIDEO (composite)" and "S VIDEO (Y/C separate
+signals)".[@jvc-hrs3800]
 
 The two signals are not the same size. The brightness signal spans one volt
 from the bottom of a sync pulse to white, the same as the one-wire signal
-measured the same way. The color signal is smaller, and its size is given by its
+measured the same way.[@sony-pvm14l4 p.25; @smpte170m p.19] The color signal
+is smaller, and its size is given by its
 burst, because the burst is the one part of it that is the same in every
-picture: 0.286 volt from trough to crest.
+picture: 0.286 volt from trough to crest.[@sony-pvm14l4 p.25]
 
 One thing the two wires do not change: the color is still a ripple, and
 which color it means is still told by its timing against the burst.
 Everything appendix B said about timing still holds. An error of a few
 billionths of a second in the ripple's timing is still an error in color,
-whichever wire the ripple is on.
+whichever wire the ripple is on.[@ennes p.150]
 
 ## Side by side
 
@@ -172,17 +185,129 @@ home video recorder is the great example. It does not record the sum. It
 takes brightness and color apart and puts them on the tape by two different
 methods, and it has them apart again every time it plays. An ordinary
 recorder then adds them together at its output socket, only for the
-television to guess them apart once more. A recorder with an S-Video socket
-skips both steps. How the recorder stores the two on tape is the subject of
+television to guess them apart once more.[@pat-4922331; @sony-svo9500] A
+recorder with an S-Video socket
+skips both steps.[@pat-4922331] How the recorder stores the two on tape is
+the subject of
 [appendix F](../color_under/article.md).
 
 That is also where the name comes from. The connection arrived in the late
-1980s with a better home recorder format, S-VHS, whose S stood for "super".
+1980s with a better home recorder format, S-VHS, whose S stood for
+"super".[@pat-5032900]
 A recorder maker's patent, first filed in June 1987, already speaks of "a
-so-called S (super) output terminal". A television maker's, filed in 1990,
-says the socket is commonly called an "S-terminal". The standard that
+so-called S (super) output terminal".[@pat-4922331] A television maker's,
+filed in 1990,
+says the socket is commonly called an "S-terminal".[@pat-5032900] The
+standard that
 defines the connection, published in 1992, is titled for what it carries:
-"Y/C connector for video systems".
+"Y/C connector for video systems".[@iec-60933-5]
+
+## Going deeper
+
+The video stops at two wires and a plug. This part gives the real sizes, and
+says what the second wire does and does not buy.
+
+### What is on each wire, in volts?
+
+The standard's public summary names the two signals. One is "a Y-signal,
+consisting of luminance + blanking + sync". The other is "a C-signal, the
+same as the modulated chrominance signal of the composite video
+signal".[@iec-60933-5] Nothing new was invented for the second wire: it
+carries the ripple that would have been added to the first.
+
+One studio monitor's manual gives the sizes at its socket. Brightness is
+"1 Vp-p, sync negative": one volt from the lowest point of the signal to the
+highest, with the sync pulses pointing down.[@sony-pvm14l4 p.25] That is the
+one-wire signal's own scale, on which white is 0.714 volt above the signal's
+zero (its blanking level) and the bottom of a sync pulse is 0.286 volt below
+it.[@smpte170m p.19] Color is sized by its burst, "286 mVp-p
+(NTSC)".[@sony-pvm14l4 p.25] The burst is 40 IRE units, the units of
+[part 1](../simple_cvbs_signals/article.md), and 140 of them make one volt:
+40 / 140 is 0.286.[@smpte170m p.8; @smpte170m p.19]
+
+Seen from the front with the key at the bottom, that monitor's socket has
+its two signal pins on top, color on the left and brightness on the right.
+Under each is its own ground: the signal's return.[@sony-pvm14l4 p.25]
+
+### Why is the color still less sharp than the brightness?
+
+Because it was made that way before the two were ever added. The eye sees
+fine detail less well in color than in brightness, so the color is sent with
+less.[@tek-ntsc pp.44-45] The standard smooths the color signals to about
+1.3 MHz before they go onto the ripple, where a broadcast carries brightness
+detail up to 4.2 MHz.[@smpte170m p.5; @watkinson p.11] The second wire
+carries that same ripple, so it holds no more color detail than one wire
+did.[@iec-60933-5] Home tape holds less. One maker's white paper says the
+one-wire signal put narrow limits on the detail in the color, and that VHS
+made them narrower.[@sw-decoder p.1] On a standard VHS tape the color keeps
+"approximately 500 kHz", which is 0.5 MHz.[@pat-5606423]
+
+What two wires protect is the brightness. The simple one-wire television
+cuts a band out of the brightness to be rid of the ripple, "removing high
+frequency luminance" with it.[@watkinson p.35] Older sets of that kind kept
+about 3 MHz of brightness detail.[@pat-4845547] On a wire of its own the
+brightness has no ripple in it, so nothing has to be cut
+out.[@iec-60933-5]
+
+### Where does S-Video sit against component video?
+
+Taking a one-wire signal apart is two jobs: "One is to separate the
+chrominance signal from the luminance; the other is to demodulate the
+chrominance into the original colour difference
+signals."[@watkinson p.34] The first is the guess. The second is reading
+the color off the ripple. The ripple carries two **color-difference
+signals** at once, told apart by their timing against the burst, as
+[appendix B](../ntsc_color/article.md) explains.[@tek-ntsc p.45] S-Video
+spares a television the first job and leaves it the second.[@iec-60933-5]
+
+A third arrangement spares it both. Before any ripple is made, a color
+picture is three signals: brightness and the two color-difference
+signals.[@tek-ntsc p.44] Equipment that keeps all three apart, each on a
+wire of its own, is called **component** video: a test equipment maker's
+primer speaks of "2-wire (Y/C) or 3-wire analog component
+systems".[@tek-ntsc p.40] S-Video is the middle rung of three. The top rung
+is the one later systems kept: "Digital transmission, DVDs and Internet
+delivery all work in the component domain."[@sw-decoder p.1]
+
+### Why does a tape gain the most?
+
+The walk-through gave one reason: a recorder has the two signals apart
+inside it.[@pat-4922331] There is a second. The better guesses of
+[appendix C](../comb_filters/article.md) compare one line with the next,
+and that needs lines that arrive exactly on time. A tape's do not. The
+textbook is blunt: signals as unsteady as a home recorder's "can only be
+separated with a notch filter", which is its name for the simple
+guess.[@watkinson pp.35-36] By that account a tape played down one wire gets
+the simple guess, false color and soft picture included. Down two wires it
+needs none. A maker of studio decoders says as much: a Y/C input "can help
+maintain the quality" when the recorder has the socket.[@sw-decoder p.2]
+How well real machines guess when one wire is all they get is in
+{{page eval-composite "the measurements of composite decoding"}}.
+
+### What can two wires not fix?
+
+**A guess made earlier.** A home recorder that is given a one-wire signal
+to record, a broadcast for one, takes the color out "by a 3.58 MHz bandpass
+filter or comb filter" before recording it: the simple guess, or
+appendix C's.[@sencore-198; @watkinson p.5] Whatever that guess got wrong
+is on the tape, and the S-Video socket hands it on faithfully.
+
+**What leaked on the tape.** Even there the two are not perfectly apart. A
+servicing note says the lowest frequencies of the brightness "mix slightly"
+with the color as recorded.[@sencore-189] One software decoder, given a
+tape's two signals, still runs its comb over the color alone, to remove
+"any luma left in the chroma": any brightness left in the
+color.[@decode-orc-chroma-guide]
+
+**Timing.** A tape's lines come early and late on two wires as on one. Such
+sources "can exhibit a far greater degree of instability", and steadying
+them is the job of the time base corrector of
+[part 3](../time_base_correction/article.md).[@sw-decoder p.2] The two
+wires add a timing of their own: the color must arrive in step with the
+brightness.[@sony-pvm14l4 p.25] The chart used for this site's
+measurements has stripes of color for "Y/C timing tests".[@chart2 p.3]
+{{page eval-svideo "S-Video in, and the capture card alone"}} shows what
+real machines make of a picture that arrives on two wires.
 
 ## What the engineers call it
 
@@ -207,14 +332,16 @@ The video uses plain words. If you read further you will meet these:
 ## What we simplified
 
 - **The ripple is fat.** The toy has 36½ ripples to a line, where the real
-  signal has 227½. The false color on the left-hand screen is correspondingly
+  signal has 227½.[@smpte170m p.8] The false color on the left-hand screen is
+  correspondingly
   coarse. Real false color appears only on detail about as fine as the real
-  ripple: a striped shirt, a herringbone suit.
+  ripple: a striped shirt, a herringbone suit.[@watkinson p.35]
 - **The one-wire television is the simplest there is.** It takes the average
   over one ripple as the brightness and the rest as color. Televisions with a
   comb filter ([appendix C](../comb_filters/article.md)) guess better. The monitor whose instructions are
   quoted above has one for its one-wire input, "to make more accurate Y/C
-  separation". Two wires matter most to a set that guesses simply.
+  separation".[@sony-pvm14l4 p.5] Two wires matter most to a set that guesses
+  simply.
 - **Two wires are not perfect either.** Look closely at the right-hand screen
   and the edges of the green and magenta patches are a little soft. The
   television still has to read the color off a ripple, which takes it about
@@ -225,15 +352,17 @@ The video uses plain words. If you read further you will meet these:
   movement so that you can see what goes where.
 - **The drawing of the plug is a diagram.** The four pins are laid out as in
   one maker's drawing of its socket, seen from the front: the two signals
-  above, each one's return beneath it. Pins are named by what they carry and
+  above, each one's return beneath it.[@sony-pvm14l4 p.25] Pins are named by
+  what they carry and
   not by number, because the standard that numbers them is sold and was not
   read for this post.
 - **The sizes are the North American ones.** In the European system the
-  color signal's burst is 0.3 volt.
+  color signal's burst is 0.3 volt.[@sony-pvm14l4 p.25]
 - **The two wires must keep step with each other.** If the color arrived
   later than the brightness it would be painted to one side of where it
   belongs. The monitor quoted above asks for the two within a tenth of a
-  millionth of a second of each other. The toy's two wires are exactly in
+  millionth of a second of each other.[@sony-pvm14l4 p.25] The toy's two
+  wires are exactly in
   step.
 - **"One wire first" is tidier than life.** The toy splits the one-wire
   picture with the same simple guess as the left-hand television, so the two
@@ -241,47 +370,70 @@ The video uses plain words. If you read further you will meet these:
   worse. The point stands either way: whatever it got wrong stays wrong.
 - **Every line of the picture is the same,** and the screens run slowly: a
   picture every four seconds in the side-by-side, where a real set paints
-  about thirty a second.
+  about thirty a second.[@smpte170m p.8]
 - **Where the two signals come from is left out.** A camera makes three
   signals, one for each of three colors, and turns them into brightness and
-  a color signal. Appendix B has a little more on that.
+  a color signal.[@pritchard p.72; @tek-ntsc p.44] Appendix B has a little
+  more on that.
 
 ## The real numbers, and where they come from
 
 | Quantity | Value | Source |
 |---|---|---|
-| What the two signals are | "a Y-signal, consisting of luminance + blanking + sync, and a C-signal, the same as the modulated chrominance signal of the composite video signal" | IEC 60933-5:1992, catalogue abstract (the standard itself was not read) |
-| What the connection is for | "the transfer of video signals between two pieces of equipment" | same |
-| Its name in the standard | "Y/C connector for video systems" | same |
-| Why it helps | "eliminating the interference between the two signals, which tends to occur in a composite video signal" | Sony PVM-14L4 monitor, operating instructions (2001), p. 5 |
-| The plug | "Y/C IN connector (4-pin mini-DIN)" | same, p. 25 |
-| The four pins | a signal pin and a "GND" pin for each of Y and C | same, p. 25 |
-| Size of the brightness signal | "1 Vp-p, sync negative, 75 ohms" | same, p. 25 |
-| Size of the color signal | "286 mVp-p (NTSC)/ 300 mVp-p (PAL)", measured on the burst | same, p. 25 |
-| The same two sizes in the series' own units | the one-wire signal is 140 units from the bottom of a sync pulse to white, and "140 IRE units = 1.0 V p-p"; the burst is 40 units, and 40 / 140 = 0.286 | SMPTE 170M-2004, p. 19 and p. 8 |
-| The two wires in step | "Delay time between Y and C: within 0 ±100 nsec." | Sony PVM-14L4, p. 25 |
-| What that monitor does with one wire | "a comb filter activates to make more accurate Y/C separation" | same |
-| The two sockets' names on a home recorder | "either VIDEO (composite) or S VIDEO (Y/C separate signals)" | JVC HR-S3800U video recorder, instructions |
-| The two mistakes, by name | it "eliminates interference effects such as cross-color and cross-luminance" | U.S. patent 5,032,900 (filed 30 April 1990) |
-| A perfect guess does not exist | "Ideal separation is impossible" | Watkinson, *The Engineer's Guide to Decoding & Encoding* (1994), p. 34 |
-| Fine detail read as color | "Herringbone suits and zebras at the right distance from the camera" | Watkinson, p. 35 |
-| How little timing error changes a color | "a signal time-base accuracy of a few nanoseconds" | Ennes, *Television Broadcasting: Systems Maintenance* (1978), p. 150 |
-| A recorder keeps the two apart | "a luminance signal and a carrier chrominance signal are separated and then recorded on the magnetic tape", then "mixed or added to each other" on playback "to provide a composite color video signal" | U.S. patent 4,922,331 (priority date 23 June 1987) |
-| What adding and splitting again costs | "the risk that the quality of the color video signal will be deteriorated in the course of the repeated separation and mixing together" | same |
-| The two kept apart in a recorder's own specification | brightness: "Luminance FM recording"; the color is listed separately, recorded by another method | Sony SVO-9500MDP video recorder, operating instructions |
-| The S | "a so-called S (super) output terminal arrangement"; an output connector "commonly called an", in its words, "S-terminal"; a format name "which stands for", again in its words, "super VHS" | U.S. patent 4,922,331; U.S. patent 5,032,900 |
-| The better picture of S-VHS belongs to the tape, not the cable | "horizontal resolution of 400 lines, comparing with the 230 lines of resolution of conventional VHS recordings" | JVC HR-S3800U, instructions |
-| Two-wire connections in the trade | "2-wire (Y/C)" | Tektronix, *NTSC Video Measurements* (2003), p. 40 |
+| What the two signals are | "a Y-signal, consisting of luminance + blanking + sync, and a C-signal, the same as the modulated chrominance signal of the composite video signal" | [@iec-60933-5] |
+| What the connection is for | "the transfer of video signals between two pieces of equipment" | [@iec-60933-5] |
+| Its name in the standard | "Y/C connector for video systems" | [@iec-60933-5] |
+| Why it helps | "eliminating the interference between the two signals, which tends to occur in a composite video signal" | [@sony-pvm14l4 p.5] |
+| The plug | "Y/C IN connector (4-pin mini-DIN)" | [@sony-pvm14l4 p.25] |
+| The four pins | a signal pin and a "GND" pin for each of Y and C; in the drawing the two signal pins are the upper pair, color on the left | [@sony-pvm14l4 p.25] |
+| Size of the brightness signal | "1 Vp-p, sync negative, 75 ohms" | [@sony-pvm14l4 p.25] |
+| Size of the color signal | "286 mVp-p (NTSC)/ 300 mVp-p (PAL)", measured on the burst | [@sony-pvm14l4 p.25] |
+| The same two sizes in the series' own units | the one-wire signal is 140 units from the bottom of a sync pulse to white, and "140 IRE units = 1.0 V p-p"; the burst is 40 units, and 40 / 140 = 0.286 | [@smpte170m p.19; @smpte170m p.8] |
+| White and sync on that scale | white +0.714 V and sync −0.286 V, measured from the blanking level | [@smpte170m p.19] |
+| The two wires in step | "Delay time between Y and C: within 0 ±100 nsec." | [@sony-pvm14l4 p.25] |
+| What that monitor does with one wire | "a comb filter activates to make more accurate Y/C separation" | [@sony-pvm14l4 p.5] |
+| The two sockets' names on a home recorder | "either VIDEO (composite) or S VIDEO (Y/C separate signals)" | [@jvc-hrs3800] |
+| The two mistakes, by name | it "eliminates interference effects such as cross-color and cross-luminance" | [@pat-5032900] |
+| A perfect guess does not exist | "Ideal separation is impossible" | [@watkinson p.34] |
+| Fine detail read as color | "Herringbone suits and zebras at the right distance from the camera" | [@watkinson p.35] |
+| How little timing error changes a color | "a signal time-base accuracy of a few nanoseconds" | [@ennes p.150] |
+| Why one wire | "the addition of colour should not increase the bandwidth of the TV channel" | [@watkinson p.5] |
+| A recorder keeps the two apart | "a luminance signal and a carrier chrominance signal are separated and then recorded on the magnetic tape", then "mixed or added to each other" on playback "to provide a composite color video signal" | [@pat-4922331] |
+| What adding and splitting again costs | "the risk that the quality of the color video signal will be deteriorated in the course of the repeated separation and mixing together" | [@pat-4922331] |
+| The two kept apart in a recorder's own specification | brightness: "Luminance FM recording"; the color is listed separately, recorded by another method | [@sony-svo9500] |
+| The S | "a so-called S (super) output terminal arrangement"; an output connector "commonly called an", in its words, "S-terminal"; a format name "which stands for", again in its words, "super VHS" | [@pat-4922331; @pat-5032900] |
+| The better picture of S-VHS belongs to the tape, not the cable | "horizontal resolution of 400 lines, comparing with the 230 lines of resolution of conventional VHS recordings" | [@jvc-hrs3800] |
+| Two-wire and three-wire connections in the trade | "2-wire (Y/C) or 3-wire analog component systems"; "signals in NTSC, Y/B-Y/R-Y and Y/C formats" | [@tek-ntsc p.40] |
+| Why color is sent with less detail | "we can't see fine detail nearly as well for changes in coloring as we can for changes in luminance" | [@tek-ntsc p.44] |
+| Detail in the color signals | "less than 2 db down at 1.3 MHz" | [@smpte170m p.5] |
+| Detail in broadcast brightness | "The composite signal should be band-limited to 4.2 MHz for broadcast." | [@watkinson p.11] |
+| Color on one wire, and on home tape | "had to put narrow limits on color bandwidth. This was compounded by the ubiquitous VHS system." | [@sw-decoder p.1] |
+| Color on a standard VHS tape | "approximately 500 kHz on both sides" of the frequency it is recorded at | [@pat-5606423] |
+| What the simple guess costs the brightness | "removed chroma from the composite signal as well as removing high frequency luminance"; "the 3 MHz utilized in older TV receivers wherein a 3.58 MHz trap is used" | [@watkinson p.35; @pat-4845547] |
+| The two jobs of taking one wire apart | "One is to separate the chrominance signal from the luminance; the other is to demodulate the chrominance into the original colour difference signals." | [@watkinson p.34] |
+| Two color signals on one ripple | "maintained in phase quadrature (90 degrees apart) so the B-Y and R-Y information can be kept separated" | [@tek-ntsc p.45] |
+| Three signals before any ripple | "luminance (Y) and color difference components (B-Y and R-Y)" | [@tek-ntsc p.44] |
+| Where three signals are used | "Digital transmission, DVDs and Internet delivery all work in the component domain." | [@sw-decoder p.1] |
+| A tape on one wire gets the simple guess | "Unstable signals such as from colour-under VCRs can only be separated with a notch filter." | [@watkinson p.36] |
+| A decoder maker's advice | "A choice of Y/C input can help maintain the quality if the VTR is equipped with an S-VHS connector or equivalent Y/C feed." | [@sw-decoder p.2] |
+| A recorder guesses too, when it records one wire | the color "is separated from the NTSC composite video signal by a 3.58 MHz bandpass filter or comb filter" | [@sencore-198] |
+| The two are not perfectly apart on tape | "The lower frequencies of the luminance signal mix slightly with the down-converted chroma signal." | [@sencore-189] |
+| Cleaning the color of a two-signal source | a comb "on the chroma channel alone, where it removes noise (and any luma left in the chroma)" | [@decode-orc-chroma-guide] |
+| A tape's unsteady timing | "These sources can exhibit a far greater degree of instability" | [@sw-decoder p.2] |
+| Checking that the two wires are in step | stripes of color "useful for chroma resolution and Y/C timing tests" | [@chart2 p.3] |
 
-Page numbers are pages of the PDF files. The books and the SMPTE standard are
-in the project's reference library. The manuals, the patents and the IEC
-catalogue page were found on the web for this appendix. What was read of
+Page numbers are pages of the PDF files. The books, the booklets and the
+SMPTE standard are in the project's reference library. The manuals, the
+patents, the servicing notes, the software project's page and the IEC
+catalog page were read on the web on 22 December 2026. What was read of
 each, with every quotation checked against the text as fetched, is filed in
-the reference index under `web_s_video` (see `docs/reference_index.md`).
+the reference index, most of it under `web_s_video` (see
+`docs/reference_index.md`).
 
 Three cautions about those sources. The IEC standard is sold, and only its
 public abstract was read, so its own drawing and pin numbers are not used
-here. The two patents and the abstract could be read only through a fetching
+here. Three of the patents (4,922,331, 5,032,900 and 5,606,423) and the
+abstract could be read only through a fetching
 tool and not downloaded, so their quotations were read twice but could not
 be checked by program. And nothing here says who built the first S-Video
 recorder or when it went on sale: the usual answer (JVC, in 1987) could not
