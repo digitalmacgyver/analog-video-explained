@@ -1,7 +1,7 @@
 {
  "checked": "2026-12-24",
  "summary": {
-  "ok": 86
+  "ok": 104
  },
  "links": [
   {
@@ -92,7 +92,7 @@
    ],
    "status": 200,
    "result": "ok",
-   "moved_to": "https://ia801909.us.archive.org/5/items/tech-tip-index-6-93/TT198p%20-%20Troubleshooting%20VCR%20Chroma%20Circuits%20Using%20The%20VC93.pdf"
+   "moved_to": "https://dn720900.ca.archive.org/0/items/tech-tip-index-6-93/TT198p%20-%20Troubleshooting%20VCR%20Chroma%20Circuits%20Using%20The%20VC93.pdf"
   },
   {
    "url": "https://decode-orc.github.io/decode-orc/gui-user-guide/stages/chroma-decoder-guide/",
@@ -101,6 +101,14 @@
     "explainers/kinds-of-time-base-corrector.html",
     "explainers/s-video.html",
     "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://digitalmacgyver.github.io/analog-video-explained/index.html",
+   "pages": [
+    "404.html"
    ],
    "status": 200,
    "result": "ok"
@@ -176,6 +184,174 @@
    "url": "https://github.com/decode-orc/decode-orc/blob/f3b9adde39f804d82db75382b6e479f27cd68a85/orc/plugins/stages/sinks/common/decoders/ntsc3d_comb.h",
    "pages": [
     "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/digitalmacgyver/analog-video-explained",
+   "pages": [
+    "evaluation/all-results.html",
+    "evaluation/composite-decoding.html",
+    "evaluation/index.html",
+    "evaluation/levels-and-clipping.html",
+    "evaluation/reading-the-measures.html",
+    "evaluation/s-video-and-the-capture-card.html",
+    "evaluation/the-test.html",
+    "evaluation/what-tbc-on-changes.html",
+    "explainers/color-on-one-wire.html",
+    "explainers/comb-filters.html",
+    "explainers/fitting-a-color-picture-onto-tape.html",
+    "explainers/how-a-television-draws-a-picture.html",
+    "explainers/kinds-of-time-base-corrector.html",
+    "explainers/s-video.html",
+    "explainers/sending-the-picture-through-the-air.html",
+    "explainers/the-time-base-corrector.html",
+    "explainers/why-videotape-wobbles.html",
+    "index.html",
+    "reference/glossary.html",
+    "reference/ntsc-numbers.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/digitalmacgyver/analog-video-explained/blob/main/LICENSE",
+   "pages": [
+    "evaluation/all-results.html",
+    "evaluation/composite-decoding.html",
+    "evaluation/index.html",
+    "evaluation/levels-and-clipping.html",
+    "evaluation/reading-the-measures.html",
+    "evaluation/s-video-and-the-capture-card.html",
+    "evaluation/the-test.html",
+    "evaluation/what-tbc-on-changes.html",
+    "explainers/color-on-one-wire.html",
+    "explainers/comb-filters.html",
+    "explainers/fitting-a-color-picture-onto-tape.html",
+    "explainers/how-a-television-draws-a-picture.html",
+    "explainers/kinds-of-time-base-corrector.html",
+    "explainers/s-video.html",
+    "explainers/sending-the-picture-through-the-air.html",
+    "explainers/the-time-base-corrector.html",
+    "explainers/why-videotape-wobbles.html",
+    "index.html",
+    "reference/glossary.html",
+    "reference/ntsc-numbers.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/digitalmacgyver/analog-video-explained/blob/main/blogs/color_under/script.md",
+   "pages": [
+    "explainers/fitting-a-color-picture-onto-tape.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/digitalmacgyver/analog-video-explained/blob/main/blogs/comb_filters/script.md",
+   "pages": [
+    "explainers/comb-filters.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/digitalmacgyver/analog-video-explained/blob/main/blogs/helical_scan_timing/script.md",
+   "pages": [
+    "explainers/why-videotape-wobbles.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/digitalmacgyver/analog-video-explained/blob/main/blogs/ntsc_color/script.md",
+   "pages": [
+    "explainers/color-on-one-wire.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/digitalmacgyver/analog-video-explained/blob/main/blogs/rf_broadcast/script.md",
+   "pages": [
+    "explainers/sending-the-picture-through-the-air.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/digitalmacgyver/analog-video-explained/blob/main/blogs/s_video/script.md",
+   "pages": [
+    "explainers/s-video.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/digitalmacgyver/analog-video-explained/blob/main/blogs/simple_cvbs_signals/script.md",
+   "pages": [
+    "explainers/how-a-television-draws-a-picture.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/digitalmacgyver/analog-video-explained/blob/main/blogs/tbc_kinds/script.md",
+   "pages": [
+    "explainers/kinds-of-time-base-corrector.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/digitalmacgyver/analog-video-explained/blob/main/blogs/time_base_correction/script.md",
+   "pages": [
+    "explainers/the-time-base-corrector.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/digitalmacgyver/analog-video-explained/blob/main/viz/color_under_project_plan.md",
+   "pages": [
+    "explainers/fitting-a-color-picture-onto-tape.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/digitalmacgyver/analog-video-explained/blob/main/viz/helical_scan_project_plan.md",
+   "pages": [
+    "explainers/why-videotape-wobbles.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/digitalmacgyver/analog-video-explained/blob/main/viz/rf_broadcast_project_plan.md",
+   "pages": [
+    "explainers/sending-the-picture-through-the-air.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/digitalmacgyver/analog-video-explained/blob/main/viz/tbc_kinds_project_plan.md",
+   "pages": [
+    "explainers/kinds-of-time-base-corrector.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/digitalmacgyver/analog-video-explained/blob/main/viz/time_base_corrector_project_plan.md",
+   "pages": [
+    "explainers/the-time-base-corrector.html"
    ],
    "status": 200,
    "result": "ok"
@@ -803,6 +979,34 @@
     "evaluation/levels-and-clipping.html",
     "evaluation/reading-the-measures.html",
     "evaluation/the-test.html",
+    "reference/ntsc-numbers.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://www.manim.community/",
+   "pages": [
+    "evaluation/all-results.html",
+    "evaluation/composite-decoding.html",
+    "evaluation/index.html",
+    "evaluation/levels-and-clipping.html",
+    "evaluation/reading-the-measures.html",
+    "evaluation/s-video-and-the-capture-card.html",
+    "evaluation/the-test.html",
+    "evaluation/what-tbc-on-changes.html",
+    "explainers/color-on-one-wire.html",
+    "explainers/comb-filters.html",
+    "explainers/fitting-a-color-picture-onto-tape.html",
+    "explainers/how-a-television-draws-a-picture.html",
+    "explainers/kinds-of-time-base-corrector.html",
+    "explainers/s-video.html",
+    "explainers/sending-the-picture-through-the-air.html",
+    "explainers/the-time-base-corrector.html",
+    "explainers/why-videotape-wobbles.html",
+    "index.html",
+    "reference/glossary.html",
     "reference/ntsc-numbers.html",
     "reference/sources.html"
    ],

@@ -42,44 +42,47 @@ written). `site/site.yml` is the record; this table is the summary.
 | | NTSC in numbers | `blogs/reference/ntsc_numbers.md` | live |
 | | Sources | `blogs/reference/sources.md` | live |
 
-**Where it stands (2026-12-24).** All 21 pages are written and built; the
-three Part 2 pages are named as planned. The build's own check finds no
-problem, all 86 outside links answer (`site/link_check.json`), and every
-video plays and jumps to its acts from the preview server. The eight
-evaluation pages were checked sentence by sentence against the measurement
-file by a fresh reviewer; its findings (a wrong count, a quotation given to
-the wrong input, inferences worded as fact, faults laid at two devices that
-were recorded through the card's analog inputs) are corrected. Nothing has
-been pushed. What is still open is listed by `tools/build_site.py --todo`: the
-site's address, the repo's address, the nine YouTube ids, and the Part 2
-pages. The branch `site` is kept unmerged for now, at the author's word.
+**Where it stands (2026-12-24).** The site is published. All 21 pages are
+written and built; the three Part 2 pages are named as planned. The author
+made the GitHub repo `digitalmacgyver/analog-video-explained` and asked for
+the first push: the sources are on `main` and the built site is the branch
+`gh-pages`, served at
+<https://digitalmacgyver.github.io/analog-video-explained/>. The build's own
+check finds no problem, all 104 outside links answer
+(`site/link_check.json`), every page as served is the same file as the one
+built, and a video fetched in part answers as a browser needs for jumping
+to an act. The whole test suite passed on the tree that was pushed. The
+eight evaluation pages were checked sentence by sentence against the
+measurement file by a fresh reviewer, and its findings are corrected. The
+written pages follow `blogs/STYLE_GUIDE.md`. What is still open is listed
+by `tools/build_site.py --todo`: the nine YouTube ids and the Part 2 pages.
 
-**To publish** (only on the author's word):
+**Before the first push the history was cleaned** (2026-12-24), because a
+push shows every old commit as well as the newest:
 
-1. **The author address in the commits.** The author chose a public address
-   on 2026-12-24 and it is set for this repo (`git config user.email`), so
-   new commits carry it. The commits made before then carry another one,
-   and the author's choice is to change them at publish time, before the
-   first push. It rewrites every commit id and no file (rehearsed on a copy:
-   all 121 commits, every tree unchanged). Keep a copy of the old history
-   first (`git bundle create <somewhere on the share> --all`), then, with
-   `OLD` the old address and `NEW` the public one:
+- every commit's author address is the public one the author chose;
+- one line of `tools/docs_index/AGENT_BRIEF.md` that named a local folder
+  reads in every commit as it does now;
+- the photo of the layout sketch (`animation_sketch.jpeg`) carries no
+  camera data in any commit. The picture itself is unchanged, pixel for
+  pixel.
 
-   ```bash
-   FILTER_BRANCH_SQUELCH_WARNING=1 OLD_ADDR="$OLD" NEW_ADDR="$NEW" git filter-branch --env-filter '
-     [ "$GIT_AUTHOR_EMAIL" = "$OLD_ADDR" ] && export GIT_AUTHOR_EMAIL="$NEW_ADDR"
-     [ "$GIT_COMMITTER_EMAIL" = "$OLD_ADDR" ] && export GIT_COMMITTER_EMAIL="$NEW_ADDR"
-     true' -- --branches
-   git log --all --format='%ae %ce' | tr ' ' '\n' | sort -u     # one address only
-   ```
+Every commit id changed and nothing else did: the old and new histories
+were compared commit by commit (messages, dates, parents, and no file
+different but those two). The history as it was is kept off the repo, in
+`backups/repo_before_first_push_2026-12-24.bundle` beside the rendered
+videos on the share.
 
-   Two old commits also hold the local login name in a path (`git log --all
-   -S` finds them). A push of the whole history shows it; show the author
-   before pushing.
-2. Set `repo_url` and `base_url` in `site/site.yml`, build with
-   `tools/build_site.py --check`, run `tools/check_links.py`.
-3. `tools/publish_site.py` makes the branch `gh-pages` as one commit holding
-   exactly the built folder. It never pushes; it prints the command.
+**To publish again** (only on the author's word):
+
+1. Build with `tools/build_site.py --check`, then `tools/check_links.py`.
+2. Look at what the push makes public: no local path, login name or private
+   address in a file or a commit message, no camera data in a picture.
+3. `git push origin main`.
+4. `tools/publish_site.py` makes the branch `gh-pages` as one commit holding
+   exactly the built folder; `git push --force origin gh-pages` sends it
+   (the branch is replaced each time). GitHub Pages serves it within a
+   minute or two.
 
 ## The practical discussion of time base correctors
 
@@ -183,12 +186,11 @@ work.
 - **Ids.** Each video's id goes in `site/site.yml` when it is uploaded; the
   page then shows "Watch on YouTube" under its player.
 
-## Needed from the author before publishing
+## Needed from the author
 
-- The repo's name (suggested: `analog-video`); the author will create it.
-- A look at what the push makes public: the prompts, plans and session
-  notes that are in the repo.
-- The nine YouTube ids, when the uploads exist.
+- The nine YouTube ids, when the uploads exist. A page then shows "Watch on
+  YouTube" under its player.
+- A word on the end cards (above), now that the site has an address.
 
 Answered on 2026-12-24:
 
@@ -196,8 +198,11 @@ Answered on 2026-12-24:
   covers the code now covers the articles and videos too (`license` in
   `site/site.yml`; the footer states it). Quotations and the test chart are
   not the author's to license, and the footer says so.
-- **Author address:** a public one, set for this repo; the old commits are
-  changed at publish time (step 1 above).
+- **Author address:** a public one, set for this repo; the old commits were
+  changed before the first push.
+- **Repo:** `digitalmacgyver/analog-video-explained`, made by the author,
+  who asked for the check for stray files, the merge of `site` into `main`
+  and the first push.
 - **Devices:** the maker and model of all fourteen, in
   `site/data/sw2_2026-12-20/devices.yml` (`models`) and shown by
   `{{devices}}` on "The test" and "All results". The recordings by file
