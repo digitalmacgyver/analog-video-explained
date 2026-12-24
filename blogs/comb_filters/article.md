@@ -9,14 +9,18 @@ handed the two added together and has to pull them apart, and the simple way
 of doing that goes wrong in two places. Fine stripes are painted in color
 that was never sent, and dots are left where two colors meet.
 
-This post walks through the animation
-[`comb_filters.mp4`](media/comb_filters.mp4), which shows the cure. It is
-called a comb filter, and it comes in several kinds. You will meet the names
-"2D", "3D" and "adaptive" in television menus, on the chips inside
-televisions and recorders, and in capture software. By the end you will know
-what each one does, what each still gets wrong, and why they were built in
-that order. No electronics background is
-needed, but appendix B is: this one starts where it stopped.
+The video at the top of this page shows the cure. It is called a comb
+filter, and it comes in several kinds. You will meet the names "2D", "3D"
+and "adaptive" in television menus, on the chips inside televisions and
+recorders, and in capture software. By the end you will know what each one
+does, what each still gets wrong, and why they were built in that order. No
+electronics background is needed, but appendix B is: this one starts where
+it stopped.
+
+The page then goes a step further than the video. [Going deeper](#going-deeper)
+gives the real frequencies, says where the odd name comes from, and counts
+what each kind costs. {{page eval-composite "The measurements"}} show the
+same three kinds at work inside real machines.
 
 The toy is the same as before, with more lines so that a picture can change
 from top to bottom: 15 lines to a picture and 36½ ripples to a line, drawn
@@ -65,10 +69,11 @@ colored patches.
 The ripple on this line is upside down compared with the line before. The
 close-up shows the two as mirror images.
 
-That was built in. The real signal has exactly 227½ ripples to a line. After
-a whole number of ripples the next line would start in step with this one.
-The odd half ripple puts it exactly out of step: where one line has a crest,
-the next has a trough. The toy has 36½, so it does the same.
+That was built in. The real signal has exactly 227½ ripples to a
+line.[@smpte170m p.8] After a whole number of ripples the next line would
+start in step with this one. The odd half ripple puts it exactly out of
+step: where one line has a crest, the next has a trough.[@gvg p.24] The toy
+has 36½, so it does the same.
 
 Now the arithmetic is easy.
 
@@ -89,9 +94,10 @@ green and magenta is clean too.
 
 ![Whole pictures: the simple way, and comparing lines](media/stills/comb_filters_act1/07_side_by_side.png)
 
-Engineers call this a **line comb**. The odd name comes from a graph this
-post does not need: drawn the engineers' way, what such a filter lets
-through looks like the teeth of a comb.
+Engineers call this a **line comb**.[@watkinson p.37] The odd name comes
+from a graph the video does not need: drawn the engineers' way, what such a
+filter lets through looks like the teeth of a comb. The graph is under
+[Why it is called a comb](#why-it-is-called-a-comb).
 
 ## Where two lines differ
 
@@ -111,7 +117,7 @@ comb finds color on a line that had none.
 
 On the screen, half a ripple in the brightness is a row of dots. They hang
 along the top and bottom edge of anything colored, and engineers call them
-hanging dots.
+hanging dots.[@sw-decoder p.5]
 
 The cure is to stop insisting on the line before.
 
@@ -130,7 +136,9 @@ and thin color there. On the right, the comb that picks its neighbor: no
 dots.
 
 It looks up and down as well as along the line, and engineers call it a
-**2D comb**.
+**2D comb**. A patent of 1989 describes exactly this choice: a filter that
+"selects the line above or the line below" to suit the colors around the
+line it is working on.[@pat-4845547]
 
 ## Back in time
 
@@ -148,13 +156,13 @@ There is one more place to look.
 
 ![This line over the same line of the picture before](media/stills/comb_filters_act3/03_one_picture_earlier.png)
 
-A television picture is sent again and again, about thirty times a second.
-So for every spot on the screen there is the same spot, one whole picture
-earlier. If nothing has moved, it is exactly alike: stripes, edges and all.
+A television picture is sent again and again, about thirty times a
+second.[@smpte170m p.8] So for every spot on the screen there is the same
+spot, one whole picture earlier. If nothing has moved, it is exactly alike: stripes, edges and all.
 
 And the ripple there is upside down again. A picture has 525 lines, an odd
 number. With 227½ ripples to a line, a whole picture holds 119,437½ ripples:
-once more, a whole number and a half.
+once more, a whole number and a half.[@gvg p.24]
 
 ![Up close: this picture's ripple and the last picture's are mirror images](media/stills/comb_filters_act3/04_upside_down_again.png)
 
@@ -163,9 +171,9 @@ ripple cancels. Take one from the other and the brightness cancels.
 
 ![Whole pictures: a 2D comb, and comparing with the picture before](media/stills/comb_filters_act3/05_side_by_side.png)
 
-On a picture that is standing still this is exact. There is no false color
-on the leaning stripes and no dots anywhere. It looks back in time as well
-as up, down and along, and engineers call it a **3D comb**.
+On a picture that is standing still this is exact.[@sw-decoder p.5] There
+is no false color on the leaning stripes and no dots anywhere. It looks back
+in time as well as up, down and along, and engineers call it a **3D comb**.
 
 Notice what it has not done. It has not sharpened anything or added any
 detail. Every stripe on the right-hand screen was in the signal all along.
@@ -182,7 +190,8 @@ something has moved, this picture and the one before are not alike, and the
 3D comb is in the same trouble as the line comb at an edge, only worse. It
 adds and subtracts two different pictures. The result is a mess of dots and
 false color, and the mess follows the movement around. Everything that kept
-still is as clean as before.
+still is as clean as before. One textbook puts it bluntly: "even the
+slightest image motion will result in cross effects and blur."[@watkinson p.36]
 
 ## Spot by spot
 
@@ -200,7 +209,7 @@ which way it leaned:
   like the 2D comb.
 - **Where even those are not alike**, it falls back on the simple way.
 
-Engineers call this an **adaptive comb**. It is not perfect. Look at the
+Engineers call this an **adaptive comb**.[@sw-decoder p.5] It is not perfect. Look at the
 strip just behind the moving patches, where leaning stripes have just been
 uncovered. They are new, so the picture before is no use, and they lean, so
 the neighboring lines are no use either. That strip is painted the simple
@@ -222,15 +231,21 @@ one picture over another, and expects each spot to fall exactly on the same
 spot. The signal off a videotape does not do that: its lines arrive early
 and late, as [part 2](../helical_scan_timing/article.md) showed. Until that
 is put right there is nothing to compare. Putting it right is the job of the
-time base corrector of [part 3](../time_base_correction/article.md). The two
-are separate machines doing separate jobs. A comb filter does not correct
-timing, and "2D" and "3D" are not kinds of time base corrector. One chip
-made for televisions and recorders does both jobs, and its maker lists them
-as two separate features.
+time base corrector of [part 3](../time_base_correction/article.md). The
+textbook is firm about it: comparing lines or pictures "cannot be used on
+PAL or NTSC signals unless they are perfectly stable", and an unsteady
+signal off a home recorder can only be separated the simple
+way.[@watkinson p.36]
+
+The two are separate machines doing separate jobs. A comb filter does not
+correct timing, and "2D" and "3D" are not kinds of time base corrector. One
+chip made for televisions and recorders does both jobs, and its maker lists
+them as two separate features.[@ti-tvp5160]
 
 **None of it is needed if the two never share a wire.** The whole problem
 comes from adding brightness and color together. Keep them on two wires all
-the way and there is nothing to pull apart. That is S-Video, and [appendix D](../s_video/article.md).
+the way and there is nothing to pull apart. That is S-Video, and
+[appendix D](../s_video/article.md).[@sw-decoder p.2]
 
 ## The ladder in numbers
 
@@ -252,6 +267,115 @@ plain line comb does a little better than the 2D comb. The toy's 2D comb
 refuses to lean on a neighbor that is not alike, and on those stripes that
 leaves it with the simple way. The line comb leans regardless, which
 happens to help a little there and is what makes the dots at an edge.
+
+## Going deeper
+
+The video stops at what each comb does. This part is for a reader who wants
+the real numbers and the engineers' way of looking at it.
+
+### The real frequencies
+
+The ripple is the **color subcarrier**, and it runs at 3.579545 MHz: about
+3.58 million ripples a second. A line lasts 63.556 µs, so there are
+15,734.26 lines a second. Divide one by the other and you get the 227½
+ripples to a line that everything above depends on.[@smpte170m pp.7-8]
+
+The half was chosen. The subcarrier was set at "an odd multiple of half line
+rate; 227.5 times to be precise", so that the color would turn over from one
+line to the next.[@watkinson p.24] One reason had nothing to do with combs.
+On a black-and-white set the ripple makes the picture "alternately too dark
+or too bright". Because it turns over every line and every picture, the
+effect cancels "over pairs of lines and over pairs of frames", and the set's
+owner hardly sees it.[@watkinson p.26] A comb filter uses the same property
+for a different purpose.
+
+### Why it is called a comb
+
+Most of a picture is the same from one line to the next. A signal that
+repeats every line has its energy at the line rate and at whole multiples of
+it: 15,734 Hz, twice that, three times that, and so on up. The color, turned
+over on every line, repeats every two lines, so its energy falls half-way
+between those multiples. In the textbook's words, "the luminance repeats at
+multiples of line rate with the chroma between."[@watkinson p.37]
+
+Brightness and color share the same band, but they are interleaved in it,
+like the teeth of two combs pushed together.
+
+Now look at what adding two lines does. Write this line as Y + C: the
+brightness Y, plus the color ripple C. If the line before is alike, it is
+Y − C, because its ripple is upside down. Then:
+
+```
+(this line + the line before) / 2  =  Y     the color cancels
+(this line - the line before) / 2  =  C     the brightness cancels
+```
+
+Seen as a filter, the sum passes whatever repeats every line and stops
+whatever turns over every line. Its graph against frequency is a row of
+evenly spaced humps, one at every multiple of the line rate, with a gap
+half-way to the next: the teeth of a comb.[@watkinson p.37] The difference
+is the same comb moved half a tooth along. The only part needed to build it
+is a store that holds one line, 63.556 µs, so that a line can be laid over
+the next.[@watkinson p.38]
+
+### What the simple way costs
+
+The simple way has a name too. The brightness is taken through a **notch
+filter**, which cuts out a band around the subcarrier, and the color through
+a **bandpass filter**, which keeps only that band.[@watkinson p.35] It costs
+twice over.
+
+Fine brightness detail that falls in the band is cut out with the color, so
+the picture is softer. Early sets worked this way and "the resulting picture
+was quite soft".[@watkinson p.35] And the same detail arrives in the color
+channel, where it is painted as color: with simple filters, "all luminance
+information 1 MHz either side of the sub-carrier is decoded as
+cross-color".[@sw-decoder p.4] A broadcast signal carries detail up to
+4.2 MHz,[@watkinson p.11] so the band at risk runs from about 2.6 MHz to
+the top: the finest detail the signal holds.
+
+### What a line comb costs
+
+A line comb keeps the fine detail and loses the false color, but only where
+two lines are alike. Detail that changes from line to line is the price:
+"quite a lot of vertical luminance resolution is being lost, and becoming
+cross luminance".[@watkinson p.38] Practical combs limit the damage by
+combing only the band around the subcarrier and leaving the rest of the
+signal alone.[@watkinson p.38] What remains is a weakness on slanted
+detail: "man-made subjects such as buildings give good results, but more
+natural scenes containing diagonal edges are less
+successful."[@watkinson p.39]
+
+At the edge of a colored patch the comb fails outright, as the video shows.
+The textbook's name for it is **comb mesh failure**: "uncancelled chroma
+breaks through onto the luminance signal and causes dots at vertical
+transitions", and a practical comb has to "revert to simple Y/C separation"
+there.[@watkinson p.40]
+
+### What an adaptive comb costs
+
+The comb that looks back in time is exact on a still picture and wrong on a
+moving one, so every practical one is adaptive: it must decide, spot by
+spot, whether anything has moved. That decision is the hard part. The
+change from one way of working to another "can be visible", "particularly
+noticeable on moving objects", and "there will always be signals which will
+not be handled well by any mode."[@watkinson p.40] One design changes over
+by degrees instead of switching, giving the line comb a share that "varies
+from zero for no motion to one for a large degree of motion".[@pat-4617589]
+
+It also needs far more storage. A line comb holds a line or two. A comb
+that looks back a picture must hold a whole picture: 525 lines.[@smpte170m p.8]
+
+### Telling them apart from outside
+
+Each kind leaves its own mark on a test chart, so a machine's kind can be
+worked out without opening it. A notch shows as fine detail that is missing
+from the brightness. A line comb shows as false color on slanted stripes
+even when nothing moves, and as slanted detail that has been weakened. A
+comb that looks back in time shows almost no false color on a still chart
+and a great deal on a pattern that moves.
+{{page eval-composite "Composite in: three ways to split color from brightness, measured"}}
+looks for exactly these marks in fourteen real devices.
 
 ## What the engineers call it
 
@@ -279,7 +403,7 @@ The names are used loosely. In the ld-decode tools, which decode captured
 video in software, "2D" is a three-line comb that weighs the lines above and
 below, and "3D" already chooses spot by spot; the plain kind that always
 uses the picture before is a separate setting. Their "1D" works along one
-line only, which is this series' simple way.
+line only, which is this series' simple way.[@ld-analyse-docs]
 
 ## What we simplified
 
@@ -324,39 +448,38 @@ line only, which is this series' simple way.
 
 | Quantity | Value | Source |
 |---|---|---|
-| Ripples to a line | 227½ | SMPTE 170M-2004, p. 8 |
-| The ripple turns over every line | "there are 227.5 subcarrier cycles per horizontal line, so subcarrier phase reverses every line" | Grass Valley Group, *NTSC Studio Timing* (1988), p. 24 |
-| Lines to a picture | 525, in two interlaced passes | SMPTE 170M-2004, p. 8 |
-| Pictures a second | 59.94 passes a second, two to a picture: about 30 | SMPTE 170M-2004, p. 1 |
-| The ripple turns over every picture | "with 525 lines per frame, there are 119437.5 subcarrier cycles each frame. This causes subcarrier phase to reverse every frame." | Grass Valley Group, p. 24 |
-| The simple way | "A bandpass filter centred on subcarrier was used to produce the chroma"; "older TV receivers wherein a 3.58 MHz trap is used" | Watkinson, *The Engineer's Guide to Decoding & Encoding* (1994), p. 35; U.S. patent 4,845,547 |
-| Why "comb" | the graph of what the filter lets through is a row of evenly spaced "teeth" | Watkinson, p. 37 |
-| Comparing lines | "The delays needed are of one line period"; "subtracting two adjacent lines that contain the same information will give you just the chroma signal" | Watkinson, p. 38; ld-decode tools, source of the chroma decoder (index entry `decode_projects`) |
-| Lines are compared within one pass | line combs "work by correlating information in adjacent lines within video fields" | Schiller, *The Use of Ultimate Quality Composite Decoding* (Snell & Wilcox), p. 5 |
-| Dots at an edge | "vertical transitions in the picture can cause artifacts such as 'hanging dots'"; "uncancelled chroma breaks through onto the luminance signal and causes dots at vertical transitions" | Schiller, p. 5; Watkinson, p. 40 |
-| Half a ripple is left | the sum of a plain line and a colored one is the average brightness "with a chrominance ripple thereon having an amplitude C/2" | U.S. patent 4,845,547 (North American Philips, 1989) (index entry `web_comb_filters`, file 01) |
-| Picking a neighbor | "an adaptive filter which selects the line above or the line below for combining with the line of interest in accordance with the color transitions about the line of interest" | U.S. patent 4,845,547 |
-| The 2D comb | "an adaptive 3-line decoder that uses a heuristic to combine information from adjacent lines within a single field" | ld-decode tools, documentation of ld-analyse (index entry `decode_projects`) |
-| When no line is alike | "it is necessary to revert to simple Y/C separation when comb mesh failure occurs" | Watkinson, p. 40 |
-| The 3D comb on a still picture | "frame-comb filtering can actually provide perfect decoding but only if there is no movement" | Schiller, p. 5 |
-| The 3D comb on a moving one | "With still images separation is perfect. However, even the slightest image motion will result in cross effects and blur."; "horrible results for moving images, but essentially perfect output for a still image" | Watkinson, p. 36; ld-decode tools, documentation of ld-analyse |
-| Choosing spot by spot | "temporal-comb filters need to be switched off if there is movement. The alternative would be to use line comb filters. If the line-comb filter has a problem, typically in the case of sharp, vertical changes in color, then a simpler low-pass filter can be used."; "Each pixel is then individually considered" | Schiller, p. 5 |
-| The same, in software | "a frame comb against the neighbouring frames where the picture is still ...; elsewhere a 2D line comb" | decode-orc, chroma decoder guide (index entry `decode_projects`) |
-| The switch can show | "The switch between operating modes can be visible in an adaptive filter. It is particularly noticeable on moving objects" | Watkinson, p. 40 |
-| Changing over by degrees | a line comb's share that "varies from zero for no motion to one for a large degree of motion" | U.S. patent 4,617,589 (RCA, 1986) (index entry `web_comb_filters`, file 02) |
-| Pictures on both sides | "3-frame NTSC and PAL color separation"; "The 3D decoder uses a heuristic that combines information from lines across five fields." | Texas Instruments, product page of the TVP5160 decoder (index entry `web_comb_filters`, file 03); ld-decode tools, documentation of ld-analyse |
-| The names | "1D/2D/3D NTSC ... Chroma-Decoders (Comb-Filter)"; "The 1D decoder is a simple notch filter" | vhs-decode wiki; ld-decode tools, documentation of ld-analyse (index entry `decode_projects`) |
-| The names on things you can buy | "Supports 3D Y/C Separation, or 2D 5-Line (5H) Adaptive Comb and Chroma Trap Filter"; a television's menu item "3D Y/C filter" | Texas Instruments, product page of the TVP5160; Panasonic, operating instructions of a plasma television (index entry `web_comb_filters`, files 03 and 05) |
-| Fine detail | "high spatial frequencies" | Schiller, p. 2 |
-| It needs steady timing | "Line and field based separation cannot be used on PAL or NTSC signals unless they are perfectly stable. Unstable signals such as from colour-under VCRs can only be separated with a notch filter." | Watkinson, p. 36 |
-| A comb does not correct timing | "Chroma decoding cannot correct ... poor time-base correction"; the chip above lists "Line-Based Time Base Correction (TBC)" as a feature of its own | decode-orc, chroma decoder guide (index entry `decode_projects`); Texas Instruments, product page of the TVP5160 |
-| Two wires | "A choice of Y/C input can help maintain the quality if the VTR is equipped with an S-VHS connector or equivalent Y/C feed." | Schiller, p. 2 |
+| The ripple's frequency | 3.579545 MHz | [@smpte170m p.7] |
+| Lines a second | 15,734.26 (a line lasts 63.556 µs) | [@smpte170m pp.7-8] |
+| Ripples to a line | 227½ | [@smpte170m p.8] |
+| The ripple turns over every line | "there are 227.5 subcarrier cycles per horizontal line, so subcarrier phase reverses every line" | [@gvg p.24] |
+| Lines to a picture | 525, in two interlaced passes | [@smpte170m p.8] |
+| Pictures a second | 59.94 passes a second, two to a picture: about 30 | [@smpte170m p.1] |
+| The ripple turns over every picture | "with 525 lines per frame, there are 119437.5 subcarrier cycles each frame. This causes subcarrier phase to reverse every frame." | [@gvg p.24] |
+| The simple way | "A bandpass filter centred on subcarrier was used to produce the chroma"; "older TV receivers wherein a 3.58 MHz trap is used" | [@watkinson p.35; @pat-4845547] |
+| Why "comb" | the graph of what the filter lets through is a row of evenly spaced "teeth" | [@watkinson p.37] |
+| Comparing lines | "The delays needed are of one line period"; "subtracting two adjacent lines that contain the same information will give you just the chroma signal" | [@watkinson p.38; @src-ld-chroma-decoder-comb] |
+| Lines are compared within one pass | line combs "work by correlating information in adjacent lines within video fields" | [@sw-decoder p.5] |
+| Dots at an edge | "vertical transitions in the picture can cause artifacts such as 'hanging dots'"; "uncancelled chroma breaks through onto the luminance signal and causes dots at vertical transitions" | [@sw-decoder p.5; @watkinson p.40] |
+| Half a ripple is left | the sum of a plain line and a colored one is the average brightness "with a chrominance ripple thereon having an amplitude C/2" | [@pat-4845547] |
+| Picking a neighbor | "an adaptive filter which selects the line above or the line below for combining with the line of interest in accordance with the color transitions about the line of interest" | [@pat-4845547] |
+| The 2D comb | "an adaptive 3-line decoder that uses a heuristic to combine information from adjacent lines within a single field" | [@ld-analyse-docs] |
+| When no line is alike | "it is necessary to revert to simple Y/C separation when comb mesh failure occurs" | [@watkinson p.40] |
+| The 3D comb on a still picture | "frame-comb filtering can actually provide perfect decoding but only if there is no movement" | [@sw-decoder p.5] |
+| The 3D comb on a moving one | "With still images separation is perfect. However, even the slightest image motion will result in cross effects and blur."; "horrible results for moving images, but essentially perfect output for a still image" | [@watkinson p.36; @ld-analyse-docs] |
+| Choosing spot by spot | "temporal-comb filters need to be switched off if there is movement. The alternative would be to use line comb filters. If the line-comb filter has a problem, typically in the case of sharp, vertical changes in color, then a simpler low-pass filter can be used."; "Each pixel is then individually considered" | [@sw-decoder p.5] |
+| The same, in software | "a frame comb against the neighbouring frames where the picture is still ...; elsewhere a 2D line comb" | [@decode-orc-chroma-guide] |
+| The switch can show | "The switch between operating modes can be visible in an adaptive filter. It is particularly noticeable on moving objects" | [@watkinson p.40] |
+| Changing over by degrees | a line comb's share that "varies from zero for no motion to one for a large degree of motion" | [@pat-4617589] |
+| Pictures on both sides | "3-frame NTSC and PAL color separation"; "The 3D decoder uses a heuristic that combines information from lines across five fields." | [@ti-tvp5160; @ld-analyse-docs] |
+| The names | "1D/2D/3D NTSC ... Chroma-Decoders (Comb-Filter)"; "The 1D decoder is a simple notch filter" | [@vhs-decode-wiki; @ld-analyse-docs] |
+| The names on things you can buy | "Supports 3D Y/C Separation, or 2D 5-Line (5H) Adaptive Comb and Chroma Trap Filter"; a television's menu item "3D Y/C filter" | [@ti-tvp5160; @panasonic-pz700u p.29] |
+| Fine detail | "high spatial frequencies" | [@sw-decoder p.2] |
+| It needs steady timing | "Line and field based separation cannot be used on PAL or NTSC signals unless they are perfectly stable. Unstable signals such as from colour-under VCRs can only be separated with a notch filter." | [@watkinson p.36] |
+| A comb does not correct timing | "Chroma decoding cannot correct ... poor time-base correction"; the chip above lists "Line-Based Time Base Correction (TBC)" as a feature of its own | [@decode-orc-chroma-guide; @ti-tvp5160] |
+| Two wires | "A choice of Y/C input can help maintain the quality if the VTR is equipped with an S-VHS connector or equivalent Y/C feed." | [@sw-decoder p.2] |
 
-Page numbers are pages of the PDF files in the project's reference library.
 The software projects' pages, the two patents, the chip maker's pages and
-the television's manual were read on 22 December 2026 and are kept, with
-their addresses, in the reference index under `decode_projects` and
-`web_comb_filters`.
+the television's manual were read on 22 December 2026.
 
 119,437½ is 525 times 227½. The toy keeps both halves: 15 lines of 36½
 ripples make 547½, so its ripple also turns over from one line to the next

@@ -144,3 +144,144 @@ an850:
   checked: The Internet Archive's 2014 copy of the maker's own file has the same checksum as ours. The maker's site did not answer the check, so its live address is not linked.
   index: adi_an850_adllt
   note: How a decoder chip copes with the unsteady line lengths of a video recorder.
+
+ampex1986:
+  short: "Ampex, *Videotape Recording*"
+  cite: "Ginsburg, Charles P., ed. *Videotape Recording.* Ampex Corporation, February 1986."
+  url: https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf
+  page_url: "https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page={n}"
+  host: worldradiohistory
+  access: free
+  verified: 2026-12-24
+  checked: "The Internet Archive's record of this address shows a file with the same checksum and length as ours. World Radio History declines automated requests, so the check did not open the link itself."
+  index: ampex_videotape_recording_1986
+  pages_note: The printed page number is ours less 5.
+  note: Broadcast videotape recording explained by the people who built the machines. Helical scan, tape tension, time base error.
+
+att1963:
+  short: "AT&T, *Television Signal Analysis*"
+  cite: "Network Transmission Committee of the Video Transmission Engineering Advisory Committee. *Television Signal Analysis.* Second edition. American Telephone and Telegraph Company, Long Lines Department, April 1963."
+  url: https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf
+  page_url: "https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page={n}"
+  host: worldradiohistory
+  access: free
+  verified: 2026-12-24
+  checked: "The Internet Archive's record of this address shows a file with the same checksum and length as ours. World Radio History declines automated requests, so the check did not open the link itself."
+  index: att_tv_signal_analysis_1963
+  pages_note: The printed page number is ours less 4.
+  note: How network engineers of 1963 read a line of video on an oscilloscope, with photographs and every part named.
+
+ennes:
+  short: "Ennes, *Television Broadcasting: Systems Maintenance*"
+  cite: "Ennes, Harold E. *Television Broadcasting: Systems Maintenance.* Second edition. Howard W. Sams & Co., 1978."
+  url: https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Broadcasting-Systems-Maintenance-Ennes.pdf
+  page_url: "https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Broadcasting-Systems-Maintenance-Ennes.pdf#page={n}"
+  host: worldradiohistory
+  access: free
+  verified: 2026-12-24
+  checked: "The Internet Archive's record of this address shows a file with the same checksum and length as ours. World Radio History declines automated requests, so the check did not open the link itself."
+  index: ennes_tv_broadcasting_systems_maintenance
+  pages_note: The printed page number is ours plus 1.
+  note: A station engineer's handbook. Sync, blanking and test signals, and the widths and tolerances of the day. The Internet Archive also lends this edition.
+
+pritchard:
+  short: "Pritchard, \"U.S. color television fundamentals\""
+  cite: "Pritchard, D. H. \"U.S. color television fundamentals: a review.\" *RCA Engineer*, vol. 23, no. 1, June/July 1977, pp. 64-75."
+  url: "https://www.worldradiohistory.com/ARCHIVE-RCA/RCA-Engineer/1977-06-07.pdf#page=66"
+  page_url: "https://www.worldradiohistory.com/ARCHIVE-RCA/RCA-Engineer/1977-06-07.pdf#page={n}"
+  host: worldradiohistory
+  access: free
+  verified: 2026-12-24
+  checked: "The Internet Archive's record of this address shows a file with the same checksum and length as ours. World Radio History declines automated requests, so the check did not open the link itself."
+  index: us_color_tv_fundamentals
+  pages_note: The file is the whole issue; the article begins on its page 66. The printed page number is ours less 2.
+  note: A review of how U.S. color television works, by one of RCA's engineers. Reprinted the same year by the IEEE and by SMPTE.
+
+avr2:
+  short: "*AVR-2 Timebase Corrector* handout"
+  cite: "Brown, Jeremy. *AVR-2 Timebase Corrector: A detailed look.* Television Recording Operations Handout No. 5, issue one, March 1981."
+  url: "https://web.archive.org/web/20220629212239/http://www.vtoldboys.com/pdf/AVR2TBC.pdf"
+  page_url: "https://web.archive.org/web/20220629212239/http://www.vtoldboys.com/pdf/AVR2TBC.pdf#page={n}"
+  host: archive
+  access: free
+  verified: 2026-12-24
+  checked: The Internet Archive's record of this copy has the same checksum as ours. It is a copy of the file on a site kept by former videotape staff, which was downloaded and is also the same.
+  index: avr2tbc
+  note: A training handout on an early broadcast digital corrector. The plainest account of writing at the tape's rate and reading at a steady one.
+
+backman:
+  short: "Backman, *Video Signal Dropouts in Analog VCRs*"
+  cite: "Backman, Leo E. *Video Signal Dropouts in Analog VCRs: Dropout origins, concealment and compensator comparison.* DigiOmmel & Co., undated (the file is dated 2016)."
+  url: "https://www.digiommel.fi/images/Video%20Signal%20Dropouts%20in%20Analog%20VCRs.pdf"
+  page_url: "https://www.digiommel.fi/images/Video%20Signal%20Dropouts%20in%20Analog%20VCRs.pdf#page={n}"
+  host: publisher
+  access: free
+  verified: 2026-12-24
+  checked: The file from the author's own company site has the same checksum as ours.
+  index: video_signal_dropouts
+  note: Where dropouts come from, how long they last, and how a recorder patches them.
+
+servicing:
+  short: "Beeching, *Video and Camcorder Servicing and Technology*"
+  cite: "Beeching, Steve. *Video and Camcorder Servicing and Technology.* Fifth edition. Newnes, 2001. Chapter 3, pp. 52-53."
+  url: https://shop.elsevier.com/books/video-and-camcorder-servicing-and-technology/beeching/978-0-08-052051-3
+  host: publisher
+  access: paywalled
+  verified: 2026-12-24
+  checked: The book was identified by its title, which is printed at the head of our two pages; the publisher lists that title in this edition only. The pages themselves were not compared.
+  index: tbc_description_pngs
+  pages_note: Page numbers are the book's own.
+  note: A servicing textbook's two pages on the corrector built into a camcorder or recorder. Jitter against velocity error, in plain words.
+
+chart2:
+  short: "Snell & Wilcox, *Test Chart #2*"
+  cite: "Snell & Wilcox. *The Snell & Wilcox Test Chart #2* (a page of the company's website describing the chart area by area). Undated; this wording was online by 2005."
+  url: "https://web.archive.org/web/20060411195406/http://www.snellwilcox.com/community/knowledge_center/engineering_guides/testchart.php"
+  host: archive
+  access: free
+  verified: 2026-12-24
+  checked: The Internet Archive's 2006 copy of the publisher's own page was compared with ours word by word; the wording is the same. The publisher's site no longer exists.
+  index: sw_test_chart_2
+  pages_note: Page numbers are those of our four-page print of the page.
+  note: The chart's own description, from its maker. What each area is for.
+
+sencore-189:
+  short: "Sencore Tech Tip 189"
+  cite: "Sencore. *Tech Tip #189: Comparison of VCR Formats.* Form 4611, undated."
+  url: "https://archive.org/download/tech-tip-index-6-93/TT189p%20-%20Comparison%20Of%20VCR%20Formats.pdf"
+  host: archive
+  access: free
+  verified: 2026-12-24
+  checked: Every passage we quote from the note is in this file's text, with the same misreadings of the scan.
+  index: web_color_under/02
+  note: A servicing note comparing the home cassette formats. The carrier frequencies and color frequencies of each.
+
+sencore-198:
+  short: "Sencore Tech Tip 198"
+  cite: "Sencore. *Tech Tip #198: Troubleshooting VCR Chroma Circuits Using the VC93.* Form 4802, undated."
+  url: "https://archive.org/download/tech-tip-index-6-93/TT198p%20-%20Troubleshooting%20VCR%20Chroma%20Circuits%20Using%20The%20VC93.pdf"
+  host: archive
+  access: free
+  verified: 2026-12-24
+  checked: Every passage we quote from the note is in this file's text, with the same misreadings of the scan.
+  index: web_color_under/03
+  note: A servicing note on a recorder's color circuits. Why the color is moved down before recording.
+
+panasonic-pz700u:
+  short: "Panasonic PZ700U operating instructions"
+  cite: "Panasonic. *Operating Instructions: High Definition Plasma Television, TH-42PZ700U, TH-50PZ700U, TH-58PZ700U.* Document TQB2AA0761-1, 2007."
+  url: https://help.na.panasonic.com/wp-content/uploads/2023/02/TH42PZ700_50PZ700_58PZ700_TQB2AA0761_ENG_ESP.pdf
+  host: maker
+  access: free
+  verified: 2026-12-24
+  checked: The file from Panasonic's own help site was downloaded and the cited line read on its page.
+  index: web_comb_filters/05
+  pages_note: Page numbers are the printed ones. The maker's file shows two printed pages to a sheet, so printed page 29 is on its sheet 15.
+  note: A television's own menu, where the comb filter is an item called "3D Y/C filter".
+
+tbc6:
+  short: "Ampex TBC-6 service manual"
+  cite: "Ampex Corporation. *TBC-6 Digital Time-Base Corrector (PAL): Service Manual.* Catalog number 1809670-01, August 1985."
+  why_no_link: No copy was found on a site we link to.
+  index: ampex_tbc6_manual_pal
+  note: How a mid-1980s digital time base corrector is built and works, from its maker. The PAL version; the principles are the same for NTSC.
