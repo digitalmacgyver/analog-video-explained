@@ -395,7 +395,7 @@ The video uses plain words. If you read further you will meet these:
 |---|---|---|
 | the wave the picture rides on | the carrier; the picture's is the visual carrier | [@cfr-73-681] |
 | how tall the waves are | amplitude | [@tek-tv p.66] |
-| the speed of a wave | its frequency | [@cfr-73-681] |
+| the speed of a wave | frequency | [@cfr-73-681] |
 | the outline of the waves | the envelope | [@cfr-73-681] |
 | the signal sets the carrier's strength | amplitude modulation, or AM | [@cfr-73-681; @tek-tv p.66] |
 | stronger for darker | negative modulation, or negative transmission | [@eg27 p.11; @cfr-73-682] |

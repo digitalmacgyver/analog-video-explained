@@ -324,9 +324,9 @@ The video uses plain words. If you read further you will meet these:
 | false color | cross-color |
 | dots | cross-luminance |
 | one signal leaking into the other | crosstalk |
-| the ripple's timing | its phase |
-| how much fine detail a signal has room for | its bandwidth |
-| a signal's return | its ground |
+| the ripple's timing | phase |
+| how much fine detail a signal has room for | bandwidth |
+| a signal's return | ground |
 | the plug | a 4-pin mini-DIN connector |
 
 ## What we simplified

@@ -320,8 +320,8 @@ The video uses plain words. If you read further you will meet these:
 | brightness | luminance, or luma; written Y |
 | the ripple | the color subcarrier |
 | the color part of the signal | chrominance, or chroma; written C |
-| how big the ripple is | its amplitude; it carries the color's saturation |
-| when its crests come | its phase; it carries the color's hue |
+| how big the ripple is | amplitude; the ripple's amplitude carries the color's saturation |
+| when its crests come | phase; the ripple's phase carries the color's hue |
 | the burst of bare ripple | the colorburst, or burst |
 | the whole signal on one wire | composite video, or CVBS |
 | pulling the two apart | Y/C separation |

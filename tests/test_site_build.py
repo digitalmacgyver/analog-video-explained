@@ -232,3 +232,17 @@ def test_an_explainer_with_no_table_of_words_is_listed_as_still_open(worded, tmp
     report = build.build(worded, tmp_path / "out", media=False)
     assert any("color" in todo and "engineers" in todo for todo in report.todos)
     assert len(glossary_rows(tmp_path / "out")) == 3
+
+
+def test_explainers_that_add_to_the_same_word_share_a_row(worded, tmp_path):
+    """One says "cross-luminance", another adds what it is called when it moves: one row, each addition once."""
+    for folder, row in (("comb_filters", "| dots | cross-luminance; along an edge, hanging dots |"),
+                        ("ntsc_color", "| ripple left in the brightness | Cross-luminance; when it moves, dot crawl |")):
+        path = worded / "blogs" / folder / "article.md"
+        text = path.read_text()
+        at = text.index("| brightness |")
+        path.write_text(text[:at] + row + ("" if "Source" not in text else " [@gvg p.24] |") + "\n" + text[at:])
+    build.build(worded, tmp_path / "out", media=False)
+    rows = [r for r in glossary_rows(tmp_path / "out") if "luminance" in r[0] and "cross" in r[0].lower()]
+    assert rows == [["cross-luminance; along an edge, hanging dots; when it moves, dot crawl",
+                     "dots; ripple left in the brightness", "Appendix C , Appendix B"]]

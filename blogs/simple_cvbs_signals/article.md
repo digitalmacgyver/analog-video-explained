@@ -40,7 +40,7 @@ fades behind it.
 
 ![The same screen slowed down, with one bright dot and a fading trail](media/stills/crt_illustration_hook/03_one_moving_dot.png)
 
-Everything else in this post is about how that dot knows where to go and how
+Everything else on this page is about how that dot knows where to go and how
 bright to be.
 
 ## Voltage in, brightness out
@@ -98,8 +98,8 @@ going on:
   **back porch**. They give the television a moment to settle before and after
   the pulse.[@att1963 pp.9-10]
 - The short ripple on the back porch is the **colorburst**. It is a reference
-  the television uses to get color right.[@smpte170m p.5] Color is a story of its own; for
-  this series, that one sentence is enough.
+  the television uses to get color right.[@smpte170m p.5] Color is a story of its own,
+  told in [appendix B](../ntsc_color/article.md).
 
 The whole gap is about one-sixth of the line. The remaining five-sixths
 carries picture.[@smpte170m p.9]
@@ -299,6 +299,33 @@ MHz, which makes 320 at 4 MHz.[@att1963 p.36; @ennes p.64]
 {{page eval-measures "Reading the measures"}} shows what such figures look
 like in a picture.
 
+## What the engineers call it
+
+| In the video | The engineers' word | Source |
+|---|---|---|
+| the dot | the spot where the electron beam strikes the screen | [@gvg p.8] |
+| a row of the picture | a scanning line | [@att1963 p.8] |
+| the lit area the rows fill | the raster | [@att1963 p.10] |
+| the sweep | scanning; the steering that does it is deflection | [@gvg p.8; @att1963 p.56] |
+| the trip back | retrace | [@att1963 p.10] |
+| the dip that starts each line | the horizontal sync pulse | [@gvg p.9] |
+| the bottom of the sync pulse | sync tip | [@smpte170m p.19] |
+| the gap between two lines | the horizontal blanking interval | [@att1963 p.8; @smpte170m p.9] |
+| the resting level of the gaps | blanking level | [@smpte170m p.19] |
+| the flat step before the dip, and the one after it | the front porch and the back porch | [@att1963 pp.9-10] |
+| the short ripple on the back porch | colorburst, or burst | [@smpte170m p.5] |
+| black sitting a little above the resting level | setup | [@smpte170m p.8; @att1963 p.8] |
+| the scale the signal is measured on | IRE units | [@smpte170m p.19] |
+| one pass down the screen | a field | [@gvg p.8] |
+| two passes, one complete picture | a frame | [@gvg p.8] |
+| the second pass filling the gaps of the first | interlaced scanning, or interlace | [@gvg p.8; @att1963 p.10] |
+| the long dip that means "back to the top" | vertical sync | [@gvg p.9] |
+| the gap between two fields | the vertical blanking interval | [@smpte170m p.13; @att1963 p.10] |
+| the narrow pulses on either side of vertical sync | equalizing pulses | [@smpte170m p.13] |
+| the notches in the long pulse | serrations | [@smpte170m p.13] |
+| how fast the voltage may change | bandwidth | [@ennes p.64] |
+| how many stripes fit across the picture | horizontal resolution, counted in TV lines | [@att1963 p.59; @ennes p.64] |
+
 ## What we simplified
 
 The animation is a faithful miniature, but a miniature all the same. Here is
@@ -324,7 +351,7 @@ what it leaves out or changes.
   black to white. A real picture's voltage wiggles in whatever way the scene
   demands.
 - **Color is one sentence.** How the colorburst is used, and how color rides
-  on the signal, is not covered.
+  on the signal, is left to [appendix B](../ntsc_color/article.md).
 - **Edges are perfectly sharp, and the snap-back is tidy.** Real pulses take a
   moment to rise and fall,[@smpte170m p.9] and a real snap-back is not the neat curve drawn
   here.
@@ -345,7 +372,7 @@ what it leaves out or changes.
 |---|---|---|
 | Lines per frame | 525, in two interlaced fields | [@smpte170m p.8] |
 | Lines per field | 262½ | [@gvg p.8] |
-| Line rate | 15,734.27 lines per second | [@smpte170m p.8] |
+| Line rate | 15,734.26 lines per second | [@smpte170m p.8] |
 | Time for one line | 63.556 µs | [@smpte170m p.9] |
 | Field rate | 59.94 fields per second | [@smpte170m p.8] |
 | Time for one field, and for one frame | 16.6833 ms and 33.3667 ms | [@smpte170m p.13] |

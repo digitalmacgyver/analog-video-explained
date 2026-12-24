@@ -368,17 +368,18 @@ The video uses plain words. If you read further you will meet these:
 
 | In the video | The engineers' word |
 |---|---|
-| the store | a buffer, or a memory |
+| the store | memory, or buffer |
 | the steady beat | the reference; in a studio it comes from the synchronizing generator |
 | making one machine keep another's beat | genlock |
 | the part of a tape machine that holds its speed | a servo |
 | the tape's small, quick timing errors | jitter |
 | a line that comes off the tape too long or too short | velocity error |
-| a whole picture; one of its two passes | a frame; a field |
+| a whole picture | a frame |
+| one of a picture's two passes | a field |
 | a corrector that stores a whole picture | a frame synchronizer |
 | the grid's points | samples |
 | redrawing a line onto the grid | resampling |
-| telling color from brightness (a different job) | Y/C separation, done by a comb filter |
+| telling color from brightness (a different job) | Y/C separation; a comb filter is one way of doing it |
 
 ## What we simplified
 

@@ -351,7 +351,7 @@ The video uses plain words. If you read further you will meet these:
 | the heads taking turns | head switching | [@ampex1986 p.105; @an850 p.5] |
 | the ticks along the tape's edge | the control track | [@ampex1986 pp.112-113] |
 | the guard that trims the tape's speed | the capstan servo | [@ampex1986 pp.112-113] |
-| a line that starts early or late | time base error; from line to line, jitter | [@ampex1986 p.78; @servicing p.53] |
+| a line that starts early or late | time base error; from one line to the next, jitter | [@ampex1986 p.78; @servicing p.53] |
 | a line that comes out too long or too short | velocity error | [@ampex1986 p.83] |
 | the television's own steady beat | a phase-locked oscillator | [@ampex1986 p.78] |
 
@@ -404,7 +404,7 @@ The animation is a faithful miniature, but a miniature all the same.
   ruler shows three lines at a time, not a whole stripe of four and a half,
   which is why its head is drawn in white rather than in the color of the
   head on the drum. The slow drum and the stretch are each sized to cost
-  exactly three lines, so the ruler and the plot line up again afterwards.
+  exactly three lines, so the ruler and the plot line up again afterward.
 - **The television keeps a perfectly rigid beat.** A real set's beat is
   steered slowly by the sync pulses, so it follows slow changes in timing and
   only the quick ones show.[@ampex1986 p.78] The toy's beat never moves at
@@ -454,7 +454,7 @@ The animation is a faithful miniature, but a miniature all the same.
 | What a home recorder (a "color-under" machine) puts out | "relatively stable chrominance encoded with relatively unstable luminance"; it can be watched "without the use of a timebase corrector" | [@ampex1986 p.90; @sw-decoder p.2] |
 | What cannot use an unsteady signal | "Line and field based separation cannot be used on PAL or NTSC signals unless they are perfectly stable." | [@watkinson p.36] |
 | Helical recorders were hardly used on the air, because of their timing, until digital correctors arrived | 1973 | [@ampex1986 p.66] |
-| Lines per frame, line rate | 525; 15,734.27 lines per second | [@smpte170m p.8] |
+| Lines per frame, line rate | 525; 15,734.26 lines per second | [@smpte170m p.8] |
 
 "An hour of video would use about twelve miles of tape" is arithmetic on the
 first row: 220 inches a second for 3,600 seconds is 792,000 inches, or 12.5

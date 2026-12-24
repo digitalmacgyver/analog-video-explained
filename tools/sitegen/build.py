@@ -220,7 +220,8 @@ class Builder:
 
     def _glossary(self, args: list[str], ctx: render.Context) -> str:
         """{{glossary}}: every explainer's table of engineers' words as one table, in order of the engineers'
-        word. A word that several explainers give is one row. The sources stay with the explainers."""
+        word. A word that several explainers give is one row, and so is a word they add to differently after
+        a semicolon ("cross-luminance; when it moves, dot crawl"). The sources stay with the explainers."""
         name = args[0] if args else "explainers"
         shelf = next((s for s in self.site.shelves if s.id == name), None)
         if shelf is None:
@@ -234,9 +235,11 @@ class Builder:
                 ctx.todos.append(f"{p.id!r} has no table under \"{WORDS_HEADING}\", so the glossary has none of "
                                  f"its engineers' words")
             for plain, word in found:
-                row = rows.setdefault(_filed_under(word), {"word": word, "plain": [], "pages": []})
-                if plain.lower() not in (x.lower() for x in row["plain"]):
-                    row["plain"].append(plain)
+                head, *more = (part.strip() for part in word.split(";"))
+                row = rows.setdefault(_filed_under(head), {"word": head, "more": [], "plain": [], "pages": []})
+                for said, sayings in [(x, row["more"]) for x in more] + [(plain, row["plain"])]:
+                    if said.lower() not in (x.lower() for x in sayings):
+                        sayings.append(said)
                 if p not in row["pages"]:
                     row["pages"].append(p)
         anchor = render.github_anchor(WORDS_HEADING, {})
@@ -245,7 +248,8 @@ class Builder:
             row = rows[key]
             links = ", ".join(f'<a href="{escape(ctx.link_to(p.url))}#{anchor}">{escape(p.label or p.title)}</a>'
                               for p in row["pages"])
-            body.append(f'<tr><th scope="row" data-v="{escape(key, quote=True)}">{render.inline(row["word"])}</th>'
+            word = "; ".join([row["word"]] + row["more"])
+            body.append(f'<tr><th scope="row" data-v="{escape(key, quote=True)}">{render.inline(word)}</th>'
                         f'<td>{render.inline("; ".join(row["plain"]))}</td><td>{links}</td></tr>')
         return ('<div class="table-wrap"><table class="sortable glossary">\n<thead><tr>'
                 '<th scope="col" data-sort="text">The engineers\' word</th>'

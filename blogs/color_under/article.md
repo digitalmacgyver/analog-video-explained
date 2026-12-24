@@ -315,7 +315,7 @@ recorder had more room: its carrier ran at 8 to 10 MHz, for detail up to
 about 5 MHz.[@ampex1986 p.69]
 
 The color sits at 40 times the line rate. There are 15,734.26 lines a
-second,[@smpte170m pp.7-8] so that is 629,371 Hz.[@vhs-decode-vhs-py]
+second,[@smpte170m pp.7-8] so that is about 629,370 Hz.[@vhs-decode-vhs-py]
 
 The servicing note says every standard cassette format of its day recorded
 this way, each with its own numbers.[@sencore-189] The European version of
@@ -420,7 +420,7 @@ The video uses plain words. If you read further you will meet these:
 | In the video | The engineers' word | Source |
 |---|---|---|
 | a steady wave that carries a signal | a carrier | [@sencore-189] |
-| the speed of a wave | its frequency | [@cfr-73-681] |
+| the speed of a wave | frequency | [@cfr-73-681] |
 | the picture setting the carrier's speed | frequency modulation, or FM | [@cfr-73-681; @ampex1986 p.68] |
 | how far the carrier's speed is pushed | deviation | [@sencore-189] |
 | the bottom of the sync pulse | the sync tip | [@sencore-189] |
@@ -438,7 +438,7 @@ The video uses plain words. If you read further you will meet these:
 | tilting the two heads' gaps differently | azimuth recording | [@ampex1986 p.104] |
 | a gap left between stripes | a guard band | [@ampex1986 p.104] |
 | turning the color wave a step on each line | chroma phase rotation | [@sencore-198] |
-| the tape's wobble | time base error; when it is quick, jitter | [@ampex1986 p.90; @sencore-198] |
+| the tape's wobble | time base error; from one line to the next, jitter | [@ampex1986 p.90; @sencore-198] |
 | color that keeps step with the lines | coherent with horizontal sync | [@ampex1986 p.90] |
 | the two halves handed over apart | Y/C, or S-Video | [@sencore-189; @jvc-hrs3800] |
 
@@ -533,7 +533,7 @@ The animation is a faithful miniature, but a miniature all the same.
 Some figures are arithmetic on the rows above. A line lasts one 15,734.26th
 of a second,[@smpte170m pp.7-8] so a 3.4 megahertz carrier makes 3,400,000 /
 15,734.26 = 216 waves in a line and a 4.4 megahertz one makes 280; 4.4 / 3.4
-is 1.29. Forty times 15,734.26 is 629,371 waves a second, 0.63 megahertz, and
+is 1.29. Forty times 15,734.26 is about 629,370 waves a second, 0.63 megahertz, and
 3.58 less 0.63 is the 2.95 megahertz of the slide. Half a megahertz either
 side of 0.63 runs from 0.13 to 1.13 megahertz, just under the 1.2 where the
 brightness begins. And 240 lines of 330 is 73 percent, which of 4.2

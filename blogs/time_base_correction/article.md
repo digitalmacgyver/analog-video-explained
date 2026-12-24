@@ -479,7 +479,7 @@ The video uses plain words. If you read further you will meet these:
 | The sync pulses sent on are fresh ones | "the TBC always replaces the sync and burst of the recorded signal" | [@tek-ntsc p.25] |
 | A line whose sync pulse is missing | it "keeps the estimated location" worked out from the lines around it (a software corrector) | [@src-vhsdecode-sync] |
 | Past its range a corrector repeats or drops lines | lines are repeated when the store runs out; "it is often necessary to delete video lines" | [@tbc6 p.51; @tbc6 p.53; @tbc6 p.60] |
-| Line rate | 15,734.27 lines per second | [@smpte170m pp.7-8] |
+| Line rate | 15,734.26 lines per second | [@smpte170m pp.7-8] |
 
 The AVR-2 handout and the TBC-6 manual both describe machines for the
 625-line PAL system used in Europe. Their figures are given here as examples
