@@ -95,6 +95,15 @@ def test_the_results_table_has_every_capture_and_marks_the_bands(ev):
     assert all(td.get("data-v") for td in soup.select("tbody td"))
 
 
+def test_a_verdict_in_words_may_wrap_and_a_number_may_not(ev):
+    """"white clipped, chroma clipped" is the widest thing in the table; a number is never broken."""
+    soup = BeautifulSoup(ev.results_table(cols=["black", "clipping"]), "html.parser")
+    for row in soup.select("tbody tr"):
+        place, rank, black, clipping = row.find_all("td")[0], row.find_all("td")[2], *row.find_all("td")[3:]
+        assert "words" in clipping["class"] and "num" not in clipping["class"]
+        assert "num" in black["class"] and "words" not in black["class"]
+
+
 def test_a_smaller_table_keeps_only_what_was_asked_for(ev):
     html = ev.results_table(rows="composite", cols=["luma_m6db", "cc_still"])
     soup = BeautifulSoup(html, "html.parser")
@@ -173,9 +182,18 @@ def test_the_positions_table_lists_every_capture_that_is_not_in_place(ev):
     rows = soup.select("tbody tr")
     moved = [c for c in ev.captures if c["position"] != "in place, whole"]
     assert len(rows) == len(moved) > 0
-    first = [cell.get_text(strip=True) for cell in rows[0].find_all(["th", "td"])]
-    assert first == [ev.name(moved[0]["id"]), moved[0]["input"], moved[0]["position"]]
+    found = [[cell.get_text(strip=True) for cell in row.find_all(["th", "td"])] for row in rows]
+    assert sorted(found) == sorted([ev.name(c["id"]), c["input"], c["position"]] for c in moved)
     assert "positions" in ev.shortcodes()
+
+
+def test_the_positions_table_keeps_a_devices_rows_together(ev):
+    rows = BeautifulSoup(ev.positions_table(), "html.parser").select("tbody tr")
+    names = [row.find("th").get_text(strip=True) for row in rows]
+    assert names == sorted(names, key=str.lower)
+    inputs = [row.find("td").get_text(strip=True) for row in rows]
+    both = [i for i in range(len(rows) - 1) if names[i] == names[i + 1]]
+    assert both and all((inputs[i], inputs[i + 1]) == ("composite", "S-Video") for i in both)
 
 
 # ---- the small overview of the chart ------------------------------------------------

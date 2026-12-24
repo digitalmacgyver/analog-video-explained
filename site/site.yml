@@ -160,7 +160,6 @@ shelves:
         source: blogs/evaluation/all_results.md
         summary: The full table for all 35 captures, the settings behind each, where the picture sat, how the bands were set, and what none of this shows.
         series: eval-part-1
-        status: draft
 
   - id: evaluation-part-2
     title: "Part 2: real tapes"

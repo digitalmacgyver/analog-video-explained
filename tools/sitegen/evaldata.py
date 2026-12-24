@@ -49,6 +49,7 @@ NAMES = {"luma_m6db": "luma −6 dB point", "luma_4p2": "luma at 4.2 MHz", "luma
          "cc_moving": "cross-color, moving", "diag_luma": "diagonal luma", "c_gain": "color gain", "hue": "hue",
          "c_err": "color error", "c_m3db": "chroma −3 dB point", "yc_delay": "Y/C delay", "ring": "2T ringing",
          "v300": "vertical 300 TVL"}
+WORDED = {"clipping"}       # the figures that are a verdict in words
 BAND_WORDS = {"good": "", "warn": "in the warning band", "out": "outside both bands"}
 CROPS = {
     "wedge": "the frequency wedge",
@@ -267,7 +268,8 @@ class Evaluation:
                 words = BAND_WORDS[fig["band"]]
                 extra = f' title="{words}"' if words else ""
                 mark = f'<span class="vh"> ({words})</span>' if words else ""
-                cells.append(f'<td class="num band-{fig["band"]}" data-v="{fig["value"]}"{extra}>'
+                kind = "words" if col in WORDED else "num"      # a verdict in words may wrap; a number may not
+                cells.append(f'<td class="{kind} band-{fig["band"]}" data-v="{fig["value"]}"{extra}>'
                              f'{escape(fig["text"])}{mark}</td>')
             body.append("<tr>" + "".join(cells) + "</tr>")
         return ('<div class="table-wrap results"><table class="sortable">\n<thead><tr>' + "".join(head)
@@ -304,9 +306,10 @@ class Evaluation:
 
     def positions_table(self) -> str:
         """Where the chart was found, for every capture in which it is not exactly in place and whole."""
+        moved = sorted((cap for cap in self.captures if cap["position"] != "in place, whole"),
+                       key=lambda cap: (self.name(cap["id"]).lower(), cap["input"].lower()))
         rows = [f'<tr><th scope="row">{escape(self.name(cap["id"]))}</th><td>{cap["input"]}</td>'
-                f'<td>{escape(cap["position"])}</td></tr>'
-                for cap in self.captures if cap["position"] != "in place, whole"]
+                f'<td>{escape(cap["position"])}</td></tr>' for cap in moved]
         return ('<div class="table-wrap"><table>\n<thead><tr><th scope="col">Device</th><th scope="col">Input</th>'
                 '<th scope="col">What the report found</th></tr></thead>\n<tbody>\n' + "\n".join(rows)
                 + "\n</tbody></table></div>")

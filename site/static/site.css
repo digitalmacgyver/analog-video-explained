@@ -176,6 +176,8 @@ table.sortable thead th[aria-sort="descending"]::after { content: " \2193"; colo
 .results tbody th { position: sticky; left: 0; background: var(--surface); white-space: nowrap; }
 .results td { text-align: right; white-space: nowrap; }
 .results td:nth-child(3) { text-align: left; }
+.results tbody tr > :first-child { min-width: 0; }
+.results td.words { text-align: left; white-space: normal; min-width: 6.5rem; }
 td.band-warn { background: var(--warn-bg); }
 td.band-warn::before { content: "\25B2\00A0"; font-size: 0.7em; }
 td.band-out { background: var(--out-bg); color: var(--out-ink); font-weight: 700; }
