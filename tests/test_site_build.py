@@ -246,3 +246,20 @@ def test_explainers_that_add_to_the_same_word_share_a_row(worded, tmp_path):
     rows = [r for r in glossary_rows(tmp_path / "out") if "luminance" in r[0] and "cross" in r[0].lower()]
     assert rows == [["cross-luminance; along an edge, hanging dots; when it moves, dot crawl",
                      "dots; ripple left in the brightness", "Appendix C , Appendix B"]]
+
+
+def test_the_footer_states_the_license_and_links_to_its_text_once_the_repo_is_known(tiny, tmp_path):
+    yml = tiny / "site" / "site.yml"
+    text = yml.read_text()
+    assert "license:" not in text and 'repo_url: ""' in text
+    yml.write_text(text.replace('repo_url: ""', 'repo_url: ""\nlicense: "Free to reuse under the MIT License."'))
+    report = build.build(tiny, tmp_path / "one", media=False)
+    foot = page(tmp_path / "one", "index.html").select_one("footer.site-foot")
+    assert "Free to reuse under the MIT License." in foot.get_text()
+    assert not any("LICENSE" in a["href"] for a in foot.find_all("a"))        # nowhere to link to yet
+    assert not any(t.startswith("license") for t in report.todos)
+    yml.write_text(yml.read_text().replace('repo_url: ""', 'repo_url: "https://github.com/example/analog-video"'))
+    build.build(tiny, tmp_path / "two", media=False)
+    foot = page(tmp_path / "two", "index.html").select_one("footer.site-foot")
+    assert [a["href"] for a in foot.find_all("a") if "LICENSE" in a["href"]] \
+        == ["https://github.com/example/analog-video/blob/main/LICENSE"]

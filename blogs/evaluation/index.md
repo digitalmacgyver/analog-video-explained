@@ -98,8 +98,9 @@ tolerance bands and an explanation of every unit.[@video-compare] Each
 measured figure on these pages is looked up from the measurement files when
 the site is built, not typed.
 
-The device names are the labels their owner gave the recordings. They are
-not verified model designations, and no model numbers have been added.
+The device names in the tables are short labels from the recordings' file
+names. {{page eval-results "All results"}} gives the maker and model behind
+each, as their owner states them.
 
 ## Part 2 and later
 

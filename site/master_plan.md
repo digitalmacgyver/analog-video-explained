@@ -51,13 +51,35 @@ file by a fresh reviewer; its findings (a wrong count, a quotation given to
 the wrong input, inferences worded as fact, faults laid at two devices that
 were recorded through the card's analog inputs) are corrected. Nothing has
 been pushed. What is still open is listed by `tools/build_site.py --todo`: the
-site's address, the repo's address, a license for the articles and videos,
-the nine YouTube ids, and the Part 2 pages.
+site's address, the repo's address, the nine YouTube ids, and the Part 2
+pages. The branch `site` is kept unmerged for now, at the author's word.
 
-**To publish** (only on the author's word): build with
-`tools/build_site.py --check`, run `tools/check_links.py`, then
-`tools/publish_site.py`, which makes the branch `gh-pages` as one commit
-holding exactly the built folder. It never pushes; it prints the command.
+**To publish** (only on the author's word):
+
+1. **The author address in the commits.** The author chose a public address
+   on 2026-12-24 and it is set for this repo (`git config user.email`), so
+   new commits carry it. The commits made before then carry another one,
+   and the author's choice is to change them at publish time, before the
+   first push. It rewrites every commit id and no file (rehearsed on a copy:
+   all 121 commits, every tree unchanged). Keep a copy of the old history
+   first (`git bundle create <somewhere on the share> --all`), then, with
+   `OLD` the old address and `NEW` the public one:
+
+   ```bash
+   FILTER_BRANCH_SQUELCH_WARNING=1 OLD_ADDR="$OLD" NEW_ADDR="$NEW" git filter-branch --env-filter '
+     [ "$GIT_AUTHOR_EMAIL" = "$OLD_ADDR" ] && export GIT_AUTHOR_EMAIL="$NEW_ADDR"
+     [ "$GIT_COMMITTER_EMAIL" = "$OLD_ADDR" ] && export GIT_COMMITTER_EMAIL="$NEW_ADDR"
+     true' -- --branches
+   git log --all --format='%ae %ce' | tr ' ' '\n' | sort -u     # one address only
+   ```
+
+   Two old commits also hold the local login name in a path (`git log --all
+   -S` finds them). A push of the whole history shows it; show the author
+   before pushing.
+2. Set `repo_url` and `base_url` in `site/site.yml`, build with
+   `tools/build_site.py --check`, run `tools/check_links.py`.
+3. `tools/publish_site.py` makes the branch `gh-pages` as one commit holding
+   exactly the built folder. It never pushes; it prints the command.
 
 ## The practical discussion of time base correctors
 
@@ -160,11 +182,22 @@ work.
 
 ## Needed from the author before publishing
 
-- The repo's name (suggested: `analog-video`).
-- Whether the commit author email already in this repo's history may be
-  public (GitHub offers a private address instead).
+- The repo's name (suggested: `analog-video`); the author will create it.
 - A look at what the push makes public: the prompts, plans and session
   notes that are in the repo.
-- A license for the articles and videos.
-- If wanted on the results page: exact model names, firmware and wiring for
-  the fourteen devices.
+- The nine YouTube ids, when the uploads exist.
+
+Answered on 2026-12-24:
+
+- **License:** the most permissive well-known kind. The MIT License that
+  covers the code now covers the articles and videos too (`license` in
+  `site/site.yml`; the footer states it). Quotations and the test chart are
+  not the author's to license, and the footer says so.
+- **Author address:** a public one, set for this repo; the old commits are
+  changed at publish time (step 1 above).
+- **Devices:** the maker and model of all fourteen, in
+  `site/data/sw2_2026-12-20/devices.yml` (`models`) and shown by
+  `{{devices}}` on "The test" and "All results". The recordings by file
+  name are in `device_index.md` beside it, with the owner's reading of two
+  labels that later recordings may carry (`dv`, `_rp_`). Firmware and wiring
+  were not given.

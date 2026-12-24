@@ -16,6 +16,7 @@ An evaluation article never types a measured figure. It writes
     {{count luma_m6db ">5.4 MHz" rows=svideo}}    how many captures print a figure as these words, or have it in a
                                                   band (good, warn, out), as a word: "fourteen"
     {{bands}}                                     the fifteen measures and their bands
+    {{devices}}                                   each name in the tables with its maker and model, as their owner gives them
     {{examples db caption="..."}}                 the report's drawings of one unit (db, mhz, levels, rms, ns, color, ringing)
     {{overview caption="..."}}                    one whole frame, small, with each measured part numbered and named
     {{data "the figures as a file"}}              a link to captures.json, which is published with the site
@@ -171,6 +172,23 @@ class Evaluation:
 
     def settings(self, cap_id: str) -> str:
         return self.devices["settings"].get(self.capture(cap_id)["device"], "")
+
+    def _model(self, label: str) -> dict:
+        """What the owner states of the device behind a file-name label ('Leitch-X50')."""
+        stated = self.devices.get("models", {}).get(label)
+        if stated is None:
+            raise RenderError(f"devices.yml gives no maker and model for {label!r}")
+        return stated
+
+    def model(self, cap_id: str) -> tuple[str, str]:
+        """The maker and model of a capture's device, as their owner gave them: ('Harris', 'X50')."""
+        stated = self._model(self.capture(cap_id)["device"].partition(" (")[0])
+        return stated["maker"], stated["model"]
+
+    def open_models(self) -> list[str]:
+        """Devices whose model is still in question, each as a line for the list of what is open."""
+        return [f"the model of {self.devices['names'][label]!r} is not settled: {stated['open']}"
+                for label, stated in self.devices.get("models", {}).items() if stated.get("open")]
 
     def figure(self, cap_id: str, what: str, form: str = "") -> str:
         cap = self.capture(cap_id)
@@ -334,6 +352,18 @@ class Evaluation:
         return ('<div class="table-wrap"><table>\n<thead><tr><th scope="col">Device in the tables</th>'
                 '<th scope="col">Settings</th></tr></thead>\n<tbody>\n' + "\n".join(rows) + "\n</tbody></table></div>")
 
+    def devices_table(self) -> str:
+        """Each name in the tables with the maker and model its owner gives, in the order of the names."""
+        rows = []
+        for label, shown in self.devices["names"].items():
+            stated = self._model(label)
+            model = escape(stated["model"]) if stated["model"] else "<em>to be confirmed</em>"
+            rows.append(f'<tr><th scope="row">{escape(shown)}</th><td>{escape(stated["maker"])}</td>'
+                        f'<td>{model}</td><td>{escape(stated.get("note", ""))}</td></tr>')
+        return ('<div class="table-wrap"><table>\n<thead><tr><th scope="col">Name in the tables</th>'
+                '<th scope="col">Maker</th><th scope="col">Model</th><th scope="col">What its owner adds</th>'
+                '</tr></thead>\n<tbody>\n' + "\n".join(rows) + "\n</tbody></table></div>")
+
     def positions_table(self) -> str:
         """Where the chart was found, for every capture in which it is not exactly in place and whole."""
         moved = sorted((cap for cap in self.captures if cap["position"] != "in place, whole"),
@@ -469,7 +499,13 @@ class Evaluation:
                 raise RenderError("{{count}} needs a figure and a band or the figure's printed words")
             return self.count(plain[0], plain[1], named.get("rows", "all"))
 
+        def devices(args: list[str], ctx: Context) -> str:
+            if ctx is not None:
+                ctx.todos.extend(self.open_models())
+            return self.devices_table()
+
         return {"m": m, "results": results, "crops": crops, "chart": chart, "span": span, "count": count,
+                "devices": devices,
                 "bands": lambda args, ctx: self.bands_table(),
                 "positions": lambda args, ctx: self.positions_table(),
                 "data": lambda args, ctx: self.data_link(ctx, " ".join(split(args)[0])),

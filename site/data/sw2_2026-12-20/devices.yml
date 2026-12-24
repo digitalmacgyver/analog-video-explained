@@ -1,8 +1,10 @@
 # Names and settings of the devices in the evaluation of 2026-12-20.
 #
-# The report labels each device with a piece of its capture's file name. Those
-# labels are the owner's own and are not verified model designations; `names`
-# gives the form used in sentences. Nothing here is a measurement.
+# The report labels each device with a piece of its capture's file name;
+# `names` gives the form used in sentences and tables. `models` gives each
+# label's maker and model as the owner of the devices stated them
+# (2026-12-24). Nothing here is a measurement, and nothing is added from
+# general knowledge.
 
 names:
   Snell-IQ: Snell IQ
@@ -19,6 +21,44 @@ names:
   FORA-FA-9100: FORA FA-9100
   Panasonic-ES35V: Panasonic ES35V
   Hotronic-AT61: Hotronic AT61
+
+# The maker and model behind each label, in the owner's words. `note` is the
+# owner's remark on the device or on its part in the test. An entry whose
+# model is still in question has `model: ""` and the question under `open`:
+# the page then says "to be confirmed" and `build_site.py --todo` lists it.
+# After a change here: ./venv/bin/python tools/sitegen/eval_extract.py --index
+models:
+  Snell-IQ: {maker: Snell & Wilcox, model: IQDEC05}
+  Snell-MachHD: {maker: Snell & Wilcox, model: MACH HD}
+  Snell-MachMSc: {maker: Snell & Wilcox, model: MACH I M.Sc}
+  Leitch-X50: {maker: Harris, model: X50}
+  Leitch-X75: {maker: Leitch, model: X75-PQM}
+  Leitch-X75-A3d: {maker: Harris, model: X75-A3D}
+  BlackMagicDecklinkStudio4k:
+    maker: Blackmagic Design
+    model: DeckLink Studio 4K
+    note: The capture card. It recorded every device's output, and in these two recordings the generator was plugged straight into it.
+  AJA-FS1: {maker: AJA, model: FS1}
+  DPS-470: {maker: DPS, model: "470"}
+  DataVideo-SE-900: {maker: DataVideo, model: SE-900}
+  DataVideo-StandardsConverter: {maker: DataVideo, model: STC-100}
+  FORA-FA-9100: {maker: For.A, model: FA-9100}
+  Panasonic-ES35V:
+    maker: Panasonic
+    model: ES35V
+    note: A combined DVD and VCR unit, which also processes a signal passed from its inputs to its outputs.
+  Hotronic-AT61: {maker: Hotronic, model: AT61}    # the owner's list said AT51; asked, the answer was AT61
+
+# Equipment the owner lists that is not a device under test.
+other_equipment:
+  - {maker: Snell & Wilcox, model: TPG21, role: the pattern generator that made the chart}
+  - {maker: Red Pitaya, model: Stemlab 125-14, role: "a custom RF capture and generation device; in none of the 35 recordings of Part 1"}
+
+# How the owner reads two other labels in a file name (2026-12-24). No recording
+# of Part 1 has either; they are here for recordings from other sessions.
+file_name_rules:
+  - {mark: "`DataVideo` or `dv` with no other identifier", means: "DataVideo SE-900"}
+  - {mark: "`_rp_` (perhaps `_rp_playback_` or `_rp_record_`)", means: "Red Pitaya Stemlab 125-14"}
 
 # The settings behind each numbered capture, as the file names record them.
 settings:

@@ -204,6 +204,8 @@ The source documents (standards, manuals, textbooks) and a page-level index of
 them live in `/wintmp/analog_video/docs/`. Start at `_index/INDEX.md` there.
 See [docs/reference_index.md](docs/reference_index.md).
 
-## Licence
+## License
 
-MIT. See [LICENSE](LICENSE).
+MIT, for the code, the articles and the videos alike. See [LICENSE](LICENSE).
+Passages quoted from the cited sources, and the Snell & Wilcox test chart
+that appears in the evaluation's pictures, belong to their owners.

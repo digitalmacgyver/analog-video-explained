@@ -14,6 +14,12 @@ measurement file. It writes
     /wintmp/analog_video/blog/evaluation/crops/   the report's picture crops, renamed by capture
     /wintmp/analog_video/blog/evaluation/frames/  frame 60 of each capture, whole
 
+With --index it writes only
+
+    site/data/sw2_2026-12-20/device_index.md    each recording's file name with its device's maker and model
+
+from the folder of recordings and devices.yml; run it after changing a maker or model there.
+
 Figures in the articles are looked up in captures.json by name; none is typed.
 """
 
@@ -162,6 +168,39 @@ def details(path: Path) -> dict:
     return out
 
 
+def device_index(files: list[str], captures: list[dict], devices: dict) -> str:
+    """The recordings by file name, each with the device its name labels and that device's maker and
+    model as devices.yml gives them. A file that is no capture of the report is an error."""
+    by_stem = {cap["capture"]: cap for cap in captures}
+    rows = []
+    for name in files:
+        stem = re.sub(r"^tpgsw2_", "", Path(name).stem.lower())
+        if stem not in by_stem:
+            raise ValueError(f"no capture of the report is called {name!r}")
+        cap = by_stem[stem]
+        label, _, number = cap["device"].partition(" (")
+        stated = devices["models"][label]
+        shown = devices["names"][label] + (f" ({number}" if number else "")
+        note = stated.get("note", "")
+        if stated.get("open"):
+            note = f"Model to be confirmed: {stated['open']}."
+        rows.append((shown.lower(), cap["input"].lower(),
+                     f"| `{name}` | {cap['input']} | {shown} | {stated['maker']} | {stated['model'] or '?'} | {note} |"))
+    lines = ["# Which recording is which device", "",
+             "Written by `tools/sitegen/eval_extract.py --index` from the folder of recordings and `devices.yml`.",
+             "Do not edit it: change `devices.yml` and run that again. The makers and models are as the owner of",
+             "the devices stated them; the names in the tables are the labels in the file names.", "",
+             "| Recording | Input | Name in the tables | Maker | Model | Note |", "|---|---|---|---|---|---|"]
+    lines += [row for _, _, row in sorted(rows)]
+    lines += ["", "## Equipment that is not a device under test", "", "| Maker | Model | What it is |", "|---|---|---|"]
+    lines += [f"| {e['maker']} | {e['model']} | {e['role']} |" for e in devices.get("other_equipment", [])]
+    lines += ["", "## Labels in file names to come", "",
+              "None of the recordings above has one of these. Their owner reads them so:", "",
+              "| In a file name | Means |", "|---|---|"]
+    lines += [f"| {rule['mark']} | {rule['means']} |" for rule in devices.get("file_name_rules", [])]
+    return "\n".join(lines) + "\n"
+
+
 def briefing_table(path: Path) -> str:
     """The 35-row results table of the briefing, with its heading row."""
     lines = path.read_text(encoding="utf-8").splitlines()
@@ -282,7 +321,17 @@ def zone_crops(captures: list[dict], share: Path) -> int:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--no-pictures", action="store_true", help="write the figures only")
+    ap.add_argument("--index", action="store_true", help="write only device_index.md, from the folder of "
+                                                         "recordings and devices.yml")
     args = ap.parse_args(argv)
+    if args.index:
+        import yaml
+        files = sorted(p.name for p in CAPTURES.iterdir() if p.suffix.lower() in (".avi", ".mov"))
+        captures = json.loads((DATA / "captures.json").read_text(encoding="utf-8"))["captures"]
+        devices = yaml.safe_load((DATA / "devices.yml").read_text(encoding="utf-8"))
+        (DATA / "device_index.md").write_text(device_index(files, captures, devices), encoding="utf-8")
+        print(f"{len(files)} recordings -> {DATA / 'device_index.md'}")
+        return 0
     measures, captures = glance_table(REPORT / "report.html")
     board = scoreboard(REPORT / "scoreboard.html")
     for cap in captures:

@@ -95,7 +95,7 @@
 <footer class="site-foot">
   <p><a href="{{ rel('index.html') }}">{{ site.title }}</a>.{% if shelf_links.sources %} Every figure is cited: see the <a href="{{ rel(shelf_links.sources) }}">sources</a>.{% endif %}{% if shelf_links.glossary %} The plain words and the engineers' words are in the <a href="{{ rel(shelf_links.glossary) }}">glossary</a>.{% endif %}</p>
   {% if site.repo_url %}<p>The animations are made with <a href="https://www.manim.community/" rel="noopener">Manim</a>. Code, plans and article sources: <a href="{{ site.repo_url }}" rel="noopener">{{ site.repo_url|replace('https://', '') }}</a>.</p>{% endif %}
-  {% if license %}<p>{{ license }}</p>{% endif %}
+  {% if license %}<p>{{ license }}{% if site.repo_url %} <a href="{{ site.repo_url }}/blob/main/LICENSE" rel="noopener">The license in full</a>.{% endif %}</p>{% endif %}
   <p class="quiet">This site sets no cookies and loads nothing from other sites.</p>
 </footer>
 <script src="{{ rel('assets/site.js') }}" defer></script>

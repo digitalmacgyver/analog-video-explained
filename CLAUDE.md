@@ -306,8 +306,11 @@ Always run from the repo root with the venv's interpreter.
   (`NOTICES` in `tools/sitegen/render.py`).
   Keep measured and inferred apart (the kind of decoder is inferred); never
   word Rank as a buying guide or the bands as industry standards; device
-  names are the owner's file-name labels, with nothing added from general
-  knowledge.
+  names in tables and sentences are the owner's file-name labels; the maker
+  and model behind each are in `devices.yml` (`models`), exactly as the owner
+  gave them, and `{{devices}}` shows them. Nothing is added from general
+  knowledge. After changing one, run `tools/sitegen/eval_extract.py --index`
+  (it rewrites `device_index.md`, the recordings by file name).
 - The glossary is gathered at build time from each explainer's
   `## What the engineers call it` table (plain words, the engineers' word,
   an optional Source column). Rows that start with the same word before a

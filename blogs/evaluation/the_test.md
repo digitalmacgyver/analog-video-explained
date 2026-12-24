@@ -98,17 +98,26 @@ Leitch X50, Leitch X75, Leitch X75-A3d, AJA FS1, DPS-470, DataVideo SE-900,
 DataVideo standards converter, FORA FA-9100, Panasonic ES35V, Hotronic AT61,
 and the DeckLink Studio 4K on its own.
 
-**These are the labels their owner gave the recordings.** They are not
-verified model designations, and nothing about firmware, age or calibration
-is recorded. Where a device was recorded with more than one group of
-settings, the name carries a number:
+**These names are short labels, taken from the recordings' file names.** The
+maker and model behind each label are as their owner states them. Nothing
+about firmware, age or calibration is recorded.
+
+{{devices}}
+
+Where a label and its owner's entry differ, the tables keep the label, so
+that they match the recordings and the published figures. Two of the devices
+labeled "Leitch" are ones their owner lists under Harris.
+
+Where a device was recorded with more than one group of settings, the name
+carries a number:
 
 {{settings}}
 
 Three things about the hardware come from its owner and are in no file.
 
-- **The two Leitch X75s are different machines.** "Leitch X75-A3d" is a
-  second unit with a different analog input card.
+- **The two X75s are different machines.** The one labeled "Leitch X75" has
+  the PQM analog input card. "Leitch X75-A3d" is a second unit, with the A3D
+  card.
 - **On the X75-A3d, the comb filters cannot be on while the TBC is on.**
   They also cannot be switched on for S-Video input.
 - **The Hotronic AT61 has composite in and composite out only.** Something

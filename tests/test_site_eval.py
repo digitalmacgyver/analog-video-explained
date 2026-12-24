@@ -396,3 +396,68 @@ def test_a_count_of_captures_is_looked_up_and_written_as_a_word(ev):
 def test_a_count_is_asked_for_from_an_article(ev):
     out = ev.shortcodes()["count"](["luma_m6db", ">5.4 MHz", "rows=svideo"], None)
     assert out == "fourteen"
+
+
+# ---- which device is which: the makers and models their owner gave (2026-12-24) -------------
+
+def test_every_label_in_the_file_names_has_a_maker_and_a_model(ev):
+    labels = {c["device"].partition(" (")[0] for c in ev.captures}
+    assert set(ev.devices["models"]) == labels and len(labels) == 14
+    assert ev.model("snell-iq/svideo") == ("Snell & Wilcox", "IQDEC05")
+    assert ev.model("leitch-x50-2/composite") == ("Harris", "X50")            # the label says Leitch
+    assert ev.model("leitch-x75-1/svideo") == ("Leitch", "X75-PQM")
+    assert ev.model("leitch-x75-a3d-4/svideo") == ("Harris", "X75-A3D")
+    assert ev.model("datavideo-standardsconverter/svideo") == ("DataVideo", "STC-100")
+    assert ev.model("snell-machmsc/composite") == ("Snell & Wilcox", "MACH I M.Sc")
+    assert ev.model("hotronic-at61/composite") == ("Hotronic", "AT61")       # the owner's list said AT51: a slip
+    assert ev.open_models() == []                                              # every question was answered
+
+
+def devices_rows(evaluation) -> dict[str, list[str]]:
+    soup = BeautifulSoup(evaluation.devices_table(), "html.parser")
+    return {r.find("th").get_text(): [c.get_text() for c in r.find_all("td")] for r in soup.select("tbody tr")}
+
+
+def test_the_devices_table_names_each_device_once(ev):
+    rows = devices_rows(ev)
+    assert len(rows) == 14
+    assert rows["Snell IQ"][:2] == ["Snell & Wilcox", "IQDEC05"]
+    assert rows["FORA FA-9100"][:2] == ["For.A", "FA-9100"]
+    assert "DVD" in rows["Panasonic ES35V"][2]                                 # what its owner says of it
+    assert "capture card" in rows["DeckLink Studio 4K alone"][2]
+
+
+def test_a_model_still_in_question_says_so_and_is_listed_as_open(ev):
+    import copy
+    devices = copy.deepcopy(ev.devices)
+    devices["models"]["AJA-FS1"] = {"maker": "AJA", "model": "", "open": "the list gives two models"}
+    asked = evaldata.Evaluation({"report": ev.report, "measures": ev.measures, "captures": ev.captures},
+                                devices, ev.media)
+    assert devices_rows(asked)["AJA FS1"][:2] == ["AJA", "to be confirmed"]
+    assert "the model of 'AJA FS1' is not settled: the list gives two models" in asked.open_models()
+    assert not any("AJA" in line for line in ev.open_models())             # settled in the real list
+    del devices["models"]["AJA-FS1"]
+    with pytest.raises(render.RenderError, match="AJA-FS1"):
+        asked.devices_table()
+
+
+def test_the_index_of_recordings_gives_each_file_its_device(ev):
+    from sitegen import eval_extract
+    files = ["tpgSw2_svideo_Snell-IQ_sdi.avi", "tpgSw2_composite_Leitch-X50_combOn_tbcOn_sdi.mov"]
+    text = eval_extract.device_index(files, ev.captures, ev.devices)
+    assert "| `tpgSw2_svideo_Snell-IQ_sdi.avi` | S-Video | Snell IQ | Snell & Wilcox | IQDEC05 |" in text
+    assert "| `tpgSw2_composite_Leitch-X50_combOn_tbcOn_sdi.mov` | composite | Leitch X50 (2) | Harris | X50 |" in text
+    assert "TPG21" in text and "Red Pitaya" in text                            # equipment that is no recording
+    marks = text.split("## Labels in file names to come")[1]                   # the owner's rules for later recordings
+    assert "`_rp_`" in marks and "Red Pitaya" in marks and "`dv`" in marks and "SE-900" in marks
+    with pytest.raises(ValueError, match="no capture"):
+        eval_extract.device_index(["tpgSw2_composite_Nothing_sdi.avi"], ev.captures, ev.devices)
+
+
+def test_the_index_in_the_repo_lists_all_35_recordings_and_is_up_to_date(ev):
+    from sitegen import eval_extract
+    text = (DATA / "device_index.md").read_text(encoding="utf-8")
+    files = re.findall(r"^\| `([^`]+)` \|", text, flags=re.M)
+    assert len(files) == 35 == len(set(files))
+    assert eval_extract.device_index(files, ev.captures, ev.devices) == text   # devices.yml changed? run --index
+    assert "/wintmp" not in text and "/home/" not in text

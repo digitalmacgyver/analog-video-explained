@@ -71,12 +71,16 @@ clipping is the one fault of level that cannot be put right afterward. And for a
 tape, the thing that matters most is not in these tables at all, because
 nothing here tests how a device steadies a wobbling picture.
 
-## The settings behind each name
+## The device and settings behind each name
 
-The device names are the labels their owner gave the recordings. They are
-not verified model designations, and nothing about firmware, age or
-calibration is recorded. A device that was recorded with more than one group
-of settings carries a number.
+The device names are short labels taken from the recordings' file names.
+The maker and model behind each label are as their owner states them, and
+nothing about firmware, age or calibration is recorded.
+
+{{devices}}
+
+A device that was recorded with more than one group of settings carries a
+number.
 
 {{settings}}
 

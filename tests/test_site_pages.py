@@ -44,7 +44,7 @@ def test_no_page_is_still_a_draft(site):
 def test_the_only_things_left_open_wait_on_publishing(built):
     """Planned pages, and what cannot be filled in until the repo and the uploads exist."""
     _, report = built
-    waiting = ("planned page", "YouTube", "repo_url", "base_url", "license:")
+    waiting = ("planned page", "YouTube", "repo_url", "base_url")
     other = [t for t in report.todos if not any(w in t for w in waiting)]
     assert other == []
 
