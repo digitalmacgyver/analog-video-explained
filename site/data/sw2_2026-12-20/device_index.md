@@ -15,10 +15,10 @@ settings are the marks in the file name, spelled out.
 | `tpgSw2_svideo_DataVideo-SE-900_sdi.avi` | S-Video | DataVideo SE-900 | DataVideo | SE-900 |  |  |
 | `tpgSw2_composite_DataVideo-StandardsConverter_component.avi` | composite | DataVideo STC-100 | DataVideo | STC-100 |  |  |
 | `tpgSw2_svideo_DataVideo-StandardsConverter_component.avi` | S-Video | DataVideo STC-100 | DataVideo | STC-100 |  |  |
-| `tpgSw2_composite_DPS-470_syncmodeSyn_tbcNormal_sdi.avi` | composite | DPS 470 (1) | DPS | 470 | Sync mode: Synchronizer; TBC: Normal |  |
-| `tpgSw2_svideo_DPS-470_syncmodeSyn_tbcNormal_sdi.avi` | S-Video | DPS 470 (1) | DPS | 470 | Sync mode: Synchronizer; TBC: Normal |  |
-| `tpgSw2_composite_DPS-470_syncmodeTbc_tbcExtreme_sdi.avi` | composite | DPS 470 (2) | DPS | 470 | Sync mode: TBC; TBC: Extreme |  |
-| `tpgSw2_svideo_DPS-470_syncmodeTbc_tbcExtreme_sdi.avi` | S-Video | DPS 470 (2) | DPS | 470 | Sync mode: TBC; TBC: Extreme |  |
+| `tpgSw2_composite_DPS-470_syncmodeSyn_tbcNormal_sdi.avi` | composite | DPS 470 (1) | DPS | 470 | Sync Mode: Synchronizer; TBC Mode: Normal |  |
+| `tpgSw2_svideo_DPS-470_syncmodeSyn_tbcNormal_sdi.avi` | S-Video | DPS 470 (1) | DPS | 470 | Sync Mode: Synchronizer; TBC Mode: Normal |  |
+| `tpgSw2_composite_DPS-470_syncmodeTbc_tbcExtreme_sdi.avi` | composite | DPS 470 (2) | DPS | 470 | Sync Mode: TBC; TBC Mode: Extreme |  |
+| `tpgSw2_svideo_DPS-470_syncmodeTbc_tbcExtreme_sdi.avi` | S-Video | DPS 470 (2) | DPS | 470 | Sync Mode: TBC; TBC Mode: Extreme |  |
 | `tpgSw2_composite_FORA-FA-9100_sdi.avi` | composite | For.A FA-9100 | For.A | FA-9100 |  |  |
 | `tpgSw2_svideo_FORA-FA-9100_sdi.avi` | S-Video | For.A FA-9100 | For.A | FA-9100 |  |  |
 | `tpgSw2_composite_Leitch-X50_combOn_tbcOff_sdi.mov` | composite | Harris X50 (1) | Harris | X50 | 3D Comb Decoding: On; Analog TBC: Off |  |
@@ -29,7 +29,7 @@ settings are the marks in the file name, spelled out.
 | `tpgSw2_composite_Leitch-X75-A3d_frameCombOn_fieldCombOn_lineCombOn_tbcOff_sdi.mov` | composite | Harris X75-A3D (2) | Harris | X75-A3D | Frame Comb: On; Field Comb: On; Line Comb: On; TBC Mode: Off |  |
 | `tpgSw2_svideo_Leitch-X75-A3d_tbcOff_sdi.mov` | S-Video | Harris X75-A3D (3) | Harris | X75-A3D | TBC Mode: Off |  |
 | `tpgSw2_svideo_Leitch-X75-A3d_tbcOn_sdi.mov` | S-Video | Harris X75-A3D (4) | Harris | X75-A3D | TBC Mode: On |  |
-| `tpgSw2_composite_Hotronic-AT61_normalOn_fieldOn_frameOn_machhdcomposite2sdi.mov` | composite | Hotronic AT61 | Hotronic | AT61 | Normal: On; Field: On; Frame: On |  |
+| `tpgSw2_composite_Hotronic-AT61_normalOn_fieldOn_frameOn_machhdcomposite2sdi.mov` | composite | Hotronic AT61 | Hotronic | AT61 | Normal: On; Field: On; Frame: On | Left out of the pages: its owner found that the unit was not working properly. |
 | `tpgSw2_composite_Leitch-X75_tbcOff_sdi.avi` | composite | Leitch X75-PQM (1) | Leitch | X75-PQM | TBC Mode: Off |  |
 | `tpgSw2_svideo_Leitch-X75_tbcOff_sdi.avi` | S-Video | Leitch X75-PQM (1) | Leitch | X75-PQM | TBC Mode: Off |  |
 | `tpgSw2_composite_Leitch-X75_tbcOn_sdi.avi` | composite | Leitch X75-PQM (2) | Leitch | X75-PQM | TBC Mode: On |  |

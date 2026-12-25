@@ -6,8 +6,8 @@ A composite signal carries brightness and color on one wire, and whatever
 receives it has to take the two apart again.
 [The comb filter explainer](../comb_filters/article.md) showed three ways of
 doing that on a toy television, and what each one costs. This page shows the
-same three costs in recordings of real equipment: eighteen captures of one
-test chart, sent as composite into fourteen devices.
+same three costs in recordings of real equipment: {{how-many composite}} captures
+of one test chart, sent as composite into {{how-many devices}} devices.
 
 No device was opened for this page. Which kind of decoder a device has is
 **inferred** from the picture it made, and each section below says what was
@@ -87,26 +87,26 @@ picture, whatever each device did about the movement.
 
 ## The line comb: clean on upright detail, wrong on slanted
 
-Five captures share a different signature: the Blackmagic Design DeckLink
-Studio 4K alone, the AJA FS1, the DPS 470 in its "Syn" mode, the Leitch
-X75-PQM with its corrector off, and the Hotronic AT61 chain. On the still slanted detail they measure
-{{span cc_still blackmagicdecklinkstudio4k/composite aja-fs1/composite dps-470-1/composite leitch-x75-1/composite hotronic-at61/composite}}
+Four captures share a different signature: the Blackmagic Design DeckLink
+Studio 4K alone, the AJA FS1, the DPS 470 in its "Synchronizer" mode and the
+Leitch X75-PQM with its corrector off. On the still slanted detail they measure
+{{span cc_still blackmagicdecklinkstudio4k/composite aja-fs1/composite dps-470-1/composite leitch-x75-1/composite}}
 false color, and the slanted detail itself comes through at
-{{span diag_luma blackmagicdecklinkstudio4k/composite aja-fs1/composite dps-470-1/composite leitch-x75-1/composite hotronic-at61/composite}}
+{{span diag_luma blackmagicdecklinkstudio4k/composite aja-fs1/composite dps-470-1/composite leitch-x75-1/composite}}
 against the chart as drawn. Four more show the same false color with a deeper loss
 ({{span diag_luma snell-iq/composite snell-machmsc/composite datavideo-se-900/composite datavideo-standardsconverter/composite}}):
 the Snell & Wilcox IQDEC05, the Snell & Wilcox MACH I M.Sc, the DataVideo
 SE-900 and the DataVideo STC-100.
 
-The same nine captures are nearly untouched on upright detail. At 4.2 MHz,
+The same eight captures are nearly untouched on upright detail. At 4.2 MHz,
 the finest detail a broadcast carries, the wedge comes through at
-{{span luma_4p2 blackmagicdecklinkstudio4k/composite aja-fs1/composite dps-470-1/composite leitch-x75-1/composite hotronic-at61/composite snell-iq/composite snell-machmsc/composite datavideo-se-900/composite datavideo-standardsconverter/composite}},
+{{span luma_4p2 blackmagicdecklinkstudio4k/composite aja-fs1/composite dps-470-1/composite leitch-x75-1/composite snell-iq/composite snell-machmsc/composite datavideo-se-900/composite datavideo-standardsconverter/composite}},
 and the worst of the upright bursts shows
-{{span yc.cc_vertical_pct blackmagicdecklinkstudio4k/composite aja-fs1/composite dps-470-1/composite leitch-x75-1/composite hotronic-at61/composite snell-iq/composite snell-machmsc/composite datavideo-se-900/composite datavideo-standardsconverter/composite}}
+{{span yc.cc_vertical_pct blackmagicdecklinkstudio4k/composite aja-fs1/composite dps-470-1/composite leitch-x75-1/composite snell-iq/composite snell-machmsc/composite datavideo-se-900/composite datavideo-standardsconverter/composite}}
 false color.
 
 That is what comparing each line with the line above it would do, and the
-report infers a **line comb** (a **2D comb**) for all nine. Upright stripes
+report infers a **line comb** (a **2D comb**) for all eight. Upright stripes
 are the same on both lines, so the comb sorts them correctly. A slanted
 stripe near the ripple's frequency differs from one line to the next, as
 color does, and is taken for color. The textbook says the same of real
@@ -114,19 +114,13 @@ pictures: "man-made subjects such as buildings give good results, but more
 natural scenes containing diagonal edges are less
 successful."[@watkinson p.39]
 
-Two cautions about this group.
+One caution about this group.
 
 The Snell & Wilcox IQDEC05 gives the best S-Video capture in the whole table
 ({{m snell-iq/svideo place}}) and is {{m snell-iq/composite place}} on
 composite. The difference is this one signature and nothing else: its
 levels, its color and its upright detail are as good on composite as on
 S-Video.
-
-The Hotronic AT61 has composite in and composite out, so another device had
-to decode its output, and here that was the Snell & Wilcox MACH HD. The row
-describes
-the two together. The data cannot say which of them produced the line-comb
-signature.
 
 ## The notch: a hole in the detail
 
@@ -184,7 +178,7 @@ setting.
 That is the subject of
 {{page eval-tbc-on "What \"TBC on\" does to a clean signal"}}.
 
-## All eighteen composite recordings compared
+## The composite recordings compared
 
 {{chart false-color rows=composite caption="False color on the still slanted detail and on the moving zone plate, for every composite capture."}}
 

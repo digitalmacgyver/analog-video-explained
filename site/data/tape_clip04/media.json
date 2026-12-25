@@ -3,975 +3,975 @@
  "clips": {
   "ag1980tbc0-dpstbc1-04-04": {
    "band": "71b942f180833f5d",
-   "bytes": 1828795,
+   "bytes": 253359,
    "label": "Panasonic AG-1980, TBC off \u2192 DPS 470, TBC: On",
    "like": 0.981,
    "made": {
     "band": "71b942f180833f5d",
     "crf": 26,
-    "frames": 658,
-    "start": 0,
-    "still": 467
+    "frames": 99,
+    "start": 356,
+    "still": 93
    },
-   "sha256": "dae360a8980e249d",
-   "start": 0,
-   "still_bytes": 131613
+   "sha256": "235ca18dd85a8e9b",
+   "start": 356,
+   "still_bytes": 152930
   },
   "ag1980tbc0-dvstc100setup0-04": {
    "band": "7335a86ece93ed17",
-   "bytes": 1637201,
+   "bytes": 218564,
    "label": "Panasonic AG-1980, TBC off \u2192 DataVideo STC-100, Setup: 0",
    "like": 0.972,
    "made": {
     "band": "7335a86ece93ed17",
     "crf": 26,
-    "frames": 658,
-    "start": 0,
-    "still": 467
+    "frames": 99,
+    "start": 356,
+    "still": 93
    },
-   "sha256": "7a446a04cd407308",
-   "start": 0,
-   "still_bytes": 123439
+   "sha256": "39db8836ff7dfaec",
+   "start": 356,
+   "still_bytes": 147698
   },
   "ag1980tbc0-dvtbc1-04": {
    "band": "62b531462ff66267",
-   "bytes": 2104799,
+   "bytes": 288035,
    "label": "Panasonic AG-1980, TBC off \u2192 DataVideo SE-900, TBC: On",
    "like": 0.993,
    "made": {
     "band": "62b531462ff66267",
     "crf": 26,
-    "frames": 658,
-    "start": 0,
-    "still": 467
+    "frames": 99,
+    "start": 356,
+    "still": 93
    },
-   "sha256": "9d6c2478d1ec7a8e",
-   "start": 0,
-   "still_bytes": 148551
+   "sha256": "55e56efbb235a8f2",
+   "start": 356,
+   "still_bytes": 175386
   },
   "ag1980tbc0-es35v-04": {
    "band": "6327706dafaa34a4",
-   "bytes": 1854871,
+   "bytes": 256433,
    "label": "Panasonic AG-1980, TBC off \u2192 Panasonic ES35V",
    "like": 0.995,
    "made": {
     "band": "6327706dafaa34a4",
     "crf": 26,
-    "frames": 658,
-    "start": 0,
-    "still": 467
+    "frames": 99,
+    "start": 356,
+    "still": 93
    },
-   "sha256": "c88be1fb56c0e23e",
-   "start": 0,
-   "still_bytes": 154600
+   "sha256": "20ae17df08f712ee",
+   "start": 356,
+   "still_bytes": 183724
   },
   "ag1980tbc0-fora-04-01": {
    "band": "32ce5828230c0078",
-   "bytes": 2335721,
+   "bytes": 294294,
    "label": "Panasonic AG-1980, TBC off \u2192 For.A FA-9100",
    "like": 0.975,
    "made": {
     "band": "32ce5828230c0078",
     "crf": 26,
-    "frames": 658,
-    "start": 0,
-    "still": 467
+    "frames": 99,
+    "start": 356,
+    "still": 93
    },
-   "sha256": "d520f7df2e3af8bd",
-   "start": 0,
-   "still_bytes": 143556
+   "sha256": "9ccf00ad7dd79de7",
+   "start": 356,
+   "still_bytes": 174272
   },
   "ag1980tbc0-fora-aja-04": {
    "band": "6ae8ad79335725cd",
-   "bytes": 1840451,
+   "bytes": 231535,
    "label": "Panasonic AG-1980, TBC off \u2192 For.A FA-9100 \u2192 AJA FS1",
    "like": 0.976,
    "made": {
     "band": "6ae8ad79335725cd",
     "crf": 26,
-    "frames": 658,
-    "start": 0,
-    "still": 467
+    "frames": 99,
+    "start": 356,
+    "still": 93
    },
-   "sha256": "cb5e014aeab98992",
-   "start": 0,
-   "still_bytes": 68700
+   "sha256": "ec6a112383ee0df1",
+   "start": 356,
+   "still_bytes": 80663
   },
   "ag1980tbc0-fora-component-leitch-tbc1-04": {
-   "band": "175fbfad8362c2ff",
-   "bytes": 1918959,
-   "label": "Panasonic AG-1980, TBC off \u2192 For.A FA-9100 \u2192 component \u2192 a Leitch unit (model to be confirmed), TBC: On",
+   "band": "c9a8632d670dab2a",
+   "bytes": 238463,
+   "label": "Panasonic AG-1980, TBC off \u2192 For.A FA-9100 \u2192 component \u2192 Leitch X75-PQM, TBC Mode: On",
    "like": 0.971,
    "made": {
-    "band": "175fbfad8362c2ff",
+    "band": "c9a8632d670dab2a",
     "crf": 26,
-    "frames": 658,
-    "start": 0,
-    "still": 467
+    "frames": 99,
+    "start": 356,
+    "still": 93
    },
-   "sha256": "e79f142c819b162e",
-   "start": 0,
-   "still_bytes": 85613
+   "sha256": "5be0153496168f88",
+   "start": 356,
+   "still_bytes": 100019
   },
   "ag1980tbc0-machhd-04": {
    "band": "e290a74c171025f9",
-   "bytes": 2048841,
+   "bytes": 278213,
    "label": "Panasonic AG-1980, TBC off \u2192 Snell & Wilcox MACH HD",
    "like": 0.991,
    "made": {
     "band": "e290a74c171025f9",
     "crf": 26,
-    "frames": 658,
-    "start": 0,
-    "still": 467
+    "frames": 99,
+    "start": 356,
+    "still": 93
    },
-   "sha256": "0cbae167ec8a84a6",
-   "start": 0,
-   "still_bytes": 89434
+   "sha256": "4faeb65e25eb6168",
+   "start": 356,
+   "still_bytes": 118610
   },
   "ag1980tbc0-sonyframestore-04": {
    "band": "d5742f4965ee702c",
-   "bytes": 2071546,
+   "bytes": 281398,
    "label": "Panasonic AG-1980, TBC off \u2192 the unit marked \"sonyframestore\" (to be confirmed)",
    "like": 0.995,
    "made": {
     "band": "d5742f4965ee702c",
     "crf": 26,
-    "frames": 658,
-    "start": 0,
-    "still": 467
+    "frames": 99,
+    "start": 356,
+    "still": 93
    },
-   "sha256": "9c0ec37f12c248a8",
-   "start": 0,
-   "still_bytes": 151955
+   "sha256": "65d693d7be6db8f8",
+   "start": 356,
+   "still_bytes": 183838
   },
   "ag1980tbc0-sw-04": {
-   "band": "494b3c0a428d5bf3",
-   "bytes": 2203583,
-   "label": "Panasonic AG-1980, TBC off \u2192 the unit marked \"sw\" (to be confirmed)",
+   "band": "bb4d94b7520ade6d",
+   "bytes": 299859,
+   "label": "Panasonic AG-1980, TBC off \u2192 Snell & Wilcox MACH I M.Sc",
    "like": 0.993,
    "made": {
-    "band": "494b3c0a428d5bf3",
+    "band": "bb4d94b7520ade6d",
     "crf": 26,
-    "frames": 658,
-    "start": 0,
-    "still": 467
+    "frames": 99,
+    "start": 356,
+    "still": 93
    },
-   "sha256": "693888f6d008afc0",
-   "start": 0,
-   "still_bytes": 149688
+   "sha256": "da38363aa4e0f877",
+   "start": 356,
+   "still_bytes": 175036
   },
   "ag1980tbc0-sw-composite-leitchtbc0-04": {
-   "band": "9bbfacd0aa22e706",
-   "bytes": 1718418,
-   "label": "Panasonic AG-1980, TBC off \u2192 the unit marked \"sw\" (to be confirmed) \u2192 composite \u2192 a Leitch unit (model to be confirmed), TBC: Off",
+   "band": "a8ac0e364c5cd953",
+   "bytes": 227460,
+   "label": "Panasonic AG-1980, TBC off \u2192 Snell & Wilcox MACH I M.Sc \u2192 composite \u2192 Leitch X75-PQM, TBC Mode: Off",
    "like": 0.991,
    "made": {
-    "band": "9bbfacd0aa22e706",
+    "band": "a8ac0e364c5cd953",
     "crf": 26,
-    "frames": 658,
-    "start": 0,
-    "still": 467
+    "frames": 99,
+    "start": 356,
+    "still": 93
    },
-   "sha256": "24600075f5d30b18",
-   "start": 0,
-   "still_bytes": 127076
+   "sha256": "5bc9b24c765039ac",
+   "start": 356,
+   "still_bytes": 157118
   },
   "ag1980tbc0-sw-composite-leitchtbc1-04": {
-   "band": "71160ee7ff0de363",
-   "bytes": 1630463,
-   "label": "Panasonic AG-1980, TBC off \u2192 the unit marked \"sw\" (to be confirmed) \u2192 composite \u2192 a Leitch unit (model to be confirmed), TBC: On",
+   "band": "76105eceb88549a4",
+   "bytes": 214012,
+   "label": "Panasonic AG-1980, TBC off \u2192 Snell & Wilcox MACH I M.Sc \u2192 composite \u2192 Leitch X75-PQM, TBC Mode: On",
    "like": 0.991,
    "made": {
-    "band": "71160ee7ff0de363",
+    "band": "76105eceb88549a4",
     "crf": 26,
-    "frames": 658,
-    "start": 0,
-    "still": 467
+    "frames": 99,
+    "start": 356,
+    "still": 93
    },
-   "sha256": "e09441d2f96019bc",
-   "start": 0,
-   "still_bytes": 127741
+   "sha256": "55b28d74bef956b9",
+   "start": 356,
+   "still_bytes": 157805
   },
   "ag1980tbc1-aja-04-01": {
    "band": "a75edefb365ab239",
-   "bytes": 1732636,
+   "bytes": 241849,
    "label": "Panasonic AG-1980, TBC on \u2192 AJA FS1",
    "like": 0.997,
    "made": {
     "band": "a75edefb365ab239",
     "crf": 26,
-    "frames": 658,
-    "start": 0,
-    "still": 467
+    "frames": 99,
+    "start": 356,
+    "still": 93
    },
-   "sha256": "d5d6e5a6f75f6bed",
-   "start": 0,
-   "still_bytes": 143611
+   "sha256": "c0b6e689dbb8f586",
+   "start": 356,
+   "still_bytes": 171559
   },
   "ag1980tbc1-direct-04-01": {
    "band": "d9bb35c28b2ebb4c",
-   "bytes": 1830872,
+   "bytes": 255652,
    "label": "Panasonic AG-1980, TBC on \u2192 Blackmagic Design DeckLink Studio 4K, S-Video input",
    "like": 1.0,
    "made": {
     "band": "d9bb35c28b2ebb4c",
     "crf": 26,
-    "frames": 658,
-    "start": 1,
-    "still": 467
+    "frames": 99,
+    "start": 357,
+    "still": 93
    },
-   "sha256": "08f905bbdd4a33ec",
-   "start": 1,
-   "still_bytes": 149114
+   "sha256": "b98afd8adf1394bc",
+   "start": 357,
+   "still_bytes": 176934
   },
   "ag1980tbc1-dpstbc1-04-01": {
    "band": "03cb485a98ebc88d",
-   "bytes": 1674874,
+   "bytes": 236914,
    "label": "Panasonic AG-1980, TBC on \u2192 DPS 470, TBC: On",
    "like": 0.969,
    "made": {
     "band": "03cb485a98ebc88d",
     "crf": 26,
-    "frames": 658,
-    "start": 0,
-    "still": 467
+    "frames": 99,
+    "start": 356,
+    "still": 93
    },
-   "sha256": "9fb54563e6a116a8",
-   "start": 0,
-   "still_bytes": 133039
+   "sha256": "8291bcef85611589",
+   "start": 356,
+   "still_bytes": 158805
   },
   "ag1980tbc1-ds555tbc1-direct-04": {
    "band": "492d7f1b1f1dda0f",
-   "bytes": 1625040,
+   "bytes": 224581,
    "label": "Panasonic AG-1980, TBC on \u2192 Panasonic AG-DS555, TBC: On \u2192 Blackmagic Design DeckLink Studio 4K, S-Video input",
    "like": 0.999,
    "made": {
     "band": "492d7f1b1f1dda0f",
     "crf": 26,
-    "frames": 658,
-    "start": 1,
-    "still": 467
+    "frames": 99,
+    "start": 357,
+    "still": 93
    },
-   "sha256": "5f0af23f8e32b06f",
-   "start": 1,
-   "still_bytes": 144825
+   "sha256": "5a962473d4486845",
+   "start": 357,
+   "still_bytes": 169582
   },
   "ag1980tbc1-dvstc100setup0-04": {
    "band": "9a06cd686e0f40ca",
-   "bytes": 1544410,
+   "bytes": 213631,
    "label": "Panasonic AG-1980, TBC on \u2192 DataVideo STC-100, Setup: 0",
    "like": 0.978,
    "made": {
     "band": "9a06cd686e0f40ca",
     "crf": 26,
-    "frames": 658,
-    "start": 0,
-    "still": 467
+    "frames": 99,
+    "start": 356,
+    "still": 93
    },
-   "sha256": "7f5272d25f179806",
-   "start": 0,
-   "still_bytes": 124575
+   "sha256": "1af2e641939b01be",
+   "start": 356,
+   "still_bytes": 154721
   },
   "ag1980tbc1-dvtbc1-04": {
    "band": "49dac84718a9b67a",
-   "bytes": 1730147,
+   "bytes": 244446,
    "label": "Panasonic AG-1980, TBC on \u2192 DataVideo SE-900, TBC: On",
    "like": 0.988,
    "made": {
     "band": "49dac84718a9b67a",
     "crf": 26,
-    "frames": 658,
-    "start": 1,
-    "still": 467
+    "frames": 99,
+    "start": 357,
+    "still": 93
    },
-   "sha256": "d7d936b330153168",
-   "start": 1,
-   "still_bytes": 145791
+   "sha256": "bf6e05dc4aeb19b2",
+   "start": 357,
+   "still_bytes": 172178
   },
   "ag1980tbc1-es35v-04": {
    "band": "d3b012dd8f30be17",
-   "bytes": 1840369,
+   "bytes": 255006,
    "label": "Panasonic AG-1980, TBC on \u2192 Panasonic ES35V",
    "like": 0.997,
    "made": {
     "band": "d3b012dd8f30be17",
     "crf": 26,
-    "frames": 658,
-    "start": 0,
-    "still": 467
+    "frames": 99,
+    "start": 356,
+    "still": 93
    },
-   "sha256": "b9e921f70a5eda08",
-   "start": 0,
-   "still_bytes": 150806
+   "sha256": "0878277f4daeb3e0",
+   "start": 356,
+   "still_bytes": 179350
   },
   "ag1980tbc1-fora-04": {
    "band": "59673ffb16dceef7",
-   "bytes": 1698524,
+   "bytes": 239382,
    "label": "Panasonic AG-1980, TBC on \u2192 For.A FA-9100",
    "like": 0.988,
    "made": {
     "band": "59673ffb16dceef7",
     "crf": 26,
-    "frames": 658,
-    "start": 1,
-    "still": 467
+    "frames": 99,
+    "start": 357,
+    "still": 93
    },
-   "sha256": "55fdc398c45ee5b0",
-   "start": 1,
-   "still_bytes": 147178
+   "sha256": "5ef3494063b4f2e3",
+   "start": 357,
+   "still_bytes": 179414
   },
   "ag1980tbc1-fora-aja-04": {
    "band": "120e3e68f27d68b1",
-   "bytes": 1440260,
+   "bytes": 202692,
    "label": "Panasonic AG-1980, TBC on \u2192 For.A FA-9100 \u2192 AJA FS1",
    "like": 0.985,
    "made": {
     "band": "120e3e68f27d68b1",
     "crf": 26,
-    "frames": 658,
-    "start": 1,
-    "still": 467
+    "frames": 99,
+    "start": 357,
+    "still": 93
    },
-   "sha256": "0c4751a96cf255c4",
-   "start": 1,
-   "still_bytes": 73938
+   "sha256": "8c2c6bd568217844",
+   "start": 357,
+   "still_bytes": 86032
   },
   "ag1980tbc1-leitchtbc0-04": {
-   "band": "6b0487fd74bdc668",
-   "bytes": 1711695,
-   "label": "Panasonic AG-1980, TBC on \u2192 a Leitch unit (model to be confirmed), TBC: Off",
+   "band": "fd93fca112bb7135",
+   "bytes": 239488,
+   "label": "Panasonic AG-1980, TBC on \u2192 Leitch X75-PQM, TBC Mode: Off",
    "like": 0.98,
    "made": {
-    "band": "6b0487fd74bdc668",
+    "band": "fd93fca112bb7135",
     "crf": 26,
-    "frames": 658,
-    "start": 1,
-    "still": 467
+    "frames": 99,
+    "start": 357,
+    "still": 93
    },
-   "sha256": "c0240e33fe467057",
-   "start": 1,
-   "still_bytes": 145822
+   "sha256": "a8f6175fcf7a95cd",
+   "start": 357,
+   "still_bytes": 173565
   },
   "ag1980tbc1-leitchtbc1-04-01": {
-   "band": "ec2da3f757f82cb9",
-   "bytes": 1734066,
-   "label": "Panasonic AG-1980, TBC on \u2192 a Leitch unit (model to be confirmed), TBC: On",
+   "band": "f4493ead7c02ef0e",
+   "bytes": 241800,
+   "label": "Panasonic AG-1980, TBC on \u2192 Leitch X75-PQM, TBC Mode: On",
    "like": 0.98,
    "made": {
-    "band": "ec2da3f757f82cb9",
+    "band": "f4493ead7c02ef0e",
     "crf": 26,
-    "frames": 658,
-    "start": 1,
-    "still": 467
+    "frames": 99,
+    "start": 357,
+    "still": 93
    },
-   "sha256": "6e0b693b048e37ef",
-   "start": 1,
-   "still_bytes": 145225
+   "sha256": "a6bdf866fac8a650",
+   "start": 357,
+   "still_bytes": 174010
   },
   "ag1980tbc1-machhd-04": {
    "band": "4a2f3a9f37d557af",
-   "bytes": 2040348,
+   "bytes": 277560,
    "label": "Panasonic AG-1980, TBC on \u2192 Snell & Wilcox MACH HD",
    "like": 0.984,
    "made": {
     "band": "4a2f3a9f37d557af",
     "crf": 26,
-    "frames": 658,
-    "start": 1,
-    "still": 467
+    "frames": 99,
+    "start": 357,
+    "still": 93
    },
-   "sha256": "c7f9acce15202e34",
-   "start": 1,
-   "still_bytes": 90089
+   "sha256": "3d02a3822680f9c5",
+   "start": 357,
+   "still_bytes": 118500
   },
   "ag1980tbc1-sw-composite-leitchtbc1-04": {
-   "band": "c7c2f27ccc92ca5d",
-   "bytes": 1402179,
-   "label": "Panasonic AG-1980, TBC on \u2192 the unit marked \"sw\" (to be confirmed) \u2192 composite \u2192 a Leitch unit (model to be confirmed), TBC: On",
+   "band": "b348aeb901703353",
+   "bytes": 188769,
+   "label": "Panasonic AG-1980, TBC on \u2192 Snell & Wilcox MACH I M.Sc \u2192 composite \u2192 Leitch X75-PQM, TBC Mode: On",
    "like": 0.981,
    "made": {
-    "band": "c7c2f27ccc92ca5d",
+    "band": "b348aeb901703353",
     "crf": 26,
-    "frames": 658,
-    "start": 1,
-    "still": 467
+    "frames": 99,
+    "start": 357,
+    "still": 93
    },
-   "sha256": "0f69b532a9cbe196",
-   "start": 1,
-   "still_bytes": 124053
+   "sha256": "037089033e10ade2",
+   "start": 357,
+   "still_bytes": 158575
   },
   "ds555tbc0-dpsextreme-04": {
-   "band": "801e7532aa7d8f8a",
-   "bytes": 2083721,
-   "label": "Panasonic AG-DS555, TBC off \u2192 DPS 470, \"extreme\"",
+   "band": "dccb068a2a85a9ef",
+   "bytes": 299026,
+   "label": "Panasonic AG-DS555, TBC off \u2192 DPS 470, Sync Mode: TBC, TBC Mode: Extreme",
    "like": 0.99,
    "made": {
-    "band": "801e7532aa7d8f8a",
+    "band": "dccb068a2a85a9ef",
     "crf": 26,
-    "frames": 658,
-    "start": 0,
-    "still": 467
+    "frames": 99,
+    "start": 356,
+    "still": 93
    },
-   "sha256": "6af9c7859dd671e3",
-   "start": 0,
-   "still_bytes": 151612
+   "sha256": "4c24c6706e5af44d",
+   "start": 356,
+   "still_bytes": 178370
   },
   "ds555tbc0-dpsnormal-04": {
-   "band": "2db1b2678eba65ef",
-   "bytes": 2099371,
-   "label": "Panasonic AG-DS555, TBC off \u2192 DPS 470, \"normal\"",
+   "band": "3392cd5e26604fed",
+   "bytes": 302383,
+   "label": "Panasonic AG-DS555, TBC off \u2192 DPS 470, Sync Mode: TBC, TBC Mode: Normal",
    "like": 0.976,
    "made": {
-    "band": "2db1b2678eba65ef",
+    "band": "3392cd5e26604fed",
     "crf": 26,
-    "frames": 658,
-    "start": 0,
-    "still": 467
+    "frames": 99,
+    "start": 356,
+    "still": 93
    },
-   "sha256": "3dbc4f7ff7f658a6",
-   "start": 0,
-   "still_bytes": 152719
+   "sha256": "ce5074a4483e946a",
+   "start": 356,
+   "still_bytes": 178976
   },
   "ds555tbc0-dvtbc1-04": {
    "band": "4ac8169720f5ca9f",
-   "bytes": 2728191,
+   "bytes": 346320,
    "label": "Panasonic AG-DS555, TBC off \u2192 DataVideo SE-900, TBC: On",
    "like": 0.993,
    "made": {
     "band": "4ac8169720f5ca9f",
     "crf": 26,
-    "frames": 658,
-    "start": 0,
-    "still": 467
+    "frames": 99,
+    "start": 356,
+    "still": 93
    },
-   "sha256": "402217bb4591cd7a",
-   "start": 0,
-   "still_bytes": 165091
+   "sha256": "9c5e17141d455f33",
+   "start": 356,
+   "still_bytes": 190161
   },
   "ds555tbc0-es35-leitchtbc0tuned-04": {
-   "band": "3667e7d91e6d231c",
-   "bytes": 1916869,
-   "label": "Panasonic AG-DS555, TBC off \u2192 Panasonic ES35V \u2192 component \u2192 a Leitch unit (model to be confirmed), TBC: Off, \"TUNED\"",
+   "band": "f17ea6f2901197c4",
+   "bytes": 277910,
+   "label": "Panasonic AG-DS555, TBC off \u2192 Panasonic ES35V \u2192 component \u2192 Leitch X75-PQM, TBC Mode: Off, Enhancements Enabled",
    "like": 0.994,
    "made": {
-    "band": "3667e7d91e6d231c",
+    "band": "f17ea6f2901197c4",
     "crf": 26,
-    "frames": 658,
-    "start": 0,
-    "still": 467
+    "frames": 99,
+    "start": 356,
+    "still": 93
    },
-   "sha256": "0ddc0dc82c398488",
-   "start": 0,
-   "still_bytes": 160811
+   "sha256": "6844f0c2202d88cc",
+   "start": 356,
+   "still_bytes": 192871
   },
   "ds555tbc0-es35-leitchtbc1tuned-04": {
-   "band": "1ff418ef5dcbfd1b",
-   "bytes": 1940210,
-   "label": "Panasonic AG-DS555, TBC off \u2192 Panasonic ES35V \u2192 component \u2192 a Leitch unit (model to be confirmed), TBC: On, \"TUNED\"",
+   "band": "f5869fa6b3fa907a",
+   "bytes": 282792,
+   "label": "Panasonic AG-DS555, TBC off \u2192 Panasonic ES35V \u2192 component \u2192 Leitch X75-PQM, TBC Mode: On, Enhancements Enabled",
    "like": 0.994,
    "made": {
-    "band": "1ff418ef5dcbfd1b",
+    "band": "f5869fa6b3fa907a",
     "crf": 26,
-    "frames": 658,
-    "start": 0,
-    "still": 467
+    "frames": 99,
+    "start": 356,
+    "still": 93
    },
-   "sha256": "4d32303eff22735b",
-   "start": 0,
-   "still_bytes": 161005
+   "sha256": "b87454fa7f640f69",
+   "start": 356,
+   "still_bytes": 193169
   },
   "ds555tbc0-es35v-component-04": {
    "band": "ee672a35c295cb66",
-   "bytes": 2026406,
+   "bytes": 290376,
    "label": "Panasonic AG-DS555, TBC off \u2192 Panasonic ES35V \u2192 component",
    "like": 0.997,
    "made": {
     "band": "ee672a35c295cb66",
     "crf": 26,
-    "frames": 658,
-    "start": 1,
-    "still": 467
+    "frames": 99,
+    "start": 357,
+    "still": 93
    },
-   "sha256": "e793dde10f3ff1fa",
-   "start": 1,
-   "still_bytes": 172266
+   "sha256": "4e29a88fb16dc996",
+   "start": 357,
+   "still_bytes": 201384
   },
   "ds555tbc0-es35v-swfinetune-a-04-02": {
-   "band": "0ba1fc45f2cd14b9",
-   "bytes": 1867328,
-   "label": "Panasonic AG-DS555, TBC off \u2192 Panasonic ES35V \u2192 component \u2192 the unit marked \"sw\" (to be confirmed), \"FINETUNE_A\"",
+   "band": "2b17204655ff5c5c",
+   "bytes": 265252,
+   "label": "Panasonic AG-DS555, TBC off \u2192 Panasonic ES35V \u2192 component \u2192 Snell & Wilcox MACH I M.Sc, Enhancements Enabled",
    "like": 0.996,
    "made": {
-    "band": "0ba1fc45f2cd14b9",
+    "band": "2b17204655ff5c5c",
     "crf": 26,
-    "frames": 658,
-    "start": 0,
-    "still": 467
+    "frames": 99,
+    "start": 356,
+    "still": 93
    },
-   "sha256": "f5514b7d0ef659a8",
-   "start": 0,
-   "still_bytes": 152533
+   "sha256": "b514f6cb716f9b1b",
+   "start": 356,
+   "still_bytes": 184058
   },
   "ds555tbc0-leitch-x50-tbcoff-04": {
    "band": "7bedd141f7dfe501",
-   "bytes": 2979670,
+   "bytes": 396396,
    "label": "Panasonic AG-DS555, TBC off \u2192 Harris X50, Analog TBC: Off",
    "like": 0.981,
    "made": {
     "band": "7bedd141f7dfe501",
     "crf": 26,
-    "frames": 658,
-    "start": 598,
-    "still": 467
+    "frames": 99,
+    "start": 954,
+    "still": 93
    },
-   "sha256": "6ee1c189fbe99cdf",
-   "start": 598,
-   "still_bytes": 163278
+   "sha256": "067844f84ba8fe96",
+   "start": 954,
+   "still_bytes": 191221
   },
   "ds555tbc0-leitch-x50-tbcon-04": {
    "band": "20bb437f229476e3",
-   "bytes": 2771252,
+   "bytes": 363353,
    "label": "Panasonic AG-DS555, TBC off \u2192 Harris X50, Analog TBC: On",
    "like": 0.994,
    "made": {
     "band": "20bb437f229476e3",
     "crf": 26,
-    "frames": 658,
-    "start": 596,
-    "still": 467
+    "frames": 99,
+    "start": 952,
+    "still": 93
    },
-   "sha256": "d1e7a862ba30449f",
-   "start": 596,
-   "still_bytes": 153278
+   "sha256": "4eb8ab71fe22ea09",
+   "start": 952,
+   "still_bytes": 178041
   },
   "ds555tbc0-leitch-x75-a3d-tbcon-04": {
    "band": "c3d9429eae86e953",
-   "bytes": 2444646,
+   "bytes": 324683,
    "label": "Panasonic AG-DS555, TBC off \u2192 Harris X75-A3D, TBC Mode: On",
    "like": 0.982,
    "made": {
     "band": "c3d9429eae86e953",
     "crf": 26,
-    "frames": 658,
-    "start": 598,
-    "still": 467
+    "frames": 99,
+    "start": 954,
+    "still": 93
    },
-   "sha256": "4344d8d246a5c55d",
-   "start": 598,
-   "still_bytes": 160012
+   "sha256": "76822de0cdb3a135",
+   "start": 954,
+   "still_bytes": 187907
   },
   "ds555tbc0-leitchtbc1-04-01": {
-   "band": "48cfe0be0824a05e",
-   "bytes": 2369433,
-   "label": "Panasonic AG-DS555, TBC off \u2192 a Leitch unit (model to be confirmed), TBC: On",
+   "band": "909cc76f9b1c8b78",
+   "bytes": 312530,
+   "label": "Panasonic AG-DS555, TBC off \u2192 Leitch X75-PQM, TBC Mode: On",
    "like": 0.993,
    "made": {
-    "band": "48cfe0be0824a05e",
+    "band": "909cc76f9b1c8b78",
     "crf": 26,
-    "frames": 658,
-    "start": 0,
-    "still": 467
+    "frames": 99,
+    "start": 356,
+    "still": 93
    },
-   "sha256": "f34a2f1b69dd687b",
-   "start": 0,
-   "still_bytes": 160109
+   "sha256": "7b75f94adcc22a94",
+   "start": 356,
+   "still_bytes": 188533
   },
   "ds555tbc0-leitchtbc1tuned-04": {
-   "band": "74a98f4beaaae25c",
-   "bytes": 2286419,
-   "label": "Panasonic AG-DS555, TBC off \u2192 a Leitch unit (model to be confirmed), TBC: On, \"TUNED\"",
+   "band": "332ff9cd5c235c1a",
+   "bytes": 313137,
+   "label": "Panasonic AG-DS555, TBC off \u2192 Leitch X75-PQM, TBC Mode: On, Enhancements Enabled",
    "like": 0.992,
    "made": {
-    "band": "74a98f4beaaae25c",
+    "band": "332ff9cd5c235c1a",
     "crf": 26,
-    "frames": 658,
-    "start": 0,
-    "still": 467
+    "frames": 99,
+    "start": 356,
+    "still": 93
    },
-   "sha256": "9518d60dcec21f20",
-   "start": 0,
-   "still_bytes": 163186
+   "sha256": "9ed9e48f8bb73077",
+   "start": 356,
+   "still_bytes": 194806
   },
   "ds555tbc0-lg-leitchtbc0-04": {
-   "band": "7b33f68c53c63351",
-   "bytes": 2339476,
-   "label": "Panasonic AG-DS555, TBC off \u2192 the unit marked \"lg\" (to be confirmed) \u2192 a Leitch unit (model to be confirmed), TBC: Off",
+   "band": "013e14045a33be57",
+   "bytes": 289109,
+   "label": "Panasonic AG-DS555, TBC off \u2192 LG RC199H \u2192 component \u2192 Leitch X75-PQM, TBC Mode: Off",
    "like": 0.982,
    "made": {
-    "band": "7b33f68c53c63351",
+    "band": "013e14045a33be57",
     "crf": 26,
-    "frames": 658,
-    "start": 0,
-    "still": 467
+    "frames": 99,
+    "start": 356,
+    "still": 93
    },
-   "sha256": "2a60b4ba3d138e3a",
-   "start": 0,
-   "still_bytes": 147450
+   "sha256": "1d5198ddf8c7f9a5",
+   "start": 356,
+   "still_bytes": 172689
   },
   "ds555tbc0-machhd-syncon-combon-accon-04": {
-   "band": "9f08928534f0e352",
-   "bytes": 2223909,
-   "label": "Panasonic AG-DS555, TBC off \u2192 Snell & Wilcox MACH HD, Sync: On, Comb filter: On, Analog ACC: On",
+   "band": "d9f682db14fe1298",
+   "bytes": 314383,
+   "label": "Panasonic AG-DS555, TBC off \u2192 Snell & Wilcox MACH HD, Sync Mode: On, Comb filter: On, Analog ACC: On",
    "like": 0.993,
    "made": {
-    "band": "9f08928534f0e352",
+    "band": "d9f682db14fe1298",
     "crf": 26,
-    "frames": 658,
-    "start": 598,
-    "still": 467
+    "frames": 99,
+    "start": 954,
+    "still": 93
    },
-   "sha256": "5c89e6c3781cfd48",
-   "start": 598,
-   "still_bytes": 156101
+   "sha256": "adea1d23fc81bcce",
+   "start": 954,
+   "still_bytes": 185102
   },
   "ds555tbc0-swfinetune-a-04": {
-   "band": "e83981b4b06db97c",
-   "bytes": 2271516,
-   "label": "Panasonic AG-DS555, TBC off \u2192 the unit marked \"sw\" (to be confirmed), \"FINETUNE_A\"",
+   "band": "3f004df4a97d0620",
+   "bytes": 312191,
+   "label": "Panasonic AG-DS555, TBC off \u2192 Snell & Wilcox MACH I M.Sc, Enhancements Enabled",
    "like": 0.993,
    "made": {
-    "band": "e83981b4b06db97c",
+    "band": "3f004df4a97d0620",
     "crf": 26,
-    "frames": 658,
-    "start": 0,
-    "still": 467
+    "frames": 99,
+    "start": 356,
+    "still": 93
    },
-   "sha256": "226eb9123ecf771e",
-   "start": 0,
-   "still_bytes": 157396
+   "sha256": "ca717ff567ac6067",
+   "start": 356,
+   "still_bytes": 188604
   },
   "ds555tbc1-aja-04": {
    "band": "cf6491c05e3c8829",
-   "bytes": 1565940,
+   "bytes": 211681,
    "label": "Panasonic AG-DS555, TBC on \u2192 AJA FS1",
    "like": 0.979,
    "made": {
     "band": "cf6491c05e3c8829",
     "crf": 26,
-    "frames": 658,
-    "start": 1,
-    "still": 467
+    "frames": 99,
+    "start": 357,
+    "still": 93
    },
-   "sha256": "86c107459a4f59f7",
-   "start": 1,
-   "still_bytes": 118601
+   "sha256": "f699e31bcfa59a11",
+   "start": 357,
+   "still_bytes": 145388
   },
   "ds555tbc1-direct-04": {
    "band": "ca436f71ebfababc",
-   "bytes": 2038794,
+   "bytes": 274219,
    "label": "Panasonic AG-DS555, TBC on \u2192 Blackmagic Design DeckLink Studio 4K, S-Video input",
    "like": 0.977,
    "made": {
     "band": "ca436f71ebfababc",
     "crf": 26,
-    "frames": 658,
-    "start": 1,
-    "still": 467
+    "frames": 99,
+    "start": 357,
+    "still": 93
    },
-   "sha256": "03ff9375e922df6a",
-   "start": 1,
-   "still_bytes": 129424
+   "sha256": "204301b4823c12bf",
+   "start": 357,
+   "still_bytes": 159676
   },
   "ds555tbc1-dvtbc1-04": {
    "band": "04b7d38cabd35e3f",
-   "bytes": 1933909,
+   "bytes": 252050,
    "label": "Panasonic AG-DS555, TBC on \u2192 DataVideo SE-900, TBC: On",
    "like": 0.99,
    "made": {
     "band": "04b7d38cabd35e3f",
     "crf": 26,
-    "frames": 658,
-    "start": 1,
-    "still": 467
+    "frames": 99,
+    "start": 357,
+    "still": 93
    },
-   "sha256": "24c56299212612d6",
-   "start": 1,
-   "still_bytes": 120335
+   "sha256": "7568974c554ba31c",
+   "start": 357,
+   "still_bytes": 148926
   },
   "ds555tbc1-es35v-leitchtbc0tuned-04": {
-   "band": "44bfb50643905472",
-   "bytes": 1951964,
-   "label": "Panasonic AG-DS555, TBC on \u2192 Panasonic ES35V \u2192 component \u2192 a Leitch unit (model to be confirmed), TBC: Off, \"TUNED\"",
+   "band": "1128e66ac2a44454",
+   "bytes": 277192,
+   "label": "Panasonic AG-DS555, TBC on \u2192 Panasonic ES35V \u2192 component \u2192 Leitch X75-PQM, TBC Mode: Off, Enhancements Enabled",
    "like": 0.997,
    "made": {
-    "band": "44bfb50643905472",
+    "band": "1128e66ac2a44454",
     "crf": 26,
-    "frames": 658,
-    "start": 1,
-    "still": 467
+    "frames": 99,
+    "start": 357,
+    "still": 93
    },
-   "sha256": "2bf5b0ad7a55a773",
-   "start": 1,
-   "still_bytes": 152731
+   "sha256": "b286159368448ee8",
+   "start": 357,
+   "still_bytes": 175122
   },
   "ds555tbc1-es35v-leitchtbc1tuned-04": {
-   "band": "04dee3a077de3f29",
-   "bytes": 1964382,
-   "label": "Panasonic AG-DS555, TBC on \u2192 Panasonic ES35V \u2192 component \u2192 a Leitch unit (model to be confirmed), TBC: On, \"TUNED\"",
+   "band": "490299f5dc61d093",
+   "bytes": 279619,
+   "label": "Panasonic AG-DS555, TBC on \u2192 Panasonic ES35V \u2192 component \u2192 Leitch X75-PQM, TBC Mode: On, Enhancements Enabled",
    "like": 0.997,
    "made": {
-    "band": "04dee3a077de3f29",
+    "band": "490299f5dc61d093",
     "crf": 26,
-    "frames": 658,
-    "start": 1,
-    "still": 467
+    "frames": 99,
+    "start": 357,
+    "still": 93
    },
-   "sha256": "9492ae7b249e6881",
-   "start": 1,
-   "still_bytes": 152235
+   "sha256": "1e92ef3847497e27",
+   "start": 357,
+   "still_bytes": 176442
   },
   "ds555tbc1-fora-04": {
    "band": "41fb1cbc0ea2c2d6",
-   "bytes": 1558616,
+   "bytes": 214464,
    "label": "Panasonic AG-DS555, TBC on \u2192 For.A FA-9100",
    "like": 0.992,
    "made": {
     "band": "41fb1cbc0ea2c2d6",
     "crf": 26,
-    "frames": 658,
-    "start": 1,
-    "still": 467
+    "frames": 99,
+    "start": 357,
+    "still": 93
    },
-   "sha256": "f7b98942a749629a",
-   "start": 1,
-   "still_bytes": 138855
+   "sha256": "d63eaf09da89f537",
+   "start": 357,
+   "still_bytes": 164275
   },
   "ds555tbc1-leitchtbc0-04-01": {
-   "band": "8bcd2e759192b5be",
-   "bytes": 1593569,
-   "label": "Panasonic AG-DS555, TBC on \u2192 a Leitch unit (model to be confirmed), TBC: Off",
+   "band": "56cbdfd4fd6552ad",
+   "bytes": 215748,
+   "label": "Panasonic AG-DS555, TBC on \u2192 Leitch X75-PQM, TBC Mode: Off",
    "like": 0.996,
    "made": {
-    "band": "8bcd2e759192b5be",
+    "band": "56cbdfd4fd6552ad",
     "crf": 26,
-    "frames": 658,
-    "start": 1,
-    "still": 467
+    "frames": 99,
+    "start": 357,
+    "still": 93
    },
-   "sha256": "b82bced52091d16e",
-   "start": 1,
-   "still_bytes": 122672
+   "sha256": "14f0c7aba72e8147",
+   "start": 357,
+   "still_bytes": 146775
   },
   "ds555tbc1-leitchtbc0tuned-04": {
-   "band": "384049cc45a0e48e",
-   "bytes": 1865539,
-   "label": "Panasonic AG-DS555, TBC on \u2192 a Leitch unit (model to be confirmed), TBC: Off, \"TUNED\"",
+   "band": "41447830d05af691",
+   "bytes": 263382,
+   "label": "Panasonic AG-DS555, TBC on \u2192 Leitch X75-PQM, TBC Mode: Off, Enhancements Enabled",
    "like": 0.997,
    "made": {
-    "band": "384049cc45a0e48e",
+    "band": "41447830d05af691",
     "crf": 26,
-    "frames": 658,
-    "start": 1,
-    "still": 467
+    "frames": 99,
+    "start": 357,
+    "still": 93
    },
-   "sha256": "6e270d4e87006a1d",
-   "start": 1,
-   "still_bytes": 143225
+   "sha256": "0e296bcb26cf08f7",
+   "start": 357,
+   "still_bytes": 170006
   },
   "ds555tbc1-leitchtbc1-04-01": {
-   "band": "cc1e7b618eb9b1e4",
-   "bytes": 1586205,
-   "label": "Panasonic AG-DS555, TBC on \u2192 a Leitch unit (model to be confirmed), TBC: On",
+   "band": "e64e3a3baf6861b5",
+   "bytes": 213538,
+   "label": "Panasonic AG-DS555, TBC on \u2192 Leitch X75-PQM, TBC Mode: On",
    "like": 0.996,
    "made": {
-    "band": "cc1e7b618eb9b1e4",
+    "band": "e64e3a3baf6861b5",
     "crf": 26,
-    "frames": 658,
-    "start": 1,
-    "still": 467
+    "frames": 99,
+    "start": 357,
+    "still": 93
    },
-   "sha256": "89d2d1bbeba7808f",
-   "start": 1,
-   "still_bytes": 124065
+   "sha256": "584868ecee77e2f7",
+   "start": 357,
+   "still_bytes": 149163
   },
   "ds555tbc1-leitchtbc1tuned-04": {
-   "band": "beaa382491eea0c4",
-   "bytes": 1870913,
-   "label": "Panasonic AG-DS555, TBC on \u2192 a Leitch unit (model to be confirmed), TBC: On, \"TUNED\"",
+   "band": "02ddf155f8c294c1",
+   "bytes": 262123,
+   "label": "Panasonic AG-DS555, TBC on \u2192 Leitch X75-PQM, TBC Mode: On, Enhancements Enabled",
    "like": 0.997,
    "made": {
-    "band": "beaa382491eea0c4",
+    "band": "02ddf155f8c294c1",
     "crf": 26,
-    "frames": 658,
-    "start": 1,
-    "still": 467
+    "frames": 99,
+    "start": 357,
+    "still": 93
    },
-   "sha256": "98c67a8f6eaee696",
-   "start": 1,
-   "still_bytes": 144146
+   "sha256": "6fe6ab5c6991a0cc",
+   "start": 357,
+   "still_bytes": 168701
   },
   "ds555tbc1-lg-leitchtbc1-04": {
-   "band": "e9735670b3f675ab",
-   "bytes": 1826299,
-   "label": "Panasonic AG-DS555, TBC on \u2192 the unit marked \"lg\" (to be confirmed) \u2192 a Leitch unit (model to be confirmed), TBC: On",
+   "band": "71ff920798f2f7e5",
+   "bytes": 249894,
+   "label": "Panasonic AG-DS555, TBC on \u2192 LG RC199H \u2192 component \u2192 Leitch X75-PQM, TBC Mode: On",
    "like": 0.995,
    "made": {
-    "band": "e9735670b3f675ab",
+    "band": "71ff920798f2f7e5",
     "crf": 26,
-    "frames": 658,
-    "start": 1,
-    "still": 467
+    "frames": 99,
+    "start": 357,
+    "still": 93
    },
-   "sha256": "3fc2db30fc5a1fc1",
-   "start": 1,
-   "still_bytes": 116809
+   "sha256": "3984c0b6f335f174",
+   "start": 357,
+   "still_bytes": 141987
   },
   "ds555tbc1-sw-04": {
-   "band": "6194acf754e470de",
-   "bytes": 1572520,
-   "label": "Panasonic AG-DS555, TBC on \u2192 the unit marked \"sw\" (to be confirmed)",
+   "band": "d934710ca46c862d",
+   "bytes": 207889,
+   "label": "Panasonic AG-DS555, TBC on \u2192 Snell & Wilcox MACH I M.Sc",
    "like": 0.991,
    "made": {
-    "band": "6194acf754e470de",
+    "band": "d934710ca46c862d",
     "crf": 26,
-    "frames": 658,
-    "start": 1,
-    "still": 467
+    "frames": 99,
+    "start": 357,
+    "still": 93
    },
-   "sha256": "b285f19d3729e877",
-   "start": 1,
-   "still_bytes": 118978
+   "sha256": "5f70aeba142adfe8",
+   "start": 357,
+   "still_bytes": 144169
   },
   "ds555tbc1nr1-dpsextreme-04": {
-   "band": "091b03edb62b42f7",
-   "bytes": 1503631,
-   "label": "Panasonic AG-DS555, TBC on, noise reduction on \u2192 DPS 470, \"extreme\"",
+   "band": "51b3e310b8fde9da",
+   "bytes": 211947,
+   "label": "Panasonic AG-DS555, TBC on, noise reduction on \u2192 DPS 470, Sync Mode: TBC, TBC Mode: Extreme",
    "like": 0.994,
    "made": {
-    "band": "091b03edb62b42f7",
+    "band": "51b3e310b8fde9da",
     "crf": 26,
-    "frames": 658,
-    "start": 1,
-    "still": 467
+    "frames": 99,
+    "start": 357,
+    "still": 93
    },
-   "sha256": "cdd5701d298374e4",
-   "start": 1,
-   "still_bytes": 113956
+   "sha256": "9bb28d5597a84046",
+   "start": 357,
+   "still_bytes": 137187
   },
   "ds555tbc1nr1-dpsnormal-04": {
-   "band": "8ba5c27b9aa93abd",
-   "bytes": 1492745,
-   "label": "Panasonic AG-DS555, TBC on, noise reduction on \u2192 DPS 470, \"normal\"",
+   "band": "608759ab7f8ba093",
+   "bytes": 210732,
+   "label": "Panasonic AG-DS555, TBC on, noise reduction on \u2192 DPS 470, Sync Mode: TBC, TBC Mode: Normal",
    "like": 0.994,
    "made": {
-    "band": "8ba5c27b9aa93abd",
+    "band": "608759ab7f8ba093",
     "crf": 26,
-    "frames": 658,
-    "start": 1,
-    "still": 467
+    "frames": 99,
+    "start": 357,
+    "still": 93
    },
-   "sha256": "5d39163ec179dd0b",
-   "start": 1,
-   "still_bytes": 114906
+   "sha256": "2edef2b049e64aca",
+   "start": 357,
+   "still_bytes": 138097
   },
   "ds555tbc1nr1-es35v-component-direct-04": {
    "band": "aa0750b6b84f361a",
-   "bytes": 1853565,
+   "bytes": 259777,
    "label": "Panasonic AG-DS555, TBC on, noise reduction on \u2192 Panasonic ES35V \u2192 component \u2192 Blackmagic Design DeckLink Studio 4K",
    "like": 0.99,
    "made": {
     "band": "aa0750b6b84f361a",
     "crf": 26,
-    "frames": 658,
-    "start": 0,
-    "still": 467
+    "frames": 99,
+    "start": 356,
+    "still": 93
    },
-   "sha256": "5d6ba08ab96d7477",
-   "start": 0,
-   "still_bytes": 160815
+   "sha256": "c805a2434dd22c65",
+   "start": 356,
+   "still_bytes": 183405
   },
   "ds555tbc1nr1-es35v-sw-finetune-a-04-01": {
-   "band": "a56b44f78ded4266",
-   "bytes": 1643811,
-   "label": "Panasonic AG-DS555, TBC on, noise reduction on \u2192 Panasonic ES35V \u2192 component \u2192 the unit marked \"sw\" (to be confirmed), \"FINETUNE_A\"",
+   "band": "c2940fbf8fb769e4",
+   "bytes": 225905,
+   "label": "Panasonic AG-DS555, TBC on, noise reduction on \u2192 Panasonic ES35V \u2192 component \u2192 Snell & Wilcox MACH I M.Sc, Enhancements Enabled",
    "like": 0.993,
    "made": {
-    "band": "a56b44f78ded4266",
+    "band": "c2940fbf8fb769e4",
     "crf": 26,
-    "frames": 658,
-    "start": 1,
-    "still": 467
+    "frames": 99,
+    "start": 357,
+    "still": 93
    },
-   "sha256": "bd43bf60a8605939",
-   "start": 1,
-   "still_bytes": 134791
+   "sha256": "1aa47694822656ee",
+   "start": 357,
+   "still_bytes": 159737
   },
   "ds555tbc1nr1-swfinetune-a-04": {
-   "band": "f4a44d1d929e9d08",
-   "bytes": 1546418,
-   "label": "Panasonic AG-DS555, TBC on, noise reduction on \u2192 the unit marked \"sw\" (to be confirmed), \"FINETUNE_A\"",
+   "band": "2ff39cafdba9ffa4",
+   "bytes": 210293,
+   "label": "Panasonic AG-DS555, TBC on, noise reduction on \u2192 Snell & Wilcox MACH I M.Sc, Enhancements Enabled",
    "like": 0.993,
    "made": {
-    "band": "f4a44d1d929e9d08",
+    "band": "2ff39cafdba9ffa4",
     "crf": 26,
-    "frames": 658,
-    "start": 1,
-    "still": 467
+    "frames": 99,
+    "start": 357,
+    "still": 93
    },
-   "sha256": "b10f6879625c9e84",
-   "start": 1,
-   "still_bytes": 131002
+   "sha256": "f070d1489790df85",
+   "start": 357,
+   "still_bytes": 155800
   },
   "srmv50tbc0-fora-04": {
    "band": "ba8e38e20a47692f",
-   "bytes": 2418069,
+   "bytes": 343606,
    "label": "JVC SRMV50, TBC off \u2192 For.A FA-9100",
    "like": 0.949,
    "made": {
     "band": "ba8e38e20a47692f",
     "crf": 26,
-    "frames": 658,
-    "start": 0,
-    "still": 467
+    "frames": 99,
+    "start": 356,
+    "still": 93
    },
-   "sha256": "bdde0144b1c0b05c",
-   "start": 0,
-   "still_bytes": 148575
+   "sha256": "78491ca1ad69e4b0",
+   "start": 356,
+   "still_bytes": 177475
   },
   "srmv50tbc1-04": {
    "band": "e0a74279381eec1b",
-   "bytes": 1987990,
+   "bytes": 269071,
    "label": "JVC SRMV50, TBC on \u2192 no processor is named",
    "like": 0.974,
    "made": {
     "band": "e0a74279381eec1b",
     "crf": 26,
-    "frames": 658,
-    "start": 0,
-    "still": 467
+    "frames": 99,
+    "start": 356,
+    "still": 93
    },
-   "sha256": "63b0ea32ffffa375",
-   "start": 0,
-   "still_bytes": 142798
+   "sha256": "43283d11487e73a2",
+   "start": 356,
+   "still_bytes": 174451
   },
   "srmv50tbc1-fora-04": {
    "band": "ba02104825cfc48d",
-   "bytes": 1669570,
+   "bytes": 226125,
    "label": "JVC SRMV50, TBC on \u2192 For.A FA-9100",
    "like": 0.986,
    "made": {
     "band": "ba02104825cfc48d",
     "crf": 26,
-    "frames": 658,
-    "start": 0,
-    "still": 467
+    "frames": 99,
+    "start": 356,
+    "still": 93
    },
-   "sha256": "3f7bf2a01bc5977e",
-   "start": 0,
-   "still_bytes": 134997
+   "sha256": "dccca3085b79d172",
+   "start": 356,
+   "still_bytes": 173317
   }
  },
  "columns": 64,
  "crf": 26,
- "first": 1,
- "frames": 658,
+ "first": 357,
+ "frames": 99,
  "height": 588,
  "rate": "15000/1001",
  "reference": "ag1980tbc1-direct-04-01",
- "seconds": 43.911,
+ "seconds": 6.607,
  "slow": 4,
- "still": 467,
+ "still": 93,
  "wide": 6,
  "width": 384
 }

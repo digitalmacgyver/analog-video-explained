@@ -55,12 +55,10 @@ as correct.
 Luma gain is the error in the distance from black to white. Two of the same
 three devices are short here too.
 
-{{results rows=fora-fa-9100/svideo,fora-fa-9100/composite,panasonic-es35v/svideo,panasonic-es35v/composite,datavideo-standardsconverter/svideo,datavideo-standardsconverter/composite,hotronic-at61/composite,leitch-x75-a3d-3/svideo,snell-iq/svideo cols=luma_gain,black,clipping,c_gain,hue}}
+{{results rows=fora-fa-9100/svideo,fora-fa-9100/composite,panasonic-es35v/svideo,panasonic-es35v/composite,datavideo-standardsconverter/svideo,datavideo-standardsconverter/composite,leitch-x75-a3d-3/svideo,snell-iq/svideo cols=luma_gain,black,clipping,c_gain,hue}}
 
 The Snell & Wilcox IQDEC05 on S-Video is in the table for comparison. It is the recording
-with the best rank of the thirty-five. The Hotronic AT61 chain is there
-too: its black is {{m hotronic-at61/composite black}} from where it belongs,
-a smaller step than the setup.
+with the best rank of the {{how-many captures}}.
 
 A gain error on its own is like a black error: every level is still there,
 scaled. It can be scaled back. The Harris X75-A3D (3) shows the other
@@ -83,8 +81,6 @@ The report's notes say where it happened.
   "{{m datavideo-standardsconverter/composite note "white is clipped"}}".
   On S-Video its note differs only in the figures:
   "{{m datavideo-standardsconverter/svideo note "white is clipped"}}".
-- **Hotronic AT61 chain:**
-  "{{m hotronic-at61/composite note "white is clipped"}}".
 
 Two more recordings are marked "white compressed", which is a gentler
 version of the same thing: the Panasonic ES35V on S-Video, and the
@@ -142,7 +138,7 @@ can be put right.
 | Black too high (setup left in) | For.A FA-9100, Panasonic ES35V, DataVideo STC-100 | Yes. Lower black by the same step. |
 | Gain a little low or high | For.A FA-9100, Panasonic ES35V, Harris X75-A3D (3) | Yes. Scale it back. |
 | Color too strong or too weak, hue turned | DataVideo STC-100, For.A FA-9100 | Yes, where the color was not also clipped. |
-| White clipped or compressed | Panasonic ES35V, DataVideo STC-100, Hotronic AT61 chain, Blackmagic Design DeckLink Studio 4K alone on S-Video | No, where it was clipped: what was above the clip is gone. Where white was only compressed, the detail near white has been reduced, not removed. |
+| White clipped or compressed | Panasonic ES35V, DataVideo STC-100, Blackmagic Design DeckLink Studio 4K alone on S-Video | No, where it was clipped: what was above the clip is gone. Where white was only compressed, the detail near white has been reduced, not removed. |
 | Color clipped | DataVideo STC-100, Harris X75-A3D (4), Leitch X75-PQM (1) and (2) on S-Video | No. |
 
 The measuring project puts the rule in one line: gain and hue "can be
@@ -168,7 +164,3 @@ This page cannot tell you:
   card's analog component inputs, not as a digital signal. Their levels,
   their clipping and the strength and place of their color include whatever
   those inputs do, and no recording here separates the two.
-- **Which box of the Hotronic AT61 chain clipped.** The briefing behind
-  these pages reads the chain's levels as the Hotronic AT61's and leaves its
-  figures for false color unattributed, because the Snell & Wilcox MACH HD
-  decoded its output.

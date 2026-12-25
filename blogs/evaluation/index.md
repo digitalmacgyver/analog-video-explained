@@ -20,9 +20,9 @@ a set of them does, in two parts.
 
 **Part 1: on a perfect signal.** Does a device pass brightness and color
 faithfully? Does it keep fine detail? Does it add faults of its own, such as
-false color? One test chart was sent through fourteen devices, as composite
-and, for all but one of them, again as S-Video. Thirty-five recordings were
-measured against a perfect copy of the chart.
+false color? One test chart was sent through {{how-many devices}} devices,
+as composite and again as S-Video. {{how-many captures capital}} recordings
+were measured against a perfect copy of the chart.
 
 **Part 2: on real tapes.** How do devices like these cope with what a
 videotape recorder gives them, from a well mastered commercial tape to a
@@ -44,7 +44,7 @@ The other tapes are planned and not yet recorded here.
 Start with the first two if the units are new to you. The other pages can be
 read in any order.
 
-- {{page eval-test "The test: one chart, one generator, 35 captures"}}.
+- {{page eval-test "The test: one chart, one generator, 34 captures"}}.
   What was connected to what, how the chart is measured, and which devices
   were in the room.
 - {{page eval-measures "Reading the measures"}}. What a decibel, an IRE, a
@@ -69,7 +69,7 @@ read in any order.
 
 ## Summary of findings
 
-1. **On S-Video most devices are faithful.** Four of the seventeen S-Video
+1. **On S-Video most devices are faithful.** Four of the {{how-many svideo}} S-Video
    captures have every one of the report's fifteen figures in its "good"
    band, and five more have nothing worse than a warning.
 2. **On composite the devices separate, and the cause is how each splits
@@ -83,7 +83,7 @@ read in any order.
    {{m leitch-x75-a3d-2/composite luma_m6db}} to
    {{m leitch-x75-a3d-1/composite luma_m6db}}.
 4. **The capture card alone is a fair baseline.** With no processor at all
-   it is {{m blackmagicdecklinkstudio4k/svideo place}} of thirty-five on
+   it is {{m blackmagicdecklinkstudio4k/svideo place}} of {{how-many captures}} on
    S-Video and {{m blackmagicdecklinkstudio4k/composite place}} on
    composite.
 5. **Level faults are common and are a different kind of fault.** Three

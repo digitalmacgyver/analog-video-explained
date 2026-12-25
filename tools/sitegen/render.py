@@ -82,6 +82,7 @@ class Rendered:
     notice_html: str
     assets: list[tuple[Path, str]]              # (file to copy, where it goes in the site)
     todos: list[str] = field(default_factory=list)
+    files: list[tuple[str, str]] = field(default_factory=list)   # (text to write, where it goes in the site)
 
 
 @dataclass
@@ -92,6 +93,7 @@ class Context:
     todos: list[str]
     assets: list[tuple[Path, str]]
     tips: dict[str, str] = field(default_factory=dict)   # small boxes of words a name on the page opens: key -> HTML
+    files: list[tuple[str, str]] = field(default_factory=list)   # text to write into the site: (text, where)
 
     def link_to(self, url: str) -> str:
         return config.relative(self.page.url, url)
@@ -435,7 +437,7 @@ def render_page(page: config.Page, site: config.Site, sources: dict[str, Source]
 
     notice = NOTICES.get(page.series, "")
     return Rendered(title=page.title, body=body, toc=toc, cited=cites.cited(), sources_html=cites.list_html(),
-                    notice_html=notice, assets=ctx.assets, todos=ctx.todos)
+                    notice_html=notice, assets=ctx.assets, todos=ctx.todos, files=ctx.files)
 
 
 def _normal_parts(path: Path) -> list[str]:

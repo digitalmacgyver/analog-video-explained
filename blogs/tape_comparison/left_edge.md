@@ -84,8 +84,8 @@ begins.
 
 Each freeze frame below is the same picture of the scene, taken from each
 recording before its clip was compressed. That picture was chosen because
-the left of it is a plain floor from top to bottom, so the edge shows along
-its whole height. A freeze frame shows the shape of an edge within one
+the left of it is floor for most of its height, so the edge shows nearly
+from top to bottom. A freeze frame shows the shape of an edge within one
 picture. It cannot show movement from picture to picture, which is what the
 clips are for.
 
@@ -97,7 +97,11 @@ comparison above. The picture itself opens at full size.
 ## The recordings: the scene, the decks and the paths
 
 The tape is a VHS home recording. The same scene of it, about
-{{tape-fact scene-seconds}} seconds long, was played each time.
+{{tape-fact scene-seconds}} seconds long, was played each time. The clips
+show {{tape-fact cut-seconds}} seconds of that scene, in which the camera
+passes over a floor and the legs of chairs. For the rest of the scene
+people's faces are in the left columns of the picture. That part is left out
+for their sake.
 
 **The decks.** {{tape-count decks words capital}} machines played the
 tape: {{tape-fact deck-names}}. Each has a time base corrector of its
@@ -111,9 +115,10 @@ to the S-Video input of the first device after it. Where a path names
 "component" or "composite" between two devices, that is the connection
 between them. A path that is only the Blackmagic Design DeckLink Studio 4K
 has no processor in it: the deck was connected to the capture card's
-S-Video input. Where the Panasonic ES35V comes before another processor, it
-was a pass-through: S-Video in, and its component output on to the next
-device.
+S-Video input. The Panasonic ES35V and the LG RC199H are combined DVD and
+VCR units, used here as processors. Where one of them comes before another
+processor, it was a pass-through: S-Video in, and its component output on to
+the next device.
 
 **Two rounds.** Most of the recordings were made in
 {{tape-fact earlier-round}}. {{tape-count later words capital}} were made
@@ -125,9 +130,60 @@ of the things not yet confirmed.
 
 {{tape-recordings}}
 
-Several devices appear under the words their file names use, because their
-maker and model have not been confirmed. They are listed under
+A device whose maker and model its owner has not yet confirmed appears
+under the word its file name uses. It is listed under
 [Details not yet confirmed](#details-not-yet-confirmed).
+
+### Settings named in the recordings
+
+Hold the pointer over a recording's path, or tap it, and a box lists the
+deck, each device and each setting of that recording. The same box opens
+from the names under the comparison and under the freeze frames. The
+settings are the ones a file name gives. Nothing else about how a device was
+set is recorded.
+
+- **Enhancements Enabled.** The owner's label for a group of a processor's
+  settings: by the owner's account, a catch-all for sharpening, noise
+  reduction, edge improvement and similar dials. The file names mark it
+  TUNED or FINETUNE_A. Which dials were turned, and how far, is not
+  recorded. A recording with it and one without therefore differ in more
+  than one thing.
+- **TBC Mode, on the Leitch X75-PQM and the Harris X75-A3D, and Analog TBC,
+  on the Harris X50.** Each is the unit's own time base corrector, on or
+  off. Part 1's page of settings quotes the makers' documents on them:
+  [Leitch X75-PQM](../evaluation/device_settings.md#leitch-x75-pqm),
+  [Harris X75-A3D](../evaluation/device_settings.md#harris-x75-a3d),
+  [Harris X50](../evaluation/device_settings.md#harris-x50).
+- **Sync Mode and TBC Mode, on the DPS 470.** The names of the later
+  recordings have "normal" or "extreme". By the owner's account both mean
+  the unit's Sync Mode at TBC, with its TBC Mode at Normal or at Extreme.
+  The unit's manual says of that Sync Mode: "TBC: used for heterodyned
+  signals (i.e., from a VTR)."[@dps-470-manual p.28] A VTR is a videotape
+  recorder, so this is the mode meant for a deck. The manual's TBC Mode has
+  two choices, "Normal (Default): used for high-end broadcast
+  VCRs."[@dps-470-manual p.32] and "Head Switch used for home type or
+  extreme head switch VCRs."[@dps-470-manual p.32] "Extreme" is read here as
+  the second, and the owner has not yet confirmed that reading. The names of
+  the earlier recordings say only that the unit's TBC was on, and the table
+  shows them that way.
+  [DPS 470](../evaluation/device_settings.md#dps-470) on Part 1's page has
+  more from the manual.
+- **Sync Mode, Comb filter and Analog ACC, on the Snell & Wilcox MACH HD.**
+  Of the first the unit's manual says: "When Sync Mode is On, the scaling
+  filters are disabled giving transparent operation while using the unit as
+  a synchronizer. This control is only effective if the input and output
+  formats are identical."[@snell-mach-hd p.37] By the owner's account they
+  were identical in every recording here.
+  [Snell & Wilcox MACH HD](../evaluation/device_settings.md#snell--wilcox-mach-hd)
+  on Part 1's page has the other two.
+- **TBC, on the DataVideo SE-900, and Setup, on the DataVideo STC-100.**
+  These are shown as the file names have them. No document of the maker's
+  was read for either.
+- **The capture card.** No name on this page records a setting of the
+  Blackmagic Design DeckLink Studio 4K. By the owner's account its Pedestal
+  setting was on wherever a name does not say, and
+  [Blackmagic Design DeckLink Studio 4K](../evaluation/device_settings.md#blackmagic-design-decklink-studio-4k)
+  on Part 1's page says what that setting is.
 
 ### Recordings left out
 
@@ -152,7 +208,8 @@ brought to one form that screens and players all treat alike.
 
 **For this page.** The recordings do not all start on the same picture, so
 each was matched to one reference recording by the content of its pictures
-and all were cut to the stretch they share: {{tape-fact frames}} pictures.
+and all were cut to the same {{tape-fact frames}} pictures: the part of the
+scene with no face in view.
 The recordings of {{tape-fact later-round}} are longer than the others. The
 scene the others open on is {{tape-fact later-start}} seconds into them,
 and nothing after the others end is used. Then the left
@@ -227,6 +284,9 @@ This page cannot tell you:
 
 - **How any device does on another tape.** This is one scene of one tape.
   Another tape, or another part of this one, may behave differently.
+- **What happens in the rest of the scene.** The clips show
+  {{tape-fact cut-seconds}} seconds of tape. A fault that comes and goes,
+  such as a tear every few seconds, may not fall inside them.
 - **Why two recordings differ.** Two recordings whose names differ in one
   setting may differ in other things too. Settings that are not in a name
   were not recorded, and it is not confirmed that the recordings came from

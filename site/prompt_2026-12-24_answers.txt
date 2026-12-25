@@ -1,0 +1,27 @@
+The author's answers of 2026-12-24 to the questions that the device names and the home-tape comparison
+had left open, verbatim. The data files that hold each answer say so beside it.
+
+----
+
+Here are matches for the names in this batch in terms of manufacturer; model:
+
+sw: Snell & Wilcox; MACH I M.Sc
+lg: LG; RC199H (this is a combo DVD/VHS player used as a video processor in passthrough mode with thhe input being S-Video and the output being component unless otherwise specified)
+leitch: Leitch X75-PQM
+
+Operational parameter descriptions:
+TUNED/FINETUNE_A: Just labels for various buckets of settings: just label these as "Enhancements Enabled" and the tooltip can say this is a catch all for various sharpen, denoise, edge improvement, etc. dials and settings.
+
+dpsnormal and dpsextreme correspond to the DPS; 470 unit's previously encountered syncmode=TBC and TBCMode=Normal or Extreme (or something like that - check our prior index for the exact labels.)
+
+syncOn: A setting for the Snell & Wilcox; MACH HD - consult the product documentatoin for the details - basically it disables large blocks of the processing pipeline and mnimizes delays when the input and output are the same format (which is always thhe case for these tests)
+
+Let's just add the Hotronic to our exclude list now, that processor wasn't working properly.
+
+pedestalOn on the DeckLink means it is anticipating an input with pedestal applied (it only does anything when accepting an analog signal, no change if the input is SDI, e.g. it will map black to 7.5 IRE when that is checked on, and otherwise balck will be IRE 0.  If no option is specified assume it was set to on (the default for NTSC sources)
+
+I addeed three DPS manufacuter manuals to /wintmp/analog_video/docs - including one for the DPS 470 - incorporate those into our index / knowledge base there and check if the DPS option definitions become clear with thaat information - if not ask me for clarification again.
+
+For the edge detection faces - is there eithere a time (e.g. the first 4 seconds only) to not show faces?
+
+What other questions or clarifications were pending for me?

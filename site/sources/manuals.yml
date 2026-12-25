@@ -20,18 +20,6 @@ bmd-desktop-video:
   pages_note: One manual covers the whole range of cards. No edition that was found names the DeckLink Studio 4K.
   note: The manual of the capture card's setup program. It describes the "NTSC IRE" setting as one of the card's analog output levels.
 
-hotronic-at61-brochure:
-  short: "Hotronic, AT61 brochure"
-  cite: "Hotronic, Inc. *Hotronic AT61/AT61-F, AT61-AU/AT61-AUD.* Product brochure, one sheet, undated (the file was made in 2001)."
-  url: "https://web.archive.org/web/20030327231105/http://www.hotronics.com:80/pdf/AT61.pdf"
-  host: archive
-  access: free
-  verified: 2026-12-24
-  checked: The Internet Archive's 2003 capture of the maker's own file. Fetched again when the link was added, it has the same checksum as the copy read. The maker's site no longer exists.
-  index: hotronic_blackmagic_manuals/hotronic_at61
-  pages_note: One sheet with no page numbers. Its text is drawn as shapes, so it cannot be searched.
-  note: The maker's list of the AT61's features, connections and models. It is sales literature, not a manual, and explains no control.
-
 snell-mach-hd:
   short: "Snell, *Mach HD (Version 4)* manual"
   cite: "Snell Limited. *User Instruction Manual: Mach HD (Version 4). HD & SD Motion Compensated Standards Converter with Synchronizer, Up, Down, and Cross Conversion.* Issue 1 Rev 1, 2011."
@@ -56,6 +44,14 @@ dps-470-brochure:
   checked: The Internet Archive's 2000 capture of the maker's own file. Fetched again when the link was added, it has the same checksum as the copy read. The maker's site no longer exists.
   index: snell_dps_manuals/dps_470
   note: The maker's description of the unit and its specifications, which differ between its two modes. It is sales literature, not the operator's manual, which was not found.
+
+dps-470-manual:
+  short: "DPS, *DPS-470 Operator's Manual*"
+  cite: "Digital Processing Systems Inc. *DPS-470 Digital Component AV Synchronizer: Operator's Manual.* Rev. 1.41 (DPS part number 707-470), copyright 1998; this printing is dated April 2000."
+  why_no_link: "No copy was found on a site these pages link to. The maker's list of its user guides, as the Internet Archive holds it, names the file, and the file itself was never captured. The copy read is the one that came with the unit's owner's papers."
+  index: dps_470_manual
+  pages_note: The printed page number is ours less 9.
+  note: The unit's own manual. Its chapter on operation lists every item of the configuration menus with the choices of each, in a line or two apiece.
 
 leitch-dps-575-manual:
   short: "Leitch, *DPS-575* manual"

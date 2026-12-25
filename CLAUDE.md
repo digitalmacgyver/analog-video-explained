@@ -384,7 +384,8 @@ Always run from the repo root with the venv's interpreter.
   name uses. Never guess a model: ask.
 - **The clips** (`tools/sitegen/tape_media.py`): each recording is matched
   to one reference recording by the content of its pictures, all are cut to
-  the stretch they share, and each becomes the left 64 columns, six times
+  the same stretch (what they share, held to `shown` under `scene` in the
+  matrix), and each becomes the left 64 columns, six times
   as wide, at a quarter speed, with a band of words above (H.264, about
   2 MB), and a freeze frame of one picture taken before compression. What
   was made is recorded in `media.json`, which the pages are built from:
@@ -407,8 +408,12 @@ Always run from the repo root with the venv's interpreter.
   written in the repo, a test included: the words are read from the folder
   when a check needs them (`Matrix.private_words`), and `build_site.py
   --check` and `publish_site.py` look for them in every page beside the
-  author's name. The clips show people at moments, widened, so nothing of
-  them is pushed without the author's word, and whole frames never go on
+  author's name. Most of the scene has a face in the left columns, so
+  `shown` cuts every clip to the stretch that has none (floor, chairs, a
+  walker's feet). After changing `shown`, `still_at` or which recordings
+  are used, look at the clips again: `tape_media.py --sheet ID` draws one
+  recording's left columns through the whole scene. Nothing of the clips is
+  pushed without the author's word, and whole frames never go on
   the site. The freeze frame is a moment with only floor at the left edge,
   and the viewer opens on it.
 - The built folder is published whole, so the build takes out of
@@ -416,8 +421,20 @@ Always run from the repo root with the venv's interpreter.
   the matrix, or a page made a draft, leaves the site at the next build.
 - What the pages say of the preparation and of compression is only what
   the owner's briefing measured or what can be checked on the page. A word
-  in a file name that is not known to be a setting (`dpsnormal`) is shown
-  as the name has it, in quotation marks, and listed as open.
+  in a file name that is not known to be a device or a setting
+  (`sonyframestore`) is shown as the name has it and listed as open.
+- **Each recording's name on those pages opens a box of its settings**
+  (`TapePages.tip`: the deck, each device and each setting in the signal's
+  order). A Part 1 box belongs to a device and gives its settings in Part
+  1's captures, so the tape pages do not use those. What a setting stands
+  for, where the words do not tell, is the owner's and is in the matrix
+  (`settings_say`; `note` on a device), and the page's section "Settings
+  named in the recordings" quotes the makers' manuals.
+- **A device its owner sets aside** goes in `left_out` in `devices.yml`
+  with the reason (the Hotronic AT61, 2026-12-24). It is then in no table,
+  chart, count or published data file; the pages say so with
+  `{{left-out}}`. A count of captures or devices in prose is
+  `{{how-many captures|devices|composite|svideo}}`, never typed.
 - The viewer is `{{tape-compare}}` with `site/static/compare.js`: two
   videos kept on the same picture, any recording on either side, in one
   order everywhere (deck by deck). Without scripts each video plays by its

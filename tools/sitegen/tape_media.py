@@ -127,14 +127,28 @@ class Window:
         return self.first + self.offsets[clip]
 
 
-def window(reference: int, clips: dict[str, tuple[int, int]], most: int) -> Window:
-    """The stretch of the reference that every clip has, no longer than `most` of the reference's frames.
-    `clips` gives each clip's offset and its length in frames."""
-    first = max([0] + [-o for o, _ in clips.values()])
+def window(reference: int, clips: dict[str, tuple[int, int]], most: int, since: int = 0) -> Window:
+    """The stretch of the reference that every clip has, from its picture `since` at the earliest and not past
+    its picture `most`. `clips` gives each clip's offset and its length in frames."""
+    first = max([since, 0] + [-o for o, _ in clips.values()])
     last = min([reference, most] + [n - o for o, n in clips.values()])
     if last <= first:
         raise ValueError("the clips share no stretch of the scene")
     return Window(first, last - first, {name: o for name, (o, _) in clips.items()})
+
+
+def shown(matrix: tape.Matrix) -> tuple[int, int]:
+    """The pictures of the scene that may be shown, as (first, one past the last): all of it, or the stretch
+    the matrix names in seconds (`shown`), which is how the people in the scene are kept out of the clips."""
+    rate = float(RATE)
+    whole = round(float(matrix.scene["seconds"]) * rate)
+    part = matrix.scene.get("shown")
+    if not part:
+        return 0, whole
+    since, until = round(float(part[0]) * rate), min(whole, round(float(part[1]) * rate))
+    if not 0 <= since < until:
+        raise ValueError(f"`shown` in the matrix is not a stretch of the scene: {part}")
+    return since, until
 
 
 # ---- the band of words above each clip ------------------------------------------------------
@@ -261,10 +275,13 @@ def plan(matrix: tape.Matrix, work: Path, say=print) -> dict:
         if found[row.id].like < float(matrix.scene.get("unlike_below", 0.9)):
             say(f"  note: {row.id} is only {found[row.id].like:.2f} like the reference "
                 f"(offset {found[row.id].frames} frames); look at its clip")
-    cut = window(len(ref), {key: (found[key].frames, lengths[key]) for key in found},
-                 most=int(float(matrix.scene["seconds"]) * rate))
-    still = min(cut.count - 1, round(float(matrix.scene.get("still_at", 5)) * rate) - cut.first)
-    return {"reference": reference.id, "first": cut.first, "frames": cut.count, "still": max(0, still),
+    since, until = shown(matrix)
+    cut = window(len(ref), {key: (found[key].frames, lengths[key]) for key in found}, most=until, since=since)
+    still = round(float(matrix.scene.get("still_at", 5)) * rate) - cut.first
+    if not 0 <= still < cut.count:
+        raise ValueError(f"the freeze frame (`still_at`) is not in the stretch that is shown: picture {still} "
+                         f"of {cut.count}")
+    return {"reference": reference.id, "first": cut.first, "frames": cut.count, "still": still,
             "rate": OUT_RATE, "seconds": round(cut.count * SLOW / rate, 3),
             "clips": {key: {"start": cut.start_of(key), "like": round(found[key].like, 3)} for key in found}}
 
@@ -331,6 +348,45 @@ def stale(manifest: dict, used: list[str]) -> list[str]:
     clips = manifest.get("clips") or {}
     return [key for key in used
             if "bytes" not in clips.get(key, {}) or clips[key].get("made") != _wanted(manifest, key)]
+
+
+def sheet(root: Path, key: str, every: int = 6, say=print) -> Path:
+    """Draw one recording's left columns through the whole scene, a strip every few pictures with its second
+    above it, and a mark under each strip that is in the stretch the clips show. It is for looking at what
+    is in view, and when, before `shown` is set in the matrix. The picture stays on the share."""
+    from PIL import ImageFont
+
+    root = Path(root)
+    matrix = tape.Matrix.load(root)
+    manifest = json.loads((root / tape.DATA / "media.json").read_text(encoding="utf-8"))
+    row = matrix.row(key)
+    offset_ = manifest["clips"][key]["start"] - manifest["first"]       # picture n of the scene is this clip's n + offset
+    whole = round(float(matrix.scene["seconds"]) * float(RATE))
+    since, until = shown(matrix)
+    wanted = [n for n in range(0, whole, every) if n + offset_ >= 0]
+    pick = "+".join(f"eq(n\\,{n + offset_})" for n in wanted)
+    raw = subprocess.run(
+        ["ffmpeg", "-v", "error", "-i", str(source_of(matrix, row)), "-vf", f"select='{pick}',crop={COLUMNS}:{LINES}:0:0",
+         "-vsync", "0", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
+    frames = np.frombuffer(raw, dtype=np.uint8).reshape(-1, LINES, COLUMNS, 3)
+    wanted = wanted[:len(frames)]
+    font = ImageFont.truetype(FONT, 13)
+    per_row, cell_w, cell_h = 28, COLUMNS + 4, LINES + 28
+    rows = -(-len(wanted) // per_row)
+    out = Image.new("RGB", (per_row * cell_w, rows * cell_h), (60, 60, 60))
+    draw = ImageDraw.Draw(out)
+    for i, (n, frame) in enumerate(zip(wanted, frames)):
+        x, y = (i % per_row) * cell_w, (i // per_row) * cell_h
+        out.paste(Image.fromarray(frame), (x, y + 18))
+        draw.text((x + 2, y), f"{n / float(RATE):.2f}", fill=(255, 255, 255), font=font)
+        if since <= n < until:
+            draw.rectangle([x, y + 18 + LINES + 2, x + COLUMNS - 1, y + 18 + LINES + 7], fill=(255, 255, 255))
+    target = root / MEDIA / "work" / "sheet" / f"{key}.png"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    out.save(target)
+    say(f"{key}: {len(wanted)} strips, one every {every} pictures; a white bar marks those in the shown stretch "
+        f"({since / float(RATE):.2f} to {until / float(RATE):.2f} s)")
+    return target
 
 
 def scan(root: Path) -> list[str]:

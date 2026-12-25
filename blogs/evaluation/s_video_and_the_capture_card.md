@@ -5,7 +5,7 @@
 [Appendix D of the explainers](../s_video/article.md) made a claim: keep
 brightness and color on separate wires, and a television no longer has to
 guess which is which. This page puts numbers on that claim, from the
-seventeen recordings made through S-Video inputs.
+{{how-many svideo}} recordings made through S-Video inputs.
 
 It also asks a practical question. The capture card that recorded everything
 has analog inputs of its own. On a clean signal, what does a processor in
@@ -19,12 +19,12 @@ from brightness, and the differences are large.
 detail anywhere from {{span cc_still rows=composite}}.
 
 On S-Video the same figure is {{span cc_still rows=svideo}}, for every one
-of the seventeen. Nothing had to be told apart, so nothing was mistaken.
+of the {{how-many svideo}}. Nothing had to be told apart, so nothing was mistaken.
 
 {{results rows=svideo cols=luma_m6db,luma_4p2,cc_still,cc_moving,diag_luma,c_m3db,yc_delay}}
 
 The same goes for fine detail. In
-{{count luma_m6db ">5.4 MHz" rows=svideo}} of the seventeen, upright detail
+{{count luma_m6db ">5.4 MHz" rows=svideo}} of the {{how-many svideo}}, upright detail
 is still above half strength at the top of the chart's wedge, which the
 table prints as ">5.4 MHz". The report's grades say it in one line:
 four S-Video recordings have all fifteen figures in the "good" band, and
@@ -82,13 +82,13 @@ them.
 
 ## The capture card with no processor
 
-Two of the thirty-five recordings have no processor in them. The generator
+Two of the {{how-many captures}} recordings have no processor in them. The generator
 was plugged straight into the analog inputs of the capture card, a
 Blackmagic Design DeckLink Studio 4K, once as S-Video and once as composite.
 
 | | S-Video into the card | Composite into the card |
 |---|---|---|
-| Place among the thirty-five | {{m blackmagicdecklinkstudio4k/svideo place}} | {{m blackmagicdecklinkstudio4k/composite place}} |
+| Place among the {{how-many captures}} | {{m blackmagicdecklinkstudio4k/svideo place}} | {{m blackmagicdecklinkstudio4k/composite place}} |
 | Fine detail at 4.2 MHz | {{m blackmagicdecklinkstudio4k/svideo luma_4p2}} | {{m blackmagicdecklinkstudio4k/composite luma_4p2}} |
 | False color, still slanted detail | {{m blackmagicdecklinkstudio4k/svideo cc_still}} | {{m blackmagicdecklinkstudio4k/composite cc_still}} |
 | False color, moving zone plate | {{m blackmagicdecklinkstudio4k/svideo cc_moving}} | {{m blackmagicdecklinkstudio4k/composite cc_moving}} |

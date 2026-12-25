@@ -64,13 +64,15 @@ def test_no_processor_named_is_kept_as_nothing_named():
 
 def test_one_processor_and_its_setting():
     assert read("htsab ag1980tbc0 dpstbc1 04.04_VIEW_NOIVTC.mov").path == ["dps470 tbc=on"]
-    # "normal" and "extreme" are not known to be the same control as "tbc1": they are kept as the name has them
-    assert read("htsab ds555tbc0 dpsextreme 04_VIEW_NOIVTC.mov").path == ["dps470 mode=extreme"]
+    # the owner, 2026-12-24: "dpsnormal" and "dpsextreme" are the unit's sync mode at TBC, with that TBC mode
+    assert read("htsab ds555tbc0 dpsextreme 04_VIEW_NOIVTC.mov").path == ["dps470 syncmode=tbc tbcmode=extreme"]
+    assert read("htsab ds555tbc1nr1 dpsnormal 04_VIEW_NOIVTC.mov").path == ["dps470 syncmode=tbc tbcmode=normal"]
     assert read("htsab ag1980tbc1 dvstc100setup0 04_VIEW_NOIVTC.mov").path == ["stc100 setup=0"]
     assert read("htsab ag1980tbc1 dvtbc1 04_VIEW_NOIVTC.mov").path == ["se900 tbc=on"]
     assert read("htsab ag1980tbc0 machhd 04_VIEW_NOIVTC.mov").path == ["machhd"]
-    assert read("htsab ds555tbc1 leitchtbc0TUNED 04_VIEW_NOIVTC.mov").path == ["leitch tbc=off tuned"]
-    assert read("htsab ds555tbc0 swFINETUNE_A 04_VIEW_NOIVTC.mov").path == ["sw finetune=A"]
+    # the owner: TUNED and FINETUNE_A are labels for groups of settings, shown as one flag, "enhanced"
+    assert read("htsab ds555tbc1 leitchtbc0TUNED 04_VIEW_NOIVTC.mov").path == ["leitch tbc=off enhanced"]
+    assert read("htsab ds555tbc0 swFINETUNE_A 04_VIEW_NOIVTC.mov").path == ["sw enhanced"]
 
 
 def test_processors_in_a_row_are_a_chain_in_signal_order_with_the_connection_between_them():
@@ -79,17 +81,22 @@ def test_processors_in_a_row_are_a_chain_in_signal_order_with_the_connection_bet
         ["fa9100", "component", "leitch tbc=on"]
     assert read("htsab ag1980tbc0 sw composite leitchtbc0 04_VIEW_NOIVTC.mov").path == \
         ["sw", "composite", "leitch tbc=off"]
-    assert read("htsab ds555tbc0 lg leitchtbc0 04_VIEW_NOIVTC.mov").path == ["lg", "leitch tbc=off"]
+
+
+def test_the_lg_unit_hands_the_next_processor_component_as_the_es35v_does():
+    """The owner, 2026-12-24: S-Video into it, and its component output on, unless a name says otherwise."""
+    assert read("htsab ds555tbc0 lg leitchtbc0 04_VIEW_NOIVTC.mov").path == ["lg", "component", "leitch tbc=off"]
+    assert read("htsab ds555tbc0 lg composite leitchtbc0 04_VIEW_NOIVTC.mov").path == ["lg", "composite", "leitch tbc=off"]
 
 
 def test_the_es35v_before_another_processor_hands_it_component():
     """The owner's rule: S-Video into the ES35V, and its component output on to the next processor."""
     assert read("htsab ds555tbc0 ES35 leitchtbc1TUNED 04_VIEW_NOIVTC.mov").path == \
-        ["es35v", "component", "leitch tbc=on tuned"]
+        ["es35v", "component", "leitch tbc=on enhanced"]
     assert read("htsab ds555tbc1nr1 ES35V sw FINETUNE_A 04.01_VIEW_NOIVTC.mov").path == \
-        ["es35v", "component", "sw finetune=A"]
+        ["es35v", "component", "sw enhanced"]
     assert read("htsab ds555tbc0 ES35V  swFINETUNE_A 04.02_VIEW_NOIVTC.mov").path == \
-        ["es35v", "component", "sw finetune=A"]
+        ["es35v", "component", "sw enhanced"]
     assert read("htsab ag1980tbc1 es35v 04_VIEW_NOIVTC.mov").path == ["es35v"]
     assert read("htsab ds555tbc0 ES35V component 04_VIEW_NOIVTC.mov").path == ["es35v", "component"]
     assert read("htsab ds555tbc1nr1 es35v component direct 04_VIEW_NOIVTC.mov").path == ["es35v", "component", "card"]
@@ -199,14 +206,15 @@ def test_every_device_and_setting_in_a_path_is_spelled_out(matrix):
             if step.kind == "device":
                 assert step.key in matrix.devices, (row.file, step.key)
                 for name in step.settings:
-                    assert name in matrix.settings, (row.file, name)
+                    own = matrix.devices[step.key].get("settings") or {}
+                    assert name in matrix.settings or name in own, (row.file, name)
         assert row.deck in matrix.decks or row.pattern
 
 
 def test_a_label_names_the_deck_its_settings_and_each_processor_by_maker_and_model(matrix):
     row = matrix.row("ds555tbc1nr1-dpsnormal-04")
     assert matrix.deck_label(row) == "Panasonic AG-DS555, TBC on, noise reduction on"
-    assert matrix.path_label(row) == 'DPS 470, "normal"'             # the name's own word, not a reading of it
+    assert matrix.path_label(row) == "DPS 470, Sync Mode: TBC, TBC Mode: Normal"      # the manual's names
     assert matrix.path_label(matrix.row("ag1980tbc0-dpstbc1-04-04")) == "DPS 470, TBC: On"
     row = matrix.row("ag1980tbc1-direct-04-01")
     assert matrix.deck_label(row) == "Panasonic AG-1980, TBC on"
@@ -217,6 +225,30 @@ def test_a_label_names_the_deck_its_settings_and_each_processor_by_maker_and_mod
     assert matrix.path_label(row).startswith("For.A FA-9100 \u2192 component \u2192 ")
 
 
+def test_the_devices_their_owner_has_now_named_are_shown_by_maker_and_model(matrix):
+    """The owner's answers of 2026-12-24."""
+    assert matrix.path_label(matrix.row("ag1980tbc0-sw-04")) == "Snell & Wilcox MACH I M.Sc"
+    assert matrix.path_label(matrix.row("ds555tbc0-lg-leitchtbc0-04")) == \
+        "LG RC199H \u2192 component \u2192 Leitch X75-PQM, TBC Mode: Off"
+    assert matrix.path_label(matrix.row("ag1980tbc1-leitchtbc1-04-01")) == "Leitch X75-PQM, TBC Mode: On"
+    assert not any("to be confirmed" in matrix.label(row) for row in matrix.used
+                   if not {"sonyframestore", "bmasdi"} & {step.key for step in row.steps})
+
+
+def test_tuned_and_finetune_are_shown_as_enhancements_enabled_with_the_owners_account_of_them(matrix):
+    assert matrix.path_label(matrix.row("ds555tbc1-leitchtbc0tuned-04")) == \
+        "Leitch X75-PQM, TBC Mode: Off, Enhancements Enabled"
+    assert matrix.path_label(matrix.row("ds555tbc0-swfinetune-a-04")) == "Snell & Wilcox MACH I M.Sc, Enhancements Enabled"
+    said = matrix.says("enhanced")
+    assert "catch-all" in said and "sharpen" in said and "owner" in said
+    assert matrix.says("tbc") == ""
+
+
+def test_the_mach_hds_sync_is_the_manuals_sync_mode(matrix):
+    assert matrix.path_label(matrix.row("ds555tbc0-machhd-syncon-combon-accon-04")) == \
+        "Snell & Wilcox MACH HD, Sync Mode: On, Comb filter: On, Analog ACC: On"
+
+
 def test_the_recordings_made_later_start_ten_seconds_in(matrix):
     assert matrix.row("ds555tbc0-leitch-x50-tbcoff-04").start_s == 10
     assert matrix.row("ag1980tbc1-direct-04-01").start_s == 0
@@ -224,5 +256,6 @@ def test_the_recordings_made_later_start_ten_seconds_in(matrix):
 
 def test_what_the_owner_has_not_confirmed_is_listed_as_open(matrix):
     lines = matrix.open_items()
-    assert any("sw" in line for line in lines) and any("lg" in line for line in lines)
+    assert any("sonyframestore" in line for line in lines)
+    assert not any("`sw`" in line or "`lg`" in line or "TUNED" in line or "syncOn" in line for line in lines)
     assert all(line.startswith("tape comparison: the owner has not said ") for line in lines)

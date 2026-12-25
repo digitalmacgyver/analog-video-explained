@@ -220,3 +220,22 @@ def test_two_clips_are_cut_to_the_same_pictures_and_made_into_edge_videos(made):
     a = np.asarray(Image.open(out / "one.png").convert("L"), dtype=np.float32)[40:]
     b = np.asarray(Image.open(out / "two.png").convert("L"), dtype=np.float32)[40:]
     assert np.abs(a - b).mean() < 2.0
+
+
+def test_the_shown_stretch_can_be_held_to_part_of_what_the_recordings_share():
+    """The matrix may show less than the recordings share: `shown`, in seconds of the scene."""
+    clips = {"a": (0, 700), "b": (-3, 700), "c": (600, 1400)}
+    whole = tape_media.window(660, clips, most=660)
+    assert (whole.first, whole.count) == (3, 657)
+    part = tape_media.window(660, clips, most=480, since=357)
+    assert (part.first, part.count) == (357, 123)
+    assert part.start_of("c") == 957 and part.start_of("b") == 354
+    with pytest.raises(ValueError, match="share no stretch"):
+        tape_media.window(660, clips, most=300, since=357)
+
+
+def test_the_stretch_the_matrix_shows_holds_the_freeze_frame():
+    matrix = tape.Matrix.load(ROOT)
+    since, until = tape_media.shown(matrix)
+    at = round(float(matrix.scene["still_at"]) * float(tape_media.RATE))
+    assert 0 <= since < at < until <= round(float(matrix.scene["seconds"]) * float(tape_media.RATE))

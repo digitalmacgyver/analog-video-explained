@@ -27,20 +27,79 @@ def briefing_rows() -> list[list[str]]:
     return [[c.strip() for c in line.strip().strip("|").split("|")] for line in lines[2:]]
 
 
-def test_there_are_35_captures_and_15_measures(ev):
-    assert len(ev.captures) == 35 and len(ev.measures) == 15
-    assert len({c["id"] for c in ev.captures}) == 35
+def test_the_report_measured_35_captures_by_15_measures_and_the_pages_show_all_but_those_left_out(ev):
+    assert len(ev.captures) + len(ev.set_aside) == 35 and len(ev.measures) == 15
+    assert len({c["id"] for c in ev.captures}) == len(ev.captures)
+    assert [c["id"] for c in ev.set_aside] == ["hotronic-at61/composite"]
+
+
+def test_a_device_its_owner_leaves_out_is_in_no_table_count_or_chart(ev):
+    """The owner, 2026-12-24: the Hotronic was not working properly, so it is left out."""
+    assert set(ev.left_out) == {"Hotronic-AT61"} and ev.left_out["Hotronic-AT61"]
+    assert all(c["device"] != "Hotronic-AT61" for c in ev.captures)
+    assert "Hotronic" not in ev.results_table()
+    with pytest.raises(render.RenderError, match="left out"):
+        ev.capture("hotronic-at61/composite")             # a page that still asks for it stops the build
+    with pytest.raises(render.RenderError, match="left out"):
+        ev.results_table(rows="hotronic-at61/composite,aja-fs1/composite")
+
+
+def test_the_places_are_counted_among_the_captures_that_are_shown(ev):
+    places = sorted(c["place"] for c in ev.captures)
+    assert places[0] == 1 and places[-1] <= len(ev.captures)
+    for cap in ev.captures:
+        assert cap["place"] == 1 + sum(other["rank"] < cap["rank"] for other in ev.captures)
+
+
+def test_the_pages_say_which_device_is_left_out_and_why(ev):
+    said = ev.left_out_words()
+    assert "Hotronic AT61" in said and "left out" in said and "not working properly" in said
+    assert evaldata.Evaluation({"report": ev.report, "measures": ev.measures, "captures": ev.captures},
+                               {**ev.devices, "left_out": {}}, ev.media).left_out_words() == ""
+
+
+def test_a_count_of_captures_or_devices_is_looked_up(ev):
+    assert ev.how_many("captures") == "thirty-four"
+    assert ev.how_many("devices") == "thirteen"
+    assert ev.how_many("composite") == ev.how_many("svideo") == "seventeen"
+    assert ev.how_many("captures", digits=True) == "34"
+    assert ev.how_many("devices", capital=True) == "Thirteen"
+    with pytest.raises(render.RenderError):
+        ev.how_many("decks")
+
+
+def test_a_label_left_out_that_no_device_has_stops_the_build(ev):
+    odd = evaldata.Evaluation({"report": ev.report, "measures": ev.measures, "captures": ev.captures},
+                              {**ev.devices, "left_out": {"Hotronic-AT16": "x"}}, ev.media)
+    with pytest.raises(render.RenderError, match="Hotronic-AT16"):
+        odd.check()
+
+
+def test_the_figures_published_as_data_leave_out_what_the_pages_leave_out(ev):
+    ctx = render.Context(page=config.Page(id="x", shelf="evaluation", title="x", slug="evaluation/x"), site=None,
+                         todos=[], assets=[])
+    ev.data_link(ctx, "the figures")
+    (text, where), = ctx.files
+    data = json.loads(text)
+    assert where.endswith("captures.json") and not ctx.assets
+    assert len(data["captures"]) == len(ev.captures) and "otronic" not in json.dumps(data["captures"])
+    assert data["left_out"] == [{"device": "Hotronic AT61", "why": ev.left_out["Hotronic-AT61"]}]
 
 
 def test_every_figure_equals_the_briefings_table(ev):
-    """Three copies agree: the report's own table (our source), and the table its authors wrote out by hand."""
+    """Three copies agree: the report's own table (our source), and the table its authors wrote out by hand.
+    A place is the briefing's less the captures ahead of it that are left out."""
     rows = briefing_rows()
     assert len(rows) == 35
     by_name = {(c["device"], c["input"]): c for c in ev.captures}
+    gone = [(c["device"], c["input"]) for c in ev.set_aside]
+    ahead = [int(row[0].rstrip("=")) for row in rows if (row[1], row[2]) in gone]
+    rows = [row for row in rows if (row[1], row[2]) not in gone]
+    assert len(rows) == len(ev.captures)
     for row in rows:
         place, device, signal, rank, cells = row[0], row[1], row[2], row[3], row[4:]
         cap = by_name[(device, signal)]
-        assert cap["place"] == int(place.rstrip("=")), (device, signal)
+        assert cap["place"] == int(place.rstrip("=")) - sum(a < int(place.rstrip("=")) for a in ahead), (device, signal)
         assert f"{cap['rank']:.1f}" == rank, (device, signal)
         assert len(cells) == 15
         for measure, cell in zip(ev.measure_ids, cells):
@@ -86,7 +145,7 @@ def test_an_unknown_capture_or_measure_is_an_error(ev):
 def test_the_results_table_has_every_capture_and_marks_the_bands(ev):
     soup = BeautifulSoup(ev.results_table(), "html.parser")
     rows = soup.select("tbody tr")
-    assert len(rows) == 35
+    assert len(rows) == 34 == len(ev.captures)            # every capture but the one that is left out
     first = [c.get_text(" ", strip=True) for c in rows[0].find_all(["th", "td"])]
     assert first[:4] == ["1", "Snell & Wilcox IQDEC05", "S-Video", "5.5"]
     assert len(first) == 4 + 15
@@ -357,8 +416,10 @@ def test_the_figures_are_offered_as_a_file_a_reader_can_take(tmp_path, ev):
     link = BeautifulSoup(out.body, "html.parser").find("a")
     assert link.get_text() == "the figures as a file"
     assert link["href"] == "../data/sw2_2026-12-20/captures.json"
-    copied = dict((rel, src) for src, rel in out.assets)
-    assert copied["data/sw2_2026-12-20/captures.json"] == DATA / "captures.json"
+    written = dict((where, text) for text, where in out.files)        # written out, without what is left out
+    assert [c["id"] for c in json.loads(written["data/sw2_2026-12-20/captures.json"])["captures"]] == \
+        [c["id"] for c in ev.captures]
+    assert not out.assets
 
 
 # ---- found by the review of the evaluation pages ---------------------------------------------
@@ -400,7 +461,7 @@ def test_a_count_of_captures_is_looked_up_and_written_as_a_word(ev):
     """A count typed into a sentence was the one wrong figure the review found."""
     assert ev.count("luma_m6db", ">5.4 MHz", "svideo") == "fourteen"
     by_band = sum(c["figures"]["cc_still"]["band"] == "out" for c in ev.captures if c["input"] == "composite")
-    assert ev.count("cc_still", "out", "composite") == evaldata.in_words(by_band) == "twelve"
+    assert ev.count("cc_still", "out", "composite") == evaldata.in_words(by_band) == "eleven"
     assert [evaldata.in_words(n) for n in (1, 9, 17, 20, 21, 35)] == ["one", "nine", "seventeen", "twenty",
                                                                     "twenty-one", "thirty-five"]
     with pytest.raises(render.RenderError, match="no capture"):
@@ -415,7 +476,7 @@ def test_a_count_is_asked_for_from_an_article(ev):
 # ---- which device is which: the makers and models their owner gave (2026-12-24) -------------
 
 def test_every_label_in_the_file_names_has_a_maker_and_a_model(ev):
-    labels = {c["device"].partition(" (")[0] for c in ev.captures}
+    labels = {c["device"].partition(" (")[0] for c in ev.captures + ev.set_aside}
     assert set(ev.devices["models"]) == labels and len(labels) == 14
     assert ev.model("snell-iq/svideo") == ("Snell & Wilcox", "IQDEC05")
     assert ev.model("leitch-x50-2/composite") == ("Harris", "X50")            # the label says Leitch
@@ -423,7 +484,7 @@ def test_every_label_in_the_file_names_has_a_maker_and_a_model(ev):
     assert ev.model("leitch-x75-a3d-4/svideo") == ("Harris", "X75-A3D")
     assert ev.model("datavideo-standardsconverter/svideo") == ("DataVideo", "STC-100")
     assert ev.model("snell-machmsc/composite") == ("Snell & Wilcox", "MACH I M.Sc")
-    assert ev.model("hotronic-at61/composite") == ("Hotronic", "AT61")       # the owner's list said AT51: a slip
+    assert ev.devices["models"]["Hotronic-AT61"] == {"maker": "Hotronic", "model": "AT61"}   # the owner's list said AT51: a slip
     assert ev.open_models() == []                                              # every question was answered
 
 
@@ -434,7 +495,8 @@ def devices_rows(evaluation) -> dict[str, list[str]]:
 
 def test_the_devices_table_names_each_device_once_with_the_label_its_file_names_carry(ev):
     rows = devices_rows(ev)
-    assert len(rows) == 14 and list(rows) == sorted(rows, key=str.lower)
+    assert len(rows) == 13 and list(rows) == sorted(rows, key=str.lower)      # the one left out is not a row
+    assert "Hotronic AT61" not in rows
     assert rows["Snell & Wilcox IQDEC05"][0] == "Snell-IQ"
     assert rows["For.A FA-9100"][0] == "FORA-FA-9100"
     assert rows["Harris X50"][0] == "Leitch-X50"                               # the label says Leitch
@@ -459,7 +521,7 @@ def test_a_model_still_in_question_says_so_and_is_listed_as_open(ev):
 def test_the_index_of_recordings_gives_each_file_its_device(ev):
     from sitegen import eval_extract
     files = ["tpgSw2_svideo_Snell-IQ_sdi.avi", "tpgSw2_composite_Leitch-X50_combOn_tbcOn_sdi.mov"]
-    text = eval_extract.device_index(files, ev.captures, ev.devices)
+    text = eval_extract.device_index(files, ev.captures + ev.set_aside, ev.devices)
     assert ("| `tpgSw2_svideo_Snell-IQ_sdi.avi` | S-Video | Snell & Wilcox IQDEC05 | Snell & Wilcox | IQDEC05 |  |  |"
             in text)
     assert ("| `tpgSw2_composite_Leitch-X50_combOn_tbcOn_sdi.mov` | composite | Harris X50 (2) | Harris | X50 | "
@@ -471,10 +533,18 @@ def test_the_index_of_recordings_gives_each_file_its_device(ev):
         eval_extract.device_index(["tpgSw2_composite_Nothing_sdi.avi"], ev.captures, ev.devices)
 
 
+def test_the_index_of_recordings_keeps_a_recording_that_the_pages_leave_out_and_says_so(ev):
+    from sitegen import eval_extract
+    name = "tpgSw2_composite_Hotronic-AT61_normalOn_fieldOn_frameOn_machhdcomposite2sdi.mov"
+    text = eval_extract.device_index([name], ev.captures + ev.set_aside, ev.devices)
+    row = next(line for line in text.splitlines() if name in line)
+    assert "Hotronic AT61" in row and "Left out of the pages" in row and "not working properly" in row
+
+
 def test_the_index_in_the_repo_lists_all_35_recordings_and_is_up_to_date(ev):
     from sitegen import eval_extract
     text = (DATA / "device_index.md").read_text(encoding="utf-8")
     files = re.findall(r"^\| `([^`]+)` \|", text, flags=re.M)
     assert len(files) == 35 == len(set(files))
-    assert eval_extract.device_index(files, ev.captures, ev.devices) == text   # devices.yml changed? run --index
+    assert eval_extract.device_index(files, ev.captures + ev.set_aside, ev.devices) == text   # devices.yml changed? run --index
     assert "/wintmp" not in text and "/home/" not in text

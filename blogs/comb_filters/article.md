@@ -375,7 +375,7 @@ even when nothing moves, and as slanted detail that has been weakened. A
 comb that looks back in time shows almost no false color on a still chart
 and a great deal on a pattern that moves.
 {{page eval-composite "Composite in: three ways to split color from brightness, measured"}}
-looks for exactly these marks in fourteen real devices.
+looks for exactly these marks in real devices.
 
 ## Glossary
 

@@ -27,6 +27,8 @@ from .evaldata import in_words
 from .render import Context, RenderError, Shortcode
 
 WHERE = "media/tape"               # where the clips and stills go in the built site
+# Where the settings that the recordings' names give are explained: the page, and its section.
+SETTINGS_ON, SETTINGS_AT = "tape-edge", "#settings-named-in-the-recordings"
 SPEEDS = [("0.5", "an eighth of real speed"), ("1", "a quarter of real speed"), ("2", "half of real speed"),
           ("4", "real speed")]
 
@@ -122,6 +124,52 @@ class TapePages:
         take = f" (take {row.take.split('.')[1]})" if "." in row.take and self._takes(row) > 1 else ""
         return self.matrix.path_label(row) + take
 
+    # ---- a box of settings on a recording's name ----------------------------------------------
+
+    def tip(self, row: tape.Row, ctx: Context) -> tuple[str, str]:
+        """The box a recording's name opens: its key, and the deck, each device and each setting in the
+        signal's order, with what the owner says of a setting or a device where the words alone do not tell."""
+        matrix = self.matrix
+        said = lambda words: f'<p class="tip-set">{escape(words.partition(": ")[0], quote=False)}' + (
+            f': <b>{escape(words.partition(": ")[2], quote=False)}</b></p>' if ": " in words else "</p>")
+        out = [f'<p class="tip-head">{escape(matrix.deck_name(row.deck), quote=False)}</p>']
+        deck = [f"{name}: {matrix.values.get(value, value)}" for name, value in
+                (("TBC", row.deck_tbc), ("Noise reduction", row.deck_nr)) if value]
+        out += [said(words) for words in deck] or ['<p class="tip-none">No settings are recorded in the file name.</p>']
+        notes: list[str] = []
+        steps = row.steps
+        for i, step in enumerate(steps):
+            if step.kind == "link":
+                continue
+            before = steps[i - 1].key if i and steps[i - 1].kind == "link" else ("S-Video" if i == 0 else "")
+            if step.key == "card" and not i:
+                before = "S-Video"                       # the deck was plugged into the capture card
+            if before:
+                out.append(f'<p class="tip-in">{escape(before, quote=False)} to</p>')
+            out.append(f'<p class="tip-head">{escape(matrix.device_name(step.key), quote=False)}</p>')
+            out += [said(matrix.setting(step.key, name, value)) for name, value in step.settings.items()]
+            for name in step.settings:
+                if matrix.says(name):
+                    notes.append(f"{matrix.setting(step.key, name, '')}: {matrix.says(name)}")
+            if matrix.device_note(step.key):
+                notes.append(f"{matrix.device_name(step.key)}: {matrix.device_note(step.key)}")
+        if not steps:
+            out.append(f'<p class="tip-none">{escape(matrix.path_label(row), quote=False)}</p>')
+        out += [f'<p class="tip-note">{escape(note, quote=False)}</p>' for note in dict.fromkeys(notes)]
+        about = ctx.site.pages.get(SETTINGS_ON) if ctx.site is not None else None
+        if about is not None and about.status == "published":
+            href = SETTINGS_AT if about.id == ctx.page.id else ctx.link_to(about.url) + SETTINGS_AT
+            out.append(f'<p class="tip-more"><a href="{escape(href)}">What these settings are</a></p>')
+        return f"rec-{row.id}", "".join(out)
+
+    def _named(self, row: tape.Row, ctx: Context, focus: bool = False, also: str = "") -> str:
+        """A recording's path as the pages write it, carrying its box of settings."""
+        key, html = self.tip(row, ctx)
+        ctx.tips[key] = html
+        stop = ' tabindex="0"' if focus else ""
+        return (f'<span class="dev{also}" data-tip="{key}" aria-describedby="tip-{key}"{stop}>'
+                f'{escape(self._option(row))}</span>')
+
     def _takes(self, row: tape.Row) -> int:
         return sum(1 for other in self.matrix.used
                    if (other.deck, other.deck_tbc, other.deck_nr, other.path) == (row.deck, row.deck_tbc, row.deck_nr, row.path))
@@ -135,6 +183,7 @@ class TapePages:
         clips = []
         for row in self.ordered():
             video, still = self._files(row, ctx)
+            self._named(row, ctx)                          # any recording may be put on either side: every box is on the page
             clips.append({"id": row.id, "deck": self.matrix.deck_label(row), "path": self._option(row),
                           "video": video, "still": still, "mb": round(made["clips"][row.id]["bytes"] / 1e6, 1)})
         by_id = {clip["id"]: clip for clip in clips}
@@ -172,7 +221,7 @@ class TapePages:
                     f'poster="{escape(clip["still"])}" aria-label="{escape(words, quote=True)}">'
                     f'<source src="{escape(clip["video"])}" type="video/mp4"></video>'
                     f'<p class="compare-about"><span class="compare-deck">{escape(clip["deck"])}</span> '
-                    f'<span class="compare-path">{escape(clip["path"])}</span> '
+                    f'{self._named(self.matrix.row(clip["id"]), ctx, focus=True, also=" compare-path")} '
                     f'<span class="compare-file"><a href="{escape(clip["still"])}">Freeze frame</a>, '
                     f'clip of {clip["mb"]} MB</span></p></div>')
 
@@ -219,7 +268,7 @@ class TapePages:
                     f'<a class="still-picture" href="{escape(still)}" style="aspect-ratio:{width}/{height - band}">'
                     f'<img src="{escape(still)}" alt="{escape(alt, quote=True)}" width="{width}" height="{height}" '
                     f'loading="lazy" decoding="async" style="margin-top:-{band / width * 100:.3f}%"></a>'
-                    f'<figcaption>{escape(path)}</figcaption>'
+                    f'<figcaption>{self._named(row, ctx)}</figcaption>'
                     f'<span class="still-to"><button type="button" data-to="left" data-id="{row.id}" '
                     f'aria-label="Show on the left of the comparison: {escape(alt, quote=True)}">Left</button>'
                     f'<button type="button" data-to="right" data-id="{row.id}" '
@@ -266,9 +315,10 @@ class TapePages:
         body = []
         for row in self.ordered():
             cells = [self.matrix.deck_name(row.deck), row.deck_tbc or "not recorded", row.deck_nr or "not recorded",
-                     self._option(row), self._round(row)]
+                     self._round(row)]
             body.append(f'<tr><th scope="row">{escape(cells[0])}</th>'
                         + "".join(f"<td>{escape(cell)}</td>" for cell in cells[1:-1])
+                        + f"<td>{self._named(row, ctx, focus=True)}</td>"
                         + f'<td class="when">{escape(cells[-1])}</td></tr>')
         heads = ["Deck", "Deck's TBC", "Deck's noise reduction", "From the deck's S-Video output to the recording",
                  "Recorded"]
@@ -344,7 +394,9 @@ class TapePages:
             "wide": lambda: in_words(made["wide"]),
             "slow": lambda: {4: "a quarter", 2: "half"}[made["slow"]],
             "frames": lambda: str(made["frames"]),
-            "scene-seconds": lambda: f"{made['frames'] * rate.denominator / (rate.numerator * made['slow']):.0f}",
+            "scene-seconds": lambda: str(self.matrix.scene["seconds"]),
+            # how much of the scene the clips show: their pictures at the recordings' own speed
+            "cut-seconds": lambda: f"{made['frames'] * rate.denominator / (rate.numerator * made['slow']):.1f}",
             "shown-seconds": lambda: str(round(made["seconds"])),
             "size": lambda: f"{made['width']} by {made['height']}",
             "megabytes": lambda: f"{sum(sizes) / 1e6:.0f} MB",

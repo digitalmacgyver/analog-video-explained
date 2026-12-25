@@ -20,8 +20,14 @@
 scene:
   folder: /wintmp/analog_video/clip04_short_full_hstab/trimmed/eval
   seconds: 11                # the recordings of December 2025 are this long; no clip is shown past it
+  # The stretch of the scene that the clips show, in seconds from its start. In it the camera passes over
+  # floor, chairs and a walker's feet, and no face is in the left columns. Before 5.9 s one is; from 7.6 s
+  # the blurred heads of people sitting far off come into the top of the widest recordings, and from 8.3 s
+  # a face does. (`tools/tape_media.py --sheet ID` draws a recording's left columns through the whole
+  # scene, to look.) Take the line out to show all that the recordings share.
+  shown: [5.95, 7.6]
   reference: ag1980tbc1-direct-04-01   # every other recording is matched to this one, picture for picture
-  still_at: 7.8              # the second of the scene that every still shows: a plain floor at the left edge, top to bottom
+  still_at: 7.5              # a picture with only floor and a chair's leg at the left edge; it must be in `shown`
   search_frames: 40          # how far either side of its expected start a recording is looked for
   unlike_below: 0.9          # a recording less like the reference than this is pointed out when clips are made
   no_processor_named: no processor is named
@@ -47,25 +53,25 @@ devices:
   card:
     label: BlackMagicDecklinkStudio4k
     after: S-Video input       # "direct" in a file name: the capture card with no processor before it
-  machhd: {label: Snell-MachHD, settings: {comb: Comb filter, acc: Analog ACC, sync: Sync}}
+  machhd: {label: Snell-MachHD, settings: {comb: Comb filter, acc: Analog ACC, sync: Sync Mode}}   # the manual's names
   x50: {label: Leitch-X50, settings: {tbc: Analog TBC}}
   x75a3d: {label: Leitch-X75-A3d, settings: {tbc: TBC Mode}}
   fs1: {label: AJA-FS1}
-  dps470: {label: DPS-470}
+  dps470: {label: DPS-470, settings: {syncmode: Sync Mode, tbcmode: TBC Mode}}    # the manual's names, as in Part 1
   se900: {label: DataVideo-SE-900}
   stc100: {label: DataVideo-StandardsConverter}
-  es35v: {label: Panasonic-ES35V}
+  es35v:
+    label: Panasonic-ES35V
+    note: A combined DVD and VCR unit, used here as a processor. Before another processor, the signal passed from its S-Video input to its component output.
   fa9100: {label: FORA-FA-9100}
   ds555: {deck: ds555}         # a deck used as a processor, after another deck
-  leitch:
-    name: a Leitch unit (model to be confirmed)
-    open: "which unit `leitch` is in the recordings of December 2025: the Leitch X75-PQM, the Harris X50 or the Harris X75-A3D"
-  sw:
-    name: 'the unit marked "sw" (to be confirmed)'
-    open: "which device `sw` is"
+  # The owner, 2026-12-24: `leitch` is the Leitch X75-PQM, `sw` the Snell & Wilcox MACH I M.Sc, `lg` the LG RC199H.
+  leitch: {label: Leitch-X75, settings: {tbc: TBC Mode}}
+  sw: {label: Snell-MachMSc}
   lg:
-    name: 'the unit marked "lg" (to be confirmed)'
-    open: "which device `lg` is, and how it was connected"
+    maker: LG
+    model: RC199H
+    note: A combined DVD and VCR unit, used here as a processor. The signal passed from its S-Video input to its component output.
   sonyframestore:
     name: 'the unit marked "sonyframestore" (to be confirmed)'
     open: "which device `sonyframestore` is"
@@ -81,19 +87,20 @@ settings:
   sync: Sync
   comb: Comb
   acc: ACC
-  tuned: '"TUNED"'
-  finetune: '"FINETUNE_{value}"'
-  mode: '"{value}"'            # "normal" or "extreme" after "dps": shown as the name has it
-values: {"on": "On", "off": "Off"}
+  enhanced: Enhancements Enabled     # TUNED and FINETUNE_A in a file name (the owner's label for both, 2026-12-24)
+values: {"on": "On", "off": "Off", "tbc": "TBC", "normal": "Normal", "extreme": "Extreme"}
+
+# What the owner says a setting stands for, where the words alone do not tell.
+# The box that a recording's name opens shows it.
+settings_say:
+  enhanced: "A catch-all for various sharpening, noise reduction, edge improvement and similar dials and settings, by the owner's account. The file names have it as TUNED or FINETUNE_A."
 
 # What the owner has not confirmed. Every line here, and every `open` above,
 # completes the sentence "the owner has not said ..."; `build_site.py --todo`
 # lists them and the page shows them. Take a line out when it is settled.
 settings_open:
-  tuned: "what TUNED after a Leitch setting means"
-  finetune: "what FINETUNE_A after `sw` means"
-  sync: "which control of the Snell & Wilcox MACH HD `syncOn` is"
-  mode: "what `normal` and `extreme` after `dps` mean, and whether `dpstbc1` names the same control of the DPS 470"
+  tbc: "which setting of the DPS 470 `dpstbc1` names in the recordings of December 2025 (its manual has a Sync Mode with a TBC choice, and a TBC Mode; the later names give both)"
+  tbcmode: "whether `extreme` after `dps` is the TBC Mode that the DPS 470's manual calls Head Switch"
 open:
   - "where the signal went in the recording that names a deck and no processor"
   - "how the last processor's output reached the capture card in the recordings of December 2025 (the file names do not say)"

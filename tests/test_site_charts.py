@@ -114,7 +114,7 @@ def test_the_false_color_chart_has_a_row_for_each_capture_asked_for(ev):
     soup = soup_of(charts.false_color(ev, "composite"))
     rows = soup.select(".dot-rows .row")
     composite = [c for c in ev.captures if c["input"] == "composite"]
-    assert len(rows) == len(composite) == 18
+    assert len(rows) == len(composite) == 17
     for row in rows:
         assert row.select_one(".mark-still") is not None and row.select_one(".mark-moving") is not None
 
@@ -168,6 +168,6 @@ def test_a_chart_is_asked_for_from_an_article(tmp_path, ev):
     figures = soup.select("figure.chart")
     assert len(figures) == 2
     assert len(figures[0].select("svg")) == 2
-    assert len(figures[1].select(".dot-rows .row")) == 18
+    assert len(figures[1].select(".dot-rows .row")) == 17
     assert figures[0].find("figcaption").get_text(strip=True) == "Two devices, each with its corrector off and on."
     assert soup.find("p", string=re.compile("chart")) is None

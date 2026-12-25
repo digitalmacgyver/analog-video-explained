@@ -1,4 +1,4 @@
-# The test: one chart, one generator, 35 captures
+# The test: one chart, one generator, 34 captures
 
 *Analog video from the ground up. Measuring video processors, part 1.*
 
@@ -32,7 +32,7 @@ video standard gives for brightness, with 720 samples to a
 line.[@bt601 p.9] One sample therefore lasts 74 ns. That is the ruler for
 everything measured in time.
 
-Two of the thirty-five recordings have no device in them at all. The
+Two of the {{how-many captures}} recordings have no device in them at all. The
 generator was plugged straight into the capture card's own analog inputs.
 They show what the card does unaided, and they are the baseline in
 {{page eval-svideo "S-Video in, and the capture card alone"}}.
@@ -93,11 +93,13 @@ The order matters, because one fault must not be counted five times.
 
 ## The devices under test
 
-Fourteen devices appear in the tables. Each is named by its maker and
-model, as the owner of the devices states them. Nothing about firmware, age
-or calibration is recorded.
+{{how-many devices capital}} devices appear in the tables. Each is named by
+its maker and model, as the owner of the devices states them. Nothing about
+firmware, age or calibration is recorded.
 
 {{devices}}
+
+{{left-out}}
 
 The recordings' file names carry a shorter label for each device, and so do
 the report behind these pages and the data file published with them. The
@@ -115,15 +117,12 @@ and a small box lists the settings of that capture.
 {{page eval-settings "Device settings in each capture"}} says what each
 control does, in the words of the device's manual where one was found.
 
-Three things about the hardware come from its owner and are in no file.
+Two things about the hardware come from its owner and are in no file.
 
 - **The Leitch X75-PQM and the Harris X75-A3D are different machines.** The
   first has the PQM analog input card. The second has the A3D card.
 - **On the Harris X75-A3D, the comb filters cannot be on while the TBC is
   on.** They also cannot be switched on for S-Video input.
-- **The Hotronic AT61 has composite in and composite out only.** Something
-  after it has to decode its output, and here that was the Snell & Wilcox
-  MACH HD. Its row in the tables describes the two together.
 
 ## Limitations
 

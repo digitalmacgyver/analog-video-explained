@@ -64,6 +64,10 @@ DOCUMENTS = {
     "ennes_tv_broadcasting_systems_maintenance": "Television-Broadcasting-Systems-Maintenance-Ennes.pdf",
     "itu_r_rep_bt2575": "R-REP-BT.2575-2026-PDF-E.pdf",
     "sw_test_chart_2": "The_Snell_and_Wilcox_Test_Chart_2_What_is_it.pdf",
+    # The maker's manuals for three DPS units, added by the author on 2026-12-24.
+    "dps_470_manual": "DPS-470.pdf",
+    "dps_295_manual": "DPS-295.pdf",
+    "dps_575_manual": "DPS-575_manual.pdf",
 }
 
 # Other files that belong to a document's entry (indexed once): a

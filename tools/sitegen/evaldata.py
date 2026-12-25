@@ -164,11 +164,18 @@ class Evaluation:
         self.report = data["report"]
         self.measures = data["measures"]
         self.measure_ids = [m["id"] for m in self.measures]
-        self.captures = data["captures"]
         self.devices = devices
         self.media = media
+        # A device its owner leaves out (`left_out` in devices.yml) is in no table, chart or count: its
+        # captures are set aside here, and a place is counted among the captures that are shown.
+        self.left_out = {str(label): str(why) for label, why in (devices.get("left_out") or {}).items()}
+        self.set_aside = [c for c in data["captures"] if c["device"].partition(" (")[0] in self.left_out]
+        self.captures = [dict(c) for c in data["captures"] if c["device"].partition(" (")[0] not in self.left_out]
+        for cap in self.captures:
+            if "rank" in cap:
+                cap["place"] = 1 + sum(other["rank"] < cap["rank"] for other in self.captures)
         self._by_id = {c["id"]: c for c in self.captures}
-        places = [c["place"] for c in self.captures]
+        places = [c.get("place") for c in self.captures]
         self._tied = {p for p in places if places.count(p) > 1}
 
     @classmethod
@@ -198,8 +205,32 @@ class Evaluation:
 
     def capture(self, cap_id: str) -> dict:
         if cap_id not in self._by_id:
+            for cap in self.set_aside:
+                if cap["id"] == cap_id:
+                    raise RenderError(f"{cap_id!r} is left out of the evaluation (`left_out` in devices.yml: "
+                                      f"{self.left_out[cap['device'].partition(' (')[0]]}); take it out of the page")
             raise RenderError(f"the evaluation has no capture called {cap_id!r}")
         return self._by_id[cap_id]
+
+    # ---- what is left out, and how many are shown -------------------------------------
+
+    def left_out_words(self) -> str:
+        """A sentence or two for each device that was recorded and is left out, with its owner's reason."""
+        return " ".join(f"The {self.unit(label)} was recorded too. It is left out of every table, chart and count "
+                        f"on these pages: {why.rstrip('.')}." for label, why in self.left_out.items())
+
+    def how_many(self, what: str, digits: bool = False, capital: bool = False) -> str:
+        """How many captures or devices the pages show, as a word: 'thirty-four'."""
+        if what == "captures":
+            n = len(self.captures)
+        elif what == "devices":
+            n = len({cap["device"].partition(" (")[0] for cap in self.captures})
+        elif what in ("composite", "svideo"):
+            n = len(self._rows(what))
+        else:
+            raise RenderError(f"{{{{how-many}}}} counts captures, devices, composite or svideo, not {what!r}")
+        word = str(n) if digits else in_words(n)
+        return word[:1].upper() + word[1:] if capital else word
 
     def unit(self, label: str) -> str:
         """A device as every page names it, by the maker and model its owner gave: 'Harris X75-A3D'."""
@@ -290,7 +321,7 @@ class Evaluation:
             # A device whose model is still open has only its maker for a name, and a maker's name is on
             # the pages for other things too (the generator, the chart): such a device is not looked for.
             self._by_unit = {self.unit(label): label for label, stated in self.devices.get("models", {}).items()
-                             if stated.get("model")}
+                             if stated.get("model") and label not in self.left_out}
             units = sorted(self._by_unit, key=len, reverse=True)
             either = "|".join(r"\s+".join(re.escape(word) for word in unit.split()) for unit in units) or "(?!)"
             self._names_re = re.compile(rf"(?<![\w-])(?P<unit>{either})(?:\s+\((?P<n>\d+)\))?(?![\w-])")
@@ -365,7 +396,7 @@ class Evaluation:
         no device has, and a numbered name whose captures were not all made with one group of settings (a
         name's box shows the settings once, for every capture it stands for)."""
         models = self.devices.get("models", {})
-        for part in ("marks", "settings_open"):
+        for part in ("marks", "settings_open", "left_out"):
             for label in self.devices.get(part) or {}:
                 if label not in models:
                     raise RenderError(f"devices.yml has `{part}` for {label!r}, which is not a device in `models`")
@@ -656,7 +687,12 @@ class Evaluation:
         if self.folder is None:
             raise RenderError("the evaluation was not loaded from a folder, so it has no file to offer")
         out_rel = f"data/{REPORT}/captures.json"
-        ctx.assets.append((self.folder / "captures.json", out_rel))
+        if self.set_aside:              # the file is written without the captures the pages leave out
+            data = {"report": self.report, "measures": self.measures, "captures": self.captures,
+                    "left_out": [{"device": self.unit(label), "why": why} for label, why in self.left_out.items()]}
+            ctx.files.append((json.dumps(data, indent=1) + "\n", out_rel))
+        else:
+            ctx.assets.append((self.folder / "captures.json", out_rel))
         return f'<a href="{escape(ctx.link_to(out_rel))}">{escape(words or "the figures as a data file")}</a>'
 
     def overview(self, ctx: Context, caption: str = "") -> str:
@@ -738,8 +774,15 @@ class Evaluation:
                 ctx.todos.extend(self.open_settings(label))
             return self.settings_table(label, ctx)
 
+        def how_many(args: list[str], ctx: Context) -> str:
+            plain, _ = split(args)
+            if not plain:
+                raise RenderError(f"{ctx.page.id}: {{{{how-many}}}} needs captures, devices, composite or svideo")
+            return self.how_many(plain[0], digits="digits" in plain[1:], capital="capital" in plain[1:])
+
         return {"m": m, "results": results, "crops": crops, "chart": chart, "span": span, "count": count,
-                "devices": devices,
+                "devices": devices, "how-many": how_many,
+                "left-out": lambda args, ctx: escape(self.left_out_words(), quote=False),
                 "bands": lambda args, ctx: self.bands_table(),
                 "positions": lambda args, ctx: self.positions_table(ctx),
                 "data": lambda args, ctx: self.data_link(ctx, " ".join(split(args)[0])),

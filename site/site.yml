@@ -102,7 +102,7 @@ shelves:
 
   - id: evaluation
     title: Measuring video processors
-    intro: "Part 1: fourteen devices given a perfect signal, to find the ceiling of each."
+    intro: "Part 1: thirteen devices given a perfect signal, to find the ceiling of each."
     pages:
       - id: eval
         title: Measuring video processors
@@ -111,7 +111,7 @@ shelves:
         summary: How we test time base correctors, synchronizers and decoders, in two parts. Part 1 finds the ceiling on a perfect signal. Part 2, planned, plays real tapes.
       - id: eval-test
         label: Part 1
-        title: "The test: one chart, one generator, 35 captures"
+        title: "The test: one chart, one generator, 34 captures"
         slug: evaluation/the-test
         source: blogs/evaluation/the_test.md
         summary: What was sent into each device, how the recordings were measured against a perfect copy of the chart, and how the figures are graded.
@@ -159,7 +159,7 @@ shelves:
         title: All results
         slug: evaluation/all-results
         source: blogs/evaluation/all_results.md
-        summary: The full table for all 35 captures, the settings behind each, where the picture sat, how the bands were set, and what none of this shows.
+        summary: The full table for all 34 captures, the settings behind each, where the picture sat, how the bands were set, and what none of this shows.
         series: eval-part-1
       - id: eval-settings
         label: Part 1

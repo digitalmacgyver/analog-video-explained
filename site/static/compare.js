@@ -120,6 +120,8 @@
     s.now.textContent = ": " + clip.deck;
     s.deck.textContent = clip.deck;
     s.path.textContent = clip.path;
+    s.path.dataset.tip = "rec-" + clip.id;            /* the box of settings this name opens (site.js shows it) */
+    s.path.setAttribute("aria-describedby", "tip-rec-" + clip.id);
     s.file.innerHTML = "";
     var link = document.createElement("a");
     link.href = clip.still;

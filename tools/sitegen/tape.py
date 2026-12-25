@@ -51,12 +51,15 @@ DECK = re.compile(r"^(ag1980|ds555|srmv50)(?:tbc([01]))?(?:d?nr([01]))?$", re.I)
 TAKE = re.compile(r"^\d\d(?:\.\d\d)?$")
 ON_OFF = {"0": "off", "1": "on", "on": "on", "off": "off"}
 CONNECTIONS = ("component", "composite")
+# Units used as a processor in pass-through: S-Video in, and the component output on to the next processor
+# unless the name gives another connection (the owner's rule for each, 2026-12-24).
+PASS_ON_COMPONENT = ("es35v", "lg")
 # One word of the processors' part -> a step of the path. Longer spellings first.
 WORDS: list[tuple[re.Pattern, str]] = [(re.compile(p, re.I), step) for p, step in [
     (r"^direct$", "card"),
     (r"^aja$", "fs1"),
     (r"^dpstbc([01])$", "dps470 tbc={0}"),
-    (r"^dps(normal|extreme)$", "dps470 mode={0}"),      # not known to be the control that "tbc1" names
+    (r"^dps(normal|extreme)$", "dps470 syncmode=tbc tbcmode={0}"),      # the owner: sync mode TBC, and that TBC mode
     (r"^dvstc100setup([01])$", "stc100 setup={0}"),
     (r"^dvtbc([01])$", "se900 tbc={0}"),
     (r"^dv$|^datavideo$", "se900"),
@@ -105,11 +108,12 @@ def _step(word: str) -> str | None:
             continue
         if "{marks}" in step:
             return step.replace("{marks}", _marks(m.group(1)))
+        # TUNED and FINETUNE_A are the owner's labels for groups of settings: one flag, "enhanced"
         if "{finetune}" in step:
-            return step.replace("{finetune}", f" finetune={m.group(1).upper()}" if m.group(1) else "")
+            return step.replace("{finetune}", " enhanced" if m.group(1) else "")
         groups = [g for g in m.groups()]
         if "{1}" in step:
-            return step.format(ON_OFF.get(groups[0], groups[0]), " tuned" if groups[1] else "")
+            return step.format(ON_OFF.get(groups[0], groups[0]), " enhanced" if groups[1] else "")
         if "{0}" in step:                                           # a corrector is on or off; a setup is the figure given
             value = groups[0].lower()
             return step.format(ON_OFF.get(value, value) if "tbc=" in step else value)
@@ -144,14 +148,14 @@ def parse_name(name: str) -> Parsed:
             step = f"leitch tbc={ON_OFF[words[i + 1][-1]]}"
             i += 1
         elif low == "sw" and i + 1 < len(words) and re.match(r"^finetune_[a-z]$", words[i + 1], re.I):
-            step = f"sw finetune={words[i + 1][-1].upper()}"
+            step = "sw enhanced"
             i += 1
         else:
             step = _step(word)
             if step is None:
                 raise NameError_(f"{name!r}: the rules do not know the word {word!r}")
-        # the ES35V passes its component output on to whatever processor follows it (the owner's rule)
-        if path and path[-1] == "es35v" and step not in CONNECTIONS and step != "card":
+        # the ES35V and the LG unit pass their component output on to whatever processor follows (the owner's rule)
+        if path and path[-1] in PASS_ON_COMPONENT and step not in CONNECTIONS and step != "card":
             path.append("component")
         path.append(step)
         i += 1
@@ -254,6 +258,9 @@ class Matrix:
                 for name in step.settings:
                     if name not in self.settings and name not in (self.devices[step.key].get("settings") or {}):
                         raise MatrixError(f"{row.file!r}: the matrix does not spell out the setting {name!r}")
+        for name in self.raw.get("settings_say") or {}:
+            if name not in self.settings and not any(name in (d.get("settings") or {}) for d in self.devices.values()):
+                raise MatrixError(f"`settings_say` explains {name!r}, which is not a setting here")
         for key, stated in self.devices.items():
             label = stated.get("label")
             if label and self.models and label not in self.models:
@@ -302,7 +309,17 @@ class Matrix:
             return f"{model['maker']} {model['model']}".strip()
         if stated.get("deck"):
             return self.deck_name(stated["deck"])
+        if stated.get("maker"):                              # a device that is in no recording of Part 1
+            return f"{stated['maker']} {stated['model']}".strip()
         return str(stated["name"])
+
+    def device_note(self, key: str) -> str:
+        """What the owner says of how a device was used in these recordings, where the matrix has a remark."""
+        return str(self.devices[key].get("note", ""))
+
+    def says(self, setting: str) -> str:
+        """What the owner says a setting stands for, where a word needs it ('' otherwise)."""
+        return str((self.raw.get("settings_say") or {}).get(setting, ""))
 
     def setting(self, device: str, name: str, value: str) -> str:
         """'TBC Mode: On'. A device may call a setting by its own name; a setting's words may hold {value}."""

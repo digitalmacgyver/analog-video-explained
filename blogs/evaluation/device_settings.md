@@ -52,26 +52,32 @@ its analog inputs directly. Those two file names record one setting.
 
 {{settings BlackMagicDecklinkStudio4k}}
 
-- **Pedestal: On.** "Pedestal" is the owner's word, and the card's manual
-  has no control of that name. It has one for setup, the small step between
-  blanking and black that
+- **Pedestal: On.** "Pedestal" is the owner's word, and it is another word
+  for setup, the small step between blanking and black that
   [Black level and setup](levels_and_clipping.md#black-level-and-setup)
-  describes. The manual calls it "NTSC IRE" and shows two choices, "0.0
-  (Japan)" and "7.5 (USA)". Its text reads: "Select the 7.5 IRE setup for
-  the NTSC composite video used in the USA and other countries. Select the
-  0 IRE setup if you're working in Japan or countries that don't use the
-  7.5 IRE setup. PAL and high definition formats do not use this
-  setting."[@bmd-desktop-video p.20] The file name's "pedestal on" is read
-  here as the 7.5 choice. That reading is this page's. The manual never
-  calls the setting on or off.
+  describes. The owner describes the setting. With it on, the card expects
+  an analog signal that has setup, and takes black to be at the raised
+  level. With it off, the card takes black to be at blanking level. The
+  setting acts on an analog input only, and changes nothing when the card
+  records SDI. The card's manual has no control called "Pedestal". It has
+  one called "NTSC IRE", with two choices, "0.0 (Japan)" and "7.5 (USA)".
+  Its text reads: "Select the 7.5 IRE setup for the NTSC composite video
+  used in the USA and other countries. Select the 0 IRE setup if you're
+  working in Japan or countries that don't use the 7.5 IRE setup. PAL and
+  high definition formats do not use this
+  setting."[@bmd-desktop-video p.20] "Pedestal on" is the 7.5 choice.
 
-The manual leaves two things unsaid that matter for these recordings. It
-lists the setting among the card's analog output levels, and says nothing
-about what it does to a signal coming in, which is how the card was used
-here.[@bmd-desktop-video p.20] And it describes the setting for "an NTSC
-composite video format" only, with no mention of S-Video or of the
-component inputs that two other devices were recorded
-through.[@bmd-desktop-video p.20]
+The manual lists the setting among the card's analog output levels, and
+says nothing about what it does to a signal coming in.[@bmd-desktop-video p.20]
+That it acts on the card's analog inputs is the owner's statement. The
+manual also describes the setting for "an NTSC composite video format"
+only, with no mention of S-Video or of component.[@bmd-desktop-video p.20]
+
+Only the two captures named "alone" record this setting. The owner adds
+that where a file name says nothing of it, the setting was on, which is the
+card's default for an NTSC source. Two other devices were recorded through
+the card's analog component inputs, the Panasonic ES35V and the DataVideo
+STC-100, and their file names do not record it.
 
 The manual covers the maker's whole range of cards, and no edition that was
 found names this one.
@@ -80,55 +86,64 @@ found names this one.
 
 {{settings DPS-470}}
 
-No operator's manual for the DPS 470 was found on a site these pages link
-to. The maker's list of its user guides, as the Internet Archive holds it,
-names one, and the file itself was never captured. The entries below draw
-on the maker's two-page brochure, which names the unit's two modes and
-explains no menu.
+The names used here are the manual's. Its Video Configuration menu has an
+item called "Sync Mode" and one called "TBC Mode", and the marks in the
+file names are read as those two.[@dps-470-manual pp.27-28; @dps-470-manual p.32]
 
-- **Sync mode: Synchronizer.** The file name has "Syn", read here as the
-  mode the brochure calls "Synchronizer Mode". The brochure's photograph of
-  the unit shows its display reading "SYNC MODE" over
-  "SYNCHRONIZER".[@dps-470-brochure p.1] The brochure does not say what the
-  unit does in this mode. Its specifications give the frequency response in
-  "Synchronizer Mode" in two parts,
+- **Sync Mode: Synchronizer.** The file name has "Syn". The manual gives
+  the menu three choices, and this is the first: "Synchronizer: for this
+  mode the input must be a stable, RS-170A signal (used for most satellite
+  and camera feeds)."[@dps-470-manual pp.27-28] RS-170A is an older name
+  for the NTSC signal as a studio makes it. The maker's brochure gives the
+  frequency response in "Synchronizer Mode" in two parts,
   "+/- 0.5 dB (0 - 4.5MHz)"[@dps-470-brochure p.2] and
   "-1 dB (4.5 - 5.5 MHz)".[@dps-470-brochure p.2]
-- **Sync mode: TBC.** The brochure says what this mode is for: "A built in
-  auto-sense TBC circuit provides seamless mode switching between direct
-  color and heterodyne sources, such as camcorders and
-  VCRs."[@dps-470-brochure p.1] Its specifications give the frequency
-  response in "TBC Mode" as
+- **Sync Mode: TBC.** "TBC: used for heterodyned signals (i.e., from a
+  VTR)."[@dps-470-manual p.28] A VTR is a videotape recorder, and
+  heterodyning is what a recorder such as VHS does to the color to fit it
+  onto tape, which
+  [Fitting a color picture onto tape](../color_under/article.md) explains.
+  The brochure gives the frequency response in "TBC Mode" as
   "-3 dB (0 - 4.2 MHz NTSC notch at 3.58 MHz)".[@dps-470-brochure p.2]
-- **TBC: Normal.** A manual for this unit was not found, and the brochure
-  names no setting with this value. What this control does is not described
-  here.
-- **TBC: Extreme.** A manual for this unit was not found, and the brochure
-  names no setting with this value. What this control does is not described
-  here.
+- **TBC Mode: Normal.** Of the menu item the manual says: "Enables
+  adjustment to the VCR circuit time constant."[@dps-470-manual p.32] It
+  has two choices, and this is the first: "Normal (Default): used for
+  high-end broadcast VCRs."[@dps-470-manual p.32]
+- **TBC Mode: Extreme.** The manual's second choice is not called Extreme.
+  It reads: "Head Switch used for home type or extreme head switch
+  VCRs."[@dps-470-manual p.32] The file name's "Extreme" is read here as
+  that choice. That reading is this page's, and the owner has not yet
+  confirmed it.
 
-The brochure speaks of the unit switching between its modes by itself. The
-file names record a mode for each recording, so for these recordings the
-mode is taken to have been set by hand. Whether the unit also has a setting
-that leaves the choice to it, the brochure does not say.
+The manual's list of specifications repeats the brochure's three figures
+for frequency response.[@dps-470-manual p.42]
 
-The two responses above are the maker's specifications, not measurements.
+The manual leaves several things unsaid. It does not say what the time
+constant is, or what either TBC Mode does to the picture. It does not say
+whether TBC Mode has any effect while Sync Mode is at Synchronizer, which
+is how the first group of these captures was made. And the Sync Mode menu
+has a third choice, which leaves the decision to the unit: "Auto-Switch:
+will sense the incoming composite video signal and select Synchronizer or
+TBC setting automatically."[@dps-470-manual p.28] The file names record a
+mode for each capture, so for these captures the mode is taken to have been
+set by hand.
+
+The responses quoted above are the maker's specifications, not
+measurements.
 [DPS 470: softer, and it rings](what_tbc_on_changes.md#dps-470-softer-and-it-rings)
-has what was measured in each mode.
+has what was measured with each group of settings.
 
-One later document describes a setting with this name. Leitch's manual for
-the DPS-575 calls the DPS 470 "the predecessor to the
-DPS-575",[@leitch-dps-575-manual p.102] and its own "Sync Mode" has three
-settings, "Sync, TBC, AutoSwitch".[@leitch-dps-575-manual p.85] Of the
-first two it says: "In Sync mode, the internal TBC is not active, and the
-TBC LED on the front of the unit is off. The Composite Input must be a
-stable, RS-170A signal (such as a satellite or live camera
+A later unit's manual says more about a setting of the same name. Leitch's
+manual for the DPS-575 calls the DPS 470 "the predecessor to the
+DPS-575",[@leitch-dps-575-manual p.102] and of its own Sync Mode it says:
+"In Sync mode, the internal TBC is not active, and the TBC LED on the front
+of the unit is off. The Composite Input must be a stable, RS-170A signal
+(such as a satellite or live camera
 feed)."[@leitch-dps-575-manual p.85] And: "In TBC mode, generally used for
 heterodyned signals from sources such as a VTR, the unit time base corrects
 the Composite Input signal."[@leitch-dps-575-manual p.85] That is a
-different unit. Nothing that was found says the DPS 470's setting works the
-same way, and the later manual has no TBC setting with the values Normal
-and Extreme.
+different unit. The DPS 470's own manual does not say this of its Sync
+Mode.
 
 ## Harris X50
 
@@ -238,37 +253,6 @@ has the figures.
 The manual quoted is of July 2006 and the list of December 2009. Which
 version of its software this unit runs was not recorded.
 
-## Hotronic AT61
-
-{{settings Hotronic-AT61}}
-
-No manual for the Hotronic AT61 was found on a site these pages link to.
-The maker's own site is gone, and the copies of it that the Internet
-Archive holds have a brochure, a catalog and two web pages for this unit,
-none of which explains a control. So the three entries below give the
-setting and no description.
-
-- **Normal: On.** A manual for this unit was not found, so what this
-  control does is not described here.
-- **Field: On.** A manual for this unit was not found, so what this control
-  does is not described here.
-- **Frame: On.** A manual for this unit was not found, so what this control
-  does is not described here.
-
-The brochure does say what the unit is. Its list of features includes
-"Composite Input", "10 bit Digital adaptive comb filter", "Frame
-synchronization with full frame memory" and "Freeze field/Freeze Frame",
-and its list of connections has one video input and one video output, both
-"NTSC 75Ω BNC".[@hotronic-at61-brochure p.1] That agrees with what the
-unit's owner says of it: composite in and composite out. The brochure lists
-four models. The first has no letter after its number, and is described as
-"Analog input and output / No freeze field or frame".[@hotronic-at61-brochure p.1]
-Which of the four this unit is was not recorded.
-
-The Hotronic AT61's output is composite, so another device had to decode
-it. Here that was the Snell & Wilcox MACH HD, and the settings of that unit
-during this capture are not in the file name.
-
 ## Leitch X75-PQM
 
 {{settings Leitch-X75}}
@@ -348,8 +332,6 @@ filter".[@snell-mach-hd p.12] The manual does not say how the two fit
 together. [The frame comb: clean while nothing moves](composite_decoding.md#the-frame-comb-clean-while-nothing-moves)
 has what was measured.
 
-The same unit also decoded the output of the Hotronic AT61 for that
-device's capture. How its controls were set then is not in that file name.
 
 ## Devices with no setting recorded
 

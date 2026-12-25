@@ -3,7 +3,7 @@
 *Analog video from the ground up. Measuring video processors, part 1.*
 
 This is the reference page for Part 1. It holds every figure for all
-thirty-five recordings, the settings behind each name, where each picture
+{{how-many captures}} recordings, the settings behind each name, where each picture
 sat in the frame, how the grades were set, and the limits of the test in
 full. The other pages of Part 1 each take one finding from these figures and
 explain it.
@@ -88,7 +88,7 @@ after its name, one for each group.
 The settings come from the recordings' file names and from nowhere else.
 Hold the pointer over a device's name, or tap it, to see them beside the
 name. {{page eval-settings "Device settings in each capture"}} says what
-each control does, and {{page eval-test "The test"}} adds three facts about
+each control does, and {{page eval-test "The test"}} adds two facts about
 the hardware that its owner supplied.
 
 ## Picture position in each recording
@@ -100,7 +100,7 @@ graded. Every other figure is measured on the picture that is there, so a
 device that drops three lines is not marked down for it anywhere
 else.[@video-compare]
 
-For nine of the thirty-five recordings the report's finding is "in place,
+For nine of the {{how-many captures}} recordings the report's finding is "in place,
 whole". The table lists the rest.
 
 {{positions}}
@@ -111,7 +111,7 @@ few are larger.
 - **The Harris X50's TBC setting moves the picture sideways.** With the TBC
   off the report finds "{{m leitch-x50-1/composite position}}", and with it
   on, "{{m leitch-x50-2/composite position}}".
-- **Five of the names lose lines or columns of the chart.** A line that is
+- **Four of the names lose lines or columns of the chart.** A line that is
   "off-raster" fell outside the recorded picture. A line that is "blanked"
   was replaced with black on the way.
 - **Two devices put lines in the wrong field.** "Field parity reversed" goes
@@ -134,11 +134,10 @@ few are larger.
   calibration and age are not recorded. For the Leitch X75-PQM the file
   names record only the TBC setting, so it is not known whether it had a
   better comb setting that was not switched on.
-- **The Hotronic AT61's row is two devices.** Its output was decoded by the
-  Snell & Wilcox MACH HD. The false-color figures in that row look like a
-  line comb's, and the data cannot say which of the two devices did that.
-  Its levels (black at {{m hotronic-at61/composite black}}, and white
-  clipped) are taken to be the Hotronic AT61's own.
+- **One device that was recorded is not here.** {{left-out}} The report
+  worked out each Rank among all the recordings it measured, that one
+  included, and the Ranks are shown as the report has them. A recording's
+  place in the table is counted among the recordings shown.
 - **One result is unexplained.** The Leitch X75-PQM shows
   {{m leitch-x75-1/svideo cc_moving}} false color on the moving pattern on
   S-Video input, where every other S-Video recording shows
@@ -158,7 +157,7 @@ few are larger.
 
 Every measured figure on these pages is looked up from one file when the
 site is built, not typed. The file is published with the site:
-{{data "the figures for all thirty-five recordings"}}. For each recording it
+{{data "the figures for all the recordings on these pages"}}. For each recording it
 holds the fifteen figures and their grades, the report's notes, the measured
 response at each frequency of the chart, and the picture's position.
 
@@ -169,7 +168,7 @@ public.[@video-compare]
 ## Other measurements, not published here
 
 The same method has been run on three other sets of recordings: one of the
-Harris X50, the Harris X75-A3D and the Hotronic AT61 in many more settings,
+Harris X50 and the Harris X75-A3D in many more settings,
 one of the Snell & Wilcox MACH HD's settings, and an earlier, wider round.
 Their Ranks
 are not comparable with the Ranks here, for the reason given above.

@@ -24,7 +24,7 @@ It says what else comes with the setting.
 
 {{chart response leitch-x50-1/composite leitch-x50-2/composite | leitch-x75-a3d-2/composite leitch-x75-a3d-1/composite | leitch-x75-1/composite leitch-x75-2/composite names="TBC off,TBC on" titles="Harris X50,Harris X75-A3D,Leitch X75-PQM" caption="How much of the fine upright detail comes through on composite input, with each device's TBC setting off and on. 0 dB is all of it. On the Harris X50 the two lines lie on top of one another."}}
 
-{{chart response dps-470-1/composite dps-470-2/composite names="Sync mode Syn (TBC normal),Sync mode TBC (TBC extreme)" caption="The DPS 470 on composite input, in the two groups of settings it was recorded with. Its settings have other names, so it has a chart of its own."}}
+{{chart response dps-470-1/composite dps-470-2/composite names="Sync Mode Synchronizer (TBC Mode Normal),Sync Mode TBC (TBC Mode Extreme)" caption="The DPS 470 on composite input, in the two groups of settings it was recorded with. Its settings have other names, so it has a chart of its own."}}
 
 {{results rows=leitch-x50-1/composite,leitch-x50-2/composite,leitch-x75-a3d-2/composite,leitch-x75-a3d-1/composite,leitch-x75-1/composite,leitch-x75-2/composite,dps-470-1/composite,dps-470-2/composite cols=luma_m6db,luma_4p2,cc_still,c_m3db,yc_delay,ring}}
 
@@ -51,7 +51,7 @@ was given. Why the picture moves sideways, the measurements do not say.
 
 This unit's two composite captures sit at opposite ends of the table. With
 its TBC off and its comb filters on it is {{m leitch-x75-a3d-2/composite place}}
-of thirty-five. With its TBC on it is {{m leitch-x75-a3d-1/composite place}}.
+of {{how-many captures}}. With its TBC on it is {{m leitch-x75-a3d-1/composite place}}.
 
 With the setting on, fine detail falls to half strength by
 {{m leitch-x75-a3d-1/composite luma_m6db}} (about
@@ -90,16 +90,18 @@ than the others, and that page quotes its note.
 ### DPS 470: softer, and it rings
 
 The DPS 470's two captures differ in two settings at once. Their file names
-give a sync mode ("Syn" or "TBC") and a TBC setting ("normal" or "extreme"),
-and what each control does inside the machine is not recorded. In the second
-group the response at 4.2 MHz goes from
+give a Sync Mode ("Syn" or "TBC") and a TBC Mode ("normal" or "extreme").
+The unit's manual says which kind of signal each setting is meant for, and
+{{page eval-settings "Device settings in each capture"}} quotes it. In the
+second group the response at 4.2 MHz goes from
 {{m dps-470-1/composite luma_4p2}} to {{m dps-470-2/composite luma_4p2}},
 with a dip near the ripple's frequency that reaches
 {{m dps-470-2/composite curve.low}}. Ringing beside a sharp edge goes from
 {{m dps-470-1/composite ring}} to {{m dps-470-2/composite ring}}, the only
 figure in that column of the whole table that is outside both of the
 report's bands. Which of the two settings is responsible, these two captures
-cannot say.
+cannot say. The dip is where the maker's own specification for the TBC mode
+puts one: "-3 dB (0 - 4.2 MHz NTSC notch at 3.58 MHz)".[@dps-470-brochure p.2]
 
 ## S-Video input: the same devices
 
@@ -179,5 +181,5 @@ X75-A3D's false color with the setting on is a line comb's, not a notch filter's
 
 The Leitch X75-PQM's captures are named only for their TBC setting, so
 whether that unit has a comb filter that was not switched on is unknown.
-More settings of the Harris X50, the Harris X75-A3D and the Hotronic AT61
-were recorded in a separate study, which is not part of this table.
+More settings of the Harris X50 and the Harris X75-A3D were recorded in a
+separate study, which is not part of this table.

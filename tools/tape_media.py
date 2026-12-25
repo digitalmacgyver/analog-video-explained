@@ -7,6 +7,8 @@
     ./venv/bin/python tools/tape_media.py --list     every recording, whether it is used, and how its name is read
     ./venv/bin/python tools/tape_media.py --scan     rows for files in the folder that the matrix does not have
     ./venv/bin/python tools/tape_media.py --clipping copy the clipping figures out of the reports on the raw captures
+    ./venv/bin/python tools/tape_media.py --sheet ID a picture of one recording's left columns through the whole
+                                                     scene, to see what is in view and when (for `shown`)
 
 Which recordings are used is set in site/data/tape_clip04/recordings.yml
 (`use: yes` or `use: no` on each row). Each used recording is matched to one
@@ -37,6 +39,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--scan", action="store_true", help="print rows for files the matrix does not have, and stop")
     parser.add_argument("--clipping", action="store_true",
                         help="write site/data/tape_clip04/clipping.json from the reports on the raw captures, and stop")
+    parser.add_argument("--sheet", nargs="+", metavar="ID",
+                        help="draw these recordings' left columns through the whole scene, and stop")
     parser.add_argument("--only", nargs="+", metavar="ID", help="make these recordings only")
     parser.add_argument("--force", action="store_true", help="make clips again even if they exist")
     parser.add_argument("--jobs", type=int, default=2, help="clips made at once (default 2)")
@@ -69,10 +73,14 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{tape_media.MEDIA} does not exist. It is a link to the folder on the share that the clips go to;\n"
               f"make the folder and the link first.", file=sys.stderr)
         return 2
-    unknown = [name for name in args.only or [] if name not in {row.id for row in matrix.used}]
+    unknown = [name for name in (args.only or []) + (args.sheet or []) if name not in {row.id for row in matrix.used}]
     if unknown:
         print("not a recording that is used: " + ", ".join(unknown), file=sys.stderr)
         return 2
+    if args.sheet:
+        for name in args.sheet:
+            print(f"  {tape_media.sheet(ROOT, name)}")
+        return 0
     made = tape_media.make(ROOT, only=args.only, force=args.force, jobs=args.jobs, crf=args.crf)
     total = sum(clip.get("bytes", 0) for clip in made["clips"].values())
     print(f"{len(made['clips'])} recordings, {made['frames']} pictures each from picture {made['first']} of the "

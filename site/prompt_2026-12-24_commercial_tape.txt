@@ -1,0 +1,20 @@
+The author's request of 2026-12-24 for the next part of Part 2 (a professionally produced tape), verbatim.
+It arrived while the answers about the home-tape comparison were being worked in.
+
+----
+
+We havev the raw materis to add for the part which shows processer / tbc performance on a high quality professionally produceed source.
+
+This has two subsections - decide if this should make two articles, or two sections of the same article:
+
+a. Comparison of various VCRs and modes. In /wintmp\analog_video\twister_compare\VCR Comparisons are various captures made by the Panasonic AG-1980, Panasonic AG-DS555, and JVC HR-S9600U, and Mitsubishi HS-HD2000U VCRs with various options enabled (consult and add manufacturuer manuals to our docs index / knowledge base, and list of citations.
+
+The idea here is to show relative performance of different VCRs in transfering the tape.
+
+In all cases for these the signal path was:
+
+VCR over S-Video to the Blackmagic DeckLink Studio 4k capture over S-Video, and then processed through a vapoursynth script to do a high quality IVTC, conversion to square pixels, and conversion to the rec.709 colorspace, and cropping to an approximate action safe region of the picture (itself cropped to 4:3 from the theatrical release for the VHS release)
+
+b. Comparison of varios Processors and their modes. In /wintmp\analog_video\twister_compare\Processor Comparisons we have the same clip played on thhe Panasonic AG-DS555 with TBC mode off through various processors with specified setting, and into the Blackmagic card over SDI (so after the video processor no changes happen to the digital raster by the Blackmagic card since SDI is a lossless transfer protocol) - the two exceiptions are the _direct_ option which is again just the Blackmagic's S-Video ADC, and the dsvc and es45v which are outputting component (these devices don't do SDI output) into the Blackmagic Decklink Studio 4k's component analog inputs for these pipelines.
+
+The idea here is to isolate the processor behavior from the VCR, by using the same VCR for all tests you can see what the processor's character is (although of course no two analog tape playbacks are truly identical).

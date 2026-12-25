@@ -32,7 +32,6 @@ NAMES = {
     "datavideo-se-900/svideo": "DataVideo SE-900",
     "aja-fs1/composite": "AJA FS1",
     "panasonic-es35v/svideo": "Panasonic ES35V",
-    "hotronic-at61/composite": "Hotronic AT61",
     "blackmagicdecklinkstudio4k/svideo": "Blackmagic Design DeckLink Studio 4K alone",
 }
 
@@ -107,6 +106,9 @@ def test_a_mark_that_is_not_spelled_out_stops_the_build(ev):
 
 def test_no_mark_is_spelled_out_that_no_file_name_has(ev):
     used = {(c["device"].partition(" (")[0], m.mark) for c in ev.captures for m in ev.marks(c["id"])}
+    # a recording that is left out of the pages is still in the index of recordings, with its marks spelled out
+    used |= {(c["device"].partition(" (")[0], mark) for c in ev.set_aside
+             for mark in c["settings_in_file_name"].split(", ")}
     listed = {(label, mark) for label, marks in ev.devices["marks"].items() for mark in marks}
     assert listed == used
 
@@ -121,7 +123,6 @@ def test_the_settings_of_a_capture_in_one_line(ev):
 def test_how_each_recording_reached_the_capture_card(ev):
     assert "SDI" in ev.recorded("aja-fs1/composite")
     assert "component" in ev.recorded("panasonic-es35v/svideo")
-    assert "Snell & Wilcox MACH HD" in ev.recorded("hotronic-at61/composite")       # a chain of two devices
     assert "no processor" in ev.recorded("blackmagicdecklinkstudio4k/composite").lower()
     assert ev.recorded("blackmagicdecklinkstudio4k/composite") == ev.recorded("blackmagicdecklinkstudio4k/svideo")
     assert all(ev.recorded(cap["id"]).endswith(".") for cap in ev.captures)
@@ -317,7 +318,7 @@ def test_everything_open_about_the_devices_is_listed_whatever_the_pages_ask_for(
                                                           "DPS-470": ["the owner has not said"]}))
     assert asked.open_items() == ["DPS 470 (DPS-470): the owner has not said",
                                   "Harris X50 (Leitch-X50): no manual was found for it"]
-    assert set(ev.open_items()) >= set(ev.open_settings("Hotronic-AT61")) != set()
+    assert set(ev.open_items()) >= set(ev.open_settings("DPS-470")) != set()
 
 
 def test_a_device_whose_model_is_still_open_is_not_found_by_its_makers_name_alone(ev):

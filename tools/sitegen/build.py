@@ -349,6 +349,9 @@ class Builder:
         self.report.pages.append(page.url)
         for src, where in done.assets:
             self.report.copied += _copy(src, self.out / where)
+        for text, where in done.files:
+            (self.out / where).parent.mkdir(parents=True, exist_ok=True)
+            (self.out / where).write_text(text, encoding="utf-8")
 
     # ---- everything ---------------------------------------------------------------------------
 

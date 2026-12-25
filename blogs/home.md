@@ -16,7 +16,7 @@ further. They can be read in any order, except that B comes before C and D.
 The explainers say what a time base corrector, a comb filter and an S-Video
 connection are supposed to do. These pages measure what real machines do.
 
-Part 1 gives fourteen devices a perfect signal from a test generator and
+Part 1 gives {{how-many devices}} devices a perfect signal from a test generator and
 measures what comes out. That finds the ceiling of each one: how faithfully
 it passes brightness, color and fine detail when nothing is wrong with what
 it is given. It does not test time base correction, because a perfect signal

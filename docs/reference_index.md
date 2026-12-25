@@ -26,7 +26,12 @@ As of 2026-12-22, with five collections of web sources added: 24 entries,
 1,244 facts.
 As of 2026-12-24, with the makers' description of the Snell & Wilcox test
 chart added for the website: 25 entries, 1,370 pages, 1,305 facts, 247
-figures. `INDEX.md` carries the current totals.
+figures.
+As of 2026-12-24, later the same day, with the makers' manuals found for the
+devices in the evaluation and three DPS operator's manuals that the author
+added (`dps_470_manual`, `dps_295_manual`, `dps_575_manual`): 31 entries,
+1,769 pages, 1,994 facts, 279 figures. `INDEX.md` carries the current
+totals.
 
 Topics: `cvbs_line`, `vertical_interval`, `crt_scanning`, `color_basics`,
 `helical_scan`, `timebase_errors`, `tbc`, `dropouts`, `measurement`,

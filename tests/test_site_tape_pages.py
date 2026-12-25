@@ -342,3 +342,89 @@ def test_the_viewers_bar_opens_on_the_freeze_frame_and_does_not_announce_every_p
     assert scrub["value"] == str(still) and scrub["aria-valuetext"] == words
     stage = soup.select_one(".compare-stage")
     assert stage["role"] == "group" and stage.get("aria-label")
+
+
+# ---- a box of settings on each recording's name -------------------------------------------------------
+
+def new_ctx():
+    site = config.load_site(ROOT)
+    return render.Context(page=site.pages["tape-edge"], site=site, todos=[], assets=[])
+
+
+def box_of(pages, key: str) -> BeautifulSoup:
+    ctx = new_ctx()
+    pages.shortcodes()["tape-recordings"]([], ctx)
+    return soup_of(ctx.tips[f"rec-{key}"])
+
+
+def test_each_recording_in_the_table_opens_a_box_of_its_settings(pages):
+    ctx = new_ctx()
+    soup = soup_of(pages.shortcodes()["tape-recordings"]([], ctx))
+    spans = soup.select("tbody td span.dev[data-tip]")
+    assert [span["data-tip"] for span in spans] == [f"rec-{key}" for key in in_order(pages)]
+    for span in spans:
+        assert span["aria-describedby"] == "tip-" + span["data-tip"] and span.get("tabindex") == "0"
+        assert span["data-tip"] in ctx.tips
+
+
+def test_a_box_gives_the_deck_each_device_and_each_setting_in_the_signals_order(pages):
+    box = box_of(pages, "ds555tbc0-lg-leitchtbc0-04")
+    assert [p.get_text() for p in box.select(".tip-head")] == ["Panasonic AG-DS555", "LG RC199H", "Leitch X75-PQM"]
+    assert [p.get_text() for p in box.select(".tip-set")] == ["TBC: Off", "TBC Mode: Off"]
+    assert [p.get_text() for p in box.select(".tip-in")] == ["S-Video to", "component to"]
+    assert any("LG RC199H" in p.get_text() and "component output" in p.get_text() for p in box.select(".tip-note"))
+
+
+def test_a_box_says_what_a_deck_setting_the_name_leaves_out_is(pages):
+    """A name that says nothing of the deck's noise reduction gets no line for it, and no guess."""
+    box = box_of(pages, "ds555tbc0-lg-leitchtbc0-04")
+    assert not any("oise reduction" in p.get_text() for p in box.find_all("p"))
+    with_nr = next(row for row in pages.matrix.used if row.deck_nr)
+    assert any(p.get_text().startswith("Noise reduction: ") for p in box_of(pages, with_nr.id).select(".tip-set"))
+
+
+def test_a_box_says_what_enhancements_enabled_stands_for_only_where_it_is_set(pages):
+    box = box_of(pages, "ds555tbc1-leitchtbc0tuned-04")
+    assert "Enhancements Enabled" in [p.get_text() for p in box.select(".tip-set")]
+    assert any("catch-all" in p.get_text() for p in box.select(".tip-note"))
+    plain = box_of(pages, "ag1980tbc1-leitchtbc1-04-01")
+    assert not any("catch-all" in p.get_text() for p in plain.select(".tip-note"))
+
+
+def test_a_box_links_to_the_section_that_explains_the_settings(pages):
+    link = box_of(pages, "ds555tbc0-lg-leitchtbc0-04").select_one(".tip-more a")
+    assert link["href"] == "#settings-named-in-the-recordings"
+    assert "\n### Settings named in the recordings\n" in (ROOT / "blogs/tape_comparison/left_edge.md").read_text()
+    other = new_ctx()
+    other.page = other.site.pages["tape-clipping"]
+    assert pages.tip(pages.matrix.row("ds555tbc0-lg-leitchtbc0-04"), other)[1].count("tape-left-edge.html#settings-named") == 1
+
+
+def test_the_freeze_frames_and_the_viewer_name_each_recording_with_its_box(pages):
+    ctx = new_ctx()
+    stills = soup_of(pages.shortcodes()["tape-stills"]([], ctx))
+    assert [s["data-tip"] for s in stills.select("figcaption span.dev")] == [f"rec-{key}" for key in in_order(pages)]
+    viewer = soup_of(pages.shortcodes()["tape-compare"]([], ctx))
+    for side in ("left", "right"):
+        name = viewer.select_one(f'.compare-panel[data-side="{side}"] .compare-path')
+        assert "dev" in name["class"] and name["data-tip"] == f"rec-{pages.matrix.scene[side]}"
+    # a reader may put any recording on either side, so the page holds every box, and the script is told which
+    assert {f"rec-{key}" for key in in_order(pages)} <= set(ctx.tips)
+    script = (ROOT / "site/static/compare.js").read_text()
+    assert 'dataset.tip = "rec-" + clip.id' in script
+
+
+def test_the_scene_and_the_stretch_of_it_that_the_clips_show_are_told_apart(pages, ctx):
+    fact = pages.shortcodes()["tape-fact"]
+    assert fact(["scene-seconds"], ctx) == str(pages.matrix.scene["seconds"])
+    shown = float(fact(["cut-seconds"], ctx))
+    since, until = pages.matrix.scene["shown"]
+    assert shown == pytest.approx(until - since, abs=0.06) and shown < float(fact(["scene-seconds"], ctx))
+
+
+def test_the_page_says_that_the_rest_of_the_scene_is_left_out_and_why():
+    text = " ".join((ROOT / "blogs/tape_comparison/left_edge.md").read_text(encoding="utf-8").split())
+    assert "{{tape-fact cut-seconds}} seconds" in text
+    assert re.search(r"faces[^.]*\.[^.]*left out", text)
+    limits = text[text.index("## Limitations"):]
+    assert "{{tape-fact cut-seconds}}" in limits            # so short a stretch may miss a fault that comes and goes

@@ -28,7 +28,7 @@ written). `site/site.yml` is the record; this table is the summary.
 | | Appendix E, Sending the picture through the air | `blogs/rf_broadcast/article.md` | live |
 | | Appendix F, Fitting a color picture onto tape | `blogs/color_under/article.md` | live |
 | Measuring video processors, Part 1 | The evaluation's own front page | `blogs/evaluation/index.md` | live |
-| | The test: one chart, one generator, 35 captures | `blogs/evaluation/the_test.md` | live |
+| | The test: one chart, one generator, 34 captures | `blogs/evaluation/the_test.md` | live |
 | | Reading the measures | `blogs/evaluation/reading_the_measures.md` | live |
 | | Composite in: three ways to split color from brightness, measured | `blogs/evaluation/composite_decoding.md` | live (the pattern page) |
 | | What "TBC on" does to a clean signal | `blogs/evaluation/what_tbc_on_changes.md` | live |
@@ -78,15 +78,38 @@ cited to the page (`site/sources/manuals.yml`). What was found:
   each setting one line, its choices and its default.
 - Blackmagic Design DeckLink Studio 4K: the manual, which has the setting
   under another name.
-- DPS 470: no operator's manual on a host the site links to, only the
-  maker's brochure. Two of its marks (`tbcNormal`, `tbcExtreme`) are not
-  described.
-- Hotronic AT61: no manual; its three marks are not described.
+- DPS 470: the operator's manual the author added to the references on
+  2026-12-24 (`dps_470_manual`; no copy on a host the site links to, so it
+  is cited in full without a link). Its Video Configuration menu has "Sync
+  Mode" (Synchronizer, TBC, Auto-Switch) and "TBC Mode" (Normal, Head
+  Switch). The file names' "Extreme" is read as Head Switch, and that
+  reading waits on the owner (`settings_open` in `devices.yml`, so
+  `--todo` lists it).
 
-The last two are listed by `--todo` (`settings_open` in `devices.yml`) with
-the questions for the devices' owner. The research is in the reference
-index: `hotronic_blackmagic_manuals`, `snell_dps_manuals`,
-`leitch_harris_manuals`.
+The research is in the reference index: `hotronic_blackmagic_manuals`,
+`snell_dps_manuals`, `leitch_harris_manuals`, and the three DPS manuals.
+
+**A device left out (the author, 2026-12-24).** The Hotronic AT61 "wasn't
+working properly", so it is in no table, chart or count: `left_out` in
+`devices.yml` names it with the reason, the pages say so once
+(`{{left-out}}` on "The test", and a note on "All results" that the
+report's Ranks were worked out with it included), and the data file the
+site publishes leaves its capture out. Counts of captures and devices on
+the pages are looked up (`{{how-many captures|devices|composite|svideo}}`);
+the few typed ones (a title, the shelf's line in `site.yml`) are held to
+the data by a test. The index of recordings by file name still lists it.
+
+**The author's answers of 2026-12-24** (verbatim in
+`site/prompt_2026-12-24_answers.txt`), and where each went:
+`sw` is the Snell & Wilcox MACH I M.Sc, `lg` the LG RC199H (S-Video in,
+component out to the next processor unless a name says otherwise) and
+`leitch` the Leitch X75-PQM (`devices` in the tape matrix); TUNED and
+FINETUNE_A are shown as "Enhancements Enabled", with the owner's account of
+it in each recording's box (`settings_say`); `dpsnormal` and `dpsextreme`
+are the DPS 470's Sync Mode at TBC with TBC Mode Normal or Extreme;
+`syncOn` is the MACH HD's "Sync Mode: On", quoted from its manual; the
+DeckLink's Pedestal is described in the owner's words, and was on wherever
+a name does not say.
 
 **A comparison of time base correctors on a real tape** (the author's
 request of 2026-12-24, verbatim in
@@ -119,9 +142,9 @@ How it is put together:
   being the author's: deck and its corrector, noise reduction, `direct` as
   the capture card on S-Video, the ES35V as a pass-through that hands on
   component. Devices of Part 1 take their maker and model from Part 1's
-  list. Five words in the names are not identified (`leitch` in the first
-  round, `sw`, `lg`, `sonyframestore`, `bmasdi`) and are shown as the names
-  have them until the owner says.
+  list. Two words in the names are not identified (`sonyframestore`,
+  `bmasdi`) and are shown as the names have them until the owner says; the
+  owner named the others on 2026-12-24 (above).
 - **The clips** (`tools/tape_media.py`): recordings are matched to one
   reference by picture content, since they start a picture or two apart,
   and the four of December 2026 are taken from ten seconds in and no
@@ -143,8 +166,12 @@ How it is put together:
   measured that it does not).
 - **Privacy.** One file's name holds the tape's title: the matrix finds it
   by a pattern and the name is nowhere in the repo. The widened strip shows
-  faces at a few moments of the scene, so the clips wait for the author's
-  word before any push. Whole frames are not on the site at all.
+  faces through most of the scene, so the clips are cut to the stretch in
+  which none is in the left columns (`shown` under `scene` in the matrix,
+  5.95 to 7.6 seconds: floor, chairs and a walker's feet), and the page
+  says that the rest is left out and why. Every clip was looked at after
+  the cut. The clips still wait for the author's word before any push.
+  Whole frames are not on the site at all.
 
 Rulings made while building it, for the author to overturn: which
 recordings are on; the two the viewer opens on (the JVC deck through the
@@ -194,7 +221,7 @@ The explainers teach the theory. The evaluation then asks what real machines
 do, in parts that must not be confused with each other.
 
 **Part 1 (written now): how a processor performs in ideal circumstances.**
-Fourteen devices were handed a clean, stable test chart from a signal
+Thirteen devices were handed a clean, stable test chart from a signal
 generator. This finds each one's ceiling: does it pass brightness and color
 faithfully, does it keep fine detail, does it add false color, dot crawl or
 color noise? It says nothing about time base correction, because a perfect
@@ -313,16 +340,15 @@ work.
 - A word on the end cards (above), now that the site has an address.
 - For the comparison on a real tape (each is also listed by
   `build_site.py --todo` and shown on the page until answered):
-  which unit `leitch` is in the recordings of December 2025; what `sw`,
-  `lg`, `sonyframestore` and `bmasdi` are; what `TUNED` and `FINETUNE_A`
-  mean; what `dpstbc1` says that `dpsnormal` and `dpsextreme` do not; where
+  what `sonyframestore` and `bmasdi` are; which setting of the DPS 470
+  `dpstbc1` names; whether "Extreme" is the manual's "Head Switch"; where
   the signal went in the recording that names a deck and no processor; how
   the last device's output reached the capture card in the first round;
   what the one file found by a pattern is; whether the recordings came from
   one playback or many; which version of the preprocessing made the clips;
   whether raw captures of the first round exist.
-- Whether the clips may be published as they are: the widened strip shows
-  faces at a few moments.
+- Whether the clips may be published, now that they are cut to the 1.65
+  seconds of the scene with no face in view.
 - Which recordings to show. The switches in `recordings.yml` are a first
   guess from the owner's review of January 2026.
 

@@ -35,6 +35,14 @@ models:
     note: A combined DVD and VCR unit, which also processes a signal passed from its inputs to its outputs.
   Hotronic-AT61: {maker: Hotronic, model: AT61}    # the owner's list said AT51; asked, the answer was AT61
 
+# Devices that were recorded and are left out of every page: no table, chart or
+# count has their captures, and the build stops on a page that asks for one.
+# Each has its owner's reason, which the page "The test" gives. The measurement
+# file still holds the captures. Take a line out to bring a device back (and put
+# it back into the pages' lists of captures).
+left_out:
+  Hotronic-AT61: its owner found that the unit was not working properly    # the owner, 2026-12-24
+
 # Equipment the owner lists that is not a device under test.
 other_equipment:
   - {maker: Snell & Wilcox, model: TPG21, role: the pattern generator that made the chart}
@@ -52,11 +60,7 @@ file_name_rules:
 # it is settled.
 settings_open:
   DPS-470:
-    - "no manual was found on a host the site links to (the maker's list of user guides names dps470_v1-41.pdf, which the Internet Archive never captured), so its settings are described from the brochure alone"
-    - "the owner has not said what tbcNormal and tbcExtreme stand for in the unit's menu, nor whether syncmodeSyn is the display's SYNCHRONIZER"
-  Hotronic-AT61:
-    - "no manual was found on a host the site links to, so its three settings are named and not described"
-    - "the owner has not said what normalOn, fieldOn and frameOn stand for on the unit's three switches, nor which of the four AT61 models it is"
+    - "the owner has not said whether tbcExtreme is the TBC Mode that the unit's manual calls Head Switch (the manual's two choices are Normal and Head Switch)"
 
 # The page that says what each control does. Every box of settings links to
 # its device's section there (a heading that is the device's name).
@@ -71,13 +75,13 @@ settings_page: eval-settings
 # says which, says what each control does and cites the manual. Quote "On"
 # and "Off": bare, YAML reads them as true and false.
 marks:
-  BlackMagicDecklinkStudio4k:
-    pedestalOn: {control: "Pedestal", state: "On"}
-  DPS-470:                     # "Sync mode" and "Synchronizer" are on the display in the brochure's photograph
-    syncmodeSyn: {control: "Sync mode", state: "Synchronizer"}
-    syncmodeTbc: {control: "Sync mode", state: "TBC"}
-    tbcNormal: {control: "TBC", state: "Normal"}
-    tbcExtreme: {control: "TBC", state: "Extreme"}
+  BlackMagicDecklinkStudio4k:  # the owner's word. The owner, 2026-12-24: with it on the card expects an analog input
+    pedestalOn: {control: "Pedestal", state: "On"}     # with setup; where a name says nothing of it, it was on
+  DPS-470:                     # the names are the manual's (Operator's Manual rev. 1.41, Video Configuration menu)
+    syncmodeSyn: {control: "Sync Mode", state: "Synchronizer"}
+    syncmodeTbc: {control: "Sync Mode", state: "TBC"}
+    tbcNormal: {control: "TBC Mode", state: "Normal"}
+    tbcExtreme: {control: "TBC Mode", state: "Extreme"}     # the file name's word; the manual's second choice is "Head Switch"
   Hotronic-AT61:
     normalOn: {control: "Normal", state: "On"}
     fieldOn: {control: "Field", state: "On"}

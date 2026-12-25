@@ -175,7 +175,8 @@ def device_index(files: list[str], captures: list[dict], devices: dict) -> str:
     if str(ROOT / "tools") not in sys.path:         # run as a script, this file's folder is not a package
         sys.path.insert(0, str(ROOT / "tools"))
     from sitegen.evaldata import Evaluation
-    ev = Evaluation({"report": "", "measures": [], "captures": captures}, devices, Path("."))
+    left_out = devices.get("left_out") or {}
+    ev = Evaluation({"report": "", "measures": [], "captures": captures}, {**devices, "left_out": {}}, Path("."))
     by_stem = {cap["capture"]: cap for cap in captures}
     rows = []
     for name in files:
@@ -188,6 +189,8 @@ def device_index(files: list[str], captures: list[dict], devices: dict) -> str:
         note = stated.get("note", "")
         if stated.get("open"):
             note = f"Model to be confirmed: {stated['open']}."
+        if cap["device"].partition(" (")[0] in left_out:
+            note = f"Left out of the pages: {left_out[cap['device'].partition(' (')[0]]}".rstrip(".") + "."
         rows.append((shown.lower(), cap["input"].lower(),
                      f"| `{name}` | {cap['input']} | {shown} | {stated['maker']} | {stated['model'] or '?'} "
                      f"| {ev.settings(cap['id'])} | {note} |"))

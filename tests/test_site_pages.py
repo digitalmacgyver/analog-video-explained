@@ -245,9 +245,20 @@ def test_every_device_named_in_an_evaluation_page_carries_its_box_of_settings(si
 def test_a_page_that_is_not_about_the_evaluation_has_no_such_boxes(site, built):
     out, _ = built
     for page in site.pages.values():
-        if page.status == "published" and page.source and page.source.parent.name != "evaluation":
+        if page.status == "published" and page.source and page.source.parent.name not in ("evaluation", "tape_comparison"):
             html = page_file(out, page).read_text(encoding="utf-8")
             assert 'class="dev"' not in html and 'class="tips"' not in html, page.id
+
+
+def test_a_page_of_the_tape_comparison_has_boxes_for_its_own_recordings_only(site, built):
+    """A device's box on a Part 1 page gives its settings in Part 1's captures. On a page about a tape the
+    same device was set otherwise, recording by recording, so there a box belongs to a recording."""
+    out, _ = built
+    soup = BeautifulSoup(page_file(out, site.pages["tape-edge"]).read_text(encoding="utf-8"), "html.parser")
+    names = soup.select("[data-tip]")
+    assert len(names) > 100 and all(name["data-tip"].startswith("rec-") for name in names)
+    boxes = {box["id"] for box in soup.select(".tips > div")}
+    assert {"tip-" + name["data-tip"] for name in names} <= boxes
 
 
 # ---- the page that explains the settings ---------------------------------------------------
@@ -267,10 +278,15 @@ def settings_sections(site, out):
     return ev, sections
 
 
+def shown_marks(ev) -> dict:
+    """The marks of the devices the pages show: a device that is left out has no section to explain it."""
+    return {label: marks for label, marks in ev.devices["marks"].items() if label not in ev.left_out}
+
+
 def test_the_settings_page_has_a_section_for_each_device_named_as_its_boxes_link_to_it(site, built):
     from sitegen import render
     ev, sections = settings_sections(site, built[0])
-    for label in ev.devices["marks"]:
+    for label in shown_marks(ev):
         assert render.github_anchor(ev.unit(label), {}) in sections, ev.unit(label)
 
 
@@ -278,7 +294,7 @@ def test_the_settings_page_has_an_entry_for_every_setting_in_a_file_name(site, b
     """Each entry opens with the control and its state in bold, as the boxes and tables give them."""
     from sitegen import render
     ev, sections = settings_sections(site, built[0])
-    for label, marks in ev.devices["marks"].items():
+    for label, marks in shown_marks(ev).items():
         body = sections[render.github_anchor(ev.unit(label), {})]
         entries = {" ".join(b.get_text(" ").split()) for el in body for b in el.select("li strong")}
         for mark in marks.values():
@@ -288,7 +304,7 @@ def test_the_settings_page_has_an_entry_for_every_setting_in_a_file_name(site, b
 def test_every_entry_on_the_settings_page_cites_a_source_or_says_none_was_found(site, built):
     from sitegen import render
     ev, sections = settings_sections(site, built[0])
-    for label in ev.devices["marks"]:
+    for label in shown_marks(ev):
         for el in sections[render.github_anchor(ev.unit(label), {})]:
             for entry in el.select("li"):
                 if entry.find("strong") is None:
@@ -303,3 +319,21 @@ def test_the_settings_page_names_every_device_that_has_no_setting_recorded(site,
     text = " ".join(" ".join(el.get_text(" ").split()) for body in sections.values() for el in body)
     for label in {cap["device"].partition(" (")[0] for cap in ev.captures} - set(ev.devices["marks"]):
         assert ev.unit(label) in text, ev.unit(label)
+
+
+def test_no_page_counts_the_recordings_as_they_were_before_one_was_left_out(site, built):
+    """Counts of captures and devices are looked up ({{how-many ...}}); the few that are typed (a page's
+    title, the shelf's line in site.yml) are held to the data here."""
+    from sitegen import evaldata
+    ev = evaldata.Evaluation.load(ROOT)
+    assert ev.set_aside, "nothing is left out now: this test's examples need another look"
+    every = len(ev.captures) + len(ev.set_aside)
+    labels = {c["device"].partition(" (")[0] for c in ev.captures + ev.set_aside}
+    stale = re.compile(rf"\b(?:{evaldata.in_words(every)}|{every})\s+(?:captures|recordings)\b"
+                       rf"|\b(?:{evaldata.in_words(len(labels))}|{len(labels)})\s+(?:real\s+)?devices\b", re.I)
+    for path in sorted(Path(built[0]).rglob("*.html")):
+        text = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser").get_text(" ")
+        assert not stale.search(text), (path.name, stale.search(text).group(0))
+    assert f"{len(ev.captures)} captures" in site.pages["eval-test"].title
+    shelf = next(s for s in site.shelves if any(p.id == "eval-test" for p in s.pages))
+    assert f"{ev.how_many('devices')} devices" in shelf.intro
