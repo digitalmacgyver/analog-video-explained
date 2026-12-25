@@ -405,10 +405,10 @@ Always run from the repo root with the venv's interpreter.
 - **What a name leaves out is the owner's rule or nothing** (the owner's
   answers of 2026-12-24, `site/prompt_2026-12-24_answers_2.txt`). The last
   processor reached the capture card by SDI unless a name says component
-  (`reach_of` in `tools/sitegen/tape.py`). The Panasonic ES35V and the
-  DataVideo STC-100 have no SDI output: where a name is silent their
-  component output went to the capture card's component inputs
-  (`COMPONENT_OUT`; the owner confirmed it on 2026-12-25). Nothing is
+  (`reach_of` in `tools/sitegen/tape.py`). The Panasonic ES35V, the
+  DataVideo STC-100 and the Sony MPU-F100A have no SDI output: where a name
+  is silent their component output went to the capture card's component
+  inputs (`COMPONENT_OUT`; the owner confirmed it on 2026-12-25). Nothing is
   assumed of a deck used as a processor. A DPS 470
   with no mode named was at Sync Mode TBC and TBC Mode Normal, and a
   Leitch X75-PQM with no TBC named had it off (`unsaid:` on the device in
@@ -419,6 +419,16 @@ Always run from the repo root with the venv's interpreter.
   list or a band of words leaves the card off (`shown_label`); the table
   of what is left out has no boxes, so it gives the path as the name has
   it. A changed label makes the home tape's clips again.
+- **Say nothing of settings that no name gives** (the owner, 2026-12-25,
+  `site/prompt_2026-12-25_answers_4.txt`): a setting thought to matter is in
+  the file name, and the rest is not worried about. So a tape page has no
+  "not recorded", no word on factory defaults and no list of controls whose
+  position is unknown; a table leaves the cell empty. A test holds the
+  pages to it.
+- **The original captures' names say more than the prepared copies'.** The
+  AG-DS555's noise reduction (`nr0`, `dnr0` and `nd0` all mean off) is filled
+  in from them on 15 rows of the home tape's matrix (`as: {nr: "off"}` and
+  the shared note `*nr_off`, which the recording's box shows).
 - **An answer is applied only to what it was asked about.** The owner's
   answers come numbered against a list of questions, some about one tape
   and some about the other. Where an answer is stretched to a case it was

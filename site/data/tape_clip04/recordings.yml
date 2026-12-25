@@ -113,10 +113,15 @@ settings_say:
 # the ES35V's and the STC-100's component output went to the card's component inputs; the recording that
 # names a deck and nothing after it went straight to the card (its row has `as:`); each recording was a
 # playback of its own; what the owner's script did (the page's "Preparation of the clips"); and `bmasdi`,
-# which the owner is not sure of and sets aside.
+# which the owner is not sure of and sets aside; and, later that day, the Sony MPU-F100A: analog outputs only,
+# so its component output went to the card's component inputs (`COMPONENT_OUT` in tools/sitegen/tape.py).
 open:
   - "whether the original captures of the recordings that have no clipping figures still exist (the page on clipping can give figures only for a recording whose original capture was measured)"
-  - "how the Sony Frame Memory Unit MPU-F100A was connected to the capture card. The rule for file names makes it SDI, but its recording ends on exactly the same two codes as the recordings made through the card's analog inputs"
+
+# The deck's noise reduction, where the prepared copy's name leaves it out and the original capture's name has
+# it as `nr0`, `dnr0` or `nd0`. By the owner's word of 2026-12-25 all three mean it was off. Rows that say so
+# carry this note, which a recording's box shows.
+nr_off: &nr_off "The deck's noise reduction is not in this recording's file name. The name of the original capture has it as off."
 
 # When each round of recordings was made, by the first word of its file names.
 rounds: {htsab: December 2025, hstab: December 2026}
@@ -192,33 +197,33 @@ recordings:
   - {use: yes, file: "htsab ag1980tbc1 machhd 04"}
   - {use: no,  file: "htsab ag1980tbc1 sw 04", why: "Only 1.9 seconds long."}
   - {use: yes, file: "htsab ag1980tbc1 sw composite leitchtbc1 04"}
-  - {use: yes, file: "htsab ds555tbc0 dpsextreme 04"}
-  - {use: yes, file: "htsab ds555tbc0 dpsnormal 04"}
+  - {use: yes, file: "htsab ds555tbc0 dpsextreme 04", as: {nr: "off"}, note: *nr_off}
+  - {use: yes, file: "htsab ds555tbc0 dpsnormal 04", as: {nr: "off"}, note: *nr_off}
   - {use: yes, file: "htsab ds555tbc0 dvtbc1 04"}
-  - {use: yes, file: "htsab ds555tbc0 ES35 leitchtbc0TUNED 04"}
-  - {use: yes, file: "htsab ds555tbc0 ES35 leitchtbc1TUNED 04"}
-  - {use: yes, file: "htsab ds555tbc0 ES35V  swFINETUNE_A 04.02"}
-  - {use: yes, file: "htsab ds555tbc0 ES35V component 04"}
+  - {use: yes, file: "htsab ds555tbc0 ES35 leitchtbc0TUNED 04", as: {nr: "off"}, note: *nr_off}
+  - {use: yes, file: "htsab ds555tbc0 ES35 leitchtbc1TUNED 04", as: {nr: "off"}, note: *nr_off}
+  - {use: yes, file: "htsab ds555tbc0 ES35V  swFINETUNE_A 04.02", as: {nr: "off"}, note: *nr_off}
+  - {use: yes, file: "htsab ds555tbc0 ES35V component 04", as: {nr: "off"}, note: *nr_off}
   - {use: yes, file: "htsab ds555tbc0 leitchtbc1 04.01"}
   - {use: no,  file: "htsab ds555tbc0 leitchtbc1 04.02", why: "A repeat take: an earlier take of the same deck and path is shown. The owner's review of January 2026 says to ignore this one."}
   - {use: no,  file: "htsab ds555tbc0 leitchtbc1 04.03", why: "A repeat take: an earlier take of the same deck and path is shown. The owner's review of January 2026 says to ignore this one."}
-  - {use: yes, file: "htsab ds555tbc0 leitchtbc1TUNED 04"}
-  - {use: yes, file: "htsab ds555tbc0 lg leitchtbc0 04"}
-  - {use: yes, file: "htsab ds555tbc0 swFINETUNE_A 04"}
+  - {use: yes, file: "htsab ds555tbc0 leitchtbc1TUNED 04", as: {nr: "off"}, note: *nr_off}
+  - {use: yes, file: "htsab ds555tbc0 lg leitchtbc0 04", as: {nr: "off"}, note: *nr_off}
+  - {use: yes, file: "htsab ds555tbc0 swFINETUNE_A 04", as: {nr: "off"}, note: *nr_off}
   - {use: yes, file: "htsab ds555tbc1 aja 04"}
-  - {use: yes, file: "htsab ds555tbc1 direct 04"}
+  - {use: yes, file: "htsab ds555tbc1 direct 04", as: {nr: "off"}, note: *nr_off}
   - {use: yes, file: "htsab ds555tbc1 dvtbc1 04"}
-  - {use: yes, file: "htsab ds555tbc1 ES35V leitchtbc0TUNED 04"}
-  - {use: yes, file: "htsab ds555tbc1 ES35V leitchtbc1TUNED 04"}
+  - {use: yes, file: "htsab ds555tbc1 ES35V leitchtbc0TUNED 04", as: {nr: "off"}, note: *nr_off}
+  - {use: yes, file: "htsab ds555tbc1 ES35V leitchtbc1TUNED 04", as: {nr: "off"}, note: *nr_off}
   - {use: yes, file: "htsab ds555tbc1 fora 04"}
   - {use: yes, file: "htsab ds555tbc1 leitchtbc0 04.01"}
   - {use: no,  file: "htsab ds555tbc1 leitchtbc0 04.02", why: "A repeat take: an earlier take of the same deck and path is shown. The owner's review of January 2026 says to ignore this one."}
-  - {use: yes, file: "htsab ds555tbc1 leitchtbc0TUNED 04"}
+  - {use: yes, file: "htsab ds555tbc1 leitchtbc0TUNED 04", as: {nr: "off"}, note: *nr_off}
   - {use: yes, file: "htsab ds555tbc1 leitchtbc1 04.01"}
   - {use: no,  file: "htsab ds555tbc1 leitchtbc1 04.02", why: "A repeat take: an earlier take of the same deck and path is shown. The owner's review of January 2026 says to ignore this one."}
   - {use: no,  file: "htsab ds555tbc1 leitchtbc1 04.03", why: "A repeat take: an earlier take of the same deck and path is shown. The owner's review of January 2026 says to ignore this one."}
-  - {use: yes, file: "htsab ds555tbc1 leitchtbc1TUNED 04"}
-  - {use: yes, file: "htsab ds555tbc1 lg leitchtbc1 04"}
+  - {use: yes, file: "htsab ds555tbc1 leitchtbc1TUNED 04", as: {nr: "off"}, note: *nr_off}
+  - {use: yes, file: "htsab ds555tbc1 lg leitchtbc1 04", as: {nr: "off"}, note: *nr_off}
   - {use: yes, file: "htsab ds555tbc1 sw 04"}
   - {use: yes, file: "htsab ds555tbc1nr1 dpsextreme 04"}
   - {use: yes, file: "htsab ds555tbc1nr1 dpsnormal 04"}

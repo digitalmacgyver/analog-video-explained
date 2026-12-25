@@ -30,11 +30,9 @@ room between the picture and the ends of the range. Engineers call that
 room **headroom**. A recording can look flat and dull and still be the
 better one to work from, because nothing in it was cut off.
 
-By the owner's account, what the recordings mostly show is how much
-headroom the processors' default settings allow. Where a recording's name
-says that a processor's enhancements were turned on, the chart says so. How
-the level controls stood was not recorded, apart from the Setup of the
-DataVideo STC-100.
+What the recordings show is how much headroom each path left at the
+settings it was used at. Where a recording's name gives a setting, the
+charts give it too.
 
 The second thing to look for is what a deck's own time base corrector does.
 On one of the two decks here, switching it on lowered the whole picture and
@@ -102,9 +100,9 @@ the one through the For.A FA-9100 lost least.
 {{tape-levels ag1980}}
 
 With the corrector off and with it on, the recording through the For.A
-FA-9100 lost least and the one through the DataVideo STC-100 lost most.
-With the corrector on, the recordings that lost most are the ones that
-reached the capture card through its analog inputs.
+FA-9100 lost least and the one through the DataVideo STC-100 lost most. At
+both settings the recordings that lost most are the ones that reached the
+capture card through its analog inputs.
 
 ## Effect of the deck's own corrector on level and clipping
 
@@ -180,10 +178,9 @@ the end of its range is lost, although neither device is faulty.
   corrector on or off moved the middle level by no more than two takes of
   one path differ.
 
-**What it leaves open.** Nobody measured the sync pulses of these signals.
-Whether each device has automatic gain control, and whether it was on, was
-not recorded. In the pairs marked in the table the deck's noise reduction
-was changed as well. And on
+**What it leaves open.** Nobody measured the sync pulses of these signals,
+or the gain of the devices that took them in. In the pairs marked in the
+table the deck's noise reduction was changed as well. And on
 {{page tape-commercial-clipping "the commercial tape"}} the corrector of
 the same model of deck moved the picture up instead of down, so the
 direction is not a fixed property of the deck.
@@ -217,12 +214,6 @@ of the picture below black and
 {{tape-span of=ds555tbc1-dvtbc1-04,ds555tbc1nr1-dpsnormal-04,ds555tbc1nr1-dpsextreme-04,ds555tbc1-sw-04,ds555tbc1-leitchtbc0-04-01,ds555tbc1-leitchtbc1-04-01,ds555tbc1-lg-leitchtbc1-04 black}}%
 stuck.
 
-One recording does not fit its label. By the owner's rule for file names
-the Sony Frame Memory Unit MPU-F100A reached the card by SDI, but its
-recording ends on exactly the two codes that recordings through the analog
-inputs end on. How it was connected is listed as open on
-[the page of edge clips](left_edge.md#details-not-yet-confirmed).
-
 ## The later recordings, counted in another way
 
 The recordings of {{tape-fact later-round}} have figures from an earlier
@@ -251,8 +242,7 @@ Analog TBC off and on, lie between those and close to each other. The later
 part of the scene clips more than the earlier part through each path that
 has a figure for both, so a figure belongs to a stretch of tape as well as
 to a path. The report records the Snell & Wilcox MACH HD's settings:
-"Analog pedestal in" enabled, and black level and contrast at zero. The
-level settings of the Harris units were not recorded.
+"Analog pedestal in" enabled, and black level and contrast at zero.
 
 ## Interpretation of the figures
 

@@ -1,0 +1,15 @@
+The author's fourth round of answers, 2026-12-25. Verbatim, typos included. The numbers answer the
+questions put the same day:
+  1. How did the Sony MPU-F100A reach the capture card? (Its recording ends on codes 64 and 940 exactly,
+     as those made through the card's analog inputs do.)
+  2. Do `nr0`, `dnr0` and `nd0` in the original captures' names all mean the deck's noise reduction was off?
+  3. Were all processors at factory defaults unless the name says TUNED or FINETUNE_A?
+  4. Do captures exist for the eleven recordings that still have no figures?
+
+1. Sony MPU - good catch, this has analog outputs only, no SDI, so it would have been component video into the Blackmagic card.
+
+2. Yes, that's correct.
+
+3. Largely yes but we don't need to comment one way or another where specific configuration info is not provided (for example,s in many cases the processors factory default is probably genlock reference input, but in these captures would have been set to freerun, but we don't need to clutter the reports/analysis with this - if a setting is through to ebe substantial it is remarked on in the filename, if not we don't worry about it.
+
+4. What are the full paths, and creating times, of the files we are still missing figures for?

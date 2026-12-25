@@ -146,8 +146,7 @@ Hold the pointer over a recording's name, or tap it, and a box lists the
 deck, each device and each setting of that recording. The same box opens
 from the names under the comparison and under the freeze frames. Most of
 its lines are what the file name gives. A few come from the owner's rule
-for what a name leaves out, and the box says which lines those are. How a
-device was set beyond that is not recorded.
+for what a name leaves out, and the box says which lines those are.
 
 - **Analog TBC, on the Harris X50, and TBC Mode, on the Harris X75-A3D.**
   Each is the unit's own time base corrector, on or off. Part 1's page of
@@ -171,16 +170,12 @@ device was set beyond that is not recorded.
   Part 1's page of settings quotes the manuals on them:
   [DPS 470](../evaluation/device_settings.md#dps-470),
   [Leitch X75-PQM](../evaluation/device_settings.md#leitch-x75-pqm).
-- **Processors whose recording names no setting.** The AJA FS1, the
-  DataVideo SE-900, the For.A FA-9100, the Snell & Wilcox MACH I M.Sc, the
-  Panasonic ES35V and the DataVideo STC-100. How each was set is not
-  recorded.
 - **TBC off, on the deck.** Every recording on this page was played on the
   Panasonic AG-DS555 with its own time base corrector off. Of that
   position the deck's manual says: "OFF: The TBC is not activated. (Bypass
   mode)"[@panasonic-ag-ds555-service-manual p.18] The deck also has a noise
-  reducer, and one name here says it was off. The other names do not say.
-  By the manual it was not at work in any of them, because its switch
+  reducer. By the manual it was not at work in any of these recordings,
+  because its switch
   "functions only when the TBC switch is ON"[@panasonic-ag-ds555-service-manual p.18].
   {{page tape-commercial-vcrs "A commercial tape, deck by deck"}} has the
   deck with those two switches on.
@@ -255,8 +250,7 @@ This page cannot tell you:
   closer to what is on the tape.
 - **Why two recordings differ.** Each recording is a playback of its own,
   and no two playbacks of an analog tape are truly identical, so some of a
-  difference may be the playback's. Settings that are not in a name were
-  not recorded. For most of these processors no setting is in the name.
+  difference may be the playback's.
 - **What a processor did by itself.** Every recording also passed through
   the owner's preparation. Some passed through an analog input of the
   capture card as well: the one with no processor, and those recorded from

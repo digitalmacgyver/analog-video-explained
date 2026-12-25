@@ -115,13 +115,12 @@ The film belongs to its owners, not to this site. One short scene of it is
 here, silent, so that the decks can be compared on a picture that was
 professionally made.
 
-**The decks.** {{tape-count decks words capital}} machines played the
-tape: {{tape-fact deck-names}}. Each has a time base corrector of its own
-that can be switched off, and a recording's name says which way it was set.
-Some names give another setting of the deck as well, and the table shows
-it. Where a name says nothing of a setting, the table has "not recorded".
-By the owner's account each recording is a separate playback of the tape.
-How many times the tape had been played before is not known.
+**The decks.** {{tape-count decks words capital}} machines played the tape:
+{{tape-fact deck-names}}. Each has a time base corrector of its own that
+can be switched off, and a recording's name says which way it was set. Some
+names give another setting of the deck as well, and the table shows it. By
+the owner's account each recording is a separate playback of the tape. How
+many times the tape had been played before is not known.
 
 **The path.** It is the same for every recording: the deck's S-Video output
 to the S-Video input of the capture card, a Blackmagic Design DeckLink
@@ -172,8 +171,7 @@ Nothing else about how a deck was set is recorded.
   fine detail. The switch depends on the other one: "(This switch functions
   only when the TBC switch is ON.)"[@panasonic-ag-ds555-service-manual p.18]
   The recordings agree with that. The one with noise reduction on has the
-  TBC on as well. How strongly the noise reducer works is set in a menu, and
-  how the menu was set is not recorded.
+  TBC on as well.
 - **Digital TBC/NR, on the JVC HR-S9600U.** The deck has one button for its
   corrector, and its manual says: "Your VCR is equipped with the Digital TBC
   (Time Base Corrector) that removes jitter from fluctuating video signals
@@ -207,11 +205,6 @@ Nothing else about how a deck was set is recorded.
   normal."[@mitsubishi-hs-hd2000u-manual p.37] The owner confirms that the
   names mark this setting. So TBC on and TBC off on this deck are
   recordings with both and with neither.
-- **Settings that no name gives.** Each manual lists other settings for
-  playback: a switch marked DETAIL/NOR/EDIT on the Panasonic AG-1980, a
-  PICTURE control and a menu of video settings on the Panasonic AG-DS555,
-  Video Calibration on the JVC, PerfecTape Select on the Mitsubishi. How
-  those were set is not recorded.
 - **The capture card.** No name on this page records a setting of the
   Blackmagic Design DeckLink Studio 4K. By the owner's account its Pedestal
   setting was on wherever a name does not say, and
@@ -276,8 +269,7 @@ This page cannot tell you:
 - **Why two recordings differ.** Each recording is a playback of its own,
   and no two playbacks of an analog tape are truly identical, as the
   recordings' owner points out. Two recordings whose names differ in one
-  setting may differ in other things too, and settings that are not in a
-  name were not recorded.
+  setting may differ in other things too.
 - **What a deck did by itself.** Every recording also passed through the
   capture card's S-Video input and the owner's preparation. Both are the
   same for all, so they do not explain a difference between two

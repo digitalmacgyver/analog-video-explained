@@ -351,24 +351,23 @@ def test_what_the_page_says_of_the_paths_that_lost_least_holds(clips, rows, matr
 
 def test_what_the_page_says_of_the_connection_to_the_card_holds(clips, rows, figures):
     """Through the card's analog inputs no recording holds anything below code 64, or more than about one
-    sample in a thousand above 940. By SDI most hold codes beyond both. The Sony's recording, which the owner's rule puts among the SDI
-    ones, ends on exactly the codes of the analog inputs. On the AG-1980 with its corrector on, the
-    recordings that came through an analog input are the ones that lost most."""
+    sample in a thousand above 940. By SDI most hold codes beyond both, and none ends on exactly those two.
+    On the AG-1980, at each setting of its corrector, the recordings that came through an analog input are
+    the ones that lost most."""
     low, high = figures["range"]["black"], figures["range"]["white"]
     analog = {name for name in clips if reach(rows[name]) in ("component", "direct")}
-    assert len(analog) == 7
+    assert len(analog) == 8 and "ag1980tbc0-sonyframestore-04" in analog
     for name in analog:
         assert clips[name]["lowest"] == low and high <= clips[name]["highest"] <= high + 3
         assert clips[name]["below"] == 0 and clips[name]["above"] <= 0.11
     digital = set(clips) - analog
     beyond = [name for name in digital if clips[name]["lowest"] < low and clips[name]["highest"] > high]
     assert len(beyond) > 0.75 * len(digital)
-    sony = clips["ag1980tbc0-sonyframestore-04"]
-    assert reach(rows["ag1980tbc0-sonyframestore-04"]) == "sdi" and (sony["lowest"], sony["highest"]) == (low, high)
-    assert [name for name in digital if (clips[name]["lowest"], clips[name]["highest"]) == (low, high)] == ["ag1980tbc0-sonyframestore-04"]
-    mine = of(clips, rows, "ag1980", "on")
-    most = sorted(mine, key=lambda name: -lost(mine[name]))[:len(analog & set(mine))]
-    assert set(most) == analog & set(mine) and len(most) == 3
+    assert not [name for name in digital if (clips[name]["lowest"], clips[name]["highest"]) == (low, high)]
+    for tbc, count in (("off", 2), ("on", 3)):
+        mine = of(clips, rows, "ag1980", tbc)
+        most = sorted(mine, key=lambda name: -lost(mine[name]))[:len(analog & set(mine))]
+        assert set(most) == analog & set(mine) and len(most) == count
 
 
 SDI_BELOW = ["ds555tbc1-aja-04", "ds555tbc1-dvtbc1-04", "ds555tbc1-sw-04", "ds555tbc1-leitchtbc0-04-01", "ds555tbc1-leitchtbc1-04-01",

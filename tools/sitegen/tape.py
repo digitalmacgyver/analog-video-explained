@@ -69,7 +69,9 @@ PASS_ON_COMPONENT = ("es35v", "lg")
 # account (2026-12-24) the Panasonic ES35V and the DataVideo STC-100 have no SDI output; of the LG RC199H
 # the owner said earlier that its component output was used unless a name says otherwise. That it was the
 # component output that was recorded is this site's reading of those words, and a box says so.
-COMPONENT_OUT = ("es35v", "stc100", "lg")
+# The Sony MPU-F100A has analog outputs only, and the owner says it was component video into the card
+# (2026-12-25).
+COMPONENT_OUT = ("es35v", "stc100", "lg", "sonyframestore")
 # One word of the processors' part -> a step of the path. Longer spellings first.
 WORDS: list[tuple[re.Pattern, str]] = [(re.compile(p, re.I), step) for p, step in [
     (r"^direct$", "card"),

@@ -631,7 +631,7 @@ class TapePages:
         body = []
         for row in self.ordered():
             more = "; ".join(self.matrix.deck_setting(row.deck, name, value) for name, value in row.deck_more.items())
-            cells = [row.deck_tbc or "not recorded", row.deck_nr or "not recorded", more or "not recorded"]
+            cells = [row.deck_tbc, row.deck_nr, more]
             body.append(f'<tr><th scope="row">{escape(self.matrix.deck_name(row.deck))}</th>'
                         + "".join(f"<td>{escape(cell)}</td>" for cell in cells)
                         + f"<td>{self._named(row, ctx, focus=True, words=self.matrix.path_label(row))}</td></tr>")
@@ -644,8 +644,7 @@ class TapePages:
             return self._recordings_whole(ctx)
         body = []
         for row in self.ordered():
-            cells = [self.matrix.deck_name(row.deck), row.deck_tbc or "not recorded", row.deck_nr or "not recorded",
-                     self._round(row)]
+            cells = [self.matrix.deck_name(row.deck), row.deck_tbc, row.deck_nr, self._round(row)]
             body.append(f'<tr><th scope="row">{escape(cells[0])}</th>'
                         + "".join(f"<td>{escape(cell)}</td>" for cell in cells[1:-1])
                         + f"<td>{self._named(row, ctx, focus=True, words=self.matrix.whole_label(row) + self._take(row))}</td>"

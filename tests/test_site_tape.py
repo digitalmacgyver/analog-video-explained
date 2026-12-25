@@ -8,6 +8,7 @@ A file name is `hstab <deck and its settings> <the processors, in signal order> 
 from __future__ import annotations
 
 import copy
+import json
 import re
 from pathlib import Path
 
@@ -120,7 +121,8 @@ def test_where_a_name_is_silent_the_owners_rule_says_how_the_capture_card_was_re
     got = read("htsab ag1980tbc0 fora aja 04_VIEW_NOIVTC.mov")
     assert got.path == ["fa9100", "fs1"] and got.reach == ["sdi", "card"]
     assert read("htsab ag1980tbc0 dpstbc1 04.04_VIEW_NOIVTC.mov").reach == ["sdi", "card"]
-    assert read("htsab ag1980tbc0 sonyframestore 04_VIEW_NOIVTC.mov").reach == ["sdi", "card"]
+    # the owner, 2026-12-25: the Sony has analog outputs only, so it was component video into the card
+    assert read("htsab ag1980tbc0 sonyframestore 04_VIEW_NOIVTC.mov").reach == ["component", "card"]
     assert read("hstab ds555tbc0 Leitch-X50_tbcOff 04_VIEW_NOIVTC.mov").reach == ["sdi", "card"]
     assert read("htsab ag1980tbc1 es35v 04_VIEW_NOIVTC.mov").reach == ["component", "card"]
     assert read("htsab ag1980tbc1 dvstc100setup0 04_VIEW_NOIVTC.mov").reach == ["component", "card"]
@@ -174,7 +176,9 @@ WRITTEN = ["site/data/tape_clip04/recordings.yml", "site/data/tape_clip04/media.
            "site/data/tape_clip04/clipping.json", "blogs/tape_comparison/left_edge.md",
            "blogs/tape_comparison/clipping.md", "tests/test_site_tape.py", "tests/test_site_tape_media.py",
            "tests/test_site_tape_pages.py", "tools/sitegen/tape.py", "tools/sitegen/tape_media.py",
-           "tools/sitegen/tapepages.py", "tools/tape_media.py", "site/master_plan.md", "CLAUDE.md", "README.md"]
+           "tools/sitegen/tapepages.py", "tools/tape_media.py", "site/master_plan.md", "CLAUDE.md", "README.md",
+           "tests/test_site_home_clipping.py", "site/prompt_2026-12-25_home_clipping.txt",
+           "site/prompt_2026-12-25_answers_4.txt"]
 
 
 def test_nothing_written_here_holds_a_word_of_the_tapes_title(matrix):
@@ -218,6 +222,22 @@ def test_a_row_agrees_with_its_file_name_unless_it_says_it_was_corrected(matrix)
         got = tape.parse_name(row.file)
         assert (row.deck, row.deck_tbc, row.deck_nr, row.path, row.take) == \
             (got.deck, got.deck_tbc, got.deck_nr, got.path, got.take), row.file
+
+
+def test_the_decks_noise_reduction_is_filled_in_where_the_original_captures_name_has_it(matrix):
+    """The names of the original captures have `nr0`, `dnr0` or `nd0` where the prepared copies' names leave the
+    deck's noise reduction out. By the owner's word of 2026-12-25 all three mean it was off."""
+    captures = json.loads((ROOT / tape.DATA / "clipping.json").read_text(encoding="utf-8"))["captures"]["clips"]
+    said = {clip["recording"]: clip["nr"] for clip in captures if clip["nr"]}
+    assert {matrix.row(name).deck_nr for name in said} == {"on", "off"}
+    for name, nr in said.items():
+        assert matrix.row(name).deck_nr == nr, name
+    filled = [row for row in matrix.used if row.corrected and row.deck_nr == "off"]
+    assert len(filled) == 15
+    for row in filled:
+        got = tape.parse_name(row.file)
+        assert got.deck_nr == "" and (row.deck, row.deck_tbc, row.path) == (got.deck, got.deck_tbc, got.path)
+        assert "original capture" in row.note
 
 
 def test_every_device_and_setting_in_a_path_is_spelled_out(matrix):
@@ -315,10 +335,9 @@ def test_what_the_owner_has_not_confirmed_is_listed_as_open(matrix):
     lines = matrix.open_items()
     answered = ("sonyframestore", "extreme", "Head Switch", "found by a pattern", "reached the capture card",
                 "bmasdi", "dpstbc1", "component output", "names a deck and no processor", "one playback",
-                "preprocessing")                  # the owner's answers of 2026-12-24 and 2026-12-25
+                "preprocessing", "MPU-F100A")     # the owner's answers of 2026-12-24 and 2026-12-25
     assert not any(word in line for word in answered for line in lines)
-    # the captures the owner has not found, and one connection that the figures of 2026-12-25 put in doubt
-    assert len(lines) == 2 and "original captures" in lines[0] and "MPU-F100A" in lines[1]
+    assert len(lines) == 1 and "original captures" in lines[0]        # the captures the owner has not found
     assert not any("`sw`" in line or "`lg`" in line or "TUNED" in line or "syncOn" in line for line in lines)
     assert all(line.startswith("tape comparison: the owner has not said ") for line in lines)
 

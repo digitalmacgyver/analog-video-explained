@@ -488,9 +488,6 @@ Rulings made while building it, for the author to overturn:
   picture changed too.
 - **The AG-1980 is said not to follow the AG-DS555.** Its corrector moved the
   level both ways, and no path lost more at black with it on.
-- **How the Sony Frame Memory Unit MPU-F100A reached the card is open
-  again**: its recording ends on codes 64 and 940 exactly, as those made
-  through the card's analog inputs do, and the rule for names says SDI.
 - Three captures were counted again from the files. Over the frames the
   report used, the averages and the shares stuck at the end that was
   counted equal the report's to the last digit.
@@ -502,10 +499,24 @@ Rulings made while building it, for the author to overturn:
 - **The original captures of eleven recordings of the home tape** that the
   site shows and the clipping page has no figures for (all of the JVC
   SRMV50's among them). The others were found on 2026-12-25.
-- **How the Sony Frame Memory Unit MPU-F100A was connected to the capture
-  card** (above).
 - Which recordings to show. The switches in `recordings.yml` are a first
   guess from the owner's review of January 2026.
+
+Answered on 2026-12-25, fourth round (verbatim in
+`site/prompt_2026-12-25_answers_4.txt`):
+
+- **The Sony MPU-F100A** has analog outputs only, so it was component video
+  into the capture card. (The figures had raised the question: its
+  recording ends on codes 64 and 940 exactly, as those made through the
+  card's analog inputs do.)
+- **`nr0`, `dnr0` and `nd0`** in the original captures' names all mean that
+  the deck's noise reduction was off. Fifteen recordings that had "not
+  recorded" now have it.
+- **Settings that no name gives** are not remarked on: one thought to matter
+  is in the file name. The lines about such settings, "not recorded" in the
+  tables and the sentence about the processors' default settings are gone
+  from the tape pages. Part 1's pages were not asked about and are as they
+  were (`device_settings.md` has a line of this kind).
 
 Answered on 2026-12-25, third round (verbatim in
 `site/prompt_2026-12-25_answers_3.txt`):

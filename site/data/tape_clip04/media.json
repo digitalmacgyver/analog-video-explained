@@ -130,20 +130,20 @@
    "still_bytes": 93111
   },
   "ag1980tbc0-sonyframestore-04": {
-   "band": "2c3c88282583a1ba",
-   "bytes": 280085,
-   "label": "Panasonic AG-1980, TBC off \u2192 Sony Frame Memory Unit MPU-F100A \u2192 SDI \u2192 Blackmagic Design DeckLink Studio 4K",
+   "band": "07cbb112bdfdda7d",
+   "bytes": 281576,
+   "label": "Panasonic AG-1980, TBC off \u2192 Sony Frame Memory Unit MPU-F100A \u2192 component \u2192 Blackmagic Design DeckLink Studio 4K",
    "like": 0.995,
    "made": {
-    "band": "2c3c88282583a1ba",
+    "band": "07cbb112bdfdda7d",
     "crf": 26,
     "frames": 99,
     "start": 356,
     "still": 93
    },
-   "sha256": "93c89a8f2aa68543",
+   "sha256": "b50e3553187a717f",
    "start": 356,
-   "still_bytes": 156708
+   "still_bytes": 156851
   },
   "ag1980tbc0-sw-04": {
    "band": "42ceb7e59d20e735",
@@ -402,36 +402,36 @@
    "still_bytes": 127132
   },
   "ds555tbc0-dpsextreme-04": {
-   "band": "27960ab7c4d6ecb6",
-   "bytes": 302985,
-   "label": "Panasonic AG-DS555, TBC off \u2192 DPS 470, Sync Mode: TBC, TBC Mode: Extreme \u2192 SDI \u2192 Blackmagic Design DeckLink Studio 4K",
+   "band": "74635dfd77c85a82",
+   "bytes": 308554,
+   "label": "Panasonic AG-DS555, TBC off, noise reduction off \u2192 DPS 470, Sync Mode: TBC, TBC Mode: Extreme \u2192 SDI \u2192 Blackmagic Design DeckLink Studio 4K",
    "like": 0.99,
    "made": {
-    "band": "27960ab7c4d6ecb6",
+    "band": "74635dfd77c85a82",
     "crf": 26,
     "frames": 99,
     "start": 356,
     "still": 93
    },
-   "sha256": "543285927ba2eafc",
+   "sha256": "7c1b6fe677d0410f",
    "start": 356,
-   "still_bytes": 162614
+   "still_bytes": 163203
   },
   "ds555tbc0-dpsnormal-04": {
-   "band": "68538be234f14341",
-   "bytes": 305352,
-   "label": "Panasonic AG-DS555, TBC off \u2192 DPS 470, Sync Mode: TBC, TBC Mode: Normal \u2192 SDI \u2192 Blackmagic Design DeckLink Studio 4K",
+   "band": "93fec21090f77c2d",
+   "bytes": 310304,
+   "label": "Panasonic AG-DS555, TBC off, noise reduction off \u2192 DPS 470, Sync Mode: TBC, TBC Mode: Normal \u2192 SDI \u2192 Blackmagic Design DeckLink Studio 4K",
    "like": 0.976,
    "made": {
-    "band": "68538be234f14341",
+    "band": "93fec21090f77c2d",
     "crf": 26,
     "frames": 99,
     "start": 356,
     "still": 93
    },
-   "sha256": "fda0de0e5d7a9b50",
+   "sha256": "31194ed78d2a1de7",
    "start": 356,
-   "still_bytes": 162636
+   "still_bytes": 163186
   },
   "ds555tbc0-dvtbc1-04": {
    "band": "5dbcfa0d28ef62d1",
@@ -450,68 +450,68 @@
    "still_bytes": 174432
   },
   "ds555tbc0-es35-leitchtbc0tuned-04": {
-   "band": "4df36a2dbecc3295",
-   "bytes": 280651,
-   "label": "Panasonic AG-DS555, TBC off \u2192 Panasonic ES35V \u2192 component \u2192 Leitch X75-PQM, TBC Mode: Off, Enhancements Enabled \u2192 SDI \u2192 Blackmagic Design DeckLink Studio 4K",
+   "band": "0d6077ba73b0a077",
+   "bytes": 286444,
+   "label": "Panasonic AG-DS555, TBC off, noise reduction off \u2192 Panasonic ES35V \u2192 component \u2192 Leitch X75-PQM, TBC Mode: Off, Enhancements Enabled \u2192 SDI \u2192 Blackmagic Design DeckLink Studio 4K",
    "like": 0.994,
    "made": {
-    "band": "4df36a2dbecc3295",
+    "band": "0d6077ba73b0a077",
     "crf": 26,
     "frames": 99,
     "start": 356,
     "still": 93
    },
-   "sha256": "8a2a49f3461fb560",
+   "sha256": "dd2d8262b42d383c",
    "start": 356,
-   "still_bytes": 165549
+   "still_bytes": 166106
   },
   "ds555tbc0-es35-leitchtbc1tuned-04": {
-   "band": "a162b48224d04ea4",
-   "bytes": 285296,
-   "label": "Panasonic AG-DS555, TBC off \u2192 Panasonic ES35V \u2192 component \u2192 Leitch X75-PQM, TBC Mode: On, Enhancements Enabled \u2192 SDI \u2192 Blackmagic Design DeckLink Studio 4K",
+   "band": "d879c3780558b731",
+   "bytes": 291623,
+   "label": "Panasonic AG-DS555, TBC off, noise reduction off \u2192 Panasonic ES35V \u2192 component \u2192 Leitch X75-PQM, TBC Mode: On, Enhancements Enabled \u2192 SDI \u2192 Blackmagic Design DeckLink Studio 4K",
    "like": 0.994,
    "made": {
-    "band": "a162b48224d04ea4",
+    "band": "d879c3780558b731",
     "crf": 26,
     "frames": 99,
     "start": 356,
     "still": 93
    },
-   "sha256": "d622c8681cfd76ec",
+   "sha256": "54ac94b2d91bbdaa",
    "start": 356,
-   "still_bytes": 166253
+   "still_bytes": 166822
   },
   "ds555tbc0-es35v-component-04": {
-   "band": "ee672a35c295cb66",
-   "bytes": 293120,
-   "label": "Panasonic AG-DS555, TBC off \u2192 Panasonic ES35V \u2192 component \u2192 Blackmagic Design DeckLink Studio 4K",
+   "band": "898d3d013e9d5b28",
+   "bytes": 299262,
+   "label": "Panasonic AG-DS555, TBC off, noise reduction off \u2192 Panasonic ES35V \u2192 component \u2192 Blackmagic Design DeckLink Studio 4K",
    "like": 0.997,
    "made": {
-    "band": "ee672a35c295cb66",
+    "band": "898d3d013e9d5b28",
     "crf": 26,
     "frames": 99,
     "start": 357,
     "still": 93
    },
-   "sha256": "f7a8032b4a638c7f",
+   "sha256": "2d377e4fc9e7ec9e",
    "start": 357,
-   "still_bytes": 175973
+   "still_bytes": 176554
   },
   "ds555tbc0-es35v-swfinetune-a-04-02": {
-   "band": "6268cb16049cc7df",
-   "bytes": 268750,
-   "label": "Panasonic AG-DS555, TBC off \u2192 Panasonic ES35V \u2192 component \u2192 Snell & Wilcox MACH I M.Sc, Enhancements Enabled \u2192 SDI \u2192 Blackmagic Design DeckLink Studio 4K",
+   "band": "36afc782f126f286",
+   "bytes": 275056,
+   "label": "Panasonic AG-DS555, TBC off, noise reduction off \u2192 Panasonic ES35V \u2192 component \u2192 Snell & Wilcox MACH I M.Sc, Enhancements Enabled \u2192 SDI \u2192 Blackmagic Design DeckLink Studio 4K",
    "like": 0.996,
    "made": {
-    "band": "6268cb16049cc7df",
+    "band": "36afc782f126f286",
     "crf": 26,
     "frames": 99,
     "start": 356,
     "still": 93
    },
-   "sha256": "8a138980851399a6",
+   "sha256": "346397052eeca8f5",
    "start": 356,
-   "still_bytes": 157971
+   "still_bytes": 158552
   },
   "ds555tbc0-leitch-x50-tbcoff-04": {
    "band": "04371599fb99e545",
@@ -578,36 +578,36 @@
    "still_bytes": 166295
   },
   "ds555tbc0-leitchtbc1tuned-04": {
-   "band": "1e0c214584afe971",
-   "bytes": 316899,
-   "label": "Panasonic AG-DS555, TBC off \u2192 Leitch X75-PQM, TBC Mode: On, Enhancements Enabled \u2192 SDI \u2192 Blackmagic Design DeckLink Studio 4K",
+   "band": "64e30016ab039747",
+   "bytes": 322509,
+   "label": "Panasonic AG-DS555, TBC off, noise reduction off \u2192 Leitch X75-PQM, TBC Mode: On, Enhancements Enabled \u2192 SDI \u2192 Blackmagic Design DeckLink Studio 4K",
    "like": 0.992,
    "made": {
-    "band": "1e0c214584afe971",
+    "band": "64e30016ab039747",
     "crf": 26,
     "frames": 99,
     "start": 356,
     "still": 93
    },
-   "sha256": "63f6e29e2f4b8577",
+   "sha256": "cea71aa610892a3c",
    "start": 356,
-   "still_bytes": 169120
+   "still_bytes": 169734
   },
   "ds555tbc0-lg-leitchtbc0-04": {
-   "band": "06ce0f14d4459c52",
-   "bytes": 292103,
-   "label": "Panasonic AG-DS555, TBC off \u2192 LG RC199H \u2192 component \u2192 Leitch X75-PQM, TBC Mode: Off \u2192 SDI \u2192 Blackmagic Design DeckLink Studio 4K",
+   "band": "324df63b0749a606",
+   "bytes": 297681,
+   "label": "Panasonic AG-DS555, TBC off, noise reduction off \u2192 LG RC199H \u2192 component \u2192 Leitch X75-PQM, TBC Mode: Off \u2192 SDI \u2192 Blackmagic Design DeckLink Studio 4K",
    "like": 0.982,
    "made": {
-    "band": "06ce0f14d4459c52",
+    "band": "324df63b0749a606",
     "crf": 26,
     "frames": 99,
     "start": 356,
     "still": 93
    },
-   "sha256": "7fb7726abf9deff5",
+   "sha256": "049cbff2f5c86ed3",
    "start": 356,
-   "still_bytes": 151873
+   "still_bytes": 152447
   },
   "ds555tbc0-machhd-syncon-combon-accon-04": {
    "band": "3bcafa392cdd7483",
@@ -626,20 +626,20 @@
    "still_bytes": 161075
   },
   "ds555tbc0-swfinetune-a-04": {
-   "band": "8e2582756986dbb7",
-   "bytes": 315380,
-   "label": "Panasonic AG-DS555, TBC off \u2192 Snell & Wilcox MACH I M.Sc, Enhancements Enabled \u2192 SDI \u2192 Blackmagic Design DeckLink Studio 4K",
+   "band": "ae8b99127ee5f742",
+   "bytes": 321427,
+   "label": "Panasonic AG-DS555, TBC off, noise reduction off \u2192 Snell & Wilcox MACH I M.Sc, Enhancements Enabled \u2192 SDI \u2192 Blackmagic Design DeckLink Studio 4K",
    "like": 0.993,
    "made": {
-    "band": "8e2582756986dbb7",
+    "band": "ae8b99127ee5f742",
     "crf": 26,
     "frames": 99,
     "start": 356,
     "still": 93
    },
-   "sha256": "a61bf906cfe37866",
+   "sha256": "ac16029ac9445ca1",
    "start": 356,
-   "still_bytes": 160492
+   "still_bytes": 161133
   },
   "ds555tbc1-aja-04": {
    "band": "ec0d881e7dc10944",
@@ -658,20 +658,20 @@
    "still_bytes": 127691
   },
   "ds555tbc1-direct-04": {
-   "band": "ca436f71ebfababc",
-   "bytes": 275653,
-   "label": "Panasonic AG-DS555, TBC on \u2192 Blackmagic Design DeckLink Studio 4K, S-Video input",
+   "band": "f297be475a32e99b",
+   "bytes": 281485,
+   "label": "Panasonic AG-DS555, TBC on, noise reduction off \u2192 Blackmagic Design DeckLink Studio 4K, S-Video input",
    "like": 0.977,
    "made": {
-    "band": "ca436f71ebfababc",
+    "band": "f297be475a32e99b",
     "crf": 26,
     "frames": 99,
     "start": 357,
     "still": 93
    },
-   "sha256": "21263ab755629de5",
+   "sha256": "f36bb533943f0686",
    "start": 357,
-   "still_bytes": 141749
+   "still_bytes": 142421
   },
   "ds555tbc1-dvtbc1-04": {
    "band": "79b9a55bcac4c922",
@@ -690,36 +690,36 @@
    "still_bytes": 136055
   },
   "ds555tbc1-es35v-leitchtbc0tuned-04": {
-   "band": "6756332dfc1e7620",
-   "bytes": 280917,
-   "label": "Panasonic AG-DS555, TBC on \u2192 Panasonic ES35V \u2192 component \u2192 Leitch X75-PQM, TBC Mode: Off, Enhancements Enabled \u2192 SDI \u2192 Blackmagic Design DeckLink Studio 4K",
+   "band": "14536bc903b7ee25",
+   "bytes": 286898,
+   "label": "Panasonic AG-DS555, TBC on, noise reduction off \u2192 Panasonic ES35V \u2192 component \u2192 Leitch X75-PQM, TBC Mode: Off, Enhancements Enabled \u2192 SDI \u2192 Blackmagic Design DeckLink Studio 4K",
    "like": 0.997,
    "made": {
-    "band": "6756332dfc1e7620",
+    "band": "14536bc903b7ee25",
     "crf": 26,
     "frames": 99,
     "start": 357,
     "still": 93
    },
-   "sha256": "5c75fa45bfb341d5",
+   "sha256": "3999ab3c1976dc0b",
    "start": 357,
-   "still_bytes": 156093
+   "still_bytes": 156785
   },
   "ds555tbc1-es35v-leitchtbc1tuned-04": {
-   "band": "d7a924a95ffe2396",
-   "bytes": 281747,
-   "label": "Panasonic AG-DS555, TBC on \u2192 Panasonic ES35V \u2192 component \u2192 Leitch X75-PQM, TBC Mode: On, Enhancements Enabled \u2192 SDI \u2192 Blackmagic Design DeckLink Studio 4K",
+   "band": "2e447f562da30bf4",
+   "bytes": 287509,
+   "label": "Panasonic AG-DS555, TBC on, noise reduction off \u2192 Panasonic ES35V \u2192 component \u2192 Leitch X75-PQM, TBC Mode: On, Enhancements Enabled \u2192 SDI \u2192 Blackmagic Design DeckLink Studio 4K",
    "like": 0.997,
    "made": {
-    "band": "d7a924a95ffe2396",
+    "band": "2e447f562da30bf4",
     "crf": 26,
     "frames": 99,
     "start": 357,
     "still": 93
    },
-   "sha256": "47ebb53b87a78419",
+   "sha256": "591d5c046b14bf15",
    "start": 357,
-   "still_bytes": 155364
+   "still_bytes": 156050
   },
   "ds555tbc1-fora-04": {
    "band": "cc3852cdf741ec03",
@@ -754,20 +754,20 @@
    "still_bytes": 131504
   },
   "ds555tbc1-leitchtbc0tuned-04": {
-   "band": "568a87e5d50aa5c9",
-   "bytes": 265398,
-   "label": "Panasonic AG-DS555, TBC on \u2192 Leitch X75-PQM, TBC Mode: Off, Enhancements Enabled \u2192 SDI \u2192 Blackmagic Design DeckLink Studio 4K",
+   "band": "27d12b1e8a7bfe52",
+   "bytes": 271731,
+   "label": "Panasonic AG-DS555, TBC on, noise reduction off \u2192 Leitch X75-PQM, TBC Mode: Off, Enhancements Enabled \u2192 SDI \u2192 Blackmagic Design DeckLink Studio 4K",
    "like": 0.997,
    "made": {
-    "band": "568a87e5d50aa5c9",
+    "band": "27d12b1e8a7bfe52",
     "crf": 26,
     "frames": 99,
     "start": 357,
     "still": 93
    },
-   "sha256": "287750b7659a0764",
+   "sha256": "d190a15fe2072507",
    "start": 357,
-   "still_bytes": 149991
+   "still_bytes": 150681
   },
   "ds555tbc1-leitchtbc1-04-01": {
    "band": "7164de3f8b2534db",
@@ -786,36 +786,36 @@
    "still_bytes": 131962
   },
   "ds555tbc1-leitchtbc1tuned-04": {
-   "band": "2e0790ad5685a804",
-   "bytes": 263343,
-   "label": "Panasonic AG-DS555, TBC on \u2192 Leitch X75-PQM, TBC Mode: On, Enhancements Enabled \u2192 SDI \u2192 Blackmagic Design DeckLink Studio 4K",
+   "band": "7ab652fb70a93c57",
+   "bytes": 269991,
+   "label": "Panasonic AG-DS555, TBC on, noise reduction off \u2192 Leitch X75-PQM, TBC Mode: On, Enhancements Enabled \u2192 SDI \u2192 Blackmagic Design DeckLink Studio 4K",
    "like": 0.997,
    "made": {
-    "band": "2e0790ad5685a804",
+    "band": "7ab652fb70a93c57",
     "crf": 26,
     "frames": 99,
     "start": 357,
     "still": 93
    },
-   "sha256": "97d1586d36577292",
+   "sha256": "0e1a6bfb02a51ce4",
    "start": 357,
-   "still_bytes": 150101
+   "still_bytes": 150801
   },
   "ds555tbc1-lg-leitchtbc1-04": {
-   "band": "45b2d19634ac41bf",
-   "bytes": 254703,
-   "label": "Panasonic AG-DS555, TBC on \u2192 LG RC199H \u2192 component \u2192 Leitch X75-PQM, TBC Mode: On \u2192 SDI \u2192 Blackmagic Design DeckLink Studio 4K",
+   "band": "15840042e2697cce",
+   "bytes": 260392,
+   "label": "Panasonic AG-DS555, TBC on, noise reduction off \u2192 LG RC199H \u2192 component \u2192 Leitch X75-PQM, TBC Mode: On \u2192 SDI \u2192 Blackmagic Design DeckLink Studio 4K",
    "like": 0.995,
    "made": {
-    "band": "45b2d19634ac41bf",
+    "band": "15840042e2697cce",
     "crf": 26,
     "frames": 99,
     "start": 357,
     "still": 93
    },
-   "sha256": "346f0b3003c1114d",
+   "sha256": "eea221c4e7e67140",
    "start": 357,
-   "still_bytes": 128334
+   "still_bytes": 128966
   },
   "ds555tbc1-sw-04": {
    "band": "166123848fb7fe44",

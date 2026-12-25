@@ -125,7 +125,17 @@ def test_the_table_of_recordings_has_a_row_for_each_that_is_used(pages, ctx):
     heads = [th.get_text(" ", strip=True) for th in soup.select("thead th")]
     assert heads[:4] == ["Deck", "Deck's TBC", "Deck's noise reduction", "From the deck's S-Video output to the recording"]
     cells = [td.get_text(" ", strip=True) for td in rows[0].find_all(["th", "td"])]
-    assert cells[0] == "Panasonic AG-1980" and cells[1] == "off" and cells[2] == "not recorded"
+    assert cells[0] == "Panasonic AG-1980" and cells[1] == "off" and cells[2] == ""
+    assert "not recorded" not in soup.get_text()
+
+
+def test_the_tape_pages_do_not_remark_on_settings_that_no_name_gives():
+    """The owner's rule (2026-12-25): a setting thought to matter is in the file name, and where a name gives
+    none the pages say nothing of it."""
+    for page in sorted((ROOT / "blogs/tape_comparison").glob("*.md")):
+        text = " ".join(page.read_text(encoding="utf-8").split())
+        for words in ("not recorded", "not in a name were", "names no setting", "no name gives", "default settings"):
+            assert words not in text, (page.name, words)
 
 
 def test_the_table_of_what_is_left_out_says_why(pages, ctx):
@@ -371,7 +381,7 @@ def test_a_box_gives_the_deck_each_device_and_each_setting_in_the_signals_order(
     box = box_of(pages, "ds555tbc0-lg-leitchtbc0-04")
     assert [p.get_text() for p in box.select(".tip-head")] == ["Panasonic AG-DS555", "LG RC199H", "Leitch X75-PQM",
                                                                "Blackmagic Design DeckLink Studio 4K"]
-    assert [p.get_text() for p in box.select(".tip-set")] == ["TBC: Off", "TBC Mode: Off"]
+    assert [p.get_text() for p in box.select(".tip-set")] == ["TBC: Off", "Noise reduction: Off", "TBC Mode: Off"]
     assert [p.get_text() for p in box.select(".tip-in")] == ["S-Video to", "component to", "SDI to"]
     assert any("LG RC199H" in p.get_text() and "component output" in p.get_text() for p in box.select(".tip-note"))
 
@@ -428,9 +438,13 @@ def test_a_box_says_where_the_owner_has_put_a_file_name_right(pages):
 
 
 def test_a_box_says_what_a_deck_setting_the_name_leaves_out_is(pages):
-    """A name that says nothing of the deck's noise reduction gets no line for it, and no guess."""
-    box = box_of(pages, "ds555tbc0-lg-leitchtbc0-04")
+    """A name that says nothing of the deck's noise reduction gets no line for it, and no guess. Where the
+    original capture's name has it, the box gives it and says where it is from."""
+    box = box_of(pages, "ds555tbc1-aja-04")
     assert not any("oise reduction" in p.get_text() for p in box.find_all("p"))
+    box = box_of(pages, "ds555tbc0-lg-leitchtbc0-04")
+    assert "Noise reduction: Off" in [p.get_text() for p in box.select(".tip-set")]
+    assert any("original capture" in p.get_text() for p in box.select(".tip-note"))
     with_nr = next(row for row in pages.matrix.used if row.deck_nr)
     assert any(p.get_text().startswith("Noise reduction: ") for p in box_of(pages, with_nr.id).select(".tip-set"))
 

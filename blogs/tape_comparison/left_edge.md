@@ -106,9 +106,9 @@ for their sake.
 **The decks.** {{tape-count decks words capital}} machines played the
 tape: {{tape-fact deck-names}}. Each has a time base corrector of its
 own that can be switched off, and a recording's name says which way it was
-set. For some recordings on the Panasonic AG-DS555 the name also says that
-the deck's noise reduction was on. Where a name says nothing of it, the
-table has "not recorded". By the owner's account each recording is a
+set. For many recordings on the Panasonic AG-DS555 the table also gives the
+deck's noise reduction, from the recording's name or from the name of the
+capture it was prepared from. By the owner's account each recording is a
 separate playback of the tape.
 
 **The paths.** Unless a name says otherwise, the deck's S-Video output went
@@ -121,14 +121,15 @@ VCR units, used here as processors. Where one of them comes before another
 processor, it was a pass-through: S-Video in, and its component output on to
 the next device.
 
-**The last connection.** Every path ends at the capture card, and most
-file names do not say how the last device's output reached it. The owner's
-rule fills that in: by SDI, a digital connection, unless a name says
-"component". The Panasonic ES35V and the DataVideo STC-100 have no SDI
-output. By the owner's account, where one of them is the last device named
-its component output went to the capture card's component inputs, and the
-card made the signal digital itself. A box of settings says where the
-owner's rule, and not the file name, gives the connection.
+**The last connection.** Every path ends at the capture card, and most file
+names do not say how the last device's output reached it. The owner's rule
+fills that in: by SDI, a digital connection, unless a name says
+"component". The Panasonic ES35V, the DataVideo STC-100 and the Sony Frame
+Memory Unit MPU-F100A have no SDI output. By the owner's account, where one
+of them is the last device named its component output went to the capture
+card's component inputs, and the card made the signal digital itself. A box
+of settings says where the owner's rule, and not the file name, gives the
+connection.
 
 **Two rounds.** Most of the recordings were made in
 {{tape-fact earlier-round}}. {{tape-count later words capital}} were made
@@ -145,15 +146,13 @@ Hold the pointer over a recording's path, or tap it, and a box lists the
 deck, each device and each setting of that recording. The same box opens
 from the names under the comparison and under the freeze frames. Most of
 its lines are what the file name gives. A few come from the owner's rule
-for what a name leaves out, and the box says which lines those are. How a
-device was set beyond that is not recorded.
+for what a name leaves out, and the box says which lines those are.
 
 - **Enhancements Enabled.** The owner's label for a group of a processor's
   settings: by the owner's account, a catch-all for sharpening, noise
   reduction, edge improvement and similar dials. The file names mark it
-  TUNED or FINETUNE_A. Which dials were turned, and how far, is not
-  recorded. A recording with it and one without therefore differ in more
-  than one thing.
+  TUNED or FINETUNE_A. A recording with it and one without therefore differ
+  in more than one thing.
 - **TBC Mode, on the Leitch X75-PQM and the Harris X75-A3D, and Analog TBC,
   on the Harris X50.** Each is the unit's own time base corrector, on or
   off. Part 1's page of settings quotes the makers' documents on them:
@@ -188,9 +187,6 @@ device was set beyond that is not recorded.
 - **TBC, on the DataVideo SE-900, and Setup, on the DataVideo STC-100.**
   These are shown as the file names have them. No document of the maker's
   was read for either.
-- **Devices whose recording names no setting.** The AJA FS1, the For.A
-  FA-9100, the Sony Frame Memory Unit MPU-F100A and others. How each was
-  set is not recorded.
 - **The capture card.** No name on this page records a setting of the
   Blackmagic Design DeckLink Studio 4K. By the owner's account its Pedestal
   setting was on wherever a name does not say, and
@@ -305,7 +301,7 @@ This page cannot tell you:
 - **Why two recordings differ.** Each recording is a playback of its own,
   by the owner's account, and no two playbacks of an analog tape are
   identical. Two recordings whose names differ in one setting may differ in
-  other things too, and settings that are not in a name were not recorded.
+  other things too.
 - **Which device in a path did the work.** Many paths have a deck with its
   own corrector on and a processor after it, or two processors. The clip
   shows what came out of the end.

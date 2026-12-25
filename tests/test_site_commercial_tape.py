@@ -442,7 +442,7 @@ def test_the_table_of_recordings_gives_each_decks_settings_as_its_name_has_them(
     assert heads[:3] == ["Deck", "Deck's TBC", "Deck's noise reduction"] and "Recorded" not in heads
     text = [row.get_text(" ", strip=True) for row in rows]
     assert any("JVC HR-S9600U" in line and "Picture Control: Edit" in line and "Digital R3: Off" in line for line in text)
-    assert any("Panasonic AG-1980" in line and "not recorded" in line for line in text)
+    assert any("Panasonic AG-1980" in line for line in text) and not any("not recorded" in line for line in text)
     assert all(row.select_one("span.dev[data-tip]") for row in rows)
 
 

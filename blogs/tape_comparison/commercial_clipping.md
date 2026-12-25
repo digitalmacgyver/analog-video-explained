@@ -164,8 +164,7 @@ level runs from {{tape-span processors middle}}% of the range.
   went beyond them. In a recording that came by SDI, the pile is on the
   highest code the processor sent. Where in the processor the picture was
   stopped, and whether another setting of its levels would have kept it
-  whole, the count does not say. How the brightness controls of the decks
-  and processors were set is not recorded. The capture card has one setting
+  whole, the count does not say. The capture card has one setting
   that moves where black lands on its analog inputs, and
   [Settings named in the recordings](commercial_decks.md#settings-named-in-the-recordings)
   says how it was set.
