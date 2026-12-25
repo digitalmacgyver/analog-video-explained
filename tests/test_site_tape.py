@@ -113,6 +113,26 @@ def test_the_later_names_carry_the_label_and_marks_of_the_chart_recordings():
     assert read("hstab ds555tbc0 machhd_syncOn_combOn_accOn 04_VIEW_NOIVTC.mov").path == ["machhd sync=on comb=on acc=on"]
 
 
+def test_where_a_name_is_silent_the_owners_rule_says_how_the_capture_card_was_reached():
+    """The owner, 2026-12-24: by SDI from any processor unless the name says component; the Panasonic ES35V
+    and the DataVideo STC-100 have no SDI output, so by component from them. What the name itself says
+    (`path`) is kept apart from what the rule adds (`reach`)."""
+    got = read("htsab ag1980tbc0 fora aja 04_VIEW_NOIVTC.mov")
+    assert got.path == ["fa9100", "fs1"] and got.reach == ["sdi", "card"]
+    assert read("htsab ag1980tbc0 dpstbc1 04.04_VIEW_NOIVTC.mov").reach == ["sdi", "card"]
+    assert read("htsab ag1980tbc0 sonyframestore 04_VIEW_NOIVTC.mov").reach == ["sdi", "card"]
+    assert read("hstab ds555tbc0 Leitch-X50_tbcOff 04_VIEW_NOIVTC.mov").reach == ["sdi", "card"]
+    assert read("htsab ag1980tbc1 es35v 04_VIEW_NOIVTC.mov").reach == ["component", "card"]
+    assert read("htsab ag1980tbc1 dvstc100setup0 04_VIEW_NOIVTC.mov").reach == ["component", "card"]
+    assert read("htsab ds555tbc0 ES35V component 04_VIEW_NOIVTC.mov").reach == ["card"]      # the name gives the connection
+    assert read("htsab ds555tbc1nr1 es35v component direct 04_VIEW_NOIVTC.mov").reach == []  # the name gives it all
+    assert read("htsab ag1980tbc1 direct 04.01_VIEW_NOIVTC.mov").reach == []
+    assert read("htsab ag1980tbc1 ds555tbc1 direct 04_VIEW_NOIVTC.mov").reach == []
+    assert read("htsab srmv50tbc1 04_VIEW_NOIVTC.mov").reach == []       # no processor is named: nothing is assumed
+    # the owner's rule is about processors: nothing is assumed of a deck that is the last thing a name gives
+    assert read("htsab ag1980tbc1 ds555tbc1 04_VIEW_NOIVTC.mov").reach == []
+
+
 def test_a_word_it_does_not_know_is_refused_by_name():
     with pytest.raises(tape.NameError_, match="frobnicator"):
         read("htsab ag1980tbc0 frobnicator 04_VIEW_NOIVTC.mov")
@@ -225,6 +245,41 @@ def test_a_label_names_the_deck_its_settings_and_each_processor_by_maker_and_mod
     assert matrix.path_label(row).startswith("For.A FA-9100 \u2192 component \u2192 ")
 
 
+def test_a_recordings_words_can_end_with_how_the_card_was_reached(matrix):
+    arrow = "\u2192"
+    row = matrix.row("ag1980tbc0-fora-aja-04")
+    assert matrix.path_label(row) == f"For.A FA-9100 {arrow} AJA FS1"                     # as the name has it
+    assert matrix.shown_label(row) == f"For.A FA-9100 {arrow} AJA FS1 {arrow} SDI"         # for a list, a band
+    assert matrix.whole_label(row) == f"For.A FA-9100 {arrow} AJA FS1 {arrow} SDI {arrow} Blackmagic Design DeckLink Studio 4K"
+    assert row.path == ["fa9100", "fs1"] and row.reach == ["sdi", "card"]
+    assert [step.key for step in row.whole] == ["fa9100", "fs1", "sdi", "card"]
+    assert matrix.shown_label(matrix.row("ag1980tbc1-es35v-04")) == f"Panasonic ES35V {arrow} component"
+    assert matrix.whole_label(matrix.row("ds555tbc0-es35v-component-04")) == \
+        f"Panasonic ES35V {arrow} component {arrow} Blackmagic Design DeckLink Studio 4K"
+    direct = matrix.row("ag1980tbc1-direct-04-01")
+    assert matrix.shown_label(direct) == matrix.whole_label(direct) == "Blackmagic Design DeckLink Studio 4K, S-Video input"
+    assert matrix.shown_label(matrix.row("srmv50tbc1-04")) == "no processor is named"
+    assert matrix.label(matrix.row("ag1980tbc1-aja-04-01")) == \
+        f"Panasonic AG-1980, TBC on {arrow} AJA FS1 {arrow} SDI {arrow} Blackmagic Design DeckLink Studio 4K"
+
+
+def test_what_a_name_does_not_say_of_a_setting_is_the_owners_rule_where_there_is_one(matrix):
+    """The owner, 2026-12-24: a DPS 470 with no mode named was at Sync Mode TBC and TBC Mode Normal."""
+    assert matrix.unsaid(matrix.row("ag1980tbc0-dpstbc1-04-04").steps[0]) == ["Sync Mode: TBC", "TBC Mode: Normal"]
+    assert matrix.unsaid(matrix.row("ds555tbc0-dpsextreme-04").steps[0]) == []
+    assert matrix.unsaid(matrix.row("ag1980tbc1-leitchtbc1-04-01").steps[0]) == []       # the name says
+    assert matrix.unsaid(matrix.row("ag1980tbc1-aja-04-01").steps[0]) == []
+    # a name that says the unit's corrector was off is not given the modes of a unit that is correcting
+    assert matrix.unsaid(tape.Step("device", "dps470", {"tbc": "off"})) == []
+    assert matrix.unsaid(tape.Step("device", "dps470", {})) == ["Sync Mode: TBC", "TBC Mode: Normal"]
+
+
+def test_the_sony_unit_and_the_file_from_a_video_company_are_as_the_owner_described_them(matrix):
+    assert matrix.path_label(matrix.row("ag1980tbc0-sonyframestore-04")) == "Sony Frame Memory Unit MPU-F100A"
+    other = matrix.row("one-more-file")
+    assert not other.use and "video company" in other.why and "not known" in other.why
+
+
 def test_the_devices_their_owner_has_now_named_are_shown_by_maker_and_model(matrix):
     """The owner's answers of 2026-12-24."""
     assert matrix.path_label(matrix.row("ag1980tbc0-sw-04")) == "Snell & Wilcox MACH I M.Sc"
@@ -232,7 +287,7 @@ def test_the_devices_their_owner_has_now_named_are_shown_by_maker_and_model(matr
         "LG RC199H \u2192 component \u2192 Leitch X75-PQM, TBC Mode: Off"
     assert matrix.path_label(matrix.row("ag1980tbc1-leitchtbc1-04-01")) == "Leitch X75-PQM, TBC Mode: On"
     assert not any("to be confirmed" in matrix.label(row) for row in matrix.used
-                   if not {"sonyframestore", "bmasdi"} & {step.key for step in row.steps})
+                   if "bmasdi" not in {step.key for step in row.steps})
 
 
 def test_tuned_and_finetune_are_shown_as_enhancements_enabled_with_the_owners_account_of_them(matrix):
@@ -256,6 +311,12 @@ def test_the_recordings_made_later_start_ten_seconds_in(matrix):
 
 def test_what_the_owner_has_not_confirmed_is_listed_as_open(matrix):
     lines = matrix.open_items()
-    assert any("sonyframestore" in line for line in lines)
+    assert any("bmasdi" in line for line in lines)
+    answered = ("sonyframestore", "extreme", "Head Switch", "found by a pattern", "reached the capture card")
+    assert not any(word in line for word in answered for line in lines)      # the owner's answers of 2026-12-24
+    # two readings of those answers are this site's, so they stay open until the owner confirms them
+    assert any("dpstbc1" in line for line in lines)
+    assert any("component output" in line and "ES35V" in line for line in lines)
+    assert any("names a deck and no processor" in line for line in lines)
     assert not any("`sw`" in line or "`lg`" in line or "TUNED" in line or "syncOn" in line for line in lines)
     assert all(line.startswith("tape comparison: the owner has not said ") for line in lines)

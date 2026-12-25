@@ -26,9 +26,9 @@ were measured against a perfect copy of the chart.
 
 **Part 2: on real tapes.** How do devices like these cope with what a
 videotape recorder gives them, from a well mastered commercial tape to a
-home recording copied several times over? That is the question a time base
-corrector exists to answer, and it needs different methods. Part 2 has
-begun with one scene of a home tape and one of a commercial tape:
+home recording? That is the question a time base corrector exists to
+answer, and it needs different methods. Part 2 has one scene of a home
+tape and one of a commercial tape:
 
 - {{page tape-edge "The left edge of a home tape, path by path"}}. The
   same scene through three decks and a set of processors, as clips of the
@@ -42,7 +42,8 @@ begun with one scene of a home tape and one of a commercial tape:
 - {{page tape-commercial-processors "A commercial tape, processor by processor"}}.
   The same scene from one deck through each of a set of processors.
 
-A worn copy of a copy is planned and not yet recorded here.
+The home tape is the low quality, "wild" source of the two, and the
+commercial tape the high quality one.
 
 ## Contents of Part 1
 

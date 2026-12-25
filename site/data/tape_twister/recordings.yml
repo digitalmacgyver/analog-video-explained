@@ -108,23 +108,25 @@ devices:
   machhd: {label: Snell-MachHD, settings: {comb: Comb filter, acc: Analog ACC, sync: Sync Mode}}   # the manual's names
   x50: {label: Leitch-X50, settings: {tbc: Analog TBC}}
   x75a3d: {label: Leitch-X75-A3d, settings: {tbc: TBC Mode}}
-  leitch: {label: Leitch-X75}
+  # `unsaid`: the owner's rule for a unit whose name gives no setting (2026-12-24), as in the home tape's matrix
+  leitch: {label: Leitch-X75, settings: {tbc: TBC Mode}, unsaid: {tbc: "off"}}
   fs1: {label: AJA-FS1}
-  dps470: {label: DPS-470}
+  dps470: {label: DPS-470, settings: {syncmode: Sync Mode, tbcmode: TBC Mode}, unsaid: {syncmode: tbc, tbcmode: normal}, unsaid_not_if: {tbc: "off"}}
   se900: {label: DataVideo-SE-900}          # `dv` with no other word (the owner's rule)
   fa9100: {label: FORA-FA-9100}
   sw: {label: Snell-MachMSc}
   es35v:
     label: Panasonic-ES35V
-    note: A combined DVD and VCR unit, used here as a processor. The signal passed from its S-Video input to its component output.
-  dvsc:
-    name: 'the unit marked "dvsc" (to be confirmed)'
-    open: "whether `dvsc` is the DataVideo STC-100, the standards converter of Part 1 (like that unit it was recorded from its component output)"
+    note: A combined DVD and VCR unit, used here as a processor. The signal passed from its S-Video input to its component output. It has no SDI output, by the owner's account.
+  # `dvsc` in a file name (the owner, 2026-12-24)
+  stc100:
+    label: DataVideo-StandardsConverter
+    note: It has no SDI output, by the owner's account. Its component output was recorded, as the file name says.
 
 settings:
   tbc: TBC
   nr: Noise reduction
-values: {"on": "On", "off": "Off", "max": "Max", "min": "Min", "edit": "Edit", "auto": "Auto"}
+values: {"on": "On", "off": "Off", "max": "Max", "min": "Min", "edit": "Edit", "auto": "Auto", "tbc": "TBC", "normal": "Normal"}
 
 # What the owner has not confirmed. Every line here, and every `open` above,
 # completes the sentence "the owner has not said ..."; `build_site.py --todo`
@@ -134,10 +136,7 @@ open_about: commercial tape
 open:
   - {sets: [vcrs], say: "what `b2` means in the names of five of the recordings"}
   - {sets: [processors], say: "what `01` after `trimmed` means in the names of four of the recordings"}
-  - {sets: [processors], say: "how the DPS 470 was set (the name of its recording gives no Sync Mode or TBC Mode)"}
-  - {sets: [processors], say: "whether the Leitch X75-PQM's own corrector was on (the name of its recording does not say)"}
-  - {sets: [vcrs], say: "whether `tbc` in a name is the control each deck's manual describes (one button for corrector and noise reduction on the JVC, one setting for both on the Mitsubishi), and whether `sharp`, `pc` and `r3` are the controls named on this page"}
-  - "whether the recordings were made from one playback of the tape for each, and how many times the tape had been played"
+  - {sets: [vcrs], say: "whether `tbc` in the name of a JVC or Mitsubishi recording is the one control that deck's manual has for its corrector and its noise reduction together (so that TBC on means noise reduction on as well)"}
   - "which release of the tape this is"
 
 # ---- the recordings ----------------------------------------------------------

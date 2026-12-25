@@ -369,10 +369,52 @@ def test_each_recording_in_the_table_opens_a_box_of_its_settings(pages):
 
 def test_a_box_gives_the_deck_each_device_and_each_setting_in_the_signals_order(pages):
     box = box_of(pages, "ds555tbc0-lg-leitchtbc0-04")
-    assert [p.get_text() for p in box.select(".tip-head")] == ["Panasonic AG-DS555", "LG RC199H", "Leitch X75-PQM"]
+    assert [p.get_text() for p in box.select(".tip-head")] == ["Panasonic AG-DS555", "LG RC199H", "Leitch X75-PQM",
+                                                               "Blackmagic Design DeckLink Studio 4K"]
     assert [p.get_text() for p in box.select(".tip-set")] == ["TBC: Off", "TBC Mode: Off"]
-    assert [p.get_text() for p in box.select(".tip-in")] == ["S-Video to", "component to"]
+    assert [p.get_text() for p in box.select(".tip-in")] == ["S-Video to", "component to", "SDI to"]
     assert any("LG RC199H" in p.get_text() and "component output" in p.get_text() for p in box.select(".tip-note"))
+
+
+def test_a_box_says_which_of_its_lines_are_the_owners_rule_and_not_the_name(pages):
+    """How the card was reached, and the DPS 470's modes, where the file name is silent."""
+    box = box_of(pages, "ag1980tbc0-dpstbc1-04-04")
+    assert [p.get_text() for p in box.select(".tip-set")] == ["TBC: Off", "TBC: On", "Sync Mode: TBC", "TBC Mode: Normal"]
+    notes = " ".join(p.get_text() for p in box.select(".tip-note"))
+    assert "Sync Mode" in notes and "not in the file name" in notes and "owner" in notes
+    assert "SDI" in notes and "does not say how" in notes
+    named = box_of(pages, "ds555tbc1nr1-es35v-component-direct-04")      # a name that says it all
+    assert "does not say how" not in " ".join(p.get_text() for p in named.select(".tip-note"))
+    unit = box_of(pages, "ag1980tbc1-es35v-04")
+    assert [p.get_text() for p in unit.select(".tip-in")] == ["S-Video to", "component to"]
+    said = " ".join(p.get_text() for p in unit.select(".tip-note"))
+    assert "no SDI output, by the owner's account" in said             # what the owner said of the unit
+    assert "taken to be" in said and "component output was recorded" not in said     # the rest is this page's reading
+
+
+def test_the_table_of_what_is_left_out_gives_each_path_as_its_name_has_it(pages, ctx):
+    """That table has no boxes, so it shows nothing that a name does not say."""
+    text = soup_of(pages.shortcodes()["tape-left-out"]([], ctx)).get_text(" ")
+    assert "bmasdi" in text and "SDI \u2192" not in text and "\u2192 SDI" not in text
+
+
+def test_the_page_does_not_say_that_only_names_are_shown_now_that_a_box_has_the_owners_rules():
+    page = " ".join((ROOT / "blogs/tape_comparison/left_edge.md").read_text().split())
+    assert "Nothing else about how a device was set is recorded" not in page
+    assert "the owner's rule" in page and "says which lines" in page
+    assert "appears under the word its file name uses" not in page      # no recording that is shown has such a device
+
+
+def test_the_lists_and_the_table_say_how_each_recording_reached_the_card(pages, ctx):
+    viewer = soup_of(pages.shortcodes()["tape-compare"]([], ctx))
+    options = [o.get_text() for o in viewer.select('select[data-side="left"] option')]
+    assert "AJA FS1 \u2192 SDI" in options and "Panasonic ES35V \u2192 component" in options
+    assert not any(text.endswith("SDI \u2192 Blackmagic Design DeckLink Studio 4K") for text in options)   # a list leaves the card off
+    assert not any(text.endswith("component \u2192 Blackmagic Design DeckLink Studio 4K") for text in options)
+    table = soup_of(pages.shortcodes()["tape-recordings"]([], new_ctx()))
+    cells = [span.get_text() for span in table.select("tbody td span.dev")]
+    assert "AJA FS1 \u2192 SDI \u2192 Blackmagic Design DeckLink Studio 4K" in cells
+    assert "no processor is named" in cells
 
 
 def test_a_box_says_what_a_deck_setting_the_name_leaves_out_is(pages):

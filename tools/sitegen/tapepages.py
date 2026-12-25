@@ -71,6 +71,11 @@ def clipping_from_reports(folder: Path, matrix: tape.Matrix) -> dict:
     return {"windows": windows, "samples": spec["samples"], "codes": spec["codes"], "area": spec["area"]}
 
 
+def steps_of_reach(row: tape.Row) -> list[tape.Step]:
+    """The steps the owner's rule adds to a path whose name does not say how the card was reached."""
+    return tape.steps_of(row.reach)
+
+
 class TapePages:
     def __init__(self, matrix: tape.Matrix, made: dict, clipping: dict, edge: Path, pages: list[str] | None = None):
         self.matrix, self.made, self.clipping, self.edge = matrix, made, clipping, edge
@@ -170,8 +175,10 @@ class TapePages:
         if how == "processor":                             # the processor, without the capture card all end at
             steps = row.steps[:-1] if row.steps and row.steps[-1].key == "card" else row.steps
             return tape.ARROW.join(self.matrix.step_label(step) for step in steps) or "No processor"
-        take = f" (take {row.take.split('.')[1]})" if "." in row.take and self._takes(row) > 1 else ""
-        return self.matrix.path_label(row) + take
+        return self.matrix.shown_label(row) + self._take(row)
+
+    def _take(self, row: tape.Row) -> str:
+        return f" (take {row.take.split('.')[1]})" if "." in row.take and self._takes(row) > 1 else ""
 
     def _words(self, row: tape.Row) -> str:
         """A recording in words, for a picture's description."""
@@ -196,7 +203,7 @@ class TapePages:
         out += [f'<p class="tip-note">The file name also has "{escape(mark, quote=False)}", which the owner has '
                 f'not explained.</p>' for mark in row.marks]
         notes: list[str] = [matrix.deck_note(row.deck)] if matrix.deck_note(row.deck) else []
-        steps = row.steps
+        steps = row.whole
         for i, step in enumerate(steps):
             if step.kind == "link":
                 continue
@@ -207,6 +214,12 @@ class TapePages:
                 out.append(f'<p class="tip-in">{escape(before, quote=False)} to</p>')
             out.append(f'<p class="tip-head">{escape(matrix.device_name(step.key), quote=False)}</p>')
             out += [said(matrix.setting(step.key, name, value)) for name, value in step.settings.items()]
+            unsaid = matrix.unsaid(step)
+            if unsaid:                                   # the owner's rule for what a name leaves out
+                out += [said(words) for words in unsaid]
+                names = " and ".join(words.partition(": ")[0] for words in unsaid)
+                notes.append(f"{matrix.device_name(step.key)}: {names} {'is' if len(unsaid) == 1 else 'are'} not in the "
+                             f"file name. The owner says how the unit was set where a name does not.")
             for name in step.settings:
                 if matrix.says(name):
                     notes.append(f"{matrix.setting(step.key, name, '')}: {matrix.says(name)}")
@@ -214,6 +227,12 @@ class TapePages:
                 notes.append(f"{matrix.device_name(step.key)}: {matrix.device_note(step.key)}")
         if not steps:
             out.append(f'<p class="tip-none">{escape(matrix.path_label(row), quote=False)}</p>')
+        if any(step.kind == "link" for step in steps_of_reach(row)):
+            last = row.steps[-1].key
+            notes.append("The file name does not say how the signal reached the capture card. "
+                         + (f"It is taken to be by the {matrix.device_name(last)}'s component output: see the note "
+                            f"on the unit. That reading is this page's." if last in tape.COMPONENT_OUT else
+                            "By the owner's rule it was by SDI, wherever a name does not say."))
         out += [f'<p class="tip-note">{escape(note, quote=False)}</p>' for note in dict.fromkeys(notes)]
         about = ctx.site.pages.get(self.settings_on) if ctx.site is not None else None
         if about is not None and about.status == "published":
@@ -477,7 +496,7 @@ class TapePages:
                      self._round(row)]
             body.append(f'<tr><th scope="row">{escape(cells[0])}</th>'
                         + "".join(f"<td>{escape(cell)}</td>" for cell in cells[1:-1])
-                        + f"<td>{self._named(row, ctx, focus=True)}</td>"
+                        + f"<td>{self._named(row, ctx, focus=True, words=self.matrix.whole_label(row) + self._take(row))}</td>"
                         + f'<td class="when">{escape(cells[-1])}</td></tr>')
         heads = ["Deck", "Deck's TBC", "Deck's noise reduction", "From the deck's S-Video output to the recording",
                  "Recorded"]
@@ -493,7 +512,7 @@ class TapePages:
             if row.pattern:
                 what = ["one more file", "", ""]
             else:
-                what = [self.matrix.deck_label(row), self.matrix.path_label(row), row.take]
+                what = [self.matrix.deck_label(row), self.matrix.path_label(row), row.take]    # as the name has it: no box here
             body.append(f'<tr><th scope="row">{escape(what[0])}</th><td>{escape(what[1])}</td><td>{escape(what[2])}</td>'
                         f'<td>{escape(row.why)}</td></tr>')
         return ('<div class="table-wrap"><table class="recordings">\n<thead><tr><th scope="col">Deck and its settings</th>'

@@ -22,8 +22,9 @@ The articles are also a website (`site/`, built by `tools/build_site.py`):
 the nine explainers, an evaluation of real video processors on a perfect
 test signal (Part 1), comparisons of recordings of real tapes (Part 2: one
 scene of a home tape through many decks and processors, and one scene of a
-commercial tape on four decks and through a set of processors; a worn copy
-of a copy is planned), a glossary, the NTSC numbers and the sources. Its plan and status are `site/master_plan.md`;
+commercial tape on four decks and through a set of processors; the home
+tape is the series' "wild" source, by its owner's word of 2026-12-24), a
+glossary, the NTSC numbers and the sources. Its plan and status are `site/master_plan.md`;
 the author's request for it is `site/prompt_2026-12-24.txt`.
 
 **The audience rule governs everything.** Viewers have no signal theory, no
@@ -42,6 +43,7 @@ engineer would want but a newcomer does not need.
 | The built website | `/wintmp/analog_video/blog/site/` |
 | The evaluation's pictures (crops of each capture) | `/wintmp/analog_video/blog/evaluation/` |
 | The tape comparisons' clips and freeze frames | `/wintmp/analog_video/blog/tape_comparison/` (`edge/` the home tape, `whole/` the commercial tape) |
+| The copies for YouTube: each video with its end card, its title and description | `/wintmp/analog_video/blog/youtube/<video>/` |
 | The recordings of the home tape (read-only; the owner's) | `/wintmp/analog_video/clip04_short_full_hstab/trimmed/eval/` |
 | The recordings of the commercial tape (read-only; the owner's) | `/wintmp/analog_video/twister_compare/` |
 | Manim working cache | `./media/` (gitignored, safe to delete) |
@@ -60,6 +62,8 @@ blogs/evaluation/, blogs/reference/   the website's other pages
 blogs/tape_comparison/         the comparisons of recordings of real tapes (Part 2)
 site/                          the website: site.yml (pages, order, what is open), sources/, templates/, static/, data/
 tools/sitegen/                 the website's build; tools/build_site.py, serve_site.py, check_links.py, publish_site.py run it
+viz/end_card.py                the card at the end of each video (its panels: avlib/endcard.py, on the grid in avlib/endcard_layout.py)
+tools/youtube_meta.py          each video's YouTube title, description, chapters and end screen notes (tools/sitegen/youtube.py)
 tools/tape_media.py            makes a tape comparison's clips and freeze frames from its matrix site/data/tape_<name>/recordings.yml (--tape NAME)
 docs/reference_index.md        how the reference index is organised and rebuilt
 ```
@@ -113,6 +117,10 @@ Always run from the repo root with the venv's interpreter.
 ./venv/bin/python viz/rf_broadcast.py --jobs 2      # final 1080p60 to the share, about 10 minutes
 ./venv/bin/python viz/color_under.py --help         # appendix F: the same options, plus --cycles --swing --weak
 ./venv/bin/python viz/color_under.py --jobs 2       # final 1080p60 to the share, about 11 minutes
+./venv/bin/python viz/end_card.py --video comb --stills-only --quality medium --out /wintmp/analog_video/blog/youtube/drafts
+                                                    # one video's end card as a still (--video takes a page's id in site.yml)
+./venv/bin/python viz/end_card.py --jobs 3          # every end card at 1080p60, each joined to its video -> /wintmp/analog_video/blog/youtube/<video>/ (about 2 minutes)
+./venv/bin/python tools/youtube_meta.py             # each video's title.txt, description.txt and end_screen.txt beside its card (--print VIDEO shows one)
 ./venv/bin/python blogs/helical_scan_timing/build_script.py   # rebuild a chapter's script.md after any render that changes timing
 ./venv/bin/python tools/qa/stalls.py VIDEO.mp4 BEATS.json   # list every stretch of a finished 60 fps video in which nothing moves
 ./venv/bin/python tools/qa/flashes.py VIDEO.mp4 [...]       # list every stretch that flashes more than three times a second (must be none)
@@ -385,6 +393,28 @@ Always run from the repo root with the venv's interpreter.
   settings are spelled out in the same file, and a device whose model the
   owner has not confirmed has `open:` and is shown under the word its file
   name uses. Never guess a model: ask.
+- **What a name leaves out is the owner's rule or nothing** (the owner's
+  answers of 2026-12-24, `site/prompt_2026-12-24_answers_2.txt`). The last
+  processor reached the capture card by SDI unless a name says component
+  (`reach_of` in `tools/sitegen/tape.py`). The Panasonic ES35V and the
+  DataVideo STC-100 have no SDI output, by the owner's account; that their
+  component output was the one recorded where a name is silent is this
+  site's reading (`COMPONENT_OUT`), marked as such in the box and listed
+  as open. Nothing is assumed of a deck used as a processor. A DPS 470
+  with no mode named was at Sync Mode TBC and TBC Mode Normal, and a
+  Leitch X75-PQM with no TBC named had it off (`unsaid:` on the device in
+  a matrix; `unsaid_not_if:` keeps the rule off a name it does not fit).
+  `Row.path` stays what the name says and `Row.reach` is what the rule
+  adds; a recording's box shows both and says which lines are the rule's.
+  The table of recordings gives the path to the card (`whole_label`); a
+  list or a band of words leaves the card off (`shown_label`); the table
+  of what is left out has no boxes, so it gives the path as the name has
+  it. A changed label makes the home tape's clips again.
+- **An answer is applied only to what it was asked about.** The owner's
+  answers come numbered against a list of questions, some about one tape
+  and some about the other. Where an answer is stretched to a case it was
+  not asked about, the page says the reading is its own and the question
+  stays open (`dpstbc1` on the home tape, 2026-12-24).
 - **The clips** (`tools/sitegen/tape_media.py`): each recording is matched
   to one reference recording by the content of its pictures, all are cut to
   the same stretch (what they share, held to `shown` under `scene` in the
@@ -426,7 +456,7 @@ Always run from the repo root with the venv's interpreter.
 - What the pages say of the preparation and of compression is only what
   the owner's briefing measured or what can be checked on the page. A word
   in a file name that is not known to be a device or a setting
-  (`sonyframestore`) is shown as the name has it and listed as open.
+  (`bmasdi`) is shown as the name has it and listed as open.
 - **Each recording's name on those pages opens a box of its settings**
   (`TapePages.tip`: the deck, each device and each setting in the signal's
   order). A Part 1 box belongs to a device and gives its settings in Part
@@ -507,6 +537,49 @@ Always run from the repo root with the venv's interpreter.
   makes public: no local path, login name or private address in any file or
   commit, and no camera metadata in a picture (the history was cleaned of
   all three before the first push).
+
+## End cards and YouTube
+
+- **A video's end card is a clip of its own** (`viz/end_card.py`), joined
+  to the finished video without re-encoding (`end_card.joined`, which
+  refuses two files of different formats, checks that no picture is lost
+  and plays the end of the result back). The finished videos and the site's copies are never changed: the
+  joined copy is a new file under `/wintmp/analog_video/blog/youtube/`, the
+  one to upload. A card is joined only at quality `high`, the videos' own.
+- What a card says comes from `site/site.yml` (`sitegen.youtube.videos`):
+  the series' name, the article's title, the site's address, a QR code of
+  the article's address, and the next video (the last goes back to the
+  first). Nothing on it is typed.
+- The card is a stage, not a `Card`: the clock runs, and the series' mark
+  (the site's icon, a wobbling picture) keeps moving, so the stall check
+  finds nothing. It is `--seconds` long (15) whatever the pace, with no
+  fade out: YouTube's end screen lies over it to the last frame.
+- **The right of the card is kept for YouTube's end screen**
+  (`avlib/endcard_layout.py`): an empty frame where YouTube's picture of
+  the next video goes, and clear space under it. YouTube's help pages give
+  no size or place for those elements, so the frame is this project's
+  choice; `end_screen.txt` tells the uploader where it is in pixels.
+- The QR code is drawn on whole pixels of a 1080-line frame (a square of it
+  is 8 pixels) and is one size on every card. Tests read it back from a
+  drawn card and from a heavily compressed copy (`zxing-cpp`; `segno`
+  writes it). After any change to the card, read the code back from the
+  finished file as well.
+- **Titles, descriptions and chapters** are written by
+  `tools/youtube_meta.py` from `site.yml` and each video's timing file
+  (the joined video's, where that file is in the folder: the card is then
+  the last chapter, and `end_screen.txt` gives the card's own length; so
+  run it after `end_card.py`). An act shorter than ten seconds joins the
+  chapter before it.
+  YouTube's rules for them (a chapter list starts at 00:00, has at least
+  three times, no chapter under 10 seconds; a description of at most 5,000
+  characters; an end screen over the last 5 to 20 seconds) are in the
+  reference index under `youtube_help`, read on 2026-12-24. A video's id
+  goes in `site.yml` when it is uploaded; run `youtube_meta.py` again then.
+- A helper that only says where things sit (`avlib/endcard_layout.py`,
+  `avlib/layout.py`) imports no Manim, so the site's tools can read it.
+- A reader makes out a QR code that is mirrored or turned, so reading a
+  code back does not show that it was drawn the right way round. The test
+  that does compares the drawn picture with the code square for square.
 
 ## Verified environment facts (2026-12-21)
 

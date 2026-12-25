@@ -57,24 +57,32 @@ devices:
   x50: {label: Leitch-X50, settings: {tbc: Analog TBC}}
   x75a3d: {label: Leitch-X75-A3d, settings: {tbc: TBC Mode}}
   fs1: {label: AJA-FS1}
-  dps470: {label: DPS-470, settings: {syncmode: Sync Mode, tbcmode: TBC Mode}}    # the manual's names, as in Part 1
+  # `unsaid`: how the owner says a unit was set where a name does not say (2026-12-24: "If not specified
+  # DPS 470 would be sync mode TBC and TBC mode normal, X75-PQM would be TBC Off"). A box shows these
+  # after what the name gives, and says they are the owner's rule.
+  dps470:
+    label: DPS-470
+    settings: {syncmode: Sync Mode, tbcmode: TBC Mode}    # the manual's names, as in Part 1
+    unsaid: {syncmode: tbc, tbcmode: normal}
+    unsaid_not_if: {tbc: "off"}    # a name that says the unit's corrector was off is not given those modes
   se900: {label: DataVideo-SE-900}
-  stc100: {label: DataVideo-StandardsConverter}
+  stc100:
+    label: DataVideo-StandardsConverter
+    note: It has no SDI output, by the owner's account.
   es35v:
     label: Panasonic-ES35V
-    note: A combined DVD and VCR unit, used here as a processor. Before another processor, the signal passed from its S-Video input to its component output.
+    note: A combined DVD and VCR unit, used here as a processor. Before another processor, the signal passed from its S-Video input to its component output. It has no SDI output, by the owner's account.
   fa9100: {label: FORA-FA-9100}
   ds555: {deck: ds555}         # a deck used as a processor, after another deck
   # The owner, 2026-12-24: `leitch` is the Leitch X75-PQM, `sw` the Snell & Wilcox MACH I M.Sc, `lg` the LG RC199H.
-  leitch: {label: Leitch-X75, settings: {tbc: TBC Mode}}
+  leitch: {label: Leitch-X75, settings: {tbc: TBC Mode}, unsaid: {tbc: "off"}}
   sw: {label: Snell-MachMSc}
   lg:
     maker: LG
     model: RC199H
     note: A combined DVD and VCR unit, used here as a processor. The signal passed from its S-Video input to its component output.
-  sonyframestore:
-    name: 'the unit marked "sonyframestore" (to be confirmed)'
-    open: "which device `sonyframestore` is"
+  # The owner, 2026-12-24: "Sonyframestore is a Sony; Frame Memory Unit MPU-F100A".
+  sonyframestore: {maker: Sony, model: Frame Memory Unit MPU-F100A}
   bmasdi:
     name: 'the unit marked "bmasdi" (to be confirmed)'
     open: "which device `bmasdi` is (its one recording is left out: the device was returned)"
@@ -98,17 +106,17 @@ settings_say:
 # What the owner has not confirmed. Every line here, and every `open` above,
 # completes the sentence "the owner has not said ..."; `build_site.py --todo`
 # lists them and the page shows them. Take a line out when it is settled.
-settings_open:
-  tbc: "which setting of the DPS 470 `dpstbc1` names in the recordings of December 2025 (its manual has a Sync Mode with a TBC choice, and a TBC Mode; the later names give both)"
-  tbcmode: "whether `extreme` after `dps` is the TBC Mode that the DPS 470's manual calls Head Switch"
+# Answered on 2026-12-24 and taken out: `sonyframestore`; "extreme" (the unit's own menu has that word,
+# and the owner takes it to be the manual's Head Switch); how the last processor reached the capture card
+# (`reach_of` in tools/sitegen/tape.py); the one file found by a pattern (its row says what it is).
+# Two readings of those answers are this site's and stay here until the owner confirms them.
 open:
-  - "where the signal went in the recording that names a deck and no processor"
-  - "how the last processor's output reached the capture card in the recordings of December 2025 (the file names do not say)"
-  - "how the output of the Panasonic ES35V was recorded where it is the last device named"
-  - "what the one file is that is found by a pattern and not by its name"
+  - "whether `dpstbc1` in the names of December 2025 is the DPS 470 at Sync Mode TBC and TBC Mode Normal (the owner's rule for a DPS 470 whose name gives no mode is applied to them)"
+  - "whether it was the component output of the Panasonic ES35V and of the DataVideo STC-100 that was recorded where one is the last device named and the name does not say (the owner says neither has an SDI output)"
+  - "where the signal went in the recording that names a deck and no processor (the JVC SRMV50 with its corrector on: neither a processor nor `direct` is in its name)"
   - "whether the recordings were made from one playback of the tape or from a playback each"
   - "which version and options of the preprocessing made the clips"
-  - "whether the raw captures of the recordings of December 2025 still exist (without them those recordings have no clipping figure)"
+  - "whether the original capture files of the recordings of December 2025 still exist (the page on clipping can give a share of the picture only for a recording whose original capture was measured)"
 
 # When each round of recordings was made, by the first word of its file names.
 rounds: {htsab: December 2025, hstab: December 2026}
@@ -207,7 +215,7 @@ recordings:
   - {use: yes, file: "htsab ds555tbc1nr1 swFINETUNE_A 04"}
   # One more file is in the folder. Its name holds the tape's title, so it is found by the shape of its name
   # (three capitals and a figure after the first word) and nothing of the name is written here.
-  - {use: no,  id: one-more-file, pattern: "htsab [A-Z][A-Z][A-Z][0-9]*", why: "What this file is has not been confirmed."}
+  - {use: no,  id: one-more-file, pattern: "htsab [A-Z][A-Z][A-Z][0-9]*", why: "A capture of the tape that a video company made, by the owner's account. How it was made is not known, so it is not set beside the others."}
   - {use: yes, file: "htsab srmv50tbc0 fora 04"}
   - {use: yes, file: "htsab srmv50tbc1 04"}
   - {use: yes, file: "htsab srmv50tbc1 fora 04"}

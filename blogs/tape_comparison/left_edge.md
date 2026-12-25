@@ -120,27 +120,32 @@ VCR units, used here as processors. Where one of them comes before another
 processor, it was a pass-through: S-Video in, and its component output on to
 the next device.
 
+**The last connection.** Every path ends at the capture card, and most
+file names do not say how the last device's output reached it. The owner's
+rule fills that in: by SDI, a digital connection, unless a name says
+"component". By the owner's account the Panasonic ES35V and the DataVideo
+STC-100 have no SDI output. Where one of them is the last device named,
+this page takes its component output to have been recorded, as it was
+wherever a name says so. A box of settings says where the rule or that
+reading, and not the file name, gives the connection.
+
 **Two rounds.** Most of the recordings were made in
 {{tape-fact earlier-round}}. {{tape-count later words capital}} were made
 in {{tape-fact later-round}}, all on the Panasonic AG-DS555 with its own
 corrector off. The files those later ones were prepared from have "sdi" in
 their names, for a recording made from the processor's digital (SDI)
-output. How the last device's output was recorded in the first round is one
-of the things not yet confirmed.
+output.
 
 {{tape-recordings}}
-
-A device whose maker and model its owner has not yet confirmed appears
-under the word its file name uses. It is listed under
-[Details not yet confirmed](#details-not-yet-confirmed).
 
 ### Settings named in the recordings
 
 Hold the pointer over a recording's path, or tap it, and a box lists the
 deck, each device and each setting of that recording. The same box opens
-from the names under the comparison and under the freeze frames. The
-settings are the ones a file name gives. Nothing else about how a device was
-set is recorded.
+from the names under the comparison and under the freeze frames. Most of
+its lines are what the file name gives. A few come from the owner's rule
+for what a name leaves out, and the box says which lines those are. How a
+device was set beyond that is not recorded.
 
 - **Enhancements Enabled.** The owner's label for a group of a processor's
   settings: by the owner's account, a catch-all for sharpening, noise
@@ -162,10 +167,14 @@ set is recorded.
   recorder, so this is the mode meant for a deck. The manual's TBC Mode has
   two choices, "Normal (Default): used for high-end broadcast
   VCRs."[@dps-470-manual p.32] and "Head Switch used for home type or
-  extreme head switch VCRs."[@dps-470-manual p.32] "Extreme" is read here as
-  the second, and the owner has not yet confirmed that reading. The names of
-  the earlier recordings say only that the unit's TBC was on, and the table
-  shows them that way.
+  extreme head switch VCRs."[@dps-470-manual p.32] The manual has no choice
+  called Extreme. By the owner's account the menu on the unit's front panel
+  does, and the owner takes it to be the manual's Head Switch. The names of
+  the earlier recordings say only that the unit's TBC was on. By the owner's
+  rule a DPS 470 whose name gives no mode was at Sync Mode TBC and TBC Mode
+  Normal. This page applies that rule to those names, and the box of each
+  such recording says so. Whether it fits them is one of the
+  [details not yet confirmed](#details-not-yet-confirmed).
   [DPS 470](../evaluation/device_settings.md#dps-470) on Part 1's page has
   more from the manual.
 - **Sync Mode, Comb filter and Analog ACC, on the Snell & Wilcox MACH HD.**
@@ -179,6 +188,9 @@ set is recorded.
 - **TBC, on the DataVideo SE-900, and Setup, on the DataVideo STC-100.**
   These are shown as the file names have them. No document of the maker's
   was read for either.
+- **Devices whose recording names no setting.** The AJA FS1, the For.A
+  FA-9100, the Sony Frame Memory Unit MPU-F100A and others. How each was
+  set is not recorded.
 - **The capture card.** No name on this page records a setting of the
   Blackmagic Design DeckLink Studio 4K. By the owner's account its Pedestal
   setting was on wherever a name does not say, and

@@ -52,6 +52,7 @@ class Parsed:
     take: str
     deck_more: dict[str, str] = field(default_factory=dict)     # the deck's other settings, by their marks
     marks: list[str] = field(default_factory=list)              # words that are kept and not read
+    reach: list[str] = field(default_factory=list)              # how the card was reached, where the name is silent
 
 
 MONTHS = {"january", "february", "march", "april", "june", "july", "august", "september", "october", "november",
@@ -64,6 +65,11 @@ LINK_WORDS = {"sdi": "SDI"}        # how a connection is written on a page, wher
 # Units used as a processor in pass-through: S-Video in, and the component output on to the next processor
 # unless the name gives another connection (the owner's rule for each, 2026-12-24).
 PASS_ON_COMPONENT = ("es35v", "lg")
+# Units whose output is taken to be component where a name names one last and does not say. By the owner's
+# account (2026-12-24) the Panasonic ES35V and the DataVideo STC-100 have no SDI output; of the LG RC199H
+# the owner said earlier that its component output was used unless a name says otherwise. That it was the
+# component output that was recorded is this site's reading of those words, and a box says so.
+COMPONENT_OUT = ("es35v", "stc100", "lg")
 # One word of the processors' part -> a step of the path. Longer spellings first.
 WORDS: list[tuple[re.Pattern, str]] = [(re.compile(p, re.I), step) for p, step in [
     (r"^direct$", "card"),
@@ -131,6 +137,22 @@ def _step(word: str) -> str | None:
     return None
 
 
+def reach_of(path: list[str]) -> list[str]:
+    """How the last processor's output reached the capture card, where a name does not say.
+
+    The owner's rule (2026-12-24): by SDI from any processor, unless the name says component. A unit in
+    `COMPONENT_OUT` is taken to have sent its component output. Nothing is assumed for a name with no
+    processor in it, or for one whose last word is a deck used as a processor: the rule is about processors."""
+    if not path or path[-1] == "card":
+        return []
+    if path[-1] in CONNECTIONS:
+        return ["card"]
+    last = path[-1].split()[0]
+    if _deck(last) is not None:
+        return []
+    return ["component" if last in COMPONENT_OUT else "sdi", "card"]
+
+
 def parse_name(name: str) -> Parsed:
     """Read a recording's file name: the deck, its settings, the path its signal took, and the take."""
     core = name[:-len(SUFFIX)] if name.endswith(SUFFIX) else name
@@ -169,7 +191,7 @@ def parse_name(name: str) -> Parsed:
             path.append("component")
         path.append(step)
         i += 1
-    return Parsed(_slug(core.split(None, 1)[1]), deck[0], deck[1], deck[2], path, take)
+    return Parsed(_slug(core.split(None, 1)[1]), deck[0], deck[1], deck[2], path, take, reach=reach_of(path))
 
 
 # ---- names with their marks joined by underscores (the commercial tape) --------------------
@@ -179,7 +201,7 @@ MARKED_NR = re.compile(r"^dnr(on|off)$", re.I)
 # A deck's other settings: the mark in the name -> the key the matrix spells out, and its value.
 DECK_MARKS = [(re.compile(r"^sharp(max|min)$", re.I), "sharp"), (re.compile(r"^pc([a-z]+)$", re.I), "pc"),
               (re.compile(r"^r3(on|off)$", re.I), "r3")]
-MARKED_DEVICES = {"aja": "fs1", "dps": "dps470", "dvsc": "dvsc", "dv": "se900", "es35v": "es35v", "fora": "fa9100",
+MARKED_DEVICES = {"aja": "fs1", "dps": "dps470", "dvsc": "stc100", "dv": "se900", "es35v": "es35v", "fora": "fa9100",
                   "leitch-x50": "x50", "leitch-x75-a3d": "x75a3d", "leitch-x75-pqm": "leitch", "machhd": "machhd",
                   "snellmsc": "sw"}
 MARKED_SETTING = re.compile(r"^([a-z]+?)(on|off)$", re.I)
@@ -281,10 +303,17 @@ class Row:
     marks: list[str] = field(default_factory=list)              # words of the name that are kept and not read
     folder: str = ""               # which of the matrix's folders the file is in ("" where there is one)
     sets: list[str] = field(default_factory=list)               # the sets of recordings it belongs to
+    reach: list[str] = field(default_factory=list)              # how the card was reached, by the owner's rule
 
     @property
     def steps(self) -> list[Step]:
+        """The path as the file name has it."""
         return steps_of(self.path)
+
+    @property
+    def whole(self) -> list[Step]:
+        """The path to the capture card: what the name says, then what the owner's rule adds."""
+        return steps_of(self.path + self.reach)
 
 
 class Matrix:
@@ -322,10 +351,12 @@ class Matrix:
         over = entry.get("as") or {}
         folder = str(entry.get("in") or "")
         sets = entry.get("sets") if "sets" in entry else ([folder] if folder else [])
+        path = list(over.get("path", got.path))
         return Row(entry["file"], use, why, got.id, over.get("deck", got.deck), over.get("tbc", got.deck_tbc),
-                   over.get("nr", got.deck_nr), list(over.get("path", got.path)), got.take, start,
+                   over.get("nr", got.deck_nr), path, got.take, start,
                    corrected=bool(over), note=str(entry.get("note") or ""), deck_more=dict(got.deck_more),
-                   marks=list(got.marks), folder=folder, sets=[str(name) for name in sets or []])
+                   marks=list(got.marks), folder=folder, sets=[str(name) for name in sets or []],
+                   reach=[] if marked else reach_of(path))
 
     def view(self, name: str) -> "Matrix":
         """One set of the recordings as a matrix of its own: its rows, and the scene with what the set
@@ -383,6 +414,9 @@ class Matrix:
                 raise MatrixError(f"device {key!r} points at {label!r}, which devices.yml does not have")
             if stated.get("deck") and stated["deck"] not in self.decks:
                 raise MatrixError(f"device {key!r} points at the deck {stated['deck']!r}, which is not a deck here")
+            for name in stated.get("unsaid") or {}:
+                if name not in self.settings and name not in (stated.get("settings") or {}):
+                    raise MatrixError(f"device {key!r} has a rule for {name!r}, which the matrix does not spell out")
 
     def private_words(self) -> list[str]:
         """The words of each file name that is found by a pattern because it must not be written down.
@@ -472,9 +506,18 @@ class Matrix:
         words += [self.setting(step.key, name, value) for name, value in step.settings.items()]
         return ", ".join(words + ([after] if after else []))
 
-    def path_label(self, row: Row) -> str:
-        """The processors in signal order: 'For.A FA-9100 -> component -> Leitch ..., TBC: On'."""
-        steps = row.steps
+    def unsaid(self, step: Step) -> list[str]:
+        """The settings of a device that its name leaves out and its owner has given a rule for
+        ('Sync Mode: TBC'): `unsaid` on the device in the matrix. A setting the name gives is not among them."""
+        if step.kind != "device":
+            return []
+        stated = self.devices[step.key]
+        if any(step.settings.get(name) == str(value) for name, value in (stated.get("unsaid_not_if") or {}).items()):
+            return []                                    # the name says something the rule does not fit
+        rule = stated.get("unsaid") or {}
+        return [self.setting(step.key, name, str(value)) for name, value in rule.items() if name not in step.settings]
+
+    def _chain(self, steps: list[Step]) -> str:
         if not steps:
             return str(self.scene.get("no_processor_named", "no processor is named"))
         out = []
@@ -485,8 +528,25 @@ class Matrix:
                 out.append(self.step_label(step))
         return ARROW.join(out)
 
+    def path_label(self, row: Row) -> str:
+        """The processors in signal order, as the file name has them:
+        'For.A FA-9100 -> component -> Leitch ..., TBC: On'."""
+        return self._chain(row.steps)
+
+    def whole_label(self, row: Row) -> str:
+        """The path to the capture card, with what the owner's rule adds where the name is silent."""
+        return self._chain(row.whole)
+
+    def shown_label(self, row: Row) -> str:
+        """The path with the connection the card was reached by, and the card left off: every path ends at
+        it. For a list or a band of words. A path that is the card alone keeps it."""
+        steps = row.whole
+        if len(steps) > 1 and steps[-1].key == "card" and steps[-2].kind == "link":
+            steps = steps[:-1]
+        return self._chain(steps)
+
     def label(self, row: Row) -> str:
-        return self.deck_label(row) + ARROW + self.path_label(row)
+        return self.deck_label(row) + ARROW + self.whole_label(row)
 
     # ---- what is open ----------------------------------------------------------------------
 

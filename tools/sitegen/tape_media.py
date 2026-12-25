@@ -198,7 +198,7 @@ def _lines(matrix: tape.Matrix, row: tape.Row) -> list[tuple[str, str]]:
     bold, plain = ImageFont.truetype(FONT_BOLD, 13), ImageFont.truetype(FONT, 13)
     out = [(line, "bold") for line in _wrap(probe, matrix.deck_label(row), bold, WIDTH - 12)]
     # Noto Sans has no arrow, so the band joins the steps of a path with the mark it does have
-    path = matrix.path_label(row).replace(tape.ARROW, " \u203a ")
+    path = matrix.shown_label(row).replace(tape.ARROW, " \u203a ")
     out += [(line, "plain") for line in _wrap(probe, "\u203a " + path, plain, WIDTH - 12)]
     return out
 

@@ -111,9 +111,9 @@ file names are read as those two.[@dps-470-manual pp.27-28; @dps-470-manual p.32
   high-end broadcast VCRs."[@dps-470-manual p.32]
 - **TBC Mode: Extreme.** The manual's second choice is not called Extreme.
   It reads: "Head Switch used for home type or extreme head switch
-  VCRs."[@dps-470-manual p.32] The file name's "Extreme" is read here as
-  that choice. That reading is this page's, and the owner has not yet
-  confirmed it.
+  VCRs."[@dps-470-manual p.32] By the owner's account the menu on the
+  unit's front panel has the word "Extreme", and the owner takes it to be
+  the choice the manual calls Head Switch.
 
 The manual's list of specifications repeats the brochure's three figures
 for frequency response.[@dps-470-manual p.42]
@@ -157,8 +157,8 @@ entries below quote the list of advanced controls on that disc. For each
 setting the list has one line on what it does, its choices, and the choice
 the unit is delivered with.
 
-- **3D Comb Decoding: On.** The file names have "comb on", read here as
-  this setting. The list says of it: "Enables 3D comb filtering for
+- **3D Comb Decoding: On.** The file names have "comb on", which the owner
+  confirms is this setting. The list says of it: "Enables 3D comb filtering for
   composite video inputs".[@harris-x50-param-list p.25] Its choices are
   "Off" and "On", and "On" is the one the unit is delivered with. The
   manual counts the decoder among the unit's features, as a "12-bit
@@ -216,9 +216,9 @@ the choice the unit is delivered with.
   be time base corrected by the unit's TBC
   circuitry."[@harris-x75-param-list p.119] The choices are "Auto", "On"
   and "Off", and "Auto" is the one the unit is delivered with. The file
-  names have "TBC on" and "TBC off", read here as the second and third of
-  those. The manual says what the corrector is for where it describes the
-  unit's TBC light. When the light is on: "The internal time base corrector
+  names have "TBC on" and "TBC off", which the owner confirms are the second
+  and third of those. The manual says what the corrector is for where it
+  describes the unit's TBC light. When the light is on: "The internal time base corrector
   is operating and correcting the input signal, usually for heterodyned
   signals from sources such as a VTR."[@leitch-x75-manual p.147]
 - **TBC Mode: Off.** The same setting, turned
@@ -268,8 +268,8 @@ is selected."[@leitch-x75-manual p.84]
   to be time base corrected by the unit's TBC
   circuitry."[@harris-x75-param-list p.140] The choices are "Auto", "On"
   and "Off", and "Auto" is the one the unit is delivered with. The file
-  names have "TBC off" and "TBC on", read here as the third and second of
-  those.
+  names have "TBC off" and "TBC on", which the owner confirms are the third
+  and second of those.
 - **TBC Mode: On.** The same setting, turned
   on.[@harris-x75-param-list p.140] The manual's description of the TBC
   light and its table of specifications cover both modules, and
@@ -294,7 +294,8 @@ The five marks in the file name are five controls of the unit's analog
 input. The names used here are the manual's. The manual quoted is the one
 for Version 4 of the unit, and the manual for Version 3 describes the same
 five controls in the same words. Which version this unit is was not
-recorded.
+recorded, and by the owner's account nothing on its outside tells the two
+apart.
 
 - **Analog pedestal in: On.** "Selecting this option allows the composite
   source (NTSC only) to be treated as if a pedestal is

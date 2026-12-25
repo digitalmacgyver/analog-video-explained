@@ -40,7 +40,6 @@ written). `site/site.yml` is the record; this table is the summary.
 | | Black and white clipping on a home tape | `blogs/tape_comparison/clipping.md` | written 2026-12-24, not yet pushed |
 | | A commercial tape, deck by deck | `blogs/tape_comparison/commercial_decks.md` | written 2026-12-24, not yet pushed |
 | | A commercial tape, processor by processor | `blogs/tape_comparison/commercial_processors.md` | written 2026-12-24, not yet pushed |
-| | A "wild" tape | | planned |
 | | Two ways to measure: a chart, and real footage with no reference | | planned |
 | Reference | Glossary | `blogs/reference/glossary.md` | live |
 | | NTSC in numbers | `blogs/reference/ntsc_numbers.md` | live |
@@ -294,10 +293,9 @@ figures for the four recordings that could be measured. Their notice says
 that this is one scene of one tape and no verdict on a device. The high
 quality source followed the same day: one scene of a commercially made VHS
 tape, on four decks and from one deck through a set of processors (below,
-"The comparison on a commercial tape"). Still planned:
-- A low quality "wild" source: a consumer copy of a copy of handheld
-  camcorder footage. Jitter, weak sync, dropouts. Does the processor hold a
-  stable picture at all?
+"The comparison on a commercial tape"). The low quality "wild" source of
+the first plan is the home tape: its owner said so on 2026-12-24, so no
+third tape is planned. Still planned:
 - A page on method: what a chart can measure and real footage cannot, and
   the reverse (measures that need no reference).
 
@@ -374,49 +372,112 @@ switches every page to a YouTube link if that is ever outgrown. YouTube
 appears as a plain link, never an embedded frame, so the pages load nothing
 from other sites.
 
-## After the site is live: end cards and YouTube
+## End cards and YouTube
 
-Waits for the live address, so that no video carries a link that does not
-work.
+Built on 2026-12-24, on the author's word that day ("you can start on the
+end cards"). The site was live, and each of the nine articles' addresses
+answered when the cards were made.
 
-- **End card.** One closing card per video, about 15 seconds: the article's
-  title, the site's short address, a QR code to the article, and the next
-  video. The right-hand third is left clear for YouTube's end-screen
-  buttons. It is rendered as its own clip and joined on
-  (`production.join`), so no act is rendered again.
-- **YouTube descriptions.** `tools/sitegen/youtube_meta.py` (to write) makes
-  each video's description: one paragraph, the article's address, the
-  series list with addresses, and a chapter list from the timing file.
+- **End card.** `viz/end_card.py` renders one 15-second card for each
+  video: the series' mark and name, the article's title, a QR code of the
+  article's address, the site's address, and the next video over an empty
+  frame. It is joined to the finished video as a new file
+  (`/wintmp/analog_video/blog/youtube/<video>/<name>_with_end_card.mp4`),
+  so no act was rendered again and no finished video was changed.
+- **YouTube files.** `tools/youtube_meta.py` writes `title.txt`,
+  `description.txt` (the article's address, a chapter list from the joined
+  video's timing file with the card as its last chapter, the next video,
+  the series, the site and the repo) and `end_screen.txt` (what to put
+  where on YouTube's end screen) beside each.
+- **Reviewed** by a fresh reader before the commit, with the answers'
+  change. Its findings were put right test first: a chapter named for an
+  act it hardly held, notes that gave 15 seconds whatever the card's
+  length, a join that checked too little, and tests of the card that could
+  not fail.
 - **Ids.** Each video's id goes in `site/site.yml` when it is uploaded; the
-  page then shows "Watch on YouTube" under its player.
+  page then shows "Watch on YouTube" under its player, and
+  `youtube_meta.py`, run again, links the uploaded videos in every
+  description.
+
+As built, against the plan:
+
+- The plan kept "the right-hand third" clear. The card keeps a little more
+  (from 56% across), and marks the place for YouTube's picture of the next
+  video with an empty frame, because YouTube's help pages give no size or
+  place for its elements.
+- The card is a running stage, not a still: the mark wobbles. A still card
+  of 15 seconds would have been the one stretch of the series in which
+  nothing moves.
+- **The site's own copies carry no end card.** A reader of the site is
+  already on the article the card points to, and the page has its own link
+  to the next one. This is a choice the author can reverse: pointing a
+  page's `video.file` at the joined copy would do it.
+- After the last video the card says "From the start: Part 1".
+
+Known loose ends:
+
+- The cards were read back by a decoder, not scanned with a phone from a
+  screen.
+- The frame for the next video is empty until the uploader lays YouTube's
+  element over it. If no element is placed, the frame stays empty.
+- Nothing was uploaded. The descriptions link each video's article until
+  its id is in `site.yml`.
+- A title of at most 100 characters is assumed; YouTube's help pages that
+  were read do not state the limit.
 
 ## Needed from the author
 
 - The nine YouTube ids, when the uploads exist. A page then shows "Watch on
   YouTube" under its player.
-- A word on the end cards (above), now that the site has an address.
-- For the comparison on a real tape (each is also listed by
-  `build_site.py --todo` and shown on the page until answered):
-  what `sonyframestore` and `bmasdi` are; which setting of the DPS 470
-  `dpstbc1` names; whether "Extreme" is the manual's "Head Switch"; where
-  the signal went in the recording that names a deck and no processor; how
-  the last device's output reached the capture card in the first round;
-  what the one file found by a pattern is; whether the recordings came from
-  one playback or many; which version of the preprocessing made the clips;
-  whether raw captures of the first round exist.
-- Whether the clips may be published, now that they are cut to the 1.65
-  seconds of the scene with no face in view.
-- For the comparison on a commercial tape (each is also listed by
-  `build_site.py --todo` and shown on its page until answered): whether
-  `dvsc` is the DataVideo STC-100; what `b2` and the `01` after `trimmed`
-  mean; whether `tbc`, `sharp`, `pc` and `r3` in the names are the
-  controls the decks' manuals describe; how the DPS 470 and the Leitch
-  X75-PQM were set; whether each recording was a playback of its own;
-  which release of the tape it is.
-- Whether clips and freeze frames of a commercial film may be published,
-  and if so how much of the scene (`shown` in the matrix shortens it).
+- **Whether the film's pictures may be published** (the commercial tape's
+  clips and freeze frames), and if so how much of the scene (`shown` in the
+  matrix shortens it). Until then the built site is not pushed.
+- **Whether the home tape's clips may be published**, now that they are cut
+  to the 1.65 seconds of the scene with no face in view.
+- For the home tape (each is also listed by `build_site.py --todo` and
+  shown on the page until answered): what `bmasdi` is; where the signal
+  went in the one recording that names a deck and neither a processor nor
+  `direct` (the JVC SRMV50 with its corrector on); whether the recordings
+  came from one playback or a playback each; which version of the
+  preprocessing made the clips; whether the original capture files of the
+  first round still exist.
+- For the commercial tape: what `b2` and the `01` after `trimmed` mean;
+  whether `tbc` on the JVC and the Mitsubishi is the one control each has
+  for its corrector and its noise reduction together; which release of the
+  tape it is.
 - Which recordings to show. The switches in `recordings.yml` are a first
   guess from the owner's review of January 2026.
+
+Answered on 2026-12-24, second round (verbatim in
+`site/prompt_2026-12-24_answers_2.txt`):
+
+- **Push:** the four commits then on `main` were pushed on the author's
+  word. The built site (`gh-pages`) was not, because the two questions about
+  publishing pictures above were not answered.
+- **`dvsc`** is the DataVideo STC-100.
+- **`pc`, `r3` and `sharp`** are the controls the pages took them for.
+- **A name that gives no setting:** the DPS 470 was at Sync Mode TBC and TBC
+  Mode Normal, and the Leitch X75-PQM had its TBC off (`unsaid` on a device
+  in a matrix; a recording's box shows the rule as the owner's).
+- **The commercial tape:** each recording was a separate playback; how many
+  times the tape had been played is not known.
+- **`sonyframestore`** is a Sony Frame Memory Unit MPU-F100A.
+- **"Extreme" on the DPS 470** is the word on the unit's own menu, and the
+  owner takes it to be the manual's Head Switch.
+- **The last connection:** where a name does not say, SDI from any
+  processor; component from the Panasonic ES35V and the DataVideo STC-100,
+  which have no SDI output (`reach_of` in `tools/sitegen/tape.py`).
+- **The file with the tape's title in its name** is a capture made by a
+  video company, pipeline unknown. It stays switched off.
+- **The home tape is the "wild" tape** of the first plan. The planned third
+  tape is taken out.
+- **`tbcOn`/`tbcOff` on the X75s and `combOn` on the X50** are the settings
+  the pages took them for. The owner doubts that the MACH HD's version
+  matters and asked whether a difference is known. The two manuals' text
+  was compared: the controls these pages quote read the same in both, and
+  the one addition found in version 4 is an optional Dolby E audio decoder.
+- **End cards:** begin (step 8 of the first plan). Done the same day: see
+  "End cards and YouTube".
 
 Answered on 2026-12-24:
 

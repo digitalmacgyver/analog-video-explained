@@ -167,6 +167,24 @@ leisurely). A pace that is not the default is added to the file name, so cuts
 can be compared side by side. The picture never pauses while it is on screen:
 captions change over it.
 
+**For YouTube.** Each video ends, in the copy made for uploading, with a
+card that names its article, gives the site's address and a QR code to the
+article, and says which video is next. The finished videos themselves are
+left as they are.
+
+```bash
+./venv/bin/python viz/end_card.py --video comb --stills-only --quality medium   # one card as a still, to look at
+./venv/bin/python viz/end_card.py --jobs 3      # every card, each joined to its video (about 2 minutes)
+./venv/bin/python tools/youtube_meta.py         # each video's title, description with chapters, and end screen notes
+```
+
+The files go to `/wintmp/analog_video/blog/youtube/<video>/`:
+`<name>_with_end_card.mp4` is the one to upload, `title.txt` and
+`description.txt` are what to type and paste, and `end_screen.txt` says what
+to put where on YouTube's end screen. Once a video is uploaded, its id goes
+in `site/site.yml` (`youtube:` on its page) and `youtube_meta.py` is run
+again, so that every description links the uploaded videos.
+
 Chapter 2 also lets you size each fault it demonstrates: `--drum` (the drum's
 speed while it runs slow, default 0.5), `--tape` (the tape's speed while it
 runs fast, default 2), `--stretch` (default 1.5) and `--wobble` (how early or
@@ -205,6 +223,8 @@ site/                         the website: pages and order (site.yml), sources, 
 tools/sitegen/                the website's build: citations, placeholders, charts, tables from the data
 tools/build_site.py, serve_site.py, check_links.py, publish_site.py    build, preview, link check, publish
 tools/tape_media.py           the tape comparison's clips and freeze frames
+viz/end_card.py               the card at the end of each video, joined to the copy for YouTube
+tools/youtube_meta.py         each video's YouTube title, description, chapter list and end screen notes
 tools/docs_index/             scripts that build the reference index
 docs/reference_index.md       how the reference index is organised
 ```

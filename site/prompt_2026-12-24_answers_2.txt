@@ -1,0 +1,34 @@
+Go ahead and push to origin the committed changes here.
+
+dsvc would be a typo of dvsc which is the DataVideo STC-100
+
+For question 7, you have correctly intuited the setting labels.
+
+8 If not specified DPS 470 would be sync mode TBC and TBC mode normal, X75-PQM would be TBC Off
+
+9 each recording was a separate playback it is unknown how many times the tape has been played.
+
+10. Sonyframestore is a Sony; Frame Memory Unit MPU-F100A
+
+11. The menu option on the front panel is literally labeled "extreme" in the product UI, but yes I thikn it's the head swtich mode.
+
+12. If not specified as as component assume SDI from any of the processors except for dvsc and es35v which aren't capable of SDI output.
+
+13. Are there any cases where a deck is named but it does not say _direct_?
+
+14. The tape title one is a professional capture made by a video company, pipeline unknown.
+
+15. What do you mean by "no clipping feature"
+
+17. Yes the home video is the "wild tape" example.
+
+18. Yes, I'm not sure Mach HD versions are significat, there is no external badging that differentiates. Do you percieve a signficant difference?
+
+19. Yes, you can start on the end cards.
+
+I realize this hasn't answered all questios - resolve the ones these address and then rephrase any more missing questions.
+
+
+--- A second message, the same day, while those answers were being applied ---
+
+And for the rephrased question, when asking what varios parts of filenames signify, include the full filename and path to the file to try to jog my memoyr.

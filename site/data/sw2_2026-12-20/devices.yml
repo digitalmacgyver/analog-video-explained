@@ -58,9 +58,7 @@ file_name_rules:
 # settings. `build_site.py --todo` lists each line, and the device's section
 # of the settings page says the same in its own words. Take a line out when
 # it is settled.
-settings_open:
-  DPS-470:
-    - "the owner has not said whether tbcExtreme is the TBC Mode that the unit's manual calls Head Switch (the manual's two choices are Normal and Head Switch)"
+settings_open: {}
 
 # The page that says what each control does. Every box of settings links to
 # its device's section there (a heading that is the device's name).
@@ -81,7 +79,7 @@ marks:
     syncmodeSyn: {control: "Sync Mode", state: "Synchronizer"}
     syncmodeTbc: {control: "Sync Mode", state: "TBC"}
     tbcNormal: {control: "TBC Mode", state: "Normal"}
-    tbcExtreme: {control: "TBC Mode", state: "Extreme"}     # the file name's word; the manual's second choice is "Head Switch"
+    tbcExtreme: {control: "TBC Mode", state: "Extreme"}     # the word on the unit's own menu (the owner, 2026-12-24), who takes it to be the manual's "Head Switch"
   Hotronic-AT61:
     normalOn: {control: "Normal", state: "On"}
     fieldOn: {control: "Field", state: "On"}

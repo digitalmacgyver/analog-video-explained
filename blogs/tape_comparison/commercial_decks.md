@@ -111,6 +111,8 @@ tape: {{tape-fact deck-names}}. Each has a time base corrector of its own
 that can be switched off, and a recording's name says which way it was set.
 Some names give another setting of the deck as well, and the table shows
 it. Where a name says nothing of a setting, the table has "not recorded".
+By the owner's account each recording is a separate playback of the tape.
+How many times the tape had been played before is not known.
 
 **The path.** It is the same for every recording: the deck's S-Video output
 to the S-Video input of the capture card, a Blackmagic Design DeckLink
@@ -145,7 +147,8 @@ Nothing else about how a deck was set is recorded.
   `sharpMAX` and `sharpMIN`. The manual has one control for sharpness,
   which it calls the PICTURE control: "Adjusts the picture sharpness during
   playback."[@panasonic-ag-1980-manual p.14] It does not name the two ends
-  of the control's travel. Max and Min are the words of the file names.
+  of the control's travel. Max and Min are the words of the file names, and
+  the owner confirms that they mean this control at its two ends.
 - **TBC, on the Panasonic AG-DS555.** "When this switch is set to ON, video
   signals with suppressed jitter are
   output."[@panasonic-ag-ds555-service-manual p.18] Of the other position
@@ -261,10 +264,11 @@ This page cannot tell you:
   chart to compare with. There is none of this scene. A picture that looks
   sharper or cleaner is easier to watch, and nothing here shows that it is
   closer to what is on the tape.
-- **Why two recordings differ.** No two playbacks of an analog tape are
-  truly identical, as the recordings' owner points out. Two recordings
-  whose names differ in one setting may differ in other things too, and
-  settings that are not in a name were not recorded.
+- **Why two recordings differ.** Each recording is a playback of its own,
+  and no two playbacks of an analog tape are truly identical, as the
+  recordings' owner points out. Two recordings whose names differ in one
+  setting may differ in other things too, and settings that are not in a
+  name were not recorded.
 - **What a deck did by itself.** Every recording also passed through the
   capture card's S-Video input and the owner's preparation. Both are the
   same for all, so they do not explain a difference between two

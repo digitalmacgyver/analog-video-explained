@@ -318,7 +318,8 @@ def test_everything_open_about_the_devices_is_listed_whatever_the_pages_ask_for(
                                                           "DPS-470": ["the owner has not said"]}))
     assert asked.open_items() == ["DPS 470 (DPS-470): the owner has not said",
                                   "Harris X50 (Leitch-X50): no manual was found for it"]
-    assert set(ev.open_items()) >= set(ev.open_settings("DPS-470")) != set()
+    assert set(asked.open_items()) >= set(asked.open_settings("DPS-470")) != set()
+    assert ev.open_settings("DPS-470") == []                   # the owner answered it on 2026-12-24
 
 
 def test_a_device_whose_model_is_still_open_is_not_found_by_its_makers_name_alone(ev):

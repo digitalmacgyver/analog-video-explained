@@ -111,7 +111,9 @@ seconds of it.
 **The deck.** A Panasonic AG-DS555 played the tape for every recording,
 with its own time base corrector off. That is what the recordings' names
 say. Only the name of the recording with no processor says how the deck's
-noise reduction was set: off.
+noise reduction was set: off. By the owner's account each recording is a
+separate playback of the tape. How many times the tape had been played
+before is not known.
 
 **The paths.** The deck's S-Video output went to the processor. From most
 of the processors the picture went on to the capture card, a Blackmagic
@@ -123,24 +125,24 @@ after the processor changes it. Some recordings are different:
   card's S-Video input. The card's own conversion of an S-Video signal is
   part of it. Part 1 measured that conversion on a test chart, in
   {{page eval-svideo "S-Video in, and the capture card alone"}}.
-- **Two units have no SDI output.** The Panasonic ES35V and the unit marked
-  "dvsc" sent their analog component outputs to the capture card's
+- **Two units have no SDI output.** The Panasonic ES35V and the DataVideo
+  STC-100 sent their analog component outputs to the capture card's
   component inputs. The card's conversion of an analog signal is part of
   those two recordings as well. The Panasonic ES35V is a combined DVD and
-  VCR unit, used here as a processor: S-Video in, component out.
+  VCR unit, used here as a processor: S-Video in, component out. The
+  DataVideo STC-100 is the standards converter of Part 1, where it was
+  recorded the same way.
 
 {{tape-recordings}}
-
-A device whose maker and model its owner has not yet confirmed appears
-under the word its file name uses. It is listed under
-[Details not yet confirmed](#details-not-yet-confirmed).
 
 ### Settings named in the recordings
 
 Hold the pointer over a recording's name, or tap it, and a box lists the
-deck, each device and each setting that the recording's file name gives.
-The same box opens from the names under the comparison and under the freeze
-frames. Nothing else about how a device was set is recorded.
+deck, each device and each setting of that recording. The same box opens
+from the names under the comparison and under the freeze frames. Most of
+its lines are what the file name gives. A few come from the owner's rule
+for what a name leaves out, and the box says which lines those are. How a
+device was set beyond that is not recorded.
 
 - **Analog TBC, on the Harris X50, and TBC Mode, on the Harris X75-A3D.**
   Each is the unit's own time base corrector, on or off. Part 1's page of
@@ -155,16 +157,19 @@ frames. Nothing else about how a device was set is recorded.
   tests that the two formats are always the same.
   [Snell & Wilcox MACH HD](../evaluation/device_settings.md#snell--wilcox-mach-hd)
   on Part 1's page has the other two.
-- **Processors whose recording names no setting.** The AJA FS1, the DPS 470,
-  the DataVideo SE-900, the For.A FA-9100, the Leitch X75-PQM, the Snell &
-  Wilcox MACH I M.Sc, the Panasonic ES35V and the unit marked "dvsc". How
-  each was set is not recorded. Two of them have settings that are meant
-  for a tape. The DPS 470 has a Sync Mode and a TBC Mode, described under
-  [DPS 470](../evaluation/device_settings.md#dps-470) on Part 1's page. The
-  Leitch X75-PQM has a TBC Mode, under
-  [Leitch X75-PQM](../evaluation/device_settings.md#leitch-x75-pqm). How
-  those were set here is among the
-  [details not yet confirmed](#details-not-yet-confirmed).
+- **Sync Mode and TBC Mode, on the DPS 470, and TBC Mode, on the Leitch
+  X75-PQM.** Neither recording's name gives a setting. The owner's rule
+  for a name that does not say: the DPS 470 was at Sync Mode TBC and TBC
+  Mode Normal, and the Leitch X75-PQM had its TBC Mode off. The box of each
+  recording shows these settings and says they are the owner's rule and not
+  in the name. What either setting did to this picture was not measured.
+  Part 1's page of settings quotes the manuals on them:
+  [DPS 470](../evaluation/device_settings.md#dps-470),
+  [Leitch X75-PQM](../evaluation/device_settings.md#leitch-x75-pqm).
+- **Processors whose recording names no setting.** The AJA FS1, the
+  DataVideo SE-900, the For.A FA-9100, the Snell & Wilcox MACH I M.Sc, the
+  Panasonic ES35V and the DataVideo STC-100. How each was set is not
+  recorded.
 - **TBC off, on the deck.** Every recording on this page was played on the
   Panasonic AG-DS555 with its own time base corrector off. Of that
   position the deck's manual says: "OFF: The TBC is not activated. (Bypass
@@ -243,10 +248,10 @@ This page cannot tell you:
   chart to compare with. There is none of this scene. A picture that looks
   sharper or cleaner is easier to watch, and nothing here shows that it is
   closer to what is on the tape.
-- **Why two recordings differ.** No two playbacks of an analog tape are
-  truly identical, so some of a difference may be the playback's. Settings
-  that are not in a name were not recorded. For most of these processors no
-  setting is in the name.
+- **Why two recordings differ.** Each recording is a playback of its own,
+  and no two playbacks of an analog tape are truly identical, so some of a
+  difference may be the playback's. Settings that are not in a name were
+  not recorded. For most of these processors no setting is in the name.
 - **What a processor did by itself.** Every recording also passed through
   the owner's preparation. Some passed through an analog input of the
   capture card as well: the one with no processor, and those recorded from

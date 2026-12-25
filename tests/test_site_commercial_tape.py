@@ -66,7 +66,8 @@ def test_a_processor_and_how_its_output_reached_the_card():
     assert read("twister_ds555tbc0_svideo_snellmsc_sdi_trimmed").path == ["sw", "sdi", "card"]
     assert read("twister_ds555tbc0_svideo_Leitch-X75-PQM_sdi_trimmed").path == ["leitch", "sdi", "card"]
     assert read("twister_ds555tbc0_svideo_es35v_component_trimmed").path == ["es35v", "component", "card"]
-    assert read("twister_ds555tbc0_svideo_dvsc_component_trimmed").path == ["dvsc", "component", "card"]
+    # the owner, 2026-12-24: `dvsc` is the DataVideo STC-100
+    assert read("twister_ds555tbc0_svideo_dvsc_component_trimmed").path == ["stc100", "component", "card"]
 
 
 def test_a_processors_settings_follow_its_name():
@@ -151,7 +152,20 @@ def test_a_path_ends_at_the_capture_card_by_the_connection_named(matrix):
 
 def test_what_is_not_confirmed_is_listed(matrix):
     lines = " ".join(matrix.open_items())
-    assert "b2" in lines and "dvsc" in lines
+    assert "b2" in lines and "release of the tape" in lines
+    for answered in ("dvsc", "DPS 470 was set", "X75-PQM's own corrector", "one playback", "`sharp`"):
+        assert answered not in lines, answered             # the owner's answers of 2026-12-24
+
+
+def test_the_owners_answers_about_the_commercial_tapes_processors(matrix):
+    arrow = "\u2192"
+    assert matrix.path_label(matrix.row("ds555tbc0-dvsc-component")) == \
+        f"DataVideo STC-100 {arrow} component {arrow} Blackmagic Design DeckLink Studio 4K"
+    assert "no SDI output" in matrix.device_note("stc100") and "owner" in matrix.device_note("stc100")
+    assert matrix.unsaid(matrix.row("ds555tbc0-dps-sdi").steps[0]) == ["Sync Mode: TBC", "TBC Mode: Normal"]
+    assert matrix.unsaid(matrix.row("ds555tbc0-leitch-x75-pqm-sdi").steps[0]) == ["TBC Mode: Off"]
+    assert matrix.unsaid(matrix.row("ds555tbc0-aja-sdi").steps[0]) == []
+    assert all(row.reach == [] for row in matrix.rows)       # these names say how the card was reached
 
 
 def test_where_a_recordings_file_is(matrix):
@@ -452,9 +466,9 @@ def test_a_box_follows_the_signal_through_a_processor_to_the_card(tapes, site):
 def test_what_is_open_is_each_pages_own(tapes, site):
     vcrs = soup_of(tapes.shortcodes()["tape-open"]([], on(site, VCRS))).get_text(" ")
     processors = soup_of(tapes.shortcodes()["tape-open"]([], on(site, PROCESSORS))).get_text(" ")
-    assert "b2" in vcrs and "dvsc" not in vcrs
-    assert "dvsc" in processors and "b2" not in processors
-    assert "one playback" in vcrs and "one playback" in processors
+    assert "b2" in vcrs and "trimmed" not in vcrs
+    assert "trimmed" in processors and "b2" not in processors
+    assert "release of the tape" in vcrs and "release of the tape" in processors
     lines = tapes.open_items()
     assert len(lines) == len(set(lines)) and any(line.startswith("commercial tape: ") for line in lines)
     assert any(line.startswith("tape comparison: ") for line in lines)
@@ -557,3 +571,12 @@ def test_a_box_says_what_the_decks_manual_adds_to_a_setting(tapes, site, matrix)
     panasonic = next(row for row in pages.matrix.used if row.id == "ag1980tbc1-direct")
     assert "noise reduction" not in soup_of(pages.tip(panasonic, ctx)[1]).get_text(" ", strip=True)
     assert matrix.deck_note("ag1980") == ""
+
+
+def test_the_processors_page_gives_the_owners_settings_and_no_effect_of_them():
+    """The owner gave two settings. What they did to the picture was not measured."""
+    page = " ".join((ROOT / "blogs/tape_comparison/commercial_processors.md").read_text().split())
+    assert "was correcting the tape's timing" not in page and "was not using its corrector" not in page
+    assert "Sync Mode TBC and TBC Mode Normal" in page
+    assert "Nothing else about how a device was set is recorded" not in page
+    assert "the owner's rule" in page

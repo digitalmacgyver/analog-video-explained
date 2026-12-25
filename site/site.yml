@@ -171,7 +171,7 @@ shelves:
 
   - id: evaluation-part-2
     title: "Part 2: real tapes"
-    intro: One scene of a home tape and one of a commercial tape, through decks and processors, compared by eye. A worn copy of a copy is planned.
+    intro: One scene of a home tape, the poor source, and one of a commercial tape, the good one, through decks and processors, compared by eye.
     pages:
       - id: tape-edge
         title: The left edge of a home tape, path by path
@@ -201,11 +201,6 @@ shelves:
         summary: The same scene played on one deck with its corrector off, recorded through each of a set of processors. Put any two recordings side by side and compare the whole picture.
         series: tape-commercial
         related: [tbc, tbc-kinds]
-      - id: eval-wild-tape
-        title: A "wild" tape
-        slug: evaluation/a-wild-tape
-        summary: A consumer copy of a copy of handheld camcorder footage. Jitter, weak sync and dropouts, where a corrector earns its keep or fails.
-        status: planned
       - id: eval-two-methods
         title: "Two ways to measure: a chart, and real footage with no reference"
         slug: evaluation/two-ways-to-measure
