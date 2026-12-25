@@ -262,6 +262,8 @@ A fresh reviewer read the code and another read all 37 stills of the first final
 - The opening, act 1 and act 6 were rendered again and joined with the other acts as they were. The timing file is the same to the frame: 26,703 frames. The flash check reports nothing; the stall check reports what it did before. Frames across act 1's speed-up were read: the racing marks become a plain band for a second and a half, then the stretched marks appear at the head.
 - The earlier file is kept beside the new one in `before_flash_fix/`.
 
+**Rendered again in part on 2026-12-25** (the author's changes to titles and letters, `site/prompt_2026-12-25_answers_3.txt` and `site/prompt_2026-12-25_editorial.txt`): the title became "Why videotape playback wobbles". The opening was rendered again at 1080p60 and joined with the other acts as they were: 26,703 pictures, as before. The flash check reports nothing. The stall check reports what it did before (the opening's steady picture at full speed, and behind the cards). Frames of the new title and of each changed caption were looked at, at full and half size. The video as it was is in `before_relabel_2026-12-25/` beside it on the share. The end card and the YouTube files were made again.
+
 ### Known loose ends
 
 - Act 2's first two captions show the drum small, with the lower half of the frame empty until the tape panel arrives.

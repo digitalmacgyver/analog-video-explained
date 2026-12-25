@@ -92,7 +92,7 @@ def test_the_two_maps_share_one_megahertz_axis_that_starts_at_nothing():
 # ---------------------------------------------------------- colors and type
 
 def test_this_appendix_adds_no_color_of_its_own():
-    assert cp.CARRIER == rp.CARRIER and cp.COLOR == rp.COLOR                 # appendix E's things keep appendix E's colors
+    assert cp.CARRIER == rp.CARRIER and cp.COLOR == rp.COLOR                 # appendix C's things keep appendix C's colors
     palette = {rp.CARRIER, rp.COLOR, style.SIGNAL, style.TEXT, style.MUTED, style.PANEL, style.SURFACE, rp.GAP_FILL}
     assert {cp.CARRIER, cp.COLOR, cp.BRIGHTNESS, cp.ROAD, cp.SHADE, cp.WIRE} <= palette
     assert cp.BRIGHTNESS == style.SIGNAL                                     # brightness is the picture signal's own yellow
@@ -415,7 +415,7 @@ def test_the_map_stage_is_lint_clean_with_everything_showing_and_with_the_later_
 
 def test_the_opening_shows_the_television_and_the_map_of_what_its_signal_is_made_of():
     tv = cp.raster(LINES, rf.POST)
-    panels = cp.hook_panels(tv, "Fitting color onto tape", "Analog video from the ground up \u00b7 Appendix F")
+    panels = cp.hook_panels(tv, "Fitting color onto tape", "Analog video from the ground up \u00b7 Appendix D")
     assert panels["crt"].model is tv
     chart = panels["map"]
     assert chart.box == cl.HOOK_MAP and chart.axis is cl.HOOK_AXIS

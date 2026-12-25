@@ -1,6 +1,6 @@
 """Layout grid for the color-under appendix: where every panel of its stages sits, and the axes panels share.
 
-Same frame, margins, title, caption band and two columns as appendix E
+Same frame, margins, title, caption band and two columns as appendix C
 (`avlib/rf_layout.py`): a narrow left column for small televisions, a gauge
 or a diagram, a wide right column for what the act is about.
 
@@ -38,7 +38,7 @@ TOP, BOTTOM = rl.TOP, rl.BOTTOM
 HEADING_UP = rl.HEADING_UP                   # from a panel's top to its heading's baseline
 LABEL_X = rl.LABEL_X                         # right-hand edge of the figures beside a signal plot
 LINES = rl.LINES                             # line periods across every plot against time
-AXIS = rl.AXIS                               # appendix E's time axis, shared by this appendix's plots
+AXIS = rl.AXIS                               # appendix C's time axis, shared by this appendix's plots
 
 # ---- carrier stage: three plots, one above another, on the one time axis
 ROW_GAP = 0.62                               # from one plot's bottom to the next one's top: room for a heading
@@ -82,7 +82,7 @@ RULER_Y = TAPE_MAP.bottom - 0.36             # baseline of the ruler's figures
 ENDS_Y = RULER_Y - 0.40                      # baseline of "slower" and "faster", and of what a megahertz is
 RULER_MARKS = tuple(range(9))                # whole megahertz that get a tick and a figure
 
-# The left column of the map stage: appendix E's small television, and under it the box that takes the signal apart.
+# The left column of the map stage: appendix C's small television, and under it the box that takes the signal apart.
 GLASS, PICTURE = rl.GLASS, rl.PICTURE
 PARTS_HEADING_Y = 0.16
 PARTS = Box(LEFT.left, LEFT.right, -2.50, -0.06)               # the diagram's room

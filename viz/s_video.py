@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """S-Video: brightness and color kept on two wires, so that a television never has to guess them apart (Manim).
 
-Appendix D of the series. A color picture starts out as two signals: how
+Appendix B3 of the series. A color picture starts out as two signals: how
 bright, and a ripple that says which color. To travel on one wire the two are
 added together, and the television at the far end has to guess them apart
-again; appendix B showed the two ways its simple guess goes wrong. The acts
+again; appendix B1 showed the two ways its simple guess goes wrong. The acts
 show the adding itself, the guess beside what was sent, and then the other
 way: a cable with a wire for each, the plug it ends in, and the same picture
 painted both ways side by side. They end with what two wires cannot do: undo
@@ -88,8 +88,8 @@ from avlib.svideo import Feed, Mix, Pair, Rewired  # noqa: E402
 DEFAULT_OUT = "/wintmp/analog_video/blog/s_video"
 NAME = "s_video"
 ACT_CHOICES = ("all", "hook", "1", "2", "3", "4", "5", "capstone")
-VIDEO_TITLE = "S-Video: color on a wire of its own"
-VIDEO_SUBTITLE = "Analog video from the ground up \u00b7 Appendix D"
+VIDEO_TITLE = "Color and brightness: S-Video"
+VIDEO_SUBTITLE = "Analog video from the ground up \u00b7 Appendix B3"
 MAX_LINES = 63                # beyond this a row is only a few pixels tall
 DEFAULT_HZ = 0.5              # a line every two seconds: slow enough to see each signal being written
 DEFAULT_PACE = 1.5            # each sentence stays up half as long again as bare reading time
@@ -148,7 +148,7 @@ def output_stem(args: argparse.Namespace, act: str | None = None) -> str:
 # ------------------------------------------------------------------- scenes
 
 class ActScene(color_scene.ActScene):
-    """An act of this video: appendix B's engine round one picture, with this video's two stages on it.
+    """An act of this video: appendix B1's engine round one picture, with this video's two stages on it.
 
     `wires` is the stage of acts 1 to 4 (the picture sent and painted, and
     three lanes of signal); `pair` is act 5's (one picture on two large
@@ -163,7 +163,7 @@ class ActScene(color_scene.ActScene):
         return min(float(lines_per_second), sp.FASTEST * self.s.lines)
 
     def picture(self, afterglow: float = AFTERGLOW) -> ColorSignal:
-        """The picture every act of this video is about: fine stripes, and green against magenta (appendix B's)."""
+        """The picture every act of this video is about: fine stripes, and green against magenta (appendix B1's)."""
         lines, cycles = self.s.lines, self.s.ripples
         self.signal = ColorSignal.raster(lines, color.detail(cycles), cycles, afterglow=afterglow)
         return self.signal
@@ -236,7 +236,7 @@ class Capstone(ActScene):
 
 
 class Hook(ActScene):
-    """What appendix B showed: a television painting color that was never sent. Then the same picture, down the other cable.
+    """What appendix B1 showed: a television painting color that was never sent. Then the same picture, down the other cable.
 
     The screen runs slowly enough for the dot to be seen at work (at full
     speed a steady picture is a still picture, and nothing on screen would
@@ -255,7 +255,7 @@ class Hook(ActScene):
         self.stage_of(sp.hook_stage(signal, feed, VIDEO_TITLE, VIDEO_SUBTITLE), period=signal.scan.period, clock=1.0)
         self.set_speed(self.calm(max(self.s.hz, self.SPEED)))
         self.open()
-        self.say("Appendix B showed this: a television painting color that was never sent.")
+        self.say("Appendix B1 showed this: a television painting color that was never sent.")
         self.look()
         self.beat("false color")
         self.change_at = at = self.moment_after(self.NOTICE)
@@ -304,7 +304,7 @@ class Act1(ActScene):
         self.sweep(arriving, until=mix.done, ok=full)           # most of a line written since the two became one
         self.beat("added together")
         # "The same as the modulated chrominance signal of the composite video signal": IEC 60933-5:1992, abstract.
-        self.say("That sum is the signal of parts 1 to 3 and Appendix B: composite video.")
+        self.say("That sum is the signal of parts 1 to 3 and Appendix B1: composite video.")
         self.sweep(ok=full)
         self.beat("composite video")
         self.close()
@@ -408,7 +408,7 @@ class Act5(ActScene):
     act = "5"
     title = "5 \u00b7 Side by side"
     FIRST = "Now feed the right-hand set a picture that was on one wire first."
-    PAYS = "It pays where the two are already apart: a video recorder's tape. See Appendix F."
+    PAYS = "It pays where the two are already apart: a video recorder's tape. See Appendix D."
 
     def renamed(self, at: float, old, new, whole_picture: bool = True) -> None:
         """Run on through a change of the right-hand screen's feed at `at`, its name changing with it."""

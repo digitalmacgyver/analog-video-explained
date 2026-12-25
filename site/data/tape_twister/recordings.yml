@@ -2,7 +2,9 @@
 #
 # One scene of a retail VHS copy of the film "Twister" was played on four
 # decks straight into the capture card, and on one deck through a set of
-# processors. This file is the matrix the owner asked for (see
+# processors. The owner, 2026-12-25: the clips may be shown and the film
+# named ("a high quality VHS release, Twister, Warner Brothers 20100, THX
+# Digitally Mastered"). This file is the matrix the owner asked for (see
 # site/prompt_2026-12-24_commercial_tape.txt): one row for each recording,
 # with a switch.
 #
@@ -92,11 +94,11 @@ decks:
     model: HR-S9600U
     settings: {pc: Picture Control, r3: Digital R3}
     # `note`: what the deck's manual adds, shown in the box of each of its recordings
-    note: 'By its manual this deck has one button, "Digital TBC/NR", for its corrector and its noise reduction together. If "TBC" in the file name is that button, the noise reduction was on or off with it.'
+    note: 'By its manual this deck has one button, "Digital TBC/NR", for its corrector and its noise reduction together. The owner confirms that "TBC" in the file name is that button, so the noise reduction was on or off with it.'
   mitsu:
     maker: Mitsubishi
     model: HS-HD2000U
-    note: 'By its manual this deck has one setting, "DNR + TBC", for its noise reduction and its corrector together. If "TBC" in the file name is that setting, the noise reduction was on or off with it.'
+    note: 'By its manual this deck has one setting, "DNR + TBC", for its noise reduction and its corrector together. The owner confirms that "TBC" in the file name is that setting, so the noise reduction was on or off with it.'
 
 # What stands between the deck and the recording, as in the home tape's
 # matrix. A device with `open` has not been identified by its owner: its
@@ -128,16 +130,21 @@ settings:
   nr: Noise reduction
 values: {"on": "On", "off": "Off", "max": "Max", "min": "Min", "edit": "Edit", "auto": "Auto", "tbc": "TBC", "normal": "Normal"}
 
+# A word of a file name that is no setting, and what the owner says it is. A recording's box shows it.
+marks:
+  b2: "the owner's own number for a batch of recordings, the second. It is not a setting."
+
 # What the owner has not confirmed. Every line here, and every `open` above,
 # completes the sentence "the owner has not said ..."; `build_site.py --todo`
-# lists them and the pages show them. Take a line out when it is settled.
+# lists them, and a page shows them with {{tape-open}} (which stops the build
+# when nothing is open, so a page has that list only while something is).
+# A line that is about one set of recordings only names it:
+#   - {sets: [vcrs], say: "what ... means"}
+# Answered on 2026-12-25, so nothing is open: `b2` (above); `01` after `trimmed` (nothing: see
+# TRIMMED in tools/sitegen/tape.py); `tbc` on the JVC and the Mitsubishi (the decks' notes); the
+# release (the tape has the number 20100).
 open_about: commercial tape
-# A line that is about one set of recordings only names it (`sets`), and is listed on that set's page.
-open:
-  - {sets: [vcrs], say: "what `b2` means in the names of five of the recordings"}
-  - {sets: [processors], say: "what `01` after `trimmed` means in the names of four of the recordings"}
-  - {sets: [vcrs], say: "whether `tbc` in the name of a JVC or Mitsubishi recording is the one control that deck's manual has for its corrector and its noise reduction together (so that TBC on means noise reduction on as well)"}
-  - "which release of the tape this is"
+open: []
 
 # ---- the recordings ----------------------------------------------------------
 recordings:

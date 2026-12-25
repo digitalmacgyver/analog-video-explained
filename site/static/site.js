@@ -51,12 +51,13 @@
 
   // The list beside the article follows the reader down the page: the section
   // marked is the last one whose heading has passed the top third of the window.
-  var links = Array.prototype.slice.call(document.querySelectorAll(".rail a"));
+  var links = Array.prototype.slice.call(document.querySelectorAll(".rail-toc a"));
   var marks = links.map(function (a) {
     return { link: a, target: document.getElementById(a.getAttribute("href").slice(1)) };
   }).filter(function (m) { return m.target; });
   if (marks.length) {
-    var waiting = false;
+    var waiting = false, marked = null;
+    var list = document.querySelector(".rail-scroll");
     var mark = function () {
       waiting = false;
       var line = window.innerHeight / 3, current = null;
@@ -69,6 +70,12 @@
         if (m === current) m.link.setAttribute("aria-current", "true");
         else m.link.removeAttribute("aria-current");
       });
+      // The list scrolls by itself, so it is moved to keep the marked section in it.
+      if (current && current !== marked && list) {
+        var at = current.link.getBoundingClientRect(), box = list.getBoundingClientRect();
+        if (at.top < box.top || at.bottom > box.bottom) list.scrollTop += at.top - box.top - (box.height - at.height) / 2;
+      }
+      marked = current;
     };
     window.addEventListener("scroll", function () {
       if (!waiting) { waiting = true; window.requestAnimationFrame(mark); }

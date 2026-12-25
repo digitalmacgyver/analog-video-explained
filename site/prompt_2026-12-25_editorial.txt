@@ -1,0 +1,36 @@
+The author's second list of editorial suggestions, 2026-12-25, sent while the first
+(site/prompt_2026-12-25_answers_3.txt) was being worked through. Verbatim, typos included.
+The letters are the ones the appendices had before they were relettered that day:
+B, C, D, E and F here are B1, B2, B3, C and D now.
+
+More editoral suggestions. Apply the same comments from my prior prompt about being opinionated, rejecting suggestions, typos and quotes, and considering new style guide rules based on these
+
+Appendix A: Let's put TBC in the title, e.g. Kinds of time base corrector (TBC); people who are searching for infomration on this topic will search for "tbc" not "time base corrector"
+
+Appendix A: Suggest "TBCs arranged by capabilities; from those that can correct a fraction of a single line to those who work with an entire video program offline in software."
+
+Appendix B: COnsider jamming the word "analog" in the description somewhere, e.g. "How color information rides on the analog black-and-white signal..."
+
+Appendix C: The summary says "a television tells color..." is that correct? I think there are lots of old fashioned dumb TVs from the analog era that just use a notch filter, and lots of devices which do this process that aren't TVs. Maybe "Video processors (such as those in many televisions)..." or "Analog video systems tell color from...." Or just leave out whomever is doing the comb filtering entirely and just focus on the techniuque, e.g. "Given the problem of separating the color information from the brightness/detail, one technique is ...."
+
+Appendix D: "..and what the plug is" is confusing without more context. If we're talking about the S-Video typical connector be a but more explicit about that. "and how the wires are terminated in the S-Video cable adapter." Also consider if we want to talk abotu that at all - in sevveral broadcast context the s-video style 4 pin connector is not used and S-Video is conveyed by two coaxial cables, one for luma and one for chroma.
+
+Appendix E: The word "analog" should be in here somewhere.
+
+Appendix F: Suggest "...in a scheme named 'color-under.'"
+
+Measuring video processors: The "fourteen devices" seems likel to get stale as we change things - is this number automaticaly genearted from an array of inputs of some kind? If not we should just say "numerous devices"
+
+  * There are two headings called "Measuring video processors" right after each other at differeent heading styles. One of these should be the section heading, and perhasps should be changed to just "Measurements" or "Practical Results" or "Real world tests" or "Measuring VCRs, TBCs, and Digitizers" given that once all the parts are done substantial focus in some parts is more on the VCRs being used (and to be sure their internal processors, but some people will come here wondering "what VCR is best") and so we want them to have access to information framed in that way.
+
+    +  The other should perhaps be called "Overview" or something.
+
+  * Of the tho, the one that lays out what happens in each part seems the primary one to me that should go first.
+
+  * "Part 2, planned, plays real tapes." is out of date.
+
+NOTE: I just realized I may be reviewing an older commit on github pages. I'll suspend my editorial comments here until we can get our local branch stable, committed, and pushed.
+
+A later message the same day, in answer to whether the home tape's clips may be public:
+
+Yes lets publish those 1.65 second edge clips (are they 1.65 seconds before or after the slowdown, or are they played at full speed without slowdown)?

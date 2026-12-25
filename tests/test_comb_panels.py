@@ -1,4 +1,4 @@
-"""Appendix C's panels: two lines on one plot, the two ripples up close, screens that mark the line compared with, the map."""
+"""Appendix B2's panels: two lines on one plot, the two ripples up close, screens that mark the line compared with, the map."""
 
 import math
 
@@ -70,7 +70,7 @@ def test_the_pair_of_screens_are_the_same_size_and_shape_as_every_screen():
         assert picture.left - glass.left == pytest.approx(cl.GLASS_X) and glass.top - picture.top == pytest.approx(cl.GLASS_Y)
     assert kl.LEFT_PICTURE.width > 1.8 * cl.SENT_PICTURE.width                # large enough for dots to be seen
     assert min(kl.KEY_ROWS) - 0.1 > cl.BOTTOM - 1e-9 and max(kl.KEY_ROWS) + 0.3 < kl.LEFT.bottom      # the key fits under them
-    assert (kl.TWO, kl.SUM, kl.DIFFERENCE, kl.MIRROR) == (cl.WIRE, cl.BRIGHT, cl.PART, cl.PAINTED)    # appendix B's grid
+    assert (kl.TWO, kl.SUM, kl.DIFFERENCE, kl.MIRROR) == (cl.WIRE, cl.BRIGHT, cl.PART, cl.PAINTED)    # appendix B1's grid
 
 
 def test_the_new_colors_stand_out_and_stay_apart_for_color_blind_viewers():
@@ -336,16 +336,16 @@ def test_the_opening_s_screen_is_chapter_1_s_and_its_lamps_follow_the_way_in_use
     simple, line = SimpleSeparator(signal), LineComb(signal)
     switch = kp.Moment()
     assert switch.at == math.inf
-    panels = kp.hook_stage(signal, simple, line, switch, "Comb filters", "Analog video from the ground up \u00b7 Appendix C")
+    panels = kp.hook_stage(signal, simple, line, switch, "Comb filters", "Analog video from the ground up \u00b7 Appendix B2")
     stage = staged(panels, tau=3.0 * L)
     crt = stage.crt
     assert crt.glass.width == pytest.approx(layout.CRT.width) and crt.x_map is layout.X_AXIS
     lit = lambda key: stage.way.chips[key].lit                               # noqa: E731
     assert lit("simple") and not lit("comb")
-    z0, z1 = comb.patch_film(C, ROWS).zone                                   # the stripes of appendix B's picture
+    z0, z1 = comb.patch_film(C, ROWS).zone                                   # the stripes of appendix B1's picture
     x = np.linspace(z0 + 0.03, z1 - 0.03, 30)
     tint = lambda: float(np.abs(np.diff(np.array([pixel(crt, xi, 5) for xi in x]), axis=1)).max())     # noqa: E731
-    assert tint() > 0.08                                                     # false color, as appendix B left it
+    assert tint() > 0.08                                                     # false color, as appendix B1 left it
     switch.at = 3.0 * L + 2.0
     stage.seek(3.0 * L + 1.0)
     assert lit("simple")
@@ -353,4 +353,4 @@ def test_the_opening_s_screen_is_chapter_1_s_and_its_lamps_follow_the_way_in_use
     assert lit("comb") and not lit("simple") and tint() < 0.02
     assert qa.lint(stage.lint_items()) == []
     titles = [item.mobject.original_text for item in stage.lint_items() if item.name.startswith("video_title")]
-    assert titles == ["Comb filters", "Analog video from the ground up \u00b7 Appendix C"]
+    assert titles == ["Comb filters", "Analog video from the ground up \u00b7 Appendix B2"]

@@ -68,10 +68,10 @@ devices:
   se900: {label: DataVideo-SE-900}
   stc100:
     label: DataVideo-StandardsConverter
-    note: It has no SDI output, by the owner's account.
+    note: It has no SDI output. By the owner's account its component output went to the capture card's component inputs, where the card made it digital.
   es35v:
     label: Panasonic-ES35V
-    note: A combined DVD and VCR unit, used here as a processor. Before another processor, the signal passed from its S-Video input to its component output. It has no SDI output, by the owner's account.
+    note: A combined DVD and VCR unit, used here as a processor. The signal passed from its S-Video input to its component output. It has no SDI output. By the owner's account, where it is the last device, its component output went to the capture card's component inputs, where the card made it digital.
   fa9100: {label: FORA-FA-9100}
   ds555: {deck: ds555}         # a deck used as a processor, after another deck
   # The owner, 2026-12-24: `leitch` is the Leitch X75-PQM, `sw` the Snell & Wilcox MACH I M.Sc, `lg` the LG RC199H.
@@ -83,9 +83,9 @@ devices:
     note: A combined DVD and VCR unit, used here as a processor. The signal passed from its S-Video input to its component output.
   # The owner, 2026-12-24: "Sonyframestore is a Sony; Frame Memory Unit MPU-F100A".
   sonyframestore: {maker: Sony, model: Frame Memory Unit MPU-F100A}
+  # The owner, 2026-12-25: not sure which device this was, so its one recording is set aside.
   bmasdi:
-    name: 'the unit marked "bmasdi" (to be confirmed)'
-    open: "which device `bmasdi` is (its one recording is left out: the device was returned)"
+    name: 'the unit marked "bmasdi"'
 
 # How a setting in a file name is written out. `{value}` stands for its value.
 settings:
@@ -109,13 +109,12 @@ settings_say:
 # Answered on 2026-12-24 and taken out: `sonyframestore`; "extreme" (the unit's own menu has that word,
 # and the owner takes it to be the manual's Head Switch); how the last processor reached the capture card
 # (`reach_of` in tools/sitegen/tape.py); the one file found by a pattern (its row says what it is).
-# Two readings of those answers are this site's and stay here until the owner confirms them.
+# Answered on 2026-12-25 and taken out: `dpstbc1` is the DPS 470 at Sync Mode TBC and TBC Mode Normal;
+# the ES35V's and the STC-100's component output went to the card's component inputs; the recording that
+# names a deck and nothing after it went straight to the card (its row has `as:`); each recording was a
+# playback of its own; what the owner's script did (the page's "Preparation of the clips"); and `bmasdi`,
+# which the owner is not sure of and sets aside.
 open:
-  - "whether `dpstbc1` in the names of December 2025 is the DPS 470 at Sync Mode TBC and TBC Mode Normal (the owner's rule for a DPS 470 whose name gives no mode is applied to them)"
-  - "whether it was the component output of the Panasonic ES35V and of the DataVideo STC-100 that was recorded where one is the last device named and the name does not say (the owner says neither has an SDI output)"
-  - "where the signal went in the recording that names a deck and no processor (the JVC SRMV50 with its corrector on: neither a processor nor `direct` is in its name)"
-  - "whether the recordings were made from one playback of the tape or from a playback each"
-  - "which version and options of the preprocessing made the clips"
   - "whether the original capture files of the recordings of December 2025 still exist (the page on clipping can give a share of the picture only for a recording whose original capture was measured)"
 
 # When each round of recordings was made, by the first word of its file names.
@@ -163,7 +162,7 @@ recordings:
   - {use: yes, file: "htsab ag1980tbc0 sw composite leitchtbc1 04"}
   - {use: yes, file: "htsab ag1980tbc1 aja 04.01"}
   - {use: no,  file: "htsab ag1980tbc1 aja 04.02", why: "A repeat take: an earlier take of the same deck and path is shown. The owner's review of January 2026 says to ignore this one."}
-  - {use: no,  file: "htsab ag1980tbc1 bmasdi 04", why: "The device was returned, so the owner's review of January 2026 leaves it out."}
+  - {use: no,  file: "htsab ag1980tbc1 bmasdi 04", why: "The owner is not sure which device the name means, and has set this recording aside. The device was returned."}
   - {use: yes, file: "htsab ag1980tbc1 direct 04.01"}
   - {use: no,  file: "htsab ag1980tbc1 direct 04.02", why: "A repeat take: an earlier take of the same deck and path is shown. The owner's review of January 2026 says to ignore this one."}
   - {use: yes, file: "htsab ag1980tbc1 dpstbc1 04.01"}
@@ -217,7 +216,8 @@ recordings:
   # (three capitals and a figure after the first word) and nothing of the name is written here.
   - {use: no,  id: one-more-file, pattern: "htsab [A-Z][A-Z][A-Z][0-9]*", why: "A capture of the tape that a video company made, by the owner's account. How it was made is not known, so it is not set beside the others."}
   - {use: yes, file: "htsab srmv50tbc0 fora 04"}
-  - {use: yes, file: "htsab srmv50tbc1 04"}
+  # The owner, 2026-12-25: this name should have had `direct` in it.
+  - {use: yes, file: "htsab srmv50tbc1 04", as: {path: ["card"]}, note: "The file name does not say where the deck's output went. By the owner's account it went straight to the capture card's S-Video input."}
   - {use: yes, file: "htsab srmv50tbc1 fora 04"}
   - {use: yes, file: "hstab ds555tbc0 Leitch-X50_tbcOff 04", start: 10}
   - {use: yes, file: "hstab ds555tbc0 Leitch-X50_tbcOn 04", start: 10}

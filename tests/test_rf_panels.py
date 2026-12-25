@@ -498,7 +498,7 @@ def test_the_receiver_stage_is_lint_clean_while_it_runs_and_while_it_tunes(since
 def test_the_opening_shows_the_signal_and_then_the_same_line_as_a_wave_in_the_same_place():
     tv = rp.raster(LINES)
     panels = rp.hook_panels(tv, rf.Carrier(tv, cycles=30.0), "Sending the picture through the air",
-                            "Analog video from the ground up \u00b7 Appendix E")
+                            "Analog video from the ground up \u00b7 Appendix C")
     assert panels["crt"].model is tv and panels["wire"].model is tv
     wire, air = panels["wire"], panels["air"]
     assert wire.box == air.box == rl.HOOK_PLOT and wire.time_axis is air.time_axis is rl.HOOK_AXIS

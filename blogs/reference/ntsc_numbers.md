@@ -31,7 +31,7 @@ exactly 63/88 of 5 MHz gives, and the second is what that figure rounded to
 3.579545 MHz gives. These pages write 15,734.26.
 
 [Part 1](../simple_cvbs_signals/article.md) explains lines, fields and
-frames. [Appendix E](../rf_broadcast/article.md#the-origin-of-the-line-rate-15734-lines-a-second)
+frames. [Appendix C](../rf_broadcast/article.md#the-origin-of-the-line-rate-15734-lines-a-second)
 explains why the rates moved when color arrived.
 
 ## Signal levels
@@ -93,7 +93,7 @@ are a fraction of a percent of a line.
 | One cycle of the subcarrier lasts | 279.37 ns, so one degree of it is 0.776 ns | [@gvg p.30] |
 | A hue error that shows | "Hue error becomes noticeable at ±10°" | [@ennes p.150] |
 
-[Appendix B](../ntsc_color/article.md) explains how one ripple carries two
+[Appendix B1](../ntsc_color/article.md) explains how one ripple carries two
 color signals, and what the burst is for.
 
 ## Bandwidth
@@ -115,7 +115,7 @@ color signals, and what the burst is for.
 | Color subcarrier | 3.579545 MHz above the picture carrier | [@pritchard p.77; @eg27 p.10; @cfr-73-682] |
 | Carrier strength at sync tip, at blanking and at white | 100%, 75% and 12½% | [@cfr-73-681; @cfr-73-682; @eg27 p.11; @ennes p.428] |
 
-[Appendix E](../rf_broadcast/article.md) explains the channel.
+[Appendix C](../rf_broadcast/article.md) explains the channel.
 
 ## Digital sampling
 

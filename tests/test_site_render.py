@@ -25,14 +25,14 @@ shelves:
     title: Explainers
     pages:
       - id: comb
-        label: Appendix C
+        label: Appendix B2
         title: Comb filters
         slug: explainers/comb-filters
         source: blogs/comb_filters/article.md
         summary: Telling color from detail.
         video: {topic: comb_filters, file: comb_filters.mp4, poster: stills/a/b.png, youtube: ""}
       - id: color
-        label: Appendix B
+        label: Appendix B1
         title: Color on one wire
         slug: explainers/color-on-one-wire
         source: blogs/ntsc_color/article.md
@@ -216,7 +216,7 @@ def test_a_link_to_another_article_becomes_a_link_to_its_page(tmp_path):
     _, soup = rendered(tmp_path, """\
         # Comb filters
 
-        See [appendix B](../ntsc_color/article.md#the-ripple) and
+        See [appendix B1](../ntsc_color/article.md#the-ripple) and
         [the measurements](../evaluation/composite.md).
         """)
     hrefs = [a["href"] for a in soup.find_all("a")]
@@ -297,7 +297,7 @@ def test_the_title_must_match_the_site_map(tmp_path):
 
 
 def test_the_series_line_under_the_title_is_dropped(tmp_path):
-    _, soup = rendered(tmp_path, "# Comb filters\n\n*Analog video from the ground up, appendix C.*\n\nFirst paragraph.\n")
+    _, soup = rendered(tmp_path, "# Comb filters\n\n*Analog video from the ground up, appendix B2.*\n\nFirst paragraph.\n")
     assert "from the ground up" not in soup.get_text()
     assert soup.find("h1") is None
 

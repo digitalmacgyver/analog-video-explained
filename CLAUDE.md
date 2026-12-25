@@ -9,14 +9,21 @@ time-base corrector (TBC) does to a messy videotape signal". The full brief is
 `animation_sketch.jpeg`.
 
 Three chapters: 1, how a television draws a picture (`viz/crt_illustration.py`,
-done); 2, why videotape wobbles (`viz/helical_scan.py`, done); 3, the time base
-corrector (`viz/time_base_corrector.py`, done). Appendices A to F go further
-(kinds of corrector, color, comb filters, S-Video, broadcasting, color-under);
-the author's request for them is `viz/series_prompt_2026-12-22.txt`. A
-(`viz/tbc_kinds.py`), B (`viz/ntsc_color.py`), C (`viz/comb_filters.py`), D
-(`viz/s_video.py`), E (`viz/rf_broadcast.py`) and F (`viz/color_under.py`):
-all are done. The README's index lists every video with its article, script
-and plan.
+done); 2, why videotape playback wobbles (`viz/helical_scan.py`, done); 3, the
+time base corrector (`viz/time_base_corrector.py`, done). Six appendices go
+further (kinds of corrector, color, comb filters, S-Video, broadcasting,
+color-under); the author's request for them is
+`viz/series_prompt_2026-12-22.txt`. A (`viz/tbc_kinds.py`), B1
+(`viz/ntsc_color.py`), B2 (`viz/comb_filters.py`), B3 (`viz/s_video.py`), C
+(`viz/rf_broadcast.py`) and D (`viz/color_under.py`): all are done. The
+README's index lists every video with its article, script and plan.
+
+**The appendices were relettered on 2026-12-25** (the author's request): B,
+C, D, E and F became B1, B2, B3, C and D, because the three about color are
+one subject in three steps. The old letters C and D now name other videos.
+The live code, tests, pages and videos use the new letters. The prompts and
+each `viz/<name>_project_plan.md` are records and keep the letters they
+were written with; each plan says so at its top.
 
 The articles are also a website (`site/`, built by `tools/build_site.py`):
 the nine explainers, an evaluation of real video processors on a perfect
@@ -107,15 +114,15 @@ Always run from the repo root with the venv's interpreter.
 ./venv/bin/python viz/time_base_corrector.py --jobs 3   # final 1080p60 to the share
 ./venv/bin/python viz/tbc_kinds.py --help           # appendix A: the same options, plus --store --drift --wobble
 ./venv/bin/python viz/tbc_kinds.py --jobs 2         # final 1080p60 to the share, about 15 minutes
-./venv/bin/python viz/ntsc_color.py --help          # appendix B: the same options, plus --ripples --slip
+./venv/bin/python viz/ntsc_color.py --help          # appendix B1: the same options, plus --ripples --slip
 ./venv/bin/python viz/ntsc_color.py --jobs 2        # final 1080p60 to the share, about 14 minutes
-./venv/bin/python viz/comb_filters.py --help        # appendix C: the same options, plus --ripples --step --frames
+./venv/bin/python viz/comb_filters.py --help        # appendix B2: the same options, plus --ripples --step --frames
 ./venv/bin/python viz/comb_filters.py --jobs 2      # final 1080p60 to the share, about 25 minutes
-./venv/bin/python viz/s_video.py --help             # appendix D: the same options, plus --ripples --picture
+./venv/bin/python viz/s_video.py --help             # appendix B3: the same options, plus --ripples --picture
 ./venv/bin/python viz/s_video.py --jobs 2           # final 1080p60 to the share, about 16 minutes
-./venv/bin/python viz/rf_broadcast.py --help        # appendix E: the same options, plus --cycles --swing
+./venv/bin/python viz/rf_broadcast.py --help        # appendix C: the same options, plus --cycles --swing
 ./venv/bin/python viz/rf_broadcast.py --jobs 2      # final 1080p60 to the share, about 10 minutes
-./venv/bin/python viz/color_under.py --help         # appendix F: the same options, plus --cycles --swing --weak
+./venv/bin/python viz/color_under.py --help         # appendix D: the same options, plus --cycles --swing --weak
 ./venv/bin/python viz/color_under.py --jobs 2       # final 1080p60 to the share, about 11 minutes
 ./venv/bin/python viz/end_card.py --video comb --stills-only --quality medium --out /wintmp/analog_video/blog/youtube/drafts
                                                     # one video's end card as a still (--video takes a page's id in site.yml)
@@ -216,7 +223,7 @@ Always run from the repo root with the venv's interpreter.
   its panels in `avlib/color_panels.py` on the grid in `avlib/color_layout.py`.
   The color is "a ripple" in every caption; it is drawn far fatter than the
   real one (`--ripples`, 36.5 to a line against the real 227.5).
-- Appendix C's machine is `avlib/comb.py`: `Film` and `MovingSignal` (a
+- Appendix B2's machine is `avlib/comb.py`: `Film` and `MovingSignal` (a
   picture that changes by row and from one picture to the next), and
   `LineComb`, `Comb2D`, `FrameComb` and `AdaptiveComb`, each a `Separator`
   that also answers `weights` and `compared`. Its panels are in
@@ -231,7 +238,7 @@ Always run from the repo root with the venv's interpreter.
 - A still of a fault should be taken on a line that shows it: ask for the
   kind of line by a landmark (`CombAct.top`, `sliding_back`), and show the
   cure on the same kind of line.
-- Appendix D's machine is `avlib/svideo.py`: `Pair` (the two signals a color
+- Appendix B3's machine is `avlib/svideo.py`: `Pair` (the two signals a color
   picture starts as, and their sum), `Mix.join(at, over)` (the adding, as
   something watched), `Feed.change(at, way)` (what a television is handed, by
   the clock) and `Rewired(first)` (a picture that was on one wire first). Its
@@ -252,7 +259,7 @@ Always run from the repo root with the venv's interpreter.
   `Station`, `Air`, `Tuner`; `Band` and `Morph` for a band that is moved or
   reshaped), the panels `avlib/rf_panels.py` (`WaveTrace`, `BandMap`) on the
   grid in `avlib/rf_layout.py`.
-- Appendix F's machine is `avlib/color_under.py`: `Recorder(scan, slow, fast,
+- Appendix D's machine is `avlib/color_under.py`: `Recorder(scan, slow, fast,
   weak)` (one `Tape` with a weak patch; the signal recorded on it as it is,
   `Direct`, and as a `SpeedCarrier` whose `read` and `counted` give it back;
   `Painted` televisions), plus the bands of signal and tape (`signal_bands`,
@@ -397,10 +404,10 @@ Always run from the repo root with the venv's interpreter.
   answers of 2026-12-24, `site/prompt_2026-12-24_answers_2.txt`). The last
   processor reached the capture card by SDI unless a name says component
   (`reach_of` in `tools/sitegen/tape.py`). The Panasonic ES35V and the
-  DataVideo STC-100 have no SDI output, by the owner's account; that their
-  component output was the one recorded where a name is silent is this
-  site's reading (`COMPONENT_OUT`), marked as such in the box and listed
-  as open. Nothing is assumed of a deck used as a processor. A DPS 470
+  DataVideo STC-100 have no SDI output: where a name is silent their
+  component output went to the capture card's component inputs
+  (`COMPONENT_OUT`; the owner confirmed it on 2026-12-25). Nothing is
+  assumed of a deck used as a processor. A DPS 470
   with no mode named was at Sync Mode TBC and TBC Mode Normal, and a
   Leitch X75-PQM with no TBC named had it off (`unsaid:` on the device in
   a matrix; `unsaid_not_if:` keeps the rule off a name it does not fit).
@@ -414,7 +421,16 @@ Always run from the repo root with the venv's interpreter.
   answers come numbered against a list of questions, some about one tape
   and some about the other. Where an answer is stretched to a case it was
   not asked about, the page says the reading is its own and the question
-  stays open (`dpstbc1` on the home tape, 2026-12-24).
+  stays open (`dpstbc1` on the home tape, 2026-12-24; the owner confirmed
+  the reading the next day, and only then was the question taken out).
+- **Where the owner puts a file name right**, the row says so in the
+  matrix (`as:` for what the name should have said, `note:` for the words)
+  and the recording's box shows the note
+  (`htsab srmv50tbc1 04`, which should have had `direct`).
+- **A page lists what is open only while something is.** `{{tape-open}}`
+  stops the build when its matrix has nothing open, so the heading over it
+  goes when the last question is answered (the commercial tape,
+  2026-12-25) and comes back with the next one.
 - **The clips** (`tools/sitegen/tape_media.py`): each recording is matched
   to one reference recording by the content of its pictures, all are cut to
   the same stretch (what they share, held to `shown` under `scene` in the
@@ -429,6 +445,13 @@ Always run from the repo root with the venv's interpreter.
   that pulls a match a frame off, so the match tries the picture moved
   sideways too (`offset`; one recording needs it). The band is drawn in
   Noto Sans, which has no arrow: a test fails on a character the font lacks.
+- **Two streams that ffmpeg stacks must carry exactly the same time
+  stamps** (`STAMP` in `tools/sitegen/tape_media.py`). A time worked out
+  with `setpts=N*.../TB` is cut short to a whole tick, so it can land one
+  tick before the other stream's; the stack then holds that picture twice,
+  and anything counted in it (`select=eq(n,...)`) comes out early. The
+  home tape's freeze frames were eight pictures early until 2026-12-25. A
+  test compares a freeze frame with the pictures of its own clip.
 - **Nothing counted or measured on those pages is typed**:
   `{{tape-count ...}}`, `{{tape-fact ...}}`, `{{tape-clipping ...}}`
   (`tools/sitegen/tapepages.py`). Clipping figures come only from the
@@ -455,8 +478,9 @@ Always run from the repo root with the venv's interpreter.
   site at the next build.
 - What the pages say of the preparation and of compression is only what
   the owner's briefing measured or what can be checked on the page. A word
-  in a file name that is not known to be a device or a setting
-  (`bmasdi`) is shown as the name has it and listed as open.
+  in a file name that is not known to be a device or a setting is shown
+  as the name has it and listed as open. `bmasdi` was one: its owner is
+  not sure what it was, so its one recording is switched off for good.
 - **Each recording's name on those pages opens a box of its settings**
   (`TapePages.tip`: the deck, each device and each setting in the signal's
   order). A Part 1 box belongs to a device and gives its settings in Part
@@ -490,9 +514,11 @@ Always run from the repo root with the venv's interpreter.
   (`twister_<deck>tbc<0|1>[_deck settings]_svideo_<path>_trimmed[NN]`). A
   deck's own settings (`sharpMAX`, `pcEdit`, `r3On`) are spelled out under
   the deck's `settings:` in the matrix, by the manual's name for the
-  control. A word the owner has not explained (`b2`) is kept as a `mark`:
-  the recording's box says it is unexplained, and the list of what is open
-  asks. A new deck or processor needs a line in `MARKED_DECK` or
+  control. A word that is no setting (`b2`, the owner's number for a
+  batch of recordings) is kept as a `mark`, and `marks:` in the matrix
+  says what it is for the recording's box; a mark with no entry there is
+  shown as unexplained. `trimmed01` is `trimmed` (the owner, 2026-12-25).
+  A new deck or processor needs a line in `MARKED_DECK` or
   `MARKED_DEVICES`.
 - **Its clips are whole pictures** (`kind: whole` in the matrix): the
   recordings' own size and speed, no band of words, no sound, H.264 at CRF
@@ -502,14 +528,19 @@ Always run from the repo root with the venv's interpreter.
   moment or a crop makes every clip again (about 10 minutes). The viewer
   has three views of whole pictures (side by side, one picture split at a
   line, one at a time) and a narrow screen starts on the last.
-- **The film's pictures are someone else's copyright.** Whether clips and
-  stills of it are published is the owner's decision: ask before any push.
-  `shown` in the matrix shortens the clips, as it does for the home tape.
+- **The film's pictures are someone else's copyright.** The owner decided
+  on 2026-12-25 that the clips and stills may be shown and the film named,
+  as fair use for research: one short scene, silent, for comparing
+  equipment. Keep it to that: no sound, no more of the film, and each page
+  says the film belongs to its owners. `shown` in the matrix shortens the
+  clips, as it does for the home tape. A push is still only on the
+  owner's word.
 - **A deck's manual is quoted for what a setting does**
   (`site/sources/decks.yml`). Where a mark in a name may not be the
   manual's control (`tbc1` on a deck whose one button is "TBC/NR"), the
-  page says "if the mark stands for that button", and the deck's `note:`
-  in the matrix puts the same caution in the box of each of its
+  page says "if the mark stands for that button" until the owner says it
+  does (the JVC and the Mitsubishi, confirmed 2026-12-25), and the deck's
+  `note:` in the matrix says the same in the box of each of its
   recordings. A manual in another language is not quoted as if it were
   the deck's English one. A manual that exists only as a scan is quoted
   after the page itself was read, not from its OCR text.
@@ -528,6 +559,29 @@ Always run from the repo root with the venv's interpreter.
   and 3, as `favicon.ico` at the site's root and `assets/icon.svg`. Every
   page names both, because a browser looks for `/favicon.ico` by itself
   only at the root of a domain and this site sits in a folder of one.
+- **Every page but the home page has the way back beside it**: under "On
+  this page" in the side rail (and in the folded list a narrow screen has)
+  are the page before and after on its shelf, the home page and its
+  sections (`site_links` in `site/templates/page.html`, `Builder._step`).
+  An explainer's neighbors are called videos, any other page's pages.
+  Only the list of sections scrolls (`.rail-scroll`), so those links are
+  always in view; do not put them inside it.
+- **The section of measurements and its first page have different names**
+  ("Measuring VCRs, TBCs and video processors", "Measurements" in the
+  menu; the page is "Overview of the measurements"). `NAV` in
+  `tools/sitegen/build.py` holds the menu's words and the anchor of each
+  section's heading on the home page: change a heading in `blogs/home.md`
+  and the anchor there together.
+- **A count typed in `site/site.yml`** (a page's title, a shelf's line)
+  needs a test that ties it to the data; everywhere else a count is a
+  shortcode. `blogs/STYLE_GUIDE.md` entries 2 to 8 hold the reasons behind
+  the wording of titles and summaries, with a test for each.
+- **A page's title is its video's title, and its label is on the video's
+  opening** (`VIDEO_TITLE`, `VIDEO_SUBTITLE`; a test holds them
+  together). Renaming or relettering a page means rendering that video's
+  opening act again, and any act whose captions name it, then joining,
+  the narration script, the end cards and `youtube_meta.py`. A page's
+  address (`slug`) is not changed: links and the cards' codes point at it.
 - Looking at a page: `serve_site.py`, then a browser at desktop and phone
   widths, light and dark. A full-page screenshot shows pictures far down the
   page as black boxes (they are decoded lazily); scroll to them instead.

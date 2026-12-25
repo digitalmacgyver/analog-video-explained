@@ -1,4 +1,4 @@
-# Narration script: Kinds of time base corrector
+# Narration script: Kinds of time base corrector (TBC)
 
 Narration for `tbc_kinds.mp4`, keyed to the video's clock. Times are minutes:seconds.
 
@@ -76,4 +76,4 @@ This file is generated. The narration text is in `build_script.py` beside it, an
 | 4:58.1 to 5:05.8 | Second rung, studio corrector: 1 to 32 lines; the studio's beat, the machine steered; lines are sent twice or left out. | A studio corrector stores a few lines, and has its machine steered. | A studio corrector stores a few lines, and has its machine steered. |
 | 5:06.3 to 5:14.6 | Third rung, frame synchronizer: a whole picture; the studio's beat, the source runs free; a picture is sent twice or left out. | A frame synchronizer stores a whole picture, and lets its source run free. | A frame synchronizer stores a whole picture, and lets its source run free. |
 | 5:15.1 to 5:22.6 | Fourth rung, software: the whole recording; its own even grid, 910 points to a line; a lost pulse is placed by its neighbors. | Software stores the whole recording, and corrects it afterwards. | And software stores the whole recording, and corrects it afterwards. |
-| 5:23.5 to 5:34.0 | The card has gone. Part 3's corrector carries on. | “Line”, “2D”, “3D”, “adaptive”: those are ways of separating color. See Appendix C. | As for line, two D, three D and adaptive: those are ways of separating color, not kinds of corrector. See appendix C. |
+| 5:23.5 to 5:34.0 | The card has gone. Part 3's corrector carries on. | “Line”, “2D”, “3D”, “adaptive”: those are ways to separate color. See Appendix B2. | As for line, two D, three D and adaptive: those are ways of separating color, not kinds of corrector. See appendix B2. |

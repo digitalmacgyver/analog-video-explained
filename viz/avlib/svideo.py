@@ -1,6 +1,6 @@
 """S-Video in the miniature: the two signals a color picture starts as, the adding of them for one wire, and leaving them apart.
 
-Appendix B's signal (`avlib/color.py`) is a brightness with a ripple on top.
+Appendix B1's signal (`avlib/color.py`) is a brightness with a ripple on top.
 That sum is what travels on one wire. Before the sum there are two signals:
 
     brightness    part 1's signal: sync pulses, blanking and how bright (the plug's "Y")
@@ -54,7 +54,7 @@ def _smoothstep(s):
 class Pair:
     """The two signals a color picture starts as, before anything is added: `brightness` and `color`.
 
-    `one_wire` is their sum, the signal of parts 1 to 3 and appendix B. The
+    `one_wire` is their sum, the signal of parts 1 to 3 and appendix B1. The
     three `..._vertices(t0, t1)` give each as a polyline, (times, values),
     for a plot; `vertices` gives the two through one list of moments, so that
     drawn added together they are the one-wire signal's own polyline.

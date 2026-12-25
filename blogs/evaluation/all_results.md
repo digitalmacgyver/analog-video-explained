@@ -1,6 +1,6 @@
 # All results
 
-*Analog video from the ground up. Measuring video processors, part 1.*
+*Analog video from the ground up. Measuring VCRs, TBCs and video processors, part 1.*
 
 This is the reference page for Part 1. It holds every figure for all
 {{how-many captures}} recordings, the settings behind each name, where each picture

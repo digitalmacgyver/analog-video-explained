@@ -1,6 +1,6 @@
-# Color on one wire
+# Color and brightness on one wire
 
-*Analog video from the ground up, appendix B.*
+*Analog video from the ground up, appendix B1.*
 
 [Part 1](../simple_cvbs_signals/article.md) built a television signal out of
 one number: at each moment, how bright the dot on the screen should be. Part
@@ -13,7 +13,7 @@ The video at the top of this page explains it. No electronics
 background is needed. By the end you will know how a color picture rides on
 the old black-and-white signal, what the colorburst is for, and why getting
 the color back out again is harder than putting it in. That last problem is
-taken further in [appendix C](../comb_filters/article.md) (comb filters) and [appendix D](../s_video/article.md) (S-Video).
+taken further in [appendix B2](../comb_filters/article.md) (comb filters) and [appendix B3](../s_video/article.md) (S-Video).
 
 The page then goes a step further than the video.
 [The NTSC color signal in detail](#the-ntsc-color-signal-in-detail) gives the ripple's real frequency and says how
@@ -165,10 +165,10 @@ There are three ways of dealing with the problem.
 - **Compare each line with the next.** The picture hardly changes from one
   line to the next, but the ripple has turned over. Add two lines and the
   ripple cancels; subtract them and the picture cancels. This is a comb
-  filter, the subject of appendix C.[@watkinson pp.37-38]
+  filter, the subject of appendix B2.[@watkinson pp.37-38]
 - **Never mix them.** Keep brightness on one wire and color on another all
   the way from the player to the television. This is S-Video, the subject of
-  [appendix D](../s_video/article.md).[@sw-decoder p.2]
+  [appendix B3](../s_video/article.md).[@sw-decoder p.2]
 
 ## Timing errors become color errors
 
@@ -211,7 +211,7 @@ an exact fraction, 63/88 of 5 MHz, held within 10 Hz.[@smpte170m p.7]
 The line rate is then defined from it, as 2/455 of the ripple's frequency.
 That puts exactly 227½ ripples in every line.[@smpte170m p.8] The half was
 the point: the ripple was to be "an odd multiple of one-half horizontal line
-frequency".[@pritchard p.76] [Appendix C](../comb_filters/article.md) shows
+frequency".[@pritchard p.76] [Appendix B2](../comb_filters/article.md) shows
 what the half makes possible.
 
 Why so high, near 3.6 MHz? A fast ripple makes "a fine interference pattern
@@ -221,7 +221,7 @@ at 4.5 MHz.[@pritchard p.77] Fitting the ripple in moved the line rate a
 little, from black-and-white television's 15,750 lines a
 second.[@att1963 pp.11-12; @pritchard p.77]
 [Part 1](../simple_cvbs_signals/article.md) and
-[appendix E](../rf_broadcast/article.md) tell that story.
+[appendix C](../rf_broadcast/article.md) tell that story.
 
 ### The colorburst
 
@@ -364,7 +364,7 @@ has more.
   is neither slow nor tidy. And the slip in the brightness that would go with
   it is too small to draw.
 - **Every line of the picture is the same.** Real pictures change from line
-  to line, which matters a great deal to the comb filter of appendix C.
+  to line, which matters a great deal to the comb filter of appendix B2.
 - **The opening's screen runs at about a picture a second,** so that the dot
   can be seen painting it. A real set paints about thirty.
 - **The colors are the ones a camera sends.** How a camera and a screen deal
@@ -432,7 +432,7 @@ booklet.[@tek-tv p.73]
 The model in the animation is tested against the standard's own table of
 color bars, to four decimal places (`tests/test_color.py`).
 
-S-Video itself is sourced in [appendix D](../s_video/article.md).
+S-Video itself is sourced in [appendix B3](../s_video/article.md).
 
 ## Rendering the video
 

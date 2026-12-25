@@ -1,6 +1,6 @@
 # Sending the picture through the air
 
-*Analog video from the ground up, appendix E.*
+*Analog video from the ground up, appendix C.*
 
 [Part 1](../simple_cvbs_signals/article.md) built a picture signal: one wire
 whose voltage says, moment by moment, how bright the dot on the screen should
@@ -364,10 +364,10 @@ picture.[@ennes p.61]
 
 A recorder's other outputs skip all of this. Its composite output (part 1's
 one wire) and, on some machines, an S-Video output
-([appendix D](../s_video/article.md)'s two) hand over the picture signal
+([appendix B3](../s_video/article.md)'s two) hand over the picture signal
 itself, on no channel.[@pat-4922331; @pat-5032900] Engineers call a picture
 signal that is on no carrier **baseband**.[@tek-tv p.66]
-{{page eval "Measuring video processors"}} feeds its devices that way.
+The test described in {{page eval "Overview of the measurements"}} feeds its devices that way.
 
 ### The origin of the line rate, 15,734 lines a second
 

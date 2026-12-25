@@ -268,7 +268,7 @@ def test_the_signal_s_bands_are_the_broadcast_ones_and_what_a_home_tape_keeps_of
     assert signal["nothing"].width == 0.0 and signal["nothing"].foot_low == 0.0             # what is carried before any of it is
     assert (signal["kept"].foot_low, signal["kept"].high) == (0.0, 3.0)                     # 240 of 330 lines
     assert signal["kept"].foot_high < cu.COLOR_MHZ - cu.COLOR_KEPT                          # the color is wholly in the part left out
-    assert same(signal["color"], rf.channel_bands()["color"].moved(-rf.PICTURE_UP))         # appendix E's, from the slow end
+    assert same(signal["color"], rf.channel_bands()["color"].moved(-rf.PICTURE_UP))         # appendix C's, from the slow end
     kept = signal["color kept"]
     assert kept.centre == pytest.approx(cu.COLOR_MHZ) and kept.high - kept.low == pytest.approx(2 * 0.5)       # patent: 500 kHz a side
     assert signal["color"].foot_low <= kept.foot_low and kept.foot_high <= signal["color"].foot_high

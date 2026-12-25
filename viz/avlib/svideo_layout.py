@@ -1,7 +1,7 @@
-"""Layout grid for Appendix D (S-Video): where every panel sits, and the axes panels share.
+"""Layout grid for Appendix B3 (S-Video): where every panel sits, and the axes panels share.
 
 Same frame, margins, title and caption band as the other videos. The wires
-stage is appendix B's separation stage with its three plots put to a new
+stage is appendix B1's separation stage with its three plots put to a new
 use, so that a viewer who has seen that video is on familiar ground: the
 same two small screens, the same three boxes on the same time axis.
 
@@ -24,7 +24,7 @@ same two small screens, the same three boxes on the same time axis.
 The three lanes share one time axis object (`LANE_AXIS`) and one scale of
 signal size, so a moment of signal is at the same place across in each and a
 ripple is as tall in each. The opening uses chapter 1's screen box and title
-block, with a pair of lamps where appendix B's opening has its own (`CABLE`).
+block, with a pair of lamps where appendix B1's opening has its own (`CABLE`).
 """
 
 from __future__ import annotations
@@ -35,7 +35,7 @@ from .color_layout import (GLASS_X, GLASS_Y, HEADING_UP, PAINTED, PAINTED_HEADIN
                            SENT, SENT_PICTURE, TOP)
 from .layout import SAFE_X, Box
 
-# ---- this video's one new color (the rest are the series' and appendix B's)
+# ---- this video's one new color (the rest are the series' and appendix B1's)
 GHOST = style.MUTED           # the thin line of what was sent, under a television's guess at it
 
 # ---- the three lanes

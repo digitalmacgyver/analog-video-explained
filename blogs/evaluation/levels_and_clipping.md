@@ -1,6 +1,6 @@
 # Levels: setup, gain and clipping
 
-*Analog video from the ground up. Measuring video processors, part 1.*
+*Analog video from the ground up. Measuring VCRs, TBCs and video processors, part 1.*
 
 Most of Part 1 is about fine detail and false color. This page is about
 something plainer: how dark black is, how bright white is, and how strong the

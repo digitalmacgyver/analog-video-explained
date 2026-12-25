@@ -1,6 +1,6 @@
 # Black and white clipping on a home tape
 
-*Analog video from the ground up. Measuring video processors, part 2.*
+*Analog video from the ground up. Measuring VCRs, TBCs and video processors, part 2.*
 
 A device that takes in analog video has to fit it into a fixed range of
 numbers. Whatever is darker than the bottom of that range, or brighter than

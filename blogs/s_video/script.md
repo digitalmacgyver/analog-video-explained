@@ -1,4 +1,4 @@
-# Narration script: S-Video: color on a wire of its own
+# Narration script: Color and brightness: S-Video
 
 Narration for `s_video.mp4`, keyed to the video's clock. Times are minutes:seconds.
 
@@ -11,15 +11,15 @@ This file is generated. The narration text is in `build_script.py` beside it, an
   finished a little late without anything on screen waiting for it.
 - Each narration line fits the time its caption is on screen at an unhurried 2.6 words a second.
 - The caption column is the text on screen; the narration says the same thing in a speaking voice.
-- Say "part one", "appendix F" for the numerals and letters, and "S video" for S-Video.
+- Say "part one", "appendix D" for the numerals and letters, and "S video" for S-Video.
 - There is no recorded voice-over yet. The video is complete without sound: the captions carry it.
 
 ## Opening  (0:00.0 to 0:27.1)
 
 | Time | On screen | Caption | Narration |
 |---|---|---|---|
-| 0:00.9 to 0:09.1 | The toy screen. Its dot paints a picture about once a second: fine stripes smeared into bands of color, then a green patch and a magenta one. Of two lamps beside it, "One wire" is lit. | Appendix B showed this: a television painting color that was never sent. | Appendix B showed this: a television painting color that was never sent. |
-| 0:09.6 to 0:17.4 | The lamp moves to "Two wires". As the dot comes round again, row by row, the stripes come out clean: light gray and dark gray. | The same picture, down a different cable. The false color has gone. | Here is the same picture, sent down a different cable. The false color has gone. |
+| 0:00.9 to 0:09.2 | The toy screen. Its dot paints a picture about once a second: fine stripes smeared into bands of color, then a green patch and a magenta one. Of two lamps beside it, "One wire" is lit. | Appendix B1 showed this: a television painting color that was never sent. | Appendix B1 showed this: a television painting color that was never sent. |
+| 0:09.7 to 0:17.4 | The lamp moves to "Two wires". As the dot comes round again, row by row, the stripes come out clean: light gray and dark gray. | The same picture, down a different cable. The false color has gone. | Here is the same picture, sent down a different cable. The false color has gone. |
 | 0:17.9 to 0:26.4 | The dot goes on painting the clean picture. | The cable is S-Video. It keeps brightness and color on two wires, not one. | The cable is S-Video. It keeps brightness and color on two wires, instead of one. |
 
 ## 1 · Added together  (0:27.1 to 1:06.4)
@@ -29,7 +29,7 @@ This file is generated. The narration text is in `build_script.py` beside it, an
 | 0:27.9 to 0:35.8 | A small screen shows the picture sent. Beside it a plot of one line of signal, written by a pen: a sync pulse, a run of square stripes, then two flat steps. | A color picture starts out as two signals. One says how bright. | A color picture starts out as two signals. One says how bright. |
 | 0:36.3 to 0:48.9 | A second plot fades in below, on the same axis: flat, with a short burst after the sync pulse and a block of ripple under each of the two colored patches. | The other is the color: a ripple, with a short burst to time it by. | The other is the color: a ripple, with a short burst at the start of each line to time it by. |
 | 0:49.4 to 0:55.8 | A copy of each plot lifts off and the two slide toward each other, into a new plot that fades in between them. There they become one curve: the ripple riding on the brightness. | To travel on one wire, the two are added together. | To travel on one wire, the two are added together. |
-| 0:56.3 to 1:05.8 | Three plots, written in step: brightness, the sum in amber, and color. | That sum is the signal of parts 1 to 3 and Appendix B: composite video. | That sum is the signal of parts one to three, and of appendix B. It is called composite video. |
+| 0:56.3 to 1:05.8 | Three plots, written in step: brightness, the sum in amber, and color. | That sum is the signal of parts 1 to 3 and Appendix B1: composite video. | That sum is the signal of parts one to three, and of appendix B1. It is called composite video. |
 
 ## 2 · Guessed apart  (1:06.4 to 1:45.8)
 
@@ -66,5 +66,5 @@ This file is generated. The narration text is in `build_script.py` beside it, an
 | 3:18.2 to 3:27.0 | The right-hand screen paints clean gray stripes beside the green and the magenta. | Right: two wires. No false color, no dots, and the fine stripes stay fine. | On the right: two wires. No false color, no dots, and the fine stripes stay fine. |
 | 3:27.5 to 3:35.5 | The right-hand screen's name changes to "One wire first, then two wires". As its dot comes round, its stripes fill with the same false color as the left. | Now feed the right-hand set a picture that was on one wire first. | Now feed the right-hand set a picture that was on one wire first, and only then split onto two. |
 | 3:36.0 to 3:44.3 | The two screens now paint the same damaged picture. | The damage is already in it. Two wires cannot undo an adding already done. | The damage is already in it. Two wires cannot undo an adding that has already been done. |
-| 3:44.8 to 3:54.1 | The right-hand screen's name goes back to "Two wires", and row by row its stripes come out clean again. | It pays where the two are already apart: a video recorder's tape. See Appendix F. | So it pays where the two are already apart, as they are on a video recorder's tape. That is appendix F. |
+| 3:44.8 to 3:54.1 | The right-hand screen's name goes back to "Two wires", and row by row its stripes come out clean again. | It pays where the two are already apart: a video recorder's tape. See Appendix D. | So it pays where the two are already apart, as they are on a video recorder's tape. That is appendix D. |
 | 3:54.6 to 4:03.0 | The two screens side by side: bands of false color on the left, clean stripes on the right. | Brightness on one wire, color on another, and nothing to guess: S-Video. | Brightness on one wire, color on another, and nothing to guess. That is S-Video. |

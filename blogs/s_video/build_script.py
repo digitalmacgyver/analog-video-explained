@@ -26,8 +26,8 @@ OUT = HERE / "script.md"
 # caption on screen -> (narration, what the picture is doing)
 LINES = {
     # ---- opening
-    "Appendix B showed this: a television painting color that was never sent.":
-        ("Appendix B showed this: a television painting color that was never sent.",
+    "Appendix B1 showed this: a television painting color that was never sent.":
+        ("Appendix B1 showed this: a television painting color that was never sent.",
          "The toy screen. Its dot paints a picture about once a second: fine stripes smeared into bands of color, "
          "then a green patch and a magenta one. Of two lamps beside it, \"One wire\" is lit."),
     "The same picture, down a different cable. The false color has gone.":
@@ -51,8 +51,8 @@ LINES = {
         ("To travel on one wire, the two are added together.",
          "A copy of each plot lifts off and the two slide toward each other, into a new plot that fades in between "
          "them. There they become one curve: the ripple riding on the brightness."),
-    "That sum is the signal of parts 1 to 3 and Appendix B: composite video.":
-        ("That sum is the signal of parts one to three, and of appendix B. It is called composite video.",
+    "That sum is the signal of parts 1 to 3 and Appendix B1: composite video.":
+        ("That sum is the signal of parts one to three, and of appendix B1. It is called composite video.",
          "Three plots, written in step: brightness, the sum in amber, and color."),
 
     # ---- 2
@@ -117,8 +117,8 @@ LINES = {
     "The damage is already in it. Two wires cannot undo an adding already done.":
         ("The damage is already in it. Two wires cannot undo an adding that has already been done.",
          "The two screens now paint the same damaged picture."),
-    "It pays where the two are already apart: a video recorder's tape. See Appendix F.":
-        ("So it pays where the two are already apart, as they are on a video recorder's tape. That is appendix F.",
+    "It pays where the two are already apart: a video recorder's tape. See Appendix D.":
+        ("So it pays where the two are already apart, as they are on a video recorder's tape. That is appendix D.",
          "The right-hand screen's name goes back to \"Two wires\", and row by row its stripes come out clean again."),
     "Brightness on one wire, color on another, and nothing to guess: S-Video.":
         ("Brightness on one wire, color on another, and nothing to guess. That is S-Video.",
@@ -128,10 +128,10 @@ LINES = {
 
 def build(record: dict) -> tuple[str, list[str]]:
     """The script as Markdown, and a list of problems (empty if it is fit to write)."""
-    return narration.build(record, LINES, "S-Video: color on a wire of its own", "s_video", "s_video",
+    return narration.build(record, LINES, "Color and brightness: S-Video", "s_video", "s_video",
                            "9 lines, 0.5 lines a second, pace 1.5, 36.5 ripples to a line, "
                            "four seconds to a picture on the two large screens",
-                           notes=("Say \"part one\", \"appendix F\" for the numerals and letters, and \"S video\" for S-Video.",))
+                           notes=("Say \"part one\", \"appendix D\" for the numerals and letters, and \"S video\" for S-Video.",))
 
 
 def main(argv=None) -> int:

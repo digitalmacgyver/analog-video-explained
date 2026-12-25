@@ -1,5 +1,7 @@
 # Appendix E: sending the picture through the air. Implementation Plan
 
+> **The appendices were relettered on 2026-12-25.** This video is now appendix C; it was E when this plan was written. B, C, D, E and F became B1, B2, B3, C and D. The text below is a record and keeps the old letters.
+
 > **For whoever picks this up:** the checkboxes under "Tasks" are kept up to date in the same commits as the work. A ticked box means the step is done, tested and committed on this branch. Start at the first unticked one.
 
 **Goal:** One video, with article and narration script, that shows a newcomer how part 1's picture signal crosses the air: it rides on a much faster wave whose strength it sets (upside down), every station has a carrier of its own speed and a slot of the dial around it, one slot holds picture, color and sound in a fixed arrangement, and a television runs it all backward.
@@ -204,6 +206,8 @@ blogs/rf_broadcast/          article.md, build_script.py, script.md, media -> th
 - All 29 beat stills read at half size (contact sheets) and a sample of each act at full size. That reading found the "sound carrier" label crossed by the slot's edge; fixed, a test added, act 3 rendered again and the video rejoined.
 - Frames pulled from the draft across every change (the signal taking hold, the swaps, both slides, the cut, the recorder coming on) and looked at.
 - The whole test suite: 624 tests passed, none failed, in 16 minutes on a machine shared with two other renders. 102 of them are this appendix's (42 for the model, 37 for the panels, 23 for the command line and the acts).
+
+**Rendered again in part on 2026-12-25** (the author's changes to titles and letters, `site/prompt_2026-12-25_answers_3.txt` and `site/prompt_2026-12-25_editorial.txt`): the label became Appendix C. The opening was rendered again at 1080p60 and joined with the other acts as they were: 17,733 pictures, as before. The flash check reports nothing. Every still stretch the stall check finds is behind a card. Frames of the new title and of each changed caption were looked at, at full and half size. The video as it was is in `before_relabel_2026-12-25/` beside it on the share. The end card and the YouTube files were made again.
 
 ## Known loose ends
 

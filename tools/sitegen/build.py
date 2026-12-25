@@ -26,9 +26,9 @@ from . import config, evaldata, favicon, render, tape, tapepages
 from .sources import ACCESS, HOST_KINDS, Source, load_sources, refused
 
 ACT_NAMES = {"hook": "Opening", "capstone": "All together"}
-NAV = [("Explainers", "index.html#explainers"), ("Measuring processors", "index.html#measuring-video-processors"),
+NAV = [("Explainers", "index.html#explainers"), ("Measurements", "index.html#measuring-vcrs-tbcs-and-video-processors"),
        ("Reference", "index.html#reference")]
-NAV_SHELF = {"Explainers": ("explainers",), "Measuring processors": ("evaluation", "evaluation-part-2", "eval-part-1"),
+NAV_SHELF = {"Explainers": ("explainers",), "Measurements": ("evaluation", "evaluation-part-2", "eval-part-1"),
              "Reference": ("reference",)}
 
 
@@ -310,6 +310,21 @@ class Builder:
         out.append({"why": "All pages", "title": self.site.title, "summary": "", "url": "index.html"})
         return out
 
+    def _step(self, page: config.Page) -> dict:
+        """The published page before this one on its shelf and the one after, for the links beside the article.
+
+        An explainer is a video, so its neighbors are called videos; any other page's are pages."""
+        shelf = next(s for s in self.site.shelves if s.id == page.shelf)
+        row = [p for p in shelf.pages if p.status == "published"]
+        at = row.index(page) if page in row else -1
+
+        def to(other: config.Page) -> dict:
+            return {"url": other.url, "words": f"{other.label}: {other.title}" if other.label else other.title}
+
+        return {"kind": "video" if shelf.id == "explainers" else "page",
+                "prior": to(row[at - 1]) if at > 0 else None,
+                "next": to(row[at + 1]) if 0 <= at < len(row) - 1 else None}
+
     def _kicker(self, page: config.Page) -> str:
         shelf = next(s for s in self.site.shelves if s.id == page.shelf)
         if page.id == "home":
@@ -340,7 +355,8 @@ class Builder:
         html = self.env.get_template("page.html").render(
             site=self.site, page=page, rel=rel, nav=nav, toc=done.toc, body=done.body, kicker=self._kicker(page),
             notice_html=done.notice_html, sources_html=done.sources_html, video=self.video_info.get(page.id),
-            onward=self._onward(page), license=getattr(self, "license", ""), shelf_links=shelf_links,
+            onward=self._onward(page), step=self._step(page), license=getattr(self, "license", ""),
+            shelf_links=shelf_links,
             canonical=(self.site.base_url.rstrip("/") + "/" + page.url) if self.site.base_url else "",
             icon_sizes=favicon.ICO_SIZES)
         target = self.out / page.url

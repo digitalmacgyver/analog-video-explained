@@ -1,6 +1,6 @@
 # Device settings in each capture
 
-*Analog video from the ground up. Measuring video processors, part 1.*
+*Analog video from the ground up. Measuring VCRs, TBCs and video processors, part 1.*
 
 Each recording in Part 1 is named for the device it passed through, and its
 file name records how some of that device's controls were set. This page

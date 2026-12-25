@@ -157,7 +157,7 @@ LINES = {
 
 def build(record: dict) -> tuple[str, list[str]]:
     """The script as Markdown, and a list of problems (empty if it is fit to write)."""
-    return narration.build(record, LINES, "Why videotape wobbles", "helical_scan", "helical_scan_timing",
+    return narration.build(record, LINES, "Why videotape playback wobbles", "helical_scan", "helical_scan_timing",
                            "9 lines, 0.5 lines a second, pace 1.5, tape at double speed, drum at half speed, "
                            "tape stretched 1.5 times, wobble 0.12 of a line",
                            notes=("Say \"time base\" as two words, and \"part one\", \"part three\" for the numerals.",))

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Sending the picture through the air: how a television signal rides a radio wave from a station to a set (Manim).
 
-Appendix E of the series. Part 1's picture signal lives on a wire. To cross
+Appendix C of the series. Part 1's picture signal lives on a wire. To cross
 the air it is put on a much faster wave, the carrier, and sets how strong
 that wave is from moment to moment: the outline of the carrier is the
 picture signal, upside down. Every station has a carrier of its own speed
@@ -86,7 +86,7 @@ DEFAULT_OUT = "/wintmp/analog_video/blog/rf_broadcast"
 NAME = "rf_broadcast"
 ACT_CHOICES = ("all", "hook", "1", "2", "3", "4", "capstone")
 VIDEO_TITLE = "Sending the picture through the air"
-VIDEO_SUBTITLE = "Analog video from the ground up \u00b7 Appendix E"
+VIDEO_SUBTITLE = "Analog video from the ground up \u00b7 Appendix C"
 MAX_LINES = 63                # beyond this a row is only a few pixels tall
 DEFAULT_HZ = 0.5              # a line every two seconds: slow enough to see what is coming next
 DEFAULT_PACE = 1.5            # each sentence stays up half as long again as bare reading time

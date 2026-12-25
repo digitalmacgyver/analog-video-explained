@@ -96,7 +96,7 @@ from avlib.tbc import Store  # noqa: E402
 DEFAULT_OUT = "/wintmp/analog_video/blog/time_base_correction"
 NAME = "time_base_corrector"
 ACT_CHOICES = ("all", "hook", "1", "2", "3", "4", "5", "6", "capstone")
-VIDEO_TITLE = "The time base corrector"
+VIDEO_TITLE = "The time base corrector (TBC)"
 VIDEO_SUBTITLE = "Analog video from the ground up \u00b7 Part 3"
 MAX_LINES = 63                # beyond this a row is only a few pixels tall
 DEFAULT_HZ = 0.5              # a line every two seconds: slow enough to see what is coming next

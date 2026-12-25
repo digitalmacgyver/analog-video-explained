@@ -1,6 +1,6 @@
 # The left edge of a home tape, path by path
 
-*Analog video from the ground up. Measuring video processors, part 2.*
+*Analog video from the ground up. Measuring VCRs, TBCs and video processors, part 2.*
 
 Part 1 gave each device a perfect signal. A perfect signal has no timing
 errors, so Part 1 could not test the thing a time base corrector is for.
@@ -10,12 +10,12 @@ processors, alone and in chains. {{tape-count used}} of those recordings
 are here.
 
 The lines of a picture played from tape do not all start on time, and
-{{page videotape "Why videotape wobbles"}} shows why. The place to see it
+{{page videotape "Why videotape playback wobbles"}} shows why. The place to see it
 is the left edge of the picture, where every line begins. If each line
 starts when it should, the edge is straight and stands still. If lines
 start early or late, the edge bends. If that changes from one picture to
 the next, the edge shimmers. A corrector's job, described in
-{{page tbc "The time base corrector"}}, is to make it stand still.
+{{page tbc "The time base corrector (TBC)"}}, is to make it stand still.
 
 No figure of steadiness is given on this page. The recordings' owner tried
 to find the edge by program and score it, and set the scores aside. The
@@ -108,7 +108,8 @@ tape: {{tape-fact deck-names}}. Each has a time base corrector of its
 own that can be switched off, and a recording's name says which way it was
 set. For some recordings on the Panasonic AG-DS555 the name also says that
 the deck's noise reduction was on. Where a name says nothing of it, the
-table has "not recorded".
+table has "not recorded". By the owner's account each recording is a
+separate playback of the tape.
 
 **The paths.** Unless a name says otherwise, the deck's S-Video output went
 to the S-Video input of the first device after it. Where a path names
@@ -123,11 +124,11 @@ the next device.
 **The last connection.** Every path ends at the capture card, and most
 file names do not say how the last device's output reached it. The owner's
 rule fills that in: by SDI, a digital connection, unless a name says
-"component". By the owner's account the Panasonic ES35V and the DataVideo
-STC-100 have no SDI output. Where one of them is the last device named,
-this page takes its component output to have been recorded, as it was
-wherever a name says so. A box of settings says where the rule or that
-reading, and not the file name, gives the connection.
+"component". The Panasonic ES35V and the DataVideo STC-100 have no SDI
+output. By the owner's account, where one of them is the last device named
+its component output went to the capture card's component inputs, and the
+card made the signal digital itself. A box of settings says where the
+owner's rule, and not the file name, gives the connection.
 
 **Two rounds.** Most of the recordings were made in
 {{tape-fact earlier-round}}. {{tape-count later words capital}} were made
@@ -171,10 +172,9 @@ device was set beyond that is not recorded.
   called Extreme. By the owner's account the menu on the unit's front panel
   does, and the owner takes it to be the manual's Head Switch. The names of
   the earlier recordings say only that the unit's TBC was on. By the owner's
-  rule a DPS 470 whose name gives no mode was at Sync Mode TBC and TBC Mode
-  Normal. This page applies that rule to those names, and the box of each
-  such recording says so. Whether it fits them is one of the
-  [details not yet confirmed](#details-not-yet-confirmed).
+  account the unit was then at Sync Mode TBC and TBC Mode Normal, as it was
+  wherever a name gives no mode, and the box of each such recording says
+  so.
   [DPS 470](../evaluation/device_settings.md#dps-470) on Part 1's page has
   more from the manual.
 - **Sync Mode, Comb filter and Analog ACC, on the Snell & Wilcox MACH HD.**
@@ -209,14 +209,17 @@ device was set beyond that is not recorded.
 The clips went through two rounds of processing on the way here, and
 neither is the processor under test.
 
-**Before this site, by the recordings' owner.** Every recording was
-deinterlaced, so that each of the two passes that make up a television
-picture became a whole picture of its own, at twice as many pictures a
-second. It was resized to square picture elements, 654 across and 486 down,
-and its colors were converted to the Rec. 709 standard that computer
-screens expect. Brightness was confined to the legal range. The owner's
-reason: this comparison is about what a viewer sees, so every recording is
-brought to one form that screens and players all treat alike.
+**Before this site, by the recordings' owner.** By the owner's account
+every recording went through a VapourSynth script, VapourSynth being a
+program for processing video, that did three things. It deinterlaced the
+recording with a filter called QTGMC, so that each of the two passes that
+make up a television picture became a whole picture of its own, at twice
+as many pictures a second. It resized the picture to square picture
+elements, 654 across and 486 down. And it converted the colors from SMPTE
+170M, the standard of the television signal, to Rec. 709, the standard
+that computer screens expect. Brightness was confined to the legal range.
+The owner's reason: this comparison is about what a viewer sees, so every
+recording is brought to one form that screens and players all treat alike.
 
 **For this page.** The recordings do not all start on the same picture, so
 each was matched to one reference recording by the content of its pictures
@@ -299,10 +302,10 @@ This page cannot tell you:
 - **What happens in the rest of the scene.** The clips show
   {{tape-fact cut-seconds}} seconds of tape. A fault that comes and goes,
   such as a tear every few seconds, may not fall inside them.
-- **Why two recordings differ.** Two recordings whose names differ in one
-  setting may differ in other things too. Settings that are not in a name
-  were not recorded, and it is not confirmed that the recordings came from
-  the same playback of the tape.
+- **Why two recordings differ.** Each recording is a playback of its own,
+  by the owner's account, and no two playbacks of an analog tape are
+  identical. Two recordings whose names differ in one setting may differ in
+  other things too, and settings that are not in a name were not recorded.
 - **Which device in a path did the work.** Many paths have a deck with its
   own corrector on and a processor after it, or two processors. The clip
   shows what came out of the end.

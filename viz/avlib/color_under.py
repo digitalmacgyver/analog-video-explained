@@ -1,6 +1,6 @@
 """A home video recorder as a model: brightness on a carrier's speed, a tape with a weak patch, color slid down under it.
 
-Appendix E put the picture signal on a carrier by letting it set the
+Appendix C put the picture signal on a carrier by letting it set the
 carrier's strength. A tape recorder cannot do that: tape gives back
 strength poorly. It lets the signal set the carrier's speed instead, and on
 playback reads only the speed. That carrier and the room it needs fill most
@@ -463,7 +463,7 @@ CARRIER_LOW, CARRIER_HIGH = 1.2, 6.4                   # how far the brightness 
 def signal_bands() -> dict[str, Band]:
     """The bands of a picture signal, in megahertz.
 
-    "brightness" and "color" are the signal as broadcast (appendix E's
+    "brightness" and "color" are the signal as broadcast (appendix C's
     channel, measured from its slow end). "kept" is the part of the
     brightness a home recorder puts on tape, "color kept" the part of the
     color, and "nothing" where "kept" starts from: no detail at all.

@@ -127,7 +127,7 @@ def test_a_television_slowing_down_and_speeding_up_never_flashes(flashes, lines)
     assert lit(frames[0]) > 0.5 and lit(frames[-1]) > 0.5 and lit(frames[len(frames) // 2]) < 0.8 * lit(frames[0])
 
 
-# ------------------------------------------------- appendix B's false color, run fast
+# ------------------------------------------------- appendix B1's false color, run fast
 
 def test_false_color_run_fast_shimmers_without_flashing(flashes):
     lines, cycles = 9, color.CYCLES

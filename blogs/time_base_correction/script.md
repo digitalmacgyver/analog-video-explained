@@ -1,4 +1,4 @@
-# Narration script: The time base corrector
+# Narration script: The time base corrector (TBC)
 
 Narration for `time_base_corrector.mp4`, keyed to the video's clock. Times are minutes:seconds.
 

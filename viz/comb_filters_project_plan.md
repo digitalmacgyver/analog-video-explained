@@ -1,5 +1,7 @@
 # Appendix C: comb filters. Implementation Plan
 
+> **The appendices were relettered on 2026-12-25.** This video is now appendix B2; it was C when this plan was written. B, C, D, E and F became B1, B2, B3, C and D. The text below is a record and keeps the old letters.
+
 > **For whoever picks this up:** the task list near the end is kept up to date in the same commits as the work. A ticked box means the thing is done, tested and committed. Work top to bottom.
 
 **Goal:** One video, with article and narration script, that picks up where appendix B ("Color on one wire") stops. A television that takes color out of the signal the simple way paints fine stripes in false color and leaves dots where colors meet. This video shows the cure, a comb filter, in the four kinds an engineer names: comparing one line with the next, comparing with the lines above and below (2D), comparing with the picture before (3D), and choosing between them spot by spot (adaptive).
@@ -231,6 +233,8 @@ What changed from the plan above, and why.
 - **A reference entry was added,** `web_comb_filters` (two U.S. patents, a chip maker's two product pages, a television's manual page; 21 facts, topic `yc_separation`). The index already held everything on screen. The entry adds primary sources for what the toy does in acts 2 to 5 (half the ripple left at an edge; choosing the line above or below; a frame comb still and moving; changing over by degrees) and for the article's statement that "2D", "3D" and "adaptive" are on things one can buy, with time base correction listed beside them as a different feature. `build_index.py` was not run: it is to be run once after the merge.
 - **Task 3's draft render of the whole video was skipped.** The opening was rendered alone at 1080p60 and put through the stall and flash checks; the rest went straight to the final render, which was then done twice (see "Checks").
 - **The command-line tests were written before the script but first run after it existed,** so they were not watched failing on a missing module as the other two test files were. Each later change of behavior (the map's still, the empty stage, act 2's lines) was put in the tests first and seen to fail.
+
+**Rendered again in part on 2026-12-25** (the author's changes to titles and letters, `site/prompt_2026-12-25_answers_3.txt` and `site/prompt_2026-12-25_editorial.txt`): the title became "Color and brightness: comb filters", the label Appendix B2, and the captions name B1 and B3. The opening and act 5 were rendered again at 1080p60 and joined with the other acts as they were: 20,311 pictures where there were 20,306: one caption is a little longer. The flash check reports nothing. Every still stretch the stall check finds is behind a card. Frames of the new title and of each changed caption were looked at, at full and half size. The video as it was is in `before_relabel_2026-12-25/` beside it on the share. The end card and the YouTube files were made again.
 
 ### Known loose ends
 

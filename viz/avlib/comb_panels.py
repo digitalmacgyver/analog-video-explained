@@ -1,7 +1,7 @@
-"""Appendix C's panels: two lines on one plot, their ripples up close, screens that mark the line compared with, and a map.
+"""Appendix B2's panels: two lines on one plot, their ripples up close, screens that mark the line compared with, and a map.
 
 Each one only draws what the model (`avlib/comb.py`) says at the clock's
-time, on the grid in `avlib/comb_layout.py`. They are appendix B's panels
+time, on the grid in `avlib/comb_layout.py`. They are appendix B1's panels
 (`avlib/color_panels.py`) with a little added, and the stages are built here:
 
     comb_panels     this line over the line it is compared with, and the two parts the comb takes them for
@@ -43,7 +43,7 @@ class Moment:
 
 
 class Plot(WavePlot):
-    """Appendix B's plot, which draws nothing and works nothing out while it is hidden."""
+    """Appendix B1's plot, which draws nothing and works nothing out while it is hidden."""
 
     _resting = False
 
@@ -113,7 +113,7 @@ class Mirror(Panel):
     asked for) is flat: the brightness alone.
 
     The picture stands still although the ripples are racing by, because it
-    is drawn against the television's own ripple, as appendix B's close-up is.
+    is drawn against the television's own ripple, as appendix B1's close-up is.
     """
 
     HEADING = "The two, up close"
@@ -168,7 +168,7 @@ class Mirror(Panel):
 
 
 class Screen(ColorScreen):
-    """Appendix B's color screen, filling `picture` inside `glass`, which does no work while it is hidden.
+    """Appendix B1's color screen, filling `picture` inside `glass`, which does no work while it is hidden.
 
     `echo(tau)`, if given, says how far away in line periods the line being
     compared with this one is. While that is a neighboring line and the dot
@@ -309,7 +309,7 @@ def hook_stage(signal: ColorSignal, simple: Separator, comb: Separator, switch: 
         return np.where((times >= switch.at)[..., None], comb.rgb(times), simple.rgb(times))
 
     lamps = ChipColumn("way", cl.SOURCE, "The television uses",
-                       [("simple", "The simple way", "as in Appendix B", style.TEXT),
+                       [("simple", "The simple way", "as in Appendix B1", style.TEXT),
                         ("comb", "A comb filter", "it compares lines", style.TEXT)],
                        lambda tau: "comb" if tau >= switch.at else "simple", heading_y=cl.SOURCE.top + 0.31)
     return {"crt": ColorScreen("crt", scan, paint, layout.X_AXIS, layout.row_axis(scan.rows), layout.CRT, layout.PICTURE),

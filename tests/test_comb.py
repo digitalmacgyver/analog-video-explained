@@ -61,7 +61,7 @@ def test_the_ripple_is_upside_down_on_the_next_line_and_at_the_same_spot_one_pic
     assert np.allclose(signal.wave(picture + L), -signal.wave(picture), atol=EXACT)
     assert np.array_equal(signal.level(picture + L), signal.level(picture))
     assert np.allclose(signal.composite(picture + 2 * L), signal.composite(picture), atol=EXACT)
-    # Appendix B's own signal has the same clue in it.
+    # Appendix B1's own signal has the same clue in it.
     old = ColorSignal.raster(9, BARS)
     t = np.linspace(0.0, 9.0, 9001, endpoint=False)
     assert np.allclose(old.wave(t + 9.0), -old.wave(t), atol=EXACT)
@@ -211,7 +211,7 @@ def test_the_line_comb_is_exact_where_neighboring_lines_are_alike_stripes_and_al
         assert apart.rgb(at(4, x)) == pytest.approx(rgb, abs=1e-5)           # (a color is read over one whole ripple)
     simple = SimpleSeparator(signal)                                         # which the simple way cannot say
     assert np.abs(simple.brightness(t) - signal.level(t)).max() > 15.0
-    # It works on appendix B's own signal too.
+    # It works on appendix B1's own signal too.
     old = ColorSignal.raster(9, color.detail(C))
     t = lit_times(old)
     assert old.repeat == 18 and np.allclose(LineComb(old).brightness(t), old.level(t), atol=EXACT)
@@ -317,7 +317,7 @@ def test_on_leaning_stripes_no_neighbor_is_alike_and_the_2d_comb_is_back_to_the_
         stripes = line + phase_of_x(np.linspace(z0 + 0.03, z1 - 0.03, 500))
         assert apart.weights(stripes)[:, 3].min() == pytest.approx(1.0, abs=EXACT)
         assert np.allclose(apart.brightness(stripes), simple.brightness(stripes), atol=EXACT)
-        assert apart.ripple(stripes)[0].min() > 20.0                         # false color, as in appendix B
+        assert apart.ripple(stripes)[0].min() > 20.0                         # false color, as in appendix B1
     upright = Comb2D(still())                                                # stripes that stand up straight are no trouble
     stripes = 4.0 + phase_of_x(np.linspace(z0 + 0.03, z1 - 0.03, 500))
     assert upright.ripple(stripes)[0].max() < 1e-6

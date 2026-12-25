@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import pytest
@@ -34,7 +35,7 @@ def tiny(tmp_path):
         (root / "site" / folder).symlink_to(ROOT / "site" / folder)
     files = {
         "blogs/home.md": "# Test site\n\nWelcome.\n\n## Explainers\n\n{{shelf explainers}}\n\n"
-                         "## Measuring video processors\n\n{{shelf eval-part-1}}\n\n## Reference\n\nNone yet.\n",
+                         "## Measuring VCRs, TBCs and video processors\n\n{{shelf eval-part-1}}\n\n## Reference\n\nNone yet.\n",
         "blogs/comb_filters/article.md": "# Comb filters\n\nSee [color](../ntsc_color/article.md#a-ripple) "
                                          "and {{page eval-composite}}. A fact [@gvg p.24].\n\n## One\n\n## Two\n",
         "blogs/ntsc_color/article.md": "# Color on one wire\n\n## A ripple\n\ntext\n",
@@ -79,7 +80,7 @@ def test_the_home_page_lists_each_shelf_and_marks_what_is_planned(tiny, tmp_path
     soup = page(tmp_path / "out", "index.html")
     lists = soup.select("ol.shelf-list")
     assert [a.get_text() for a in lists[0].select(".shelf-title a")] == ["Comb filters", "Color on one wire"]
-    assert lists[0].select_one(".shelf-label").get_text() == "Appendix C"
+    assert lists[0].select_one(".shelf-label").get_text() == "Appendix B2"
     planned = lists[1].select(".planned")
     assert [p.get_text() for p in planned] == ["A well mastered tape (planned)"]
 
@@ -217,8 +218,8 @@ def test_a_word_two_explainers_share_is_one_row_that_links_to_both(worded, tmp_p
     luma = next(row for row in table.select("tbody tr") if "luminance" in row.get_text())
     assert luma.find_all("td")[0].get_text(strip=True) == "brightness"
     links = [(a.get_text(strip=True), a["href"]) for a in luma.find_all("a")]
-    assert links == [("Appendix C", "../explainers/comb-filters.html#glossary"),
-                     ("Appendix B", "../explainers/color-on-one-wire.html#glossary")]
+    assert links == [("Appendix B2", "../explainers/comb-filters.html#glossary"),
+                     ("Appendix B1", "../explainers/color-on-one-wire.html#glossary")]
 
 
 def test_the_glossary_leaves_the_sources_to_the_explainers(worded, tmp_path):
@@ -245,7 +246,7 @@ def test_explainers_that_add_to_the_same_word_share_a_row(worded, tmp_path):
     build.build(worded, tmp_path / "out", media=False)
     rows = [r for r in glossary_rows(tmp_path / "out") if "luminance" in r[0] and "cross" in r[0].lower()]
     assert rows == [["cross-luminance; along an edge, hanging dots; when it moves, dot crawl",
-                     "dots; ripple left in the brightness", "Appendix C , Appendix B"]]
+                     "dots; ripple left in the brightness", "Appendix B2 , Appendix B1"]]
 
 
 def test_the_footer_states_the_license_and_links_to_its_text_once_the_repo_is_known(tiny, tmp_path):
@@ -300,3 +301,66 @@ def test_the_page_for_an_address_that_does_not_exist_names_the_icon_by_its_whole
     build.build(tiny, tmp_path / "out", media=False)
     link = page(tmp_path / "out", "404.html").find("link", rel="icon")
     assert link["href"] == "https://example.github.io/analog-video/favicon.ico"
+
+
+# ---- the links to the rest of the site, under "On this page" (the author's request, 2026-12-25) -----
+
+def test_the_side_rail_links_to_the_home_page_and_its_sections(tiny, tmp_path):
+    build.build(tiny, tmp_path / "out", media=False)
+    soup = page(tmp_path / "out", "explainers/comb-filters.html")
+    block = soup.select_one("nav.rail .site-links")
+    assert block is not None
+    assert block.find_previous("p", class_="rail-title") is not None            # it comes after "On this page"
+    home = block.select_one("a.site-links-home")
+    assert home["href"] == "../index.html" and home.get_text(strip=True) == "Test site"
+    sections = [(a.get_text(strip=True), a["href"]) for a in block.select(".site-links-sections a")]
+    assert sections == [("Explainers", "../index.html#explainers"),
+                        ("Measurements", "../index.html#measuring-vcrs-tbcs-and-video-processors"),
+                        ("Reference", "../index.html#reference")]
+    current = [a.get_text(strip=True) for a in block.select(".site-links-sections a[aria-current]")]
+    assert current == ["Explainers"]                                             # the shelf this page is on
+
+
+def test_only_the_list_of_sections_scrolls_so_the_way_back_stays_in_view(tiny, tmp_path):
+    """"An always accessible link back to the home page": a long list of sections must not push it off the screen."""
+    build.build(tiny, tmp_path / "out", media=False)
+    soup = page(tmp_path / "out", "explainers/comb-filters.html")
+    scroller = soup.select_one("nav.rail .rail-scroll")
+    assert scroller is not None and scroller.select_one("ol.rail-toc") is not None
+    assert scroller.select_one(".site-links") is None                            # the links are outside what scrolls
+    css = (ROOT / "site/static/site.css").read_text(encoding="utf-8")
+    assert re.search(r"\.rail-scroll\s*\{[^}]*overflow-y:\s*auto", css)
+    assert not re.search(r"\.rail\s*\{[^}]*overflow-y", css)                     # the rail as a whole does not scroll
+
+
+def test_the_side_rail_goes_to_the_video_before_and_the_video_after(tiny, tmp_path):
+    build.build(tiny, tmp_path / "out", media=False)
+    first = page(tmp_path / "out", "explainers/comb-filters.html").select_one("nav.rail .site-links-step")
+    assert first.select_one("a.step-prior") is None                              # the first video has none before it
+    after = first.select_one("a.step-next")
+    assert after["href"] == "color-on-one-wire.html" and "Next video" in after.get_text(" ", strip=True)
+    assert "Color on one wire" in after["title"] and "Appendix B1" in after["title"]
+    last = page(tmp_path / "out", "explainers/color-on-one-wire.html").select_one("nav.rail .site-links-step")
+    before = last.select_one("a.step-prior")
+    assert before["href"] == "comb-filters.html" and "Prior video" in before.get_text(" ", strip=True)
+    assert last.select_one("a.step-next") is None
+
+
+def test_a_page_that_is_not_a_video_steps_by_page_and_never_to_a_planned_one(tiny, tmp_path):
+    build.build(tiny, tmp_path / "out", media=False)
+    soup = page(tmp_path / "out", "evaluation/composite-decoding.html")
+    block = soup.select_one("nav.rail .site-links")
+    assert block is not None                                  # a page with no headings still has the rail's links
+    assert soup.select_one("nav.rail .rail-title") is None    # ...and no "On this page" with nothing under it
+    assert block.select_one(".site-links-step") is None       # the only other page of its shelf is planned
+    assert block.select_one("a.site-links-home")["href"] == "../index.html"
+
+
+def test_a_narrow_screen_has_the_same_links_and_the_home_page_has_none(tiny, tmp_path):
+    build.build(tiny, tmp_path / "out", media=False)
+    soup = page(tmp_path / "out", "explainers/comb-filters.html")
+    folded = soup.select_one("details.contents .site-links")
+    assert folded is not None and folded.select_one("a.site-links-home")["href"] == "../index.html"
+    # The fold's own words say that the way to the rest of the site is inside it.
+    assert soup.select_one("details.contents summary").get_text(strip=True) == "On this page, and the rest of the site"
+    assert page(tmp_path / "out", "index.html").select_one(".site-links") is None

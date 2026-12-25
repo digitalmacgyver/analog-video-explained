@@ -114,11 +114,11 @@ LINES = {
     "Smooth away everything fast, and the fine detail goes with the false color.":
         ("There are three ways out. Smooth away everything fast, and the fine detail goes along with the false color.",
          "A card: three ways of dealing with it. The first row: a simple filter."),
-    "Compare each line with its neighbor: a comb filter. That is Appendix C.":
-        ("Or compare each line with its neighbor. That is a comb filter, and it is appendix C.",
+    "Compare each line with its neighbor: a comb filter. That is Appendix B2.":
+        ("Or compare each line with its neighbor. That is a comb filter, and it is appendix B2.",
          "The card's second row: a comb filter."),
-    "Or never mix the two at all, and use two wires. That is S-Video: Appendix D.":
-        ("Or never mix the two at all, and use two wires. That is S-Video, in appendix D.",
+    "Or never mix the two at all, and use two wires. That is S-Video: Appendix B3.":
+        ("Or never mix the two at all, and use two wires. That is S-Video, in appendix B3.",
          "The card's third row: S-Video."),
 
     # ---- 5
@@ -145,9 +145,9 @@ LINES = {
 
 def build(record: dict) -> tuple[str, list[str]]:
     """The script as Markdown, and a list of problems (empty if it is fit to write)."""
-    return narration.build(record, LINES, "Color on one wire", "ntsc_color", "ntsc_color",
+    return narration.build(record, LINES, "Color and brightness on one wire", "ntsc_color", "ntsc_color",
                            "9 lines, 0.5 lines a second, pace 1.5, 36.5 ripples to a line, a slip of a tenth of a cycle",
-                           notes=("Say \"part one\", \"appendix C\" for the numerals and letters, and \"S video\" for S-Video.",))
+                           notes=("Say \"part one\", \"appendix B2\" for the numerals and letters, and \"S video\" for S-Video.",))
 
 
 def main(argv=None) -> int:

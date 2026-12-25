@@ -1,7 +1,7 @@
-"""What the videos about radio share: an act with a stage of radio panels on it (appendices E and F).
+"""What the videos about radio share: an act with a stage of radio panels on it (appendices C and D).
 
 `ActScene` is the shared engine (`avlib.scene.ActScene`) with the helpers
-appendix E's acts are written in: a stage whose plots begin a sweep as the
+appendix C's acts are written in: a stage whose plots begin a sweep as the
 first caption arrives, stills that avoid lines of vertical sync, and panels
 or parts of a map that come and go while the clock runs. A new video about
 carriers and bands starts from it. The settings it reads are `lines` and

@@ -205,7 +205,11 @@ MARKED_DEVICES = {"aja": "fs1", "dps": "dps470", "dvsc": "stc100", "dv": "se900"
                   "leitch-x50": "x50", "leitch-x75-a3d": "x75a3d", "leitch-x75-pqm": "leitch", "machhd": "machhd",
                   "snellmsc": "sw"}
 MARKED_SETTING = re.compile(r"^([a-z]+?)(on|off)$", re.I)
-UNREAD = re.compile(r"^b\d+$", re.I)          # a word in some names that the owner has not explained
+# A word in some names that is no setting: the owner's number for a batch of recordings ("b2", 2026-12-25).
+# It is kept as a mark, and the matrix says what a mark is (`marks:`).
+UNREAD = re.compile(r"^b\d+$", re.I)
+# `trimmed01` is `trimmed`: what an earlier run of the owner's script left in a name (2026-12-25). The
+# figures stay in a recording's id, which is its clip's address, and are no take.
 TRIMMED = re.compile(r"^trimmed(\d\d)?$", re.I)
 
 
@@ -261,7 +265,7 @@ def parse_marked(name: str, scene: dict) -> Parsed:
     if not path or path[-1] != "card":
         raise NameError_(f"{name!r} does not say how the signal reached the capture card")
     kept = [word for word in words if word.lower() != "svideo"] + ([take] if take else [])
-    return Parsed(_slug("-".join(kept)), deck.group(1).lower(), ON_OFF[deck.group(2)], nr, path, take, more, marks)
+    return Parsed(_slug("-".join(kept)), deck.group(1).lower(), ON_OFF[deck.group(2)], nr, path, "", more, marks)
 
 
 # ---- the matrix ----------------------------------------------------------------------------
@@ -554,6 +558,10 @@ class Matrix:
     def said(self) -> str:
         """How each line of what is open begins: which tape it is about."""
         return f"{self.raw.get('open_about', 'tape comparison')}: the owner has not said "
+
+    def mark_says(self, mark: str) -> str:
+        """What a word of a file name that is no setting stands for, where the owner has said ("" if not)."""
+        return str((self.raw.get("marks") or {}).get(mark, ""))
 
     def open_items(self) -> list[str]:
         """What the devices' owner has not confirmed, each as a line for the list of what is open."""

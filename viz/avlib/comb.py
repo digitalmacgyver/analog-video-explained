@@ -1,6 +1,6 @@
 """Comb filters in the miniature: telling color from brightness by comparing a line with its neighbors.
 
-Appendix B (`avlib/color.py`) put a ripple on the brightness signal and took
+Appendix B1 (`avlib/color.py`) put a ripple on the brightness signal and took
 the two apart again the simple way: whatever is smooth is brightness,
 whatever is fast is color. That paints fine stripes in false color and leaves
 dots where two colors meet. The cure rests on one fact about the signal: with
@@ -10,13 +10,13 @@ again at the same spot one picture later, while the picture itself has
 mostly stayed as it was. Add the two and the ripple cancels; take one from
 the other and the brightness cancels.
 
-Appendix B's pictures are the same on every line and never change. A comb is
+Appendix B1's pictures are the same on every line and never change. A comb is
 only interesting where lines differ and where things move, so this module
 adds pictures that do both:
 
     Film            what is sent: a picture for each row of the screen, in each picture of a short loop
-    still_film      one of appendix B's pictures, on every row, for ever
-    patch_film      appendix B's stripes and two patches of color; the patches have a top and a bottom
+    still_film      one of appendix B1's pictures, on every row, for ever
+    patch_film      appendix B1's stripes and two patches of color; the patches have a top and a bottom
                     edge, the stripes can lean, and the patches can slide across them and back
     MovingRaster    part 1's scan, carrying a film's brightness
     MovingSignal    the signal on the wire for a film: an `avlib.color.ColorSignal`
@@ -57,7 +57,7 @@ MIN_ROWS = 14                 # fewer rows than this, and a patch has no line in
 AFTERGLOW = 0.6               # how bright a point of the screen still is when the dot comes back to it
 WAYS = ("picture", "above", "below", "simple")      # what a comb can lean on, in the order `weights` gives them
 
-GREEN, MAGENTA = (0.0, 0.75, 0.0), (0.75, 0.0, 0.75)          # appendix B's two opposite colors
+GREEN, MAGENTA = (0.0, 0.75, 0.0), (0.75, 0.0, 0.75)          # appendix B1's two opposite colors
 
 
 # ---------------------------------------------------------------- films
@@ -90,7 +90,7 @@ class Film:
 
 
 def still_film(picture: ColorPicture, rows: int) -> Film:
-    """One picture, the same on every row, that never changes: what appendix B sent."""
+    """One picture, the same on every row, that never changes: what appendix B1 sent."""
     return Film(rows, 1, lambda frame, row: picture)
 
 
@@ -108,14 +108,14 @@ def slide(step: float = STEP, steps: int = STEPS) -> tuple[float, ...]:
 
 
 class PatchFilm(Film):
-    """Appendix B's hardest picture, given a top, a bottom, a lean and a movement.
+    """Appendix B1's hardest picture, given a top, a bottom, a lean and a movement.
 
     Fine black-and-white stripes at the left (`zone`), and at the right a
     patch of green beside a patch of magenta, on gray. The patches are only
     on the middle rows (`patch_rows`: the first, and one past the last).
     From each row to the next the stripes are `lean` pairs further right. In
     picture `f` the patches are `path[f]` of the width further left than in
-    appendix B, in front of the stripes where they reach them.
+    appendix B1, in front of the stripes where they reach them.
     """
 
     def __init__(self, cycles: float, rows: int, lean: float, path):
@@ -239,7 +239,7 @@ class MovingRaster(MiniRaster):
 class MovingSignal(ColorSignal):
     """The signal on the wire for a film: part 1's signal for each row's brightness, with that row's ripple on top.
 
-    Everything appendix B's panels ask a `ColorSignal` for is answered:
+    Everything appendix B1's panels ask a `ColorSignal` for is answered:
     `level`, `wave`, `composite`, `rgb`, `vertices`, and `scan` for a screen.
     What is sent is the film's to say, so `show`, `fade_in` and `slip` are
     not offered.

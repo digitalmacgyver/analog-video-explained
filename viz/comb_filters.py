@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Comb filters: how a television tells color from fine detail by comparing lines, and pictures (Manim).
 
-Appendix C of the series. Appendix B ended with a television that takes the
+Appendix B2 of the series. Appendix B1 ended with a television that takes the
 color out of the signal the simple way: whatever is fast is color. Fine
 stripes are fast too, so it paints them in color that was never sent, and it
 leaves dots where two colors meet. The signal was built with a clue in it:
@@ -93,8 +93,8 @@ from avlib.scene import CAPTION_IN, CAPTION_OUT, Change, reading_time  # noqa: E
 DEFAULT_OUT = "/wintmp/analog_video/blog/comb_filters"
 NAME = "comb_filters"
 ACT_CHOICES = ("all", "hook", "1", "2", "3", "4", "5", "capstone")
-VIDEO_TITLE = "Comb filters: telling color from detail"
-VIDEO_SUBTITLE = "Analog video from the ground up \u00b7 Appendix C"
+VIDEO_TITLE = "Color and brightness: comb filters"
+VIDEO_SUBTITLE = "Analog video from the ground up \u00b7 Appendix B2"
 MIN_LINES = comb.MIN_ROWS + 1  # fewer, and a patch of color has no line inside it in each field
 MAX_LINES = 63                # beyond this a row is only a few pixels tall
 DEFAULT_LINES = 15
@@ -125,7 +125,7 @@ def fast_speed(lines: int, hz: float) -> float:
 
 
 def still_signal(lines: int, ripples: float) -> MovingSignal:
-    """Appendix B's last picture, the same on every row: fine stripes, and green against magenta."""
+    """Appendix B1's last picture, the same on every row: fine stripes, and green against magenta."""
     return MovingSignal(lines, comb.still_film(color.detail(ripples), lines - 1), ripples)
 
 
@@ -332,10 +332,10 @@ class CombAct(ActScene):
 
 
 class Hook(CombAct):
-    """Where appendix B stopped: its last picture, painted the simple way. Then the television is given a comb filter."""
+    """Where appendix B1 stopped: its last picture, painted the simple way. Then the television is given a comb filter."""
 
     act = "hook"
-    START = "Appendix B ended here: false color on fine stripes, and dots where colors meet."
+    START = "Appendix B1 ended here: false color on fine stripes, and dots where colors meet."
     CURE = "The cure is a comb filter: it compares each line of the signal with its neighbors."
 
     @staticmethod
@@ -353,7 +353,7 @@ class Hook(CombAct):
         self.open()
         self.say(self.START)
         self.watch(**self.picture_done)
-        self.beat("where appendix B ended")
+        self.beat("where appendix B1 ended")
         built.switch.at = at = self.moment_after(self.NOTICE)
         self.say(self.CURE)
         self.watch(**self.picture_done, until=at + self.s.lines)     # every row painted again since the comb took over
@@ -565,7 +565,7 @@ class Act5(CombAct):
     CARD_WORDS = (
         "2D and 3D count directions: along the line, up and down, and back in time.",
         "Comparing lines and pictures needs every line on time. From tape, see Part 3.",
-        "And none of it is needed if brightness and color never share a wire: Appendix D.",
+        "And none of it is needed if brightness and color never share a wire: Appendix B3.",
     )
 
     @staticmethod

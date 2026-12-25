@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Color on one wire: how a color picture rides on the black-and-white signal, and why it is hard to get back out (Manim).
+"""Color and brightness on one wire: how a color picture rides on the black-and-white signal, and why it is hard to get back out (Manim).
 
-Appendix B of the series. Parts 1 to 3 sent one number down the wire at each
+Appendix B1 of the series. Parts 1 to 3 sent one number down the wire at each
 moment: how bright. Color television kept that signal exactly as it was and
 added a small fast ripple on top of it. How big the ripple is says how
 strong the color is; when its crests come, measured against the short burst
@@ -84,8 +84,8 @@ from avlib.scene import reading_time  # noqa: E402,F401
 DEFAULT_OUT = "/wintmp/analog_video/blog/ntsc_color"
 NAME = "ntsc_color"
 ACT_CHOICES = ("all", "hook", "1", "2", "3", "4", "5", "capstone")
-VIDEO_TITLE = "Color on one wire"
-VIDEO_SUBTITLE = "Analog video from the ground up \u00b7 Appendix B"
+VIDEO_TITLE = "Color and brightness on one wire"
+VIDEO_SUBTITLE = "Analog video from the ground up \u00b7 Appendix B1"
 MAX_LINES = 63                # beyond this a row is only a few pixels tall
 DEFAULT_HZ = 0.5              # a line every two seconds: slow enough to see the ripple being written
 DEFAULT_PACE = 1.5            # each sentence stays up half as long again as bare reading time
@@ -338,9 +338,9 @@ class Act4(ActScene):
         ]))
         self.say("Smooth away everything fast, and the fine detail goes with the false color.")
         self.beat("a simple filter")
-        self.say("Compare each line with its neighbor: a comb filter. That is Appendix C.")
+        self.say("Compare each line with its neighbor: a comb filter. That is Appendix B2.")
         self.beat("a comb filter")
-        self.say("Or never mix the two at all, and use two wires. That is S-Video: Appendix D.")
+        self.say("Or never mix the two at all, and use two wires. That is S-Video: Appendix B3.")
         self.beat("two wires")
         self.card_out()
         self.close()

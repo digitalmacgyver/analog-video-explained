@@ -42,7 +42,7 @@ WATCH = "https://www.youtube.com/watch?v="
 @dataclass(frozen=True)
 class Video:
     id: str                     # the page's id in site.yml
-    label: str                  # "Part 1", "Appendix C"
+    label: str                  # "Part 1", "Appendix B2"
     title: str
     summary: str
     url: str                    # the article's address

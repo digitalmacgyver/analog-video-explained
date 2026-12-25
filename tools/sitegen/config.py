@@ -22,7 +22,7 @@ class Page:
     title: str
     slug: str                       # where it goes, without ".html"
     source: Path | None = None      # the Markdown it comes from, relative to the repo root
-    label: str = ""                 # "Part 1", "Appendix C"
+    label: str = ""                 # "Part 1", "Appendix B2"
     summary: str = ""
     status: str = "published"       # published; planned (named, not written); draft (not built yet)
     series: str = ""                # pages of one series share a notice

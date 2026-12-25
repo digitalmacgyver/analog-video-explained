@@ -1,5 +1,7 @@
 # Appendix D: S-Video. Implementation Plan
 
+> **The appendices were relettered on 2026-12-25.** This video is now appendix B3; it was D when this plan was written. B, C, D, E and F became B1, B2, B3, C and D. The text below is a record and keeps the old letters.
+
 > **For whoever picks this up:** the task list near the end is kept up to date in the same commits as the work. A ticked box means the thing is done, tested and committed. Work top to bottom. The session that started this can be cut off without warning, so "As built" at the very end always says where things stand.
 
 **Goal:** One video, with article and narration script, that shows a newcomer why a color picture carried on one wire comes out damaged (brightness and color are added together, and the television has to guess them apart again), and how S-Video sidesteps the guess by never adding them: two wires in one cable, one for brightness with the sync pulses, one for the color ripple with its burst.
@@ -217,6 +219,8 @@ The video is 4:03.6 at the default settings (14,616 frames at 60 a second): open
 - **The final file was made in two goes.** All six clips were rendered with `--jobs 2`; act 4 alone was then rendered again for the label, and the six joined again with the script's own `join`. The other five clips are the first render's. Stall and flash checks were run on the joined file after that.
 
 No file that existed before this appendix was edited. Main was merged in twice at the coordinator's request (the flash fix, then `lines_per_second`).
+
+**Rendered again in part on 2026-12-25** (the author's changes to titles and letters, `site/prompt_2026-12-25_answers_3.txt` and `site/prompt_2026-12-25_editorial.txt`): the title became "Color and brightness: S-Video", the label Appendix B3, and the captions name B1 and D. The opening and acts 1 and 5 were rendered again at 1080p60 and joined with the other acts as they were: 14,616 pictures, as before. The flash check reports nothing. The stall check finds nothing standing still. Frames of the new title and of each changed caption were looked at, at full and half size. The video as it was is in `before_relabel_2026-12-25/` beside it on the share. The end card and the YouTube files were made again.
 
 ### Known loose ends
 

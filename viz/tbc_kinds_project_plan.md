@@ -1,5 +1,7 @@
 # Appendix A: kinds of time base corrector. Implementation Plan
 
+> **The appendices were relettered on 2026-12-25.** This video is still appendix A. B, C, D, E and F became B1, B2, B3, C and D. The text below is a record and keeps the old letters.
+
 > **For whoever picks this up:** the task boxes below are kept up to date in the same commits as the work. A ticked box means that step is done, tested and committed on this branch.
 
 **Goal:** A fourth video, with article and narration script, that takes someone who has just watched part 3 from "a store and a steady beat" to the kinds of time base corrector there are: they differ in how much they store and in whether the machine feeding them can be steered.
@@ -144,6 +146,8 @@ Everything above was written before the build. These are the places where the fi
 - `tools/qa/stalls.py`: ten still stretches, all behind the ladder card (281.6 s to 322.6 s), where the clock waits by rule. Nothing else stands still.
 - `tools/qa/flashes.py` (from the main checkout): no stretch flashes more than three times a second over too large an area. Before the opening was changed it reported one, described above.
 - All 33 stills were read at full size and again at half size (sheets of 960 by 540 tiles). Nothing was changed as a result of the final read; what the earlier reads changed is above.
+
+**Rendered again in part on 2026-12-25** (the author's changes to titles and letters, `site/prompt_2026-12-25_answers_3.txt` and `site/prompt_2026-12-25_editorial.txt`): the title gained "(TBC)", and act 5's caption names the comb filter video by its new letter, B2. The opening and act 5 were rendered again at 1080p60 and joined with the other acts as they were: 20,076 pictures, as before. The flash check reports nothing. The stall check finds ten still stretches, all behind the ladder card, as before. Frames of the new title and of each changed caption were looked at, at full and half size. The video as it was is in `before_relabel_2026-12-25/` beside it on the share. The end card and the YouTube files were made again.
 
 ## Known loose ends
 

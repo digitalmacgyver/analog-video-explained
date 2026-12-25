@@ -1,0 +1,74 @@
+The author's third round of answers, and a list of changes to the site, 2026-12-25.
+Verbatim, typos included. The numbers answer the questions put the day before.
+
+for htsab srmv50tbc1 04_VIEW_NOIVTC.mov it should have been named with _direct_ (e.g. the output went straight from the VCR with TBC on to the Blackmagic.
+
+Yes, for the twister clips we can use them and we can indicate the name of the film, e.g. "Taken from a high quality VHS release, Twister, Warner Brothers 20100, THX Digitally Mastered"
+
+I believe this short clip (24 seconds, all identical) qualifies as fair use under the academic/research provision - what do you think about that?
+
+_b2_ was an internal differentiating batch number, these captures were part of recording "batch 2" - are any of these files apparently redundant with prior batches (e.g. no _b2_ indicator?)
+
+trimmed01 is an artifact of some part of a prior automation run, it may be considered synonamous with trimmed, e.g. just a string that follows the settings region of the name
+
+3. Yes, for the JVC and the Mitsubishi recordings tbc1 or tbcOn or tbc0 or tbcOff reflect the status of the TBC. You are correct that on those decks certain other features or processing is enabled when the TBC is enabled and can't be disabled or controlled separately.
+
+4. For bmasdi I am not sure, let's add that one to our exclude list.
+
+5. Yes, for the srmv50tbc1 line it should have been named with _direct to go to the s-video input of the Blackmagic input card.
+
+6. Yes, that is the correct interpretation of dpstbc1
+
+7. Yes, component output into the Blackmagic DeckLink Studio 4's component inputs and thereafter to its own adc processing.
+
+8. Yes, each file was a separate playback.
+
+9. The preprocessing was done with a vapoursynth script which did the following: converted the input's anamorphic pixels to square pixels, deinterlaced with QTGMC, converted from the SMPTE170M colorspace to the Rec.709 Colorspace
+
+10. I've generated a new report under each of the two directories under twister compare for clipping information. Does that cover it, or are we lacking clipping information for some of the home movies too? If so which ones?
+
+11. The tape has the number 20100 - I assume this is some warner brothers catalog number - does that answer this question?
+
+12. Let's keep this as a pending todo - I will do a pass of qa / editoroial content on the videos before I upload them to youtube.
+
+A few things I noticed for other improvements:
+
+* On the github pages, the sidebar navigation should have an always accessible link back to the home page  After the "on this page" block there should probably be quicklinks to:
+
+<- Prior Video | Next Video ->
+Analog video from the ground up (the home link)
+  * Explainers
+  * Measurements
+  * Reference
+
+Wording changes / suggestions for the site. It is OK to be opinionated and reject these changes. If so add a clarifying rule to our style guide for the reasoning behind that. If the changes are accepted, consider whether there is an underpining logic which should be encoded in the style guide.
+
+In all cases below when I provide sources or corrections in quotes assume I may have made typos or gramatical errors and correc tthose rather than presuming I meant exactitude in the quotes.
+
+On the homepage/index.html:
+
+"A television  picture is a..." this is true of an analog television picture depicted with a CRT, but not in several other contexts. While we don't need to get super detailed here, I think adding the word "analog" helps clarity  and avoides novice confusion of reading that and thinking "but my digital TV does not work that way?1?!" so I propose "An analog television picture is a ..."
+
+"...has an article that goes a step further than it's video and says where every figure comes from." This is true but in my opinion too verbose for what it's trying to convey. I propose something like "...has an article that provides additional detail."
+
+Explainers section: I suggest this as a clearer introduction:
+
+"Parts 1-3 build on each other and are intended to be watched in order. They require no prior electronics or mathematical expertise. We consider a toy model of a television with eight lines, ... The appendices can be read in any order with the exception of B1-B3 which should be read in order."
+
+And then relabel B->B1, C->B2, D->B3, E->C, and so on.  I would also name B2 and B3 in a way that clarifies they are suboridnate to B1, e.g.: "Encoding color and brighness: Comb filters" and "Encoding color and brightness: S-Video"
+
+Part 1: What do you think about using the term "interlaced" instead of "interleaved" - I think whhile interleaved is more common, interlaced is also used as a generic enough term that people might grasp it intuitively and then they are using the broadcast terminoloyg from taht concept right off the bat. If you think interlaced is too obscure then it's more important to convey the concept and we should stick with interleaved.
+
+Part 2: I suggest "Why videotape playback wobbles" - is phrased currently it may confuse people into thinking we're talking about the tape itself wobbling and that being the problem.
+
+Part 2: "Why the heads spin" comes at the reader pretty abruptly - they may not know what heads are. Consider rephrasing as "Tape recording geometries: linear for audion, helical for video, how a slanted..."
+
+Part 2: I suggest "..why lines of video come off the tape a little early or late." ; We're explaining the mechanism here, it's not necessary every line have an error - by definition I am not sure the first line can even have an error.
+
+Part 3: I suggest "A device" insted of "A box" - or maybe "A technique".
+
+Part 3: Consider "at a steady cadence" as opposed to "at a steady beat."
+
+Part 3: Consider: "What it can and can't repair, and how it patches a gap."
+
+And, while you process these inputs - I realize now what you mean about the missing clipping figures, and see why my generated reports that I told you about are not helpful withou the original files - standby on that front while I look for the original files.

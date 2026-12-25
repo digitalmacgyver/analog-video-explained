@@ -1,4 +1,4 @@
-"""Appendix D's command-line tool: usage text, argument checking, the acts, and a real (tiny) render."""
+"""Appendix B3's command-line tool: usage text, argument checking, the acts, and a real (tiny) render."""
 
 import json
 import subprocess
@@ -92,8 +92,8 @@ def test_defaults():
     assert (args.lines, args.hz, args.pace, args.act, args.frames, args.quality) == (9, 0.5, 1.5, "all", 2, "high")
     assert (args.ripples, args.picture, args.out) == (36.5, 4.0, "/wintmp/analog_video/blog/s_video")
     assert cli.parse_args(ODD).ripples == 34.5 and cli.parse_args(ODDER).picture == 12.0
-    assert cli.VIDEO_SUBTITLE == "Analog video from the ground up \u00b7 Appendix D"
-    assert cli.VIDEO_TITLE.startswith("S-Video")
+    assert cli.VIDEO_SUBTITLE == "Analog video from the ground up \u00b7 Appendix B3"
+    assert cli.VIDEO_TITLE == "Color and brightness: S-Video"
     assert cli.ALL_ACTS == ("hook", "1", "2", "3", "4", "5") and set(cli.ACTS) == set(cli.ACT_CHOICES) - {"all"}
 
 
@@ -206,7 +206,7 @@ def test_every_act_is_lint_clean_and_shows_what_the_model_says(lines, hz, pace, 
     assert sum("composite" in text for text in captions) == 1                   # the one-wire signal's name, given once
     lettered = [text for text in captions if {"Y", "C"} & {word.strip(".,:;?!") for word in text.split()}]
     assert len(lettered) == 1 and "lettered Y" in lettered[0] and " C," in lettered[0]      # the letters on equipment, once
-    assert sum("S-Video" in text for text in captions) >= 2 and any("Appendix F" in text for text in captions)
+    assert sum("S-Video" in text for text in captions) >= 2 and any("Appendix D" in text for text in captions)
     assert any("false color" in text for text in captions) and any("dots" in text for text in captions)
     assert any(f"{svideo.BURST_VOLTS:.3f} volt" in text for text in captions)   # the size on screen is the model's
 

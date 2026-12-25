@@ -1,8 +1,8 @@
-"""Appendix D's panels: the three lanes and the adding, the plug, two screens side by side, and the stages built of them.
+"""Appendix B3's panels: the three lanes and the adding, the plug, two screens side by side, and the stages built of them.
 
-Each one only draws what the model (`avlib/svideo.py`, over appendix B's
+Each one only draws what the model (`avlib/svideo.py`, over appendix B1's
 `avlib/color.py`) says at the clock's time, on the grid in
-`avlib/svideo_layout.py`. The plots and screens are appendix B's own
+`avlib/svideo_layout.py`. The plots and screens are appendix B1's own
 (`color_panels.WavePlot`, `ColorScreen`); what is new here is a lane that can
 show a thin line of what was sent under a television's guess at it
 (`LanePlot`), the lane in which the two signals slide together into their
@@ -53,7 +53,7 @@ def _heading(plot):
 
 
 class LanePlot(cp.WavePlot):
-    """One lane of the wires stage: appendix B's pen-written plot, on the lanes' shared time axis.
+    """One lane of the wires stage: appendix B1's pen-written plot, on the lanes' shared time axis.
 
     `sent(t0, t1)`, if given, is drawn as a thin line under the curve: what
     was sent, under a television's guess at it. Where the two agree only the
@@ -83,7 +83,7 @@ class MixPlot(cp.WavePlot):
     As the amount grows each point of each copy moves in a straight line to
     where it belongs in this lane: the brightness comes down as it is, and
     the color comes up and bends onto it. At 1 the color's copy is exactly
-    the one-wire signal, drawn as appendix B drew it, with the brightness a
+    the one-wire signal, drawn as appendix B1 drew it, with the brightness a
     thin line inside the ripple. The copies are written by this lane's pen,
     which is at the same place across as the other two.
 

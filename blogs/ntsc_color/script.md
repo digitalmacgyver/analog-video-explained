@@ -1,4 +1,4 @@
-# Narration script: Color on one wire
+# Narration script: Color and brightness on one wire
 
 Narration for `ntsc_color.mp4`, keyed to the video's clock. Times are minutes:seconds.
 
@@ -6,12 +6,12 @@ This file is generated. The narration text is in `build_script.py` beside it, an
 `media/beats/ntsc_color.json`, which the renderer writes. After changing either, run
 `./venv/bin/python blogs/ntsc_color/build_script.py`.
 
-- Length: 4:59.4. Default settings: 9 lines, 0.5 lines a second, pace 1.5, 36.5 ripples to a line, a slip of a tenth of a cycle, 1080p60.
+- Length: 4:59.6. Default settings: 9 lines, 0.5 lines a second, pace 1.5, 36.5 ripples to a line, a slip of a tenth of a cycle, 1080p60.
 - The picture never pauses. Captions change while it keeps running, so a line may be started a little early or
   finished a little late without anything on screen waiting for it.
 - Each narration line fits the time its caption is on screen at an unhurried 2.6 words a second.
 - The caption column is the text on screen; the narration says the same thing in a speaking voice.
-- Say "part one", "appendix C" for the numerals and letters, and "S video" for S-Video.
+- Say "part one", "appendix B2" for the numerals and letters, and "S video" for S-Video.
 - There is no recorded voice-over yet. The video is complete without sound: the captions carry it.
 
 ## Opening  (0:00.0 to 0:26.6)
@@ -50,7 +50,7 @@ This file is generated. The narration text is in `build_script.py` beside it, an
 | 2:14.6 to 2:21.2 | The pointer is between magenta and blue on the band, and the dot on the row above is painting that purple. | Where its crest falls says which color. | Where its crest falls says which color. |
 | 2:21.7 to 2:31.8 | The bars return. In the close-up the amber ripple jumps to a new size and a new place for each bar. | The color bars again: each bar's ripple has its own size and its own timing. | Back to the color bars. Each bar's ripple has its own size, and its own timing. |
 
-## 4 · Getting it back out  (2:32.4 to 4:02.0)
+## 4 · Getting it back out  (2:32.4 to 4:02.2)
 
 | Time | On screen | Caption | Narration |
 |---|---|---|---|
@@ -61,16 +61,16 @@ This file is generated. The narration text is in `build_script.py` beside it, an
 | 3:13.7 to 3:23.2 | A kink in the middle plot where green meets magenta; on the painted picture, a bright or dark mark at that edge on every row. | Where two colors meet, some ripple is left behind in the brightness: dots. | And where two colors meet, a little ripple is left behind in the brightness. It shows as dots. |
 | 3:23.7 to 3:33.9 | The plots fade out and a large copy of the painted picture takes their place. The clock speeds up to five pictures a second. | Run it faster: the false color shimmers, and the dots flicker. | Run it faster, and the false color shimmers, and the dots flicker. |
 | 3:34.8 to 3:43.3 | A card: three ways of dealing with it. The first row: a simple filter. | Smooth away everything fast, and the fine detail goes with the false color. | There are three ways out. Smooth away everything fast, and the fine detail goes along with the false color. |
-| 3:43.8 to 3:51.8 | The card's second row: a comb filter. | Compare each line with its neighbor: a comb filter. That is Appendix C. | Or compare each line with its neighbor. That is a comb filter, and it is appendix C. |
-| 3:52.3 to 4:00.8 | The card's third row: S-Video. | Or never mix the two at all, and use two wires. That is S-Video: Appendix D. | Or never mix the two at all, and use two wires. That is S-Video, in appendix D. |
+| 3:43.8 to 3:51.9 | The card's second row: a comb filter. | Compare each line with its neighbor: a comb filter. That is Appendix B2. | Or compare each line with its neighbor. That is a comb filter, and it is appendix B2. |
+| 3:52.4 to 4:01.0 | The card's third row: S-Video. | Or never mix the two at all, and use two wires. That is S-Video: Appendix B3. | Or never mix the two at all, and use two wires. That is S-Video, in appendix B3. |
 
-## 5 · Timing is color  (4:02.0 to 4:59.4)
+## 5 · Timing is color  (4:02.2 to 4:59.6)
 
 | Time | On screen | Caption | Narration |
 |---|---|---|---|
-| 4:02.9 to 4:12.8 | One line of flat orange. In the close-up the arriving ripple sits still, its crest between yellow and red. | One last thing. Color is told by timing, so a timing error is a color error. | One last thing. Color is told by timing. So an error in timing is an error in color. |
-| 4:13.3 to 4:22.1 | The amber ripple drifts to the right in the close-up, and the row turns from orange to pink. | Here the ripple arrives a tenth of a cycle late, then as far early. | Here the ripple is made to arrive a tenth of a cycle late, and then just as far early. |
-| 4:22.6 to 4:29.7 | The ripple drifts back the other way. The plot of the signal looks the same as ever. | Nothing else about the signal changes. Only the color does. | Nothing else about the signal changes. Only the color does. |
-| 4:30.2 to 4:38.8 | The ripple is now early: its crest is close to yellow, and the row is yellow. | In the real signal, a few billionths of a second is enough to change a color. | In the real signal, an error of a few billionths of a second is enough to change a color. |
-| 4:39.3 to 4:48.8 | The row keeps drifting between yellow, orange and pink. | No tape machine holds its timing that steady. Color on tape took more tricks. | No tape machine can hold its timing that steady. Color on tape took more tricks still. |
-| 4:49.3 to 4:58.8 | The row keeps drifting as the line is drawn again. | Brightness, and a ripple whose size and timing are the color: all on one wire. | So that is color: brightness, and a ripple whose size and timing are the color. All on one wire. |
+| 4:03.1 to 4:13.0 | One line of flat orange. In the close-up the arriving ripple sits still, its crest between yellow and red. | One last thing. Color is told by timing, so a timing error is a color error. | One last thing. Color is told by timing. So an error in timing is an error in color. |
+| 4:13.5 to 4:22.3 | The amber ripple drifts to the right in the close-up, and the row turns from orange to pink. | Here the ripple arrives a tenth of a cycle late, then as far early. | Here the ripple is made to arrive a tenth of a cycle late, and then just as far early. |
+| 4:22.8 to 4:29.8 | The ripple drifts back the other way. The plot of the signal looks the same as ever. | Nothing else about the signal changes. Only the color does. | Nothing else about the signal changes. Only the color does. |
+| 4:30.3 to 4:39.0 | The ripple is now early: its crest is close to yellow, and the row is yellow. | In the real signal, a few billionths of a second is enough to change a color. | In the real signal, an error of a few billionths of a second is enough to change a color. |
+| 4:39.5 to 4:49.0 | The row keeps drifting between yellow, orange and pink. | No tape machine holds its timing that steady. Color on tape took more tricks. | No tape machine can hold its timing that steady. Color on tape took more tricks still. |
+| 4:49.5 to 4:59.0 | The row keeps drifting as the line is drawn again. | Brightness, and a ripple whose size and timing are the color: all on one wire. | So that is color: brightness, and a ripple whose size and timing are the color. All on one wire. |

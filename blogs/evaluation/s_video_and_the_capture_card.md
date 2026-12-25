@@ -1,8 +1,8 @@
 # S-Video in, and the capture card alone
 
-*Analog video from the ground up. Measuring video processors, part 1.*
+*Analog video from the ground up. Measuring VCRs, TBCs and video processors, part 1.*
 
-[Appendix D of the explainers](../s_video/article.md) made a claim: keep
+[Appendix B3 of the explainers](../s_video/article.md) made a claim: keep
 brightness and color on separate wires, and a television no longer has to
 guess which is which. This page puts numbers on that claim, from the
 {{how-many svideo}} recordings made through S-Video inputs.
@@ -146,7 +146,7 @@ This page cannot tell you:
 - **What a tape's S-Video looks like.** The S-Video here came straight from
   a generator. A videocassette recorder's S-Video output has been
   through the tape first, where the color was stored in a narrower form.
-  [Appendix F](../color_under/article.md) explains that.
+  [Appendix D](../color_under/article.md) explains that.
 - **Anything about unsteady signals.** As on every page of Part 1.
 - **Other units or other settings.** One unit of each device was measured,
   at the settings in {{page eval-results "All results"}}.

@@ -1,4 +1,4 @@
-"""Appendix B's panels: a plot that can show a ripple, screens that paint in color, and a close-up of the ripple's timing.
+"""Appendix B1's panels: a plot that can show a ripple, screens that paint in color, and a close-up of the ripple's timing.
 
 Each one only draws what the model (`avlib/color.py`) says at the clock's
 time, on the grid in `avlib/color_layout.py`. The three stages the acts use

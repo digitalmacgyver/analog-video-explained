@@ -17,8 +17,8 @@ ripples long where NTSC's is 9.
     ColorSignal         the signal on the wire: part 1's signal plus the ripple
     Separator           a television's way of pulling the two apart again:
       SimpleSeparator     the smooth part is brightness, the fast part is color
-      LineComb            compare each line with the one before (Appendix C starts here)
-      TwoWires            never mix them in the first place (Appendix D starts here)
+      LineComb            compare each line with the one before (Appendix B2 starts here)
+      TwoWires            never mix them in the first place (Appendix B3 starts here)
 
 A ripple's timing is kept as an angle in degrees on the standard's own scale,
 on which the colorburst is at 180. `late_of` turns it into the words the

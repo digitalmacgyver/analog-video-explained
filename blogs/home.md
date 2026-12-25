@@ -1,17 +1,19 @@
 # Analog video from the ground up
 
-{{hero simple_cvbs_signals crt_illustration.mp4 246 13 "A television picture is one dot of light, moving too fast to see. Slow the dot down and the whole of analog video can be explained from what it does." "These pages do that in nine short animations. Each has an article that goes a step further than its video and says where every figure comes from."}}
+{{hero simple_cvbs_signals crt_illustration.mp4 246 13 "An analog television picture is one dot of light, moving too fast to see. Slow the dot down and the whole of analog video can be explained from what it does." "These pages do that in nine short animations. Each has an article with more detail."}}
 
 ## Explainers
 
-Start with the three parts, in order. They need no electronics and no
-mathematics: a toy television with eight lines, drawn slowly, shows
-everything a real one does with 525. The six appendices each take one idea
-further. They can be read in any order, except that B comes before C and D.
+Parts 1 to 3 build on each other and are meant to be watched in order.
+They need no electronics and no mathematics: a toy television with eight
+lines, drawn slowly, shows everything a real one does with 525. The
+appendices each take one idea further. They can be read in any order,
+except B1 to B3, which are one subject in three steps and are read in
+order.
 
 {{shelf explainers}}
 
-## Measuring video processors
+## Measuring VCRs, TBCs and video processors
 
 The explainers say what a time base corrector, a comb filter and an S-Video
 connection are supposed to do. These pages measure what real machines do.

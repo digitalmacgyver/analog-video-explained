@@ -1,4 +1,4 @@
-"""Appendix B's command-line tool: usage text, argument checking, the acts, and a real (tiny) render."""
+"""Appendix B1's command-line tool: usage text, argument checking, the acts, and a real (tiny) render."""
 
 import json
 import subprocess
@@ -69,7 +69,7 @@ def test_defaults():
     assert (args.lines, args.hz, args.pace, args.act, args.frames, args.quality) == (9, 0.5, 1.5, "all", 2, "high")
     assert (args.ripples, args.slip, args.out) == (36.5, 0.1, "/wintmp/analog_video/blog/ntsc_color")
     assert cli.parse_args(ODD).ripples == 34.5 and cli.parse_args(ODDER).slip == 0.05      # the ends of each range
-    assert cli.VIDEO_SUBTITLE == "Analog video from the ground up \u00b7 Appendix B"
+    assert cli.VIDEO_SUBTITLE == "Analog video from the ground up \u00b7 Appendix B1"
 
 
 # ----------------------------------------------------------- bad arguments
@@ -180,7 +180,7 @@ def test_every_act_is_lint_clean_and_every_caption_can_be_read(lines, hz, pace, 
     assert not NEVER_SAID & words
     assert not any("I and Q" in text or "colour" in text for text in captions)
     assert sum("ripple" in text for text in captions) >= 8 and any("burst" in text for text in captions)
-    assert any("Appendix C" in text for text in captions) and any("Appendix D" in text for text in captions)
+    assert any("Appendix B2" in text for text in captions) and any("Appendix B3" in text for text in captions)
 
     by_act = {act["act"]: {b["name"]: b for b in act["beats"]} for act in record["acts"]}
     said = {act["act"]: {c["text"]: c for c in act["captions"]} for act in record["acts"]}

@@ -26,8 +26,8 @@ OUT = HERE / "script.md"
 # caption on screen -> (narration, what the picture is doing)
 LINES = {
     # ---- opening
-    "Appendix B ended here: false color on fine stripes, and dots where colors meet.":
-        ("Appendix B ended here. The simple way of taking color out paints false color on fine stripes, and leaves "
+    "Appendix B1 ended here: false color on fine stripes, and dots where colors meet.":
+        ("Appendix B1 ended here. The simple way of taking color out paints false color on fine stripes, and leaves "
          "dots where colors meet.",
          "The toy screen, repainted twice a second. Its stripes are smeared into shimmering bands of color, and the "
          "edge between green and magenta is marked on every row. A lamp says the television uses the simple way."),
@@ -150,17 +150,17 @@ LINES = {
         ("Comparing lines and pictures only works if every line arrives on time. From tape, that takes the corrector "
          "of part three.",
          "The card stays up."),
-    "And none of it is needed if brightness and color never share a wire: Appendix D.":
-        ("And none of it is needed if brightness and color never share a wire. That is appendix D.",
+    "And none of it is needed if brightness and color never share a wire: Appendix B3.":
+        ("And none of it is needed if brightness and color never share a wire. That is appendix B3.",
          "The card stays up."),
 }
 
 
 def build(record: dict) -> tuple[str, list[str]]:
     """The script as Markdown, and a list of problems (empty if it is fit to write)."""
-    return narration.build(record, LINES, "Comb filters: telling color from detail", "comb_filters", "comb_filters",
+    return narration.build(record, LINES, "Color and brightness: comb filters", "comb_filters", "comb_filters",
                            "15 lines, 0.5 lines a second, pace 1.5, 36.5 ripples to a line, whole pictures at two a second",
-                           notes=("Say \"two D\" and \"three D\" for 2D and 3D, \"part three\" and \"appendix D\" for the "
+                           notes=("Say \"two D\" and \"three D\" for 2D and 3D, \"part three\" and \"appendix B3\" for the "
                                   "numerals and letters.",))
 
 

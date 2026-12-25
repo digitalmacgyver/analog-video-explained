@@ -100,7 +100,7 @@ going on:
   the pulse.[@att1963 pp.9-10]
 - The short ripple on the back porch is the **colorburst**. It is a reference
   the television uses to get color right.[@smpte170m p.5] Color is a story of its own,
-  told in [appendix B](../ntsc_color/article.md).
+  told in [appendix B1](../ntsc_color/article.md).
 
 The whole gap is about one-sixth of the line. The remaining five-sixths
 carries picture.[@smpte170m p.9]
@@ -255,8 +255,8 @@ can make a pattern that shows in the picture. To make it hard to see, the
 line rate was set at exactly 4.5 MHz divided by 286, about 15,734 lines a
 second, and the field rate followed it down. The change was small: the new
 rates "fell within the previous tolerance ranges" of black-and-white
-television.[@pritchard p.77] [Appendix B](../ntsc_color/article.md) is about
-the ripple, and [appendix E](../rf_broadcast/article.md) tells this story
+television.[@pritchard p.77] [Appendix B1](../ntsc_color/article.md) is about
+the ripple, and [appendix C](../rf_broadcast/article.md) tells this story
 with the whole broadcast channel in view.
 
 ### The gap between fields (vertical blanking interval)
@@ -352,7 +352,7 @@ what it leaves out or changes.
   black to white. A real picture's voltage wiggles in whatever way the scene
   demands.
 - **Color is one sentence.** How the colorburst is used, and how color rides
-  on the signal, is left to [appendix B](../ntsc_color/article.md).
+  on the signal, is left to [appendix B1](../ntsc_color/article.md).
 - **Edges are perfectly sharp, and the snap-back is tidy.** Real pulses take a
   moment to rise and fall,[@smpte170m p.9] and a real snap-back is not the neat curve drawn
   here.

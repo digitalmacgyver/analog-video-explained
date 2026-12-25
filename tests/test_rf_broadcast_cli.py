@@ -116,7 +116,7 @@ def test_defaults():
     assert (args.cycles, args.swing) == (30.0, 0.1)
     assert args.out == "/wintmp/analog_video/blog/rf_broadcast"
     assert cli.parse_args(ODD).cycles == 12.0 and cli.parse_args(["--cycles", "8", "--swing", "0.3"]).swing == 0.3
-    assert cli.VIDEO_SUBTITLE == "Analog video from the ground up \u00b7 Appendix E"
+    assert cli.VIDEO_SUBTITLE == "Analog video from the ground up \u00b7 Appendix C"
 
 
 # ----------------------------------------------------------- bad arguments

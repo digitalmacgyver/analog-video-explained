@@ -1,6 +1,6 @@
 # A commercial tape, processor by processor
 
-*Analog video from the ground up. Measuring video processors, part 2.*
+*Analog video from the ground up. Measuring VCRs, TBCs and video processors, part 2.*
 
 {{page tape-commercial-vcrs "A commercial tape, deck by deck"}} plays one
 scene of a commercially made VHS tape on several decks. This page keeps the
@@ -106,7 +106,9 @@ drawn.
 **The tape and the scene** are those of
 {{page tape-commercial-vcrs "A commercial tape, deck by deck"}}: a VHS copy
 of the film "Twister", made for sale, and {{tape-fact shown-seconds}}
-seconds of it.
+seconds of it. The film belongs to its owners, not to this site. The scene
+is here, silent, so that the processors can be compared on a picture that
+was professionally made.
 
 **The deck.** A Panasonic AG-DS555 played the tape for every recording,
 with its own time base corrector off. That is what the recordings' names
@@ -262,10 +264,3 @@ This page cannot tell you:
   what a time base corrector does, is not in these clips.
 - **Which recording is best.** How much weight to give sharpness, grain
   and color is a judgment, and it is left to you.
-
-## Details not yet confirmed
-
-The names on this page come from the recordings' file names. Their owner
-has not yet said:
-
-{{tape-open}}

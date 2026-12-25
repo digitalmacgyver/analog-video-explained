@@ -1,4 +1,4 @@
-# Why videotape wobbles
+# Why videotape playback wobbles
 
 *Analog video from the ground up, part 2.*
 
@@ -326,7 +326,7 @@ mechanism can hold.[@ampex1986 p.78] On quadruplex machines an error under
 30 ns "was adequate for monochrome, but not for color", and one more
 corrector brought it to about 4 ns.[@ampex1986 p.79] Home recorders get
 around this by handling the color separately
-([appendix F](../color_under/article.md)).[@sw-decoder p.2] What comes out is "relatively
+([appendix D](../color_under/article.md)).[@sw-decoder p.2] What comes out is "relatively
 stable chrominance encoded with relatively unstable luminance": steady color
 on an unsteady picture.[@ampex1986 p.90]
 

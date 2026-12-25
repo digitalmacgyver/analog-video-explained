@@ -23,16 +23,39 @@
     {% endfor %}
   </nav>
 </header>
-{% set has_rail = toc|length > 1 and page.id != 'home' %}
+{% set has_rail = page.id != 'home' %}
+{% set has_toc = toc|length > 1 %}
+{# The way back to the rest of the site: the page before and after on this shelf, the home page, its sections. #}
+{% macro site_links() %}
+    <div class="site-links">
+      {% if step.prior or step.next %}
+      <p class="site-links-step">
+        {% if step.prior %}<a class="step-prior" href="{{ rel(step.prior.url) }}" title="{{ step.prior.words }}"><span aria-hidden="true">&larr;</span> Prior {{ step.kind }}</a>{% endif %}
+        {% if step.next %}<a class="step-next" href="{{ rel(step.next.url) }}" title="{{ step.next.words }}">Next {{ step.kind }} <span aria-hidden="true">&rarr;</span></a>{% endif %}
+      </p>
+      {% endif %}
+      <p class="site-links-top"><a class="site-links-home" href="{{ rel('index.html') }}">{{ site.title }}</a></p>
+      <ul class="site-links-sections">
+        {% for item in nav %}<li><a href="{{ rel(item.url) }}"{% if item.current %} aria-current="true"{% endif %}>{{ item.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+{% endmacro %}
 <div class="frame{% if has_rail %} has-rail{% endif %}">
   {% if has_rail %}
-  <nav class="rail" aria-label="On this page">
+  <nav class="rail" aria-label="{% if has_toc %}On this page, and the rest of the site{% else %}The rest of the site{% endif %}">
+    {% if has_toc %}
     <p class="rail-title">On this page</p>
-    <ol>
+    {# Only this list scrolls: the links under it stay in view however long it is. #}
+    <div class="rail-scroll">
+    <ol class="rail-toc">
       {% if video %}<li><a href="#video">The video</a></li>{% endif %}
       {% for anchor, words in toc %}<li><a href="#{{ anchor }}">{{ words }}</a></li>
       {% endfor %}{% if sources_html %}<li><a href="#sources">Sources</a></li>{% endif %}
     </ol>
+    </div>
+    {% endif %}
+{{ site_links() }}
   </nav>
   {% endif %}
   <main id="main">
@@ -45,12 +68,15 @@
       {% if notice_html %}<aside class="notice" role="note">{{ notice_html|safe }}</aside>{% endif %}
       {% if has_rail %}
       <details class="contents">
-        <summary>On this page</summary>
+        <summary>{% if has_toc %}On this page, and the rest of the site{% else %}The rest of the site{% endif %}</summary>
+        {% if has_toc %}
         <ol>
           {% if video %}<li><a href="#video">The video</a></li>{% endif %}
           {% for anchor, words in toc %}<li><a href="#{{ anchor }}">{{ words }}</a></li>
           {% endfor %}{% if sources_html %}<li><a href="#sources">Sources</a></li>{% endif %}
         </ol>
+        {% endif %}
+{{ site_links() }}
       </details>
       {% endif %}
       {% if video %}

@@ -10,7 +10,7 @@ are made with [Manim Community Edition](https://www.manim.community/).
 | # | Topic | Video | Article | Script | Code | Plan |
 |---|---|---|---|---|---|---|
 | 1 | How a television draws a picture: the video signal, the two sweeps, interlace | `simple_cvbs_signals/crt_illustration.mp4` | [article](blogs/simple_cvbs_signals/article.md) | [script](blogs/simple_cvbs_signals/script.md) | [`viz/crt_illustration.py`](viz/crt_illustration.py) | [plan](viz/crt_illustration_project_plan.md) |
-| 2 | Why videotape wobbles: spinning heads, slanted stripes, and how speed and stretch become timing errors | `helical_scan_timing/helical_scan.mp4` | [article](blogs/helical_scan_timing/article.md) | [script](blogs/helical_scan_timing/script.md) | [`viz/helical_scan.py`](viz/helical_scan.py) | [plan](viz/helical_scan_project_plan.md) |
+| 2 | Why videotape playback wobbles: spinning heads, slanted stripes, and how speed and stretch become timing errors | `helical_scan_timing/helical_scan.mp4` | [article](blogs/helical_scan_timing/article.md) | [script](blogs/helical_scan_timing/script.md) | [`viz/helical_scan.py`](viz/helical_scan.py) | [plan](viz/helical_scan_project_plan.md) |
 | 3 | The time base corrector: make every line wait in a store, then let each one go on a steady beat; why the size of the store matters; how it patches a gap where the tape lost the signal | `time_base_correction/time_base_corrector.mp4` | [article](blogs/time_base_correction/article.md) | [script](blogs/time_base_correction/script.md) | [`viz/time_base_corrector.py`](viz/time_base_corrector.py) | [plan](viz/time_base_corrector_project_plan.md) |
 | A | Kinds of time base corrector: a tape that keeps losing time drains any small store, and the three ways out. Steer the machine (the studio corrector), store a whole picture (the frame synchronizer), or record first and correct afterwards (software); a ladder by how much each stores | `tbc_kinds/tbc_kinds.mp4` | [article](blogs/tbc_kinds/article.md) | [script](blogs/tbc_kinds/script.md) | [`viz/tbc_kinds.py`](viz/tbc_kinds.py) | [plan](viz/tbc_kinds_project_plan.md) |
 | B | Color on one wire: color rides on the black-and-white signal as a small fast ripple (its size is how strong, its timing is which color), and why a television has trouble pulling the two apart again | `ntsc_color/ntsc_color.mp4` | [article](blogs/ntsc_color/article.md) | [script](blogs/ntsc_color/script.md) | [`viz/ntsc_color.py`](viz/ntsc_color.py) | [plan](viz/ntsc_color_project_plan.md) |
@@ -98,12 +98,12 @@ Three chapters, each one video with an article and a narration script:
 
 1. **How a television draws a picture** (done). One dot, voltage is
    brightness, timing is position, sync pulses, two sweeps, two fields.
-2. **Why videotape wobbles** (done). Why video needs a spinning head, the
+2. **Why videotape playback wobbles** (done). Why video needs a spinning head, the
    slanted stripes it lays down, one field per stripe, and what tape speed,
    drum speed and stretch do to the moment each line arrives. It opens with
    "why spin the heads" and closes with what a late line does on the screen
    from chapter 1, so no separate bridging chapter is needed.
-3. **The time base corrector** (done). A late line cannot be hurried, but any
+3. **The time base corrector (TBC)** (done). A late line cannot be hurried, but any
    line can be made to wait: every line goes into a store and leaves on a
    steady beat. A slip bigger than the store's reserve gets through; a bigger
    store rides it out. A gap where the tape lost the signal is patched from
@@ -115,15 +115,19 @@ an article and a narration script, and has a row in the index above:
 
 | | Appendix | Status |
 |---|---|---|
-| A | Kinds of time base corrector, by the size of the store: a sliver of a line, a few lines, a whole field or frame, and software that corrects a whole capture after the fact | done |
-| B | Color in the composite signal, and the problem of getting it back out (Y/C separation) | done |
-| C | Comb filters: separating color from brightness with one line, with neighboring lines (2D), with neighboring frames (3D), and adaptively | done |
-| D | S-Video: keeping brightness and color on separate wires | done |
-| E | Broadcasting the signal: carriers, channels and what is inside one | done |
-| F | Color-under: how a home video recorder shifts the color down to fit on tape | done |
+| A | Kinds of time base corrector (TBC), by the size of the store: a sliver of a line, a few lines, a whole field or frame, and software that corrects a whole capture after the fact | done |
+| B1 | Color and brightness on one wire: color in the composite signal, and the problem of getting it back out (Y/C separation) | done |
+| B2 | Color and brightness, comb filters: separating color from brightness with one line, with neighboring lines (2D), with neighboring frames (3D), and adaptively | done |
+| B3 | Color and brightness, S-Video: keeping brightness and color on separate wires | done |
+| C | Broadcasting the signal: carriers, channels and what is inside one | done |
+| D | Color-under: how a home video recorder shifts the color down to fit on tape | done |
+
+B1 to B3 are one subject in three steps and are watched in order. Until
+2026-12-25 the appendices were lettered A to F; the prompts and project
+plans of that time keep those letters.
 
 A note on names. "Line", "2D", "3D" and "adaptive" are terms for comb
-filters, the circuits that separate color from brightness (appendix C). Time
+filters, the circuits that separate color from brightness (appendix B2). Time
 base correctors are told apart by how much they can store (appendix A). The
 two are often built into one box, which is why the terms get mixed up.
 

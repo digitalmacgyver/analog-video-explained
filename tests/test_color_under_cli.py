@@ -119,7 +119,7 @@ def test_defaults():
     assert args.out == "/wintmp/analog_video/blog/color_under"
     odd = cli.parse_args(ODD)
     assert (odd.cycles, odd.swing, odd.weak) == (8.0, 2.0, 0.3)
-    assert cli.VIDEO_SUBTITLE == "Analog video from the ground up \u00b7 Appendix F"
+    assert cli.VIDEO_SUBTITLE == "Analog video from the ground up \u00b7 Appendix D"
     assert "tape" in cli.VIDEO_TITLE and "color" in cli.VIDEO_TITLE
 
 
@@ -252,7 +252,7 @@ def test_every_act_is_lint_clean_every_caption_can_be_read_and_nothing_stands_st
     assert sum("carrier" in text for text in captions) >= 5
     assert any("megahertz" in text for text in captions) and any("megahertz: millions of waves" in text for text in labels)
     assert any("exaggerated" in text for text in captions)                      # the toy carrier is owned up to on screen
-    assert "appendix D" in captions[-1] and "appendix A" in captions[-1]         # the two doors out, at the very end
+    assert "appendix B3" in captions[-1] and "appendix A" in captions[-1]         # the two doors out, at the very end
 
     def clock_at(act, name, seconds):       # every act runs at a steady speed
         beat = next(b for b in act["beats"] if b["name"] == name)

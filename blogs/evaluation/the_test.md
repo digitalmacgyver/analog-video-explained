@@ -1,6 +1,6 @@
 # The test: one chart, one generator, 34 captures
 
-*Analog video from the ground up. Measuring video processors, part 1.*
+*Analog video from the ground up. Measuring VCRs, TBCs and video processors, part 1.*
 
 To learn what a device does to a picture, give it a picture you know
 exactly, and compare what comes out. This page describes the picture, the

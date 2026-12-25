@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Why videotape wobbles: helical scan and time base errors, a staged explainer animation (Manim).
+"""Why videotape playback wobbles: helical scan and time base errors, a staged explainer animation (Manim).
 
 Part 2 of the series. A toy video recorder (two heads on a spinning drum, a
 9-line picture, half a line read off the tape each second) is built up one
@@ -89,7 +89,7 @@ from avlib.tape_scene import AFTERGLOW, screen_panels, wobble_parts  # noqa: E40
 DEFAULT_OUT = "/wintmp/analog_video/blog/helical_scan_timing"
 NAME = "helical_scan"
 ACT_CHOICES = ("all", "hook", "1", "2", "3", "4", "5", "6", "capstone")
-VIDEO_TITLE = "Why videotape wobbles"
+VIDEO_TITLE = "Why videotape playback wobbles"
 VIDEO_SUBTITLE = "Analog video from the ground up \u00b7 Part 2"
 MAX_LINES = 63                # beyond this a row is only a few pixels tall
 DEFAULT_HZ = 0.5              # a line every two seconds: slow enough to see what is coming next

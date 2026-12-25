@@ -345,3 +345,63 @@ def test_no_page_counts_the_recordings_as_they_were_before_one_was_left_out(site
     assert f"{len(ev.captures)} captures" in site.pages["eval-test"].title
     shelf = next(s for s in site.shelves if any(p.id == "eval-test" for p in s.pages))
     assert f"{ev.how_many('devices')} devices" in shelf.intro
+
+
+# ---- the style guide's later entries (2026-12-25) ---------------------------------------------------
+
+def explainers(site):
+    return next(shelf for shelf in site.shelves if shelf.id == "explainers").pages
+
+
+def test_pages_that_are_one_subject_share_a_letter_and_the_opening_words_of_their_titles(site):
+    """Style guide 6: B1, B2 and B3 are one subject in three steps, and their names say so."""
+    labels = [page.label for page in explainers(site)]
+    assert labels == ["Part 1", "Part 2", "Part 3", "Appendix A", "Appendix B1", "Appendix B2", "Appendix B3",
+                      "Appendix C", "Appendix D"]
+    group = [page for page in explainers(site) if page.label.startswith("Appendix B")]
+    assert all(page.title.startswith("Color and brightness") for page in group)
+    home = " ".join((ROOT / site.pages["home"].source).read_text(encoding="utf-8").split())
+    assert "B1 to B3" in home and "in order" in home                  # the list says which pages have an order
+
+
+def test_a_summary_claims_no_more_than_is_true_and_leans_on_no_word_its_page_introduces(site):
+    """Style guide 2 and 3, held to the phrases they were written against."""
+    home = (ROOT / site.pages["home"].source).read_text(encoding="utf-8")
+    assert "An analog television picture" in home and '"A television picture' not in home
+    said = " ".join(page.summary for page in explainers(site))
+    for phrase in ("every line comes off", "Why the heads spin", "A box that", "interleaved",
+                   "A television tells color", "what the plug is", "the scheme called"):
+        assert phrase not in said, phrase
+    assert "steady beat" in said                                      # style guide 4: the videos' word is kept
+    alone = {page.id: page.summary for page in explainers(site) if page.label.startswith("Appendix")}
+    for name in ("color", "broadcast"):                               # each summary is read alone: it says "analog"
+        assert "analog" in alone[name], name
+
+
+def test_titles_carry_the_abbreviation_people_search_for(site):
+    """Style guide 6."""
+    assert site.pages["tbc"].title == "The time base corrector (TBC)"
+    assert site.pages["tbc-kinds"].title == "Kinds of time base corrector (TBC)"
+
+
+def test_the_measurements_have_one_name_and_their_first_page_is_the_overview(site, built):
+    """Style guide 7: no two headings with the same words, one over the other."""
+    shelf = next(s for s in site.shelves if s.id == "evaluation")
+    assert shelf.title == "Measuring VCRs, TBCs and video processors"
+    assert shelf.pages[0].id == "eval" and shelf.pages[0].title == "Overview of the measurements"
+    assert "planned" not in shelf.pages[0].summary                    # Part 2 is written
+    home = BeautifulSoup(page_file(built[0], site.pages["home"]).read_text(encoding="utf-8"), "html.parser")
+    heads = [h.get_text(" ", strip=True) for h in home.select("h2")]
+    titles = [a.get_text(" ", strip=True) for a in home.select(".shelf-title a")]
+    assert shelf.title in heads and not set(heads) & set(titles)
+    section = next(a for a in home.select("nav.site-nav a") if a.get_text(strip=True) == "Measurements")
+    assert home.find(id=section["href"].partition("#")[2]) is not None            # the menu's link lands on the section
+
+
+def test_a_video_shows_the_title_and_the_label_its_page_has(site):
+    """A page's title is its video's too, so a change to one is a change to both."""
+    import importlib
+    for page in explainers(site):
+        script = importlib.import_module(Path(page.video["file"]).stem)
+        assert script.VIDEO_TITLE == page.title, page.id
+        assert script.VIDEO_SUBTITLE == f"{site.title} \u00b7 {page.label}", page.id

@@ -200,9 +200,12 @@ class TapePages:
                 (("TBC", row.deck_tbc), ("Noise reduction", row.deck_nr)) if value]
         deck += [matrix.deck_setting(row.deck, name, value) for name, value in row.deck_more.items()]
         out += [said(words) for words in deck] or ['<p class="tip-none">No settings are recorded in the file name.</p>']
-        out += [f'<p class="tip-note">The file name also has "{escape(mark, quote=False)}", which the owner has '
-                f'not explained.</p>' for mark in row.marks]
+        out += [f'<p class="tip-note">The file name also has "{escape(mark, quote=False)}"'
+                + (f': {escape(matrix.mark_says(mark), quote=False)}' if matrix.mark_says(mark) else
+                   ", which the owner has not explained.") + "</p>" for mark in row.marks]
         notes: list[str] = [matrix.deck_note(row.deck)] if matrix.deck_note(row.deck) else []
+        if row.note:                                     # where the owner has put a file name right
+            notes.append(row.note)
         steps = row.whole
         for i, step in enumerate(steps):
             if step.kind == "link":
@@ -230,8 +233,8 @@ class TapePages:
         if any(step.kind == "link" for step in steps_of_reach(row)):
             last = row.steps[-1].key
             notes.append("The file name does not say how the signal reached the capture card. "
-                         + (f"It is taken to be by the {matrix.device_name(last)}'s component output: see the note "
-                            f"on the unit. That reading is this page's." if last in tape.COMPONENT_OUT else
+                         + (f"By the owner's account it was by the {matrix.device_name(last)}'s component output, "
+                            f"into the card's component inputs." if last in tape.COMPONENT_OUT else
                             "By the owner's rule it was by SDI, wherever a name does not say."))
         out += [f'<p class="tip-note">{escape(note, quote=False)}</p>' for note in dict.fromkeys(notes)]
         about = ctx.site.pages.get(self.settings_on) if ctx.site is not None else None
@@ -523,6 +526,8 @@ class TapePages:
     def _open(self, args: list[str], ctx: Context) -> str:
         prefix = self.matrix.said
         items = [line[len(prefix):] if line.startswith(prefix) else line for line in self.matrix.open_items()]
+        if not items:                                    # a heading with an empty list under it
+            raise RenderError(f"{ctx.page.id}: nothing is open about its recordings: take the list off the page")
         return '<ul class="open-list">' + "".join(
             f"<li>{escape(item[:1].upper() + item[1:]).replace('`', '')}.</li>" for item in items) + "</ul>"
 

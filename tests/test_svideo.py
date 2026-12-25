@@ -1,4 +1,4 @@
-"""Appendix D's model: the two signals before they are added, the adding, and what each television makes of what it is handed."""
+"""Appendix B3's model: the two signals before they are added, the adding, and what each television makes of what it is handed."""
 
 import math
 

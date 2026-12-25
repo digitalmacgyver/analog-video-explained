@@ -222,6 +222,28 @@ def test_two_clips_are_cut_to_the_same_pictures_and_made_into_edge_videos(made):
     assert np.abs(a - b).mean() < 2.0
 
 
+def pictures_of(video: Path, width: int, height: int) -> np.ndarray:
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-f", "rawvideo", "-pix_fmt", "gray", "-"],
+                         capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.uint8).reshape(-1, height, width).astype(np.float32)
+
+
+@pytest.mark.parametrize("still", [1, 30, 57])
+def test_the_freeze_frame_is_the_picture_of_the_clip_that_was_asked_for(made, still):
+    """The clip and its freeze frame come from one pass, and the freeze frame is counted in the clip's own
+    pictures. It was once counted in a stream that held some pictures twice (the band and the strip were
+    stamped a sliver of time apart), so it came out some pictures early: eight, on the home tape."""
+    folder, out = made
+    Image.new("RGB", (384, 40), (24, 24, 24)).save(out / "band_s.png")
+    tape_media.render(folder / "one.mov", out / "band_s.png", 2, 58, out / f"s{still}.mp4", out / f"s{still}.png",
+                      still=still, crf=30)
+    clip = pictures_of(out / f"s{still}.mp4", 384, 486 + 40)[:, 40:]
+    assert len(clip) == 58
+    frozen = np.asarray(Image.open(out / f"s{still}.png").convert("L"), dtype=np.float32)[40:]
+    apart = [float(np.abs(picture - frozen).mean()) for picture in clip]
+    assert int(np.argmin(apart)) == still, (int(np.argmin(apart)), [round(a, 1) for a in apart[max(0, still - 4):still + 2]])
+
+
 def test_the_shown_stretch_can_be_held_to_part_of_what_the_recordings_share():
     """The matrix may show less than the recordings share: `shown`, in seconds of the scene."""
     clips = {"a": (0, 700), "b": (-3, 700), "c": (600, 1400)}

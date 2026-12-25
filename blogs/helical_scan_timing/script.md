@@ -1,4 +1,4 @@
-# Narration script: Why videotape wobbles
+# Narration script: Why videotape playback wobbles
 
 Narration for `helical_scan.mp4`, keyed to the video's clock. Times are minutes:seconds.
 

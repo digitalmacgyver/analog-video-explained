@@ -6,7 +6,7 @@ from avlib import color_scene, rf_scene, scene
 
 
 def test_the_color_appendices_build_on_one_act_engine():
-    # Appendices C and D start from this, as the tape chapters start from avlib.tape_scene.
+    # Appendices B2 and B3 start from this, as the tape chapters start from avlib.tape_scene.
     assert ntsc_color.ActScene is color_scene.ActScene and issubclass(color_scene.ActScene, scene.ActScene)
     for helper in ("stage_of", "clock", "line_stage", "separation_stage", "sweep", "full_line"):
         assert hasattr(color_scene.ActScene, helper), helper
@@ -14,7 +14,7 @@ def test_the_color_appendices_build_on_one_act_engine():
 
 
 def test_the_radio_appendices_build_on_one_act_engine():
-    # Appendix F starts from this.
+    # Appendix D starts from this.
     assert rf_broadcast.ActScene is rf_scene.ActScene and issubclass(rf_scene.ActScene, scene.ActScene)
     for helper in ("stage_of", "clock", "lines", "sweep", "reveal", "swap", "bring", "town", "sound"):
         assert hasattr(rf_scene.ActScene, helper), helper

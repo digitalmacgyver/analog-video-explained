@@ -185,6 +185,8 @@ The story, the model and the layout are as designed. What changed while building
 
 **Nothing flashes (2026-12-22, after the above).** `tools/qa/flashes.py` reported nothing in this video even before the shared television was changed to hold a whole picture at speed (`crt.held`, see part 1's plan). The opening and the last act run that television at speed, so they were rendered again to look as the other parts now do, and joined with the other acts as they were. The timing file is the same to the frame (26,055 frames). The flash check reports nothing. The stall check reports exactly what it did on the earlier file (the opening's steady picture from 10 to 19 seconds, the card, and half a second at 410.5). The earlier file is kept in `before_flash_fix/`.
 
+**Rendered again in part on 2026-12-25** (the author's changes to titles and letters, `site/prompt_2026-12-25_answers_3.txt` and `site/prompt_2026-12-25_editorial.txt`): the title gained "(TBC)". The opening was rendered again at 1080p60 and joined with the other acts as they were: 26,055 pictures, as before. The flash check reports nothing. The stall check reports what it did before (the opening's steady corrected picture, behind the card, and half a second near the end). Frames of the new title and of each changed caption were looked at, at full and half size. The video as it was is in `before_relabel_2026-12-25/` beside it on the share. The end card and the YouTube files were made again.
+
 ### Known loose ends
 
 - The opening holds a steady picture for about seven seconds under "the picture holds still" (10 to 17 seconds). It is the point of the opening, but nothing moves. (Appendix B's opening avoids the same thing by running slowly enough to see the dot paint.)

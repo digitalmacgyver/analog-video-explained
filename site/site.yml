@@ -15,7 +15,7 @@ title: Analog video from the ground up
 tagline: From one moving dot on a picture tube to what a time base corrector does to a videotape signal.
 base_url: "https://digitalmacgyver.github.io/analog-video-explained/"
 repo_url: "https://github.com/digitalmacgyver/analog-video-explained"
-license: "The articles, the videos and the code are free to reuse under the MIT License. Quoted passages and the test chart belong to their owners."
+license: "The articles, the videos and the code are free to reuse under the MIT License. Quoted passages, the test chart and the scene from the film \"Twister\" belong to their owners."
 player: mp4          # mp4: the site's own player; youtube: link out instead (if traffic ever outgrows GitHub Pages)
 
 shelves:
@@ -26,89 +26,89 @@ shelves:
         title: Analog video from the ground up
         slug: index
         source: blogs/home.md
-        summary: Nine short animated explainers and the articles that go with them, from how a television draws a picture to what a time base corrector does, with measurements of real video processors.
+        summary: Nine short animated explainers and the articles that go with them, from how an analog television draws a picture to what a time base corrector does, with measurements of real video processors.
 
   - id: explainers
     title: Explainers
-    intro: Three parts that build on each other, then six appendices that each take one idea further. Every page has its video at the top.
+    intro: Three parts that build on each other, then six appendices that each take one idea further. Appendices B1 to B3 are one subject in three steps. Every page has its video at the top.
     pages:
       - id: television
         label: Part 1
         title: How a television draws a picture
         slug: explainers/how-a-television-draws-a-picture
         source: blogs/simple_cvbs_signals/article.md
-        summary: One wire and one moving dot. How a changing voltage becomes lines, two interleaved passes and a picture.
+        summary: One wire and one moving dot. How a changing voltage becomes lines, two interlaced passes and a picture.
         video: {topic: simple_cvbs_signals, file: crt_illustration.mp4, beats: crt_illustration.json, poster: stills/crt_illustration_act6/01_first_picture.png, youtube: ""}
         related: [numbers]
       - id: videotape
         label: Part 2
-        title: Why videotape wobbles
+        title: Why videotape playback wobbles
         slug: explainers/why-videotape-wobbles
         source: blogs/helical_scan_timing/article.md
-        summary: Why the heads spin, how a slanted stripe of tape holds one pass of the picture, and why every line comes off the tape a little early or late.
+        summary: "How tape is recorded: along its length for sound, in slanted stripes across it for pictures. How one stripe holds one pass of the picture, and why lines of video come off the tape a little early or late."
         video: {topic: helical_scan_timing, file: helical_scan.mp4, beats: helical_scan.json, youtube: ""}
       - id: tbc
         label: Part 3
-        title: The time base corrector
+        title: The time base corrector (TBC)
         slug: explainers/the-time-base-corrector
         source: blogs/time_base_correction/article.md
-        summary: A box that makes every line wait, then sends them on at a steady beat. What it can absorb, what gets through, and how it patches a gap.
+        summary: A device that makes every line wait, then sends them on at a steady beat. What it can and cannot repair, and how it patches a gap.
         video: {topic: time_base_correction, file: time_base_corrector.mp4, beats: time_base_corrector.json, poster: stills/time_base_corrector_act6/05_side_by_side.png, youtube: ""}
         related: [eval-tbc-on]
       - id: tbc-kinds
         label: Appendix A
-        title: Kinds of time base corrector
+        title: Kinds of time base corrector (TBC)
         slug: explainers/kinds-of-time-base-corrector
         source: blogs/tbc_kinds/article.md
-        summary: Correctors sorted by how much they can store, from a fraction of a line to a whole capture corrected afterward in software.
+        summary: "TBCs sorted by how much they can store: from those that hold a fraction of one line to software that corrects a whole recording afterward."
         video: {topic: tbc_kinds, file: tbc_kinds.mp4, beats: tbc_kinds.json, poster: stills/tbc_kinds_act5/06_rung_4.png, youtube: ""}
       - id: color
-        label: Appendix B
-        title: Color on one wire
+        label: Appendix B1
+        title: Color and brightness on one wire
         slug: explainers/color-on-one-wire
         source: blogs/ntsc_color/article.md
-        summary: How color rides on the black-and-white signal as a small fast ripple, and why pulling the two apart again is hard.
+        summary: How color rides on the analog black-and-white signal as a small, fast ripple, and why pulling the two apart again is hard.
         video: {topic: ntsc_color, file: ntsc_color.mp4, beats: ntsc_color.json, youtube: ""}
       - id: comb
-        label: Appendix C
-        title: "Comb filters: telling color from detail"
+        label: Appendix B2
+        title: "Color and brightness: comb filters"
         slug: explainers/comb-filters
         source: blogs/comb_filters/article.md
-        summary: A television tells color from fine detail by comparing each line with its neighbors, with the picture before, or with whichever suits each spot.
+        summary: A comb filter tells color from fine detail by comparing each line with its neighbors, with the picture before, or with whichever suits each spot.
         video: {topic: comb_filters, file: comb_filters.mp4, beats: comb_filters.json, poster: stills/comb_filters_act3/05_side_by_side.png, youtube: ""}
         related: [eval-composite]
       - id: s-video
-        label: Appendix D
-        title: "S-Video: color on a wire of its own"
+        label: Appendix B3
+        title: "Color and brightness: S-Video"
         slug: explainers/s-video
         source: blogs/s_video/article.md
-        summary: Keep brightness and color on two wires and there is nothing to pull apart. What each wire carries, and what the plug is.
+        summary: Keep brightness and color on two wires and there is nothing to pull apart. What each wire carries, what the four pins of an S-Video plug are for, and what two wires cannot do.
         video: {topic: s_video, file: s_video.mp4, beats: s_video.json, youtube: ""}
         related: [eval-svideo]
       - id: broadcast
-        label: Appendix E
+        label: Appendix C
         title: Sending the picture through the air
         slug: explainers/sending-the-picture-through-the-air
         source: blogs/rf_broadcast/article.md
-        summary: How the picture rides on a radio wave, how stations share the air, and what is inside one channel.
+        summary: How an analog television picture rides on a radio wave, how stations share the air, and what is inside one channel.
         video: {topic: rf_broadcast, file: rf_broadcast.mp4, beats: rf_broadcast.json, youtube: ""}
       - id: color-under
-        label: Appendix F
+        label: Appendix D
         title: Fitting a color picture onto tape
         slug: explainers/fitting-a-color-picture-onto-tape
         source: blogs/color_under/article.md
-        summary: A home recorder stores brightness as the speed of a wave and moves the color down below it, the scheme called color-under.
+        summary: A home recorder stores brightness as the speed of a wave and moves the color down below it, in a scheme named "color-under".
         video: {topic: color_under, file: color_under.mp4, beats: color_under.json, youtube: ""}
 
   - id: evaluation
-    title: Measuring video processors
+    title: Measuring VCRs, TBCs and video processors
     intro: "Part 1: thirteen devices given a perfect signal, to find the ceiling of each."
     pages:
       - id: eval
-        title: Measuring video processors
+        title: Overview of the measurements
         slug: evaluation/index
         source: blogs/evaluation/index.md
-        summary: How we test time base correctors, synchronizers and decoders, in two parts. Part 1 finds the ceiling on a perfect signal. Part 2, planned, plays real tapes.
+        summary: How the tests are done, in two parts. Part 1 finds each device's ceiling on a perfect signal. Part 2 plays real tapes on several decks and through a set of processors, to be compared by eye.
       - id: eval-test
         label: Part 1
         title: "The test: one chart, one generator, 34 captures"

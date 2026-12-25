@@ -1,6 +1,6 @@
-"""What the videos about color share: an act built round one `ColorSignal` (appendices B, C and D).
+"""What the videos about color share: an act built round one `ColorSignal` (appendices B1, B2 and B3).
 
-`ActScene` is the shared engine (`avlib.scene.ActScene`) with appendix B's
+`ActScene` is the shared engine (`avlib.scene.ActScene`) with appendix B1's
 two stages on it: one line of a picture with what a television paints from
 it (`line_stage`), and a whole picture with what a television's attempt at
 taking the signal apart makes of it (`separation_stage`). A new video about

@@ -51,11 +51,20 @@ def test_a_decks_noise_reduction_is_read_where_the_name_gives_it():
     assert read("twister_ds555tbc0_svideo_direct_trimmed").deck_nr == ""          # this name does not say
 
 
-def test_a_word_that_is_not_understood_is_kept_as_a_mark_and_not_read():
-    """`b2` is in five names and the owner has not said what it is."""
+def test_a_batch_number_is_kept_as_a_mark_and_is_no_setting(matrix):
+    """`b2` is in five names: the owner's own number for a batch of recordings (2026-12-25)."""
     got = read("twister_ag1980tbc1_sharpMIN_svideo_direct_b2_trimmed")
     assert got.marks == ["b2"] and got.path == ["card"]
     assert got.id == "ag1980tbc1-sharpmin-direct-b2"
+    assert "batch" in matrix.mark_says("b2") and "owner" in matrix.mark_says("b2")
+    assert matrix.mark_says("b7") == ""                       # a word nobody has explained
+
+
+def test_the_figures_after_trimmed_are_no_take(matrix):
+    """`trimmed01` is `trimmed`, by the owner's account: what an earlier run of a script left in the name."""
+    got = read("twister_ds555tbc0_svideo_Leitch-X50_tbcOn_sdi_trimmed01")
+    assert got.take == "" and got.marks == []
+    assert got.id == "ds555tbc0-leitch-x50-tbcon-sdi-01"      # the id, and so the clip's address, is as it was
 
 
 def test_a_processor_and_how_its_output_reached_the_card():
@@ -75,7 +84,7 @@ def test_a_processors_settings_follow_its_name():
     assert read("twister_ds555tbc0_svideo_Leitch-X75-A3D_tbcOn_sdi_trimmed01").path == ["x75a3d tbc=on", "sdi", "card"]
     got = read("twister_ds555tbc0_svideo_machhd_syncOn_combOn_accOn_sdi_trimmed01")
     assert got.path == ["machhd sync=on comb=on acc=on", "sdi", "card"]
-    assert got.take == "01" and got.id == "ds555tbc0-machhd-syncon-combon-accon-sdi-01"
+    assert got.take == "" and got.id == "ds555tbc0-machhd-syncon-combon-accon-sdi-01"       # `01` is no take
 
 
 def test_a_name_the_rules_cannot_read_is_refused():
@@ -151,10 +160,7 @@ def test_a_path_ends_at_the_capture_card_by_the_connection_named(matrix):
 
 
 def test_what_is_not_confirmed_is_listed(matrix):
-    lines = " ".join(matrix.open_items())
-    assert "b2" in lines and "release of the tape" in lines
-    for answered in ("dvsc", "DPS 470 was set", "X75-PQM's own corrector", "one playback", "`sharp`"):
-        assert answered not in lines, answered             # the owner's answers of 2026-12-24
+    assert matrix.open_items() == []                       # the owner's answers of 2026-12-24 and 2026-12-25
 
 
 def test_the_owners_answers_about_the_commercial_tapes_processors(matrix):
@@ -446,8 +452,9 @@ def test_a_box_gives_a_decks_settings_and_a_word_of_the_name_that_is_not_explain
     text = soup_of(html).get_text(" ", strip=True)
     assert key == "rec-jvctbc1-pcauto-r3on-direct-b2"
     for words in ("JVC HR-S9600U", "TBC : On", "Picture Control : Auto", "Digital R3 : On", "S-Video to",
-                  "Blackmagic Design DeckLink Studio 4K", '"b2"'):
+                  "Blackmagic Design DeckLink Studio 4K", '"b2"', "batch"):
         assert words.replace(" : ", ": ") in text.replace(" : ", ": "), words
+    assert "not explained" not in text
     plain = soup_of(pages.tip(pages.matrix.row("mitsutbc0-direct"), on(site, VCRS))[1]).get_text(" ", strip=True)
     assert "b2" not in plain
 
@@ -464,13 +471,13 @@ def test_a_box_follows_the_signal_through_a_processor_to_the_card(tapes, site):
 
 
 def test_what_is_open_is_each_pages_own(tapes, site):
-    vcrs = soup_of(tapes.shortcodes()["tape-open"]([], on(site, VCRS))).get_text(" ")
-    processors = soup_of(tapes.shortcodes()["tape-open"]([], on(site, PROCESSORS))).get_text(" ")
-    assert "b2" in vcrs and "trimmed" not in vcrs
-    assert "trimmed" in processors and "b2" not in processors
-    assert "release of the tape" in vcrs and "release of the tape" in processors
-    lines = tapes.open_items()
-    assert len(lines) == len(set(lines)) and any(line.startswith("commercial tape: ") for line in lines)
+    # nothing is open about the commercial tape, so its pages have no list: an empty one stops the build
+    for page in (VCRS, PROCESSORS):
+        with pytest.raises(render.RenderError, match="nothing is open"):
+            tapes.shortcodes()["tape-open"]([], on(site, page))
+        assert "{{tape-open}}" not in (ROOT / site.pages[page].source).read_text(encoding="utf-8")
+    lines = tapes.open_items()                     # every tape's together, for `build_site.py --todo`
+    assert len(lines) == len(set(lines)) and not any(line.startswith("commercial tape: ") for line in lines)
     assert any(line.startswith("tape comparison: ") for line in lines)
 
 
@@ -525,7 +532,7 @@ def test_each_commercial_page_says_what_its_clips_can_and_cannot_show(site):
         text = (ROOT / site.pages[page].source).read_text(encoding="utf-8")
         low = text.lower()
         assert "compress" in low and "inverse telecine" in low and "crop" in low      # what was done to the pictures
-        assert "## Limitations" in text and "## Details not yet confirmed" in text
+        assert "## Limitations" in text and "## Details not yet confirmed" not in text      # nothing is open
         assert "no two playbacks" in low                         # the owner's caution
         assert "TO-COME" not in text                             # nothing left to be filled in
         for moment in ("spheres", "face", "sign"):
@@ -568,6 +575,7 @@ def test_a_box_says_what_the_decks_manual_adds_to_a_setting(tapes, site, matrix)
         for row in rows:
             text = soup_of(pages.tip(row, ctx)[1]).get_text(" ", strip=True)
             assert word in text and "noise reduction" in text, row.id
+            assert "The owner confirms" in text and 'If "TBC"' not in text, row.id        # 2026-12-25
     panasonic = next(row for row in pages.matrix.used if row.id == "ag1980tbc1-direct")
     assert "noise reduction" not in soup_of(pages.tip(panasonic, ctx)[1]).get_text(" ", strip=True)
     assert matrix.deck_note("ag1980") == ""
@@ -580,3 +588,17 @@ def test_the_processors_page_gives_the_owners_settings_and_no_effect_of_them():
     assert "Sync Mode TBC and TBC Mode Normal" in page
     assert "Nothing else about how a device was set is recorded" not in page
     assert "the owner's rule" in page
+
+
+def test_the_pages_name_the_tape_as_its_owner_describes_it(site):
+    """The owner, 2026-12-25: the film may be named, with what the tape's box says."""
+    decks = " ".join((ROOT / site.pages[VCRS].source).read_text(encoding="utf-8").split())
+    for words in ('"Twister"', "Warner Bros.", "20100", "THX Digitally Mastered"):
+        assert words in decks, words
+    assert "has not been recorded" not in decks and "If the mark" not in decks
+    assert "The owner confirms" in decks
+    for page in (VCRS, PROCESSORS):
+        text = " ".join((ROOT / site.pages[page].source).read_text(encoding="utf-8").split())
+        assert "belongs to its owners" in text, page            # whose pictures these are, and why they are here
+    import yaml
+    assert "Twister" in yaml.safe_load((ROOT / "site/site.yml").read_text(encoding="utf-8"))["license"]

@@ -39,6 +39,10 @@ from . import tape
 RATE = Fraction(60000, 1001)       # the recordings: one picture for each field of the tape
 SLOW = 4                           # each picture is shown for four pictures' time
 OUT_RATE = "15000/1001"
+# Picture n of a clip is stamped with exactly n pictures' time. The band of words and the strip of picture are
+# stacked by their stamps: stamped a sliver apart (a time worked out in fractions of a second and cut short),
+# the stack holds some pictures twice, and a freeze frame counted in it comes out early.
+STAMP = "settb=expr=1001/15000,setpts=N"
 COLUMNS = 64                       # of the 654 across a recording
 WIDE = 6
 LINES = 486
@@ -240,7 +244,7 @@ def band_mark(picture: Image.Image) -> str:
 
 def strip_filter(first: int, count: int) -> str:
     """The frames `first` to `first + count - 1`, their left columns, widened without smoothing."""
-    return (f"select=between(n\\,{first}\\,{first + count - 1}),setpts=N*{SLOW}/({RATE.numerator}/{RATE.denominator})/TB,"
+    return (f"select=between(n\\,{first}\\,{first + count - 1}),{STAMP},"
             f"crop={COLUMNS}:ih:0:0,scale={WIDTH}:{LINES}:flags=neighbor")
 
 
@@ -249,7 +253,7 @@ def render(clip: Path, band_png: Path, first: int, count: int, video: Path, stil
     """Write the edge video of `count` frames of `clip` from frame `first`, and a still of frame `still` of those.
     Both come from one pass over the clip, and the still is taken before the video is compressed."""
     video.parent.mkdir(parents=True, exist_ok=True)
-    graph = (f"[0:v]{strip_filter(first, count)},format=yuv420p[strip];[1:v]format=yuv420p[band];"
+    graph = (f"[0:v]{strip_filter(first, count)},format=yuv420p[strip];[1:v]{STAMP},format=yuv420p[band];"
              f"[band][strip]vstack=inputs=2:shortest=1,split[a][b];"
              f"[b]select=eq(n\\,{still}),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24[one]")
     subprocess.run(

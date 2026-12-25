@@ -1,4 +1,4 @@
-"""Appendix C's command-line tool: usage text, argument checking, the acts, a real (tiny) render, and no flashing."""
+"""Appendix B2's command-line tool: usage text, argument checking, the acts, a real (tiny) render, and no flashing."""
 
 import contextlib
 import importlib.util
@@ -138,10 +138,10 @@ def check_the_stills(record, kept, lines, hz, step):
     asked = said["hook"][cli.Hook.CURE]["start"]
     told = beats["a comb filter"]
     assert b.switch.at >= told["clock"] + (asked - told["seconds"]) * fast + 0.3 * fast
-    assert beats["where appendix B ended"]["clock"] < b.switch.at and told["clock"] >= b.switch.at + lines
+    assert beats["where appendix B1 ended"]["clock"] < b.switch.at and told["clock"] >= b.switch.at + lines
     assert hook.stage.way.chips["comb"].lit
 
-    # Act 1: appendix B's picture, every line like the last; each still on a whole line that is compared with the
+    # Act 1: appendix B1's picture, every line like the last; each still on a whole line that is compared with the
     # line before it, and the stills of the two ripples taken with the dot on a patch of color.
     act, beats = kept["1"], by_act["1"]
     b = act.built
@@ -253,8 +253,8 @@ def test_defaults():
     assert (args.lines, args.hz, args.pace, args.act, args.frames, args.quality) == (15, 0.5, 1.5, "all", 10, "high")
     assert (args.ripples, args.step, args.out) == (36.5, 0.08, "/wintmp/analog_video/blog/comb_filters")
     assert cli.parse_args(ODD).ripples == 34.5 and cli.parse_args(ODDER).step == 0.04
-    assert cli.VIDEO_TITLE == "Comb filters: telling color from detail"
-    assert cli.VIDEO_SUBTITLE == "Analog video from the ground up \u00b7 Appendix C"
+    assert cli.VIDEO_TITLE == "Color and brightness: comb filters"
+    assert cli.VIDEO_SUBTITLE == "Analog video from the ground up \u00b7 Appendix B2"
     assert args.frames == len(comb.slide())                                     # the capstone: once across and back
 
 
@@ -343,7 +343,7 @@ def test_the_default_cut_is_lint_clean_readable_and_tells_the_story_in_the_viewe
     # No caption says a comb corrects timing, sees ahead, or puts back detail that was not sent.
     assert not any(word in text.lower() for text in captions for word in ("look ahead", "looks ahead", "adds detail", "sharper"))
     # The two doors out, one caption each, said over the card.
-    assert sum("Part 3" in text for text in captions) == 1 and sum("Appendix D" in text for text in captions) == 1
+    assert sum("Part 3" in text for text in captions) == 1 and sum("Appendix B3" in text for text in captions) == 1
     assert set(cli.Act5.CARD_WORDS) <= set(captions) and captions[-len(cli.Act5.CARD_WORDS):] == list(cli.Act5.CARD_WORDS)
 
     # Each engineers' name is first said in the last caption of the act that has shown the thing, and not before.

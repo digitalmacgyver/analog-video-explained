@@ -40,7 +40,7 @@ def test_a_card_says_the_series_the_article_the_address_and_the_next_video(site,
     assert words.series == site.title and words.title == "How a television draws a picture"
     assert words.url == videos[0].url
     assert "".join(words.address) == youtube.short_address(site)          # split where it can be read, nothing lost
-    assert (words.next_lead, words.next_title) == ("Next: Part 2", "Why videotape wobbles")
+    assert (words.next_lead, words.next_title) == ("Next: Part 2", "Why videotape playback wobbles")
     assert cards["color-under"].next_lead == "From the start: Part 1"
 
 
@@ -49,7 +49,7 @@ def test_a_long_title_is_set_on_two_lines_and_nothing_is_lost(cards):
         lines = endcard.wrap(words.title, endcard.SIZE_TITLE, grid.WORDS_WIDTH)
         assert 1 <= len(lines) <= 2 and " ".join(lines) == words.title
         assert all(style.label(line, size=endcard.SIZE_TITLE).width <= grid.WORDS_WIDTH for line in lines)
-    assert len(endcard.wrap("Comb filters: telling color from detail", endcard.SIZE_TITLE, grid.WORDS_WIDTH)) == 2
+    assert len(endcard.wrap("Color and brightness: comb filters", endcard.SIZE_TITLE, grid.WORDS_WIDTH)) == 2
 
 
 def test_a_title_that_needs_three_lines_is_refused():

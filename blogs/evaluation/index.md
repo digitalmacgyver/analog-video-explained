@@ -1,12 +1,12 @@
-# Measuring video processors
+# Overview of the measurements
 
 *Analog video from the ground up. What the theory looks like in real equipment.*
 
-The [explainers](../home.md#explainers) end with a box that takes in a
+The [explainers](../home.md#explainers) end with a device that takes in a
 wobbling picture from a videotape and hands on a steady one: the time base
-corrector. Real boxes that do this also decode color, filter the picture and
-set its levels, and each of those can help or harm. These pages measure what
-a set of them does, in two parts.
+corrector. Real devices that do this also decode color, filter the picture
+and set its levels, and each of those can help or harm. These pages measure
+what a set of them does, in two parts.
 
 > [!IMPORTANT]
 > **Part 1 tests these devices on an ideal input.** The signal is a clean,
@@ -122,8 +122,8 @@ and a small box lists the settings of that capture.
 {{page eval-settings "Device settings in each capture"}} says what each
 setting does.
 
-## Part 2 and later
-
-These are planned. Their names may change.
+## Pages of Part 2
 
 {{shelf evaluation-part-2}}
+
+A page marked as planned is not written yet, and its name may change.

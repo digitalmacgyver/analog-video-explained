@@ -135,15 +135,15 @@ LINES = {
     "Software stores the whole recording, and corrects it afterwards.":
         ("And software stores the whole recording, and corrects it afterwards.",
          "Fourth rung, software: the whole recording; its own even grid, 910 points to a line; a lost pulse is placed by its neighbors."),
-    "\u201cLine\u201d, \u201c2D\u201d, \u201c3D\u201d, \u201cadaptive\u201d: those are ways of separating color. See Appendix C.":
-        ("As for line, two D, three D and adaptive: those are ways of separating color, not kinds of corrector. See appendix C.",
+    "\u201cLine\u201d, \u201c2D\u201d, \u201c3D\u201d, \u201cadaptive\u201d: those are ways to separate color. See Appendix B2.":
+        ("As for line, two D, three D and adaptive: those are ways of separating color, not kinds of corrector. See appendix B2.",
          "The card has gone. Part 3's corrector carries on."),
 }
 
 
 def build(record: dict) -> tuple[str, list[str]]:
     """The script as Markdown, and a list of problems (empty if it is fit to write)."""
-    return narration.build(record, LINES, "Kinds of time base corrector", "tbc_kinds", "tbc_kinds",
+    return narration.build(record, LINES, "Kinds of time base corrector (TBC)", "tbc_kinds", "tbc_kinds",
                            "9 lines, 0.5 lines a second (in act 3, a picture every two seconds), pace 1.5, "
                            "wobble 0.12 of a line, a store of 1 line, a tape that runs a fifth slow",
                            notes=("Say \"time base\" as two words, \"part three\" for the numeral, and \"two D\", \"three D\" "

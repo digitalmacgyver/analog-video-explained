@@ -1,8 +1,8 @@
-# Comb filters: telling color from detail
+# Color and brightness: comb filters
 
-*Analog video from the ground up, appendix C.*
+*Analog video from the ground up, appendix B2.*
 
-[Appendix B](../ntsc_color/article.md) put a color picture on one wire: the
+[Appendix B1](../ntsc_color/article.md) put a color picture on one wire: the
 old black-and-white brightness signal, with a small fast ripple on top to
 carry the color. It ended with the hard half of the job. A television is
 handed the two added together and has to pull them apart, and the simple way
@@ -14,7 +14,7 @@ filter, and it comes in several kinds. You will meet the names "2D", "3D"
 and "adaptive" in television menus, on the chips inside televisions and
 recorders, and in capture software. By the end you will know what each one
 does, what each still gets wrong, and why they were built in that order. No
-electronics background is needed, but appendix B is: this one starts where
+electronics background is needed, but appendix B1 is: this one starts where
 it stopped.
 
 The page then goes a step further than the video. [Comb filters in detail](#comb-filters-in-detail)
@@ -29,9 +29,9 @@ slowly. What was changed from the real thing is listed under
 
 ## The starting point: simple separation and its faults
 
-![The toy screen painted the simple way: stripes in false color](media/stills/comb_filters_hook/01_where_appendix_b_ended.png)
+![The toy screen painted the simple way: stripes in false color](media/stills/comb_filters_hook/01_where_appendix_b1_ended.png)
 
-This is appendix B's last picture, painted by a television that separates
+This is appendix B1's last picture, painted by a television that separates
 the signal the simple way: whatever changes slowly is brightness, and
 whatever is fast is color. The fine black-and-white stripes on the left are
 fast, so they are taken for color and painted in bands of it. Where the
@@ -101,7 +101,7 @@ filter lets through looks like the teeth of a comb. The graph is under
 
 ## Where a line comb fails: edges between lines, and the 2D comb
 
-All of that rested on one line being like the next. In appendix B's picture
+All of that rested on one line being like the next. In appendix B1's picture
 every line was the same. Real pictures change from top to bottom.
 
 ![A patch's edge: the line before is not alike](media/stills/comb_filters_act2/02_an_edge.png)
@@ -245,7 +245,7 @@ them as two separate features.[@ti-tvp5160]
 **None of it is needed if the two never share a wire.** The whole problem
 comes from adding brightness and color together. Keep them on two wires all
 the way and there is nothing to pull apart. That is S-Video, and
-[appendix D](../s_video/article.md).[@sw-decoder p.2]
+[appendix B3](../s_video/article.md).[@sw-decoder p.2]
 
 ## Measured comparison of the separators
 
@@ -440,7 +440,7 @@ line only, which is this series' simple way.[@ld-analyse-docs]
   time, out and back.
 - **Nothing here has noise or timing error.** Both make lines less alike and
   make every comb's job harder.
-- **Everything else is appendix B's:** the same fat ripple, the same short
+- **Everything else is appendix B1's:** the same fat ripple, the same short
   burst, and a television that reads the color out of the ripple perfectly
   once it has been separated.
 

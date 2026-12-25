@@ -99,7 +99,7 @@ from avlib.tbc_kinds import Capture, Machine, PictureStore, Program  # noqa: E40
 DEFAULT_OUT = "/wintmp/analog_video/blog/tbc_kinds"
 NAME = "tbc_kinds"
 ACT_CHOICES = ("all", "hook", "1", "2", "3", "4", "5", "capstone")
-VIDEO_TITLE = "Kinds of time base corrector"
+VIDEO_TITLE = "Kinds of time base corrector (TBC)"
 VIDEO_SUBTITLE = "Analog video from the ground up \u00b7 Appendix A"
 MAX_LINES = 63                # beyond this a row is only a few pixels tall
 DEFAULT_HZ = 0.5              # a line every two seconds: slow enough to see what is coming next
@@ -641,7 +641,7 @@ class Act5(ActScene):
             self.beat(f"rung {rung}")
         self.linger(self.LOOK)
         self.card_out()
-        self.say("\u201cLine\u201d, \u201c2D\u201d, \u201c3D\u201d, \u201cadaptive\u201d: those are ways of separating color. See Appendix C.")
+        self.say("\u201cLine\u201d, \u201c2D\u201d, \u201c3D\u201d, \u201cadaptive\u201d: those are ways to separate color. See Appendix B2.")
         self.look()
         self.beat("appendix c")
         self.close()

@@ -1,4 +1,4 @@
-# Kinds of time base corrector
+# Kinds of time base corrector (TBC)
 
 *Analog video from the ground up, appendix A.*
 
@@ -237,7 +237,7 @@ One more thing. In descriptions of video equipment you will meet the words
 ways of separating the color in a signal from its brightness, which is a
 different job, done after the timing has been put
 right.[@vhs-decode-wiki; @vhs-decode-wiki-technical] That is the subject of
-[Appendix C](../comb_filters/article.md). The words "line" and "frame" are
+[Appendix B2](../comb_filters/article.md). The words "line" and "frame" are
 used of both jobs, which is where the muddle starts:
 [Terminology: line, frame, 2D and 3D](#terminology-line-frame-2d-and-3d)
 sorts them out.
@@ -352,7 +352,7 @@ project sorts them the same way, by line, by frame or by "entire signal",
 and puts its own software last.[@vhs-decode-wiki-acronyms]
 
 "2D" and "3D" are names of comb filters, which separate color from
-brightness: see [appendix C](../comb_filters/article.md). The same project
+brightness: see [appendix B2](../comb_filters/article.md). The same project
 lists "1D/2D/3D" among its "Chroma-Decoders
 (Comb-Filter)".[@vhs-decode-wiki] None of the sources behind this page
 describes a 2D or a 3D time base corrector.

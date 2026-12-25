@@ -1,4 +1,4 @@
-# Narration script: Comb filters: telling color from detail
+# Narration script: Color and brightness: comb filters
 
 Narration for `comb_filters.mp4`, keyed to the video's clock. Times are minutes:seconds.
 
@@ -6,19 +6,19 @@ This file is generated. The narration text is in `build_script.py` beside it, an
 `media/beats/comb_filters.json`, which the renderer writes. After changing either, run
 `./venv/bin/python blogs/comb_filters/build_script.py`.
 
-- Length: 5:38.4. Default settings: 15 lines, 0.5 lines a second, pace 1.5, 36.5 ripples to a line, whole pictures at two a second, 1080p60.
+- Length: 5:38.5. Default settings: 15 lines, 0.5 lines a second, pace 1.5, 36.5 ripples to a line, whole pictures at two a second, 1080p60.
 - The picture never pauses. Captions change while it keeps running, so a line may be started a little early or
   finished a little late without anything on screen waiting for it.
 - Each narration line fits the time its caption is on screen at an unhurried 2.6 words a second.
 - The caption column is the text on screen; the narration says the same thing in a speaking voice.
-- Say "two D" and "three D" for 2D and 3D, "part three" and "appendix D" for the numerals and letters.
+- Say "two D" and "three D" for 2D and 3D, "part three" and "appendix B3" for the numerals and letters.
 - There is no recorded voice-over yet. The video is complete without sound: the captions carry it.
 
 ## Opening  (0:00.0 to 0:29.1)
 
 | Time | On screen | Caption | Narration |
 |---|---|---|---|
-| 0:00.9 to 0:10.0 | The toy screen, repainted twice a second. Its stripes are smeared into shimmering bands of color, and the edge between green and magenta is marked on every row. A lamp says the television uses the simple way. | Appendix B ended here: false color on fine stripes, and dots where colors meet. | Appendix B ended here. The simple way of taking color out paints false color on fine stripes, and leaves dots where colors meet. |
+| 0:00.9 to 0:10.0 | The toy screen, repainted twice a second. Its stripes are smeared into shimmering bands of color, and the edge between green and magenta is marked on every row. A lamp says the television uses the simple way. | Appendix B1 ended here: false color on fine stripes, and dots where colors meet. | Appendix B1 ended here. The simple way of taking color out paints false color on fine stripes, and leaves dots where colors meet. |
 | 0:10.5 to 0:20.0 | The lamp moves to "a comb filter". As the dot comes round, the stripes turn black and white and the marks at the edge go. | The cure is a comb filter: it compares each line of the signal with its neighbors. | The cure is a comb filter. It compares each line of the signal with its neighbors. |
 | 0:20.5 to 0:28.5 | The clean picture goes on being painted. | There are several kinds. Each one mends a fault of the one before. | There are several kinds. Each one mends a fault of the one before. |
 
@@ -64,7 +64,7 @@ This file is generated. The narration text is in `build_script.py` beside it, an
 | 4:00.9 to 4:10.4 | On the right-hand screen the edges of the moving patches break up into stripes and dots. | Where something has moved, this picture and the one before are not alike. | Where something has moved, this picture and the one before are not alike. |
 | 4:10.9 to 4:20.4 | The broken edges travel with the patches, out and back. Everything that keeps still stays clean. | There the 3D comb leaves a mess, and the mess follows the movement. | There, the three D comb leaves a mess. And the mess follows the movement. |
 
-## 5 · Spot by spot  (4:21.0 to 5:38.4)
+## 5 · Spot by spot  (4:21.0 to 5:38.5)
 
 | Time | On screen | Caption | Narration |
 |---|---|---|---|
@@ -75,4 +75,4 @@ This file is generated. The narration text is in `build_script.py` beside it, an
 | 5:00.0 to 5:09.5 | The map and the picture go on running. | It adapts to the picture. Engineers call it an adaptive comb. | It adapts to the picture. Engineers call it an adaptive comb. |
 | 5:10.4 to 5:18.8 | A card: four kinds of comb filter, and what each is called. | 2D and 3D count directions: along the line, up and down, and back in time. | Two D and three D count the directions a comb looks in: along the line, up and down, and back in time. |
 | 5:19.3 to 5:27.9 | The card stays up. | Comparing lines and pictures needs every line on time. From tape, see Part 3. | Comparing lines and pictures only works if every line arrives on time. From tape, that takes the corrector of part three. |
-| 5:28.4 to 5:37.2 | The card stays up. | And none of it is needed if brightness and color never share a wire: Appendix D. | And none of it is needed if brightness and color never share a wire. That is appendix D. |
+| 5:28.4 to 5:37.3 | The card stays up. | And none of it is needed if brightness and color never share a wire: Appendix B3. | And none of it is needed if brightness and color never share a wire. That is appendix B3. |

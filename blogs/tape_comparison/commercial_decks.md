@@ -1,6 +1,6 @@
 # A commercial tape, deck by deck
 
-*Analog video from the ground up. Measuring video processors, part 2.*
+*Analog video from the ground up. Measuring VCRs, TBCs and video processors, part 2.*
 
 The first pages of Part 2 watch the left edge of a home recording. This
 page and the next use another kind of tape: a VHS copy of a feature film,
@@ -9,7 +9,8 @@ professionally produced source. A tape like that asks a different question
 of a deck. With little wrong in what is on the tape, what does each deck
 make of it?
 
-The tape is a VHS copy of the film "Twister". One scene of it was played on
+The tape is a VHS copy of the film "Twister". One scene of it, shown here
+without its sound, was played on
 {{tape-count decks words}} decks: {{tape-fact deck-names}}. Each deck was
 played with its own time base corrector off and with it on, and some with
 another of their picture settings changed as well. No processor
@@ -98,13 +99,18 @@ drawn.
 
 ## The recordings: the tape, the decks and the path
 
-**The tape.** A VHS copy of the film "Twister", made for sale. The film was
-made for the wide screen of a cinema. By the owner's account the tape holds
-a version cut down at the sides to the shape of a television screen. Which
-release of the tape this is has not been recorded. The scene is
-{{tape-fact shown-seconds}} seconds long. In it people gather round a tray
-of small spheres in a field, and the camera then moves over the metal case
-that holds them.
+**The tape.** A VHS copy of the film "Twister", made for sale. The owner
+describes it as a high quality release: it is from Warner Bros., carries
+the number 20100 and is marked "THX Digitally Mastered". The film was made
+for the wide screen of a cinema. By the owner's account the tape holds a
+version cut down at the sides to the shape of a television screen. The
+scene is {{tape-fact shown-seconds}} seconds long. In it people gather
+round a tray of small spheres in a field, and the camera then moves over
+the metal case that holds them.
+
+The film belongs to its owners, not to this site. One short scene of it is
+here, silent, so that the decks can be compared on a picture that was
+professionally made.
 
 **The decks.** {{tape-count decks words capital}} machines played the
 tape: {{tape-fact deck-names}}. Each has a time base corrector of its own
@@ -170,13 +176,13 @@ Nothing else about how a deck was set is recorded.
   (Time Base Corrector) that removes jitter from fluctuating video signals
   to deliver a stable picture even with old tapes and rental
   cassettes."[@jvc-hr-s9600u-manual p.34] Jitter is the unsteady timing that
-  {{page videotape "Why videotape wobbles"}} describes. The same button
+  {{page videotape "Why videotape playback wobbles"}} describes. The same button
   works the deck's noise reduction: "The on/off of Digital 3-DNR (Noise
   Reduction) which cuts noise and enables clear picture reproduction is
-  also linked to this function."[@jvc-hr-s9600u-manual p.34] If the mark in
-  the names stands for that button, a recording of this deck with TBC on had
-  the deck's noise reduction on as well, and a recording with TBC off had
-  neither.
+  also linked to this function."[@jvc-hr-s9600u-manual p.34] The owner
+  confirms that the names mark this button. So a recording of this deck
+  with TBC on had the deck's noise reduction on as well, and a recording
+  with TBC off had neither.
 - **Picture Control, on the JVC HR-S9600U.** "This feature helps you to
   adjust the playback picture quality according to your
   preference."[@jvc-hr-s9600u-manual p.28] It has four choices, and the
@@ -195,9 +201,9 @@ Nothing else about how a deck was set is recorded.
   noise, vibration or distortion in the picture will be
   reduced."[@mitsubishi-hs-hd2000u-manual p.37] And: "When using this
   setting, colors may possibly appear different than
-  normal."[@mitsubishi-hs-hd2000u-manual p.37] If the mark in the names
-  stands for that setting, TBC on and TBC off on this deck are recordings
-  with both and with neither.
+  normal."[@mitsubishi-hs-hd2000u-manual p.37] The owner confirms that the
+  names mark this setting. So TBC on and TBC off on this deck are
+  recordings with both and with neither.
 - **Settings that no name gives.** Each manual lists other settings for
   playback: a switch marked DETAIL/NOR/EDIT on the Panasonic AG-1980, a
   PICTURE control and a menu of video settings on the Panasonic AG-DS555,
@@ -279,10 +285,3 @@ This page cannot tell you:
   is not in these clips, and neither are the other three.
 - **Which recording is best.** How much weight to give sharpness, grain
   and color is a judgment, and it is left to you.
-
-## Details not yet confirmed
-
-The names on this page come from the recordings' file names. Their owner
-has not yet said:
-
-{{tape-open}}

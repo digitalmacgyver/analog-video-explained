@@ -1,4 +1,4 @@
-"""Appendix B's panels: the plot with its ripple, the rows and screens that paint in color, the close-up, and their stages."""
+"""Appendix B1's panels: the plot with its ripple, the rows and screens that paint in color, the close-up, and their stages."""
 
 import math
 
@@ -278,7 +278,7 @@ def test_the_large_screen_paints_what_the_small_one_does():
 def test_the_opening_s_screen_is_chapter_1_s_and_its_lamps_follow_the_color():
     signal = ColorSignal.raster(9, BARS)
     signal.fade_in(100.0, over=50.0)
-    panels = cp.hook_stage(signal, "Color on one wire", "Analog video from the ground up \u00b7 Appendix B")
+    panels = cp.hook_stage(signal, "Color and brightness on one wire", "Analog video from the ground up \u00b7 Appendix B1")
     screen, lamps = panels["crt"], panels["carries"]
     assert screen.image.get_left()[0] == pytest.approx(layout.PICTURE.left)
     assert screen.image.get_top()[1] == pytest.approx(layout.PICTURE.top)

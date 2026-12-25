@@ -1,6 +1,6 @@
 # Composite in: three ways to split color from brightness, measured
 
-*Analog video from the ground up. Measuring video processors, part 1.*
+*Analog video from the ground up. Measuring VCRs, TBCs and video processors, part 1.*
 
 A composite signal carries brightness and color on one wire, and whatever
 receives it has to take the two apart again.

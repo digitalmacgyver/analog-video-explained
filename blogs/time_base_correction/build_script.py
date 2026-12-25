@@ -157,7 +157,7 @@ LINES = {
 
 def build(record: dict) -> tuple[str, list[str]]:
     """The script as Markdown, and a list of problems (empty if it is fit to write)."""
-    return narration.build(record, LINES, "The time base corrector", "time_base_corrector", "time_base_correction",
+    return narration.build(record, LINES, "The time base corrector (TBC)", "time_base_corrector", "time_base_correction",
                            "9 lines, 0.5 lines a second, pace 1.5, wobble 0.12 of a line, a store of 1 line and then "
                            "of 3, the tape falling 0.8 of a line behind",
                            notes=("Say \"time base\" as two words, and \"part two\" for the numeral.",))

@@ -112,8 +112,8 @@ LINES = {
     "They came back by two routes, so the tape's wobble leaves them out of step.":
         ("And the two came back by different routes. So the tape's wobble, from part two, leaves them out of step with each other.",
          "Nothing new appears. The carrier's mark keeps swaying and the television keeps painting."),
-    "Handing the two over apart is S-Video (appendix D). Correctors are appendix A.":
-        ("A recorder can also hand the two over still apart: that is S-Video, in appendix D. And the kinds of corrector are in appendix A.",
+    "Handing the two over apart is S-Video (appendix B3). Correctors are appendix A.":
+        ("A recorder can also hand the two over still apart: that is S-Video, in appendix B3. And the kinds of corrector are in appendix A.",
          "The same picture, still running."),
 }
 
@@ -124,7 +124,7 @@ def build(record: dict) -> tuple[str, list[str]]:
                            "9 lines, 0.5 lines a second, pace 1.5, a toy carrier of 12 waves to a line in the sync pulse and "
                            "36 at white, a weak patch that gives back half",
                            notes=("Say \"megahertz\" in full, the figures as \"three point five eight\" and \"zero point six "
-                                  "three\", and \"part two\" and \"appendix D\" as written.",))
+                                  "three\", and \"part two\" and \"appendix B3\" as written.",))
 
 
 def main(argv=None) -> int:

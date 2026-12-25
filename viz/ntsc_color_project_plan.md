@@ -1,5 +1,7 @@
 # Appendix B: color on one wire. Implementation Plan
 
+> **The appendices were relettered on 2026-12-25.** This video is now appendix B1; it was B when this plan was written. B, C, D, E and F became B1, B2, B3, C and D. The text below is a record and keeps the old letters.
+
 > **For whoever picks this up:** the task list near the end is kept up to date in the same commits as the work. A ticked box means the thing is done, tested and committed. Work top to bottom.
 
 **Goal:** One video, with article and narration script, that shows a newcomer how a color picture rides on the black-and-white signal of parts 1 to 3 (a small fast ripple on top of the brightness: its size is how strong the color is, its timing against the colorburst is which color), and why getting the two apart again inside the television is hard.
@@ -201,6 +203,8 @@ What changed from the plan above, and why:
 - **"S-Video" is the brief's word.** The index has no document about S-Video. That brightness and color can travel on two wires is sourced (`tek_ntsc_video_measurements` p.40, `composite_decoder_wp` p.2); the name is used on the card and in one caption because the series calls appendix D by it.
 - **Nothing that already existed was edited.** `ColorScreen` subclasses `crt.CRTScreen`, the acts subclass `scene.ActScene` directly, and the lamps, the card and the title block are the existing ones.
 - **Tests first, with one lapse.** The model's and the panels' tests were written and seen to fail before their code. The command-line tests were written before the script but first run after it; they failed then for a real reason (the large screen did not exist yet). There is no test that `--jobs 2` gives the same result as one job (the other chapters have one; it was left out to keep this file's run under two minutes); the final render used `--jobs 2`.
+
+**Rendered again in part on 2026-12-25** (the author's changes to titles and letters, `site/prompt_2026-12-25_answers_3.txt` and `site/prompt_2026-12-25_editorial.txt`): the title became "Color and brightness on one wire", the label Appendix B1, and act 4's captions name B2 and B3. The opening and act 4 were rendered again at 1080p60 and joined with the other acts as they were: 17,975 pictures where there were 17,964: two captions of act 4 are a little longer. The flash check reports nothing. Every still stretch the stall check finds is behind a card. Frames of the new title and of each changed caption were looked at, at full and half size. The video as it was is in `before_relabel_2026-12-25/` beside it on the share. The end card and the YouTube files were made again.
 
 ### Known loose ends
 

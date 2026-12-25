@@ -388,8 +388,8 @@ def test_a_box_says_which_of_its_lines_are_the_owners_rule_and_not_the_name(page
     unit = box_of(pages, "ag1980tbc1-es35v-04")
     assert [p.get_text() for p in unit.select(".tip-in")] == ["S-Video to", "component to"]
     said = " ".join(p.get_text() for p in unit.select(".tip-note"))
-    assert "no SDI output, by the owner's account" in said             # what the owner said of the unit
-    assert "taken to be" in said and "component output was recorded" not in said     # the rest is this page's reading
+    assert "no SDI output" in said and "By the owner's account" in said         # the owner's, 2026-12-25
+    assert "component inputs" in said and "taken to be" not in said and "reading" not in said
 
 
 def test_the_table_of_what_is_left_out_gives_each_path_as_its_name_has_it(pages, ctx):
@@ -402,6 +402,9 @@ def test_the_page_does_not_say_that_only_names_are_shown_now_that_a_box_has_the_
     page = " ".join((ROOT / "blogs/tape_comparison/left_edge.md").read_text().split())
     assert "Nothing else about how a device was set is recorded" not in page
     assert "the owner's rule" in page and "says which lines" in page
+    assert "it is not confirmed" not in page and "playback of its own" in page          # the owner, 2026-12-25
+    assert "QTGMC" in page and "VapourSynth" in page and "SMPTE 170M" in page           # the owner's account of the script
+    assert "details not yet confirmed](#details-not-yet-confirmed)" not in page         # `dpstbc1` is settled
     assert "appears under the word its file name uses" not in page      # no recording that is shown has such a device
 
 
@@ -414,7 +417,14 @@ def test_the_lists_and_the_table_say_how_each_recording_reached_the_card(pages, 
     table = soup_of(pages.shortcodes()["tape-recordings"]([], new_ctx()))
     cells = [span.get_text() for span in table.select("tbody td span.dev")]
     assert "AJA FS1 \u2192 SDI \u2192 Blackmagic Design DeckLink Studio 4K" in cells
-    assert "no processor is named" in cells
+    assert "no processor is named" not in cells              # the owner has said where the one such recording went
+
+
+def test_a_box_says_where_the_owner_has_put_a_file_name_right(pages):
+    bare = box_of(pages, "srmv50tbc1-04")
+    assert [p.get_text() for p in bare.select(".tip-in")] == ["S-Video to"]
+    said = " ".join(p.get_text() for p in bare.select(".tip-note"))
+    assert "file name does not say" in said and "owner" in said
 
 
 def test_a_box_says_what_a_deck_setting_the_name_leaves_out_is(pages):

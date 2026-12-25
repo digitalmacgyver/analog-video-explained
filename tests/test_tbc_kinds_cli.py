@@ -124,7 +124,7 @@ def test_defaults_and_titles():
     assert (args.wobble, args.store, args.drift) == (0.12, 1.0, 0.2)
     assert args.out == "/wintmp/analog_video/blog/tbc_kinds" and args.jobs == 1
     assert cli.parse_args(ODD).drift == 0.1 and cli.parse_args(ODDER).drift == 0.25         # the ends of the range
-    assert cli.VIDEO_TITLE == "Kinds of time base corrector"
+    assert cli.VIDEO_TITLE == "Kinds of time base corrector (TBC)"
     assert cli.VIDEO_SUBTITLE == "Analog video from the ground up \u00b7 Appendix A"
 
 
@@ -248,8 +248,8 @@ def test_every_act_is_lint_clean_readable_and_never_still(lines, hz, pace, sizes
     words = [word.strip(".,:;?!'\u2026\u201c\u201d").lower() for text in captions for word in text.split()]
     assert not BANNED & set(words)
     assert sum("time base corrector" in text for text in captions) >= 2
-    assert sum("frame synchronizer" in text for text in captions) >= 1 and any("Appendix C" in text for text in captions)
-    assert not any(("2D" in text or "3D" in text) and "Appendix C" not in text for text in captions)
+    assert sum("frame synchronizer" in text for text in captions) >= 1 and any("Appendix B2" in text for text in captions)
+    assert not any(("2D" in text or "3D" in text) and "Appendix B2" not in text for text in captions)
     if default:                                                                 # the narration script covers the default cut
         assert narration_script().build(record)[1] == []
 
@@ -352,9 +352,9 @@ def test_every_act_is_lint_clean_readable_and_never_still(lines, hz, pace, sizes
         assert float(act5.store.lag(tau)) == 0.0
     assert beats5["appendix c"]["clock"] > beats5["a store and a beat"]["clock"]
 
-    # Act 5: the card comes a rung at a time, and the last words point to appendix C.
+    # Act 5: the card comes a rung at a time, and the last words point to appendix B2.
     assert [name for name in by_act["5"] if name.startswith("rung")] == ["rung 1", "rung 2", "rung 3", "rung 4"]
-    assert "Appendix C" in record["acts"][-1]["captions"][-1]["text"]
+    assert "Appendix B2" in record["acts"][-1]["captions"][-1]["text"]
 
 
 def test_pace_stretches_how_long_each_sentence_and_each_card_stays_up(tmp_path, capsys):

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fitting a color picture onto tape: how a home video recorder rearranges the picture signal ("color under") (Manim).
 
-Appendix F of the series. A home tape cannot take the picture signal as it
+Appendix D of the series. A home tape cannot take the picture signal as it
 is. Tape gives back a signal's strength unevenly, so the recorder puts the
 brightness on a carrier whose speed, not strength, follows the signal, and
 on playback reads only the speed: a weak patch of tape then does no harm.
@@ -93,7 +93,7 @@ DEFAULT_OUT = "/wintmp/analog_video/blog/color_under"
 NAME = "color_under"
 ACT_CHOICES = ("all", "hook", "1", "2", "3", "4", "capstone")
 VIDEO_TITLE = "Fitting a color picture onto tape"
-VIDEO_SUBTITLE = "Analog video from the ground up \u00b7 Appendix F"
+VIDEO_SUBTITLE = "Analog video from the ground up \u00b7 Appendix D"
 MAX_LINES = 63                # beyond this a row is only a few pixels tall
 DEFAULT_HZ = 0.5              # a line every two seconds: slow enough to see what is coming next
 DEFAULT_PACE = 1.5            # each sentence stays up half as long again as bare reading time
@@ -140,7 +140,7 @@ def output_stem(args: argparse.Namespace, act: str | None = None) -> str:
 # ------------------------------------------------------------------- scenes
 
 class TapeAct(ActScene):
-    """An act of this appendix: appendix E's kind of act, with a recorder and its tape to put on stage.
+    """An act of this appendix: appendix C's kind of act, with a recorder and its tape to put on stage.
 
     Every act but the opening is built round one `cu.Recorder`: a picture
     signal, a tape, and that signal recorded on it both as it is and as the
@@ -166,7 +166,7 @@ class TapeAct(ActScene):
         return self.stage_of(cp.map_panels(machine.tv_read, machine.carrier, bands, **how), hidden=hidden)
 
     def sweep(self, *changes, until: float | None = None) -> float:
-        """As appendix E's sweep, but no line with vertical sync in it may be anywhere in view, not only under the head.
+        """As appendix C's sweep, but no line with vertical sync in it may be anywhere in view, not only under the head.
 
         A plot here shows two lines at once, and a line that is mostly sync
         pulse in the first of them would be one more thing to explain.
@@ -393,7 +393,7 @@ class Act4(TapeAct):
         self.say("They came back by two routes, so the tape's wobble leaves them out of step.")
         self.sweep()
         self.beat("out of step")
-        self.say("Handing the two over apart is S-Video (appendix D). Correctors are appendix A.")
+        self.say("Handing the two over apart is S-Video (appendix B3). Correctors are appendix A.")
         self.sweep()
         self.beat("two doors out")
         self.close()

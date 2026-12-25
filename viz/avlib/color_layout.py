@@ -1,4 +1,4 @@
-"""Layout grid for Appendix B (color): where every panel sits, the axes panels share, and this video's own colors.
+"""Layout grid for Appendix B1 (color): where every panel sits, the axes panels share, and this video's own colors.
 
 Same frame, margins, title and caption band as chapters 1 to 3.
 

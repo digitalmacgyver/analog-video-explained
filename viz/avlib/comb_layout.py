@@ -1,7 +1,7 @@
-"""Layout grid for Appendix C (comb filters): where every panel sits, and this video's own colors.
+"""Layout grid for Appendix B2 (comb filters): where every panel sits, and this video's own colors.
 
 Same frame, margins, title and caption band as every chapter. The grid is
-appendix B's (`avlib/color_layout.py`), with one new stage.
+appendix B1's (`avlib/color_layout.py`), with one new stage.
 
     Comb stage (the arithmetic, at walking pace)            Pair stage (the pay-off, two pictures a second)
     y  3.34  act title                                       act title
@@ -20,7 +20,7 @@ appendix B's (`avlib/color_layout.py`), with one new stage.
     y -3.45  caption                                         caption
 
 The opening uses chapter 1's screen box and title block, with a pair of
-lamps where appendix B's opening has its own.
+lamps where appendix B1's opening has its own.
 """
 
 from __future__ import annotations
@@ -29,13 +29,13 @@ from . import color_layout as cl
 from .color_layout import BOTTOM, GLASS_X, GLASS_Y, SAFE_X, TOP, TRACE_PAD
 from .layout import AxisMap, Box
 
-# ---- this video's colors (the rest are the series' and appendix B's)
+# ---- this video's colors (the rest are the series' and appendix B1's)
 OTHER_LINE = "#2DD4BF"        # the line (or the picture) a comb compares this line with
 WAYS = {"picture": "#3F5FA8",  # on the map: what a comb leaned on at each spot. The picture before,
         "lines": "#5CC489",    # the lines above and below,
         "simple": "#FBE14B"}   # or the simple way
 
-# ---- comb stage: appendix B's separation stage, with a close-up where its second screen was
+# ---- comb stage: appendix B1's separation stage, with a close-up where its second screen was
 TWO, SUM, DIFFERENCE = cl.WIRE, cl.BRIGHT, cl.PART
 MIRROR = cl.PAINTED
 MIRROR_HEADING_Y = cl.PAINTED_HEADING_Y

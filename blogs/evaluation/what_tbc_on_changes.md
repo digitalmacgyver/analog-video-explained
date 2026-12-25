@@ -1,6 +1,6 @@
 # What "TBC on" does to a clean signal
 
-*Analog video from the ground up. Measuring video processors, part 1.*
+*Analog video from the ground up. Measuring VCRs, TBCs and video processors, part 1.*
 
 Many video processors have a switch or a menu entry named "TBC". From
 [part 3 of the explainers](../time_base_correction/article.md) you would

@@ -1,4 +1,4 @@
-# The time base corrector
+# The time base corrector (TBC)
 
 *Analog video from the ground up, part 3.*
 
@@ -44,7 +44,7 @@ the television.
 ![Two televisions fed from the same tape: through a corrector the post is straight, without one it is bent](media/stills/time_base_corrector_hook/03_make_every_line_wait.png)
 
 Here are the two side by side, fed from the same tape at the same moment.
-The rest of this post is about what is inside the box that makes the
+The rest of this post is about what is inside the device that makes the
 difference.
 
 ## The fault: lines that arrive early or late
@@ -266,7 +266,7 @@ time-unstable playback, and the other from a stable
 reference".[@ampex1986 p.81]
 
 Color is carried by a small, fast ripple in the signal (the **color
-subcarrier**, the subject of [appendix B](../ntsc_color/article.md)), and a
+subcarrier**, the subject of [appendix B1](../ntsc_color/article.md)), and a
 short sample of it, the colorburst, begins every line.[@gvg p.13] The write
 clock follows the tape: it is set right by each colorburst, and it runs at
 three or four times the ripple's frequency.[@ampex1986 p.81] In the North
@@ -342,7 +342,7 @@ color's timing. What it stores is "read out of memory in the same sequence
 as it is written",[@tbc6 p.18] and the noise that comes out is mostly the
 recorder's.[@tbc6 p.21] The AVR-2's corrector "does not transcode or decode
 the signal",[@avr2 p.2] and telling color from brightness is a separate job
-([appendix C](../comb_filters/article.md)).[@vhs-decode-wiki-technical]
+([appendix B2](../comb_filters/article.md)).[@vhs-decode-wiki-technical]
 
 Many correctors also carry knobs for black level, gain, color strength and
 hue, set by hand to suit each tape.[@tek-ntsc p.24] Those share the box, and

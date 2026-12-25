@@ -1,6 +1,6 @@
 # Reading the measures
 
-*Analog video from the ground up. Measuring video processors, part 1.*
+*Analog video from the ground up. Measuring VCRs, TBCs and video processors, part 1.*
 
 The tables in Part 1 give fifteen figures for every recording, in half a
 dozen units. This page takes the units one at a time and shows what each

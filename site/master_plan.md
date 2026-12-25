@@ -19,15 +19,15 @@ written). `site/site.yml` is the record; this table is the summary.
 |---|---|---|---|
 | Home | The map of everything | `blogs/home.md` | live |
 | Explainers | Part 1, How a television draws a picture | `blogs/simple_cvbs_signals/article.md` | live |
-| | Part 2, Why videotape wobbles | `blogs/helical_scan_timing/article.md` | live |
-| | Part 3, The time base corrector | `blogs/time_base_correction/article.md` | live |
-| | Appendix A, Kinds of time base corrector | `blogs/tbc_kinds/article.md` | live |
-| | Appendix B, Color on one wire | `blogs/ntsc_color/article.md` | live |
-| | Appendix C, Comb filters | `blogs/comb_filters/article.md` | live (the pattern page) |
-| | Appendix D, S-Video | `blogs/s_video/article.md` | live |
-| | Appendix E, Sending the picture through the air | `blogs/rf_broadcast/article.md` | live |
-| | Appendix F, Fitting a color picture onto tape | `blogs/color_under/article.md` | live |
-| Measuring video processors, Part 1 | The evaluation's own front page | `blogs/evaluation/index.md` | live |
+| | Part 2, Why videotape playback wobbles | `blogs/helical_scan_timing/article.md` | live |
+| | Part 3, The time base corrector (TBC) | `blogs/time_base_correction/article.md` | live |
+| | Appendix A, Kinds of time base corrector (TBC) | `blogs/tbc_kinds/article.md` | live |
+| | Appendix B1, Color and brightness on one wire | `blogs/ntsc_color/article.md` | live |
+| | Appendix B2, Comb filters | `blogs/comb_filters/article.md` | live (the pattern page) |
+| | Appendix B3, S-Video | `blogs/s_video/article.md` | live |
+| | Appendix C, Sending the picture through the air | `blogs/rf_broadcast/article.md` | live |
+| | Appendix D, Fitting a color picture onto tape | `blogs/color_under/article.md` | live |
+| Measuring VCRs, TBCs and video processors, Part 1 | The evaluation's own front page ("Overview of the measurements") | `blogs/evaluation/index.md` | live |
 | | The test: one chart, one generator, 34 captures | `blogs/evaluation/the_test.md` | live |
 | | Reading the measures | `blogs/evaluation/reading_the_measures.md` | live |
 | | Composite in: three ways to split color from brightness, measured | `blogs/evaluation/composite_decoding.md` | live (the pattern page) |
@@ -429,24 +429,92 @@ Known loose ends:
 
 - The nine YouTube ids, when the uploads exist. A page then shows "Watch on
   YouTube" under its player.
-- **Whether the film's pictures may be published** (the commercial tape's
-  clips and freeze frames), and if so how much of the scene (`shown` in the
-  matrix shortens it). Until then the built site is not pushed.
-- **Whether the home tape's clips may be published**, now that they are cut
-  to the 1.65 seconds of the scene with no face in view.
-- For the home tape (each is also listed by `build_site.py --todo` and
-  shown on the page until answered): what `bmasdi` is; where the signal
-  went in the one recording that names a deck and neither a processor nor
-  `direct` (the JVC SRMV50 with its corrector on); whether the recordings
-  came from one playback or a playback each; which version of the
-  preprocessing made the clips; whether the original capture files of the
-  first round still exist.
-- For the commercial tape: what `b2` and the `01` after `trimmed` mean;
-  whether `tbc` on the JVC and the Mitsubishi is the one control each has
-  for its corrector and its noise reduction together; which release of the
-  tape it is.
+- **The original capture files of the first round of the home tape**: the
+  owner is looking for them (2026-12-25). The page on clipping can give a
+  share of the picture only for a recording whose original capture was
+  measured, which is four of them so far. Nothing is to be built for this
+  until the owner says what was found.
 - Which recordings to show. The switches in `recordings.yml` are a first
   guess from the owner's review of January 2026.
+
+Answered on 2026-12-25, third round (verbatim in
+`site/prompt_2026-12-25_answers_3.txt`):
+
+- **The film** may be shown and named: "Twister", a VHS release from
+  Warner Bros. with the number 20100, marked "THX Digitally Mastered". The
+  owner's view is that one short silent scene for comparing equipment is
+  fair use. Each page says the film belongs to its owners.
+- **`b2`** is the owner's number for a batch of recordings and no setting.
+  **`trimmed01`** is `trimmed`.
+- **`tbc` on the JVC and the Mitsubishi** is the one control each deck has
+  for its corrector and its noise reduction together.
+- **`bmasdi`**: the owner is not sure what it was. Its one recording stays
+  switched off and the question is closed.
+- **`htsab srmv50tbc1 04`** should have had `direct` in its name: its row
+  has `as:` and a note that its box shows.
+- **`dpstbc1`** is the DPS 470 at Sync Mode TBC and TBC Mode Normal, and
+  **the ES35V's and the STC-100's component output** went to the capture
+  card's component inputs: the two readings this site had marked as its
+  own are the owner's.
+- **The home tape:** each recording was a separate playback. The owner's
+  script (VapourSynth) made square picture elements, deinterlaced with
+  QTGMC and converted SMPTE 170M to Rec. 709.
+- **The side rail** has the way back to the rest of the site.
+- **Wording.** Taken: "An analog television picture"; a shorter line about
+  the articles; the new introduction to the explainers; "interlaced";
+  "Why videotape playback wobbles"; a summary of Part 2 that does not open
+  on "heads" and does not say "every line"; "A device"; "What it can and
+  cannot repair". Declined: "cadence" for "beat", the series' word. The
+  reasons are entries 2 to 5 of `blogs/STYLE_GUIDE.md`.
+- **The appendices are B1, B2, B3, C and D** where they were B to F, and
+  B1 to B3 share the words "Color and brightness" in their titles
+  ("Encoding" was not used: entry 5 of the style guide). The videos name
+  each other by letter on screen, so the openings of eight videos (the
+  two that gained "(TBC)" among them) and the acts with a caption that
+  names an appendix were rendered again and joined (14 acts; the videos
+  as they were are in each topic's `before_relabel_2026-12-25/` on the
+  share), and the narration scripts, end cards and YouTube files made
+  again. Pages keep their addresses.
+
+The second list of suggestions and the answer about the home tape's clips,
+the same day (verbatim in `site/prompt_2026-12-25_editorial.txt`):
+
+- **The home tape's edge clips may be published.** They are 1.65 seconds
+  of the tape, played at a quarter speed, so 6.6 seconds on the page. With
+  the film's clips allowed too, the built site is pushed again.
+- **"(TBC)" in a title.** Asked for Appendix A; given to Part 3 as well,
+  which is the page on the corrector itself. Both openings were rendered
+  again (entry 6 of the style guide).
+- **Summaries.** Taken: "analog" in B1's and C's; "A comb filter tells
+  color from fine detail", not "A television tells"; 'in a scheme named
+  "color-under"'. Appendix A's keeps "how much they can store", which is
+  the order the video puts them in, where "capabilities" was suggested.
+  B3's no longer ends on "what the plug is": it says what the four pins
+  of an S-Video plug are for. That S-Video also runs on two separate
+  cables in studios is not added: the reference index has no source for
+  it, and it is an engineer's detail.
+- **One name for the measurements.** The section is "Measuring VCRs, TBCs
+  and video processors" ("Measurements" in the menu), and its first page,
+  which was called the same as the section, is "Overview of the
+  measurements" (entry 7). "Digitizers" was not used: the pages say
+  "capture card".
+- **Counts.** A count in a page's text is looked up when the site is
+  built. The two typed ones (a page's title, the shelf's line in
+  `site.yml`) are held to the data by a test (entry 8). The "fourteen" the
+  author saw was the published site, which was a commit behind.
+- **Out of date.** "Part 2, planned" is gone from the overview's summary
+  and from the overview's last section.
+- **The side rail.** Only the list of a page's sections scrolls, so the
+  links to the rest of the site stay in view under it.
+- **The home tape's freeze frames were the wrong picture**, found in the
+  last look at every clip before it went public. Each was eight pictures
+  (an eighth of a second of tape) before the moment the matrix names, so
+  it showed a walker's foot where the matrix says floor and a chair's
+  leg. Every recording was early by the same amount, so the freeze frames
+  did compare one moment. The cause and the cure are `STAMP` in
+  `tools/sitegen/tape_media.py`; all 60 clips and freeze frames were made
+  again, and each freeze frame was checked against its own clip. The
+  commercial tape's were checked too and were right.
 
 Answered on 2026-12-24, second round (verbatim in
 `site/prompt_2026-12-24_answers_2.txt`):

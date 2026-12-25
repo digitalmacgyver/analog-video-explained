@@ -11,7 +11,7 @@ This file is generated. The narration text is in `build_script.py` beside it, an
   finished a little late without anything on screen waiting for it.
 - Each narration line fits the time its caption is on screen at an unhurried 2.6 words a second.
 - The caption column is the text on screen; the narration says the same thing in a speaking voice.
-- Say "megahertz" in full, the figures as "three point five eight" and "zero point six three", and "part two" and "appendix D" as written.
+- Say "megahertz" in full, the figures as "three point five eight" and "zero point six three", and "part two" and "appendix B3" as written.
 - There is no recorded voice-over yet. The video is complete without sound: the captions carry it.
 
 ## Opening  (0:00.0 to 0:27.2)
@@ -64,4 +64,4 @@ This file is generated. The narration text is in `build_script.py` beside it, an
 | 3:36.4 to 3:43.9 | Under the television a diagram, "Put back together": two wires, brightness and color, go into a box and one, "picture signal", comes out. | The two are put back together: a picture signal once more. | Then the two are put back together, and there is a picture signal once more, fit for any television. |
 | 3:44.4 to 3:53.9 | Faint outlines of the two bands as they were broadcast appear behind what came back: the brightness's outline runs on to 4.2, and the color's reaches further toward the slow end. | It costs detail. Brightness keeps 3 megahertz of its 4.2, and color far less. | All of this costs detail. The brightness keeps about three megahertz of its four point two, and the color keeps far less than that. |
 | 3:54.4 to 4:03.9 | Nothing new appears. The carrier's mark keeps swaying and the television keeps painting. | They came back by two routes, so the tape's wobble leaves them out of step. | And the two came back by different routes. So the tape's wobble, from part two, leaves them out of step with each other. |
-| 4:04.4 to 4:13.9 | The same picture, still running. | Handing the two over apart is S-Video (appendix D). Correctors are appendix A. | A recorder can also hand the two over still apart: that is S-Video, in appendix D. And the kinds of corrector are in appendix A. |
+| 4:04.4 to 4:13.9 | The same picture, still running. | Handing the two over apart is S-Video (appendix B3). Correctors are appendix A. | A recorder can also hand the two over still apart: that is S-Video, in appendix B3. And the kinds of corrector are in appendix A. |

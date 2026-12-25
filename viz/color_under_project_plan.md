@@ -1,5 +1,7 @@
 # Appendix F: fitting color onto tape ("color under"). Implementation Plan
 
+> **The appendices were relettered on 2026-12-25.** This video is now appendix D; it was F when this plan was written. B, C, D, E and F became B1, B2, B3, C and D. The text below is a record and keeps the old letters.
+
 > **For whoever picks this up:** the checkboxes under "Tasks" are kept up to date in the same commits as the work. A ticked box means the step is done, tested and committed on this branch. Start at the first unticked one.
 
 **Goal:** One video, with article and narration script, that shows a newcomer how a home video recorder gets a color picture signal onto tape: brightness rides a carrier whose speed (not strength) follows the signal, so weak tape cannot dim the picture; that carrier and the room it needs fill most of a home tape's narrow road, so the fast end of the picture, where the color lives, is left out; the recorder therefore takes the signal apart and slides the color down to the empty slow end of the road, under the brightness ("color under"); playback runs it backward; and what all of it costs.
@@ -201,6 +203,8 @@ Finished 2026-12-22. `/wintmp/analog_video/blog/color_under/color_under.mp4`: 19
 - **Stills.** All 27 final 1080p stills read at half size, four to a sheet, and 17 of them at full size; 18 frames pulled from the finished file at the act joins and in the middle of each change read on one sheet. Nothing to fix. Before that: 28 medium stills, the draft's 34 frames around every change (which found the road's narrowing), and the stricter stills rule after the first act-1 still showed a line that was mostly sync pulse.
 - **Quotations.** A script looked for each of the 38 quoted strings in the article in the saved text of its source and found 28 (two of them only with the scan's missing spaces allowed for, as the article says). Of the other ten, two are not quotations ("as it is", "Out of step") and eight are six passages of the studio handbook, twice over where the table repeats them: its pages 68 and 90 are set in two columns, which a script cannot follow, so each was read on the page text by eye. All six are there word for word.
 - **The article's commands** `--act 1 --swing 1.3` and `--act 1 --weak 0.2` were run as stills and looked at.
+
+**Rendered again in part on 2026-12-25** (the author's changes to titles and letters, `site/prompt_2026-12-25_answers_3.txt` and `site/prompt_2026-12-25_editorial.txt`): the label became Appendix D, and act 4's caption names B3. The opening and act 4 were rendered again at 1080p60 and joined with the other acts as they were: 15,270 pictures, as before. The flash check reports nothing. Every still stretch the stall check finds is behind a card. Frames of the new title and of each changed caption were looked at, at full and half size. The video as it was is in `before_relabel_2026-12-25/` beside it on the share. The end card and the YouTube files were made again.
 
 ## Known loose ends
 

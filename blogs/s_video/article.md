@@ -1,16 +1,16 @@
-# S-Video: color on a wire of its own
+# Color and brightness: S-Video
 
-*Analog video from the ground up, appendix D.*
+*Analog video from the ground up, appendix B3.*
 
-[Appendix B](../ntsc_color/article.md) ended with a problem. A color picture
+[Appendix B1](../ntsc_color/article.md) ended with a problem. A color picture
 travels as one signal, brightness with a ripple of color added on top, and
 the television has to pull the two apart again. Its simple way of doing so
-paints color that was never sent. Appendix B listed three ways of dealing
+paints color that was never sent. Appendix B1 listed three ways of dealing
 with that. The third was not to add the two in the first place, and to give
 each a wire of its own. That is S-Video, and it is the subject of this page.
 
 The video at the top of this page shows it. No electronics background is
-needed, but it leans on appendix B: what the
+needed, but it leans on appendix B1: what the
 ripple is, and what "false color" and "dots" are. By the end you will know
 what is on each of the two wires, why the television's job becomes easy,
 what the four pins of the plug are for, and what two wires cannot do.
@@ -22,7 +22,7 @@ three-wire relative, and lists what a second wire cannot put right.
 {{page eval-svideo "S-Video in, and the capture card alone"}} has the
 measurements of real machines fed on two wires.
 
-The toy is the one from [part 1](../simple_cvbs_signals/article.md) and appendix B: a small picture drawn slowly,
+The toy is the one from [part 1](../simple_cvbs_signals/article.md) and appendix B1: a small picture drawn slowly,
 with a color ripple much coarser than the real one so that it can be seen.
 What was changed is listed under [Simplifications in the video](#simplifications-in-the-video).
 
@@ -30,7 +30,7 @@ What was changed is listed under [Simplifications in the video](#simplifications
 
 ![A television painting bands of false color where fine stripes were sent](media/stills/s_video_hook/01_false_color.png)
 
-This is where appendix B left its television. The picture sent has fine
+This is where appendix B1 left its television. The picture sent has fine
 black-and-white stripes on the left and a green patch against a magenta one
 on the right. The stripes come out as bands of color that nobody sent.
 
@@ -53,7 +53,7 @@ colorburst. You can see the fine stripes as a run of square steps, and then
 two flat stretches where the green and magenta patches are. A
 black-and-white set needs nothing else.
 
-The lower plot is the second: the color. It is the ripple of appendix B, by
+The lower plot is the second: the color. It is the ripple of appendix B1, by
 itself. Where the picture has no color the ripple is absent and the plot is
 flat. Under the green patch and the magenta patch there is ripple, and its
 size and its timing say which color and how strong. At the start of the line
@@ -67,7 +67,7 @@ To send both down one wire, they are added together.
 In the video a copy of each plot lifts off and the two slide toward each
 other until they are one curve: the ripple now rides on top of the
 brightness. That sum, in the middle, is the signal of parts 1 to 3 and of
-appendix B. Its name is **composite video**: composite means put together
+appendix B1. Its name is **composite video**: composite means put together
 out of parts.
 
 Nothing has gone wrong yet. Every number in the middle plot is simply the
@@ -81,7 +81,7 @@ The trouble starts at the far end of the wire. The television is handed only
 the sum. The two signals it was made from are gone, and a sum does not say
 what it was the sum of. Seven might be three and four, or five and two.
 
-So the television guesses. The simple guess, from appendix B, goes by speed:
+So the television guesses. The simple guess, from appendix B1, goes by speed:
 whatever changes slowly is brightness, and whatever changes fast is color.
 
 ![What the television takes as brightness and as color, each over a thin line of what was sent](media/stills/s_video_act2/04_dots.png)
@@ -158,7 +158,7 @@ picture: 0.286 volt from trough to crest.[@sony-pvm14l4 p.25]
 
 One thing the two wires do not change: the color is still a ripple, and
 which color it means is still told by its timing against the burst.
-Everything appendix B said about timing still holds. An error of a few
+Everything appendix B1 said about timing still holds. An error of a few
 billionths of a second in the ripple's timing is still an error in color,
 whichever wire the ripple is on.[@ennes p.150]
 
@@ -191,7 +191,7 @@ television to guess them apart once more.[@pat-4922331; @sony-svo9500] A
 recorder with an S-Video socket
 skips both steps.[@pat-4922331] How the recorder stores the two on tape is
 the subject of
-[appendix F](../color_under/article.md).
+[appendix D](../color_under/article.md).
 
 That is also where the name comes from. The connection arrived in the late
 1980s with a better home recorder format, S-VHS, whose S stood for
@@ -260,7 +260,7 @@ chrominance into the original colour difference
 signals."[@watkinson p.34] The first is the guess. The second is reading
 the color off the ripple. The ripple carries two **color-difference
 signals** at once, told apart by their timing against the burst, as
-[appendix B](../ntsc_color/article.md) explains.[@tek-ntsc p.45] S-Video
+[appendix B1](../ntsc_color/article.md) explains.[@tek-ntsc p.45] S-Video
 spares a television the first job and leaves it the second.[@iec-60933-5]
 
 A third arrangement spares it both. Before any ripple is made, a color
@@ -276,7 +276,7 @@ delivery all work in the component domain."[@sw-decoder p.1]
 
 The walk-through gave one reason: a recorder has the two signals apart
 inside it.[@pat-4922331] There is a second. The better guesses of
-[appendix C](../comb_filters/article.md) compare one line with the next,
+[appendix B2](../comb_filters/article.md) compare one line with the next,
 and that needs lines that arrive exactly on time. A tape's do not. The
 textbook is blunt: signals as unsteady as a home recorder's "can only be
 separated with a notch filter", which is its name for the simple
@@ -292,7 +292,7 @@ How well real machines guess when one wire is all they get is in
 **A guess made earlier.** A home recorder that is given a one-wire signal
 to record, a broadcast for one, takes the color out "by a 3.58 MHz bandpass
 filter or comb filter" before recording it: the simple guess, or
-appendix C's.[@sencore-198; @watkinson p.5] Whatever that guess got wrong
+appendix B2's.[@sencore-198; @watkinson p.5] Whatever that guess got wrong
 is on the tape, and the S-Video socket hands it on faithfully.
 
 **What leaked on the tape.** Even there the two are not perfectly apart. A
@@ -341,7 +341,7 @@ The video uses plain words. If you read further you will meet these:
   ripple: a striped shirt, a herringbone suit.[@watkinson p.35]
 - **The one-wire television is the simplest there is.** It takes the average
   over one ripple as the brightness and the rest as color. Televisions with a
-  comb filter ([appendix C](../comb_filters/article.md)) guess better. The monitor whose instructions are
+  comb filter ([appendix B2](../comb_filters/article.md)) guess better. The monitor whose instructions are
   quoted above has one for its one-wire input, "to make more accurate Y/C
   separation".[@sony-pvm14l4 p.5] Two wires matter most to a set that guesses
   simply.
@@ -376,7 +376,7 @@ The video uses plain words. If you read further you will meet these:
   about thirty a second.[@smpte170m p.8]
 - **Where the two signals come from is left out.** A camera makes three
   signals, one for each of three colors, and turns them into brightness and
-  a color signal.[@pritchard p.72; @tek-ntsc p.44] Appendix B has a little
+  a color signal.[@pritchard p.72; @tek-ntsc p.44] Appendix B1 has a little
   more on that.
 
 ## Reference values

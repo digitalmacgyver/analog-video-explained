@@ -1,6 +1,6 @@
 """Panels for the color-under appendix. Each one only draws what `avlib.color_under` says is so.
 
-Most of what is drawn is appendix E's: its wave against time
+Most of what is drawn is appendix C's: its wave against time
 (`rf_panels.WaveTrace`), part 1's signal plot, its map of what sits where
 from slow to fast (`rf_panels.BandMap`). What is new here is small: a plot
 and a small television that can be told apart by name when a stage holds
@@ -25,7 +25,7 @@ from .crt import CRTScreen
 from .draw import Panel, arrow, frame, path, set_rects
 from .layout import AxisMap, Box
 
-CARRIER, COLOR = rp.CARRIER, rp.COLOR        # appendix E's carrier blue and color green, for the same two things
+CARRIER, COLOR = rp.CARRIER, rp.COLOR        # appendix C's carrier blue and color green, for the same two things
 BRIGHTNESS = style.SIGNAL                    # the brightness is the picture signal's own yellow
 ROAD = style.PANEL                           # the room a tape has: a quiet slab behind what is put on it
 SHADE = style.TEXT                           # the weak patch of tape: a pale wash over each plot
@@ -63,7 +63,7 @@ class Screen(CRTScreen):
         picture = cl.picture_in(glass)
         super().__init__(model, cl.x_axis(picture), cl.row_axis(picture, model.rows), -math.inf, glass=glass,
                          picture=picture)
-        self.spot.scale(picture.height / rl.PICTURE.height)    # appendix E's small screen is the size the marker suits
+        self.spot.scale(picture.height / rl.PICTURE.height)    # appendix C's small screen is the size the marker suits
         _heading(self, heading, glass.left, heading_y)
 
 
@@ -128,7 +128,7 @@ def carrier_panels(machine: cu.Recorder) -> dict:
 # -------------------------------------------------------------------- the maps
 
 class Map(rp.BandMap):
-    """Appendix E's map with a ruler under it, upright guides at the ruler's marks, and words that can be shown on their own."""
+    """Appendix C's map with a ruler under it, upright guides at the ruler's marks, and words that can be shown on their own."""
 
     def __init__(self, name: str, box: Box, axis: AxisMap, heading: str | None = None, heading_y: float = layout.HEADING_Y,
                  floor: float = rl.MAP_FLOOR, headroom: float = rl.MAP_HEADROOM, guides=()):

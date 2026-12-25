@@ -48,7 +48,7 @@ def test_the_short_address_is_the_sites_with_no_scheme_and_no_last_slash(site):
 
 def test_each_video_names_the_next_and_the_last_goes_back_to_the_first(videos):
     assert [v.next for v in videos] == SERIES[1:] + SERIES[:1]
-    assert youtube.next_words(videos, videos[0]) == ("Next: Part 2", "Why videotape wobbles")
+    assert youtube.next_words(videos, videos[0]) == ("Next: Part 2", "Why videotape playback wobbles")
     assert youtube.next_words(videos, videos[-1]) == ("From the start: Part 1", "How a television draws a picture")
 
 
@@ -137,7 +137,7 @@ def test_a_description_has_the_article_the_chapters_the_series_and_the_next_vide
     assert "00:00 Opening" in lines and any(line.endswith("Voltage in, brightness out") for line in lines)
     for other in videos:
         assert any(other.title in line for line in lines), other.id
-    assert "Next: Part 2, Why videotape wobbles" in text
+    assert "Next: Part 2, Why videotape playback wobbles" in text
     assert site.base_url in lines and site.repo_url in text
     assert lines.index("00:00 Opening") > lines.index(v.url)   # the article comes before the list of chapters
 
@@ -179,7 +179,7 @@ def test_the_files_for_one_video_are_written_to_its_own_folder(tmp_path, site, v
                                                                         "television/end_screen.txt"]
     assert (tmp_path / "television/title.txt").read_text().strip() == youtube.title(site, videos[0])
     notes = (tmp_path / "television/end_screen.txt").read_text()
-    assert "15 seconds" in notes and "Why videotape wobbles" in notes
+    assert "15 seconds" in notes and "Why videotape playback wobbles" in notes
     assert "pixels" in notes and "%" in notes                 # where the frame for the next video is
 
 

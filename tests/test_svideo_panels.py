@@ -1,4 +1,4 @@
-"""Appendix D's panels: the three lanes and the adding, the plug, the screens side by side, and their stages."""
+"""Appendix B3's panels: the three lanes and the adding, the plug, the screens side by side, and their stages."""
 
 import importlib.util
 import math
@@ -211,7 +211,7 @@ def test_the_two_slide_together_from_their_own_lanes_into_exactly_the_sum():
     assert sl.LANE_MID.top < corners(one.under)[:, 1].max() < sl.LANE_TOP.top            # the brightness is on its way down
     assert sl.LANE_LOW.bottom < corners(one.trace)[:, 1].min() < sl.LANE_MID.bottom      # and the color on its way up
 
-    refresh(panels, 24.6)                                         # after: the one-wire signal, as appendix B drew it
+    refresh(panels, 24.6)                                         # after: the one-wire signal, as appendix B1 drew it
     assert one.amount == 1.0
     plain = cp.WavePlot("plain", sl.LANE_MID, sl.LANE_AXIS, sl.MID_IRE, signal.vertices, signal.level, "The same")
     plain.refresh(24.6)
@@ -258,7 +258,7 @@ def test_in_flight_the_two_copies_show_before_the_lane_has_been_brought_in():
     stage.refresh()
     assert one.trace.get_stroke_opacity() == 1.0 and one.dot.get_fill_opacity() == 1.0 and one.head.get_stroke_opacity() > 0.5
     assert one.old_trace.get_stroke_opacity() == pytest.approx(0.32)
-    assert one.old_under.get_stroke_opacity() == 0.0              # at rest the lane is appendix B's plot: no thin line ahead of the pen
+    assert one.old_under.get_stroke_opacity() == 0.0              # at rest the lane is appendix B1's plot: no thin line ahead of the pen
 
 
 def test_a_television_s_guess_is_drawn_over_a_thin_line_of_what_was_sent():
@@ -505,7 +505,7 @@ def test_the_opening_s_screen_is_chapter_1_s_and_its_lamps_follow_the_cable():
     signal = ColorSignal.raster(9, color.detail(C), C, afterglow=0.8)
     feed = Feed(SimpleSeparator(signal), "one")
     feed.change(100.0, TwoWires(signal), "two")
-    panels = sp.hook_stage(signal, feed, "S-Video: color on a wire of its own", "Analog video from the ground up \u00b7 Appendix D")
+    panels = sp.hook_stage(signal, feed, "Color and brightness: S-Video", "Analog video from the ground up \u00b7 Appendix B3")
     screen, lamps = panels["crt"], panels["cable"]
     assert screen.paint == feed.rgb
     assert (screen.image.get_left()[0], screen.image.get_top()[1]) == pytest.approx((layout.PICTURE.left, layout.PICTURE.top))
@@ -514,7 +514,7 @@ def test_the_opening_s_screen_is_chapter_1_s_and_its_lamps_follow_the_cable():
     spread = lambda row: max(np.ptp(pixel(screen, x, row)) for x in xs)          # noqa: E731
     stage = refresh(panels, 98.9)
     assert [key for key, chip in lamps.chips.items() if chip.lit] == ["one"]
-    assert spread(3) > 0.15                                       # false color, as appendix B left it
+    assert spread(3) > 0.15                                       # false color, as appendix B1 left it
     assert qa.lint(stage.lint_items()) == []
     stage = refresh(panels, 100.0 + 9.0 + 0.2)
     assert [key for key, chip in lamps.chips.items() if chip.lit] == ["two"]

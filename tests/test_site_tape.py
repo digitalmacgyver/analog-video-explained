@@ -258,7 +258,10 @@ def test_a_recordings_words_can_end_with_how_the_card_was_reached(matrix):
         f"Panasonic ES35V {arrow} component {arrow} Blackmagic Design DeckLink Studio 4K"
     direct = matrix.row("ag1980tbc1-direct-04-01")
     assert matrix.shown_label(direct) == matrix.whole_label(direct) == "Blackmagic Design DeckLink Studio 4K, S-Video input"
-    assert matrix.shown_label(matrix.row("srmv50tbc1-04")) == "no processor is named"
+    # the one name with a deck and nothing after it: the owner says it went straight to the card (2026-12-25)
+    bare = matrix.row("srmv50tbc1-04")
+    assert bare.corrected and bare.path == ["card"] and "owner" in bare.note
+    assert matrix.shown_label(bare) == matrix.shown_label(direct)
     assert matrix.label(matrix.row("ag1980tbc1-aja-04-01")) == \
         f"Panasonic AG-1980, TBC on {arrow} AJA FS1 {arrow} SDI {arrow} Blackmagic Design DeckLink Studio 4K"
 
@@ -286,8 +289,7 @@ def test_the_devices_their_owner_has_now_named_are_shown_by_maker_and_model(matr
     assert matrix.path_label(matrix.row("ds555tbc0-lg-leitchtbc0-04")) == \
         "LG RC199H \u2192 component \u2192 Leitch X75-PQM, TBC Mode: Off"
     assert matrix.path_label(matrix.row("ag1980tbc1-leitchtbc1-04-01")) == "Leitch X75-PQM, TBC Mode: On"
-    assert not any("to be confirmed" in matrix.label(row) for row in matrix.used
-                   if "bmasdi" not in {step.key for step in row.steps})
+    assert not any("to be confirmed" in matrix.label(row) for row in matrix.rows if not row.pattern)
 
 
 def test_tuned_and_finetune_are_shown_as_enhancements_enabled_with_the_owners_account_of_them(matrix):
@@ -311,12 +313,19 @@ def test_the_recordings_made_later_start_ten_seconds_in(matrix):
 
 def test_what_the_owner_has_not_confirmed_is_listed_as_open(matrix):
     lines = matrix.open_items()
-    assert any("bmasdi" in line for line in lines)
-    answered = ("sonyframestore", "extreme", "Head Switch", "found by a pattern", "reached the capture card")
-    assert not any(word in line for word in answered for line in lines)      # the owner's answers of 2026-12-24
-    # two readings of those answers are this site's, so they stay open until the owner confirms them
-    assert any("dpstbc1" in line for line in lines)
-    assert any("component output" in line and "ES35V" in line for line in lines)
-    assert any("names a deck and no processor" in line for line in lines)
+    answered = ("sonyframestore", "extreme", "Head Switch", "found by a pattern", "reached the capture card",
+                "bmasdi", "dpstbc1", "component output", "names a deck and no processor", "one playback",
+                "preprocessing")                  # the owner's answers of 2026-12-24 and 2026-12-25
+    assert not any(word in line for word in answered for line in lines)
+    assert len(lines) == 1 and "original capture files" in lines[0]          # the owner is looking for them
     assert not any("`sw`" in line or "`lg`" in line or "TUNED" in line or "syncOn" in line for line in lines)
     assert all(line.startswith("tape comparison: the owner has not said ") for line in lines)
+
+
+def test_the_owners_answers_of_the_third_round_about_the_home_tape(matrix):
+    """2026-12-25: `bmasdi` is set aside, and the two readings this site had made are the owner's own."""
+    row = next(r for r in matrix.rows if any(step.key == "bmasdi" for step in r.steps))
+    assert not row.use and "not sure" in row.why
+    assert "to be confirmed" not in matrix.device_name("bmasdi") and "bmasdi" in matrix.device_name("bmasdi")
+    for key in ("es35v", "stc100"):
+        assert "component output" in matrix.device_note(key) and "owner" in matrix.device_note(key)
