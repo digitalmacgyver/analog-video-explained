@@ -62,11 +62,11 @@ def test_the_build_has_no_problems(built):
 
 NOTICE_SAYS = {"eval-part-1": ("perfect signal", "does not test time base correction"),
                "tape-part-2": ("one scene of one home tape", "not a verdict on a device"),
-               "tape-commercial": ("one scene of one commercial tape", "not a verdict on a device", "nothing here was measured")}
+               "tape-commercial": ("one scene of one commercial tape", "not a verdict on a device", "no known-correct picture")}
 
 
 def test_the_pages_of_the_commercial_tape_carry_its_notice_and_not_the_home_tapes(site):
-    for page in ("tape-commercial-vcrs", "tape-commercial-processors"):
+    for page in ("tape-commercial-vcrs", "tape-commercial-processors", "tape-commercial-clipping"):
         assert site.pages[page].series == "tape-commercial"
     for page in ("tape-edge", "tape-clipping"):
         assert site.pages[page].series == "tape-part-2"

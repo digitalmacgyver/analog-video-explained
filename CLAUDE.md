@@ -140,6 +140,7 @@ Always run from the repo root with the venv's interpreter.
 ./venv/bin/python tools/tape_media.py --list        # the tape comparison: every recording, whether it is used, and how its file name is read
 ./venv/bin/python tools/tape_media.py               # make the clip and freeze frame of each used recording that has none (about 10 minutes for all; --force, --only ID, --scan, --clipping)
 ./venv/bin/python tools/tape_media.py --tape twister   # the same for the commercial tape (whole pictures; about 10 minutes for all; --list, --scan, --only ID and --force work on it too)
+./venv/bin/python tools/tape_media.py --tape twister --clipping   # copy the clipping and levels out of the owner's reports on the original captures (seconds)
 ./venv/bin/python tools/docs_index/extract_pages.py # (re)extract reference pages
 ./venv/bin/python tools/docs_index/build_index.py   # regenerate INDEX.md, topics/ and all_facts.json from every entry
 ```
@@ -502,13 +503,35 @@ Always run from the repo root with the venv's interpreter.
   pages under `blogs/tape_comparison/`: one scene of a retail VHS copy of a
   film on four decks with no processor (`commercial_decks.md`), and from
   one deck through a set of processors (`commercial_processors.md`).
-  Nothing is measured on them. Its matrix is
+  Nothing is measured on those two; a third page has the figures (the next
+  entry). Its matrix is
   `site/data/tape_twister/recordings.yml`: one file for both pages, because
   one recording is in both. `sets` there says which page a set of the
   recordings is on, and `Matrix.view(name)` is one set as a matrix of its
   own. `tapepages.Tapes` hands each page its comparison (a page that no set
   names is given the home tape's), so one set of shortcodes serves every
   tape page. A line of `open:` may be about one set only (`sets:`).
+- **The commercial tape's clipping and levels** (`commercial_clipping.md`;
+  the owner's message of 2026-12-25, `site/prompt_2026-12-25_clipping.txt`)
+  are from the owner's reports on the captures as they were made: a folder
+  `trimmed_originals` and a report (`bakeoff.json`) in each of the tape's
+  two folders. `tools/tape_media.py --tape twister --clipping` copies the
+  figures to `site/data/tape_twister/clipping.json`
+  (`tapepages.clipping_from_originals`), naming each capture by its
+  recording in the matrix; no file name or folder is copied, and reports
+  that were not counted over the same frames and area are refused. The
+  page is given every recording of the tape (`clipping: pages:` in the
+  matrix) and shows a set with `{{tape-clipping vcrs}}`,
+  `{{tape-levels vcrs}}` (a chart) and `{{tape-span vcrs bright tbc=off}}`
+  (a range of one figure, for a sentence). **Clipping is compared only
+  between recordings at the same level**, so the page gives no order of
+  merit, as the report gives no score. Codes 64 and 940 are the limits of
+  the capture card's analog inputs, by the report's reading: a pile there
+  belongs to the pairing of an output with that input, not to a deck. A
+  test holds each sentence of the page to the figures; write the test
+  before the sentence (one sentence was wrong until its test ran). The
+  reports' figures for the picture's edge, for noise and for detail are
+  not used.
 - **Its file names are joined by underscores** and read by
   `tape.parse_marked`
   (`twister_<deck>tbc<0|1>[_deck settings]_svideo_<path>_trimmed[NN]`). A

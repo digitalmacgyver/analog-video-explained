@@ -201,6 +201,13 @@ shelves:
         summary: The same scene played on one deck with its corrector off, recorded through each of a set of processors. Put any two recordings side by side and compare the whole picture.
         series: tape-commercial
         related: [tbc, tbc-kinds]
+      - id: tape-commercial-clipping
+        title: Black and white clipping on a commercial tape
+        slug: evaluation/commercial-tape-clipping
+        source: blogs/tape_comparison/commercial_clipping.md
+        summary: How much of the same scene is cut off at black and at white in each recording of the commercial tape, and where each recording's picture sits between the two. Counted on the recordings as they were captured.
+        series: tape-commercial
+        related: [eval-levels, tape-clipping]
       - id: eval-two-methods
         title: "Two ways to measure: a chart, and real footage with no reference"
         slug: evaluation/two-ways-to-measure

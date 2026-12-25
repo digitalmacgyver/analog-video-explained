@@ -99,7 +99,9 @@ confirmed.
 This page cannot tell you:
 
 - **How much any other path clips.** {{tape-count used}} recordings have
-  edge clips. {{tape-count clipping words}} have clipping figures.
+  edge clips. {{tape-count clipping words}} have clipping figures. Every
+  recording of the commercial tape has them, on
+  {{page tape-commercial-clipping "Black and white clipping on a commercial tape"}}.
 - **Whether the loss can be seen.** The count is of samples, not of
   visible damage.
 - **How a device behaves at other settings**, or on a tape recorded at

@@ -18,6 +18,9 @@ playbacks of an analog tape are truly identical.
 Nothing on this page was measured, and no figure is given. The clips and
 the freeze frames are for you to compare by eye. How these processors did
 on a perfect signal is in Part 1, in {{page eval-results "All results"}}.
+What was counted in these recordings, how much of each is cut off at black
+and at white and how bright each one's picture is, is on
+{{page tape-commercial-clipping "Black and white clipping on a commercial tape"}}.
 
 The clips show the middle of the picture only. The test of a time base
 corrector that
@@ -262,5 +265,11 @@ This page cannot tell you:
   The left edge, where
   {{page tape-edge "The left edge of a home tape, path by path"}} watches
   what a time base corrector does, is not in these clips.
+- **Which brightness is right.** The recordings are not all at one
+  level. The picture of the deck with no processor is the darkest, and
+  through every processor it is brighter.
+  {{page tape-commercial-clipping "Black and white clipping on a commercial tape"}}
+  has the level of each recording. Nothing shows which level is the
+  tape's own, and a brighter picture is not for that reason a better one.
 - **Which recording is best.** How much weight to give sharpness, grain
   and color is a judgment, and it is left to you.

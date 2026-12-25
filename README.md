@@ -87,7 +87,11 @@ The comparison on a home tape shows the left edge of the picture, widened
 and slowed, for any two recordings side by side. The comparison on a
 commercial tape shows the whole picture: four decks on one page, one deck
 through a set of processors on another, with freeze frames of chosen
-moments stored without loss. Each row of a tape's `recordings.yml` has a
+moments stored without loss. A third page has what was counted in those
+recordings as they were captured: how much of each is cut off at black and
+at white, and where its picture sits between the two
+(`tools/tape_media.py --tape twister --clipping` copies the figures from
+the owner's reports). Each row of a tape's `recordings.yml` has a
 switch, `use`, that puts a recording in or leaves it out;
 `tools/tape_media.py` then makes what is missing, and
 `tools/tape_media.py --list` shows how every file name is read.

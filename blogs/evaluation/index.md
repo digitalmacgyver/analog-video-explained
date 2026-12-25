@@ -41,6 +41,9 @@ tape and one of a commercial tape:
   settings changed, as clips and freeze frames of the whole picture.
 - {{page tape-commercial-processors "A commercial tape, processor by processor"}}.
   The same scene from one deck through each of a set of processors.
+- {{page tape-commercial-clipping "Black and white clipping on a commercial tape"}}.
+  How much of that scene is cut off at black and at white in each of those
+  recordings, and how bright each one's picture is.
 
 The home tape is the low quality, "wild" source of the two, and the
 commercial tape the high quality one.

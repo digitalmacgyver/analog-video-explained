@@ -40,6 +40,7 @@ written). `site/site.yml` is the record; this table is the summary.
 | | Black and white clipping on a home tape | `blogs/tape_comparison/clipping.md` | written 2026-12-24, not yet pushed |
 | | A commercial tape, deck by deck | `blogs/tape_comparison/commercial_decks.md` | written 2026-12-24, not yet pushed |
 | | A commercial tape, processor by processor | `blogs/tape_comparison/commercial_processors.md` | written 2026-12-24, not yet pushed |
+| | Black and white clipping on a commercial tape | `blogs/tape_comparison/commercial_clipping.md` | written 2026-12-25, not yet pushed |
 | | Two ways to measure: a chart, and real footage with no reference | | planned |
 | Reference | Glossary | `blogs/reference/glossary.md` | live |
 | | NTSC in numbers | `blogs/reference/ntsc_numbers.md` | live |
@@ -237,6 +238,42 @@ film named on the pages. **Whether pictures of a commercial film may be
 published at all is the author's to decide**, and nothing of them has been
 pushed.
 
+**The commercial tape's clipping and levels** (the author's message of
+2026-12-25, verbatim in `site/prompt_2026-12-25_clipping.txt`; written the
+same day, not yet pushed). The owner found the captures the viewing copies
+were made from and ran a report on each of the tape's two folders. A third
+page, *Black and white clipping on a commercial tape*, has a table and a
+chart for each set of recordings: the lowest and the highest code in each
+recording, what is piled up on them, and the levels its picture sits at.
+The site now has 27 pages.
+
+Rulings made while building it, for the author to overturn:
+
+- **A page of its own, not a section on each page of pictures.** The home
+  tape has the same pair (pictures, then clipping), the method is said
+  once, and the two sets can be read against each other. Each page of
+  pictures has a line that leads to it and a limitation, "Which brightness
+  is right", because the level difference in the figures can be seen in
+  the clips (the average brightness of six of them was measured to check).
+- **Levels beside clipping.** The report says clipping is comparable only
+  between captures at the same level, and gives no overall score. The page
+  therefore shows the levels as a chart under each table and puts the
+  recordings in no order of merit.
+- **The report's other figures are not used**: the left edge (the report
+  says they were not checked by eye; the home tape's were set aside by the
+  owner), noise and detail (the report says neither says which picture is
+  better).
+- **The Snell & Wilcox MACH HD's level settings in the report are not
+  carried over.** The report's script adds them for that unit as what
+  holds when "the file name doesn't say disabled", which is an assumption
+  of the script and not a record of this recording.
+- **The cause of the level difference between a deck's corrector off and
+  on is not given.** The recordings show it on all four decks and do not
+  show why.
+- One capture of each folder was counted again from the file, and the
+  counts equal the report's (4,250,557 and 93,027 samples over 705 frames
+  for the Panasonic AG-DS555 with its corrector on).
+
 **The icon** (2026-12-24, at the author's request) is the picture the videos
 show a tape's fault with: a white post on gray, each line landing early or
 late, so the post goes wavy. The build draws it (`tools/sitegen/favicon.py`)
@@ -430,7 +467,8 @@ Known loose ends:
 - The nine YouTube ids, when the uploads exist. A page then shows "Watch on
   YouTube" under its player.
 - **The original capture files of the first round of the home tape**: the
-  owner is looking for them (2026-12-25). The page on clipping can give a
+  owner is looking for them (2026-12-25; the commercial tape's were found
+  the same day and are on its clipping page). The page on clipping can give a
   share of the picture only for a recording whose original capture was
   measured, which is four of them so far. Nothing is to be built for this
   until the owner says what was found.

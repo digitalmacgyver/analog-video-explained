@@ -328,6 +328,18 @@ td.band-out::before { content: "\2715\00A0"; font-size: 0.8em; }
 .dot-rows .row:hover .mark-still, .dot-rows .row:hover .mark-moving { border-color: var(--paper); }
 .key-dot { display: inline-block; flex: none; }
 .key-dot.mark-moving { transform: rotate(45deg); }
+/* where a recording's picture sits between black and white: a bar on a track from 0 to 120%, a line at 100% */
+.dot-rows.levels .track { background-size: 16.6667% 100%; }
+.dot-rows .track .range { height: 6px; margin-top: -3px; border-radius: 3px; background: var(--series-1); }
+.dot-rows .track .limit { top: 0; height: 100%; width: 0; border-left: 1px dashed var(--muted); opacity: 0.8; }
+.dot-rows .mark-mid, .key-dot.mark-mid { box-sizing: content-box; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--ink); border: 2px solid var(--surface); }
+.dot-rows .mark-mid { transform: translate(-50%, -50%); }
+.dot-rows .row:hover .mark-mid { border-color: var(--paper); }
+.chart-legend .key-range { flex: none; width: 1.4rem; height: 6px; border-radius: 3px; background: var(--series-1); }
+.chart-tip .tip-key.mark-mid { width: 6px; height: 6px; margin: 0 calc(0.45rem - 3px); border: 0; border-radius: 50%;
+  background: var(--ink); }
+.dot-rows.levels { margin-bottom: 0.7rem; }
 @media (max-width: 34rem) {
   .prose figure.chart { padding: 0.8rem 0.55rem 0.7rem; }
   .chart svg text { font-size: 14px; }
@@ -512,6 +524,11 @@ table.recordings { font-size: 0.84rem; }
 table.recordings th[scope="row"], table.recordings td.when { white-space: nowrap; }
 /* a long heading over a narrow column wraps, so the table need not be scrolled sideways for it */
 table.recordings thead th { white-space: normal; vertical-align: bottom; }
+/* a table of clipping with many columns: smaller, its headings wrap, and a deck's name stays on one line */
+table.clipping.wide { font-size: 0.86rem; }
+table.clipping.wide thead th { white-space: normal; vertical-align: bottom; }
+table.clipping.wide th.deck { white-space: nowrap; }
+table.clipping.wide .at { color: var(--muted); }
 
 /* ---- the foot of every page ------------------------------------------------------------------------ */
 .site-foot { border-top: 1px solid var(--line); padding: 1.6rem clamp(1rem, 4vw, 3rem) 2.5rem; font-size: 0.88rem; color: var(--muted); }

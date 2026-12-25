@@ -146,6 +146,26 @@ marks:
 open_about: commercial tape
 open: []
 
+# Clipping and levels, counted on the recordings as they were captured. The
+# clips on the two pages of pictures were prepared for viewing; on 2026-12-25
+# the owner found the captures they were made from and ran a report on each
+# folder of them (a folder `trimmed_originals` beside the recordings, and the
+# report's own folder named here). Copy the figures into this folder with
+#     ./venv/bin/python tools/tape_media.py --tape twister --clipping
+# It writes clipping.json, in which a capture is named by its recording here
+# and nothing of its file name or folder is kept.
+clipping:
+  pages: [tape-commercial-clipping]      # the page that shows the figures of both sets
+  reports:                               # for each set, the report's folder inside the set's folder
+    vcrs: bakeoff_vcr_comparisons
+    processors: bakeoff_processor_comparisons
+  # The reports give levels as a share of this range of codes, and say that no capture made through the
+  # capture card's analog inputs holds anything outside it.
+  range: {black: 64, white: 940}
+  # A capture whose recording is left out here because it is another recording's file under a second
+  # name (the two captures were compared and are the same, byte for byte): its figures are that one's.
+  same: {ds555tbc0-direct: ds555tbc0-dnroff-direct}
+
 # ---- the recordings ----------------------------------------------------------
 recordings:
   # straight from a deck (the folder "VCR Comparisons")

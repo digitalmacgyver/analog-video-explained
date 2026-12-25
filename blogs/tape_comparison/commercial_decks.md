@@ -21,6 +21,9 @@ Nothing on this page was measured, and no figure is given. The clips and
 the freeze frames are for you to compare by eye. The same scene on one deck
 through a set of processors is on
 {{page tape-commercial-processors "A commercial tape, processor by processor"}}.
+What was counted in these recordings, how much of each is cut off at black
+and at white and how bright each one's picture is, is on
+{{page tape-commercial-clipping "Black and white clipping on a commercial tape"}}.
 
 ## Comparison of two recordings side by side
 
@@ -283,5 +286,11 @@ This page cannot tell you:
   The left edge that
   {{page tape-edge "The left edge of a home tape, path by path"}} watches
   is not in these clips, and neither are the other three.
+- **Which brightness is right.** The recordings are not all at one
+  level. On every deck here the picture is brighter with the deck's time
+  base corrector on than with it off.
+  {{page tape-commercial-clipping "Black and white clipping on a commercial tape"}}
+  has the level of each recording. Nothing shows which level is the
+  tape's own, and a brighter picture is not for that reason a better one.
 - **Which recording is best.** How much weight to give sharpness, grain
   and color is a judgment, and it is left to you.

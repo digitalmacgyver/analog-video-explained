@@ -57,11 +57,11 @@ NOTICES = {
     ),
     "tape-commercial": (
         "<strong>This is one scene of one commercial tape.</strong> Each recording here is the same few seconds "
-        "of the same VHS tape, played on one deck at the settings its name gives and, on one of the two pages, "
+        "of the same VHS tape, played on one deck at the settings its name gives and, for some of the recordings, "
         "passed through one processor. A difference between two recordings belongs to those two recordings, on "
         "this tape. <strong>It is not a verdict on a device.</strong> Another tape, another deck or another "
-        "setting may turn the order round. Nothing here was measured, and there is no known-correct picture of "
-        "the scene to compare with."
+        "setting may turn the order round. There is no known-correct picture of the scene to compare a "
+        "recording with."
     ),
 }
 

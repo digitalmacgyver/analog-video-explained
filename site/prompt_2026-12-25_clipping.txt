@@ -1,0 +1,24 @@
+The author's message of 2026-12-25 about the commercial tape's original captures, verbatim.
+It followed the author's earlier word of the same day to "standby on that front while I look
+for the original files" (site/prompt_2026-12-25_answers_3.txt).
+
+----
+
+The twister files originals have been  located and a report generated for both the VCR comparisons and the TBC comparisons showing thier clipping under /wintmp/analog_video/twister_compare/ in the "Processor Comparisons" and "VCR Comparisons" subdirectories.
+
+----
+
+What was found there, and what was done with it (not the author's words):
+
+- In each of the two folders: `trimmed_originals/` (the captures as they were made: 10-bit
+  4:2:2 uncompressed, 720 by 486, interlaced) and a report folder with `bakeoff.json` and
+  `bakeoff.html`, made by `make_original_reports.py` in the tape's folder.
+- The reports give, for each capture, the pile-up of samples at each end of the range, the
+  levels the picture sits at, and also figures for the left edge, noise and detail. Only the
+  clipping and the levels are used on the site: the message asks for the clipping, and the
+  report says the clipping must be read with the levels.
+- `tools/tape_media.py --tape twister --clipping` copies those figures to
+  `site/data/tape_twister/clipping.json`. The page is
+  `blogs/tape_comparison/commercial_clipping.md`.
+- The counts of one capture of each folder were made again from the capture itself and came
+  out the same as the report's, sample for sample (over the report's 705 frames).

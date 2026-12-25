@@ -9,7 +9,9 @@
     ./venv/bin/python tools/tape_media.py --only ID  one or more, by the id in the first column of --list
     ./venv/bin/python tools/tape_media.py --list     every recording, whether it is used, and how its name is read
     ./venv/bin/python tools/tape_media.py --scan     rows for files in the folder that the matrix does not have
-    ./venv/bin/python tools/tape_media.py --clipping copy the clipping figures out of the reports on the raw captures
+    ./venv/bin/python tools/tape_media.py --clipping copy the clipping figures out of the owner's reports on the
+                                                     captures as they were made (for the commercial tape, the
+                                                     levels as well): no file name or folder is copied
     ./venv/bin/python tools/tape_media.py --sheet ID a picture of one recording's left columns through the whole
                                                      scene, to see what is in view and when (for `shown`)
 
@@ -43,7 +45,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--list", action="store_true", help="print every recording and stop")
     parser.add_argument("--scan", action="store_true", help="print rows for files the matrix does not have, and stop")
     parser.add_argument("--clipping", action="store_true",
-                        help="write site/data/tape_clip04/clipping.json from the reports on the raw captures, and stop")
+                        help="write the tape's clipping.json from the reports on the raw captures, and stop")
     parser.add_argument("--sheet", nargs="+", metavar="ID",
                         help="draw these recordings' left columns through the whole scene, and stop")
     parser.add_argument("--only", nargs="+", metavar="ID", help="make these recordings only")
@@ -69,17 +71,30 @@ def main(argv: list[str] | None = None) -> int:
         rows = tape_media.scan(ROOT, data)
         print("\n".join(rows) if rows else "The matrix has a row for every file in the folder.")
         return 0
-    if (args.clipping or args.sheet) and tape_media.kind_of(matrix) != "edge":
-        print("--clipping and --sheet are for the home tape", file=sys.stderr)
+    if args.sheet and tape_media.kind_of(matrix) != "edge":
+        print("--sheet is for the home tape", file=sys.stderr)
         return 2
     if args.clipping:
         import json
-        figures = tapepages.clipping_from_reports(Path(matrix.raw["clipping"]["reports"]), matrix)
-        target = ROOT / tape.DATA / "clipping.json"
+        spec = matrix.raw.get("clipping")
+        if not spec:
+            print(f"{data / 'recordings.yml'} names no reports (`clipping:`)", file=sys.stderr)
+            return 2
+        target = ROOT / data / "clipping.json"
+        if isinstance(spec["reports"], dict):               # a report for each set of the recordings
+            figures = tapepages.clipping_from_originals(matrix)
+            pile = lambda found: "none" if not found else f"{found['share']:.2f}% on code {found['code']}"
+            for name, clips in figures["sets"].items():
+                print(f"{name}: {figures['frames']} frames, {figures['samples']:,} samples in each")
+                for c in clips:
+                    print(f"  {c['recording']:44}  black {pile(c['black']):24}  white {pile(c['white']):24}  "
+                          f"levels {c['levels']['dark']:.0f} {c['levels']['middle']:.0f} {c['levels']['bright']:.0f}")
+        else:                                               # a report for each stretch of the scene
+            figures = tapepages.clipping_from_reports(Path(spec["reports"]), matrix)
+            for window in figures["windows"]:
+                print(f"seconds {window['seconds'][0]} to {window['seconds'][1]}: "
+                      + "; ".join(f"{c['recording']} black {c['black']:.0f} white {c['white']:.0f}" for c in window["clips"]))
         target.write_text(json.dumps(figures, indent=1) + "\n", encoding="utf-8")
-        for window in figures["windows"]:
-            print(f"seconds {window['seconds'][0]} to {window['seconds'][1]}: "
-                  + "; ".join(f"{c['recording']} black {c['black']:.0f} white {c['white']:.0f}" for c in window["clips"]))
         print(f"written to {target.relative_to(ROOT)}")
         return 0
     if not (ROOT / tape_media.MEDIA).is_dir():
