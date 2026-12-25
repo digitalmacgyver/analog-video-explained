@@ -417,6 +417,33 @@ dl.all-sources .source-note { display: block; color: var(--muted); font-size: 0.
 .compare:fullscreen .compare-panel { flex: 0 1 auto; }
 .compare:fullscreen .compare-panel video { width: auto; height: calc(100vh - 15rem); max-width: 46vw; }
 
+/* whole pictures: beside each other, or both in one place (split at a line, or one at a time) */
+.compare[data-kind="whole"] .compare-panel { flex: 0 1 576px; }
+.compare-moments, .compare-view, .compare-wipe { font-size: 0.86rem; display: inline-flex; align-items: center; gap: 0.4rem; }
+.compare-wipe input { width: 7rem; accent-color: #FFB000; }
+.compare-wipe[hidden], .compare-line[hidden], .compare-which[hidden], .compare button[hidden] { display: none; }
+.compare[data-view="wipe"] .compare-stage, .compare[data-view="flip"] .compare-stage { display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 1rem; max-width: 576px; margin: 0 auto; }
+.compare[data-view="wipe"] .compare-panel, .compare[data-view="flip"] .compare-panel { display: contents; }
+.compare[data-view="wipe"] .compare-panel video, .compare[data-view="flip"] .compare-panel video { grid-area: 1 / 1 / 2 / 3; }
+.compare[data-view="wipe"] .compare-panel[data-side="right"] .compare-about,
+.compare[data-view="flip"] .compare-panel[data-side="right"] .compare-about { grid-area: 2 / 2; text-align: right; }
+.compare[data-view="wipe"] .compare-panel[data-side="left"] .compare-about,
+.compare[data-view="flip"] .compare-panel[data-side="left"] .compare-about { grid-area: 2 / 1; }
+.compare[data-view="wipe"] .compare-panel video { cursor: ew-resize; touch-action: pan-y; }
+.compare[data-view="wipe"] .compare-panel[data-side="right"] video { clip-path: inset(0 0 0 var(--wipe, 50%)); }
+.compare-line { grid-area: 1 / 1 / 2 / 3; justify-self: start; align-self: stretch; width: 2px; margin-left: calc(var(--wipe, 50%) - 1px);
+  background: #FFB000; pointer-events: none; z-index: 1; }
+.compare[data-view="flip"][data-show="left"] .compare-panel[data-side="right"] video { opacity: 0; pointer-events: none; }
+.compare[data-view="flip"][data-show="left"] .compare-panel[data-side="right"] .compare-about,
+.compare[data-view="flip"][data-show="right"] .compare-panel[data-side="left"] .compare-about { opacity: 0.5; }
+.compare-which { grid-area: 1 / 1 / 2 / 3; align-self: start; justify-self: start; margin: 0.4rem; padding: 0.1rem 0.5rem;
+  font-size: 0.8rem; font-weight: 700; color: #10151C; background: #FFB000; border-radius: 3px; pointer-events: none; z-index: 1; }
+.compare[data-kind="whole"]:fullscreen .compare-panel { flex: 1 1 0; max-width: calc((100vh - 15rem) * 576 / 436); }
+.compare[data-kind="whole"]:fullscreen .compare-panel video { width: 100%; height: auto; max-width: none; }
+.compare[data-kind="whole"][data-view="wipe"]:fullscreen .compare-stage,
+.compare[data-kind="whole"][data-view="flip"]:fullscreen .compare-stage { width: 100%; max-width: calc((100vh - 15rem) * 576 / 436); }
+
 /* the freeze frames: the same picture from every recording */
 .stills { margin: 1.4rem 0 2rem; }
 .stills-group { margin: 0 0 1.5rem; }
@@ -435,6 +462,20 @@ dl.all-sources .source-note { display: block; color: var(--muted); font-size: 0.
 }
 @media (max-width: 34rem) { .prose figure.still { width: calc(50% - 0.4rem); } }
 
+/* one moment of whole pictures: the picture with a part marked, and that part from every recording,
+   a dot of the screen for each picture element (or four, with nothing smoothed) */
+.prose figure.moment { max-width: 576px; margin: 1.3rem 0 1rem; }
+.moment-picture { position: relative; overflow: hidden; background: #000; border-radius: 3px; }
+.moment-picture img { display: block; width: 100%; height: auto; }
+.moment-crop { position: absolute; box-sizing: border-box; border: 2px solid #FFB000; box-shadow: 0 0 0 1px rgba(16, 21, 28, 0.7);
+  pointer-events: none; }
+.stills-crops .stills-big { margin: 0 0.4rem 1rem 0; accent-color: var(--signal-mark); }
+.stills-crops .stills-big + label { font-size: 0.88rem; cursor: pointer; }
+.prose .stills-crops figure.still { width: 192px; }
+.stills-crops .still-picture img { image-rendering: pixelated; }
+.prose .stills-crops .stills-big:checked ~ .stills-group figure.still { width: 384px; max-width: 100%; }
+@media (max-width: 34rem) { .prose .stills-crops figure.still { width: calc(50% - 0.4rem); } }
+
 /* the drawing of what an edge clip is cut from */
 .prose figure.strip-drawing { margin: 1.4rem 0 1.6rem; }
 .strip-drawing svg { display: block; max-width: 100%; height: auto; overflow: visible; }
@@ -449,6 +490,8 @@ dl.all-sources .source-note { display: block; color: var(--muted); font-size: 0.
 .prose .open-list { max-width: var(--text); }
 table.recordings { font-size: 0.84rem; }
 table.recordings th[scope="row"], table.recordings td.when { white-space: nowrap; }
+/* a long heading over a narrow column wraps, so the table need not be scrolled sideways for it */
+table.recordings thead th { white-space: normal; vertical-align: bottom; }
 
 /* ---- the foot of every page ------------------------------------------------------------------------ */
 .site-foot { border-top: 1px solid var(--line); padding: 1.6rem clamp(1rem, 4vw, 3rem) 2.5rem; font-size: 0.88rem; color: var(--muted); }

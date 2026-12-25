@@ -123,7 +123,8 @@ def gather(index: Path):
             (doc_dir / "figures.json").write_text(json.dumps(doc_figs, indent=1), encoding="utf-8")
 
         web = len(manifest["sources"]) if "source" not in manifest else None      # saved web pages, for a web entry
-        source = manifest["source"] if web is None else f"web_sources/{slug}/"
+        # a web entry's files are in its own folder unless its manifest says where (two entries may share one)
+        source = manifest["source"] if web is None else manifest.get("files_under") or f"web_sources/{slug}/"
         docs.append({
             "slug": slug,
             "title": first_match(r"^# (.+)$", summary, manifest.get("title", slug)),

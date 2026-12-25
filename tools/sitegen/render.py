@@ -55,6 +55,14 @@ NOTICES = {
         "turn the order round. Nothing here was measured against a known-correct picture, because a home "
         "recording has none."
     ),
+    "tape-commercial": (
+        "<strong>This is one scene of one commercial tape.</strong> Each recording here is the same few seconds "
+        "of the same VHS tape, played on one deck at the settings its name gives and, on one of the two pages, "
+        "passed through one processor. A difference between two recordings belongs to those two recordings, on "
+        "this tape. <strong>It is not a verdict on a device.</strong> Another tape, another deck or another "
+        "setting may turn the order round. Nothing here was measured, and there is no known-correct picture of "
+        "the scene to compare with."
+    ),
 }
 
 SERIES_LINE = re.compile(r"^Analog video from the ground up\b")

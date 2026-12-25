@@ -1,8 +1,12 @@
-/* The comparison of two recordings side by side (the page "The left edge of a home tape, path by path").
+/* The comparison of two recordings side by side (the pages of Part 2 that compare recordings of a tape).
 
    Each side is a small video of the same pictures. This keeps the two on the same picture: one set of
    controls plays, stops and steps both, and whichever recording a side is changed to takes up where the
    other side is. Without this script each video still plays by its own controls.
+
+   Where the clips are whole pictures there are three views: the two beside each other, one picture that
+   is the left recording up to a line and the right one beyond it, and one recording in the other's place.
+   In the last two both videos lie in the same place on the page and both go on playing.
 
    `picture` is the one record of where the comparison is. A video's own clock is believed only while
    that video is ready: one that is fetching a new recording, or finding its place, is waited for. */
@@ -35,6 +39,13 @@
   var speed = bar.querySelector("[data-speed]");
   var playing = false;
   var picture = data.still;   // the picture both sides are meant to show, counted from 0: at first the freeze frame
+  var stage = root.querySelector(".compare-stage");
+  var viewSelect = bar.querySelector("[data-view]");      // only where the clips are whole pictures
+  var wipe = bar.querySelector("[data-wipe]");
+  var flip = bar.querySelector("[data-flip]");
+  var line = root.querySelector(".compare-line");
+  var which = root.querySelector(".compare-which");
+  var view = "side", shown = "left", dragging = false;
 
   [A, B].forEach(function (video) {
     video.removeAttribute("controls");      // the bar below works both at once
@@ -123,12 +134,17 @@
     s.path.dataset.tip = "rec-" + clip.id;            /* the box of settings this name opens (site.js shows it) */
     s.path.setAttribute("aria-describedby", "tip-rec-" + clip.id);
     s.file.innerHTML = "";
-    var link = document.createElement("a");
-    link.href = clip.still;
-    link.textContent = "Freeze frame";
-    s.file.appendChild(link);
-    s.file.appendChild(document.createTextNode(", clip of " + clip.mb + " MB"));
-    s.video.setAttribute("aria-label", "The left edge of the picture, widened and slowed: " + clip.deck + ", then " + clip.path);
+    var whole = data.kind === "whole";
+    if (whole) s.file.appendChild(document.createTextNode("Clip of " + clip.mb + " MB. Whole pictures: "));
+    clip.stills.forEach(function (still, i) {          // [what the link says, where the picture is]
+      if (i) s.file.appendChild(document.createTextNode(", "));
+      var link = document.createElement("a");
+      link.href = still[1];
+      link.textContent = still[0];
+      s.file.appendChild(link);
+    });
+    if (!whole) s.file.appendChild(document.createTextNode(", clip of " + clip.mb + " MB"));
+    s.video.setAttribute("aria-label", data.what + clip.deck + data.join + clip.path);
     if (s.video.getAttribute("data-id") !== id) {
       s.video.setAttribute("data-id", id);
       s.video.fetching = true;              // until it has found `picture` (see the listeners below)
@@ -157,7 +173,39 @@
     var url = new URL(window.location.href);
     url.searchParams.set("left", chosen("left"));
     url.searchParams.set("right", chosen("right"));
+    if (view === "side") url.searchParams.delete("view"); else url.searchParams.set("view", view);
     history.replaceState(null, "", url.pathname + url.search + url.hash);
+  }
+
+  /* The views of whole pictures. In "wipe" the right recording is cut away to the left of the line; in
+     "flip" the recording that is not shown is made clear, and it goes on playing underneath. */
+  function show_(side) {
+    shown = side;
+    root.setAttribute("data-show", side);
+    if (which) which.textContent = side === "left" ? "Left" : "Right";
+    if (flip) flip.setAttribute("aria-label", "Show the " + (side === "left" ? "right" : "left") + " recording in place of the " + side + " one");
+  }
+
+  function setWipe(share) {
+    share = Math.max(0, Math.min(100, share));
+    root.style.setProperty("--wipe", share + "%");
+    if (wipe) wipe.value = String(Math.round(share));
+  }
+
+  function setView(name, quiet) {
+    if (!viewSelect || ["side", "wipe", "flip"].indexOf(name) < 0) return;
+    view = name;
+    viewSelect.value = name;
+    root.setAttribute("data-view", name);
+    wipe.parentNode.hidden = line.hidden = name !== "wipe";
+    flip.hidden = which.hidden = name !== "flip";
+    show_(shown);
+    if (!quiet) remember();
+  }
+
+  function wipeTo(x) {
+    var box = A.getBoundingClientRect();
+    if (box.width) setWipe((x - box.left) / box.width * 100);
   }
 
   ["left", "right"].forEach(function (name) {
@@ -179,6 +227,8 @@
     if (button.hasAttribute("data-play")) { if (playing) pause(); else play(); }
     else if (button.hasAttribute("data-frame")) { if (playing) pause(); seek(picture + parseInt(button.getAttribute("data-frame"), 10)); }
     else if (button.hasAttribute("data-still")) { if (playing) pause(); seek(data.still); }
+    else if (button.hasAttribute("data-moment")) { if (playing) pause(); seek(parseInt(button.getAttribute("data-moment"), 10)); }
+    else if (button.hasAttribute("data-flip")) { show_(shown === "left" ? "right" : "left"); }
     else if (button.hasAttribute("data-swap")) {
       var left = chosen("left"), right = chosen("right");
       put("left", right, true); put("right", left);
@@ -198,14 +248,35 @@
   });
   speed.addEventListener("change", setRate);
 
-  root.querySelector(".compare-stage").addEventListener("keydown", function (event) {
+  stage.addEventListener("keydown", function (event) {
+    if (event.target !== stage) return;         // a key pressed on a name in the stage is not for the pictures
+    var up = event.key === "ArrowUp", down = event.key === "ArrowDown";
     if (event.key === " ") { event.preventDefault(); if (playing) pause(); else play(); }
     else if (event.key === "ArrowLeft") { event.preventDefault(); if (playing) pause(); seek(picture - 1); }
     else if (event.key === "ArrowRight") { event.preventDefault(); if (playing) pause(); seek(picture + 1); }
+    else if ((up || down) && view === "flip") { event.preventDefault(); show_(shown === "left" ? "right" : "left"); }
+    else if ((up || down) && view === "wipe") { event.preventDefault(); setWipe(parseFloat(wipe.value) + (up ? 2 : -2)); }
   });
-  root.querySelector(".compare-stage").addEventListener("click", function (event) {
-    if (event.target.tagName === "VIDEO") { if (playing) pause(); else play(); }
+  stage.addEventListener("click", function (event) {
+    if (event.target.tagName !== "VIDEO") return;
+    if (view === "flip") show_(shown === "left" ? "right" : "left");
+    else if (view === "side") { if (playing) pause(); else play(); }
   });
+  if (viewSelect) {
+    viewSelect.addEventListener("change", function () { setView(viewSelect.value); });
+    wipe.addEventListener("input", function () { setWipe(parseFloat(wipe.value)); });
+    stage.addEventListener("pointerdown", function (event) {
+      if (view !== "wipe" || event.target.tagName !== "VIDEO") return;
+      dragging = true;
+      if (stage.setPointerCapture) stage.setPointerCapture(event.pointerId);
+      wipeTo(event.clientX);
+      event.preventDefault();
+    });
+    stage.addEventListener("pointermove", function (event) { if (dragging) wipeTo(event.clientX); });
+    ["pointerup", "pointercancel"].forEach(function (name) {
+      stage.addEventListener(name, function () { dragging = false; });
+    });
+  }
 
   /* A freeze frame further down the page can be sent to either side. */
   document.addEventListener("click", function (event) {
@@ -213,7 +284,8 @@
     if (!button || root.contains(button)) return;
     if (playing) pause();
     put(button.getAttribute("data-to"), button.getAttribute("data-id"));
-    seek(data.still);
+    seek(button.hasAttribute("data-at") ? parseInt(button.getAttribute("data-at"), 10) : data.still);
+    if (view === "flip") show_(button.getAttribute("data-to"));
     root.scrollIntoView({ block: "start" });
     sides[button.getAttribute("data-to")].select.focus({ preventScroll: true });
   });
@@ -227,6 +299,12 @@
   [A, B].forEach(function (video) {       // one that was here before this script ran has no event to come
     if (video.readyState >= 1 && !video.fetching) video.currentTime = timeOf(picture);
   });
+  if (viewSelect) {
+    setWipe(50);
+    // On a narrow screen two pictures side by side are very small: one at a time is the better start.
+    var narrow = window.matchMedia && window.matchMedia("(max-width: 40rem)").matches;
+    setView(asked.get("view") || (narrow ? "flip" : "side"), true);
+  }
   setRate();
   show();
 })();

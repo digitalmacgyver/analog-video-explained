@@ -28,7 +28,7 @@ were measured against a perfect copy of the chart.
 videotape recorder gives them, from a well mastered commercial tape to a
 home recording copied several times over? That is the question a time base
 corrector exists to answer, and it needs different methods. Part 2 has
-begun with one scene of a home tape:
+begun with one scene of a home tape and one of a commercial tape:
 
 - {{page tape-edge "The left edge of a home tape, path by path"}}. The
   same scene through three decks and a set of processors, as clips of the
@@ -36,8 +36,13 @@ begun with one scene of a home tape:
 - {{page tape-clipping "Black and white clipping on a home tape"}}. How
   much of that scene was cut off at black and at white through four
   processor paths.
+- {{page tape-commercial-vcrs "A commercial tape, deck by deck"}}. One
+  scene of a VHS copy of a feature film, played on four decks with their
+  settings changed, as clips and freeze frames of the whole picture.
+- {{page tape-commercial-processors "A commercial tape, processor by processor"}}.
+  The same scene from one deck through each of a set of processors.
 
-The other tapes are planned and not yet recorded here.
+A worn copy of a copy is planned and not yet recorded here.
 
 ## Contents of Part 1
 

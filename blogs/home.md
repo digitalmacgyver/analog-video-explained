@@ -27,7 +27,9 @@ has no timing errors to correct.
 Part 2 plays real tapes, and asks the question Part 1 cannot: does the
 picture hold steady? Its first pages put one scene of a home tape through
 three decks and a set of processors, and let you compare the recordings by
-eye. A well mastered commercial tape and a worn copy of a copy are planned.
+eye. Two more pages put one scene of a commercial tape through four decks,
+and from one deck through a set of processors, as whole pictures. A worn
+copy of a copy is planned.
 
 {{shelf evaluation-part-2}}
 

@@ -1,0 +1,60 @@
+# The operating instructions of the playback decks in the comparisons on real
+# tapes, read for the sections "Settings named in the recordings" of the
+# pages under blogs/tape_comparison/ and recorded in the reference index
+# (`index` names the entry). Page numbers are those of the linked file,
+# counted from its first page. `verified` is the day the link was fetched and
+# its checksum compared with the copy that was read; `checked` says what was
+# compared.
+
+jvc-hr-s9600u-manual:
+  short: "JVC, *HR-S9600U Instructions*"
+  cite: "Victor Company of Japan, Limited. *Video Cassette Recorder HR-S9600U: Instructions.* LPT0241-001A, 1999."
+  url: "https://web.archive.org/web/20180513230604/http://resources.jvc.com/Resources/00/00/99/LPT0241-001.pdf"
+  page_url: "https://web.archive.org/web/20180513230604/http://resources.jvc.com/Resources/00/00/99/LPT0241-001.pdf#page={n}"
+  host: archive
+  access: free
+  verified: 2026-12-24
+  checked: The Internet Archive's 2018 capture of the file on JVC's own server of documents. Fetched again when the link was added, it has the same checksum as the copy read. The cover names the HR-S9600U alone. The maker's own address for the file no longer answers with it.
+  index: vcr_manuals_jvc_mitsubishi
+  pages_note: The printed page number is the file's.
+  note: The instruction book issued with the deck. It names each playback setting and its choices, in a sentence or two apiece.
+
+mitsubishi-hs-hd2000u-manual:
+  short: "Mitsubishi, *HS-HD2000U Owner's Guide*"
+  cite: "Mitsubishi Digital Electronics America, Inc. *Video Cassette Recorder Owner's Guide: High Definition Digital VCR, Model HS-HD2000U.* 872C244A9, 2001."
+  url: "https://web.archive.org/web/20120617125345/http://www.mitsubishi-tv.com:80/asset/file/owners_guide/HS-HD2000U.pdf"
+  page_url: "https://web.archive.org/web/20120617125345/http://www.mitsubishi-tv.com:80/asset/file/owners_guide/HS-HD2000U.pdf#page={n}"
+  host: archive
+  access: free
+  verified: 2026-12-24
+  checked: The Internet Archive's 2012 capture of the file on Mitsubishi's own site. Fetched again when the link was added, it has the same checksum as the copy read. The cover names the HS-HD2000U alone. The maker's own address for the file no longer answers.
+  index: vcr_manuals_jvc_mitsubishi
+  pages_note: The printed page number is ours less 2.
+  note: The owner's guide issued with the deck. Its list of the playback menu gives each setting a short paragraph.
+
+panasonic-ag-1980-manual:
+  short: "Panasonic, *AG-1980P Operating Instructions*"
+  cite: "Panasonic Broadcast & Television Systems Company. *Operating Instructions: Professional/Industrial Video S-VHS Hi-Fi Video Cassette Recorder AG-1980P.* VQT6096."
+  url: "https://web.archive.org/web/20050125181138/http://service.us.panasonic.com:80/OPERMANPDF/AG1980P.PDF"
+  page_url: "https://web.archive.org/web/20050125181138/http://service.us.panasonic.com:80/OPERMANPDF/AG1980P.PDF#page={n}"
+  host: archive
+  access: free
+  verified: 2026-12-24
+  checked: The Internet Archive's 2005 capture of the file on Panasonic's own service site in the United States. Fetched again when the link was added, it has the same checksum as the copy read. The cover names the AG-1980P alone. The file is a scan, so the quoted lines were read on the page itself.
+  index: vcr_manuals_panasonic
+  pages_note: The printed page number is the file's. Pages 1 to 38 are in English and the rest in French.
+  note: The instruction book issued with the deck. Each control of the front panel has a short entry, and the entry for the TBC switch says when to use it and when not to.
+
+panasonic-ag-ds555-service-manual:
+  short: "Panasonic, *AG-DS555P Service Manual*"
+  cite: "Matsushita Electric Industrial Co., Ltd. *Service Manual: S-VHS Hi-Fi Editing Video Cassette Recorder AG-DS555P, Editing Video Cassette Player AG-DS545P.* Order No. VSD9703M203, 1997. Section 1, Operating Instructions."
+  url: "https://archive.org/details/manual_AGDS555P_SM_PANASONIC"
+  page_url: "https://archive.org/details/manual_AGDS555P_SM_PANASONIC/page/n{n}/mode/1up"
+  page_offset: -1
+  host: archive
+  access: free
+  verified: 2026-12-24
+  checked: An item of the Internet Archive's collection of manuals. The archive's own record of the file gives the same size and checksums as the copy read, and the page its reader opens for our page 18 was fetched and is the page quoted. The file is a scan, so the quoted lines were read on the page itself.
+  index: vcr_manuals_panasonic
+  pages_note: Page numbers are the file's. Section 1 reprints the deck's operating instructions two pages to a sheet, so the file's page 18 is the sheet numbered 1-10, which holds pages 22 and 23 of the instructions.
+  note: No copy of this deck's operating instructions in English was found by itself. The maker's service manual reprints them as its first section, and that reprint is what is quoted. The maker's own site still has the instructions of the deck's Japanese model, in Japanese; they are in the reference index and are not quoted here.

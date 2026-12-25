@@ -54,6 +54,33 @@ INK, DIM = (240, 240, 240), (170, 170, 170)
 NOTE = "left 64 columns, 6\u00d7 wide, \u00bc speed"
 NOTE_ABOVE_FOOT, NUMBERS_ABOVE_FOOT = 40, 23      # where the note and the scale's numbers start, up from the band's foot
 MEDIA = Path("blogs") / "tape_comparison" / "media"
+WHOLE_CRF = 21                     # for clips of the whole picture, where noise and fine detail are what is looked at
+WHOLE_GOP = 24                     # a picture that stands alone every second, so stepping back is quick
+
+
+# ---- which kind of clip a matrix asks for ----------------------------------------------------
+
+def kind_of(matrix: tape.Matrix) -> str:
+    """`edge`: the left columns, widened and slowed (the home tape). `whole`: the whole picture at its own speed."""
+    return str(matrix.scene.get("kind", "edge"))
+
+
+def rate_of(matrix: tape.Matrix) -> Fraction:
+    """Pictures a second in a matrix's recordings."""
+    return Fraction(str(matrix.scene["rate"])) if matrix.scene.get("rate") else RATE
+
+
+def media_of(matrix: tape.Matrix) -> Path:
+    """The folder, under the repo, that a matrix's clips and stills are kept in."""
+    return MEDIA / kind_of(matrix)
+
+
+def size_of(path: Path) -> tuple[int, int]:
+    """A video's width and height."""
+    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                          "-of", "csv=p=0", str(path)], capture_output=True, text=True, check=True).stdout
+    width, height = out.strip().split(",")[:2]
+    return int(width), int(height)
 
 
 # ---- matching clips by their pictures -------------------------------------------------------
@@ -110,10 +137,10 @@ def offset(reference: np.ndarray, clip: np.ndarray, around: int = 0, span: int =
     return best if best.like > found[0].like + STRAIGHT_UNLESS else found[0]
 
 
-def expected(row_start_s: float, reference_start_s: float) -> int:
+def expected(row_start_s: float, reference_start_s: float, rate: Fraction = RATE) -> int:
     """Where a clip is looked for: the scene starts this far into the clip and that far into the reference,
     and clip[k + frames] is the reference's picture k."""
-    return round((row_start_s - reference_start_s) * float(RATE))
+    return round((row_start_s - reference_start_s) * float(rate))
 
 
 @dataclass
@@ -140,7 +167,7 @@ def window(reference: int, clips: dict[str, tuple[int, int]], most: int, since: 
 def shown(matrix: tape.Matrix) -> tuple[int, int]:
     """The pictures of the scene that may be shown, as (first, one past the last): all of it, or the stretch
     the matrix names in seconds (`shown`), which is how the people in the scene are kept out of the clips."""
-    rate = float(RATE)
+    rate = float(rate_of(matrix))
     whole = round(float(matrix.scene["seconds"]) * rate)
     part = matrix.scene.get("shown")
     if not part:
@@ -235,16 +262,41 @@ def render(clip: Path, band_png: Path, first: int, count: int, video: Path, stil
          "-map", "[one]", "-frames:v", "1", "-update", "1", str(still_png)], check=True)
 
 
+def render_whole(clip: Path, first: int, count: int, rate: Fraction, video: Path,
+                 stills: list[tuple[int, Path, Path, list[int]]], crf: int = WHOLE_CRF) -> None:
+    """Write `count` whole pictures of `clip` from frame `first` as a video with no sound, and for each of
+    `stills` (which picture of those, where its still goes, where its crop goes, and the crop's left, top,
+    width and height) a still taken before the video is compressed and the part of it the crop names."""
+    video.parent.mkdir(parents=True, exist_ok=True)
+    graph = (f"[0:v]select=between(n\\,{first}\\,{first + count - 1}),setpts=N/({rate.numerator}/{rate.denominator})/TB,"
+             f"split={len(stills) + 1}[a]" + "".join(f"[s{i}]" for i in range(len(stills))))
+    for i, (picture, _, _, _) in enumerate(stills):
+        graph += (f";[s{i}]select=eq(n\\,{picture}),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,"
+                  f"format=rgb24[o{i}]")
+    command = ["ffmpeg", "-v", "error", "-y", "-i", str(clip), "-filter_complex", graph,
+               "-map", "[a]", "-an", "-r", f"{rate.numerator}/{rate.denominator}", "-frames:v", str(count),
+               "-c:v", "libx264", "-preset", "slow", "-crf", str(crf), "-g", str(WHOLE_GOP), "-pix_fmt", "yuv420p",
+               "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart",
+               str(video)]
+    for i, (_, png, _, _) in enumerate(stills):
+        command += ["-map", f"[o{i}]", "-frames:v", "1", "-update", "1", str(png)]
+    subprocess.run(command, check=True)
+    for _, png, crop_png, (left, top, width, height) in stills:
+        with Image.open(png) as opened:
+            picture = opened.convert("RGB")
+        picture.save(png, optimize=True)                  # the same picture, in a smaller file
+        picture.crop((left, top, left + width, top + height)).save(crop_png, optimize=True)
+
+
 # ---- every recording that is used -----------------------------------------------------------
 
 def source_of(matrix: tape.Matrix, row: tape.Row) -> Path:
-    folder = Path(matrix.scene["folder"])
     if row.pattern:
-        found = sorted(folder.glob(row.pattern))
+        found = sorted(Path(matrix.scene["folder"]).glob(row.pattern))
         if len(found) != 1:
             raise FileNotFoundError(f"{row.id}: the pattern finds {len(found)} files")
         return found[0]
-    return folder / (row.file + tape.SUFFIX)
+    return matrix.file_of(row)
 
 
 def _signature_kept(matrix: tape.Matrix, row: tape.Row, work: Path) -> np.ndarray:
@@ -259,14 +311,14 @@ def _signature_kept(matrix: tape.Matrix, row: tape.Row, work: Path) -> np.ndarra
 
 def plan(matrix: tape.Matrix, work: Path, say=print) -> dict:
     """Match every used recording to the reference and find the stretch they share. Returns what the manifest records."""
-    rate = float(RATE)
+    rate = float(rate_of(matrix))
     reference = matrix.row(str(matrix.scene["reference"]))
     ref = _signature_kept(matrix, reference, work)
     found: dict[str, Offset] = {}
     lengths: dict[str, int] = {}
     for row in matrix.used:
         frames = _signature_kept(matrix, row, work)
-        found[row.id] = offset(ref, frames, around=expected(row.start_s, reference.start_s),
+        found[row.id] = offset(ref, frames, around=expected(row.start_s, reference.start_s, rate_of(matrix)),
                                span=int(matrix.scene.get("search_frames", 40)))
         lengths[row.id] = len(frames)
         if found[row.id].aside:
@@ -281,18 +333,34 @@ def plan(matrix: tape.Matrix, work: Path, say=print) -> dict:
     if not 0 <= still < cut.count:
         raise ValueError(f"the freeze frame (`still_at`) is not in the stretch that is shown: picture {still} "
                          f"of {cut.count}")
+    if kind_of(matrix) == "whole":
+        moments = []
+        for moment in matrix.scene.get("moments") or []:
+            picture = round(float(moment["at"]) * rate) - cut.first
+            if not 0 <= picture < cut.count:
+                raise ValueError(f"the moment {moment['id']!r} is not in the stretch that is shown")
+            moments.append({"id": str(moment["id"]), "picture": picture, "crop": [int(n) for n in moment["crop"]]})
+        own = rate_of(matrix)
+        return {"reference": reference.id, "first": cut.first, "frames": cut.count, "still": still,
+                "rate": f"{own.numerator}/{own.denominator}", "seconds": round(cut.count / rate, 3), "moments": moments,
+                "clips": {key: {"start": cut.start_of(key), "like": round(found[key].like, 3),
+                                "aside": found[key].aside} for key in found}}
     return {"reference": reference.id, "first": cut.first, "frames": cut.count, "still": still,
             "rate": OUT_RATE, "seconds": round(cut.count * SLOW / rate, 3),
             "clips": {key: {"start": cut.start_of(key), "like": round(found[key].like, 3)} for key in found}}
 
 
-def make(root: Path, only: list[str] | None = None, force: bool = False, jobs: int = 2, crf: int = CRF,
-         say=print) -> dict:
-    """Make the edge video and still of every used recording that has none (or all, with `force`), and write the manifest."""
+def make(root: Path, only: list[str] | None = None, force: bool = False, jobs: int = 2, crf: int | None = None,
+         say=print, data: Path = tape.DATA) -> dict:
+    """Make the clip and still of every used recording that has none (or all, with `force`), and write the
+    manifest: the home tape's edge clips, or with `data` those of another matrix."""
     from concurrent.futures import ThreadPoolExecutor
 
     root = Path(root)
-    matrix = tape.Matrix.load(root)
+    matrix = tape.Matrix.load(root, data)
+    if kind_of(matrix) == "whole":
+        return _make_whole(root, matrix, only, force, jobs, WHOLE_CRF if crf is None else crf, say)
+    crf = CRF if crf is None else crf
     media = root / MEDIA
     work = media / "work"
     planned = plan(matrix, work, say)
@@ -336,9 +404,62 @@ def make(root: Path, only: list[str] | None = None, force: bool = False, jobs: i
     return planned
 
 
+def _make_whole(root: Path, matrix: tape.Matrix, only: list[str] | None, force: bool, jobs: int, crf: int,
+                say) -> dict:
+    """Clips of the whole picture: for each used recording a video at the recordings' own speed, a still
+    of each of the matrix's moments, and the part of each still that the moment's crop names."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    media = root / media_of(matrix)
+    work = root / MEDIA / "work" / matrix.data.name
+    planned = plan(matrix, work, say)
+    manifest_path = root / matrix.data / "media.json"
+    before = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
+    width, height = size_of(source_of(matrix, matrix.row(planned["reference"])))
+    planned.update(kind="whole", crf=crf, width=width, height=height)
+    rate = rate_of(matrix)
+
+    def files(row: tape.Row) -> list[tuple[int, Path, Path, list[int]]]:
+        return [(m["picture"], media / f"{row.id}.{m['id']}.png", media / f"{row.id}.{m['id']}.crop.png", m["crop"])
+                for m in planned["moments"]]
+
+    def one(row: tape.Row) -> str:
+        video, stills = media / f"{row.id}.mp4", files(row)
+        was = (before.get("clips") or {}).get(row.id, {})
+        wanted = _wanted(planned, row.id)
+        there = video.exists() and all(png.exists() and crop.exists() for _, png, crop, _ in stills)
+        fresh = not force and there and was.get("made") == wanted
+        if not fresh:
+            render_whole(source_of(matrix, row), planned["clips"][row.id]["start"], planned["frames"], rate,
+                         video, stills, crf)
+        planned["clips"][row.id].update(
+            made=wanted, bytes=video.stat().st_size,
+            stills={m["id"]: png.stat().st_size for m, (_, png, _, _) in zip(planned["moments"], stills)},
+            sha256=hashlib.sha256(video.read_bytes()).hexdigest()[:16])
+        return f"  {'kept' if fresh else 'made'} {row.id} ({video.stat().st_size / 1e6:.2f} MB)"
+
+    rows = [row for row in matrix.used if not only or row.id in only]
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        for line in pool.map(one, rows):
+            say(line)
+    for row in matrix.used:                    # a clip not asked for keeps what was recorded of it, `made` included
+        if "bytes" not in planned["clips"][row.id]:
+            planned["clips"][row.id].update({k: v for k, v in (before.get("clips") or {}).get(row.id, {}).items()
+                                             if k in ("made", "bytes", "stills", "sha256")})
+    manifest_path.write_text(json.dumps(planned, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    behind = stale(planned, [row.id for row in matrix.used])
+    if behind:
+        say(f"  {len(behind)} of the clips that were not asked for were made with another cut or other moments "
+            f"and are still to be made: run again without --only")
+    return planned
+
+
 def _wanted(manifest: dict, key: str) -> dict:
     """What the clip of one recording has to have been made with to be the one the manifest describes."""
     clip = manifest["clips"][key]
+    if manifest.get("kind") == "whole":
+        return {"start": clip["start"], "frames": manifest["frames"], "crf": manifest["crf"],
+                "moments": [[m["id"], m["picture"], m["crop"]] for m in manifest["moments"]]}
     return {"start": clip["start"], "frames": manifest["frames"], "still": manifest["still"],
             "crf": manifest["crf"], "band": clip.get("band")}
 
@@ -389,9 +510,23 @@ def sheet(root: Path, key: str, every: int = 6, say=print) -> Path:
     return target
 
 
-def scan(root: Path) -> list[str]:
+def scan(root: Path, data: Path = tape.DATA) -> list[str]:
     """The files in the recordings' folder that the matrix has no row for, each as the row to add."""
-    matrix = tape.Matrix.load(Path(root))
+    matrix = tape.Matrix.load(Path(root), data)
+    if matrix.scene.get("names") == "marked":
+        suffix, out = str(matrix.scene["suffix"]), []
+        for name, folder in matrix.scene["folders"].items():
+            known = {row.file for row in matrix.rows if row.folder == name}
+            for path in sorted(Path(folder).glob("*" + suffix)):
+                file = path.name[:-len(suffix)]
+                if file in known:
+                    continue
+                try:
+                    tape.parse_marked(file, matrix.scene)
+                    out.append(f'  - {{use: yes, in: {name}, file: "{file}"}}')
+                except tape.NameError_ as problem:
+                    out.append(f'  # cannot be read ({problem}): in {name}, "{file}"')
+        return out
     folder = Path(matrix.scene["folder"])
     known = {row.file + tape.SUFFIX for row in matrix.rows if row.file}
     by_pattern = {p.name for row in matrix.rows if row.pattern for p in folder.glob(row.pattern)}

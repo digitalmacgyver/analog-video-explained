@@ -20,9 +20,10 @@ and plan.
 
 The articles are also a website (`site/`, built by `tools/build_site.py`):
 the nine explainers, an evaluation of real video processors on a perfect
-test signal (Part 1), a comparison of recordings of one home tape through
-many decks and processors (the start of Part 2; more tapes are planned), a glossary, the
-NTSC numbers and the sources. Its plan and status are `site/master_plan.md`;
+test signal (Part 1), comparisons of recordings of real tapes (Part 2: one
+scene of a home tape through many decks and processors, and one scene of a
+commercial tape on four decks and through a set of processors; a worn copy
+of a copy is planned), a glossary, the NTSC numbers and the sources. Its plan and status are `site/master_plan.md`;
 the author's request for it is `site/prompt_2026-12-24.txt`.
 
 **The audience rule governs everything.** Viewers have no signal theory, no
@@ -40,8 +41,9 @@ engineer would want but a newcomer does not need.
 | Reference index (open `INDEX.md` first) | `/wintmp/analog_video/docs/_index/` |
 | The built website | `/wintmp/analog_video/blog/site/` |
 | The evaluation's pictures (crops of each capture) | `/wintmp/analog_video/blog/evaluation/` |
-| The tape comparison's clips and freeze frames | `/wintmp/analog_video/blog/tape_comparison/` |
-| The recordings of the tape (read-only; the owner's) | `/wintmp/analog_video/clip04_short_full_hstab/trimmed/eval/` |
+| The tape comparisons' clips and freeze frames | `/wintmp/analog_video/blog/tape_comparison/` (`edge/` the home tape, `whole/` the commercial tape) |
+| The recordings of the home tape (read-only; the owner's) | `/wintmp/analog_video/clip04_short_full_hstab/trimmed/eval/` |
+| The recordings of the commercial tape (read-only; the owner's) | `/wintmp/analog_video/twister_compare/` |
 | Manim working cache | `./media/` (gitignored, safe to delete) |
 
 Repo layout:
@@ -55,10 +57,10 @@ tests/                         pytest: model invariants, alignment, layout lint
 tools/docs_index/              scripts and agent brief that build the reference index
 blogs/<topic>/article.md       blog post;  script.md = narration script (written by build_script.py there)
 blogs/evaluation/, blogs/reference/   the website's other pages
-blogs/tape_comparison/         the comparison of recordings of a real tape (Part 2)
+blogs/tape_comparison/         the comparisons of recordings of real tapes (Part 2)
 site/                          the website: site.yml (pages, order, what is open), sources/, templates/, static/, data/
 tools/sitegen/                 the website's build; tools/build_site.py, serve_site.py, check_links.py, publish_site.py run it
-tools/tape_media.py            makes the tape comparison's clips and freeze frames from the matrix site/data/tape_clip04/recordings.yml
+tools/tape_media.py            makes a tape comparison's clips and freeze frames from its matrix site/data/tape_<name>/recordings.yml (--tape NAME)
 docs/reference_index.md        how the reference index is organised and rebuilt
 ```
 
@@ -122,6 +124,7 @@ Always run from the repo root with the venv's interpreter.
 ./venv/bin/python tools/publish_site.py             # the built folder as one commit on gh-pages; never pushes (then, on the author's word: git push --force origin gh-pages)
 ./venv/bin/python tools/tape_media.py --list        # the tape comparison: every recording, whether it is used, and how its file name is read
 ./venv/bin/python tools/tape_media.py               # make the clip and freeze frame of each used recording that has none (about 10 minutes for all; --force, --only ID, --scan, --clipping)
+./venv/bin/python tools/tape_media.py --tape twister   # the same for the commercial tape (whole pictures; about 10 minutes for all; --list, --scan, --only ID and --force work on it too)
 ./venv/bin/python tools/docs_index/extract_pages.py # (re)extract reference pages
 ./venv/bin/python tools/docs_index/build_index.py   # regenerate INDEX.md, topics/ and all_facts.json from every entry
 ```
@@ -417,8 +420,9 @@ Always run from the repo root with the venv's interpreter.
   the site. The freeze frame is a moment with only floor at the left edge,
   and the viewer opens on it.
 - The built folder is published whole, so the build takes out of
-  `media/tape/` every clip that no page shows: a recording switched off in
-  the matrix, or a page made a draft, leaves the site at the next build.
+  `media/tape/` and `media/tape-whole/` every clip that no page shows: a
+  recording switched off in the matrix, or a page made a draft, leaves the
+  site at the next build.
 - What the pages say of the preparation and of compression is only what
   the owner's briefing measured or what can be checked on the page. A word
   in a file name that is not known to be a device or a setting
@@ -439,6 +443,55 @@ Always run from the repo root with the venv's interpreter.
   videos kept on the same picture, any recording on either side, in one
   order everywhere (deck by deck). Without scripts each video plays by its
   own controls.
+- **The comparison on a commercial tape** (the author's request of
+  2026-12-24, `site/prompt_2026-12-24_commercial_tape.txt`) is two more
+  pages under `blogs/tape_comparison/`: one scene of a retail VHS copy of a
+  film on four decks with no processor (`commercial_decks.md`), and from
+  one deck through a set of processors (`commercial_processors.md`).
+  Nothing is measured on them. Its matrix is
+  `site/data/tape_twister/recordings.yml`: one file for both pages, because
+  one recording is in both. `sets` there says which page a set of the
+  recordings is on, and `Matrix.view(name)` is one set as a matrix of its
+  own. `tapepages.Tapes` hands each page its comparison (a page that no set
+  names is given the home tape's), so one set of shortcodes serves every
+  tape page. A line of `open:` may be about one set only (`sets:`).
+- **Its file names are joined by underscores** and read by
+  `tape.parse_marked`
+  (`twister_<deck>tbc<0|1>[_deck settings]_svideo_<path>_trimmed[NN]`). A
+  deck's own settings (`sharpMAX`, `pcEdit`, `r3On`) are spelled out under
+  the deck's `settings:` in the matrix, by the manual's name for the
+  control. A word the owner has not explained (`b2`) is kept as a `mark`:
+  the recording's box says it is unexplained, and the list of what is open
+  asks. A new deck or processor needs a line in `MARKED_DECK` or
+  `MARKED_DEVICES`.
+- **Its clips are whole pictures** (`kind: whole` in the matrix): the
+  recordings' own size and speed, no band of words, no sound, H.264 at CRF
+  21 with a stand-alone picture every second. `moments` in the matrix names
+  the pictures kept as lossless freeze frames, and for each the part
+  (`crop`) that is shown from every recording in its own pixels. Changing a
+  moment or a crop makes every clip again (about 10 minutes). The viewer
+  has three views of whole pictures (side by side, one picture split at a
+  line, one at a time) and a narrow screen starts on the last.
+- **The film's pictures are someone else's copyright.** Whether clips and
+  stills of it are published is the owner's decision: ask before any push.
+  `shown` in the matrix shortens the clips, as it does for the home tape.
+- **A deck's manual is quoted for what a setting does**
+  (`site/sources/decks.yml`). Where a mark in a name may not be the
+  manual's control (`tbc1` on a deck whose one button is "TBC/NR"), the
+  page says "if the mark stands for that button", and the deck's `note:`
+  in the matrix puts the same caution in the box of each of its
+  recordings. A manual in another language is not quoted as if it were
+  the deck's English one. A manual that exists only as a scan is quoted
+  after the page itself was read, not from its OCR text.
+- A source that is a large scan on archive.org links to the page in the
+  archive's reader (`.../details/<item>/page/n{n}/mode/1up` with
+  `page_offset: -1`, since the reader counts leaves from 0), not to a file
+  of 180 MB.
+- Two entries of the reference index may share one folder of saved files:
+  each manifest then names it (`files_under`), and `build_index.py` lists
+  the entry with that folder.
+- Each tape's pages carry the notice of their series (`tape-part-2` for
+  the home tape, `tape-commercial`; `NOTICES` in `tools/sitegen/render.py`).
 - The line rate is written 15,734.26 everywhere on the site.
 - The site's icon is drawn by the build, not kept as a file
   (`tools/sitegen/favicon.py`): the wobbling picture that opens chapters 2

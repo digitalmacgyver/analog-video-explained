@@ -1,5 +1,8 @@
 #!/usr/bin/env python
-"""Make the edge videos and stills of the comparison on a real tape.
+"""Make the videos and stills of the comparisons on real tapes.
+
+    --tape NAME names the tape: `clip04` (the home tape; the default) or `twister` (the commercial tape,
+    whose clips are the whole picture). Every option below works on that tape.
 
     ./venv/bin/python tools/tape_media.py            every recording that is switched on and has no clip yet
     ./venv/bin/python tools/tape_media.py --force    all of them again
@@ -35,6 +38,8 @@ from sitegen import tape, tape_media, tapepages  # noqa: E402
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--tape", default="clip04", metavar="NAME",
+                        help="which tape: the folder site/data/tape_NAME (default clip04, the home tape)")
     parser.add_argument("--list", action="store_true", help="print every recording and stop")
     parser.add_argument("--scan", action="store_true", help="print rows for files the matrix does not have, and stop")
     parser.add_argument("--clipping", action="store_true",
@@ -44,11 +49,16 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--only", nargs="+", metavar="ID", help="make these recordings only")
     parser.add_argument("--force", action="store_true", help="make clips again even if they exist")
     parser.add_argument("--jobs", type=int, default=2, help="clips made at once (default 2)")
-    parser.add_argument("--crf", type=int, default=tape_media.CRF,
-                        help=f"how hard the video is compressed; lower is bigger and closer (default {tape_media.CRF})")
+    parser.add_argument("--crf", type=int, default=None,
+                        help=f"how hard the video is compressed; lower is bigger and closer (default {tape_media.CRF} "
+                             f"for edge clips, {tape_media.WHOLE_CRF} for whole pictures)")
     args = parser.parse_args(argv)
 
-    matrix = tape.Matrix.load(ROOT)
+    data = Path("site") / "data" / f"tape_{args.tape}"
+    if not (ROOT / data / "recordings.yml").is_file():
+        print(f"there is no tape called {args.tape}: {data}/recordings.yml does not exist", file=sys.stderr)
+        return 2
+    matrix = tape.Matrix.load(ROOT, data)
     if args.list:
         for row in matrix.rows:
             words = "(found by a pattern; its name is not written down)" if row.pattern else matrix.label(row)
@@ -56,9 +66,12 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{len(matrix.used)} of {len(matrix.rows)} recordings are used")
         return 0
     if args.scan:
-        rows = tape_media.scan(ROOT)
+        rows = tape_media.scan(ROOT, data)
         print("\n".join(rows) if rows else "The matrix has a row for every file in the folder.")
         return 0
+    if (args.clipping or args.sheet) and tape_media.kind_of(matrix) != "edge":
+        print("--clipping and --sheet are for the home tape", file=sys.stderr)
+        return 2
     if args.clipping:
         import json
         figures = tapepages.clipping_from_reports(Path(matrix.raw["clipping"]["reports"]), matrix)
@@ -81,7 +94,7 @@ def main(argv: list[str] | None = None) -> int:
         for name in args.sheet:
             print(f"  {tape_media.sheet(ROOT, name)}")
         return 0
-    made = tape_media.make(ROOT, only=args.only, force=args.force, jobs=args.jobs, crf=args.crf)
+    made = tape_media.make(ROOT, only=args.only, force=args.force, jobs=args.jobs, crf=args.crf, data=data)
     total = sum(clip.get("bytes", 0) for clip in made["clips"].values())
     print(f"{len(made['clips'])} recordings, {made['frames']} pictures each from picture {made['first']} of the "
           f"reference, {made['seconds']} s as shown; {total / 1e6:.1f} MB of video in all")

@@ -40,8 +40,8 @@ ln -s /wintmp/analog_video/blog/color_under blogs/color_under/media
 
 The articles are also a website, **Analog video from the ground up**: the
 nine explainers with their videos, a set of pages that measure real video
-processors on a perfect test signal, a comparison of recordings of one home
-tape through many decks and processors, a glossary, the NTSC numbers on one
+processors on a perfect test signal, comparisons of recordings of two real
+tapes through decks and processors, a glossary, the NTSC numbers on one
 page, and every source with a link. It is served by GitHub Pages at
 <https://digitalmacgyver.github.io/analog-video-explained/> from the branch
 `gh-pages` of this repo. Its plan is
@@ -69,9 +69,10 @@ that the act buttons cannot jump.
 | The measurements behind the evaluation pages | `site/data/sw2_2026-12-20/` |
 | Each device's maker and model, and its settings spelled out | `site/data/sw2_2026-12-20/devices.yml` |
 | The evaluation and reference pages | `blogs/evaluation/`, `blogs/reference/` |
-| The comparison on a real tape: its pages | `blogs/tape_comparison/` |
-| Which recordings of the tape are shown, and how each was made | `site/data/tape_clip04/recordings.yml` |
-| The tool that makes its clips and freeze frames | `tools/tape_media.py` |
+| The comparisons on real tapes: their pages | `blogs/tape_comparison/` |
+| Which recordings of the home tape are shown, and how each was made | `site/data/tape_clip04/recordings.yml` |
+| The same for the commercial tape | `site/data/tape_twister/recordings.yml` |
+| The tool that makes their clips and freeze frames | `tools/tape_media.py` (`--tape twister` for the commercial tape) |
 | The build | `tools/sitegen/` |
 
 An article cites a source as `[@key p.8]`; the build numbers it, links it
@@ -82,10 +83,13 @@ model, and each name opens a small box with the settings of that capture;
 "Device settings in each capture" says what each control does, from the
 device's manual where one was found.
 
-The comparison on a real tape shows the left edge of the picture, widened
-and slowed, for any two recordings side by side. Each row of
-`recordings.yml` has a switch, `use`, that puts a recording in or leaves it
-out; `tools/tape_media.py` then makes what is missing, and
+The comparison on a home tape shows the left edge of the picture, widened
+and slowed, for any two recordings side by side. The comparison on a
+commercial tape shows the whole picture: four decks on one page, one deck
+through a set of processors on another, with freeze frames of chosen
+moments stored without loss. Each row of a tape's `recordings.yml` has a
+switch, `use`, that puts a recording in or leaves it out;
+`tools/tape_media.py` then makes what is missing, and
 `tools/tape_media.py --list` shows how every file name is read.
 
 ## Roadmap

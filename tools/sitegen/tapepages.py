@@ -1,7 +1,9 @@
-"""The comparison on a real tape: what its pages are given by the build.
+"""The comparisons on real tapes: what their pages are given by the build.
 
     {{tape-compare}}             two recordings side by side, each chosen from every recording that is used
     {{tape-stills}}              the freeze frame of every recording, the same picture in each
+    {{tape-stills sign}}         on a page of whole pictures: one moment's freeze frames, the same part of each
+    {{tape-moment sign}}         the whole picture at that moment, with that part marked
     {{tape-strip}}               a drawing of what an edge clip is cut from
     {{tape-recordings}}          a table of the recordings that are used and how each was made
     {{tape-left-out}}            the recordings that are switched off, and why
@@ -13,6 +15,10 @@
 Which recordings are used is the matrix's business (`tape.Matrix`,
 `site/data/tape_clip04/recordings.yml`); the clips are `tape_media.py`'s. No
 count or figure on a page is typed: each is looked up here.
+
+There is a comparison for each tape, and for each set of a tape's recordings
+where its matrix has sets (`Tapes`). A page is given the comparison whose
+matrix names it (`pages`); any other page is given the home tape's.
 """
 
 from __future__ import annotations
@@ -27,10 +33,15 @@ from .evaldata import in_words
 from .render import Context, RenderError, Shortcode
 
 WHERE = "media/tape"               # where the clips and stills go in the built site
+WHOLE = "media/tape-whole"         # and those of whole pictures
 # Where the settings that the recordings' names give are explained: the page, and its section.
 SETTINGS_ON, SETTINGS_AT = "tape-edge", "#settings-named-in-the-recordings"
 SPEEDS = [("0.5", "an eighth of real speed"), ("1", "a quarter of real speed"), ("2", "half of real speed"),
           ("4", "real speed")]
+WHOLE_SPEEDS = [("0.25", "a quarter of real speed"), ("0.5", "half of real speed"), ("1", "real speed")]
+# The ways two whole pictures are looked at: beside each other, as one picture that changes from one
+# recording to the other at a line, or one in the place of the other.
+VIEWS = [("side", "Side by side"), ("wipe", "One picture, split"), ("flip", "One at a time")]
 
 
 def clipping_from_reports(folder: Path, matrix: tape.Matrix) -> dict:
@@ -61,8 +72,12 @@ def clipping_from_reports(folder: Path, matrix: tape.Matrix) -> dict:
 
 
 class TapePages:
-    def __init__(self, matrix: tape.Matrix, made: dict, clipping: dict, edge: Path):
+    def __init__(self, matrix: tape.Matrix, made: dict, clipping: dict, edge: Path, pages: list[str] | None = None):
         self.matrix, self.made, self.clipping, self.edge = matrix, made, clipping, edge
+        self.kind = tape_media.kind_of(matrix)             # "edge", or "whole" pictures
+        self.where = WHERE if self.kind == "edge" else WHOLE
+        self.pages = list(pages or [])                     # the pages this comparison is on ([]: any other page)
+        self.settings_on = self.pages[0] if self.pages else SETTINGS_ON
         self.media: list[tuple[Path, str]] = []            # (file, where it goes in the site), for the build to copy
 
     @classmethod
@@ -85,7 +100,8 @@ class TapePages:
         clips = self.made.get("clips") or {}
         used = [row.id for row in self.matrix.used]
         behind = set(tape_media.stale(self.made, used)) if self.made else set(used)
-        behind |= {row.id for row in self.matrix.used if clips.get(row.id, {}).get("label") != self.matrix.label(row)}
+        if self.kind == "edge":                            # an edge clip has its recording's name drawn into it
+            behind |= {row.id for row in self.matrix.used if clips.get(row.id, {}).get("label") != self.matrix.label(row)}
         return [key for key in used if key in behind]
 
     def open_items(self) -> list[str]:
@@ -96,24 +112,51 @@ class TapePages:
     def _need(self, ctx: Context) -> None:
         missing = self.missing()
         if missing:
+            name = self.matrix.data.name.removeprefix("tape_")
+            tool = "tools/tape_media.py" + ("" if self.matrix.data == tape.DATA else f" --tape {name}")
             raise RenderError(f"{ctx.page.id}: the clip of {', '.join(missing[:4])}"
                               f"{' and others' if len(missing) > 4 else ''} is missing or was made with another "
-                              f"cut or label than the matrix now gives; run tools/tape_media.py")
+                              f"cut or label than the matrix now gives; run {tool}")
+
+    def _file(self, name: str, ctx: Context) -> str:
+        """One file of the comparison: it is handed to the build to copy, and the page's link to it is given."""
+        where = f"{self.where}/{name}"
+        self.media.append((self.edge / name, where))
+        return ctx.link_to(where)
 
     def _files(self, row: tape.Row, ctx: Context) -> tuple[str, str]:
-        """Where a recording's clip and still are in the site, as this page links to them."""
-        out = []
-        for ext in ("mp4", "png"):
-            where = f"{WHERE}/{row.id}.{ext}"
-            self.media.append((self.edge / f"{row.id}.{ext}", where))
-            out.append(ctx.link_to(where))
-        return out[0], out[1]
+        """Where a recording's clip and still are in the site, as this page links to them. Of a whole
+        picture the still is that of the first moment, which the comparison opens on."""
+        still = f"{row.id}.png" if self.kind == "edge" else f"{row.id}.{self.moments()[0]['id']}.png"
+        return self._file(f"{row.id}.mp4", ctx), self._file(still, ctx)
+
+    def moments(self) -> list[dict]:
+        """The pictures kept as freeze frames: what the matrix says of each, and which picture of the clips it is."""
+        made = {m["id"]: m for m in self.made.get("moments") or []}
+        return [{**moment, **made.get(str(moment["id"]), {})} for moment in self.matrix.scene.get("moments") or []]
+
+    def _moment(self, args: list[str], ctx: Context, code: str) -> dict:
+        found = next((m for m in self.moments() if args and m["id"] == args[0]), None)
+        if found is None:
+            raise RenderError(f"{ctx.page.id}: {{{{{code}}}}} needs one of the moments "
+                              f"{', '.join(m['id'] for m in self.moments()) or '(this comparison has none)'}")
+        return found
+
+    def _group(self, row: tape.Row) -> str:
+        """What a recording is listed under: its deck and settings; or its deck alone, where the settings
+        are what the recordings of a deck differ in; or the deck and its corrector, where the processor is."""
+        how = self.matrix.scene.get("option")
+        if how == "settings":
+            return self.matrix.deck_name(row.deck)
+        if how == "processor":
+            return self.matrix.deck_name(row.deck) + (f", TBC {row.deck_tbc}" if row.deck_tbc else "")
+        return self.matrix.deck_label(row)
 
     def groups(self) -> list[tuple[str, list[tape.Row]]]:
         """The recordings that are used, under their deck and its settings, in the matrix's order."""
         found: dict[str, list[tape.Row]] = {}
         for row in self.matrix.used:
-            found.setdefault(self.matrix.deck_label(row), []).append(row)
+            found.setdefault(self._group(row), []).append(row)
         return list(found.items())
 
     def ordered(self) -> list[tape.Row]:
@@ -121,8 +164,21 @@ class TapePages:
         return [row for _, rows in self.groups() for row in rows]
 
     def _option(self, row: tape.Row) -> str:
+        how = self.matrix.scene.get("option")
+        if how == "settings":                              # the deck's settings: the path is the same for all
+            return ", ".join(self.matrix.deck_settings(row)) or "no setting is recorded"
+        if how == "processor":                             # the processor, without the capture card all end at
+            steps = row.steps[:-1] if row.steps and row.steps[-1].key == "card" else row.steps
+            return tape.ARROW.join(self.matrix.step_label(step) for step in steps) or "No processor"
         take = f" (take {row.take.split('.')[1]})" if "." in row.take and self._takes(row) > 1 else ""
         return self.matrix.path_label(row) + take
+
+    def _words(self, row: tape.Row) -> str:
+        """A recording in words, for a picture's description."""
+        return self._group(row) + self._join() + self._option(row)
+
+    def _join(self) -> str:
+        return {"settings": ", ", "processor": "; "}.get(self.matrix.scene.get("option"), ", then ")
 
     # ---- a box of settings on a recording's name ----------------------------------------------
 
@@ -135,13 +191,16 @@ class TapePages:
         out = [f'<p class="tip-head">{escape(matrix.deck_name(row.deck), quote=False)}</p>']
         deck = [f"{name}: {matrix.values.get(value, value)}" for name, value in
                 (("TBC", row.deck_tbc), ("Noise reduction", row.deck_nr)) if value]
+        deck += [matrix.deck_setting(row.deck, name, value) for name, value in row.deck_more.items()]
         out += [said(words) for words in deck] or ['<p class="tip-none">No settings are recorded in the file name.</p>']
-        notes: list[str] = []
+        out += [f'<p class="tip-note">The file name also has "{escape(mark, quote=False)}", which the owner has '
+                f'not explained.</p>' for mark in row.marks]
+        notes: list[str] = [matrix.deck_note(row.deck)] if matrix.deck_note(row.deck) else []
         steps = row.steps
         for i, step in enumerate(steps):
             if step.kind == "link":
                 continue
-            before = steps[i - 1].key if i and steps[i - 1].kind == "link" else ("S-Video" if i == 0 else "")
+            before = matrix.step_label(steps[i - 1]) if i and steps[i - 1].kind == "link" else ("S-Video" if i == 0 else "")
             if step.key == "card" and not i:
                 before = "S-Video"                       # the deck was plugged into the capture card
             if before:
@@ -156,19 +215,19 @@ class TapePages:
         if not steps:
             out.append(f'<p class="tip-none">{escape(matrix.path_label(row), quote=False)}</p>')
         out += [f'<p class="tip-note">{escape(note, quote=False)}</p>' for note in dict.fromkeys(notes)]
-        about = ctx.site.pages.get(SETTINGS_ON) if ctx.site is not None else None
+        about = ctx.site.pages.get(self.settings_on) if ctx.site is not None else None
         if about is not None and about.status == "published":
             href = SETTINGS_AT if about.id == ctx.page.id else ctx.link_to(about.url) + SETTINGS_AT
             out.append(f'<p class="tip-more"><a href="{escape(href)}">What these settings are</a></p>')
         return f"rec-{row.id}", "".join(out)
 
-    def _named(self, row: tape.Row, ctx: Context, focus: bool = False, also: str = "") -> str:
-        """A recording's path as the pages write it, carrying its box of settings."""
+    def _named(self, row: tape.Row, ctx: Context, focus: bool = False, also: str = "", words: str = "") -> str:
+        """A recording's path as the pages write it (or other `words` for it), carrying its box of settings."""
         key, html = self.tip(row, ctx)
         ctx.tips[key] = html
         stop = ' tabindex="0"' if focus else ""
         return (f'<span class="dev{also}" data-tip="{key}" aria-describedby="tip-{key}"{stop}>'
-                f'{escape(self._option(row))}</span>')
+                f'{escape(words or self._option(row))}</span>')
 
     def _takes(self, row: tape.Row) -> int:
         return sum(1 for other in self.matrix.used
@@ -180,12 +239,16 @@ class TapePages:
         self._need(ctx)
         made, scene = self.made, self.matrix.scene
         width, height = made["width"], made["height"]
+        whole = self.kind == "whole"
+        what = "The whole picture" if whole else "The left edge of the picture, widened and slowed"
         clips = []
         for row in self.ordered():
             video, still = self._files(row, ctx)
             self._named(row, ctx)                          # any recording may be put on either side: every box is on the page
-            clips.append({"id": row.id, "deck": self.matrix.deck_label(row), "path": self._option(row),
-                          "video": video, "still": still, "mb": round(made["clips"][row.id]["bytes"] / 1e6, 1)})
+            stills = ([[m["button"], self._file(f"{row.id}.{m['id']}.png", ctx)] for m in self.moments()] if whole
+                      else [["Freeze frame", still]])
+            clips.append({"id": row.id, "deck": self._group(row), "path": self._option(row), "video": video,
+                          "still": still, "stills": stills, "mb": round(made["clips"][row.id]["bytes"] / 1e6, 1)})
         by_id = {clip["id"]: clip for clip in clips}
         for side in ("left", "right"):
             if scene.get(side) not in by_id:
@@ -213,22 +276,41 @@ class TapePages:
                     f'<button type="button" data-step="1" data-side="{side}" aria-label="{word}: the next recording">'
                     f'Next</button></span></div>')
 
+        def links(clip: dict) -> str:
+            return ", ".join(f'<a href="{escape(href)}">{escape(word)}</a>' for word, href in clip["stills"])
+
         def panel(side: str) -> str:
             clip = by_id[scene[side]]
-            words = f"The left edge of the picture, widened and slowed: {clip['deck']}, then {clip['path']}"
+            words = f"{what}: {clip['deck']}{self._join()}{clip['path']}"
+            file = (f'Clip of {clip["mb"]} MB. Whole pictures: {links(clip)}' if whole
+                    else f'{links(clip)}, clip of {clip["mb"]} MB')
             return (f'<div class="compare-panel" data-side="{side}">'
                     f'<video controls muted playsinline preload="metadata" width="{width}" height="{height}" '
                     f'poster="{escape(clip["still"])}" aria-label="{escape(words, quote=True)}">'
                     f'<source src="{escape(clip["video"])}" type="video/mp4"></video>'
                     f'<p class="compare-about"><span class="compare-deck">{escape(clip["deck"])}</span> '
                     f'{self._named(self.matrix.row(clip["id"]), ctx, focus=True, also=" compare-path")} '
-                    f'<span class="compare-file"><a href="{escape(clip["still"])}">Freeze frame</a>, '
-                    f'clip of {clip["mb"]} MB</span></p></div>')
+                    f'<span class="compare-file">{file}</span></p></div>')
 
         speeds = "".join(f'<option value="{value}"{" selected" if value == "1" else ""}>{escape(words)}</option>'
-                         for value, words in SPEEDS)
+                         for value, words in (WHOLE_SPEEDS if whole else SPEEDS))
         last = made["frames"]
         now = f'picture {made["still"] + 1} of {last}'       # the videos' posters are the freeze frames
+        if whole:
+            # the pictures kept as freeze frames; the three ways to look; and what the two ways that show
+            # one picture need: where the split is, and which recording is in view
+            to = ('<span class="compare-moments">Go to ' + "".join(
+                f'<button type="button" data-moment="{m["picture"]}" aria-label="Go to the picture: '
+                f'{escape(str(m["name"]), quote=True)}">{escape(str(m["button"]))}</button>' for m in self.moments())
+                + '</span><label class="compare-view">View <select data-view>' + "".join(
+                f'<option value="{value}"{" selected" if value == "side" else ""}>{escape(words)}</option>'
+                for value, words in VIEWS) + '</select></label>'
+                '<label class="compare-wipe" hidden>Split <input type="range" data-wipe min="0" max="100" step="1" '
+                'value="50" aria-label="Where the picture changes from the left recording to the right one, as a '
+                'share of its width"></label>'
+                '<button type="button" data-flip hidden>Show the other</button>')
+        else:
+            to = '<button type="button" data-still>Freeze frame</button>'
         bar = ('<div class="compare-bar" hidden>'
                '<button type="button" class="compare-play" data-play aria-pressed="false">Play</button>'
                '<button type="button" data-frame="-1" aria-label="Back one picture">&#x2039; Picture</button>'
@@ -237,15 +319,22 @@ class TapePages:
                f'aria-label="Which picture of the scene is shown" aria-valuetext="{now}">'
                f'<span class="compare-at">{now}</span>'
                f'<label class="compare-speed">Speed <select data-speed>{speeds}</select></label>'
-               '<button type="button" data-still>Freeze frame</button>'
+               f'{to}'
                '<button type="button" data-full>Full screen</button></div>')
-        data = {"fps": float(Fraction(made["rate"])), "frames": made["frames"], "still": made["still"], "clips": clips}
-        return ('<figure class="compare" data-compare>'
+        data = {"kind": self.kind, "what": what + ": ", "join": self._join(), "fps": float(Fraction(made["rate"])),
+                "frames": made["frames"], "still": made["still"], "clips": clips}
+        keys = "The two clips. Space plays and stops them; the left and right arrow keys step one picture."
+        marks = ""
+        if whole:
+            keys += (" Where one picture is shown, the up and down arrow keys move the split, or change which "
+                     "recording is in view.")
+            marks = '<span class="compare-line" hidden></span><span class="compare-which" hidden></span>'
+        return (f'<figure class="compare" data-compare data-kind="{self.kind}">'
                 f'<div class="compare-pick">{chooser("left")}'
                 '<button type="button" class="compare-swap" data-swap aria-label="Swap the two sides">Swap</button>'
                 f'{chooser("right")}</div>'
-                f'<div class="compare-stage" role="group" tabindex="0" aria-label="The two clips. Space plays and stops them; '
-                f'the left and right arrow keys step one picture.">{panel("left")}{panel("right")}</div>'
+                f'<div class="compare-stage" role="group" tabindex="0" aria-label="{keys}">'
+                f'{panel("left")}{panel("right")}{marks}</div>'
                 f'{bar}'
                 f'<script type="application/json" class="compare-data">{json.dumps(data, separators=(",", ":"))}</script>'
                 f'<script src="{escape(ctx.link_to("assets/compare.js"))}" defer></script>'
@@ -253,7 +342,60 @@ class TapePages:
 
     # ---- the freeze frames --------------------------------------------------------------------
 
+    def _stills_of(self, args: list[str], ctx: Context) -> str:
+        """One moment's freeze frames, on a page of whole pictures: the same part of the same picture of
+        every recording, in the picture's own pixels, each linked to the whole picture it is cut from."""
+        self._need(ctx)
+        moment = self._moment(args, ctx, "tape-stills")
+        _, _, width, height = moment["crop"]
+        big = f"twice-{moment['id']}"
+        out = [f'<div class="stills stills-crops" data-moment="{moment["id"]}">'
+               f'<input type="checkbox" class="stills-big" id="{big}"><label for="{big}">Twice the size</label>']
+        for group, rows in self.groups():
+            out.append(f'<section class="stills-group"><p class="stills-deck">{escape(group)}</p><div class="stills-row">')
+            for row in rows:
+                alt = f"{moment['name']}, the same part of the same picture: {self._words(row)}"
+                whole = self._file(f"{row.id}.{moment['id']}.png", ctx)
+                crop = self._file(f"{row.id}.{moment['id']}.crop.png", ctx)
+                to = "".join(
+                    f'<button type="button" data-to="{side}" data-id="{row.id}" data-at="{moment["picture"]}" '
+                    f'aria-label="Show on the {side} of the comparison: {escape(alt, quote=True)}">'
+                    f'{side.capitalize()}</button>' for side in ("left", "right"))
+                out.append(
+                    f'<figure class="still" data-id="{row.id}">'
+                    f'<a class="still-picture" href="{escape(whole)}">'
+                    f'<img src="{escape(crop)}" alt="{escape(alt, quote=True)}" width="{width}" height="{height}" '
+                    f'loading="lazy" decoding="async"></a>'
+                    f'<figcaption>{self._named(row, ctx)}</figcaption>'
+                    f'<span class="still-to">{to}</span></figure>')
+            out.append("</div></section>")
+        return "".join(out) + "</div>"
+
+    def _whole_moment(self, args: list[str], ctx: Context) -> str:
+        """The whole picture at one moment, from the reference recording, with the part marked that the
+        moment's freeze frames show."""
+        self._need(ctx)
+        if self.kind != "whole":
+            raise RenderError(f"{ctx.page.id}: {{{{tape-moment}}}} is for a comparison of whole pictures")
+        moment = self._moment(args, ctx, "tape-moment")
+        width, height = self.made["width"], self.made["height"]
+        left, top, wide, high = moment["crop"]
+        row = self.matrix.row(self.made["reference"])
+        picture = self._file(f"{row.id}.{moment['id']}.png", ctx)
+        alt = (f"{moment['name']}: the whole picture, with a box round the part that the freeze frames below show. "
+               f"From the recording of the {self._words(row)}.")
+        box = (f"left:{left / width * 100:.3f}%;top:{top / height * 100:.3f}%;"
+               f"width:{wide / width * 100:.3f}%;height:{high / height * 100:.3f}%")
+        return (f'<figure class="moment"><div class="moment-picture">'
+                f'<img src="{escape(picture)}" alt="{escape(alt, quote=True)}" width="{width}" height="{height}" '
+                f'loading="lazy" decoding="async"><span class="moment-crop" style="{box}"></span></div>'
+                f'<figcaption>{escape(str(moment["name"]))}: {escape(str(moment["shows"]))}. The box marks the part '
+                f'shown below from every recording. This whole picture is from the {escape(self._group(row))} '
+                f'({self._named(row, ctx)}).</figcaption></figure>')
+
     def _stills(self, args: list[str], ctx: Context) -> str:
+        if self.kind == "whole":
+            return self._stills_of(args, ctx)
         self._need(ctx)
         width, height, band = self.made["width"], self.made["height"], self.made["band"]
         out = ['<div class="stills">']
@@ -311,7 +453,24 @@ class TapePages:
         rounds = self.matrix.raw.get("rounds") or {}
         return str(rounds.get(row.file.split(" ", 1)[0].lower(), "")) if row.file else ""
 
+    def _recordings_whole(self, ctx: Context) -> str:
+        """The recordings of a comparison of whole pictures: what each name says of its deck, and the path."""
+        heads = ["Deck", "Deck's TBC", "Deck's noise reduction", "Deck's other settings",
+                 "From the deck's S-Video output to the recording"]
+        body = []
+        for row in self.ordered():
+            more = "; ".join(self.matrix.deck_setting(row.deck, name, value) for name, value in row.deck_more.items())
+            cells = [row.deck_tbc or "not recorded", row.deck_nr or "not recorded", more or "not recorded"]
+            body.append(f'<tr><th scope="row">{escape(self.matrix.deck_name(row.deck))}</th>'
+                        + "".join(f"<td>{escape(cell)}</td>" for cell in cells)
+                        + f"<td>{self._named(row, ctx, focus=True, words=self.matrix.path_label(row))}</td></tr>")
+        return ('<div class="table-wrap"><table class="sortable recordings">\n<thead><tr>'
+                + "".join(f'<th scope="col" data-sort="text">{escape(head)}</th>' for head in heads)
+                + "</tr></thead>\n<tbody>\n" + "\n".join(body) + "\n</tbody></table></div>")
+
     def _recordings(self, args: list[str], ctx: Context) -> str:
+        if self.kind == "whole":
+            return self._recordings_whole(ctx)
         body = []
         for row in self.ordered():
             cells = [self.matrix.deck_name(row.deck), row.deck_tbc or "not recorded", row.deck_nr or "not recorded",
@@ -343,7 +502,7 @@ class TapePages:
                 + "\n</tbody></table></div>")
 
     def _open(self, args: list[str], ctx: Context) -> str:
-        prefix = "tape comparison: the owner has not said "
+        prefix = self.matrix.said
         items = [line[len(prefix):] if line.startswith(prefix) else line for line in self.matrix.open_items()]
         return '<ul class="open-list">' + "".join(
             f"<li>{escape(item[:1].upper() + item[1:]).replace('`', '')}.</li>" for item in items) + "</ul>"
@@ -366,6 +525,7 @@ class TapePages:
                   "decks": len({row.deck for row in self.matrix.used}),
                   "groups": len(self.groups()),
                   "later": len(self._later()),
+                  "moments": len(self.moments()),
                   "windows": len(self.clipping.get("windows", [])),
                   "clipping": len({clip["recording"] for window in self.clipping.get("windows", [])
                                    for clip in window["clips"]})}
@@ -387,8 +547,32 @@ class TapePages:
 
     def _fact(self, args: list[str], ctx: Context) -> str:
         made = self.made
-        sizes = [clip["bytes"] for clip in (made.get("clips") or {}).values() if "bytes" in clip]
+        mine = [(made.get("clips") or {}).get(row.id, {}) for row in self.matrix.used]
+        sizes = [clip["bytes"] for clip in mine if "bytes" in clip]
         rate = Fraction(made.get("rate", "1"))
+
+        def crop_size() -> str:
+            found = {(m["crop"][2], m["crop"][3]) for m in self.moments()}
+            if len(found) != 1:
+                raise RenderError(f"{ctx.page.id}: the moments' freeze frames are not all one size")
+            return "{} by {}".format(*found.pop())
+
+        if self.kind == "whole":
+            facts = {
+                "frames": lambda: str(made["frames"]),
+                "shown-seconds": lambda: f"{made['seconds']:.1f}",
+                "rate": lambda: f"{float(rate):.3f}",
+                "size": lambda: f"{made['width']} by {made['height']}",
+                "crop-size": crop_size,
+                "megabytes": lambda: f"{sum(sizes) / 1e6:.0f} MB",
+                "smallest": lambda: f"{min(sizes) / 1e6:.1f} MB",
+                "largest": lambda: f"{max(sizes) / 1e6:.1f} MB",
+                "still-kilobytes": lambda: f"{max(size for clip in mine for size in clip['stills'].values()) / 1e3:.0f} kB",
+                "deck-names": self._deck_names,
+            }
+            if not args or args[0] not in facts:
+                raise RenderError(f"{ctx.page.id}: {{{{tape-fact}}}} gives one of {', '.join(facts)} on this page")
+            return facts[args[0]]()
         facts = {
             "columns": lambda: str(made["columns"]),
             "wide": lambda: in_words(made["wide"]),
@@ -445,5 +629,69 @@ class TapePages:
 
     def shortcodes(self) -> dict[str, Shortcode]:
         return {"tape-compare": self._compare, "tape-stills": self._stills, "tape-strip": self._strip,
+                "tape-moment": self._whole_moment,
                 "tape-recordings": self._recordings, "tape-left-out": self._left_out, "tape-open": self._open,
                 "tape-count": self._count, "tape-fact": self._fact, "tape-clipping": self._clipping}
+
+
+class Tapes:
+    """Every comparison on a real tape, and the page each is on.
+
+    A tape has a folder `site/data/tape_<name>/` with its matrix. A matrix with sets of recordings gives a
+    comparison for each set, on the pages the set names; one without gives a single comparison, which
+    every other page is given (the home tape's)."""
+
+    def __init__(self, comparisons: list[TapePages]):
+        self.comparisons = comparisons
+
+    @classmethod
+    def load(cls, root: Path) -> "Tapes":
+        root = Path(root)
+        found = []
+        for yml in sorted((root / "site" / "data").glob("tape_*/recordings.yml")):
+            data = yml.parent.relative_to(root)
+            matrix = tape.Matrix.load(root, data)
+
+            def read(name: str) -> dict:
+                path = root / data / name
+                return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+            made, clipping, folder = read("media.json"), read("clipping.json"), root / tape_media.media_of(matrix)
+            sets = matrix.raw.get("sets") or {}
+            for name in sets:
+                view = matrix.view(name)
+                found.append(TapePages(view, made, clipping, folder, pages=view.scene.get("pages")))
+            if not sets:
+                found.append(TapePages(matrix, made, clipping, folder))
+        return cls(found)
+
+    def of(self, page: str) -> TapePages:
+        """The comparison a page is given: the one that names it, or else the one that names no page."""
+        for one in self.comparisons:
+            if page in one.pages:
+                return one
+        for one in self.comparisons:
+            if not one.pages:
+                return one
+        raise RenderError(f"{page}: no comparison on a tape is for this page")
+
+    @property
+    def media(self) -> list[tuple[Path, str]]:
+        return [item for one in self.comparisons for item in one.media]
+
+    def folders(self) -> list[str]:
+        """The folders of the built site that the comparisons' clips and stills go in."""
+        return sorted({WHERE, WHOLE} | {one.where for one in self.comparisons})
+
+    def open_items(self) -> list[str]:
+        return list(dict.fromkeys(line for one in self.comparisons for line in one.open_items()))
+
+    def private_words(self) -> list[str]:
+        return list(dict.fromkeys(word for one in self.comparisons for word in one.matrix.private_words()))
+
+    def shortcodes(self) -> dict[str, Shortcode]:
+        def given(name: str) -> Shortcode:
+            return lambda args, ctx: self.of(ctx.page.id).shortcodes()[name](args, ctx)
+
+        names = dict.fromkeys(name for one in self.comparisons for name in one.shortcodes())
+        return {name: given(name) for name in names}

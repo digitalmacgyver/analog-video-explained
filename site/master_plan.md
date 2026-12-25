@@ -38,7 +38,8 @@ written). `site/site.yml` is the record; this table is the summary.
 | | Device settings in each capture | `blogs/evaluation/device_settings.md` | written 2026-12-24, not yet pushed |
 | Part 2: real tapes | The left edge of a home tape, path by path | `blogs/tape_comparison/left_edge.md` | written 2026-12-24, not yet pushed |
 | | Black and white clipping on a home tape | `blogs/tape_comparison/clipping.md` | written 2026-12-24, not yet pushed |
-| | A well mastered commercial tape | | planned |
+| | A commercial tape, deck by deck | `blogs/tape_comparison/commercial_decks.md` | written 2026-12-24, not yet pushed |
+| | A commercial tape, processor by processor | `blogs/tape_comparison/commercial_processors.md` | written 2026-12-24, not yet pushed |
 | | A "wild" tape | | planned |
 | | Two ways to measure: a chart, and real footage with no reference | | planned |
 | Reference | Glossary | `blogs/reference/glossary.md` | live |
@@ -180,6 +181,63 @@ plain); the moment of the freeze frame; a clip of 384 by 576 at quality
 26; the comparison on the Part 2 shelf beside the three planned pages
 and not in place of one of them.
 
+**The comparison on a commercial tape** (the author's request of
+2026-12-24, verbatim in `site/prompt_2026-12-24_commercial_tape.txt`;
+written the same day, not yet pushed). The material is the owner's: 25
+files in two folders, one scene of a retail VHS copy of the film "Twister",
+each already prepared (inverse telecine, square picture elements, Rec. 709,
+a crop to the action safe region: 576 by 436 at 23.976 pictures a second,
+about 24.7 seconds). It takes the place of the planned page "A well
+mastered commercial tape". The site now has 26 pages, and the built folder
+is about 372 MB, of which the commercial tape's clips and freeze frames
+are 117 MB (GitHub Pages allows a published site of 1 GB).
+
+- **Two pages, not one.** The request left the choice open. *A commercial
+  tape, deck by deck* has the twelve recordings made straight from four
+  decks. *A commercial tape, processor by processor* has the thirteen made
+  on one deck: twelve through a processor and the one with none. Each page
+  asks one question, has one list for its viewer and its own settings to
+  explain, and a single page would have carried two viewers and some
+  seventy-five freeze frames. The pages link to each other and share one
+  recording.
+- **One matrix for both** (`site/data/tape_twister/recordings.yml`), since
+  the recording of the Panasonic AG-DS555 with no processor is in both
+  sets. The processor folder's copy of it under another name is the same
+  file, byte for byte, and is switched off with that reason.
+- **Whole pictures.** A clip is the recording's own picture at its own
+  speed, with no band of words and no sound, compressed to about 4 MB.
+  Three moments of the scene are kept from every recording as lossless
+  freeze frames, and a part of each (192 by 144 picture elements) is shown
+  from every recording in the picture's own pixels, because compression
+  changes grain and fine detail first and those are what the comparison is
+  about.
+- **The viewer** is the home tape's, with what whole pictures need: three
+  views (side by side; one picture split at a line that can be dragged; one
+  recording in the other's place), buttons that go to the three moments,
+  and real speed with slower choices.
+- **What the pages say.** Nothing is measured. The owner's account is
+  given as the owner's: the path, the preparation, that SDI carries the
+  picture to the capture card without loss, and that no two playbacks of a
+  tape are identical. The crop means no edge of the picture is in view, so
+  the pages say they cannot show what the home tape's page shows.
+- **The decks' settings** are quoted from the makers' operating
+  instructions (`site/sources/decks.yml`; the reference index entries
+  `vcr_manuals_jvc_mitsubishi` and `vcr_manuals_panasonic`). On the JVC
+  and the Mitsubishi the corrector and the noise reduction are one control,
+  so "TBC on" there is both, if the mark in the name stands for that
+  control.
+- **Names.** `dvsc` is shown as the name has it until the owner confirms
+  that it is the DataVideo STC-100. `b2` in five names and `01` after
+  `trimmed` in four are kept and listed as open.
+
+Rulings made while building it, for the author to overturn: two pages; the
+pair each viewer opens on; the three moments and the part of each that is
+shown; quality 21 with a stand-alone picture every second (about 96 MB of
+clips and 21 MB of freeze frames in all); the whole 24.7 seconds shown; the
+film named on the pages. **Whether pictures of a commercial film may be
+published at all is the author's to decide**, and nothing of them has been
+pushed.
+
 **The icon** (2026-12-24, at the author's request) is the picture the videos
 show a tape's fault with: a white post on gray, each line landing early or
 late, so the post goes wavy. The build draws it (`tools/sitegen/favicon.py`)
@@ -233,11 +291,10 @@ cannot be left off.
 first pages are one scene of a home tape through three decks and a set of
 processors, compared by eye at the left edge of the picture, with clipping
 figures for the four recordings that could be measured. Their notice says
-that this is one scene of one tape and no verdict on a device. Still
-planned:
-- A high quality source that mostly keeps to the standard: a professionally
-  mastered commercial VHS tape. Does the picture stay stable, and what does
-  the processing cost?
+that this is one scene of one tape and no verdict on a device. The high
+quality source followed the same day: one scene of a commercially made VHS
+tape, on four decks and from one deck through a set of processors (below,
+"The comparison on a commercial tape"). Still planned:
 - A low quality "wild" source: a consumer copy of a copy of handheld
   camcorder footage. Jitter, weak sync, dropouts. Does the processor hold a
   stable picture at all?
@@ -349,6 +406,15 @@ work.
   whether raw captures of the first round exist.
 - Whether the clips may be published, now that they are cut to the 1.65
   seconds of the scene with no face in view.
+- For the comparison on a commercial tape (each is also listed by
+  `build_site.py --todo` and shown on its page until answered): whether
+  `dvsc` is the DataVideo STC-100; what `b2` and the `01` after `trimmed`
+  mean; whether `tbc`, `sharp`, `pc` and `r3` in the names are the
+  controls the decks' manuals describe; how the DPS 470 and the Leitch
+  X75-PQM were set; whether each recording was a playback of its own;
+  which release of the tape it is.
+- Whether clips and freeze frames of a commercial film may be published,
+  and if so how much of the scene (`shown` in the matrix shortens it).
 - Which recordings to show. The switches in `recordings.yml` are a first
   guess from the owner's review of January 2026.
 

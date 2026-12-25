@@ -171,7 +171,7 @@ shelves:
 
   - id: evaluation-part-2
     title: "Part 2: real tapes"
-    intro: One scene of a home tape through many decks and processors, compared by eye. More tapes are planned.
+    intro: One scene of a home tape and one of a commercial tape, through decks and processors, compared by eye. A worn copy of a copy is planned.
     pages:
       - id: tape-edge
         title: The left edge of a home tape, path by path
@@ -187,11 +187,20 @@ shelves:
         summary: How much of the same scene was cut off at black and at white through four processor paths, counted on the recordings as they were captured.
         series: tape-part-2
         related: [eval-levels]
-      - id: eval-good-tape
-        title: A well mastered commercial tape
-        slug: evaluation/a-well-mastered-tape
-        summary: A good source that mostly keeps to the standard. Does a processor still hold a steady picture, and does it cost anything?
-        status: planned
+      - id: tape-commercial-vcrs
+        title: A commercial tape, deck by deck
+        slug: evaluation/commercial-tape-decks
+        source: blogs/tape_comparison/commercial_decks.md
+        summary: One scene of a commercially released VHS tape, played on four decks with their own settings changed and recorded with no processor. Put any two recordings side by side and compare the whole picture.
+        series: tape-commercial
+        related: [videotape, color-under]
+      - id: tape-commercial-processors
+        title: A commercial tape, processor by processor
+        slug: evaluation/commercial-tape-processors
+        source: blogs/tape_comparison/commercial_processors.md
+        summary: The same scene played on one deck with its corrector off, recorded through each of a set of processors. Put any two recordings side by side and compare the whole picture.
+        series: tape-commercial
+        related: [tbc, tbc-kinds]
       - id: eval-wild-tape
         title: A "wild" tape
         slug: evaluation/a-wild-tape

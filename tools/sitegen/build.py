@@ -143,9 +143,9 @@ class Builder:
         if (self.root / "site" / "data" / evaldata.REPORT / "captures.json").exists():
             self.evaluation = evaldata.Evaluation.load(self.root)
             self.codes.update(self.evaluation.shortcodes())
-        self.tape = None                               # the comparison of recordings of a real tape
+        self.tape = None                               # the comparisons of recordings of real tapes
         if (self.root / tape.DATA / "recordings.yml").exists():
-            self.tape = tapepages.TapePages.load(self.root)
+            self.tape = tapepages.Tapes.load(self.root)
             self.codes.update(self.tape.shortcodes())
 
     # ---- videos ---------------------------------------------------------------------
@@ -426,8 +426,9 @@ class Builder:
                     report.copied += _copy(src, self.out / where)
         # The folder is published whole. A clip left from an earlier build, of a recording since switched
         # off in the matrix or of a page since withdrawn, must not go out with it.
-        sweep(self.out / tapepages.WHERE,
-              {(self.out / where).resolve() for _, where in (self.tape.media if self.tape is not None else [])})
+        shown = {(self.out / where).resolve() for _, where in (self.tape.media if self.tape is not None else [])}
+        for folder in (tapepages.WHERE, tapepages.WHOLE):
+            sweep(self.out / folder, shown)
         report.todos = list(dict.fromkeys(report.todos))
         return report
 
@@ -444,7 +445,7 @@ def private_names(root: Path) -> list[str]:
     that the tape comparison finds by a pattern. None where there is no comparison, or its folder is away."""
     if not (Path(root) / tape.DATA / "recordings.yml").is_file():
         return []
-    return tape.Matrix.load(Path(root)).private_words()
+    return tapepages.Tapes.load(Path(root)).private_words()
 
 
 def build(root: Path, out: Path, media: bool = True) -> Report:

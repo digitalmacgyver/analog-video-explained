@@ -11,11 +11,18 @@ rules of 2026-12-24 (`site/prompt_2026-12-24_tbc_comparison.txt`). The matrix,
 switch, `use`, that puts it in the report or leaves it out; it also spells out
 every deck, processor and setting, and lists what the owner has not confirmed.
 
+A second tape has a matrix of its own (`site/data/tape_twister/`): one scene
+of a commercial tape, played on four decks and through a set of processors.
+Its files are named by another scheme, which `parse_marked` reads, and its
+recordings fall into two sets, each shown on a page of its own
+(`Matrix.view`).
+
 Nothing here touches a video file: `tape_media.py` does that.
 """
 
 from __future__ import annotations
 
+import copy
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -41,8 +48,10 @@ class Parsed:
     deck: str
     deck_tbc: str          # "on", "off", or "" where the name does not say
     deck_nr: str
-    path: list[str]        # "device key=value flag", or a connection: "component", "composite"
+    path: list[str]        # "device key=value flag", or a connection: "component", "composite", "sdi"
     take: str
+    deck_more: dict[str, str] = field(default_factory=dict)     # the deck's other settings, by their marks
+    marks: list[str] = field(default_factory=list)              # words that are kept and not read
 
 
 MONTHS = {"january", "february", "march", "april", "june", "july", "august", "september", "october", "november",
@@ -50,7 +59,8 @@ MONTHS = {"january", "february", "march", "april", "june", "july", "august", "se
 DECK = re.compile(r"^(ag1980|ds555|srmv50)(?:tbc([01]))?(?:d?nr([01]))?$", re.I)
 TAKE = re.compile(r"^\d\d(?:\.\d\d)?$")
 ON_OFF = {"0": "off", "1": "on", "on": "on", "off": "off"}
-CONNECTIONS = ("component", "composite")
+CONNECTIONS = ("component", "composite", "sdi")
+LINK_WORDS = {"sdi": "SDI"}        # how a connection is written on a page, where not as in the name
 # Units used as a processor in pass-through: S-Video in, and the component output on to the next processor
 # unless the name gives another connection (the owner's rule for each, 2026-12-24).
 PASS_ON_COMPONENT = ("es35v", "lg")
@@ -162,6 +172,76 @@ def parse_name(name: str) -> Parsed:
     return Parsed(_slug(core.split(None, 1)[1]), deck[0], deck[1], deck[2], path, take)
 
 
+# ---- names with their marks joined by underscores (the commercial tape) --------------------
+
+MARKED_DECK = re.compile(r"^(ag1980|ds555|jvc|mitsu)tbc([01])$", re.I)
+MARKED_NR = re.compile(r"^dnr(on|off)$", re.I)
+# A deck's other settings: the mark in the name -> the key the matrix spells out, and its value.
+DECK_MARKS = [(re.compile(r"^sharp(max|min)$", re.I), "sharp"), (re.compile(r"^pc([a-z]+)$", re.I), "pc"),
+              (re.compile(r"^r3(on|off)$", re.I), "r3")]
+MARKED_DEVICES = {"aja": "fs1", "dps": "dps470", "dvsc": "dvsc", "dv": "se900", "es35v": "es35v", "fora": "fa9100",
+                  "leitch-x50": "x50", "leitch-x75-a3d": "x75a3d", "leitch-x75-pqm": "leitch", "machhd": "machhd",
+                  "snellmsc": "sw"}
+MARKED_SETTING = re.compile(r"^([a-z]+?)(on|off)$", re.I)
+UNREAD = re.compile(r"^b\d+$", re.I)          # a word in some names that the owner has not explained
+TRIMMED = re.compile(r"^trimmed(\d\d)?$", re.I)
+
+
+def parse_marked(name: str, scene: dict) -> Parsed:
+    """Read a name of the form `<tape>_<deck>tbc<0|1>[_<deck settings>]_svideo_<path>_trimmed[NN]`.
+
+    `svideo` is the deck's output. The path is `direct` (the capture card's S-Video input) or a processor,
+    its settings, and the connection its output reached the card by."""
+    prefix, suffix = str(scene["prefix"]), str(scene["suffix"])
+    core = name[:-len(suffix)] if name.endswith(suffix) else name
+    if not core.startswith(prefix):
+        raise NameError_(f"{name!r} does not start with {prefix}")
+    words = core[len(prefix):].split("_")
+    last = TRIMMED.match(words[-1])
+    if not last:
+        raise NameError_(f"{name!r} does not end with `trimmed`")
+    take, words = last.group(1) or "", words[:-1]
+    deck = MARKED_DECK.match(words[0]) if words else None
+    if deck is None:
+        raise NameError_(f"{name!r}: {words[0] if words else ''!r} is not a deck these rules know")
+    nr, more = "", {}
+    i = 1
+    while i < len(words) and words[i].lower() != "svideo":
+        word = words[i]
+        found = next(((key, m.group(1).lower()) for pattern, key in DECK_MARKS if (m := pattern.match(word))), None)
+        if MARKED_NR.match(word):
+            nr = MARKED_NR.match(word).group(1).lower()
+        elif found:
+            more[found[0]] = found[1]
+        else:
+            raise NameError_(f"{name!r}: {word!r} is not a deck's setting these rules know, and no `svideo` comes before it")
+        i += 1
+    if i == len(words):
+        raise NameError_(f"{name!r} does not name the deck's output (`svideo`)")
+    path: list[str] = []
+    marks: list[str] = []
+    for word in words[i + 1:]:
+        low = word.lower()
+        device = bool(path) and path[-1] not in CONNECTIONS and path[-1] != "card"
+        if low == "direct":
+            path.append("card")
+        elif low in MARKED_DEVICES:
+            path.append(MARKED_DEVICES[low])
+        elif low in CONNECTIONS and device:
+            path += [low, "card"]
+        elif UNREAD.match(low):
+            marks.append(low)
+        elif MARKED_SETTING.match(low) and device:
+            setting = MARKED_SETTING.match(low)
+            path[-1] += f" {setting.group(1).lower()}={setting.group(2).lower()}"
+        else:
+            raise NameError_(f"{name!r}: the rules do not know the word {word!r}")
+    if not path or path[-1] != "card":
+        raise NameError_(f"{name!r} does not say how the signal reached the capture card")
+    kept = [word for word in words if word.lower() != "svideo"] + ([take] if take else [])
+    return Parsed(_slug("-".join(kept)), deck.group(1).lower(), ON_OFF[deck.group(2)], nr, path, take, more, marks)
+
+
 # ---- the matrix ----------------------------------------------------------------------------
 
 @dataclass
@@ -197,6 +277,10 @@ class Row:
     pattern: str = ""              # a file found by a pattern, because its name must not be written down
     corrected: bool = False        # the row says something other than its file name does
     note: str = ""
+    deck_more: dict[str, str] = field(default_factory=dict)     # the deck's other settings, by their marks
+    marks: list[str] = field(default_factory=list)              # words of the name that are kept and not read
+    folder: str = ""               # which of the matrix's folders the file is in ("" where there is one)
+    sets: list[str] = field(default_factory=list)               # the sets of recordings it belongs to
 
     @property
     def steps(self) -> list[Step]:
@@ -212,16 +296,20 @@ class Matrix:
         self.settings: dict = raw.get("settings") or {}
         self.values: dict = {str(k): str(v) for k, v in (raw.get("values") or {}).items()}
         self.scene: dict = raw.get("scene") or {}
+        self.data = DATA                                      # where the matrix and what is made from it are kept
         self.rows = [self._row(entry) for entry in raw.get("recordings") or []]
         self.check()
 
     @classmethod
-    def load(cls, root: Path) -> "Matrix":
+    def load(cls, root: Path, data: Path = DATA) -> "Matrix":
+        """The matrix in the folder `data` of the repo: the home tape's, unless another is named."""
         root = Path(root)
-        raw = yaml.safe_load((root / DATA / "recordings.yml").read_text(encoding="utf-8"))
+        raw = yaml.safe_load((root / data / "recordings.yml").read_text(encoding="utf-8"))
         devices = root / "site" / "data" / str(raw.get("models_from", "")) / "devices.yml"
         models = yaml.safe_load(devices.read_text(encoding="utf-8")).get("models", {}) if devices.is_file() else {}
-        return cls(raw, models)
+        matrix = cls(raw, models)
+        matrix.data = Path(data)
+        return matrix
 
     def _row(self, entry: dict) -> Row:
         use, why = bool(entry.get("use")), str(entry.get("why") or "")
@@ -229,11 +317,31 @@ class Matrix:
         if entry.get("pattern"):
             return Row("", use, why, str(entry["id"]), "", "", "", [], "", start, pattern=str(entry["pattern"]),
                        note=str(entry.get("note") or ""))
-        got = parse_name(entry["file"])
+        marked = self.scene.get("names") == "marked"
+        got = parse_marked(entry["file"], self.scene) if marked else parse_name(entry["file"])
         over = entry.get("as") or {}
+        folder = str(entry.get("in") or "")
+        sets = entry.get("sets") if "sets" in entry else ([folder] if folder else [])
         return Row(entry["file"], use, why, got.id, over.get("deck", got.deck), over.get("tbc", got.deck_tbc),
                    over.get("nr", got.deck_nr), list(over.get("path", got.path)), got.take, start,
-                   corrected=bool(over), note=str(entry.get("note") or ""))
+                   corrected=bool(over), note=str(entry.get("note") or ""), deck_more=dict(got.deck_more),
+                   marks=list(got.marks), folder=folder, sets=[str(name) for name in sets or []])
+
+    def view(self, name: str) -> "Matrix":
+        """One set of the recordings as a matrix of its own: its rows, and the scene with what the set
+        says of itself (the pages it is shown on, the pair its comparison opens on, how its lists read)."""
+        sets = self.raw.get("sets") or {}
+        if name not in sets:
+            raise MatrixError(f"the matrix has no set of recordings called {name!r}")
+        one = copy.copy(self)
+        one.rows = [row for row in self.rows if name in row.sets]
+        one.scene = {**self.scene, **sets[name], "set": name}
+        return one
+
+    def file_of(self, row: Row) -> Path:
+        """Where a recording's file is: in the scene's folder, or in the one of its folders the row names."""
+        folder = self.scene["folders"][row.folder] if row.folder else self.scene["folder"]
+        return Path(str(folder)) / (row.file + str(self.scene.get("suffix", SUFFIX)))
 
     def check(self) -> None:
         seen: set[str] = set()
@@ -250,6 +358,14 @@ class Matrix:
                 continue
             if row.deck not in self.decks:
                 raise MatrixError(f"{row.file!r}: the matrix does not spell out the deck {row.deck!r}")
+            for name in row.deck_more:
+                if name not in (self.decks[row.deck].get("settings") or {}):
+                    raise MatrixError(f"{row.file!r}: the matrix does not spell out the deck's setting {name!r}")
+            if row.folder and row.folder not in (self.scene.get("folders") or {}):
+                raise MatrixError(f"{row.file!r}: the matrix has no folder called {row.folder!r}")
+            for name in row.sets:
+                if name not in (self.raw.get("sets") or {}):
+                    raise MatrixError(f"{row.file!r}: the matrix has no set of recordings called {name!r}")
             for step in row.steps:
                 if step.kind != "device":
                     continue
@@ -313,6 +429,11 @@ class Matrix:
             return f"{stated['maker']} {stated['model']}".strip()
         return str(stated["name"])
 
+    def deck_note(self, key: str) -> str:
+        """What a deck's manual adds to a setting in its names, where the words of the setting alone would
+        mislead (one control that works two things)."""
+        return str(self.decks[key].get("note", ""))
+
     def device_note(self, key: str) -> str:
         """What the owner says of how a device was used in these recordings, where the matrix has a remark."""
         return str(self.devices[key].get("note", ""))
@@ -329,17 +450,23 @@ class Matrix:
             return words.format(value=shown)
         return f"{words}: {shown}" if value else words
 
-    def deck_label(self, row: Row) -> str:
-        parts = [self.deck_name(row.deck)]
-        if row.deck_tbc:
-            parts.append(f"TBC {row.deck_tbc}")
+    def deck_setting(self, deck: str, name: str, value: str) -> str:
+        """'Picture Control: Edit': one of a deck's other settings, by the name the matrix gives its mark."""
+        return f"{self.decks[deck]['settings'][name]}: {self.values.get(value, value)}"
+
+    def deck_settings(self, row: Row) -> list[str]:
+        """What a recording's name says of how its deck was set, in the words a list of recordings uses."""
+        parts = [f"TBC {row.deck_tbc}"] if row.deck_tbc else []
         if row.deck_nr:
             parts.append(f"noise reduction {row.deck_nr}")
-        return ", ".join(parts)
+        return parts + [self.deck_setting(row.deck, name, value) for name, value in row.deck_more.items()]
+
+    def deck_label(self, row: Row) -> str:
+        return ", ".join([self.deck_name(row.deck)] + self.deck_settings(row))
 
     def step_label(self, step: Step) -> str:
         if step.kind == "link":
-            return step.key
+            return LINK_WORDS.get(step.key, step.key)
         words = [self.device_name(step.key)]
         after = self.devices[step.key].get("after")              # "S-Video input", for the card with nothing before it
         words += [self.setting(step.key, name, value) for name, value in step.settings.items()]
@@ -363,11 +490,21 @@ class Matrix:
 
     # ---- what is open ----------------------------------------------------------------------
 
+    @property
+    def said(self) -> str:
+        """How each line of what is open begins: which tape it is about."""
+        return f"{self.raw.get('open_about', 'tape comparison')}: the owner has not said "
+
     def open_items(self) -> list[str]:
         """What the devices' owner has not confirmed, each as a line for the list of what is open."""
-        said = "tape comparison: the owner has not said "
+        said = self.said
         used_keys = {step.key for row in self.rows for step in row.steps if step.kind == "device"}
         lines = [said + stated["open"] for key, stated in self.devices.items() if stated.get("open") and key in used_keys]
         lines += [said + str(question) for question in (self.raw.get("settings_open") or {}).values()]
-        lines += [said + str(text) for text in self.raw.get("open") or []]
+        for text in self.raw.get("open") or []:
+            if isinstance(text, dict):                       # a line about some sets of the recordings only
+                if self.scene.get("set") and self.scene["set"] not in text.get("sets", []):
+                    continue
+                text = text["say"]
+            lines.append(said + str(text))
         return lines

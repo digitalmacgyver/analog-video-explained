@@ -1,0 +1,171 @@
+# The comparison on a commercial tape: every recording, and whether it is shown.
+#
+# One scene of a retail VHS copy of the film "Twister" was played on four
+# decks straight into the capture card, and on one deck through a set of
+# processors. This file is the matrix the owner asked for (see
+# site/prompt_2026-12-24_commercial_tape.txt): one row for each recording,
+# with a switch.
+#
+#     use: yes      the recording is shown
+#     use: no       it is left out, and `why` says why
+#
+# After changing a switch:  ./venv/bin/python tools/tape_media.py --tape twister
+# then build the site. A new file in a folder is added here by
+#     ./venv/bin/python tools/tape_media.py --tape twister --scan
+#
+# A recording's deck, its settings and its path are read from its file name
+# (`parse_marked` in tools/sitegen/tape.py; the rules are the owner's):
+#
+#     twister_<deck>tbc<0|1>[_<the deck's other settings>]_svideo_<path>_trimmed[NN]
+#
+# `svideo` is the deck's output. The path is `direct` (the capture card's
+# S-Video input), or a processor, its settings, and how its output reached
+# the card (`sdi`, `component`).
+#
+# `in` is the folder a file is in. A recording belongs to that folder's set
+# unless `sets` says otherwise: the deck with no processor is in both.
+#
+# Nothing here is a measurement, and nothing is added from general knowledge.
+
+scene:
+  names: marked
+  prefix: "twister_"
+  suffix: "_VIEW_ACTION_SAFE_IVTC.mov"
+  kind: whole                # the clips are the whole picture at its own speed (the home tape's are its left edge)
+  rate: "24000/1001"         # pictures a second in the recordings, after the owner's preparation
+  folders:
+    vcrs: "/wintmp/analog_video/twister_compare/VCR Comparisons"
+    processors: "/wintmp/analog_video/twister_compare/Processor Comparisons"
+  seconds: 24.7              # no clip is shown past this; the recordings are 594 or 595 pictures long
+  reference: ds555tbc0-dnroff-direct   # every other recording is matched to this one, picture for picture
+  search_frames: 12          # how far either side of its expected start a recording is looked for
+  unlike_below: 0.9          # a recording less like the reference than this is pointed out when clips are made
+  # The pictures that are kept as freeze frames, the same in every recording. `at` is in seconds of the
+  # scene; `crop` is the part of the picture shown beside the others (left, top, width, height).
+  moments:
+    - id: spheres
+      button: Spheres
+      at: 7.0
+      crop: [272, 60, 192, 144]
+      name: A tray of small glass spheres
+      shows: small bright highlights on a dark ground
+    - id: face
+      button: Face
+      at: 11.5
+      crop: [304, 88, 192, 144]
+      name: A face against a field
+      shows: skin and dark hair in daylight, with grass out of focus behind
+    - id: sign
+      button: Lettering
+      at: 20.3
+      crop: [176, 50, 192, 144]
+      name: Lettering on a metal case
+      shows: red letters, and white letters with sharp edges on black
+  still_at: 7.0              # the picture the comparison opens on: the first of the moments
+
+# The two sets of recordings, and the page each is shown on.
+#   option   what a recording is called in the lists: its deck's `settings` (the lists are then
+#            divided by deck), or its `processor` (the path without the capture card all end at)
+sets:
+  vcrs:
+    pages: [tape-commercial-vcrs]
+    option: settings
+    left: ag1980tbc1-direct
+    right: jvctbc1-pcedit-r3off-direct-b2
+  processors:
+    pages: [tape-commercial-processors]
+    option: processor
+    left: ds555tbc0-dnroff-direct
+    right: ds555tbc0-leitch-x75-pqm-sdi
+
+# The makers and models of Part 1's devices are taken from that evaluation's
+# devices.yml, by the labels below.
+models_from: sw2_2026-12-20
+
+# The playback decks, as their owner names them. `settings` gives the maker's
+# own name for a setting that a file name marks, from the deck's manual.
+decks:
+  ag1980: {maker: Panasonic, model: AG-1980, settings: {sharp: Picture control (sharpness)}}   # the manual's "PICTURE Control"
+  ds555: {maker: Panasonic, model: AG-DS555}
+  jvc:
+    maker: JVC
+    model: HR-S9600U
+    settings: {pc: Picture Control, r3: Digital R3}
+    # `note`: what the deck's manual adds, shown in the box of each of its recordings
+    note: 'By its manual this deck has one button, "Digital TBC/NR", for its corrector and its noise reduction together. If "TBC" in the file name is that button, the noise reduction was on or off with it.'
+  mitsu:
+    maker: Mitsubishi
+    model: HS-HD2000U
+    note: 'By its manual this deck has one setting, "DNR + TBC", for its noise reduction and its corrector together. If "TBC" in the file name is that setting, the noise reduction was on or off with it.'
+
+# What stands between the deck and the recording, as in the home tape's
+# matrix. A device with `open` has not been identified by its owner: its
+# `name` is what a page shows until it is.
+devices:
+  card:
+    label: BlackMagicDecklinkStudio4k
+    after: S-Video input       # "direct" in a file name: the capture card with no processor before it
+  machhd: {label: Snell-MachHD, settings: {comb: Comb filter, acc: Analog ACC, sync: Sync Mode}}   # the manual's names
+  x50: {label: Leitch-X50, settings: {tbc: Analog TBC}}
+  x75a3d: {label: Leitch-X75-A3d, settings: {tbc: TBC Mode}}
+  leitch: {label: Leitch-X75}
+  fs1: {label: AJA-FS1}
+  dps470: {label: DPS-470}
+  se900: {label: DataVideo-SE-900}          # `dv` with no other word (the owner's rule)
+  fa9100: {label: FORA-FA-9100}
+  sw: {label: Snell-MachMSc}
+  es35v:
+    label: Panasonic-ES35V
+    note: A combined DVD and VCR unit, used here as a processor. The signal passed from its S-Video input to its component output.
+  dvsc:
+    name: 'the unit marked "dvsc" (to be confirmed)'
+    open: "whether `dvsc` is the DataVideo STC-100, the standards converter of Part 1 (like that unit it was recorded from its component output)"
+
+settings:
+  tbc: TBC
+  nr: Noise reduction
+values: {"on": "On", "off": "Off", "max": "Max", "min": "Min", "edit": "Edit", "auto": "Auto"}
+
+# What the owner has not confirmed. Every line here, and every `open` above,
+# completes the sentence "the owner has not said ..."; `build_site.py --todo`
+# lists them and the pages show them. Take a line out when it is settled.
+open_about: commercial tape
+# A line that is about one set of recordings only names it (`sets`), and is listed on that set's page.
+open:
+  - {sets: [vcrs], say: "what `b2` means in the names of five of the recordings"}
+  - {sets: [processors], say: "what `01` after `trimmed` means in the names of four of the recordings"}
+  - {sets: [processors], say: "how the DPS 470 was set (the name of its recording gives no Sync Mode or TBC Mode)"}
+  - {sets: [processors], say: "whether the Leitch X75-PQM's own corrector was on (the name of its recording does not say)"}
+  - {sets: [vcrs], say: "whether `tbc` in a name is the control each deck's manual describes (one button for corrector and noise reduction on the JVC, one setting for both on the Mitsubishi), and whether `sharp`, `pc` and `r3` are the controls named on this page"}
+  - "whether the recordings were made from one playback of the tape for each, and how many times the tape had been played"
+  - "which release of the tape this is"
+
+# ---- the recordings ----------------------------------------------------------
+recordings:
+  # straight from a deck (the folder "VCR Comparisons")
+  - {use: yes, in: vcrs, file: "twister_ag1980tbc0_svideo_direct_trimmed"}
+  - {use: yes, in: vcrs, file: "twister_ag1980tbc1_svideo_direct_trimmed"}
+  - {use: yes, in: vcrs, file: "twister_ag1980tbc1_sharpMIN_svideo_direct_b2_trimmed"}
+  - {use: yes, in: vcrs, file: "twister_ag1980tbc1_sharpMAX_svideo_direct_b2_trimmed"}
+  - {use: yes, in: vcrs, sets: [vcrs, processors], file: "twister_ds555tbc0_dnrOff_svideo_direct_trimmed"}
+  - {use: yes, in: vcrs, file: "twister_ds555tbc1_dnrOff_svideo_direct_trimmed"}
+  - {use: yes, in: vcrs, file: "twister_ds555tbc1_dnrOn_svideo_direct_trimmed"}
+  - {use: yes, in: vcrs, file: "twister_jvctbc0_pcEdit_r3Off_svideo_direct_b2_trimmed"}
+  - {use: yes, in: vcrs, file: "twister_jvctbc1_pcEdit_r3Off_svideo_direct_b2_trimmed"}
+  - {use: yes, in: vcrs, file: "twister_jvctbc1_pcAuto_r3On_svideo_direct_b2_trimmed"}
+  - {use: yes, in: vcrs, file: "twister_mitsutbc0_svideo_direct_trimmed"}
+  - {use: yes, in: vcrs, file: "twister_mitsutbc1_svideo_direct_trimmed"}
+  # one deck through processors (the folder "Processor Comparisons")
+  - {use: no, in: processors, file: "twister_ds555tbc0_svideo_direct_trimmed", why: "the same recording as the Panasonic AG-DS555's with its corrector off in the other folder: the two files are identical, byte for byte"}
+  - {use: yes, in: processors, file: "twister_ds555tbc0_svideo_aja_sdi_trimmed"}
+  - {use: yes, in: processors, file: "twister_ds555tbc0_svideo_dps_sdi_trimmed"}
+  - {use: yes, in: processors, file: "twister_ds555tbc0_svideo_dv_sdi_trimmed"}
+  - {use: yes, in: processors, file: "twister_ds555tbc0_svideo_dvsc_component_trimmed"}
+  - {use: yes, in: processors, file: "twister_ds555tbc0_svideo_es35v_component_trimmed"}
+  - {use: yes, in: processors, file: "twister_ds555tbc0_svideo_fora_sdi_trimmed"}
+  - {use: yes, in: processors, file: "twister_ds555tbc0_svideo_Leitch-X50_tbcOff_sdi_trimmed01"}
+  - {use: yes, in: processors, file: "twister_ds555tbc0_svideo_Leitch-X50_tbcOn_sdi_trimmed01"}
+  - {use: yes, in: processors, file: "twister_ds555tbc0_svideo_Leitch-X75-A3D_tbcOn_sdi_trimmed01"}
+  - {use: yes, in: processors, file: "twister_ds555tbc0_svideo_Leitch-X75-PQM_sdi_trimmed"}
+  - {use: yes, in: processors, file: "twister_ds555tbc0_svideo_machhd_syncOn_combOn_accOn_sdi_trimmed01"}
+  - {use: yes, in: processors, file: "twister_ds555tbc0_svideo_snellmsc_sdi_trimmed"}

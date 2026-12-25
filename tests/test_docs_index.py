@@ -77,3 +77,23 @@ def test_how_the_index_is_organised_says_where_web_sources_are_kept(build_index,
     build_index.main(["--index", str(index)])
     assert "web_sources/<slug>/" in (index / "README.md").read_text()
     assert "web_sources/<slug>/" in (index / "INDEX.md").read_text()
+
+
+def test_a_web_entry_whose_files_are_kept_under_another_folder_is_listed_with_that_folder(build_index, index):
+    """Two entries may share one folder of saved files (two makers' manuals fetched together): the
+    manifest then says where (`files_under`), and the table of contents must not point at a folder
+    that does not exist."""
+    entry(index, "decks_one_maker",
+          {"title": "One maker's decks", "kind": "web sources", "retrieved": "2026-12-24",
+           "files_under": "web_sources/decks/",
+           "sources": [{"file": "a/manual.pdf", "url": "https://example.org/a", "license": "quoted briefly"}]},
+          "# One maker's decks\n\n- **Kind:** web sources (manuals).\n",
+          [{"id": "decks_one_maker-001", "topic": "vcr_playback", "statement": "The switch is normally off.",
+            "value": None, "unit": None, "system": "NTSC", "source_file": "a/manual.pdf",
+            "url": "https://example.org/a", "quote": "must be set to OFF", "confidence": "high"}])
+    assert build_index.main(["--index", str(index)]) == 0
+    rows = (index / "INDEX.md").read_text().splitlines()
+    row = next(line for line in rows if line.startswith("| [`decks_one_maker`]"))
+    assert "web_sources/decks/" in row and "web_sources/decks_one_maker/" not in row
+    other = next(line for line in rows if line.startswith("| [`web_on_the_air`]"))
+    assert "web_sources/web_on_the_air/" in other

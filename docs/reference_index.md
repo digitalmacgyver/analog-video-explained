@@ -30,8 +30,13 @@ figures.
 As of 2026-12-24, later the same day, with the makers' manuals found for the
 devices in the evaluation and three DPS operator's manuals that the author
 added (`dps_470_manual`, `dps_295_manual`, `dps_575_manual`): 31 entries,
-1,769 pages, 1,994 facts, 279 figures. `INDEX.md` carries the current
-totals.
+1,769 pages, 1,994 facts, 279 figures.
+As of 2026-12-24, with the operating instructions of the four playback
+decks of the comparison on a commercial tape (`vcr_manuals_jvc_mitsubishi`,
+`vcr_manuals_panasonic`; both keep their saved files in
+`web_sources/vcr_manuals/`, which each manifest names as `files_under`):
+33 entries, 1,769 pages, 2,142 facts, 279 figures. `INDEX.md` carries the
+current totals.
 
 Topics: `cvbs_line`, `vertical_interval`, `crt_scanning`, `color_basics`,
 `helical_scan`, `timebase_errors`, `tbc`, `dropouts`, `measurement`,
