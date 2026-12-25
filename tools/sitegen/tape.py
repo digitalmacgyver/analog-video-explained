@@ -1,0 +1,356 @@
+"""The comparison on a real tape: which recordings there are, what each file name says, and which are shown.
+
+One scene of one home tape was played on three decks and recorded through many
+processors. A recording's file name is the only record of how it was made:
+
+    hstab <deck and its settings> <the processors, in signal order> <take>_VIEW_NOIVTC.mov
+
+("htsab" is the same word, mistyped.) `parse_name` reads a name by the owner's
+rules of 2026-12-24 (`site/prompt_2026-12-24_tbc_comparison.txt`). The matrix,
+`site/data/tape_clip04/recordings.yml`, has one row for each recording with a
+switch, `use`, that puts it in the report or leaves it out; it also spells out
+every deck, processor and setting, and lists what the owner has not confirmed.
+
+Nothing here touches a video file: `tape_media.py` does that.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import yaml
+
+DATA = Path("site") / "data" / "tape_clip04"
+SUFFIX = "_VIEW_NOIVTC.mov"
+ARROW = " \u2192 "
+
+
+class NameError_(ValueError):
+    """A file name that the rules cannot read."""
+
+
+class MatrixError(ValueError):
+    """A matrix that contradicts itself or names something it does not spell out."""
+
+
+@dataclass
+class Parsed:
+    id: str
+    deck: str
+    deck_tbc: str          # "on", "off", or "" where the name does not say
+    deck_nr: str
+    path: list[str]        # "device key=value flag", or a connection: "component", "composite"
+    take: str
+
+
+MONTHS = {"january", "february", "march", "april", "june", "july", "august", "september", "october", "november",
+          "december"}
+DECK = re.compile(r"^(ag1980|ds555|srmv50)(?:tbc([01]))?(?:d?nr([01]))?$", re.I)
+TAKE = re.compile(r"^\d\d(?:\.\d\d)?$")
+ON_OFF = {"0": "off", "1": "on", "on": "on", "off": "off"}
+CONNECTIONS = ("component", "composite")
+# One word of the processors' part -> a step of the path. Longer spellings first.
+WORDS: list[tuple[re.Pattern, str]] = [(re.compile(p, re.I), step) for p, step in [
+    (r"^direct$", "card"),
+    (r"^aja$", "fs1"),
+    (r"^dpstbc([01])$", "dps470 tbc={0}"),
+    (r"^dps(normal|extreme)$", "dps470 mode={0}"),      # not known to be the control that "tbc1" names
+    (r"^dvstc100setup([01])$", "stc100 setup={0}"),
+    (r"^dvtbc([01])$", "se900 tbc={0}"),
+    (r"^dv$|^datavideo$", "se900"),
+    (r"^es35v?$", "es35v"),
+    (r"^fora$", "fa9100"),
+    (r"^leitchtbc([01])(tuned)?$", "leitch tbc={0}{1}"),
+    (r"^leitch$", "leitch"),
+    (r"^machhd((?:_[a-z]+(?:on|off))*)$", "machhd{marks}"),
+    (r"^leitch-x50((?:_[a-z]+(?:on|off))*)$", "x50{marks}"),
+    (r"^leitch-x75-a3d((?:_[a-z]+(?:on|off))*)$", "x75a3d{marks}"),
+    (r"^sonyframestore$", "sonyframestore"),
+    (r"^sw(?:finetune_([a-z]))?$", "sw{finetune}"),
+    (r"^lg$", "lg"),
+    (r"^bmasdi$", "bmasdi"),
+]]
+
+
+def _slug(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
+def _deck(word: str) -> tuple[str, str, str] | None:
+    m = DECK.match(word)
+    if not m:
+        return None
+    tbc, nr = m.group(2), m.group(3)
+    if tbc == "0" and nr == "1":
+        raise NameError_(f"{word!r}: a deck's noise reduction cannot be on with its corrector off (tbc0 with nr1)")
+    # with nothing said of the corrector and a word on noise reduction, the corrector was on (the owner's rule)
+    return m.group(1).lower(), ON_OFF[tbc] if tbc else ("on" if nr else ""), ON_OFF[nr] if nr else ""
+
+
+def _marks(text: str) -> str:
+    """'_syncOn_combOn' -> ' sync=on comb=on'."""
+    out = ""
+    for mark in filter(None, text.split("_")):
+        m = re.match(r"^([a-z]+?)(on|off)$", mark, re.I)
+        out += f" {m.group(1).lower()}={m.group(2).lower()}"
+    return out
+
+
+def _step(word: str) -> str | None:
+    for pattern, step in WORDS:
+        m = pattern.match(word)
+        if not m:
+            continue
+        if "{marks}" in step:
+            return step.replace("{marks}", _marks(m.group(1)))
+        if "{finetune}" in step:
+            return step.replace("{finetune}", f" finetune={m.group(1).upper()}" if m.group(1) else "")
+        groups = [g for g in m.groups()]
+        if "{1}" in step:
+            return step.format(ON_OFF.get(groups[0], groups[0]), " tuned" if groups[1] else "")
+        if "{0}" in step:                                           # a corrector is on or off; a setup is the figure given
+            value = groups[0].lower()
+            return step.format(ON_OFF.get(value, value) if "tbc=" in step else value)
+        return step
+    return None
+
+
+def parse_name(name: str) -> Parsed:
+    """Read a recording's file name: the deck, its settings, the path its signal took, and the take."""
+    core = name[:-len(SUFFIX)] if name.endswith(SUFFIX) else name
+    words = core.split()
+    if not words or words[0].lower() not in ("hstab", "htsab"):
+        raise NameError_(f"{name!r} does not start with hstab")
+    words = words[1:]
+    if not words or not TAKE.match(words[-1]):
+        raise NameError_(f"{name!r} does not end with a take such as 04 or 04.01")
+    take, words = words[-1], words[:-1]
+    deck = _deck(words[0]) if words else None
+    if deck is None:
+        raise NameError_(f"{name!r}: {words[0] if words else ''!r} is not a deck these rules know")
+    path: list[str] = []
+    i = 1
+    while i < len(words):
+        word = words[i]
+        low = word.lower()
+        second = _deck(word)
+        if low in CONNECTIONS:
+            step = low
+        elif second is not None:                                   # a deck used as a processor
+            step = second[0] + (f" tbc={second[1]}" if second[1] else "") + (f" nr={second[2]}" if second[2] else "")
+        elif low == "leitch" and i + 1 < len(words) and re.match(r"^tbc[01]$", words[i + 1], re.I):
+            step = f"leitch tbc={ON_OFF[words[i + 1][-1]]}"
+            i += 1
+        elif low == "sw" and i + 1 < len(words) and re.match(r"^finetune_[a-z]$", words[i + 1], re.I):
+            step = f"sw finetune={words[i + 1][-1].upper()}"
+            i += 1
+        else:
+            step = _step(word)
+            if step is None:
+                raise NameError_(f"{name!r}: the rules do not know the word {word!r}")
+        # the ES35V passes its component output on to whatever processor follows it (the owner's rule)
+        if path and path[-1] == "es35v" and step not in CONNECTIONS and step != "card":
+            path.append("component")
+        path.append(step)
+        i += 1
+    return Parsed(_slug(core.split(None, 1)[1]), deck[0], deck[1], deck[2], path, take)
+
+
+# ---- the matrix ----------------------------------------------------------------------------
+
+@dataclass
+class Step:
+    kind: str                      # "device" or "link"
+    key: str                       # a device's key, or the connection's word
+    settings: dict[str, str] = field(default_factory=dict)     # setting -> value ("" for a bare flag)
+
+
+def steps_of(path: list[str]) -> list[Step]:
+    out = []
+    for text in path:
+        if text in CONNECTIONS:
+            out.append(Step("link", text))
+            continue
+        key, *rest = text.split()
+        out.append(Step("device", key, {part.partition("=")[0]: part.partition("=")[2] for part in rest}))
+    return out
+
+
+@dataclass
+class Row:
+    file: str                      # the file's name without the suffix every file has ("" if found by a pattern)
+    use: bool
+    why: str
+    id: str
+    deck: str
+    deck_tbc: str
+    deck_nr: str
+    path: list[str]
+    take: str
+    start_s: float = 0.0
+    pattern: str = ""              # a file found by a pattern, because its name must not be written down
+    corrected: bool = False        # the row says something other than its file name does
+    note: str = ""
+
+    @property
+    def steps(self) -> list[Step]:
+        return steps_of(self.path)
+
+
+class Matrix:
+    def __init__(self, raw: dict, models: dict | None = None):
+        self.raw = raw
+        self.models = models or {}
+        self.decks: dict = raw.get("decks") or {}
+        self.devices: dict = raw.get("devices") or {}
+        self.settings: dict = raw.get("settings") or {}
+        self.values: dict = {str(k): str(v) for k, v in (raw.get("values") or {}).items()}
+        self.scene: dict = raw.get("scene") or {}
+        self.rows = [self._row(entry) for entry in raw.get("recordings") or []]
+        self.check()
+
+    @classmethod
+    def load(cls, root: Path) -> "Matrix":
+        root = Path(root)
+        raw = yaml.safe_load((root / DATA / "recordings.yml").read_text(encoding="utf-8"))
+        devices = root / "site" / "data" / str(raw.get("models_from", "")) / "devices.yml"
+        models = yaml.safe_load(devices.read_text(encoding="utf-8")).get("models", {}) if devices.is_file() else {}
+        return cls(raw, models)
+
+    def _row(self, entry: dict) -> Row:
+        use, why = bool(entry.get("use")), str(entry.get("why") or "")
+        start = float(entry.get("start") or 0)
+        if entry.get("pattern"):
+            return Row("", use, why, str(entry["id"]), "", "", "", [], "", start, pattern=str(entry["pattern"]),
+                       note=str(entry.get("note") or ""))
+        got = parse_name(entry["file"])
+        over = entry.get("as") or {}
+        return Row(entry["file"], use, why, got.id, over.get("deck", got.deck), over.get("tbc", got.deck_tbc),
+                   over.get("nr", got.deck_nr), list(over.get("path", got.path)), got.take, start,
+                   corrected=bool(over), note=str(entry.get("note") or ""))
+
+    def check(self) -> None:
+        seen: set[str] = set()
+        for row in self.rows:
+            if row.id in seen:
+                raise MatrixError(f"two recordings share the id {row.id!r}")
+            seen.add(row.id)
+            if not row.use and not row.why:
+                raise MatrixError(f"{row.id}: a recording that is switched off must say why")
+            if row.pattern:
+                if row.use:
+                    raise MatrixError(f"{row.id}: a file found by a pattern cannot be switched on: nothing is read "
+                                      f"from its name, so there is nothing to say of it")
+                continue
+            if row.deck not in self.decks:
+                raise MatrixError(f"{row.file!r}: the matrix does not spell out the deck {row.deck!r}")
+            for step in row.steps:
+                if step.kind != "device":
+                    continue
+                if step.key not in self.devices:
+                    raise MatrixError(f"{row.file!r}: the matrix does not spell out the device {step.key!r}")
+                for name in step.settings:
+                    if name not in self.settings and name not in (self.devices[step.key].get("settings") or {}):
+                        raise MatrixError(f"{row.file!r}: the matrix does not spell out the setting {name!r}")
+        for key, stated in self.devices.items():
+            label = stated.get("label")
+            if label and self.models and label not in self.models:
+                raise MatrixError(f"device {key!r} points at {label!r}, which devices.yml does not have")
+            if stated.get("deck") and stated["deck"] not in self.decks:
+                raise MatrixError(f"device {key!r} points at the deck {stated['deck']!r}, which is not a deck here")
+
+    def private_words(self) -> list[str]:
+        """The words of each file name that is found by a pattern because it must not be written down.
+
+        They are read from the recordings' folder, so that a check can look for them in a page without any
+        file here holding them; there are none where the folder is not. Months and years are left out."""
+        folder = Path(str(self.scene.get("folder") or ""))
+        words: list[str] = []
+        for row in self.rows:
+            if not row.pattern or not folder.is_dir():
+                continue
+            for path in sorted(folder.glob(row.pattern)):
+                name = path.name[:-len(SUFFIX)] if path.name.endswith(SUFFIX) else path.stem
+                rest = name.split(" ", 1)[1] if " " in name else name            # without "hstab"
+                words += [word for word in re.findall(r"[A-Za-z0-9]{4,}", rest)
+                          if word.lower() not in MONTHS and not re.fullmatch(r"(?:19|20)\d\d", word)]
+        return list(dict.fromkeys(words))
+
+    def row(self, row_id: str) -> Row:
+        for row in self.rows:
+            if row.id == row_id:
+                return row
+        raise MatrixError(f"the matrix has no recording {row_id!r}")
+
+    @property
+    def used(self) -> list[Row]:
+        return [row for row in self.rows if row.use]
+
+    # ---- names ---------------------------------------------------------------------------
+
+    def deck_name(self, key: str) -> str:
+        stated = self.decks[key]
+        return f"{stated['maker']} {stated['model']}".strip()
+
+    def device_name(self, key: str) -> str:
+        """A processor by its maker and model, as its owner gave them; or what is known of it, if they are open."""
+        stated = self.devices[key]
+        if stated.get("label"):
+            model = self.models[stated["label"]]
+            return f"{model['maker']} {model['model']}".strip()
+        if stated.get("deck"):
+            return self.deck_name(stated["deck"])
+        return str(stated["name"])
+
+    def setting(self, device: str, name: str, value: str) -> str:
+        """'TBC Mode: On'. A device may call a setting by its own name; a setting's words may hold {value}."""
+        words = (self.devices[device].get("settings") or {}).get(name, self.settings.get(name, name))
+        shown = self.values.get(value, value)
+        if "{value}" in words:
+            return words.format(value=shown)
+        return f"{words}: {shown}" if value else words
+
+    def deck_label(self, row: Row) -> str:
+        parts = [self.deck_name(row.deck)]
+        if row.deck_tbc:
+            parts.append(f"TBC {row.deck_tbc}")
+        if row.deck_nr:
+            parts.append(f"noise reduction {row.deck_nr}")
+        return ", ".join(parts)
+
+    def step_label(self, step: Step) -> str:
+        if step.kind == "link":
+            return step.key
+        words = [self.device_name(step.key)]
+        after = self.devices[step.key].get("after")              # "S-Video input", for the card with nothing before it
+        words += [self.setting(step.key, name, value) for name, value in step.settings.items()]
+        return ", ".join(words + ([after] if after else []))
+
+    def path_label(self, row: Row) -> str:
+        """The processors in signal order: 'For.A FA-9100 -> component -> Leitch ..., TBC: On'."""
+        steps = row.steps
+        if not steps:
+            return str(self.scene.get("no_processor_named", "no processor is named"))
+        out = []
+        for i, step in enumerate(steps):
+            if step.kind == "device" and step.key == "card" and i and steps[i - 1].kind == "link":
+                out.append(self.device_name("card"))                 # its input is the link just named
+            else:
+                out.append(self.step_label(step))
+        return ARROW.join(out)
+
+    def label(self, row: Row) -> str:
+        return self.deck_label(row) + ARROW + self.path_label(row)
+
+    # ---- what is open ----------------------------------------------------------------------
+
+    def open_items(self) -> list[str]:
+        """What the devices' owner has not confirmed, each as a line for the list of what is open."""
+        said = "tape comparison: the owner has not said "
+        used_keys = {step.key for row in self.rows for step in row.steps if step.kind == "device"}
+        lines = [said + stated["open"] for key, stated in self.devices.items() if stated.get("open") and key in used_keys]
+        lines += [said + str(question) for question in (self.raw.get("settings_open") or {}).values()]
+        lines += [said + str(text) for text in self.raw.get("open") or []]
+        return lines

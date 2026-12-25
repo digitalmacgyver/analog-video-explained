@@ -36,6 +36,8 @@ class RenderError(ValueError):
 
 # The notice that opens every page of a series. Part 1 of the evaluation is a
 # test on ideal inputs, and no page of it may be read without knowing that.
+# Part 2's first pages are one scene of one tape, which no page of them may
+# be read as more than.
 NOTICES = {
     "eval-part-1": (
         "<strong>This is a test on a perfect signal.</strong> Every figure in Part 1 was measured on a "
@@ -43,7 +45,15 @@ NOTICES = {
         "faithfully it passes brightness, color and fine detail when nothing is wrong with what it is given. "
         "<strong>It does not test time base correction.</strong> No tape was played, so there was no "
         "jitter, no dropout and no weak sync to put right. A device can lead these tables and cope badly "
-        "with a poor tape, and the reverse. How the same devices handle real tapes is Part 2, which is planned."
+        "with a poor tape, and the reverse. What some of the same devices do with a real tape is Part 2."
+    ),
+    "tape-part-2": (
+        "<strong>This is one scene of one home tape.</strong> Each recording here is the same few seconds of the "
+        "same VHS tape, played on one deck and passed through one chain of devices at the settings its name "
+        "gives. A difference between two recordings belongs to those two recordings, on this tape. "
+        "<strong>It is not a verdict on a device.</strong> Another tape, another deck or another setting may "
+        "turn the order round. Nothing here was measured against a known-correct picture, because a home "
+        "recording has none."
     ),
 }
 
@@ -109,9 +119,12 @@ def github_anchor(words: str, taken: dict[str, int]) -> str:
 
 def private_text(html: str, names: list[str]) -> list[str]:
     """Anything in a page that must not be published: local paths, email addresses, names."""
-    text = BeautifulSoup(html, "html.parser").get_text(" ")
-    for tag in BeautifulSoup(html, "html.parser").find_all(True):
+    soup = BeautifulSoup(html, "html.parser")
+    text = soup.get_text(" ")
+    for tag in soup.find_all(True):
         text += " " + " ".join(str(v) for v in tag.attrs.values() if isinstance(v, str))
+    for tag in soup.find_all("script", type="application/json"):     # data a page hands its script is public too
+        text += " " + (tag.string or "")
     found = sorted({m.group(0) for m in LOCAL_PATH.finditer(text)})
     found += sorted({m.group(0) for m in EMAIL.finditer(text)})
     found += [n for n in names if n and n.lower() in text.lower()]

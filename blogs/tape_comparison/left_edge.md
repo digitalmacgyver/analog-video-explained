@@ -1,0 +1,249 @@
+# The left edge of a home tape, path by path
+
+*Analog video from the ground up. Measuring video processors, part 2.*
+
+Part 1 gave each device a perfect signal. A perfect signal has no timing
+errors, so Part 1 could not test the thing a time base corrector is for.
+This page uses a videotape. One scene of one VHS home recording was played
+on {{tape-count decks words}} decks and recorded through a set of
+processors, alone and in chains. {{tape-count used}} of those recordings
+are here.
+
+The lines of a picture played from tape do not all start on time, and
+{{page videotape "Why videotape wobbles"}} shows why. The place to see it
+is the left edge of the picture, where every line begins. If each line
+starts when it should, the edge is straight and stands still. If lines
+start early or late, the edge bends. If that changes from one picture to
+the next, the edge shimmers. A corrector's job, described in
+{{page tbc "The time base corrector"}}, is to make it stand still.
+
+No figure of steadiness is given on this page. The recordings' owner tried
+to find the edge by program and score it, and set the scores aside. The
+reasons are under
+[Reasons no stability figure is given](#reasons-no-stability-figure-is-given).
+Each recording is shown instead as a clip of its left edge, widened and
+slowed, for you to judge by eye.
+
+## Comparison of two recordings side by side
+
+Choose a recording for each side. The two clips show the same pictures of
+the scene and are kept in step, so whatever differs between the sides
+differs between the recordings.
+
+{{tape-compare}}
+
+- **Left** and **Right** list every recording under its deck and the deck's
+  settings. **Before** and **Next** go through the list one recording at a
+  time, which is a quick way to hold one side and try the other against it.
+- **Swap** changes the two sides over. If a difference follows the
+  recording and not the side of the screen, it is in the recording.
+- **Play** runs both clips. **Picture** steps both by one picture. The
+  slider goes to any picture of the scene.
+- **Speed** is a quarter of real speed to begin with, which is how the
+  clips are made. Real speed shows what a viewer of the tape would see.
+- **Freeze frame** stops both sides on one picture chosen for a plain left
+  edge, the same picture as in the freeze frames below. The comparison
+  opens on it.
+- The page's address keeps the pair you chose, so a comparison can be sent
+  to someone as a link.
+
+## Contents of an edge clip
+
+{{tape-strip}}
+
+A clip shows the left {{tape-fact columns}} columns of the picture and
+nothing else. They are drawn {{tape-fact wide}} times as wide as they are,
+and no wider than that from top to bottom, so a line that starts one column
+late stands {{tape-fact wide}} columns to the right on the screen. Nothing
+is smoothed in the widening. The clip runs at {{tape-fact slow}} of real
+speed.
+
+At the far left of a clip is the dark gap between lines, which engineers
+call blanking and
+{{page television "How a television draws a picture"}} explains. To its
+right the picture begins. The boundary between the two is the edge to
+watch. The scale along the bottom of the band of words counts columns of
+the recording, so the edge's place can be read off it.
+
+Things an edge can do:
+
+- stand straight and still;
+- lean or bend;
+- ripple, with the ripples moving up or down from picture to picture;
+- step sideways between one picture and the next;
+- break, with a group of lines torn away from the rest.
+
+Which of these matters most is a judgment, and it is left to you. A small
+step sideways from one picture to the next has a second possible cause, in
+how the recordings were prepared. It is described under
+[Preparation of the clips](#preparation-of-the-clips). A dark picture hides
+its own edge, because there is nothing bright to mark where the line
+begins.
+
+## Freeze frames of the same picture
+
+Each freeze frame below is the same picture of the scene, taken from each
+recording before its clip was compressed. That picture was chosen because
+the left of it is a plain floor from top to bottom, so the edge shows along
+its whole height. A freeze frame shows the shape of an edge within one
+picture. It cannot show movement from picture to picture, which is what the
+clips are for.
+
+**Left** and **Right** under a freeze frame put that recording into the
+comparison above. The picture itself opens at full size.
+
+{{tape-stills}}
+
+## The recordings: the scene, the decks and the paths
+
+The tape is a VHS home recording. The same scene of it, about
+{{tape-fact scene-seconds}} seconds long, was played each time.
+
+**The decks.** {{tape-count decks words capital}} machines played the
+tape: {{tape-fact deck-names}}. Each has a time base corrector of its
+own that can be switched off, and a recording's name says which way it was
+set. For some recordings on the Panasonic AG-DS555 the name also says that
+the deck's noise reduction was on. Where a name says nothing of it, the
+table has "not recorded".
+
+**The paths.** Unless a name says otherwise, the deck's S-Video output went
+to the S-Video input of the first device after it. Where a path names
+"component" or "composite" between two devices, that is the connection
+between them. A path that is only the Blackmagic Design DeckLink Studio 4K
+has no processor in it: the deck was connected to the capture card's
+S-Video input. Where the Panasonic ES35V comes before another processor, it
+was a pass-through: S-Video in, and its component output on to the next
+device.
+
+**Two rounds.** Most of the recordings were made in
+{{tape-fact earlier-round}}. {{tape-count later words capital}} were made
+in {{tape-fact later-round}}, all on the Panasonic AG-DS555 with its own
+corrector off. The files those later ones were prepared from have "sdi" in
+their names, for a recording made from the processor's digital (SDI)
+output. How the last device's output was recorded in the first round is one
+of the things not yet confirmed.
+
+{{tape-recordings}}
+
+Several devices appear under the words their file names use, because their
+maker and model have not been confirmed. They are listed under
+[Details not yet confirmed](#details-not-yet-confirmed).
+
+### Recordings left out
+
+{{tape-count all}} recordings of the scene exist.
+{{tape-count left-out}} are left out of this page:
+
+{{tape-left-out}}
+
+## Preparation of the clips
+
+The clips went through two rounds of processing on the way here, and
+neither is the processor under test.
+
+**Before this site, by the recordings' owner.** Every recording was
+deinterlaced, so that each of the two passes that make up a television
+picture became a whole picture of its own, at twice as many pictures a
+second. It was resized to square picture elements, 654 across and 486 down,
+and its colors were converted to the Rec. 709 standard that computer
+screens expect. Brightness was confined to the legal range. The owner's
+reason: this comparison is about what a viewer sees, so every recording is
+brought to one form that screens and players all treat alike.
+
+**For this page.** The recordings do not all start on the same picture, so
+each was matched to one reference recording by the content of its pictures
+and all were cut to the stretch they share: {{tape-fact frames}} pictures.
+The recordings of {{tape-fact later-round}} are longer than the others. The
+scene the others open on is {{tape-fact later-start}} seconds into them,
+and nothing after the others end is used. Then the left
+{{tape-fact columns}} columns were kept, widened,
+slowed and given a band of words saying which recording it is. Last, each
+clip was compressed hard, to between {{tape-fact smallest}} and
+{{tape-fact largest}} for {{tape-fact shown-seconds}} seconds of video, so
+that two can play at once over a slow connection. All the clips together
+are {{tape-fact megabytes}}.
+
+**What the owner's preparation does to an edge.** The owner measured the
+left edge in the later recordings both as captured and after preparation,
+and noted two differences. First, a captured television picture holds two
+passes down the screen, made a sixtieth of a second apart on alternate
+lines. Where the two passes sit at slightly different places sideways, the
+captured picture shows it as a fine comb along the edge. After preparation
+each pass is a picture of its own, so the same offset shows as the edge
+stepping sideways between one picture and the next. The owner's notes put
+that offset down to the playback, since it had the same shape through two
+of the processors. Second, the edge is a little smoother from line to line
+after preparation than before. Both are in every clip on this page.
+
+## Limits of a small, compressed clip
+
+Compressing video this hard carries a risk: some of what you see in a clip
+may come from the compression and not from the recording. What the
+compression did to these clips was not measured. So judge nothing fine
+here: not noise, not texture, not color.
+
+The clips were already a long way from the recordings before they were
+compressed. They had been deinterlaced and resized, cut down to their left
+edge, widened and slowed. They are fit for one purpose, which is to see
+whether the left edge of the picture stands still. In a clip one column of
+the recording is {{tape-fact wide}} columns wide, so a movement of the edge
+is a large thing on the screen.
+
+A clip can be checked against its freeze frame. The freeze frames were
+taken before compression and are stored without loss. **Freeze frame** in
+the comparison shows the same picture from the compressed clip, and the
+link under each side opens the uncompressed one.
+
+## Reasons no stability figure is given
+
+A number for "how steady is the edge" would be convenient, and the
+recordings' owner tried twice to get one from a program. The owner then
+checked the results against the pictures and decided not to publish them.
+The program's documentation describes how it looks for the edge and where
+that fails.[@capture-eval] The reasons say something about the problem:
+
+- **The edge is not a step.** The picture rises out of blanking over
+  several columns, and where the rise seems to start depends on how bright
+  the picture is there. Dark lines appear to start further left than bright
+  ones. A program that looks for the edge therefore measures the picture's
+  content along with its timing.
+- **A dark scene has no edge to find.** A program that looks for the first
+  bright thing on a line finds something inside the picture instead.
+- **Some pictures start off the screen.** In at least one recording the
+  picture begins at or beyond the left end of the recorded line on many
+  lines, and there is no edge on them to measure.
+- **There is no correct answer to compare with.** A test chart is known
+  exactly. A home recording is not, so a measurement can show that two
+  recordings place their lines differently and cannot show which of them is
+  right.
+
+The clips leave the judgment to an eye. An eye is no better placed on the
+last point, and it too loses the edge in a dark picture. What it can do is
+see whether an edge that it can find moves.
+
+## Limitations
+
+This page cannot tell you:
+
+- **How any device does on another tape.** This is one scene of one tape.
+  Another tape, or another part of this one, may behave differently.
+- **Why two recordings differ.** Two recordings whose names differ in one
+  setting may differ in other things too. Settings that are not in a name
+  were not recorded, and it is not confirmed that the recordings came from
+  the same playback of the tape.
+- **Which device in a path did the work.** Many paths have a deck with its
+  own corrector on and a processor after it, or two processors. The clip
+  shows what came out of the end.
+- **Which edge is right.** A steadier edge is easier to watch. Nothing here
+  shows that it is closer to what the camera recorded.
+- **Anything about sharpness, noise, color or levels.** The preparation and
+  the compression both change them.
+  {{page tape-clipping "Black and white clipping on a home tape"}} has what
+  was measured of levels, on the few recordings where it could be.
+
+## Details not yet confirmed
+
+The names on this page come from the recordings' file names. Their owner
+has not yet said:
+
+{{tape-open}}

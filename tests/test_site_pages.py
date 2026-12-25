@@ -60,21 +60,28 @@ def test_the_build_has_no_problems(built):
 
 # ---- the notice --------------------------------------------------------------------
 
-def test_every_part_1_page_opens_with_the_notice_and_no_other_page_has_it(site, built):
+NOTICE_SAYS = {"eval-part-1": ("perfect signal", "does not test time base correction"),
+               "tape-part-2": ("one scene of one home tape", "not a verdict on a device")}
+
+
+def test_every_page_of_a_series_opens_with_its_notice_and_no_other_page_has_one(site, built):
     out, _ = built
+    seen = set()
     for page in site.pages.values():
         if page.status != "published":
             continue
         soup = BeautifulSoup(page_file(out, page).read_text(encoding="utf-8"), "html.parser")
         notice = soup.select_one(".notice")
-        if page.series == "eval-part-1":
+        if page.series in NOTICE_SAYS:
             assert notice is not None, page.id
             words = notice.get_text(" ", strip=True).lower()
-            assert "perfect signal" in words and "does not test time base correction" in words, page.id
+            assert all(phrase in words for phrase in NOTICE_SAYS[page.series]), page.id
             first_text = soup.select_one(".prose").find(["p", "h2"])
             assert notice.sourceline <= first_text.sourceline, f"{page.id}: the notice comes after the text"
+            seen.add(page.series)
         else:
             assert notice is None, page.id
+    assert seen == set(NOTICE_SAYS)
 
 
 # ---- measured figures are looked up, never typed --------------------------------------

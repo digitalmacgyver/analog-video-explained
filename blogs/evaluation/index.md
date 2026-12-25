@@ -9,8 +9,8 @@ set its levels, and each of those can help or harm. These pages measure what
 a set of them does, in two parts.
 
 > [!IMPORTANT]
-> **Part 1, which is what exists today, tests these devices on an ideal
-> input.** The signal is a clean, stable test chart from a generator. It
+> **Part 1 tests these devices on an ideal input.** The signal is a clean,
+> stable test chart from a generator. It
 > shows the ceiling of each device: how faithfully it passes brightness,
 > color and fine detail when nothing is wrong with what it is given. It does
 > not test time base correction at all, because no tape was played. A device
@@ -24,11 +24,20 @@ false color? One test chart was sent through fourteen devices, as composite
 and, for all but one of them, again as S-Video. Thirty-five recordings were
 measured against a perfect copy of the chart.
 
-**Part 2: on real tapes.** How do the same devices cope with what a
+**Part 2: on real tapes.** How do devices like these cope with what a
 videotape recorder gives them, from a well mastered commercial tape to a
 home recording copied several times over? That is the question a time base
-corrector exists to answer, and it needs different methods. It is planned
-and not yet written.
+corrector exists to answer, and it needs different methods. Part 2 has
+begun with one scene of a home tape:
+
+- {{page tape-edge "The left edge of a home tape, path by path"}}. The
+  same scene through three decks and a set of processors, as clips of the
+  picture's left edge that can be put side by side and judged by eye.
+- {{page tape-clipping "Black and white clipping on a home tape"}}. How
+  much of that scene was cut off at black and at white through four
+  processor paths.
+
+The other tapes are planned and not yet recorded here.
 
 ## Contents of Part 1
 

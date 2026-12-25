@@ -1,7 +1,7 @@
 {
  "checked": "2026-12-24",
  "summary": {
-  "ok": 113
+  "ok": 114
  },
  "links": [
   {
@@ -86,7 +86,7 @@
    ],
    "status": 200,
    "result": "ok",
-   "moved_to": "https://dn720002.ca.archive.org/0/items/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf"
+   "moved_to": "https://ia601803.us.archive.org/13/items/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf"
   },
   {
    "url": "https://archive.org/download/dps-575-operations-manual/DPS-575%20Operations%20Manual.pdf",
@@ -107,7 +107,7 @@
    ],
    "status": 200,
    "result": "ok",
-   "moved_to": "https://dn720900.ca.archive.org/0/items/tech-tip-index-6-93/TT189p%20-%20Comparison%20Of%20VCR%20Formats.pdf"
+   "moved_to": "https://ia801909.us.archive.org/5/items/tech-tip-index-6-93/TT189p%20-%20Comparison%20Of%20VCR%20Formats.pdf"
   },
   {
    "url": "https://archive.org/download/tech-tip-index-6-93/TT198p%20-%20Troubleshooting%20VCR%20Chroma%20Circuits%20Using%20The%20VC93.pdf",
@@ -234,6 +234,8 @@
     "evaluation/levels-and-clipping.html",
     "evaluation/reading-the-measures.html",
     "evaluation/s-video-and-the-capture-card.html",
+    "evaluation/tape-clipping.html",
+    "evaluation/tape-left-edge.html",
     "evaluation/the-test.html",
     "evaluation/what-tbc-on-changes.html",
     "explainers/color-on-one-wire.html",
@@ -263,6 +265,8 @@
     "evaluation/levels-and-clipping.html",
     "evaluation/reading-the-measures.html",
     "evaluation/s-video-and-the-capture-card.html",
+    "evaluation/tape-clipping.html",
+    "evaluation/tape-left-edge.html",
     "evaluation/the-test.html",
     "evaluation/what-tbc-on-changes.html",
     "explainers/color-on-one-wire.html",
@@ -390,6 +394,16 @@
    "url": "https://github.com/digitalmacgyver/analog-video-explained/blob/main/viz/time_base_corrector_project_plan.md",
    "pages": [
     "explainers/the-time-base-corrector.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://github.com/digitalmacgyver/vhs_capture_pipeline_eval",
+   "pages": [
+    "evaluation/tape-clipping.html",
+    "evaluation/tape-left-edge.html",
+    "reference/sources.html"
    ],
    "status": 200,
    "result": "ok"
@@ -1078,6 +1092,8 @@
     "evaluation/levels-and-clipping.html",
     "evaluation/reading-the-measures.html",
     "evaluation/s-video-and-the-capture-card.html",
+    "evaluation/tape-clipping.html",
+    "evaluation/tape-left-edge.html",
     "evaluation/the-test.html",
     "evaluation/what-tbc-on-changes.html",
     "explainers/color-on-one-wire.html",

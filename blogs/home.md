@@ -24,9 +24,10 @@ has no timing errors to correct.
 
 {{shelf evaluation}}
 
-Part 2 is planned. It will play real tapes through the same devices, from a
-well mastered commercial tape to a worn copy of a copy, and ask the question
-Part 1 cannot: does the picture hold steady?
+Part 2 plays real tapes, and asks the question Part 1 cannot: does the
+picture hold steady? Its first pages put one scene of a home tape through
+three decks and a set of processors, and let you compare the recordings by
+eye. A well mastered commercial tape and a worn copy of a copy are planned.
 
 {{shelf evaluation-part-2}}
 

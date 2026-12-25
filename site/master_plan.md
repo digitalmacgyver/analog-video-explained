@@ -36,7 +36,9 @@ written). `site/site.yml` is the record; this table is the summary.
 | | S-Video in, and the capture card alone | `blogs/evaluation/s_video_and_the_capture_card.md` | live |
 | | All results | `blogs/evaluation/all_results.md` | live |
 | | Device settings in each capture | `blogs/evaluation/device_settings.md` | written 2026-12-24, not yet pushed |
-| Part 2: real tapes | A well mastered commercial tape | | planned |
+| Part 2: real tapes | The left edge of a home tape, path by path | `blogs/tape_comparison/left_edge.md` | written 2026-12-24, not yet pushed |
+| | Black and white clipping on a home tape | `blogs/tape_comparison/clipping.md` | written 2026-12-24, not yet pushed |
+| | A well mastered commercial tape | | planned |
 | | A "wild" tape | | planned |
 | | Two ways to measure: a chart, and real footage with no reference | | planned |
 | Reference | Glossary | `blogs/reference/glossary.md` | live |
@@ -86,11 +88,70 @@ the questions for the devices' owner. The research is in the reference
 index: `hotronic_blackmagic_manuals`, `snell_dps_manuals`,
 `leitch_harris_manuals`.
 
-**Next: a comparison of time base correctors on a real tape** (the author's
-request of 2026-12-24, verbatim in `site/prompt_2026-12-24_tbc_comparison.txt`):
-left-edge stability and luma legalization, with the playback deck and the
-signal path as new variables, side-by-side viewing modeled on
-jvccompare.com, and a matrix that switches each recording in or out.
+**A comparison of time base correctors on a real tape** (the author's
+request of 2026-12-24, verbatim in
+`site/prompt_2026-12-24_tbc_comparison.txt`; written the same day, not yet
+pushed). The material is another agent's: 75 prepared recordings of one
+scene of a home tape, and its briefing beside them. Two pages came of it.
+
+- *The left edge of a home tape, path by path.* Any two of the recordings
+  that are switched on, side by side and kept on the same picture, in the
+  manner of jvccompare.com: a list for each side grouped by deck and its
+  settings, swap, play, step by one picture, speed, a freeze frame, full
+  screen, and an address that keeps the pair. Below it a freeze frame of
+  the same picture from every recording, a table of the recordings, the
+  ones left out with the reason, how the clips were made, the risk that
+  compression adds something of its own, why no figure of stability is
+  given, and what the owner has not yet confirmed.
+- *Black and white clipping on a home tape.* The figures of the owner's
+  reports on the four recordings whose raw captures exist, in three
+  stretches of the scene. One of them was recounted here from the raw
+  capture and agrees.
+
+How it is put together:
+
+- **The matrix** is `site/data/tape_clip04/recordings.yml`: a row for each
+  file with `use: yes` or `use: no`. Sixty are on. Off by default, each
+  with its reason: repeat takes the owner's review says to ignore, four
+  clips much shorter than the rest, a device that was returned, and one
+  file whose content is not known.
+- **File names are read by rule** (`tools/sitegen/tape.py`), the rules
+  being the author's: deck and its corrector, noise reduction, `direct` as
+  the capture card on S-Video, the ES35V as a pass-through that hands on
+  component. Devices of Part 1 take their maker and model from Part 1's
+  list. Five words in the names are not identified (`leitch` in the first
+  round, `sw`, `lg`, `sonyframestore`, `bmasdi`) and are shown as the names
+  have them until the owner says.
+- **The clips** (`tools/tape_media.py`): recordings are matched to one
+  reference by picture content, since they start a picture or two apart,
+  and the four of December 2026 are taken from ten seconds in and no
+  further than the others run. Left 64 columns, six times as wide, a
+  quarter speed, a band of words and a scale of columns above, H.264 at
+  about 2 MB a clip (115 MB for sixty), and a freeze frame taken before
+  compression. The freeze frame is at 7.8 s, where the left of the picture
+  is plain floor from top to bottom and nobody is in it.
+- **No detector's marks and no score** are on any clip, by the owner's
+  decision. The older annotated clips are not used.
+- **A fresh reviewer read the whole change** before it was committed and
+  its findings are corrected: one recording, whose picture sits to one
+  side, had been matched a picture off; a clip left alone by `--only` could
+  pass for one made with a newer cut; withdrawn pages left their clips in
+  the built folder; the viewer went back to the start when its left side
+  was changed during play; and several sentences said more than the data
+  shows (among them that compression does not move an edge, and that the
+  owner's preparation leaves the edge alone, where the owner's briefing
+  measured that it does not).
+- **Privacy.** One file's name holds the tape's title: the matrix finds it
+  by a pattern and the name is nowhere in the repo. The widened strip shows
+  faces at a few moments of the scene, so the clips wait for the author's
+  word before any push. Whole frames are not on the site at all.
+
+Rulings made while building it, for the author to overturn: which
+recordings are on; the two the viewer opens on (the JVC deck through the
+For.A FA-9100, its own corrector off and on, because the difference is
+plain); the moment of the freeze frame; a clip of 384 by 576 at quality
+26; the comparison on the Part 2 shelf beside the three planned pages
+and not in place of one of them.
 
 **The icon** (2026-12-24, at the author's request) is the picture the videos
 show a tape's fault with: a white post on gray, each line landing early or
@@ -141,7 +202,12 @@ signal has no timing errors. Every Part 1 page opens with a notice saying so;
 the build puts it there (`NOTICES` in `tools/sitegen/render.py`), so it
 cannot be left off.
 
-**Part 2 and later (planned): how a processor performs on real tapes.**
+**Part 2 (begun 2026-12-24): how a processor performs on real tapes.** Its
+first pages are one scene of a home tape through three decks and a set of
+processors, compared by eye at the left edge of the picture, with clipping
+figures for the four recordings that could be measured. Their notice says
+that this is one scene of one tape and no verdict on a device. Still
+planned:
 - A high quality source that mostly keeps to the standard: a professionally
   mastered commercial VHS tape. Does the picture stay stable, and what does
   the processing cost?
@@ -151,8 +217,9 @@ cannot be left off.
 - A page on method: what a chart can measure and real footage cannot, and
   the reverse (measures that need no reference).
 
-Part 2 pages will carry their own notice (a new entry in `NOTICES`), and
-each will link back to the Part 1 page that shows the same device's ceiling.
+Part 2 pages carry their own notice (`tape-part-2` in `NOTICES`; a new
+tape may need its own), and each planned page will link back to the Part 1
+page that shows the same device's ceiling.
 Nothing in Part 1 may be worded as a forecast of Part 2.
 
 ## What every explainer page has
@@ -244,6 +311,20 @@ work.
 - The nine YouTube ids, when the uploads exist. A page then shows "Watch on
   YouTube" under its player.
 - A word on the end cards (above), now that the site has an address.
+- For the comparison on a real tape (each is also listed by
+  `build_site.py --todo` and shown on the page until answered):
+  which unit `leitch` is in the recordings of December 2025; what `sw`,
+  `lg`, `sonyframestore` and `bmasdi` are; what `TUNED` and `FINETUNE_A`
+  mean; what `dpstbc1` says that `dpsnormal` and `dpsextreme` do not; where
+  the signal went in the recording that names a deck and no processor; how
+  the last device's output reached the capture card in the first round;
+  what the one file found by a pattern is; whether the recordings came from
+  one playback or many; which version of the preprocessing made the clips;
+  whether raw captures of the first round exist.
+- Whether the clips may be published as they are: the widened strip shows
+  faces at a few moments.
+- Which recordings to show. The switches in `recordings.yml` are a first
+  guess from the owner's review of January 2026.
 
 Answered on 2026-12-24:
 

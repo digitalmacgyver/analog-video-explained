@@ -22,7 +22,7 @@ from bs4 import BeautifulSoup
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from PIL import Image
 
-from . import config, evaldata, favicon, render
+from . import config, evaldata, favicon, render, tape, tapepages
 from .sources import ACCESS, HOST_KINDS, Source, load_sources, refused
 
 ACT_NAMES = {"hook": "Opening", "capstone": "All together"}
@@ -143,6 +143,10 @@ class Builder:
         if (self.root / "site" / "data" / evaldata.REPORT / "captures.json").exists():
             self.evaluation = evaldata.Evaluation.load(self.root)
             self.codes.update(self.evaluation.shortcodes())
+        self.tape = None                               # the comparison of recordings of a real tape
+        if (self.root / tape.DATA / "recordings.yml").exists():
+            self.tape = tapepages.TapePages.load(self.root)
+            self.codes.update(self.tape.shortcodes())
 
     # ---- videos ---------------------------------------------------------------------
 
@@ -363,6 +367,8 @@ class Builder:
                 report.drafts.append(page.url)
         if self.evaluation is not None:                 # whatever the pages show of it: see Evaluation.open_items
             report.todos += self.evaluation.open_items()
+        if self.tape is not None:                       # what the recordings' owner has not confirmed
+            report.todos += self.tape.open_items()
         self.out.mkdir(parents=True, exist_ok=True)
         (self.out / ".nojekyll").write_text("")
 
@@ -412,8 +418,30 @@ class Builder:
                 report.copied += quick_start(clip, self.out / where)
             for video, start, seconds, clip, still in dict.fromkeys(self.loops):
                 report.copied += loop(video, start, seconds, self.out / clip, self.out / still)
+            if self.tape is not None:                   # the clips and stills of the comparison, as they are
+                for src, where in dict.fromkeys(self.tape.media):
+                    report.copied += _copy(src, self.out / where)
+        # The folder is published whole. A clip left from an earlier build, of a recording since switched
+        # off in the matrix or of a page since withdrawn, must not go out with it.
+        sweep(self.out / tapepages.WHERE,
+              {(self.out / where).resolve() for _, where in (self.tape.media if self.tape is not None else [])})
         report.todos = list(dict.fromkeys(report.todos))
         return report
+
+
+def sweep(folder: Path, shown: set[Path]) -> None:
+    """Take out of one folder of the built site every file that no page shows. Nothing outside it is touched."""
+    for left in (sorted(folder.iterdir()) if folder.is_dir() else []):
+        if left.is_file() and left.resolve() not in shown:
+            left.unlink()
+
+
+def private_names(root: Path) -> list[str]:
+    """Words that must not appear in any page besides the author's name: those of a recording's file name
+    that the tape comparison finds by a pattern. None where there is no comparison, or its folder is away."""
+    if not (Path(root) / tape.DATA / "recordings.yml").is_file():
+        return []
+    return tape.Matrix.load(Path(root)).private_words()
 
 
 def build(root: Path, out: Path, media: bool = True) -> Report:

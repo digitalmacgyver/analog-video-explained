@@ -40,7 +40,8 @@ ln -s /wintmp/analog_video/blog/color_under blogs/color_under/media
 
 The articles are also a website, **Analog video from the ground up**: the
 nine explainers with their videos, a set of pages that measure real video
-processors on a perfect test signal, a glossary, the NTSC numbers on one
+processors on a perfect test signal, a comparison of recordings of one home
+tape through many decks and processors, a glossary, the NTSC numbers on one
 page, and every source with a link. It is served by GitHub Pages at
 <https://digitalmacgyver.github.io/analog-video-explained/> from the branch
 `gh-pages` of this repo. Its plan is
@@ -68,6 +69,9 @@ that the act buttons cannot jump.
 | The measurements behind the evaluation pages | `site/data/sw2_2026-12-20/` |
 | Each device's maker and model, and its settings spelled out | `site/data/sw2_2026-12-20/devices.yml` |
 | The evaluation and reference pages | `blogs/evaluation/`, `blogs/reference/` |
+| The comparison on a real tape: its pages | `blogs/tape_comparison/` |
+| Which recordings of the tape are shown, and how each was made | `site/data/tape_clip04/recordings.yml` |
+| The tool that makes its clips and freeze frames | `tools/tape_media.py` |
 | The build | `tools/sitegen/` |
 
 An article cites a source as `[@key p.8]`; the build numbers it, links it
@@ -77,6 +81,12 @@ the data when the site is built. A device is named there by its maker and
 model, and each name opens a small box with the settings of that capture;
 "Device settings in each capture" says what each control does, from the
 device's manual where one was found.
+
+The comparison on a real tape shows the left edge of the picture, widened
+and slowed, for any two recordings side by side. Each row of
+`recordings.yml` has a switch, `use`, that puts a recording in or leaves it
+out; `tools/tape_media.py` then makes what is missing, and
+`tools/tape_media.py --list` shows how every file name is read.
 
 ## Roadmap
 
@@ -186,9 +196,11 @@ viz/avlib/                    shared library
 tests/                        model invariants, alignment between panels, layout lint, command line
 blogs/<topic>/                article.md, script.md, and build_script.py, which writes script.md
 blogs/evaluation/, blogs/reference/    the website's other pages
+blogs/tape_comparison/        the comparison of recordings of a real tape
 site/                         the website: pages and order (site.yml), sources, template, the evaluation's data
 tools/sitegen/                the website's build: citations, placeholders, charts, tables from the data
 tools/build_site.py, serve_site.py, check_links.py, publish_site.py    build, preview, link check, publish
+tools/tape_media.py           the tape comparison's clips and freeze frames
 tools/docs_index/             scripts that build the reference index
 docs/reference_index.md       how the reference index is organised
 ```

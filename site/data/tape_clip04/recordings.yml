@@ -1,0 +1,210 @@
+# The recordings of one scene of one home tape ("clip04"), and which of them the
+# site shows. This is the matrix the author asked for on 2026-12-24
+# (site/prompt_2026-12-24_tbc_comparison.txt).
+#
+# TO LEAVE A RECORDING OUT, set its `use` to `no` and say `why`. To bring one
+# back, set it to `yes`. Then: ./venv/bin/python tools/tape_media.py
+# (it makes the edge video and the still of every recording that is used and
+# has none yet), and build the site.
+#
+# A recording's deck, its settings and the path its signal took are read from
+# its file name by the rules in tools/sitegen/tape.py. Where a name is wrong
+# or says too little, correct that one row with `as`:
+#     - {use: yes, file: "...", as: {deck: ds555, tbc: "on", path: ["es35v", "component", "card"]}}
+# A new file in the folder is added here by: tools/tape_media.py --scan
+#
+# Nothing here is a measurement, and nothing is added from general knowledge.
+
+# Where the recordings are, and the stretch of each that is shown. Every file
+# name ends in `_VIEW_NOIVTC.mov`, left off below.
+scene:
+  folder: /wintmp/analog_video/clip04_short_full_hstab/trimmed/eval
+  seconds: 11                # the recordings of December 2025 are this long; no clip is shown past it
+  reference: ag1980tbc1-direct-04-01   # every other recording is matched to this one, picture for picture
+  still_at: 7.8              # the second of the scene that every still shows: a plain floor at the left edge, top to bottom
+  search_frames: 40          # how far either side of its expected start a recording is looked for
+  unlike_below: 0.9          # a recording less like the reference than this is pointed out when clips are made
+  no_processor_named: no processor is named
+  left: srmv50tbc0-fora-04           # the two recordings the comparison opens on: one deck and processor, the deck's corrector off and on
+  right: srmv50tbc1-fora-04
+
+# The makers and models of Part 1's devices are taken from that evaluation's
+# devices.yml, by the labels below.
+models_from: sw2_2026-12-20
+
+# The playback decks, as their owner names them.
+decks:
+  ag1980: {maker: Panasonic, model: AG-1980}
+  ds555: {maker: Panasonic, model: AG-DS555}
+  srmv50: {maker: JVC, model: SRMV50}
+
+# What stands between the deck and the recording. `label` is a device of
+# Part 1 (devices.yml). `settings` gives the maker's own name for a setting
+# where Part 1 found one. A device with `open` has not been identified by its
+# owner: its `name` is what a page shows until it is, and `--todo` lists the
+# question.
+devices:
+  card:
+    label: BlackMagicDecklinkStudio4k
+    after: S-Video input       # "direct" in a file name: the capture card with no processor before it
+  machhd: {label: Snell-MachHD, settings: {comb: Comb filter, acc: Analog ACC, sync: Sync}}
+  x50: {label: Leitch-X50, settings: {tbc: Analog TBC}}
+  x75a3d: {label: Leitch-X75-A3d, settings: {tbc: TBC Mode}}
+  fs1: {label: AJA-FS1}
+  dps470: {label: DPS-470}
+  se900: {label: DataVideo-SE-900}
+  stc100: {label: DataVideo-StandardsConverter}
+  es35v: {label: Panasonic-ES35V}
+  fa9100: {label: FORA-FA-9100}
+  ds555: {deck: ds555}         # a deck used as a processor, after another deck
+  leitch:
+    name: a Leitch unit (model to be confirmed)
+    open: "which unit `leitch` is in the recordings of December 2025: the Leitch X75-PQM, the Harris X50 or the Harris X75-A3D"
+  sw:
+    name: 'the unit marked "sw" (to be confirmed)'
+    open: "which device `sw` is"
+  lg:
+    name: 'the unit marked "lg" (to be confirmed)'
+    open: "which device `lg` is, and how it was connected"
+  sonyframestore:
+    name: 'the unit marked "sonyframestore" (to be confirmed)'
+    open: "which device `sonyframestore` is"
+  bmasdi:
+    name: 'the unit marked "bmasdi" (to be confirmed)'
+    open: "which device `bmasdi` is (its one recording is left out: the device was returned)"
+
+# How a setting in a file name is written out. `{value}` stands for its value.
+settings:
+  tbc: TBC
+  nr: Noise reduction
+  setup: Setup
+  sync: Sync
+  comb: Comb
+  acc: ACC
+  tuned: '"TUNED"'
+  finetune: '"FINETUNE_{value}"'
+  mode: '"{value}"'            # "normal" or "extreme" after "dps": shown as the name has it
+values: {"on": "On", "off": "Off"}
+
+# What the owner has not confirmed. Every line here, and every `open` above,
+# completes the sentence "the owner has not said ..."; `build_site.py --todo`
+# lists them and the page shows them. Take a line out when it is settled.
+settings_open:
+  tuned: "what TUNED after a Leitch setting means"
+  finetune: "what FINETUNE_A after `sw` means"
+  sync: "which control of the Snell & Wilcox MACH HD `syncOn` is"
+  mode: "what `normal` and `extreme` after `dps` mean, and whether `dpstbc1` names the same control of the DPS 470"
+open:
+  - "where the signal went in the recording that names a deck and no processor"
+  - "how the last processor's output reached the capture card in the recordings of December 2025 (the file names do not say)"
+  - "how the output of the Panasonic ES35V was recorded where it is the last device named"
+  - "what the one file is that is found by a pattern and not by its name"
+  - "whether the recordings were made from one playback of the tape or from a playback each"
+  - "which version and options of the preprocessing made the clips"
+  - "whether the raw captures of the recordings of December 2025 still exist (without them those recordings have no clipping figure)"
+
+# When each round of recordings was made, by the first word of its file names.
+rounds: {htsab: December 2025, hstab: December 2026}
+
+# Figures that may be typed on a page, because they are not measurements: the
+# recordings' size and rate, and what the media tool does to them.
+constants: ["64 columns", "654 pixels", "486 lines"]
+
+# Black and white clipping, from the owner's reports on the raw captures
+# (tools/tape_media.py --clipping copies the figures to clipping.json). The
+# measured area and the codes are the reports' own, as their briefing gives them.
+clipping:
+  reports: /wintmp/analog_video/clip04_leitch_machhd_bakeoff_20261220/trimmed/hstab_eval
+  windows:
+    - {id: "10-25", seconds: [10, 25], report: bakeoff_clip04_10-25s}
+    - {id: "10-20", seconds: [10, 20], report: bakeoff_clip04_10-20s}
+    - {id: "20-25", seconds: [20, 25], report: bakeoff_clip04_20-25s}
+  file_prefix: clip04_svideo_          # a raw capture's file name, round the words the matrix reads
+  file_suffix: _sdi_trimmed01.mov
+  deck: ds555tbc0
+  take: "04"
+  samples: 319176                      # rows 2 to 469 and columns 30 to 711 of the 720 by 486 frame
+  area: {rows: [2, 469], columns: [30, 711]}
+  codes: {black: 4, white: 1016}       # the lowest and highest luma code in all four captures
+
+# One row for each recording. `start` is the second at which the shown stretch
+# begins: the four recordings of December 2026 are longer, and the scene the
+# others open on is ten seconds into them.
+recordings:
+  - {use: no,  file: "htsab ag1980tbc0 aja 04", why: "Only 6.8 seconds long. The owner's review of January 2026 says black frames were dropped into this capture."}
+  - {use: yes, file: "htsab ag1980tbc0 dpstbc1 04.04"}
+  - {use: yes, file: "htsab ag1980tbc0 dvstc100setup0 04"}
+  - {use: yes, file: "htsab ag1980tbc0 dvtbc1 04"}
+  - {use: yes, file: "htsab ag1980tbc0 es35v 04"}
+  - {use: yes, file: "htsab ag1980tbc0 fora 04.01"}
+  - {use: no,  file: "htsab ag1980tbc0 fora 04.02", why: "A repeat take: an earlier take of the same deck and path is shown. The owner's review of January 2026 says to ignore this one."}
+  - {use: yes, file: "htsab ag1980tbc0 fora aja 04"}
+  - {use: yes, file: "htsab ag1980tbc0 fora component leitch tbc1 04"}
+  - {use: no,  file: "htsab ag1980tbc0 leitchtbc1 04", why: "Only 5.4 seconds long."}
+  - {use: yes, file: "htsab ag1980tbc0 machhd 04"}
+  - {use: yes, file: "htsab ag1980tbc0 sonyframestore 04"}
+  - {use: yes, file: "htsab ag1980tbc0 sw 04"}
+  - {use: yes, file: "htsab ag1980tbc0 sw composite leitchtbc0 04"}
+  - {use: yes, file: "htsab ag1980tbc0 sw composite leitchtbc1 04"}
+  - {use: yes, file: "htsab ag1980tbc1 aja 04.01"}
+  - {use: no,  file: "htsab ag1980tbc1 aja 04.02", why: "A repeat take: an earlier take of the same deck and path is shown. The owner's review of January 2026 says to ignore this one."}
+  - {use: no,  file: "htsab ag1980tbc1 bmasdi 04", why: "The device was returned, so the owner's review of January 2026 leaves it out."}
+  - {use: yes, file: "htsab ag1980tbc1 direct 04.01"}
+  - {use: no,  file: "htsab ag1980tbc1 direct 04.02", why: "A repeat take: an earlier take of the same deck and path is shown. The owner's review of January 2026 says to ignore this one."}
+  - {use: yes, file: "htsab ag1980tbc1 dpstbc1 04.01"}
+  - {use: no,  file: "htsab ag1980tbc1 dpstbc1 04.02", why: "A repeat take: an earlier take of the same deck and path is shown. The owner's review of January 2026 says to ignore this one."}
+  - {use: yes, file: "htsab ag1980tbc1 ds555tbc1 direct 04"}
+  - {use: yes, file: "htsab ag1980tbc1 dvstc100setup0 04"}
+  - {use: yes, file: "htsab ag1980tbc1 dvtbc1 04"}
+  - {use: yes, file: "htsab ag1980tbc1 es35v 04"}
+  - {use: yes, file: "htsab ag1980tbc1 fora 04"}
+  - {use: yes, file: "htsab ag1980tbc1 fora aja 04"}
+  - {use: yes, file: "htsab ag1980tbc1 leitchtbc0 04"}
+  - {use: yes, file: "htsab ag1980tbc1 leitchtbc1 04.01"}
+  - {use: no,  file: "htsab ag1980tbc1 leitchtbc1 04.02", why: "A repeat take: an earlier take of the same deck and path is shown. The owner's review of January 2026 says to ignore this one."}
+  - {use: yes, file: "htsab ag1980tbc1 machhd 04"}
+  - {use: no,  file: "htsab ag1980tbc1 sw 04", why: "Only 1.9 seconds long."}
+  - {use: yes, file: "htsab ag1980tbc1 sw composite leitchtbc1 04"}
+  - {use: yes, file: "htsab ds555tbc0 dpsextreme 04"}
+  - {use: yes, file: "htsab ds555tbc0 dpsnormal 04"}
+  - {use: yes, file: "htsab ds555tbc0 dvtbc1 04"}
+  - {use: yes, file: "htsab ds555tbc0 ES35 leitchtbc0TUNED 04"}
+  - {use: yes, file: "htsab ds555tbc0 ES35 leitchtbc1TUNED 04"}
+  - {use: yes, file: "htsab ds555tbc0 ES35V  swFINETUNE_A 04.02"}
+  - {use: yes, file: "htsab ds555tbc0 ES35V component 04"}
+  - {use: yes, file: "htsab ds555tbc0 leitchtbc1 04.01"}
+  - {use: no,  file: "htsab ds555tbc0 leitchtbc1 04.02", why: "A repeat take: an earlier take of the same deck and path is shown. The owner's review of January 2026 says to ignore this one."}
+  - {use: no,  file: "htsab ds555tbc0 leitchtbc1 04.03", why: "A repeat take: an earlier take of the same deck and path is shown. The owner's review of January 2026 says to ignore this one."}
+  - {use: yes, file: "htsab ds555tbc0 leitchtbc1TUNED 04"}
+  - {use: yes, file: "htsab ds555tbc0 lg leitchtbc0 04"}
+  - {use: yes, file: "htsab ds555tbc0 swFINETUNE_A 04"}
+  - {use: yes, file: "htsab ds555tbc1 aja 04"}
+  - {use: yes, file: "htsab ds555tbc1 direct 04"}
+  - {use: yes, file: "htsab ds555tbc1 dvtbc1 04"}
+  - {use: yes, file: "htsab ds555tbc1 ES35V leitchtbc0TUNED 04"}
+  - {use: yes, file: "htsab ds555tbc1 ES35V leitchtbc1TUNED 04"}
+  - {use: yes, file: "htsab ds555tbc1 fora 04"}
+  - {use: yes, file: "htsab ds555tbc1 leitchtbc0 04.01"}
+  - {use: no,  file: "htsab ds555tbc1 leitchtbc0 04.02", why: "A repeat take: an earlier take of the same deck and path is shown. The owner's review of January 2026 says to ignore this one."}
+  - {use: yes, file: "htsab ds555tbc1 leitchtbc0TUNED 04"}
+  - {use: yes, file: "htsab ds555tbc1 leitchtbc1 04.01"}
+  - {use: no,  file: "htsab ds555tbc1 leitchtbc1 04.02", why: "A repeat take: an earlier take of the same deck and path is shown. The owner's review of January 2026 says to ignore this one."}
+  - {use: no,  file: "htsab ds555tbc1 leitchtbc1 04.03", why: "A repeat take: an earlier take of the same deck and path is shown. The owner's review of January 2026 says to ignore this one."}
+  - {use: yes, file: "htsab ds555tbc1 leitchtbc1TUNED 04"}
+  - {use: yes, file: "htsab ds555tbc1 lg leitchtbc1 04"}
+  - {use: yes, file: "htsab ds555tbc1 sw 04"}
+  - {use: yes, file: "htsab ds555tbc1nr1 dpsextreme 04"}
+  - {use: yes, file: "htsab ds555tbc1nr1 dpsnormal 04"}
+  - {use: yes, file: "htsab ds555tbc1nr1 es35v component direct 04"}
+  - {use: yes, file: "htsab ds555tbc1nr1 ES35V sw FINETUNE_A 04.01"}
+  - {use: yes, file: "htsab ds555tbc1nr1 swFINETUNE_A 04"}
+  # One more file is in the folder. Its name holds the tape's title, so it is found by the shape of its name
+  # (three capitals and a figure after the first word) and nothing of the name is written here.
+  - {use: no,  id: one-more-file, pattern: "htsab [A-Z][A-Z][A-Z][0-9]*", why: "What this file is has not been confirmed."}
+  - {use: yes, file: "htsab srmv50tbc0 fora 04"}
+  - {use: yes, file: "htsab srmv50tbc1 04"}
+  - {use: yes, file: "htsab srmv50tbc1 fora 04"}
+  - {use: yes, file: "hstab ds555tbc0 Leitch-X50_tbcOff 04", start: 10}
+  - {use: yes, file: "hstab ds555tbc0 Leitch-X50_tbcOn 04", start: 10}
+  - {use: yes, file: "hstab ds555tbc0 Leitch-X75-A3d_tbcOn 04", start: 10}
+  - {use: yes, file: "hstab ds555tbc0 machhd_syncOn_combOn_accOn 04", start: 10}

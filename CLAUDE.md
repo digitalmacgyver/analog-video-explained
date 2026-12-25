@@ -20,7 +20,8 @@ and plan.
 
 The articles are also a website (`site/`, built by `tools/build_site.py`):
 the nine explainers, an evaluation of real video processors on a perfect
-test signal (Part 1; Part 2, on real tapes, is planned), a glossary, the
+test signal (Part 1), a comparison of recordings of one home tape through
+many decks and processors (the start of Part 2; more tapes are planned), a glossary, the
 NTSC numbers and the sources. Its plan and status are `site/master_plan.md`;
 the author's request for it is `site/prompt_2026-12-24.txt`.
 
@@ -39,6 +40,8 @@ engineer would want but a newcomer does not need.
 | Reference index (open `INDEX.md` first) | `/wintmp/analog_video/docs/_index/` |
 | The built website | `/wintmp/analog_video/blog/site/` |
 | The evaluation's pictures (crops of each capture) | `/wintmp/analog_video/blog/evaluation/` |
+| The tape comparison's clips and freeze frames | `/wintmp/analog_video/blog/tape_comparison/` |
+| The recordings of the tape (read-only; the owner's) | `/wintmp/analog_video/clip04_short_full_hstab/trimmed/eval/` |
 | Manim working cache | `./media/` (gitignored, safe to delete) |
 
 Repo layout:
@@ -52,8 +55,10 @@ tests/                         pytest: model invariants, alignment, layout lint
 tools/docs_index/              scripts and agent brief that build the reference index
 blogs/<topic>/article.md       blog post;  script.md = narration script (written by build_script.py there)
 blogs/evaluation/, blogs/reference/   the website's other pages
+blogs/tape_comparison/         the comparison of recordings of a real tape (Part 2)
 site/                          the website: site.yml (pages, order, what is open), sources/, templates/, static/, data/
 tools/sitegen/                 the website's build; tools/build_site.py, serve_site.py, check_links.py, publish_site.py run it
+tools/tape_media.py            makes the tape comparison's clips and freeze frames from the matrix site/data/tape_clip04/recordings.yml
 docs/reference_index.md        how the reference index is organised and rebuilt
 ```
 
@@ -115,6 +120,8 @@ Always run from the repo root with the venv's interpreter.
 ./venv/bin/python tools/serve_site.py               # preview at http://127.0.0.1:8765/ (serves parts of files, so videos can be jumped about in)
 ./venv/bin/python tools/check_links.py              # fetch every outside link once -> site/link_check.json
 ./venv/bin/python tools/publish_site.py             # the built folder as one commit on gh-pages; never pushes (then, on the author's word: git push --force origin gh-pages)
+./venv/bin/python tools/tape_media.py --list        # the tape comparison: every recording, whether it is used, and how its file name is read
+./venv/bin/python tools/tape_media.py               # make the clip and freeze frame of each used recording that has none (about 10 minutes for all; --force, --only ID, --scan, --clipping)
 ./venv/bin/python tools/docs_index/extract_pages.py # (re)extract reference pages
 ./venv/bin/python tools/docs_index/build_index.py   # regenerate INDEX.md, topics/ and all_facts.json from every entry
 ```
@@ -359,6 +366,62 @@ Always run from the repo root with the venv's interpreter.
   semicolon share a row, so word a table's cells to match.
 - No personal name, email or local path on any page: the check reads the
   name and email from `git config` and fails if either appears.
+- **The comparison on a real tape** (the author's request of 2026-12-24,
+  `site/prompt_2026-12-24_tbc_comparison.txt`) is two pages under
+  `blogs/tape_comparison/`: the left edge of one scene of a home tape
+  through many decks and processors, shown side by side for the reader to
+  judge, and the black and white clipping of four of those recordings.
+  **No figure of stability is given**: the owner tried to measure the edge
+  and set the figures aside.
+- **`site/data/tape_clip04/recordings.yml` is the matrix**: one row for
+  each recording, with `use: yes` or `use: no` (and `why`). After changing
+  a switch run `tools/tape_media.py`, then build. A recording's deck, its
+  settings and its path are read from its file name by the rules in
+  `tools/sitegen/tape.py` (`parse_name`; the rules are the owner's); a name
+  that is wrong is corrected on its row with `as:`. Decks, devices and
+  settings are spelled out in the same file, and a device whose model the
+  owner has not confirmed has `open:` and is shown under the word its file
+  name uses. Never guess a model: ask.
+- **The clips** (`tools/sitegen/tape_media.py`): each recording is matched
+  to one reference recording by the content of its pictures, all are cut to
+  the stretch they share, and each becomes the left 64 columns, six times
+  as wide, at a quarter speed, with a band of words above (H.264, about
+  2 MB), and a freeze frame of one picture taken before compression. What
+  was made is recorded in `media.json`, which the pages are built from:
+  each clip's entry says what it was made with (`made`), a clip is made
+  again when its cut or its band changes, and the build stops on a clip
+  that is behind the matrix (after `--only`, or a changed label). A device
+  may put the whole picture a little to one side, and in a panning scene
+  that pulls a match a frame off, so the match tries the picture moved
+  sideways too (`offset`; one recording needs it). The band is drawn in
+  Noto Sans, which has no arrow: a test fails on a character the font lacks.
+- **Nothing counted or measured on those pages is typed**:
+  `{{tape-count ...}}`, `{{tape-fact ...}}`, `{{tape-clipping ...}}`
+  (`tools/sitegen/tapepages.py`). Clipping figures come only from the
+  owner's reports on the raw captures (`tape_media.py --clipping` copies
+  them to `clipping.json` without file names or paths); the prepared copies
+  the clips are made from cannot show clipping. A test holds each sentence
+  on the clipping page to the figures.
+- **It is a home video.** One file's name holds the tape's title, so the
+  matrix finds that file by the shape of its name and no word of it is
+  written in the repo, a test included: the words are read from the folder
+  when a check needs them (`Matrix.private_words`), and `build_site.py
+  --check` and `publish_site.py` look for them in every page beside the
+  author's name. The clips show people at moments, widened, so nothing of
+  them is pushed without the author's word, and whole frames never go on
+  the site. The freeze frame is a moment with only floor at the left edge,
+  and the viewer opens on it.
+- The built folder is published whole, so the build takes out of
+  `media/tape/` every clip that no page shows: a recording switched off in
+  the matrix, or a page made a draft, leaves the site at the next build.
+- What the pages say of the preparation and of compression is only what
+  the owner's briefing measured or what can be checked on the page. A word
+  in a file name that is not known to be a setting (`dpsnormal`) is shown
+  as the name has it, in quotation marks, and listed as open.
+- The viewer is `{{tape-compare}}` with `site/static/compare.js`: two
+  videos kept on the same picture, any recording on either side, in one
+  order everywhere (deck by deck). Without scripts each video plays by its
+  own controls.
 - The line rate is written 15,734.26 everywhere on the site.
 - The site's icon is drawn by the build, not kept as a file
   (`tools/sitegen/favicon.py`): the wobbling picture that opens chapters 2

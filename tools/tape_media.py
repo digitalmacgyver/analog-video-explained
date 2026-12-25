@@ -1,0 +1,84 @@
+#!/usr/bin/env python
+"""Make the edge videos and stills of the comparison on a real tape.
+
+    ./venv/bin/python tools/tape_media.py            every recording that is switched on and has no clip yet
+    ./venv/bin/python tools/tape_media.py --force    all of them again
+    ./venv/bin/python tools/tape_media.py --only ID  one or more, by the id in the first column of --list
+    ./venv/bin/python tools/tape_media.py --list     every recording, whether it is used, and how its name is read
+    ./venv/bin/python tools/tape_media.py --scan     rows for files in the folder that the matrix does not have
+    ./venv/bin/python tools/tape_media.py --clipping copy the clipping figures out of the reports on the raw captures
+
+Which recordings are used is set in site/data/tape_clip04/recordings.yml
+(`use: yes` or `use: no` on each row). Each used recording is matched to one
+reference recording by its pictures, all are cut to the same stretch of the
+scene, and each becomes a small video of its left edge (64 columns, six times
+as wide, a quarter of the speed) and a still of the same picture.
+
+The clips go to blogs/tape_comparison/media/edge/ (a link to the share), and
+what was made is recorded in site/data/tape_clip04/media.json, which the site
+is built from.
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+
+from sitegen import tape, tape_media, tapepages  # noqa: E402
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--list", action="store_true", help="print every recording and stop")
+    parser.add_argument("--scan", action="store_true", help="print rows for files the matrix does not have, and stop")
+    parser.add_argument("--clipping", action="store_true",
+                        help="write site/data/tape_clip04/clipping.json from the reports on the raw captures, and stop")
+    parser.add_argument("--only", nargs="+", metavar="ID", help="make these recordings only")
+    parser.add_argument("--force", action="store_true", help="make clips again even if they exist")
+    parser.add_argument("--jobs", type=int, default=2, help="clips made at once (default 2)")
+    parser.add_argument("--crf", type=int, default=tape_media.CRF,
+                        help=f"how hard the video is compressed; lower is bigger and closer (default {tape_media.CRF})")
+    args = parser.parse_args(argv)
+
+    matrix = tape.Matrix.load(ROOT)
+    if args.list:
+        for row in matrix.rows:
+            words = "(found by a pattern; its name is not written down)" if row.pattern else matrix.label(row)
+            print(f"{'yes' if row.use else 'no ':3}  {row.id:48}  {words}" + (f"  [{row.why}]" if not row.use else ""))
+        print(f"{len(matrix.used)} of {len(matrix.rows)} recordings are used")
+        return 0
+    if args.scan:
+        rows = tape_media.scan(ROOT)
+        print("\n".join(rows) if rows else "The matrix has a row for every file in the folder.")
+        return 0
+    if args.clipping:
+        import json
+        figures = tapepages.clipping_from_reports(Path(matrix.raw["clipping"]["reports"]), matrix)
+        target = ROOT / tape.DATA / "clipping.json"
+        target.write_text(json.dumps(figures, indent=1) + "\n", encoding="utf-8")
+        for window in figures["windows"]:
+            print(f"seconds {window['seconds'][0]} to {window['seconds'][1]}: "
+                  + "; ".join(f"{c['recording']} black {c['black']:.0f} white {c['white']:.0f}" for c in window["clips"]))
+        print(f"written to {target.relative_to(ROOT)}")
+        return 0
+    if not (ROOT / tape_media.MEDIA).is_dir():
+        print(f"{tape_media.MEDIA} does not exist. It is a link to the folder on the share that the clips go to;\n"
+              f"make the folder and the link first.", file=sys.stderr)
+        return 2
+    unknown = [name for name in args.only or [] if name not in {row.id for row in matrix.used}]
+    if unknown:
+        print("not a recording that is used: " + ", ".join(unknown), file=sys.stderr)
+        return 2
+    made = tape_media.make(ROOT, only=args.only, force=args.force, jobs=args.jobs, crf=args.crf)
+    total = sum(clip.get("bytes", 0) for clip in made["clips"].values())
+    print(f"{len(made['clips'])} recordings, {made['frames']} pictures each from picture {made['first']} of the "
+          f"reference, {made['seconds']} s as shown; {total / 1e6:.1f} MB of video in all")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

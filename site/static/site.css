@@ -372,6 +372,84 @@ dl.all-sources .source-note { display: block; color: var(--muted); font-size: 0.
 .is-home .title { margin-bottom: 1.6rem; }
 .is-home article { max-width: var(--wide); }
 
+/* ---- two recordings of a tape side by side ------------------------------------------------
+   The viewer is a television's dark surround in either theme, as the pictures on it are. */
+.prose figure.compare { width: fit-content; max-width: 100%; margin: 1.6rem 0 2rem; padding: 0.9rem 1rem 1rem;
+  background: var(--screen); color: var(--screen-ink); border-radius: 8px; }
+.compare button, .compare select { font: inherit; font-size: 0.86rem; line-height: 1.3; color: var(--screen-ink);
+  background: #1A222D; border: 1px solid var(--screen-line); border-radius: 4px; padding: 0.32rem 0.6rem; }
+.compare button { cursor: pointer; white-space: nowrap; }
+.compare button:hover, .compare select:hover { border-color: #FFB000; }
+.compare :focus-visible { outline-color: #FFB000; }
+.compare-pick { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0.6rem 0.8rem;
+  align-items: end; margin-bottom: 0.9rem; }
+.compare-side { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 0.4rem; align-items: center; }
+.compare-side label { grid-column: 1 / -1; font-weight: 700; font-size: 0.86rem; }
+.compare-now { font-weight: 400; }
+.compare-side select { width: 100%; min-width: 0; text-overflow: ellipsis; }
+.compare-step { display: inline-flex; gap: 0.3rem; }
+.compare-swap { align-self: end; }
+.compare-stage { display: flex; justify-content: center; align-items: flex-start; gap: 1rem; border-radius: 4px; }
+.compare-panel { flex: 0 1 384px; min-width: 0; }
+.compare-panel video { display: block; width: 100%; height: auto; background: #000; cursor: pointer; }
+.prose .compare-about { margin: 0.5rem 0 0; max-width: none; font-size: 0.82rem; line-height: 1.4; }
+.compare-deck { display: block; font-weight: 700; }
+.compare-path { display: block; }
+.compare-file { display: block; color: #9AA7B4; }
+.compare-file a { color: #7DD3FC; }
+.compare-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.6rem; margin-top: 0.9rem;
+  padding-top: 0.8rem; border-top: 1px solid var(--screen-line); }
+.compare-bar[hidden] { display: none; }
+.compare .compare-play { min-width: 4.6rem; background: #FFB000; border-color: #FFB000; color: #10151C; font-weight: 700; }
+.compare-scrub { flex: 1 1 10rem; min-width: 6rem; accent-color: #FFB000; }
+.compare-at { min-width: 9.5rem; font-size: 0.86rem; font-variant-numeric: tabular-nums; color: #9AA7B4; }
+.compare-speed { font-size: 0.86rem; display: inline-flex; align-items: center; gap: 0.4rem; }
+@media (max-width: 40rem) {
+  .compare-pick { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .compare-swap { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
+  .compare-side { grid-template-columns: minmax(0, 1fr); }
+  .compare-stage { gap: 0.5rem; }
+  .prose figure.compare { padding: 0.7rem 0.6rem 0.8rem; }
+  .compare-at { min-width: 0; }
+}
+.compare:fullscreen { width: 100%; max-width: none; margin: 0; border-radius: 0; overflow: auto; display: flex;
+  flex-direction: column; justify-content: center; }
+.compare:fullscreen .compare-panel { flex: 0 1 auto; }
+.compare:fullscreen .compare-panel video { width: auto; height: calc(100vh - 15rem); max-width: 46vw; }
+
+/* the freeze frames: the same picture from every recording */
+.stills { margin: 1.4rem 0 2rem; }
+.stills-group { margin: 0 0 1.5rem; }
+.prose .stills-deck { margin: 0 0 0.5rem; font-weight: 700; max-width: none; }
+.stills-row { display: flex; flex-wrap: wrap; gap: 1rem 0.8rem; align-items: flex-start; }
+.prose figure.still { width: 9.6rem; margin: 0; }
+.still-picture { display: block; overflow: hidden; background: #000; border-radius: 3px; }
+.still-picture img { display: block; width: 100%; height: auto; }
+.still figcaption { margin-top: 0.35rem; font-size: 0.78rem; line-height: 1.3; color: var(--ink); max-width: none; }
+.still-to { display: flex; gap: 0.3rem; margin-top: 0.35rem; }
+.still-to button { font: inherit; font-size: 0.78rem; line-height: 1.2; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 4px; padding: 0.2rem 0.55rem; cursor: pointer; }
+.still-to button:hover { border-color: var(--signal-mark); }
+@media (pointer: coarse) {
+  .compare button, .compare select, .still-to button { min-height: 44px; }
+}
+@media (max-width: 34rem) { .prose figure.still { width: calc(50% - 0.4rem); } }
+
+/* the drawing of what an edge clip is cut from */
+.prose figure.strip-drawing { margin: 1.4rem 0 1.6rem; }
+.strip-drawing svg { display: block; max-width: 100%; height: auto; overflow: visible; }
+.strip-drawing text { font-family: inherit; font-size: 12.5px; fill: var(--muted); }
+.strip-drawing .sd-in { fill: #E8EDF2; }
+.strip-drawing .sd-picture { fill: #4A5665; }
+.strip-drawing .sd-cut { fill: #FFB000; opacity: 0.6; }
+.strip-drawing .sd-blank { fill: #000; }
+.strip-drawing .sd-edge { fill: none; stroke: #FFB000; stroke-width: 2; stroke-linejoin: round; }
+.strip-drawing .sd-arrow { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.strip-drawing .sd-head { fill: var(--muted); }
+.prose .open-list { max-width: var(--text); }
+table.recordings { font-size: 0.84rem; }
+table.recordings th[scope="row"], table.recordings td.when { white-space: nowrap; }
+
 /* ---- the foot of every page ------------------------------------------------------------------------ */
 .site-foot { border-top: 1px solid var(--line); padding: 1.6rem clamp(1rem, 4vw, 3rem) 2.5rem; font-size: 0.88rem; color: var(--muted); }
 .site-foot p { margin: 0 0 0.4rem; max-width: 60rem; }
@@ -379,6 +457,6 @@ dl.all-sources .source-note { display: block; color: var(--muted); font-size: 0.
 
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 @media print {
-  .site-head, .rail, .acts, .onward, .site-foot, .video video { display: none; }
+  .site-head, .rail, .acts, .onward, .site-foot, .video video, .compare, .still-to { display: none; }
   body { background: #fff; color: #000; }
 }

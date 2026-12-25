@@ -171,3 +171,12 @@ video-compare:
   verified: '2026-12-24'
   checked: The address is the origin of the local copy of the code that produced the measurements on these pages.
   note: The code that located the chart in each recording and measured it, with the table of tolerance bands and an explanation of every unit.
+
+capture-eval:
+  short: vhs_capture_pipeline_eval (the measurement code)
+  cite: "vhs_capture_pipeline_eval project. *Tools for checking captures of analog video made from VHS tapes: clipping, levels, timebase, noise and audio* (source code and documentation)."
+  url: https://github.com/digitalmacgyver/vhs_capture_pipeline_eval
+  host: project
+  verified: '2026-12-24'
+  checked: Fetched 2026-12-24, and it answers. The address is the origin of the local copy of the code that produced the clipping figures on these pages; the method of the clipping count and of the edge finder are in its README_generate_capture_settings.md on the default branch.
+  note: The program that counted the samples stuck at black and at white in the recordings of a home tape, and that tried to measure the picture's left edge. Its documentation describes both methods and their limits.

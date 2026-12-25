@@ -1,0 +1,119 @@
+{
+ "windows": [
+  {
+   "id": "10-25",
+   "seconds": [
+    10,
+    25
+   ],
+   "clips": [
+    {
+     "recording": "ds555tbc0-machhd-syncon-combon-accon-04",
+     "black": 1197.89,
+     "white": 565.62,
+     "chroma": 0.0,
+     "settings": "Analog pedestal in enabled, black +0.0 mV, contrast +0.0 dB"
+    },
+    {
+     "recording": "ds555tbc0-leitch-x50-tbcoff-04",
+     "black": 1603.81,
+     "white": 1746.38,
+     "chroma": 0.0,
+     "settings": "its settings are not recorded"
+    },
+    {
+     "recording": "ds555tbc0-leitch-x75-a3d-tbcon-04",
+     "black": 2072.86,
+     "white": 2582.54,
+     "chroma": 0.0,
+     "settings": "its settings are not recorded"
+    }
+   ],
+   "made": "2026-12-21"
+  },
+  {
+   "id": "10-20",
+   "seconds": [
+    10,
+    20
+   ],
+   "clips": [
+    {
+     "recording": "ds555tbc0-machhd-syncon-combon-accon-04",
+     "black": 1007.47,
+     "white": 425.88,
+     "chroma": 0.0,
+     "settings": "Analog pedestal in enabled, black +0.0 mV, contrast +0.0 dB"
+    },
+    {
+     "recording": "ds555tbc0-leitch-x50-tbcon-04",
+     "black": 1284.39,
+     "white": 1098.3,
+     "chroma": 0.0,
+     "settings": "its settings are not recorded"
+    },
+    {
+     "recording": "ds555tbc0-leitch-x50-tbcoff-04",
+     "black": 1306.0,
+     "white": 1078.32,
+     "chroma": 0.0,
+     "settings": "its settings are not recorded"
+    },
+    {
+     "recording": "ds555tbc0-leitch-x75-a3d-tbcon-04",
+     "black": 1617.45,
+     "white": 1772.74,
+     "chroma": 0.0,
+     "settings": "its settings are not recorded"
+    }
+   ],
+   "made": "2026-12-21"
+  },
+  {
+   "id": "20-25",
+   "seconds": [
+    20,
+    25
+   ],
+   "clips": [
+    {
+     "recording": "ds555tbc0-machhd-syncon-combon-accon-04",
+     "black": 1577.45,
+     "white": 844.17,
+     "chroma": 0.0,
+     "settings": "Analog pedestal in enabled, black +0.0 mV, contrast +0.0 dB"
+    },
+    {
+     "recording": "ds555tbc0-leitch-x50-tbcoff-04",
+     "black": 2197.45,
+     "white": 3078.04,
+     "chroma": 0.0,
+     "settings": "its settings are not recorded"
+    },
+    {
+     "recording": "ds555tbc0-leitch-x75-a3d-tbcon-04",
+     "black": 2980.63,
+     "white": 4196.75,
+     "chroma": 0.0,
+     "settings": "its settings are not recorded"
+    }
+   ],
+   "made": "2026-12-21"
+  }
+ ],
+ "samples": 319176,
+ "codes": {
+  "black": 4,
+  "white": 1016
+ },
+ "area": {
+  "rows": [
+   2,
+   469
+  ],
+  "columns": [
+   30,
+   711
+  ]
+ }
+}

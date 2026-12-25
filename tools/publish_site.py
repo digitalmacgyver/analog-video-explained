@@ -48,7 +48,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--repo", type=Path, default=ROOT, help="the repo to make the branch in")
     args = ap.parse_args(argv)
 
-    problems = build.check_output(args.site, author_names(args.repo), media=True)
+    problems = build.check_output(args.site, author_names(args.repo) + build.private_names(args.repo), media=True)
     for problem in problems:
         print("PROBLEM:", problem)
     if problems:

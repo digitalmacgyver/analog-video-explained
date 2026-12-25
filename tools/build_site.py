@@ -65,7 +65,8 @@ def main(argv: list[str] | None = None) -> int:
     if report.todos:
         print(f"{len(report.todos)} things still open (see --todo)")
     if args.check:
-        problems = build.check_output(args.out, author_names(), media=not args.no_media, drafts=report.drafts)
+        problems = build.check_output(args.out, author_names() + build.private_names(ROOT),
+                                      media=not args.no_media, drafts=report.drafts)
         for problem in problems:
             print("PROBLEM:", problem)
         print(f"{len(problems)} problems")

@@ -171,8 +171,22 @@ shelves:
 
   - id: evaluation-part-2
     title: "Part 2: real tapes"
-    intro: Planned. These will show how the same devices cope when the signal is not perfect.
+    intro: One scene of a home tape through many decks and processors, compared by eye. More tapes are planned.
     pages:
+      - id: tape-edge
+        title: The left edge of a home tape, path by path
+        slug: evaluation/tape-left-edge
+        source: blogs/tape_comparison/left_edge.md
+        summary: One scene of a VHS home recording, played on three decks and recorded through a set of processors. Put any two recordings side by side and judge the steadiness of the picture's left edge by eye.
+        series: tape-part-2
+        related: [videotape, tbc]
+      - id: tape-clipping
+        title: Black and white clipping on a home tape
+        slug: evaluation/tape-clipping
+        source: blogs/tape_comparison/clipping.md
+        summary: How much of the same scene was cut off at black and at white through four processor paths, counted on the recordings as they were captured.
+        series: tape-part-2
+        related: [eval-levels]
       - id: eval-good-tape
         title: A well mastered commercial tape
         slug: evaluation/a-well-mastered-tape

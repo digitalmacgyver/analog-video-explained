@@ -1,0 +1,344 @@
+"""The comparison on a real tape: what the pages are given by the build.
+
+The viewer, the freeze frames, the tables and every count and figure are
+written by the build from the matrix (`recordings.yml`), from what the media
+tool recorded (`media.json`) and from the copy of the clipping figures
+(`clipping.json`). Nothing of them is typed into a page.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+import pytest
+from bs4 import BeautifulSoup
+
+from sitegen import config, render, tape, tapepages
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+@pytest.fixture(scope="module")
+def pages() -> tapepages.TapePages:
+    return tapepages.TapePages.load(ROOT)
+
+
+@pytest.fixture(scope="module")
+def ctx():
+    site = config.load_site(ROOT)
+    return render.Context(page=site.pages["tape-edge"], site=site, todos=[], assets=[])
+
+
+def soup_of(html: str) -> BeautifulSoup:
+    return BeautifulSoup(html, "html.parser")
+
+
+def in_order(pages) -> list[str]:
+    """The recordings that are used, deck by deck: the order of the lists, the freeze frames and the table."""
+    ids = [row.id for _, rows in pages.groups() for row in rows]
+    assert sorted(ids) == sorted(row.id for row in pages.matrix.used)
+    return ids
+
+
+# ---- the viewer ----------------------------------------------------------------------------
+
+def test_each_side_of_the_viewer_offers_every_recording_that_is_used_and_no_other(pages, ctx):
+    soup = soup_of(pages.shortcodes()["tape-compare"]([], ctx))
+    used = in_order(pages)
+    for side in ("left", "right"):
+        select = soup.select_one(f'select[data-side="{side}"]')
+        assert [o["value"] for o in select.find_all("option")] == used
+    assert len(soup.find_all("video")) == 2
+
+
+def test_the_recordings_are_offered_under_their_deck_and_its_settings(pages, ctx):
+    soup = soup_of(pages.shortcodes()["tape-compare"]([], ctx))
+    groups = [g["label"] for g in soup.select_one('select[data-side="left"]').find_all("optgroup")]
+    assert groups[0] == "Panasonic AG-1980, TBC off"
+    assert "Panasonic AG-DS555, TBC on, noise reduction on" in groups and "JVC SRMV50, TBC on" in groups
+    assert len(groups) == len(set(groups))
+    first = soup.select_one('select[data-side="left"] optgroup option')
+    assert "Panasonic" not in first.get_text() or "ES35V" in first.get_text()     # an option is the path, not the deck again
+
+
+def test_the_viewer_starts_on_the_two_recordings_the_matrix_names(pages, ctx):
+    soup = soup_of(pages.shortcodes()["tape-compare"]([], ctx))
+    scene = pages.matrix.scene
+    for side in ("left", "right"):
+        chosen = soup.select_one(f'select[data-side="{side}"] option[selected]')
+        assert chosen["value"] == scene[side]
+        video = soup.select_one(f'.compare-panel[data-side="{side}"] video')
+        assert video.find("source")["src"].endswith(f"media/tape/{scene[side]}.mp4")
+        assert video["poster"].endswith(f"media/tape/{scene[side]}.png")
+        assert video.get("aria-label")
+        said = soup.select_one(f'.compare-side[data-side="{side}"] label').get_text(" ", strip=True)
+        assert pages.matrix.deck_label(pages.matrix.row(scene[side])) in said      # the list shows only the path
+    assert scene["left"] != scene["right"]
+
+
+def test_the_viewer_carries_what_its_script_needs_for_every_recording(pages, ctx):
+    soup = soup_of(pages.shortcodes()["tape-compare"]([], ctx))
+    data = json.loads(soup.select_one("script.compare-data").string)
+    assert [clip["id"] for clip in data["clips"]] == in_order(pages)       # so "Next" follows the list
+    one = data["clips"][0]
+    assert set(one) >= {"id", "deck", "path", "video", "still", "mb"}
+    assert data["frames"] == pages.made["frames"] and data["still"] == pages.made["still"]
+    assert abs(data["fps"] - 15000 / 1001) < 1e-6
+    figure = soup.select_one("figure.compare")
+    assert figure.find("script", src=True)["src"].endswith("assets/compare.js")
+
+
+def test_a_reader_without_scripts_still_has_two_videos_with_controls(pages, ctx):
+    soup = soup_of(pages.shortcodes()["tape-compare"]([], ctx))
+    assert all(video.has_attr("controls") for video in soup.find_all("video"))
+    assert soup.select_one(".compare-bar").has_attr("hidden")          # the shared controls appear when the script runs
+
+
+def test_every_clip_and_still_the_pages_show_is_handed_to_the_build_to_copy(pages, ctx):
+    pages.shortcodes()["tape-compare"]([], ctx)
+    wanted = dict((where, src) for src, where in pages.media)
+    for row in pages.matrix.used:
+        assert wanted[f"media/tape/{row.id}.mp4"].name == f"{row.id}.mp4"
+        assert wanted[f"media/tape/{row.id}.png"].name == f"{row.id}.png"
+
+
+# ---- the freeze frames ---------------------------------------------------------------------
+
+def test_there_is_a_freeze_frame_of_every_recording_that_is_used_each_described_in_words(pages, ctx):
+    soup = soup_of(pages.shortcodes()["tape-stills"]([], ctx))
+    stills = soup.select("figure.still")
+    assert [s["data-id"] for s in stills] == in_order(pages)
+    for still in stills:
+        img = still.find("img")
+        assert img["alt"].strip() and img["loading"] == "lazy" and img["width"] and img["height"]
+        assert {b["data-to"] for b in still.find_all("button")} == {"left", "right"}
+
+
+# ---- the tables ----------------------------------------------------------------------------
+
+def test_the_table_of_recordings_has_a_row_for_each_that_is_used(pages, ctx):
+    soup = soup_of(pages.shortcodes()["tape-recordings"]([], ctx))
+    rows = soup.select("tbody tr")
+    assert len(rows) == len(pages.matrix.used)
+    heads = [th.get_text(" ", strip=True) for th in soup.select("thead th")]
+    assert heads[:4] == ["Deck", "Deck's TBC", "Deck's noise reduction", "From the deck's S-Video output to the recording"]
+    cells = [td.get_text(" ", strip=True) for td in rows[0].find_all(["th", "td"])]
+    assert cells[0] == "Panasonic AG-1980" and cells[1] == "off" and cells[2] == "not recorded"
+
+
+def test_the_table_of_what_is_left_out_says_why(pages, ctx):
+    soup = soup_of(pages.shortcodes()["tape-left-out"]([], ctx))
+    rows = soup.select("tbody tr")
+    assert len(rows) == len(pages.matrix.rows) - len(pages.matrix.used)
+    assert all(tr.find_all("td")[-1].get_text(strip=True) for tr in rows)
+
+
+def test_counts_are_looked_up(pages, ctx):
+    count = pages.shortcodes()["tape-count"]
+    assert count(["used"], ctx) == str(len(pages.matrix.used))
+    assert count(["all"], ctx) == str(len(pages.matrix.rows))
+    assert count(["left-out"], ctx) == str(len(pages.matrix.rows) - len(pages.matrix.used))
+    assert count(["decks", "words"], ctx) == "three"
+    with pytest.raises(render.RenderError):
+        count(["nonsense"], ctx)
+
+
+def test_facts_of_the_clips_are_looked_up_from_what_the_media_tool_recorded(pages, ctx):
+    fact = pages.shortcodes()["tape-fact"]
+    assert fact(["columns"], ctx) == "64" and fact(["wide"], ctx) == "six"
+    assert fact(["shown-seconds"], ctx) == str(round(pages.made["seconds"]))
+    assert re.fullmatch(r"\d+(\.\d)? MB", fact(["megabytes"], ctx))
+    assert re.fullmatch(r"\d+ by \d+", fact(["size"], ctx))
+    with pytest.raises(render.RenderError):
+        fact(["nonsense"], ctx)
+
+
+def test_what_is_open_is_listed_for_the_reader_too(pages, ctx):
+    soup = soup_of(pages.shortcodes()["tape-open"]([], ctx))
+    assert len(soup.find_all("li")) == len(pages.matrix.open_items())
+
+
+# ---- clipping ------------------------------------------------------------------------------
+
+def test_the_clipping_figures_are_the_reports_own_and_name_recordings_in_the_matrix(pages):
+    data = json.loads((ROOT / tape.DATA / "clipping.json").read_text(encoding="utf-8"))
+    assert [w["id"] for w in data["windows"]] == ["10-25", "10-20", "20-25"]
+    for window in data["windows"]:
+        for clip in window["clips"]:
+            pages.matrix.row(clip["recording"])                     # raises if the matrix has no such recording
+            assert clip["black"] > 0 and clip["white"] > 0 and clip["chroma"] == 0
+    text = (ROOT / tape.DATA / "clipping.json").read_text(encoding="utf-8")
+    assert not render.LOCAL_PATH.search(text) and ".mov" not in text
+
+
+def test_the_clipping_table_shows_each_recording_of_a_window_with_its_share_of_the_picture(pages, ctx):
+    soup = soup_of(pages.shortcodes()["tape-clipping"](["10-25"], ctx))
+    rows = soup.select("tbody tr")
+    assert len(rows) == 3
+    cells = [c.get_text(" ", strip=True) for c in rows[0].find_all(["th", "td"])]
+    assert cells[0].startswith("Snell & Wilcox MACH HD")
+    assert re.fullmatch(r"[\d,]+ \(\d\.\d\d%\)", cells[1]) and re.fullmatch(r"[\d,]+ \(\d\.\d\d%\)", cells[2])
+    with pytest.raises(render.RenderError):
+        pages.shortcodes()["tape-clipping"](["1-2"], ctx)
+
+
+# ---- the pages themselves --------------------------------------------------------------------
+
+def tape_pages(site):
+    return [p for p in site.pages.values() if p.status == "published" and p.source
+            and p.source.parent.name == "tape_comparison"]
+
+
+def test_no_measured_figure_is_typed_into_a_page_of_the_comparison():
+    from sitegen import evaldata
+    site = config.load_site(ROOT)
+    found = tape_pages(site)
+    assert len(found) >= 2
+    allowed = tape.Matrix.load(ROOT).raw.get("constants") or []
+    for page in found:
+        text = (ROOT / page.source).read_text(encoding="utf-8")
+        assert evaldata.typed_figures(text, allowed) == [], page.id
+        plain = render.SHORTCODE.sub("", text)
+        # "two recordings" is any pair of them; a larger number, in figures or in words, is a count of the data
+        typed = re.findall(r"\b(?:\d+|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(?:of\s+the\s+)?"
+                           r"(?:recordings|clips|captures|files|decks|machines|stretches|tables|paths|seconds)\b",
+                           plain, flags=re.I)
+        assert typed == [], f"{page.id}: a typed count"
+        assert not re.search(r"\bDecember 20\d\d\b", plain), f"{page.id}: a typed date of a round of recordings"
+
+
+def test_the_rounds_the_decks_and_the_stretches_are_counted_and_named_from_the_data(pages, ctx):
+    codes = pages.shortcodes()
+    assert codes["tape-fact"](["deck-names"], ctx) == "a Panasonic AG-1980, a Panasonic AG-DS555 and a JVC SRMV50"
+    assert codes["tape-fact"](["earlier-round"], ctx) == "December 2025"
+    assert codes["tape-fact"](["later-round"], ctx) == "December 2026"
+    later = [row for row in pages.matrix.used if row.file.startswith("hstab ")]
+    assert codes["tape-count"](["later"], ctx) == str(len(later)) and len(later) == 4
+    assert codes["tape-count"](["later", "words"], ctx) == "four"
+    assert codes["tape-fact"](["later-start"], ctx) == "ten"                 # seconds into them the scene begins
+    assert {row.start_s for row in later} == {10.0}
+    assert codes["tape-count"](["windows", "words"], ctx) == "three"
+    assert codes["tape-count"](["decks", "words", "capital"], ctx) == "Three"
+
+
+def test_what_a_page_hands_its_script_is_checked_for_private_text_too(pages, ctx):
+    """The viewer's list of clips is data inside the page, not text on it. A path or a name there is as
+    public as one in a sentence, so the build's check reads it as well."""
+    held = '<p>fine</p><script type="application/json">{"video": "/home/someone/clips/a.mp4", "deck": "Lakeside"}</script>'
+    found = render.private_text(held, ["Lakeside"])
+    assert "/home/" in found and "Lakeside" in found
+    viewer = pages.shortcodes()["tape-compare"]([], ctx)
+    assert render.private_text(viewer, pages.matrix.private_words()) == []
+
+
+def test_the_page_with_the_viewer_says_what_the_small_clips_can_and_cannot_show():
+    site = config.load_site(ROOT)
+    text = (ROOT / site.pages["tape-edge"].source).read_text(encoding="utf-8").lower()
+    assert "compress" in text                 # the risk the author asked to be noted
+    assert "deinterlac" in text               # and that the clips shown were processed before that
+
+
+# ---- what the clipping page says in words must hold in the figures ---------------------------
+
+def test_what_the_clipping_page_says_of_its_tables_holds_in_the_figures():
+    """The page says: in every table the MACH HD least and the X75-A3D most at both ends; the two X50
+    recordings between them and close to each other, TBC on a little lower at black and a little higher at
+    white; no color clipped; the later stretch worse than the earlier through the three paths in both."""
+    data = json.loads((ROOT / tape.DATA / "clipping.json").read_text(encoding="utf-8"))
+    windows = {w["id"]: {c["recording"]: c for c in w["clips"]} for w in data["windows"]}
+    mach, x75 = "ds555tbc0-machhd-syncon-combon-accon-04", "ds555tbc0-leitch-x75-a3d-tbcon-04"
+    off, on = "ds555tbc0-leitch-x50-tbcoff-04", "ds555tbc0-leitch-x50-tbcon-04"
+    for clips in windows.values():
+        for end in ("black", "white"):
+            order = sorted(clips, key=lambda name: clips[name][end])
+            assert order[0] == mach and order[-1] == x75
+        assert all(clip["chroma"] == 0 for clip in clips.values())
+    both = windows["10-20"]
+    for end in ("black", "white"):
+        assert abs(both[on][end] - both[off][end]) / both[off][end] < 0.05
+        between = sorted(both, key=lambda name: both[name][end])[1:-1]
+        assert set(between) == {on, off}
+    assert both[on]["black"] < both[off]["black"] and both[on]["white"] > both[off]["white"]
+    assert on not in windows["20-25"] and len(windows["20-25"]) == 3
+    for name, early in windows["10-20"].items():
+        if name in windows["20-25"]:
+            late = windows["20-25"][name]
+            assert late["black"] > early["black"] and late["white"] > early["white"]
+
+
+def test_the_mach_hds_settings_on_the_clipping_page_are_the_reports():
+    data = json.loads((ROOT / tape.DATA / "clipping.json").read_text(encoding="utf-8"))
+    said = {c["recording"]: c.get("settings", "") for w in data["windows"] for c in w["clips"]}
+    assert said["ds555tbc0-machhd-syncon-combon-accon-04"] == "Analog pedestal in enabled, black +0.0 mV, contrast +0.0 dB"
+    assert all("not recorded" in words for name, words in said.items() if "leitch" in name)
+
+
+# ---- a recording that is switched off leaves the built site ----------------------------------
+
+def test_a_clip_no_page_shows_is_taken_out_of_the_built_folder(tmp_path, pages):
+    """The built folder is published whole, so a clip left there from an earlier build (its recording
+    since switched off in the matrix) would go out with it. The build removes what no page shows."""
+    from sitegen import build
+
+    out = tmp_path / "site"
+    shown = pages.matrix.used[0].id
+    folder = out / "media" / "tape"
+    folder.mkdir(parents=True)
+    for name in ("switched-off.mp4", "switched-off.png", f"{shown}.mp4"):
+        (folder / name).write_bytes(b"left from an earlier build")
+    build.build(ROOT, out, media=False)
+    assert not (folder / "switched-off.mp4").exists() and not (folder / "switched-off.png").exists()
+    assert (folder / f"{shown}.mp4").exists()               # one that a page shows is left alone
+
+
+def test_with_no_page_showing_a_clip_none_is_left_in_the_built_folder(tmp_path):
+    """If the two pages are withdrawn (made drafts), no page shows a clip, and every clip has to go."""
+    from sitegen import build
+
+    folder = tmp_path / "media" / "tape"
+    folder.mkdir(parents=True)
+    (folder / "a.mp4").write_bytes(b"left from an earlier build")
+    (tmp_path / "media" / "chapter.mp4").write_bytes(b"a video of the series")
+    build.sweep(folder, shown=set())
+    assert list(folder.iterdir()) == [] and (tmp_path / "media" / "chapter.mp4").exists()
+    build.sweep(tmp_path / "media" / "not-there", shown=set())           # no folder: nothing to do
+
+
+def test_the_builds_check_looks_for_the_words_of_the_private_file_name(tmp_path, pages):
+    from sitegen import build
+
+    assert build.private_names(ROOT) == pages.matrix.private_words()
+    assert build.private_names(tmp_path) == []                           # a site with no tape comparison
+
+
+def test_a_clip_made_with_another_cut_or_with_other_words_stops_the_page(pages, ctx):
+    """After `tape_media.py --only`, or a change of a label in the matrix, some clips are behind. A page
+    must not put them beside clips of another cut, or under words their band does not carry."""
+    import copy
+
+    assert pages.missing() == []
+    made = copy.deepcopy(pages.made)
+    a, b = pages.matrix.used[2].id, pages.matrix.used[5].id
+    made["clips"][a]["made"]["still"] += 1              # made when the freeze frame was elsewhere
+    made["clips"][b]["label"] = "something else"        # its band carries words the matrix no longer has
+    behind = tapepages.TapePages(pages.matrix, made, pages.clipping, pages.edge)
+    assert behind.missing() == [a, b]
+    with pytest.raises(render.RenderError, match="tools/tape_media.py"):
+        behind.shortcodes()["tape-compare"]([], ctx)
+
+
+def test_the_viewers_bar_opens_on_the_freeze_frame_and_does_not_announce_every_picture(pages, ctx):
+    """The pictures the two videos show before they are played are the freeze frames (their posters), so the
+    bar says that picture. The count of pictures changes many times a second while playing: it is plain
+    text, not a live region that a screen reader would read out each time; the slider says where it is."""
+    soup = soup_of(pages.shortcodes()["tape-compare"]([], ctx))
+    still = pages.made["still"] + 1
+    words = f"picture {still} of {pages.made['frames']}"
+    at = soup.select_one(".compare-at")
+    assert at.name == "span" and at.get_text() == words and not at.has_attr("aria-live")
+    scrub = soup.select_one("input.compare-scrub")
+    assert scrub["value"] == str(still) and scrub["aria-valuetext"] == words
+    stage = soup.select_one(".compare-stage")
+    assert stage["role"] == "group" and stage.get("aria-label")
