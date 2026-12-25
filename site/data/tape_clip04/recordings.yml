@@ -115,7 +115,8 @@ settings_say:
 # playback of its own; what the owner's script did (the page's "Preparation of the clips"); and `bmasdi`,
 # which the owner is not sure of and sets aside.
 open:
-  - "whether the original capture files of the recordings of December 2025 still exist (the page on clipping can give a share of the picture only for a recording whose original capture was measured)"
+  - "whether the original captures of the recordings that have no clipping figures still exist (the page on clipping can give figures only for a recording whose original capture was measured)"
+  - "how the Sony Frame Memory Unit MPU-F100A was connected to the capture card. The rule for file names makes it SDI, but its recording ends on exactly the same two codes as the recordings made through the card's analog inputs"
 
 # When each round of recordings was made, by the first word of its file names.
 rounds: {htsab: December 2025, hstab: December 2026}
@@ -125,9 +126,21 @@ rounds: {htsab: December 2025, hstab: December 2026}
 constants: ["64 columns", "654 pixels", "486 lines"]
 
 # Black and white clipping, from the owner's reports on the raw captures
-# (tools/tape_media.py --clipping copies the figures to clipping.json). The
-# measured area and the codes are the reports' own, as their briefing gives them.
+# (tools/tape_media.py --clipping copies the figures to clipping.json).
+# `captures` is the table of 2026-12-25 on the captures of the earlier round: a
+# row for each recording, all counted over the same frames of the scene and the
+# same area, as its report says. The rest is the earlier report on the four
+# captures of the later round, whose measured area and codes are as its briefing
+# gives them. The two counted other frames over another area, so their figures
+# are never put in one table.
 clipping:
+  captures:
+    table: /wintmp/analog_video/blog/tape_comparison/clip04_brightness.csv
+    made: 2026-12-25
+    frames: 330
+    seconds: 11.0
+    area: {rows: [20, 459], columns: [40, 679]}
+    range: {black: 64, white: 940}
   reports: /wintmp/analog_video/clip04_leitch_machhd_bakeoff_20261220/trimmed/hstab_eval
   windows:
     - {id: "10-25", seconds: [10, 25], report: bakeoff_clip04_10-25s}

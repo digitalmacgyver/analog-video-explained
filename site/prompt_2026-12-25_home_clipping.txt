@@ -1,0 +1,9 @@
+The author's message of 2026-12-25 about the home tape's clipping page, verbatim.
+(The report it speaks of is a table and a page of brightness figures for the
+original captures of the home tape's recordings of December 2025.)
+
+----------------------------------------------------------------------------
+
+A superset of our home videos wild tape are reported on in /wintmp/analog_video/blog/tape_comparison now for clipping metrics, incorporate those into our repoort for the wild tape on pipeline / VCR notes.
+
+Emphasize or add that what is mostly of interest here are relative comparisons and clipping levels - not the "correct" brightness; as long as there is no or minimal clipping information is largely preserved and can be compensated for later by a colorist, or archive restorationist; however detail clipped either highs or lows during capture is lost. So this is more of a commentary on how thes processors defaults do in terms of thee headroom they afford, and especially how TBC mode on VCRs/processors with analog outputs (which tends to regenerate the HBI/VBI signals and thereby influence later AGC processing in subsequent phases) can contribute to loss of detail in clipped regions.

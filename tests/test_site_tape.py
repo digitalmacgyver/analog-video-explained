@@ -317,7 +317,8 @@ def test_what_the_owner_has_not_confirmed_is_listed_as_open(matrix):
                 "bmasdi", "dpstbc1", "component output", "names a deck and no processor", "one playback",
                 "preprocessing")                  # the owner's answers of 2026-12-24 and 2026-12-25
     assert not any(word in line for word in answered for line in lines)
-    assert len(lines) == 1 and "original capture files" in lines[0]          # the owner is looking for them
+    # the captures the owner has not found, and one connection that the figures of 2026-12-25 put in doubt
+    assert len(lines) == 2 and "original captures" in lines[0] and "MPU-F100A" in lines[1]
     assert not any("`sw`" in line or "`lg`" in line or "TUNED" in line or "syncOn" in line for line in lines)
     assert all(line.startswith("tape comparison: the owner has not said ") for line in lines)
 

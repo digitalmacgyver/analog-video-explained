@@ -130,7 +130,8 @@ scene of a home tape, and its briefing beside them. Two pages came of it.
 - *Black and white clipping on a home tape.* The figures of the owner's
   reports on the four recordings whose raw captures exist, in three
   stretches of the scene. One of them was recounted here from the raw
-  capture and agrees.
+  capture and agrees. (Rewritten on 2026-12-25, when the captures of most
+  of the other recordings had been found: see below.)
 
 How it is put together:
 
@@ -462,16 +463,47 @@ Known loose ends:
 - A title of at most 100 characters is assumed; YouTube's help pages that
   were read do not state the limit.
 
+**The home tape's clipping, from the original captures** (the author's
+message of 2026-12-25, verbatim in
+`site/prompt_2026-12-25_home_clipping.txt`; written the same day, not yet
+pushed). The captures of 45 of the 56 recordings of December 2025 that the
+site shows were found, and the owner had a report made on them.
+*Black and white clipping on a home tape* is rewritten round it: what the
+comparison is for (what was lost, not the right brightness), a chart for
+each deck, each path with the deck's corrector off and on, a possible cause
+of the difference, and what an analog input keeps against SDI.
+
+Rulings made while building it, for the author to overturn:
+
+- **The four recordings of December 2026 keep a section of their own.** The
+  new report says that its figures and theirs were counted over other
+  frames and another area and must not be put in one table.
+- **Levels are the middle level** (half of the picture is darker), as on
+  the commercial tape's page, where the report's own words use the average.
+- **The author's explanation (the corrector's new sync and blanking, then
+  the next device's gain control) is given as a possible cause**, with what
+  fits it and what does not settle it. Gain alone does not account for the
+  AG-DS555: the dark end came down as well, by 6 to 11 points where the
+  middle level came down by 6 to 13, so the step between blanking and
+  picture changed too.
+- **The AG-1980 is said not to follow the AG-DS555.** Its corrector moved the
+  level both ways, and no path lost more at black with it on.
+- **How the Sony Frame Memory Unit MPU-F100A reached the card is open
+  again**: its recording ends on codes 64 and 940 exactly, as those made
+  through the card's analog inputs do, and the rule for names says SDI.
+- Three captures were counted again from the files. Over the frames the
+  report used, the averages and the shares stuck at the end that was
+  counted equal the report's to the last digit.
+
 ## Needed from the author
 
 - The nine YouTube ids, when the uploads exist. A page then shows "Watch on
   YouTube" under its player.
-- **The original capture files of the first round of the home tape**: the
-  owner is looking for them (2026-12-25; the commercial tape's were found
-  the same day and are on its clipping page). The page on clipping can give a
-  share of the picture only for a recording whose original capture was
-  measured, which is four of them so far. Nothing is to be built for this
-  until the owner says what was found.
+- **The original captures of eleven recordings of the home tape** that the
+  site shows and the clipping page has no figures for (all of the JVC
+  SRMV50's among them). The others were found on 2026-12-25.
+- **How the Sony Frame Memory Unit MPU-F100A was connected to the capture
+  card** (above).
 - Which recordings to show. The switches in `recordings.yml` are a first
   guess from the owner's review of January 2026.
 

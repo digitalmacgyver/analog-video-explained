@@ -10,8 +10,8 @@
     ./venv/bin/python tools/tape_media.py --list     every recording, whether it is used, and how its name is read
     ./venv/bin/python tools/tape_media.py --scan     rows for files in the folder that the matrix does not have
     ./venv/bin/python tools/tape_media.py --clipping copy the clipping figures out of the owner's reports on the
-                                                     captures as they were made (for the commercial tape, the
-                                                     levels as well): no file name or folder is copied
+                                                     captures as they were made, with the levels: no file
+                                                     name or folder is copied
     ./venv/bin/python tools/tape_media.py --sheet ID a picture of one recording's left columns through the whole
                                                      scene, to see what is in view and when (for `shown`)
 
@@ -91,6 +91,11 @@ def main(argv: list[str] | None = None) -> int:
                           f"levels {c['levels']['dark']:.0f} {c['levels']['middle']:.0f} {c['levels']['bright']:.0f}")
         else:                                               # a report for each stretch of the scene
             figures = tapepages.clipping_from_reports(Path(spec["reports"]), matrix)
+            if spec.get("captures"):                        # and one table of the captures of the earlier round
+                figures["captures"] = tapepages.clipping_from_table(matrix)
+                counted = figures["captures"]
+                print(f"{len(counted['clips'])} recordings and {len(counted['repeats'])} further takes, "
+                      f"{counted['frames']} frames of each, {counted['samples']:,} samples in a frame")
             for window in figures["windows"]:
                 print(f"seconds {window['seconds'][0]} to {window['seconds'][1]}: "
                       + "; ".join(f"{c['recording']} black {c['black']:.0f} white {c['white']:.0f}" for c in window["clips"]))

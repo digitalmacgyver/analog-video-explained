@@ -115,5 +115,1184 @@
    30,
    711
   ]
+ },
+ "captures": {
+  "made": "2026-12-25",
+  "frames": 330,
+  "seconds": 11.0,
+  "area": {
+   "rows": [
+    20,
+    459
+   ],
+   "columns": [
+    40,
+    679
+   ]
+  },
+  "samples": 281600,
+  "range": {
+   "black": 64,
+   "white": 940
+  },
+  "clips": [
+   {
+    "recording": "ag1980tbc0-dpstbc1-04-04",
+    "black": {
+     "code": 4,
+     "share": 1.657
+    },
+    "white": {
+     "code": 1000,
+     "share": 0.042
+    },
+    "lowest": 4,
+    "highest": 1000,
+    "below": 5.663,
+    "above": 0.29,
+    "nr": "",
+    "levels": {
+     "dark": -6.85,
+     "low": -0.46,
+     "middle": 29.22,
+     "high": 80.37,
+     "bright": 94.52
+    }
+   },
+   {
+    "recording": "ag1980tbc0-dvstc100setup0-04",
+    "black": {
+     "code": 64,
+     "share": 3.877
+    },
+    "white": {
+     "code": 940,
+     "share": 0.842
+    },
+    "lowest": 64,
+    "highest": 940,
+    "below": 0.0,
+    "above": 0.0,
+    "nr": "",
+    "levels": {
+     "dark": 0.0,
+     "low": 1.26,
+     "middle": 32.08,
+     "high": 84.13,
+     "bright": 99.09
+    }
+   },
+   {
+    "recording": "ag1980tbc0-dvtbc1-04",
+    "black": {
+     "code": 4,
+     "share": 1.041
+    },
+    "white": {
+     "code": 1016,
+     "share": 0.024
+    },
+    "lowest": 4,
+    "highest": 1016,
+    "below": 3.315,
+    "above": 0.409,
+    "nr": "",
+    "levels": {
+     "dark": -6.85,
+     "low": 1.83,
+     "middle": 31.05,
+     "high": 81.28,
+     "bright": 95.89
+    }
+   },
+   {
+    "recording": "ag1980tbc0-fora-04-01",
+    "black": {
+     "code": 4,
+     "share": 0.232
+    },
+    "white": {
+     "code": 1019,
+     "share": 0.004
+    },
+    "lowest": 4,
+    "highest": 1019,
+    "below": 1.307,
+    "above": 0.291,
+    "nr": "",
+    "levels": {
+     "dark": -1.37,
+     "low": 6.74,
+     "middle": 34.02,
+     "high": 81.62,
+     "bright": 94.75
+    }
+   },
+   {
+    "recording": "ag1980tbc0-machhd-04",
+    "black": {
+     "code": 4,
+     "share": 1.067
+    },
+    "white": {
+     "code": 1019,
+     "share": 0.623
+    },
+    "lowest": 4,
+    "highest": 1019,
+    "below": 2.31,
+    "above": 1.821,
+    "nr": "",
+    "levels": {
+     "dark": -6.85,
+     "low": 7.42,
+     "middle": 37.9,
+     "high": 90.18,
+     "bright": 105.02
+    }
+   },
+   {
+    "recording": "ag1980tbc0-sonyframestore-04",
+    "black": {
+     "code": 64,
+     "share": 1.471
+    },
+    "white": {
+     "code": 940,
+     "share": 0.924
+    },
+    "lowest": 64,
+    "highest": 940,
+    "below": 0.0,
+    "above": 0.0,
+    "nr": "",
+    "levels": {
+     "dark": 0.0,
+     "low": 6.16,
+     "middle": 36.3,
+     "high": 86.53,
+     "bright": 99.66
+    }
+   },
+   {
+    "recording": "ag1980tbc0-sw-04",
+    "black": {
+     "code": 7,
+     "share": 1.017
+    },
+    "white": {
+     "code": 1019,
+     "share": 0.034
+    },
+    "lowest": 7,
+    "highest": 1019,
+    "below": 3.02,
+    "above": 0.499,
+    "nr": "",
+    "levels": {
+     "dark": -6.51,
+     "low": 2.63,
+     "middle": 31.85,
+     "high": 82.08,
+     "bright": 97.15
+    }
+   },
+   {
+    "recording": "ag1980tbc1-aja-04-01",
+    "black": {
+     "code": 4,
+     "share": 0.779
+    },
+    "white": {
+     "code": 1019,
+     "share": 0.055
+    },
+    "lowest": 4,
+    "highest": 1019,
+    "below": 2.873,
+    "above": 0.63,
+    "nr": "",
+    "levels": {
+     "dark": -5.94,
+     "low": 2.74,
+     "middle": 32.88,
+     "high": 83.9,
+     "bright": 97.83
+    }
+   },
+   {
+    "recording": "ag1980tbc1-direct-04-01",
+    "black": {
+     "code": 64,
+     "share": 2.92
+    },
+    "white": {
+     "code": 940,
+     "share": 0.092
+    },
+    "lowest": 64,
+    "highest": 940,
+    "below": 0.0,
+    "above": 0.0,
+    "nr": "",
+    "levels": {
+     "dark": 0.0,
+     "low": 2.51,
+     "middle": 30.59,
+     "high": 78.08,
+     "bright": 91.21
+    }
+   },
+   {
+    "recording": "ag1980tbc1-dpstbc1-04-01",
+    "black": {
+     "code": 4,
+     "share": 0.716
+    },
+    "white": {
+     "code": 1000,
+     "share": 0.102
+    },
+    "lowest": 4,
+    "highest": 1000,
+    "below": 2.768,
+    "above": 0.593,
+    "nr": "",
+    "levels": {
+     "dark": -5.48,
+     "low": 2.74,
+     "middle": 32.42,
+     "high": 84.02,
+     "bright": 97.72
+    }
+   },
+   {
+    "recording": "ag1980tbc1-ds555tbc1-direct-04",
+    "black": {
+     "code": 64,
+     "share": 3.663
+    },
+    "white": {
+     "code": 940,
+     "share": 0.007
+    },
+    "lowest": 64,
+    "highest": 940,
+    "below": 0.0,
+    "above": 0.0,
+    "nr": "",
+    "levels": {
+     "dark": 0.0,
+     "low": 1.48,
+     "middle": 28.42,
+     "high": 74.43,
+     "bright": 87.21
+    }
+   },
+   {
+    "recording": "ag1980tbc1-dvstc100setup0-04",
+    "black": {
+     "code": 64,
+     "share": 2.836
+    },
+    "white": {
+     "code": 940,
+     "share": 1.147
+    },
+    "lowest": 64,
+    "highest": 940,
+    "below": 0.0,
+    "above": 0.0,
+    "nr": "",
+    "levels": {
+     "dark": 0.0,
+     "low": 2.85,
+     "middle": 34.02,
+     "high": 86.07,
+     "bright": 100.0
+    }
+   },
+   {
+    "recording": "ag1980tbc1-dvtbc1-04",
+    "black": {
+     "code": 4,
+     "share": 0.79
+    },
+    "white": null,
+    "lowest": 4,
+    "highest": 996,
+    "below": 3.068,
+    "above": 0.048,
+    "nr": "",
+    "levels": {
+     "dark": -5.94,
+     "low": 1.83,
+     "middle": 29.22,
+     "high": 77.17,
+     "bright": 90.41
+    }
+   },
+   {
+    "recording": "ag1980tbc1-fora-04",
+    "black": null,
+    "white": {
+     "code": 1019,
+     "share": 0.042
+    },
+    "lowest": 5,
+    "highest": 1019,
+    "below": 0.138,
+    "above": 0.655,
+    "nr": "",
+    "levels": {
+     "dark": 2.28,
+     "low": 10.27,
+     "middle": 37.9,
+     "high": 85.16,
+     "bright": 98.06
+    }
+   },
+   {
+    "recording": "ag1980tbc1-leitchtbc0-04",
+    "black": {
+     "code": 4,
+     "share": 0.158
+    },
+    "white": {
+     "code": 992,
+     "share": 0.0
+    },
+    "lowest": 4,
+    "highest": 1000,
+    "below": 2.181,
+    "above": 0.068,
+    "nr": "",
+    "levels": {
+     "dark": -3.65,
+     "low": 4.11,
+     "middle": 31.51,
+     "high": 77.63,
+     "bright": 90.41
+    }
+   },
+   {
+    "recording": "ag1980tbc1-leitchtbc1-04-01",
+    "black": {
+     "code": 4,
+     "share": 0.183
+    },
+    "white": null,
+    "lowest": 4,
+    "highest": 992,
+    "below": 2.557,
+    "above": 0.036,
+    "nr": "",
+    "levels": {
+     "dark": -5.02,
+     "low": 2.74,
+     "middle": 30.14,
+     "high": 76.71,
+     "bright": 89.5
+    }
+   },
+   {
+    "recording": "ag1980tbc1-machhd-04",
+    "black": {
+     "code": 4,
+     "share": 1.056
+    },
+    "white": {
+     "code": 1019,
+     "share": 0.619
+    },
+    "lowest": 4,
+    "highest": 1019,
+    "below": 2.294,
+    "above": 1.815,
+    "nr": "",
+    "levels": {
+     "dark": -6.85,
+     "low": 7.53,
+     "middle": 38.01,
+     "high": 90.18,
+     "bright": 105.02
+    }
+   },
+   {
+    "recording": "ds555tbc0-dpsextreme-04",
+    "black": {
+     "code": 4,
+     "share": 1.11
+    },
+    "white": {
+     "code": 1000,
+     "share": 0.035
+    },
+    "lowest": 4,
+    "highest": 1000,
+    "below": 4.68,
+    "above": 0.253,
+    "nr": "off",
+    "levels": {
+     "dark": -6.85,
+     "low": 0.0,
+     "middle": 29.68,
+     "high": 78.54,
+     "bright": 92.69
+    }
+   },
+   {
+    "recording": "ds555tbc0-dpsnormal-04",
+    "black": {
+     "code": 4,
+     "share": 1.061
+    },
+    "white": {
+     "code": 1000,
+     "share": 0.038
+    },
+    "lowest": 4,
+    "highest": 1000,
+    "below": 4.341,
+    "above": 0.261,
+    "nr": "off",
+    "levels": {
+     "dark": -6.85,
+     "low": 0.46,
+     "middle": 30.14,
+     "high": 79.0,
+     "bright": 92.69
+    }
+   },
+   {
+    "recording": "ds555tbc0-dvtbc1-04",
+    "black": {
+     "code": 4,
+     "share": 0.61
+    },
+    "white": {
+     "code": 1016,
+     "share": 0.601
+    },
+    "lowest": 4,
+    "highest": 1016,
+    "below": 2.137,
+    "above": 1.805,
+    "nr": "",
+    "levels": {
+     "dark": -4.57,
+     "low": 3.2,
+     "middle": 36.07,
+     "high": 88.13,
+     "bright": 104.57
+    }
+   },
+   {
+    "recording": "ds555tbc0-es35-leitchtbc0tuned-04",
+    "black": {
+     "code": 76,
+     "share": 0.44
+    },
+    "white": {
+     "code": 938,
+     "share": 0.237
+    },
+    "lowest": 76,
+    "highest": 938,
+    "below": 0.0,
+    "above": 0.0,
+    "nr": "off",
+    "levels": {
+     "dark": 4.91,
+     "low": 12.67,
+     "middle": 40.3,
+     "high": 85.05,
+     "bright": 98.29
+    }
+   },
+   {
+    "recording": "ds555tbc0-es35-leitchtbc1tuned-04",
+    "black": {
+     "code": 76,
+     "share": 0.44
+    },
+    "white": {
+     "code": 938,
+     "share": 0.238
+    },
+    "lowest": 76,
+    "highest": 938,
+    "below": 0.0,
+    "above": 0.0,
+    "nr": "off",
+    "levels": {
+     "dark": 4.91,
+     "low": 12.67,
+     "middle": 40.3,
+     "high": 85.05,
+     "bright": 98.29
+    }
+   },
+   {
+    "recording": "ds555tbc0-es35v-swfinetune-a-04-02",
+    "black": {
+     "code": 4,
+     "share": 0.113
+    },
+    "white": {
+     "code": 1016,
+     "share": 0.0
+    },
+    "lowest": 4,
+    "highest": 1018,
+    "below": 0.654,
+    "above": 0.002,
+    "nr": "off",
+    "levels": {
+     "dark": 0.8,
+     "low": 9.25,
+     "middle": 33.9,
+     "high": 74.66,
+     "bright": 85.39
+    }
+   },
+   {
+    "recording": "ds555tbc0-es35v-component-04",
+    "black": {
+     "code": 64,
+     "share": 0.465
+    },
+    "white": {
+     "code": 940,
+     "share": 3.362
+    },
+    "lowest": 64,
+    "highest": 943,
+    "below": 0.0,
+    "above": 0.103,
+    "nr": "off",
+    "levels": {
+     "dark": 4.11,
+     "low": 12.9,
+     "middle": 44.41,
+     "high": 95.55,
+     "bright": 100.0
+    }
+   },
+   {
+    "recording": "ds555tbc0-leitchtbc1-04-01",
+    "black": {
+     "code": 4,
+     "share": 0.433
+    },
+    "white": {
+     "code": 1016,
+     "share": 0.523
+    },
+    "lowest": 4,
+    "highest": 1016,
+    "below": 1.66,
+    "above": 1.624,
+    "nr": "",
+    "levels": {
+     "dark": -3.2,
+     "low": 5.02,
+     "middle": 36.53,
+     "high": 87.67,
+     "bright": 103.65
+    }
+   },
+   {
+    "recording": "ds555tbc0-leitchtbc1tuned-04",
+    "black": {
+     "code": 64,
+     "share": 0.574
+    },
+    "white": {
+     "code": 934,
+     "share": 0.323
+    },
+    "lowest": 64,
+    "highest": 934,
+    "below": 0.0,
+    "above": 0.0,
+    "nr": "off",
+    "levels": {
+     "dark": 2.74,
+     "low": 9.36,
+     "middle": 36.07,
+     "high": 79.22,
+     "bright": 92.58
+    }
+   },
+   {
+    "recording": "ds555tbc0-lg-leitchtbc0-04",
+    "black": {
+     "code": 12,
+     "share": 0.259
+    },
+    "white": {
+     "code": 1016,
+     "share": 0.598
+    },
+    "lowest": 4,
+    "highest": 1016,
+    "below": 2.117,
+    "above": 1.979,
+    "nr": "off",
+    "levels": {
+     "dark": -4.57,
+     "low": 4.11,
+     "middle": 36.99,
+     "high": 89.5,
+     "bright": 105.48
+    }
+   },
+   {
+    "recording": "ds555tbc0-swfinetune-a-04",
+    "black": {
+     "code": 4,
+     "share": 0.081
+    },
+    "white": null,
+    "lowest": 4,
+    "highest": 1017,
+    "below": 0.606,
+    "above": 0.0,
+    "nr": "off",
+    "levels": {
+     "dark": 0.8,
+     "low": 7.99,
+     "middle": 31.74,
+     "high": 71.12,
+     "bright": 83.33
+    }
+   },
+   {
+    "recording": "ds555tbc1-aja-04",
+    "black": {
+     "code": 4,
+     "share": 3.815
+    },
+    "white": {
+     "code": 1019,
+     "share": 0.003
+    },
+    "lowest": 4,
+    "highest": 1019,
+    "below": 15.317,
+    "above": 0.098,
+    "nr": "",
+    "levels": {
+     "dark": -6.85,
+     "low": -5.82,
+     "middle": 24.32,
+     "high": 73.74,
+     "bright": 88.24
+    }
+   },
+   {
+    "recording": "ds555tbc1-direct-04",
+    "black": {
+     "code": 64,
+     "share": 15.816
+    },
+    "white": {
+     "code": 940,
+     "share": 0.085
+    },
+    "lowest": 64,
+    "highest": 940,
+    "below": 0.0,
+    "above": 0.0,
+    "nr": "off",
+    "levels": {
+     "dark": 0.0,
+     "low": 0.0,
+     "middle": 23.97,
+     "high": 73.06,
+     "bright": 87.44
+    }
+   },
+   {
+    "recording": "ds555tbc1-dvtbc1-04",
+    "black": {
+     "code": 4,
+     "share": 4.38
+    },
+    "white": {
+     "code": 1016,
+     "share": 0.002
+    },
+    "lowest": 4,
+    "highest": 1016,
+    "below": 15.862,
+    "above": 0.058,
+    "nr": "",
+    "levels": {
+     "dark": -6.85,
+     "low": -5.94,
+     "middle": 23.29,
+     "high": 72.15,
+     "bright": 86.76
+    }
+   },
+   {
+    "recording": "ds555tbc1-es35v-leitchtbc0tuned-04",
+    "black": {
+     "code": 76,
+     "share": 3.435
+    },
+    "white": null,
+    "lowest": 76,
+    "highest": 938,
+    "below": 0.0,
+    "above": 0.0,
+    "nr": "off",
+    "levels": {
+     "dark": 1.37,
+     "low": 2.63,
+     "middle": 27.51,
+     "high": 65.98,
+     "bright": 77.28
+    }
+   },
+   {
+    "recording": "ds555tbc1-es35v-leitchtbc1tuned-04",
+    "black": {
+     "code": 76,
+     "share": 3.344
+    },
+    "white": null,
+    "lowest": 76,
+    "highest": 938,
+    "below": 0.0,
+    "above": 0.0,
+    "nr": "off",
+    "levels": {
+     "dark": 1.37,
+     "low": 2.97,
+     "middle": 27.51,
+     "high": 65.98,
+     "bright": 77.63
+    }
+   },
+   {
+    "recording": "ds555tbc1-fora-04",
+    "black": {
+     "code": 4,
+     "share": 0.478
+    },
+    "white": {
+     "code": 1019,
+     "share": 0.008
+    },
+    "lowest": 4,
+    "highest": 1019,
+    "below": 2.254,
+    "above": 0.188,
+    "nr": "",
+    "levels": {
+     "dark": -3.88,
+     "low": 2.85,
+     "middle": 31.16,
+     "high": 77.74,
+     "bright": 91.67
+    }
+   },
+   {
+    "recording": "ds555tbc1-leitchtbc0-04-01",
+    "black": {
+     "code": 4,
+     "share": 2.946
+    },
+    "white": {
+     "code": 1016,
+     "share": 0.001
+    },
+    "lowest": 4,
+    "highest": 1016,
+    "below": 13.185,
+    "above": 0.043,
+    "nr": "",
+    "levels": {
+     "dark": -6.85,
+     "low": -5.02,
+     "middle": 24.2,
+     "high": 72.15,
+     "bright": 86.76
+    }
+   },
+   {
+    "recording": "ds555tbc1-leitchtbc0tuned-04",
+    "black": {
+     "code": 64,
+     "share": 3.494
+    },
+    "white": {
+     "code": 934,
+     "share": 0.0
+    },
+    "lowest": 64,
+    "highest": 934,
+    "below": 0.0,
+    "above": 0.0,
+    "nr": "off",
+    "levels": {
+     "dark": 0.0,
+     "low": 1.14,
+     "middle": 26.26,
+     "high": 67.12,
+     "bright": 78.88
+    }
+   },
+   {
+    "recording": "ds555tbc1-leitchtbc1-04-01",
+    "black": {
+     "code": 4,
+     "share": 2.556
+    },
+    "white": {
+     "code": 1016,
+     "share": 0.002
+    },
+    "lowest": 4,
+    "highest": 1016,
+    "below": 12.09,
+    "above": 0.076,
+    "nr": "",
+    "levels": {
+     "dark": -6.85,
+     "low": -3.65,
+     "middle": 25.57,
+     "high": 73.52,
+     "bright": 87.67
+    }
+   },
+   {
+    "recording": "ds555tbc1-leitchtbc1tuned-04",
+    "black": {
+     "code": 64,
+     "share": 3.462
+    },
+    "white": {
+     "code": 934,
+     "share": 0.0
+    },
+    "lowest": 64,
+    "highest": 934,
+    "below": 0.0,
+    "above": 0.0,
+    "nr": "off",
+    "levels": {
+     "dark": 0.0,
+     "low": 1.14,
+     "middle": 26.26,
+     "high": 67.12,
+     "bright": 78.88
+    }
+   },
+   {
+    "recording": "ds555tbc1-lg-leitchtbc1-04",
+    "black": {
+     "code": 12,
+     "share": 2.179
+    },
+    "white": {
+     "code": 1016,
+     "share": 0.0
+    },
+    "lowest": 4,
+    "highest": 1016,
+    "below": 13.906,
+    "above": 0.026,
+    "nr": "off",
+    "levels": {
+     "dark": -5.94,
+     "low": -5.02,
+     "middle": 24.2,
+     "high": 71.23,
+     "bright": 85.39
+    }
+   },
+   {
+    "recording": "ds555tbc1-sw-04",
+    "black": {
+     "code": 7,
+     "share": 2.683
+    },
+    "white": {
+     "code": 1019,
+     "share": 0.004
+    },
+    "lowest": 7,
+    "highest": 1019,
+    "below": 13.808,
+    "above": 0.113,
+    "nr": "",
+    "levels": {
+     "dark": -6.51,
+     "low": -4.79,
+     "middle": 24.66,
+     "high": 74.32,
+     "bright": 89.04
+    }
+   },
+   {
+    "recording": "ds555tbc1nr1-dpsextreme-04",
+    "black": {
+     "code": 4,
+     "share": 4.262
+    },
+    "white": {
+     "code": 1000,
+     "share": 0.003
+    },
+    "lowest": 4,
+    "highest": 1000,
+    "below": 15.761,
+    "above": 0.059,
+    "nr": "on",
+    "levels": {
+     "dark": -6.85,
+     "low": -5.94,
+     "middle": 23.74,
+     "high": 72.6,
+     "bright": 87.21
+    }
+   },
+   {
+    "recording": "ds555tbc1nr1-dpsnormal-04",
+    "black": {
+     "code": 4,
+     "share": 4.143
+    },
+    "white": {
+     "code": 1000,
+     "share": 0.003
+    },
+    "lowest": 4,
+    "highest": 1000,
+    "below": 15.504,
+    "above": 0.059,
+    "nr": "on",
+    "levels": {
+     "dark": -6.85,
+     "low": -5.94,
+     "middle": 23.74,
+     "high": 72.6,
+     "bright": 87.21
+    }
+   },
+   {
+    "recording": "ds555tbc1nr1-es35v-component-direct-04",
+    "black": {
+     "code": 64,
+     "share": 3.048
+    },
+    "white": {
+     "code": 940,
+     "share": 0.144
+    },
+    "lowest": 64,
+    "highest": 943,
+    "below": 0.0,
+    "above": 0.013,
+    "nr": "on",
+    "levels": {
+     "dark": 0.0,
+     "low": 2.17,
+     "middle": 30.94,
+     "high": 77.17,
+     "bright": 90.64
+    }
+   },
+   {
+    "recording": "ds555tbc1nr1-es35v-sw-finetune-a-04-01",
+    "black": {
+     "code": 4,
+     "share": 0.141
+    },
+    "white": null,
+    "lowest": 4,
+    "highest": 960,
+    "below": 1.344,
+    "above": 0.0,
+    "nr": "on",
+    "levels": {
+     "dark": -0.8,
+     "low": 1.03,
+     "middle": 23.06,
+     "high": 59.7,
+     "bright": 70.32
+    }
+   },
+   {
+    "recording": "ds555tbc1nr1-swfinetune-a-04",
+    "black": {
+     "code": 4,
+     "share": 0.109
+    },
+    "white": null,
+    "lowest": 4,
+    "highest": 945,
+    "below": 1.188,
+    "above": 0.0,
+    "nr": "on",
+    "levels": {
+     "dark": -0.57,
+     "low": 1.14,
+     "middle": 22.95,
+     "high": 59.93,
+     "bright": 70.78
+    }
+   }
+  ],
+  "repeats": [
+   {
+    "recording": "ag1980tbc1-aja-04-01",
+    "take": "04.02",
+    "black": {
+     "code": 4,
+     "share": 0.793
+    },
+    "white": {
+     "code": 1019,
+     "share": 0.053
+    },
+    "lowest": 4,
+    "highest": 1019,
+    "below": 2.912,
+    "above": 0.615,
+    "nr": "",
+    "levels": {
+     "dark": -6.05,
+     "low": 2.74,
+     "middle": 32.88,
+     "high": 83.79,
+     "bright": 97.72
+    }
+   },
+   {
+    "recording": "ag1980tbc1-dpstbc1-04-01",
+    "take": "04.02",
+    "black": {
+     "code": 4,
+     "share": 0.682
+    },
+    "white": {
+     "code": 1000,
+     "share": 0.104
+    },
+    "lowest": 4,
+    "highest": 1000,
+    "below": 2.724,
+    "above": 0.602,
+    "nr": "",
+    "levels": {
+     "dark": -5.48,
+     "low": 2.74,
+     "middle": 32.88,
+     "high": 84.02,
+     "bright": 97.72
+    }
+   },
+   {
+    "recording": "ds555tbc0-leitchtbc1-04-01",
+    "take": "04.02",
+    "black": {
+     "code": 4,
+     "share": 0.519
+    },
+    "white": {
+     "code": 1016,
+     "share": 0.37
+    },
+    "lowest": 4,
+    "highest": 1016,
+    "below": 1.904,
+    "above": 1.254,
+    "nr": "",
+    "levels": {
+     "dark": -3.65,
+     "low": 4.11,
+     "middle": 35.16,
+     "high": 86.3,
+     "bright": 101.83
+    }
+   },
+   {
+    "recording": "ds555tbc1-leitchtbc0-04-01",
+    "take": "04.02",
+    "black": {
+     "code": 4,
+     "share": 2.433
+    },
+    "white": {
+     "code": 1016,
+     "share": 0.003
+    },
+    "lowest": 4,
+    "highest": 1016,
+    "below": 11.757,
+    "above": 0.088,
+    "nr": "",
+    "levels": {
+     "dark": -6.85,
+     "low": -3.65,
+     "middle": 25.57,
+     "high": 73.97,
+     "bright": 88.58
+    }
+   },
+   {
+    "recording": "ds555tbc1-leitchtbc1-04-01",
+    "take": "04.02",
+    "black": {
+     "code": 4,
+     "share": 2.583
+    },
+    "white": {
+     "code": 1016,
+     "share": 0.002
+    },
+    "lowest": 4,
+    "highest": 1016,
+    "below": 12.16,
+    "above": 0.072,
+    "nr": "",
+    "levels": {
+     "dark": -6.85,
+     "low": -4.57,
+     "middle": 25.57,
+     "high": 73.52,
+     "bright": 87.67
+    }
+   },
+   {
+    "recording": "ds555tbc1-leitchtbc1-04-01",
+    "take": "04.03",
+    "black": {
+     "code": 4,
+     "share": 2.617
+    },
+    "white": {
+     "code": 1016,
+     "share": 0.002
+    },
+    "lowest": 4,
+    "highest": 1016,
+    "below": 12.254,
+    "above": 0.069,
+    "nr": "",
+    "levels": {
+     "dark": -6.85,
+     "low": -4.57,
+     "middle": 25.11,
+     "high": 73.52,
+     "bright": 87.67
+    }
+   }
+  ]
  }
 }

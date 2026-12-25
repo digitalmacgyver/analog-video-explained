@@ -184,9 +184,9 @@ shelves:
         title: Black and white clipping on a home tape
         slug: evaluation/tape-clipping
         source: blogs/tape_comparison/clipping.md
-        summary: How much of the same scene was cut off at black and at white through four processor paths, counted on the recordings as they were captured.
+        summary: How much of the same scene each path cut off at black and at white, which no later work can bring back, and how a deck's own corrector changes it. Counted on the recordings as they were captured.
         series: tape-part-2
-        related: [eval-levels]
+        related: [eval-levels, tape-commercial-clipping]
       - id: tape-commercial-vcrs
         title: A commercial tape, deck by deck
         slug: evaluation/commercial-tape-decks

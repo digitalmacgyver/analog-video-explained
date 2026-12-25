@@ -340,12 +340,29 @@ td.band-out::before { content: "\2715\00A0"; font-size: 0.8em; }
 .chart-tip .tip-key.mark-mid { width: 6px; height: 6px; margin: 0 calc(0.45rem - 3px); border: 0; border-radius: 50%;
   background: var(--ink); }
 .dot-rows.levels { margin-bottom: 0.7rem; }
+/* the home tape's: a track from -10 to 110%, the codes each recording reaches, and what is stuck at each end */
+.prose figure.chart-piles { width: 56rem; }
+.dot-rows.piles { grid-template-columns: minmax(8rem, 17rem) minmax(0, 1fr) 5.4rem 5.4rem; padding-right: 0; }
+.dot-rows.piles .track { background-position: 10% 0; border-right: 0; }
+.dot-rows .track .reach { height: 1px; background: var(--muted); }
+.dot-rows .stuck { text-align: right; font-variant-numeric: tabular-nums; }
+.dot-rows .dot-axis .stuck { color: var(--muted); font-size: 0.8rem; align-self: end; }
+.chart-legend .key-reach { flex: none; width: 1.4rem; height: 1px; background: var(--muted); }
+table.pairs thead th { text-align: center; } table.pairs thead tr:first-child th[rowspan] { text-align: left; }
+table.pairs .first { border-left: 1px solid var(--line); }
 @media (max-width: 34rem) {
   .prose figure.chart { padding: 0.8rem 0.55rem 0.7rem; }
   .chart svg text { font-size: 14px; }
   .dot-rows { grid-template-columns: minmax(0, 1fr); }
   .dot-rows .dot-axis .row-name { display: none; }
   .dot-rows .row { row-gap: 0.15rem; }
+  .dot-rows.piles { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .dot-rows.piles .row-name, .dot-rows.piles .track { grid-column: 1 / -1; }
+  .dot-rows.piles .dot-axis .stuck { display: none; }
+  .dot-rows.piles .row .stuck { text-align: left; font-size: 0.82rem; }
+  .dot-rows.piles .row .stuck::before { color: var(--muted); }
+  .dot-rows.piles .row .stuck[data-end="black"]::before { content: "Stuck at black: "; }
+  .dot-rows.piles .row .stuck[data-end="white"]::before { content: "Stuck at white: "; }
 }
 
 /* ---- citations and the list of sources ---------------------------------------------------- */

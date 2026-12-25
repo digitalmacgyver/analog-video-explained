@@ -373,6 +373,12 @@ class Matrix:
         one.scene = {**self.scene, **sets[name], "set": name}
         return one
 
+    def only(self, ids: list[str]) -> "Matrix":
+        """Some of the recordings as a matrix of their own, in the order given."""
+        one = copy.copy(self)
+        one.rows = [self.row(row_id) for row_id in ids]
+        return one
+
     def file_of(self, row: Row) -> Path:
         """Where a recording's file is: in the scene's folder, or in the one of its folders the row names."""
         folder = self.scene["folders"][row.folder] if row.folder else self.scene["folder"]

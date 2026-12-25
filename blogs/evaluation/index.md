@@ -34,8 +34,8 @@ tape and one of a commercial tape:
   same scene through three decks and a set of processors, as clips of the
   picture's left edge that can be put side by side and judged by eye.
 - {{page tape-clipping "Black and white clipping on a home tape"}}. How
-  much of that scene was cut off at black and at white through four
-  processor paths.
+  much of that scene each path cut off at black and at white, which cannot
+  be put back later, and what a deck's own corrector does to it.
 - {{page tape-commercial-vcrs "A commercial tape, deck by deck"}}. One
   scene of a VHS copy of a feature film, played on four decks with their
   settings changed, as clips and freeze frames of the whole picture.

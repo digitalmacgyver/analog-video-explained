@@ -91,8 +91,10 @@ moments stored without loss. A third page has what was counted in those
 recordings as they were captured: how much of each is cut off at black and
 at white, and where its picture sits between the two
 (`tools/tape_media.py --tape twister --clipping` copies the figures from
-the owner's reports). Each row of a tape's `recordings.yml` has a
-switch, `use`, that puts a recording in or leaves it out;
+the owner's reports). The home tape has such a page as well, which also
+sets each path with the deck's own corrector off beside the same path with
+it on (`tools/tape_media.py --clipping`). Each row of a tape's
+`recordings.yml` has a switch, `use`, that puts a recording in or leaves it out;
 `tools/tape_media.py` then makes what is missing, and
 `tools/tape_media.py --list` shows how every file name is read.
 

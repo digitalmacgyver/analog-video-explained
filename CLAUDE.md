@@ -389,7 +389,8 @@ Always run from the repo root with the venv's interpreter.
   `site/prompt_2026-12-24_tbc_comparison.txt`) is two pages under
   `blogs/tape_comparison/`: the left edge of one scene of a home tape
   through many decks and processors, shown side by side for the reader to
-  judge, and the black and white clipping of four of those recordings.
+  judge, and how much of the picture each path cut off at black and at
+  white (its own entry, below).
   **No figure of stability is given**: the owner tried to measure the edge
   and set the figures aside.
 - **`site/data/tape_clip04/recordings.yml` is the matrix**: one row for
@@ -460,6 +461,23 @@ Always run from the repo root with the venv's interpreter.
   them to `clipping.json` without file names or paths); the prepared copies
   the clips are made from cannot show clipping. A test holds each sentence
   on the clipping page to the figures.
+- **The home tape's clipping page** (`clipping.md`; the owner's message of
+  2026-12-25, `site/prompt_2026-12-25_home_clipping.txt`) **compares what
+  each path lost, not which has the right brightness**: a level that is
+  off can be put right later, and what was clipped is gone. Its figures
+  are two reports that counted other frames over another area and are
+  never put in one table: `captures` in `clipping.json` (the owner's table
+  of the original captures of the earlier round, read by
+  `tapepages.clipping_from_table`, which refuses a row whose deck,
+  corrector or connection is not the matrix's) and `windows` (the four of
+  the later round). Shortcodes for the first: `{{tape-levels ds555}}` (the
+  chart, with what is stuck beside each bar), `{{tape-pairs ds555 ag1980}}`
+  (each path with the deck's corrector off and on), `{{tape-change ds555
+  middle fall}}`, `{{tape-takes middle}}`, and `{{tape-span of=ID,ID
+  black}}` for the recordings named. The owner's explanation of why a
+  corrector moves the level (new sync and blanking, then the next device's
+  gain control) is on the page as a possible cause: nobody measured the
+  sync, and the page says what fits it and what does not settle it.
 - **It is a home video.** One file's name holds the tape's title, so the
   matrix finds that file by the shape of its name and no word of it is
   written in the repo, a test included: the words are read from the folder

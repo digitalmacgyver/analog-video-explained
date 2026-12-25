@@ -90,6 +90,8 @@ top of the range has nothing to pile up there. So the recordings with the
 corrector off show no clipping at white because their picture never reached
 white, and they say nothing of what would happen if it did. The recordings
 show that the level changes with the corrector. They do not show why.
+The page on the home tape describes
+[a possible cause](clipping.md#possible-cause-replaced-sync-pulses-and-automatic-gain-control).
 
 **The dark end follows the level too.** The recordings of the JVC HR-S9600U
 and the Mitsubishi HS-HD2000U sit lower at the dark end than those of the
