@@ -81,6 +81,7 @@ class Context:
     site: config.Site
     todos: list[str]
     assets: list[tuple[Path, str]]
+    tips: dict[str, str] = field(default_factory=dict)   # small boxes of words a name on the page opens: key -> HTML
 
     def link_to(self, url: str) -> str:
         return config.relative(self.page.url, url)
@@ -255,7 +256,10 @@ def _asset_path(source_dir: Path, rel: Path) -> str:
 
 
 def render_page(page: config.Page, site: config.Site, sources: dict[str, Source],
-                shortcodes: dict[str, Shortcode] | None = None) -> Rendered:
+                shortcodes: dict[str, Shortcode] | None = None,
+                finish: Callable[[BeautifulSoup, "Context"], None] | None = None) -> Rendered:
+    """One article as HTML. `finish`, if given, is handed the page's own text once it is otherwise
+    done (and before the placeholders' HTML is put back), to change it as only its subject knows how."""
     if page.source is None:
         raise RenderError(f"{page.id}: no source to render")
     codes = dict(BUILT_IN)
@@ -404,11 +408,17 @@ def render_page(page: config.Page, site: config.Site, sources: dict[str, Source]
         html += escape(str(node)[last:], quote=False)
         node.replace_with(BeautifulSoup(html, "html.parser"))
 
+    if finish is not None:
+        finish(soup, ctx)
+
     body = str(soup)
     for i, html in enumerate(held):
         token = f"SITEGENHELD{i:04d}X"
         block = f"<p>{token}</p>"
         body = body.replace(block, html) if block in body else body.replace(token, html)
+    if ctx.tips:        # kept out of sight; the page's script shows one beside the name that asks for it
+        body += ('\n<div class="tips" hidden>'
+                 + "".join(f'<div id="tip-{escape(key)}">{html}</div>' for key, html in ctx.tips.items()) + "</div>")
 
     notice = NOTICES.get(page.series, "")
     return Rendered(title=page.title, body=body, toc=toc, cited=cites.cited(), sources_html=cites.list_html(),

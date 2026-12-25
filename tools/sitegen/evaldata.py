@@ -16,12 +16,12 @@ An evaluation article never types a measured figure. It writes
     {{count luma_m6db ">5.4 MHz" rows=svideo}}    how many captures print a figure as these words, or have it in a
                                                   band (good, warn, out), as a word: "fourteen"
     {{bands}}                                     the fifteen measures and their bands
-    {{devices}}                                   each name in the tables with its maker and model, as their owner gives them
+    {{devices}}                                   each device by maker and model, as their owner gives them, with its file-name label
     {{examples db caption="..."}}                 the report's drawings of one unit (db, mhz, levels, rms, ns, color, ringing)
     {{overview caption="..."}}                    one whole frame, small, with each measured part numbered and named
     {{data "the figures as a file"}}              a link to captures.json, which is published with the site
     {{positions}}                                 where the chart sits, for every capture in which it is not in place
-    {{settings}}                                  the settings behind each numbered device
+    {{settings}}                                  every group of settings a file name records, spelled out ({{settings Leitch-X50}}: one device's)
     {{chart response a/composite b/composite}}    luma response against frequency (see charts.py)
     {{chart false-color rows=composite}}          false color, still and moving, a row for each capture
 
@@ -33,14 +33,16 @@ from __future__ import annotations
 
 import json
 import re
+from dataclasses import dataclass
 from html import escape
 from pathlib import Path
 
 import yaml
+from bs4 import BeautifulSoup, NavigableString, Tag
 from PIL import Image
 
 from . import charts
-from .render import CITE, CODE, SHORTCODE, Context, RenderError, Shortcode
+from .render import CITE, CODE, SHORTCODE, Context, RenderError, Shortcode, github_anchor
 
 REPORT = "sw2_2026-12-20"
 SHORT = {"luma_m6db": "−6 dB", "luma_4p2": "4.2 MHz", "luma_gain": "gain", "black": "black",
@@ -83,6 +85,26 @@ PARTS = [
     ("Nearly level stripes at 100, 200 and 300 TV lines", [(0.108, 0.494)]),
 ]
 TYPED = re.compile(r"(?<![\w.])[+\-−]?\d+(?:\.\d+)?\s?(?:%|dB\b|MHz\b|kHz\b|IRE\b|ns\b|°|TV lines\b|TVL\b|px\b|pixels?\b)")
+# A source's own words: a quotation with its citation straight after it. Its figures are the source's, not ours.
+QUOTED = re.compile(r'"[^"]*"[.,;:]?(?=\[@)')
+
+
+NOT_WRAPPED = ["h1", "h2", "h3", "h4", "h5", "h6", "a", "code", "pre", "script", "style"]   # where a name stays plain
+
+
+@dataclass(frozen=True)
+class Mark:
+    """One mark of a recording's file name, spelled out: `ctiOff` is the control "CTI", set to "Off"."""
+    mark: str
+    control: str
+    state: str
+
+    def __str__(self) -> str:
+        return f"{self.control}: {self.state}"
+
+
+def _slug(name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
 
 def _minus(text: str) -> str:
@@ -108,11 +130,28 @@ def _ordinal(n: int) -> str:
 
 
 def typed_figures(markdown: str, allowed: list[str]) -> list[str]:
-    """Figures with a unit that were typed into an article's text, apart from the allowed constants."""
+    """Figures with a unit that were typed into an article's text, apart from the allowed constants.
+
+    A figure inside a quotation that is followed at once by its citation is left alone: those are the words
+    of a manual or a book, which this site quotes and does not measure.
+    """
     text = "".join(part for i, part in enumerate(CODE.split(markdown)) if i % 2 == 0)
-    text = CITE.sub("", SHORTCODE.sub("", text))
+    text = CITE.sub("", QUOTED.sub("", SHORTCODE.sub("", text)))
     ok = {_minus(a).replace(" ", "") for a in allowed}
     return [m.group(0) for m in TYPED.finditer(text) if _minus(m.group(0)).replace(" ", "") not in ok]
+
+
+def _following(node, enough: int = 12) -> str:
+    """The words straight after a node in its paragraph, through any emphasis it stands in or before."""
+    out = ""
+    while node is not None and len(out) < enough:
+        for after in node.next_siblings:
+            out += after.get_text() if isinstance(after, Tag) else str(after)
+            if len(out) >= enough:
+                break
+        parent = node.parent
+        node = parent if parent is not None and parent.name in ("strong", "em", "b", "i", "span", "cite", "mark") else None
+    return out
 
 
 class Evaluation:
@@ -143,6 +182,7 @@ class Evaluation:
                    (folder / "briefing_bands.md").read_text(encoding="utf-8")
                    if (folder / "briefing_bands.md").exists() else "")
         ev.folder = folder
+        ev.check()
         return ev
 
     @property
@@ -161,17 +201,147 @@ class Evaluation:
             raise RenderError(f"the evaluation has no capture called {cap_id!r}")
         return self._by_id[cap_id]
 
+    def unit(self, label: str) -> str:
+        """A device as every page names it, by the maker and model its owner gave: 'Harris X75-A3D'."""
+        stated = self._model(label)
+        return f"{stated['maker']} {stated['model']}".strip()
+
     def name(self, cap_id: str) -> str:
-        """The device as a sentence names it: 'Leitch X75 (2)'."""
-        label = self.capture(cap_id)["device"]
-        base, _, number = label.partition(" (")
-        shown = self.devices["names"].get(base)
-        if shown is None:
-            raise RenderError(f"devices.yml has no name for {base!r}")
-        return shown + (f" ({number}" if number else "")
+        """A capture's device: 'Harris X75-A3D (2)'. The number is there only where one unit was
+        recorded with more than one group of settings."""
+        label, _, number = self.capture(cap_id)["device"].partition(" (")
+        word = self._model(label).get("as_a_capture", "")
+        return self.unit(label) + (f" ({number}" if number else "") + (f" {word}" if word else "")
+
+    def marks(self, cap_id: str) -> list[Mark]:
+        """The marks in a capture's file name, in its order, each spelled out as devices.yml gives it."""
+        cap = self.capture(cap_id)
+        in_name = cap["settings_in_file_name"]
+        if in_name == "no settings named":
+            return []
+        label = cap["device"].partition(" (")[0]
+        known = self.devices.get("marks", {}).get(label, {})
+        found = []
+        for mark in in_name.split(", "):
+            if mark not in known:
+                raise RenderError(f"devices.yml does not spell out the mark {mark!r} in a file name of {label!r}")
+            found.append(Mark(mark, str(known[mark]["control"]), str(known[mark]["state"])))
+        return found
 
     def settings(self, cap_id: str) -> str:
-        return self.devices["settings"].get(self.capture(cap_id)["device"], "")
+        """A capture's settings in one line: 'Comb: On; TBC: Off'. Empty if its file name records none."""
+        return "; ".join(str(mark) for mark in self.marks(cap_id))
+
+    def recorded(self, cap_id: str) -> str:
+        """How the device's output reached the capture card, as the end of the file name records it."""
+        how = self.capture(cap_id)["capture"].rsplit("_", 1)[-1]
+        stated = self.devices.get("recorded_from", {})
+        if how not in stated:
+            raise RenderError(f"devices.yml does not say how a recording ending in {how!r} reached the capture card")
+        return stated[how]
+
+    # ---- the box of settings that every name carries --------------------------------------
+
+    def _groups(self, label: str) -> dict[str, list[dict]]:
+        """A unit's captures by their number ('' where it has none), in order."""
+        groups: dict[str, list[dict]] = {}
+        for cap in self.captures:
+            base, _, number = cap["device"].partition(" (")
+            if base == label:
+                groups.setdefault(number.rstrip(")"), []).append(cap)
+        return dict(sorted(groups.items(), key=lambda one: (int(one[0]) if one[0].isdigit() else 0, one[0])))
+
+    def _only_input(self, caps: list[dict]) -> str:
+        """'Composite' or 'S-Video' if a group was recorded on that input alone, where its unit has groups on both."""
+        inputs = {cap["input"] for cap in caps}
+        label = caps[0]["device"].partition(" (")[0]
+        every = {cap["input"] for group in self._groups(label).values() for cap in group}
+        return (inputs.pop()[0].upper() + caps[0]["input"][1:]) if len(inputs) == 1 and len(every) > 1 else ""
+
+    def tip(self, label: str, number: str = "") -> tuple[str, str]:
+        """The box for a unit, or for one numbered group of its captures: its key and its HTML."""
+        groups = self._groups(label)
+        unit = self.unit(label)
+        if number and number not in groups or (not number and not groups):
+            raise RenderError(f"the evaluation has no capture called {unit} ({number})")
+        if number or "" in groups:
+            caps = groups[number]
+            head = unit + (f" ({number})" if number else "")
+            one_input = self._only_input(caps)
+            rows = f'<p class="tip-in">{one_input} input</p>' if one_input else ""
+            marks = self.marks(caps[0]["id"])
+            rows += ("".join(f'<p class="tip-set">{escape(m.control, quote=False)}: <b>{escape(m.state, quote=False)}</b></p>'
+                             for m in marks) if marks
+                     else '<p class="tip-none">No settings are recorded in the file name.</p>')
+        else:
+            head = unit
+            rows = ""
+            for n, caps in groups.items():
+                one_input = self._only_input(caps)
+                line = (f"{one_input} input. " if one_input else "") + (self.settings(caps[0]["id"]) or "No settings recorded")
+                rows += f'<p class="tip-group">({n}) {escape(line, quote=False)}</p>'
+        first = next(iter(groups.values()))[0] if not number else groups[number][0]
+        note = f'<p class="tip-note">{escape(self.recorded(first["id"]), quote=False)}</p>'
+        return _slug(head), f'<p class="tip-head">{escape(head, quote=False)}</p>{rows}{note}'
+
+    @property
+    def _names(self) -> re.Pattern:
+        if not hasattr(self, "_names_re"):
+            # A device whose model is still open has only its maker for a name, and a maker's name is on
+            # the pages for other things too (the generator, the chart): such a device is not looked for.
+            self._by_unit = {self.unit(label): label for label, stated in self.devices.get("models", {}).items()
+                             if stated.get("model")}
+            units = sorted(self._by_unit, key=len, reverse=True)
+            either = "|".join(r"\s+".join(re.escape(word) for word in unit.split()) for unit in units) or "(?!)"
+            self._names_re = re.compile(rf"(?<![\w-])(?P<unit>{either})(?:\s+\((?P<n>\d+)\))?(?![\w-])")
+        return self._names_re
+
+    def tipped(self, text: str, ctx: Context | None, focus: bool = False) -> str:
+        """`text` as HTML, with every device named in it carrying its box of settings. `focus` lets the
+        keyboard stop on each name: for tables and pictures, not for sentences."""
+        out, last = [], 0
+        for m in self._names.finditer(text):
+            label = self._by_unit[" ".join(m.group("unit").split())]
+            number = m.group("n") or ""
+            if number and number not in self._groups(label):
+                raise RenderError(f"the evaluation has no capture called {self.unit(label)} ({number})")
+            key, html = self.tip(label, number)
+            if ctx is not None:
+                ctx.tips[key] = html + self._more(label, ctx)
+            stop = ' tabindex="0"' if focus else ""
+            out.append(escape(text[last:m.start()], quote=False))
+            out.append(f'<span class="dev" data-tip="{key}" aria-describedby="tip-{key}"{stop}>'
+                       f'{escape(m.group(0), quote=False)}</span>')
+            last = m.end()
+        out.append(escape(text[last:], quote=False))
+        return "".join(out)
+
+    def _more(self, label: str, ctx: Context) -> str:
+        """The link from a device's box to its section of the page that says what its controls do: only
+        for a device with settings to explain, and only where the site has that page."""
+        if ctx.site is None or label not in self.devices.get("marks", {}):
+            return ""
+        page = ctx.site.pages.get(self.devices.get("settings_page", ""))
+        if page is None or page.status != "published":
+            return ""
+        section = "#" + github_anchor(self.unit(label), {})
+        href = section if page.id == ctx.page.id else ctx.link_to(page.url) + section
+        return f'<p class="tip-more"><a href="{escape(href)}">What each setting does</a></p>'
+
+    def finish(self, soup: BeautifulSoup, ctx: Context) -> None:
+        """Give every device named in a page's own text its box. Headings, links and code are left as they are."""
+        for node in list(soup.find_all(string=self._names)):
+            if type(node) is not NavigableString or node.find_parent(NOT_WRAPPED) is not None:
+                continue
+            node.replace_with(BeautifulSoup(self.tipped(str(node), ctx), "html.parser"))
+        # `**Harris X50** (2)` reads as one name and is two runs of text: the name alone was found, and it
+        # would carry the box of the whole unit with the number left outside it.
+        numbered = {_slug(self.unit(label)): self.unit(label) for label in self.devices.get("models", {})
+                    if set(self._groups(label)) - {""}}
+        for span in soup.select("span.dev[data-tip]"):
+            if span["data-tip"] in numbered and re.match(r"\s*\(\d+\)", _following(span)):
+                raise RenderError(f"{numbered[span['data-tip']]} is parted from the number after it by markup: "
+                                  "write the name and its number as one run of text")
 
     def _model(self, label: str) -> dict:
         """What the owner states of the device behind a file-name label ('Leitch-X50')."""
@@ -187,8 +357,36 @@ class Evaluation:
 
     def open_models(self) -> list[str]:
         """Devices whose model is still in question, each as a line for the list of what is open."""
-        return [f"the model of {self.devices['names'][label]!r} is not settled: {stated['open']}"
+        return [f"the model of {self.unit(label)!r} ({label}) is not settled: {stated['open']}"
                 for label, stated in self.devices.get("models", {}).items() if stated.get("open")]
+
+    def check(self) -> None:
+        """Stop on data the pages could not show truthfully: settings or open questions filed under a label
+        no device has, and a numbered name whose captures were not all made with one group of settings (a
+        name's box shows the settings once, for every capture it stands for)."""
+        models = self.devices.get("models", {})
+        for part in ("marks", "settings_open"):
+            for label in self.devices.get(part) or {}:
+                if label not in models:
+                    raise RenderError(f"devices.yml has `{part}` for {label!r}, which is not a device in `models`")
+        for label in models:
+            for number, caps in self._groups(label).items():
+                said = sorted({cap["settings_in_file_name"] for cap in caps})
+                if len(said) > 1:
+                    head = self.unit(label) + (f" ({number})" if number else "")
+                    raise RenderError(f"the captures called {head} were not made with one group of settings: "
+                                      + " / ".join(said))
+
+    def open_items(self) -> list[str]:
+        """Everything still open about the devices, for the list of what is open: whatever the pages show."""
+        self.check()
+        labels = sorted(self.devices.get("settings_open") or {}, key=lambda label: self.unit(label).lower())
+        return self.open_models() + [line for label in labels for line in self.open_settings(label)]
+
+    def open_settings(self, label: str) -> list[str]:
+        """What is still to be found or asked about one device's settings (a manual that was not found, a
+        mark whose meaning its owner has not confirmed), each as a line for the list of what is open."""
+        return [f"{self.unit(label)} ({label}): {line}" for line in self.devices.get("settings_open", {}).get(label, [])]
 
     def figure(self, cap_id: str, what: str, form: str = "") -> str:
         cap = self.capture(cap_id)
@@ -285,7 +483,7 @@ class Evaluation:
             self.capture(cap_id)
         return [c for c in self.captures if c["id"] in ids]
 
-    def results_table(self, rows: str = "all", cols: list[str] | None = None) -> str:
+    def results_table(self, rows: str = "all", cols: list[str] | None = None, ctx: Context | None = None) -> str:
         cols = cols or self.measure_ids
         for col in cols:
             if col not in self.measure_ids:
@@ -302,10 +500,8 @@ class Evaluation:
         body = []
         for cap in self._rows(rows):
             place = f"{cap['place']}=" if cap["place"] in self._tied else str(cap["place"])
-            setting = self.settings(cap["id"])
-            title = f' title="{escape(setting, quote=True)}"' if setting else ""
             cells = [f'<td class="num" data-v="{cap["place"]}">{place}</td>',
-                     f'<th scope="row"{title}>{escape(self.name(cap["id"]))}</th>',
+                     f'<th scope="row">{self.tipped(self.name(cap["id"]), ctx, focus=True)}</th>',
                      f'<td data-v="{cap["input"].lower()}">{cap["input"]}</td>',
                      f'<td class="num" data-v="{cap["rank"]}">{cap["rank"]:.1f}</td>']
             for col in cols:
@@ -340,35 +536,62 @@ class Evaluation:
                 '<p class="table-note">The last column is in the words of the measuring project. Words in '
                 'square brackets are this site\'s.</p>')
 
-    def settings_table(self) -> str:
-        rows = []
-        seen = set()
-        for cap in sorted(self.captures, key=lambda c: c["device"]):
-            if cap["device"] in seen or not self.settings(cap["id"]):
+    def settings_table(self, label: str = "", ctx: Context | None = None) -> str:
+        """Every capture whose file name records a setting, once for each group of settings: its marks
+        as the file name has them, and spelled out. `label` keeps one device's rows."""
+        if label and label not in self.devices.get("models", {}):
+            raise RenderError(f"devices.yml has no device labeled {label!r}")
+        rows, seen = [], set()
+        for cap in sorted(self.captures, key=lambda c: (self.unit(c["device"].partition(" (")[0]).lower(), c["device"])):
+            base = cap["device"].partition(" (")[0]
+            marks = self.marks(cap["id"])
+            if cap["device"] in seen or not marks or (label and base != label):
                 continue
             seen.add(cap["device"])
-            rows.append(f'<tr><th scope="row">{escape(self.name(cap["id"]))}</th>'
-                        f'<td>{escape(self.settings(cap["id"]))}</td></tr>')
-        return ('<div class="table-wrap"><table>\n<thead><tr><th scope="col">Device in the tables</th>'
-                '<th scope="col">Settings</th></tr></thead>\n<tbody>\n' + "\n".join(rows) + "\n</tbody></table></div>")
+            inputs = sorted({c["input"] for c in self.captures if c["device"] == cap["device"]})
+            in_name = "".join(f"<code>{escape(m.mark)}</code> " for m in marks).strip()
+            rows.append(f'<tr><th scope="row">{self.tipped(self.name(cap["id"]), ctx)}</th>'
+                        f'<td>{" and ".join(inputs)}</td><td>{in_name}</td>'
+                        f'<td>{escape("; ".join(str(m) for m in marks), quote=False)}</td></tr>')
+        if not rows:
+            raise RenderError(f"no file name of {label!r} records a setting")
+        return ('<div class="table-wrap"><table>\n<thead><tr><th scope="col">Capture</th><th scope="col">Input</th>'
+                '<th scope="col">In the file name</th><th scope="col">Settings</th></tr></thead>\n<tbody>\n'
+                + "\n".join(rows) + "\n</tbody></table></div>")
 
-    def devices_table(self) -> str:
-        """Each name in the tables with the maker and model its owner gives, in the order of the names."""
+    def devices_table(self, ctx: Context | None = None) -> str:
+        """Each device by its maker and model, as their owner gives them, with the label its recordings'
+        file names carry."""
         rows = []
-        for label, shown in self.devices["names"].items():
+        labels = {cap["device"].partition(" (")[0] for cap in self.captures}
+        for label in sorted(labels, key=lambda one: self.unit(one).lower()):
             stated = self._model(label)
-            model = escape(stated["model"]) if stated["model"] else "<em>to be confirmed</em>"
-            rows.append(f'<tr><th scope="row">{escape(shown)}</th><td>{escape(stated["maker"])}</td>'
-                        f'<td>{model}</td><td>{escape(stated.get("note", ""))}</td></tr>')
-        return ('<div class="table-wrap"><table>\n<thead><tr><th scope="col">Name in the tables</th>'
-                '<th scope="col">Maker</th><th scope="col">Model</th><th scope="col">What its owner adds</th>'
+            shown = self.tipped(self.unit(label), ctx) if stated["model"] \
+                else f'{escape(stated["maker"])} <em>(model to be confirmed)</em>'
+            rows.append(f'<tr><th scope="row">{shown}</th><td><code>{escape(label)}</code></td>'
+                        f'<td>{escape(stated.get("note", ""))}</td></tr>')
+        return ('<div class="table-wrap"><table>\n<thead><tr><th scope="col">Device</th>'
+                '<th scope="col">Label in the file names</th><th scope="col">What its owner adds</th>'
                 '</tr></thead>\n<tbody>\n' + "\n".join(rows) + "\n</tbody></table></div>")
 
-    def positions_table(self) -> str:
+    def unset_table(self, ctx: Context | None = None) -> str:
+        """The devices whose file names record no setting, each with how its output was recorded."""
+        labels: dict[str, list[dict]] = {}
+        for cap in self.captures:
+            labels.setdefault(cap["device"].partition(" (")[0], []).append(cap)
+        rows = [f'<tr><th scope="row">{self.tipped(self.unit(label), ctx)}</th>'
+                f'<td>{escape(self.recorded(caps[0]["id"]), quote=False)}</td></tr>'
+                for label, caps in sorted(labels.items(), key=lambda one: self.unit(one[0]).lower())
+                if not any(self.marks(cap["id"]) for cap in caps)]
+        return ('<div class="table-wrap"><table>\n<thead><tr><th scope="col">Device</th>'
+                '<th scope="col">How its output was recorded</th></tr></thead>\n<tbody>\n'
+                + "\n".join(rows) + "\n</tbody></table></div>")
+
+    def positions_table(self, ctx: Context | None = None) -> str:
         """Where the chart was found, for every capture in which it is not exactly in place and whole."""
         moved = sorted((cap for cap in self.captures if cap["position"] != "in place, whole"),
                        key=lambda cap: (self.name(cap["id"]).lower(), cap["input"].lower()))
-        rows = [f'<tr><th scope="row">{escape(self.name(cap["id"]))}</th><td>{cap["input"]}</td>'
+        rows = [f'<tr><th scope="row">{self.tipped(self.name(cap["id"]), ctx)}</th><td>{cap["input"]}</td>'
                 f'<td>{escape(cap["position"])}</td></tr>' for cap in moved]
         return ('<div class="table-wrap"><table>\n<thead><tr><th scope="col">Device</th><th scope="col">Input</th>'
                 '<th scope="col">What the report found</th></tr></thead>\n<tbody>\n' + "\n".join(rows)
@@ -394,7 +617,7 @@ class Evaluation:
             with Image.open(path) as picture:
                 w, h = picture.width, picture.height
             alt = f"{CROPS[kind].capitalize()} as recorded through the {self.name(cap_id)}, {cap['input']} input"
-            under = f'<span class="crop-name">{escape(self.name(cap_id))}</span> ' \
+            under = f'<span class="crop-name">{self.tipped(self.name(cap_id), ctx, focus=True)}</span> ' \
                     f'<span class="crop-input">{cap["input"]} in</span>'
             if label:
                 under += f'<span class="crop-fig">{escape(NAMES.get(label, label))}: ' \
@@ -402,7 +625,7 @@ class Evaluation:
             blocks.append(f'<div class="crop"><img src="{escape(ctx.link_to(out_rel))}" width="{round(w * scale)}" '
                           f'height="{round(h * scale)}" alt="{escape(alt, quote=True)}" loading="lazy">'
                           f'<div class="crop-under">{under}</div></div>')
-        cap_html = f"<figcaption>{caption}</figcaption>" if caption else ""
+        cap_html = f"<figcaption>{self.tipped(caption, ctx)}</figcaption>" if caption else ""
         return f'<figure class="crops crops-{kind}"><div class="crop-row">{"".join(blocks)}</div>{cap_html}</figure>'
 
     def examples(self, unit: str, ctx: Context, caption: str = "") -> str:
@@ -424,7 +647,7 @@ class Evaluation:
             blocks.append(f'<div class="crop"><img src="{escape(ctx.link_to(out_rel))}" width="{w}" height="{h}" '
                           f'alt="{escape(alt, quote=True)}" loading="lazy">'
                           f'<div class="crop-under">{escape(picture["label"])}</div></div>')
-        cap_html = f"<figcaption>{caption}</figcaption>" if caption else ""
+        cap_html = f"<figcaption>{self.tipped(caption, ctx)}</figcaption>" if caption else ""
         return (f'<figure class="crops examples"><div class="crop-row" style="--n:{len(blocks)}">'
                 f'{"".join(blocks)}</div>{cap_html}</figure>')
 
@@ -448,7 +671,7 @@ class Evaluation:
         pins = "".join(f'<span class="pin" aria-hidden="true" style="left:{x * 100:.1f}%;top:{y * 100:.1f}%">{n}</span>'
                        for n, (_, places) in enumerate(PARTS, start=1) for x, y in places)
         key = "".join(f"<li>{escape(name)}</li>" for name, _ in PARTS)
-        cap_html = f"<figcaption>{caption}</figcaption>" if caption else ""
+        cap_html = f"<figcaption>{self.tipped(caption, ctx)}</figcaption>" if caption else ""
         return (f'<figure class="overview"><div class="overview-picture">'
                 f'<img src="{escape(ctx.link_to(out_rel))}" width="{w}" height="{h}" '
                 f'alt="The whole test chart in one recorded frame, with a number beside each part that is measured">'
@@ -470,7 +693,7 @@ class Evaluation:
         def results(args: list[str], ctx: Context) -> str:
             _, named = split(args)
             cols = named["cols"].split(",") if named.get("cols") else None
-            return self.results_table(named.get("rows", "all"), cols)
+            return self.results_table(named.get("rows", "all"), cols, ctx)
 
         def crops(args: list[str], ctx: Context) -> str:
             plain, named = split(args)
@@ -491,7 +714,7 @@ class Evaluation:
 
         def chart(args: list[str], ctx: Context) -> str:
             plain, named = split(args)
-            return charts.shortcode(self, plain, named)
+            return charts.shortcode(self, plain, named, ctx)
 
         def count(args: list[str], ctx: Context) -> str:
             plain, named = split(args)
@@ -500,16 +723,27 @@ class Evaluation:
             return self.count(plain[0], plain[1], named.get("rows", "all"))
 
         def devices(args: list[str], ctx: Context) -> str:
+            if args == ["none"]:
+                return self.unset_table(ctx)
+            if args:
+                raise RenderError("{{devices}} lists every device, and {{devices none}} those with no setting "
+                                  f"recorded; it does not know {' '.join(args)!r}")
             if ctx is not None:
                 ctx.todos.extend(self.open_models())
-            return self.devices_table()
+            return self.devices_table(ctx)
+
+        def settings(args: list[str], ctx: Context) -> str:
+            label = split(args)[0][0] if split(args)[0] else ""
+            if label and ctx is not None:
+                ctx.todos.extend(self.open_settings(label))
+            return self.settings_table(label, ctx)
 
         return {"m": m, "results": results, "crops": crops, "chart": chart, "span": span, "count": count,
                 "devices": devices,
                 "bands": lambda args, ctx: self.bands_table(),
-                "positions": lambda args, ctx: self.positions_table(),
+                "positions": lambda args, ctx: self.positions_table(ctx),
                 "data": lambda args, ctx: self.data_link(ctx, " ".join(split(args)[0])),
                 "examples": lambda args, ctx: self.examples(split(args)[0][0] if split(args)[0] else "", ctx,
                                                             split(args)[1].get("caption", "")),
                 "overview": lambda args, ctx: self.overview(ctx, split(args)[1].get("caption", "")),
-                "settings": lambda args, ctx: self.settings_table()}
+                "settings": settings}

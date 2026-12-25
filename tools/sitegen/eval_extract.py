@@ -17,6 +17,7 @@ measurement file. It writes
 With --index it writes only
 
     site/data/sw2_2026-12-20/device_index.md    each recording's file name with its device's maker and model
+                                                and the settings its name records, spelled out
 
 from the folder of recordings and devices.yml; run it after changing a maker or model there.
 
@@ -169,8 +170,12 @@ def details(path: Path) -> dict:
 
 
 def device_index(files: list[str], captures: list[dict], devices: dict) -> str:
-    """The recordings by file name, each with the device its name labels and that device's maker and
-    model as devices.yml gives them. A file that is no capture of the report is an error."""
+    """The recordings by file name, each with its device's name (the maker and model devices.yml gives)
+    and the settings its file name records, spelled out. A file that is no capture of the report is an error."""
+    if str(ROOT / "tools") not in sys.path:         # run as a script, this file's folder is not a package
+        sys.path.insert(0, str(ROOT / "tools"))
+    from sitegen.evaldata import Evaluation
+    ev = Evaluation({"report": "", "measures": [], "captures": captures}, devices, Path("."))
     by_stem = {cap["capture"]: cap for cap in captures}
     rows = []
     for name in files:
@@ -178,19 +183,20 @@ def device_index(files: list[str], captures: list[dict], devices: dict) -> str:
         if stem not in by_stem:
             raise ValueError(f"no capture of the report is called {name!r}")
         cap = by_stem[stem]
-        label, _, number = cap["device"].partition(" (")
-        stated = devices["models"][label]
-        shown = devices["names"][label] + (f" ({number}" if number else "")
+        stated = devices["models"][cap["device"].partition(" (")[0]]
+        shown = ev.name(cap["id"])
         note = stated.get("note", "")
         if stated.get("open"):
             note = f"Model to be confirmed: {stated['open']}."
         rows.append((shown.lower(), cap["input"].lower(),
-                     f"| `{name}` | {cap['input']} | {shown} | {stated['maker']} | {stated['model'] or '?'} | {note} |"))
+                     f"| `{name}` | {cap['input']} | {shown} | {stated['maker']} | {stated['model'] or '?'} "
+                     f"| {ev.settings(cap['id'])} | {note} |"))
     lines = ["# Which recording is which device", "",
              "Written by `tools/sitegen/eval_extract.py --index` from the folder of recordings and `devices.yml`.",
-             "Do not edit it: change `devices.yml` and run that again. The makers and models are as the owner of",
-             "the devices stated them; the names in the tables are the labels in the file names.", "",
-             "| Recording | Input | Name in the tables | Maker | Model | Note |", "|---|---|---|---|---|---|"]
+             "Do not edit it: change `devices.yml` and run that again. A device is named by its maker and model, as",
+             "the owner of the devices stated them; the label in each file name is the part after the input. The",
+             "settings are the marks in the file name, spelled out.", "",
+             "| Recording | Input | Name on the pages | Maker | Model | Settings | Note |", "|---|---|---|---|---|---|---|"]
     lines += [row for _, _, row in sorted(rows)]
     lines += ["", "## Equipment that is not a device under test", "", "| Maker | Model | What it is |", "|---|---|---|"]
     lines += [f"| {e['maker']} | {e['model']} | {e['role']} |" for e in devices.get("other_equipment", [])]

@@ -59,7 +59,7 @@ def test_every_capture_has_a_name_for_sentences_and_its_settings(ev):
     for cap in ev.captures:
         assert ev.name(cap["id"]), cap["id"]
     numbered = [c for c in ev.captures if re.search(r"\(\d\)$", c["device"])]
-    assert numbered and all(ev.settings(c["id"]) for c in numbered)
+    assert numbered and all(ev.settings(c["id"]) for c in numbered)        # tests/test_site_devices.py has the rest
 
 
 # ---- looking figures up -------------------------------------------------------------
@@ -88,7 +88,7 @@ def test_the_results_table_has_every_capture_and_marks_the_bands(ev):
     rows = soup.select("tbody tr")
     assert len(rows) == 35
     first = [c.get_text(" ", strip=True) for c in rows[0].find_all(["th", "td"])]
-    assert first[:4] == ["1", "Snell IQ", "S-Video", "5.5"]
+    assert first[:4] == ["1", "Snell & Wilcox IQDEC05", "S-Video", "5.5"]
     assert len(first) == 4 + 15
     bad = soup.select("td.band-out")
     assert bad and all("outside" in td["title"] for td in bad)
@@ -110,7 +110,7 @@ def test_a_smaller_table_keeps_only_what_was_asked_for(ev):
     assert len(soup.select("tbody tr")) == sum(c["input"] == "composite" for c in ev.captures)
     assert len(soup.select("thead th")) == 4 + 2
     two = BeautifulSoup(ev.results_table(rows="aja-fs1/composite,snell-iq/svideo", cols=["hue"]), "html.parser")
-    assert [r.find("th").get_text(strip=True) for r in two.select("tbody tr")] == ["Snell IQ", "AJA FS1"]
+    assert [r.find("th").get_text(strip=True) for r in two.select("tbody tr")] == ["Snell & Wilcox IQDEC05", "AJA FS1"]
 
 
 # ---- figures typed by hand ----------------------------------------------------------
@@ -120,6 +120,20 @@ def test_a_figure_typed_into_a_sentence_is_found(ev):
     assert evaldata.typed_figures(text, allowed=["4.2 MHz"]) == ["1.80 MHz", "-21 dB"]
     assert evaldata.typed_figures("About 35% of them, at 13.5 MHz.", allowed=["13.5 MHz"]) == ["35%"]
     assert evaldata.typed_figures("All 35 captures and 15 figures.", allowed=[]) == []
+
+
+def test_a_figure_inside_a_cited_quotation_is_the_sources_and_not_ours(ev):
+    """A manual's own words, quoted and followed at once by their citation, may carry the manual's figures."""
+    quoted = 'Its brochure gives "-3 dB (0 - 4.2 MHz NTSC notch\nat 3.58 MHz)".[@brochure p.2] We measured 1.80 MHz.'
+    assert evaldata.typed_figures(quoted, allowed=[]) == ["1.80 MHz"]
+    full_stop_inside = 'It reads: "Select the 0.3 IRE setup."[@manual p.20] Then 2.5 IRE.'
+    assert evaldata.typed_figures(full_stop_inside, allowed=[]) == ["2.5 IRE"]
+
+
+def test_a_figure_inside_a_quotation_with_no_citation_is_still_found(ev):
+    assert evaldata.typed_figures('It fell "to 1.80 MHz", the report says.', allowed=[]) == ["1.80 MHz"]
+    later = 'It fell "to 1.80 MHz" on one, and the manual says "soft".[@manual p.3]'
+    assert evaldata.typed_figures(later, allowed=[]) == ["1.80 MHz"]
 
 
 def test_the_placeholders_render_inside_an_article(tmp_path, ev):
@@ -182,7 +196,7 @@ def test_the_positions_table_lists_every_capture_that_is_not_in_place(ev):
     rows = soup.select("tbody tr")
     moved = [c for c in ev.captures if c["position"] != "in place, whole"]
     assert len(rows) == len(moved) > 0
-    found = [[cell.get_text(strip=True) for cell in row.find_all(["th", "td"])] for row in rows]
+    found = [[cell.get_text(" ", strip=True) for cell in row.find_all(["th", "td"])] for row in rows]
     assert sorted(found) == sorted([ev.name(c["id"]), c["input"], c["position"]] for c in moved)
     assert "positions" in ev.shortcodes()
 
@@ -418,13 +432,14 @@ def devices_rows(evaluation) -> dict[str, list[str]]:
     return {r.find("th").get_text(): [c.get_text() for c in r.find_all("td")] for r in soup.select("tbody tr")}
 
 
-def test_the_devices_table_names_each_device_once(ev):
+def test_the_devices_table_names_each_device_once_with_the_label_its_file_names_carry(ev):
     rows = devices_rows(ev)
-    assert len(rows) == 14
-    assert rows["Snell IQ"][:2] == ["Snell & Wilcox", "IQDEC05"]
-    assert rows["FORA FA-9100"][:2] == ["For.A", "FA-9100"]
-    assert "DVD" in rows["Panasonic ES35V"][2]                                 # what its owner says of it
-    assert "capture card" in rows["DeckLink Studio 4K alone"][2]
+    assert len(rows) == 14 and list(rows) == sorted(rows, key=str.lower)
+    assert rows["Snell & Wilcox IQDEC05"][0] == "Snell-IQ"
+    assert rows["For.A FA-9100"][0] == "FORA-FA-9100"
+    assert rows["Harris X50"][0] == "Leitch-X50"                               # the label says Leitch
+    assert "DVD" in rows["Panasonic ES35V"][1]                                 # what its owner says of it
+    assert "capture card" in rows["Blackmagic Design DeckLink Studio 4K"][1]
 
 
 def test_a_model_still_in_question_says_so_and_is_listed_as_open(ev):
@@ -433,8 +448,8 @@ def test_a_model_still_in_question_says_so_and_is_listed_as_open(ev):
     devices["models"]["AJA-FS1"] = {"maker": "AJA", "model": "", "open": "the list gives two models"}
     asked = evaldata.Evaluation({"report": ev.report, "measures": ev.measures, "captures": ev.captures},
                                 devices, ev.media)
-    assert devices_rows(asked)["AJA FS1"][:2] == ["AJA", "to be confirmed"]
-    assert "the model of 'AJA FS1' is not settled: the list gives two models" in asked.open_models()
+    assert devices_rows(asked)["AJA (model to be confirmed)"][0] == "AJA-FS1"
+    assert "the model of 'AJA' (AJA-FS1) is not settled: the list gives two models" in asked.open_models()
     assert not any("AJA" in line for line in ev.open_models())             # settled in the real list
     del devices["models"]["AJA-FS1"]
     with pytest.raises(render.RenderError, match="AJA-FS1"):
@@ -445,8 +460,10 @@ def test_the_index_of_recordings_gives_each_file_its_device(ev):
     from sitegen import eval_extract
     files = ["tpgSw2_svideo_Snell-IQ_sdi.avi", "tpgSw2_composite_Leitch-X50_combOn_tbcOn_sdi.mov"]
     text = eval_extract.device_index(files, ev.captures, ev.devices)
-    assert "| `tpgSw2_svideo_Snell-IQ_sdi.avi` | S-Video | Snell IQ | Snell & Wilcox | IQDEC05 |" in text
-    assert "| `tpgSw2_composite_Leitch-X50_combOn_tbcOn_sdi.mov` | composite | Leitch X50 (2) | Harris | X50 |" in text
+    assert ("| `tpgSw2_svideo_Snell-IQ_sdi.avi` | S-Video | Snell & Wilcox IQDEC05 | Snell & Wilcox | IQDEC05 |  |  |"
+            in text)
+    assert ("| `tpgSw2_composite_Leitch-X50_combOn_tbcOn_sdi.mov` | composite | Harris X50 (2) | Harris | X50 | "
+            + ev.settings("leitch-x50-2/composite") + " |  |") in text
     assert "TPG21" in text and "Red Pitaya" in text                            # equipment that is no recording
     marks = text.split("## Labels in file names to come")[1]                   # the owner's rules for later recordings
     assert "`_rp_`" in marks and "Red Pitaya" in marks and "`dv`" in marks and "SE-900" in marks

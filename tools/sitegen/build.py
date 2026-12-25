@@ -139,8 +139,10 @@ class Builder:
                                autoescape=True, trim_blocks=True, lstrip_blocks=True)
         self.codes: dict[str, render.Shortcode] = {"shelf": self._shelf, "hero": self._hero,
                                                    "all-sources": self._all_sources, "glossary": self._glossary}
+        self.evaluation = None
         if (self.root / "site" / "data" / evaldata.REPORT / "captures.json").exists():
-            self.codes.update(evaldata.Evaluation.load(self.root).shortcodes())
+            self.evaluation = evaldata.Evaluation.load(self.root)
+            self.codes.update(self.evaluation.shortcodes())
 
     # ---- videos ---------------------------------------------------------------------
 
@@ -315,7 +317,10 @@ class Builder:
         return f"{shelf.title}, {page.label}" if page.label else shelf.title
 
     def _write(self, page: config.Page) -> None:
-        done = render.render_page(page, self.site, self.sources, self.codes)
+        # An evaluation page's own text names devices too: each gets the box of settings its tables give it.
+        about_devices = self.evaluation is not None and page.source.parent.name == "evaluation"
+        done = render.render_page(page, self.site, self.sources, self.codes,
+                                  finish=self.evaluation.finish if about_devices else None)
         for src, _ in done.cited:
             self.cited_by.setdefault(src.key, []).append(page)
         self.report.todos += done.todos
@@ -356,6 +361,8 @@ class Builder:
             if page.status == "draft":
                 report.todos.append(f"draft page {page.id!r} ({page.slug}) is not built")
                 report.drafts.append(page.url)
+        if self.evaluation is not None:                 # whatever the pages show of it: see Evaluation.open_items
+            report.todos += self.evaluation.open_items()
         self.out.mkdir(parents=True, exist_ok=True)
         (self.out / ".nojekyll").write_text("")
 

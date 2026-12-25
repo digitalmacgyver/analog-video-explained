@@ -54,14 +54,14 @@ Those three are the three ways.
 
 ## The frame comb: clean while nothing moves
 
-Four captures show almost no false color on any still pattern: the Snell
-MachHD, the Leitch X50 with its corrector off and on, and the Leitch X75-A3d
-with its comb filters on. On the still slanted detail they measure
+Four captures show almost no false color on any still pattern: the Snell &
+Wilcox MACH HD, the Harris X50 with its corrector off and on, and the Harris
+X75-A3D with its comb filters on. On the still slanted detail they measure
 {{span cc_still snell-machhd/composite leitch-x50-1/composite leitch-x50-2/composite leitch-x75-a3d-2/composite}}
 false color, and the slanted detail itself is kept whole
 ({{span diag_luma snell-machhd/composite leitch-x50-1/composite leitch-x50-2/composite leitch-x75-a3d-2/composite}}
 against the chart as drawn). Two more follow the same pattern, the Panasonic
-ES35V and the FORA FA-9100
+ES35V and the For.A FA-9100
 ({{span cc_still panasonic-es35v/composite fora-fa-9100/composite}}).
 
 A decoder that compares each picture with the one before can do this. The
@@ -87,16 +87,16 @@ picture, whatever each device did about the movement.
 
 ## The line comb: clean on upright detail, wrong on slanted
 
-Five captures share a different signature: the capture card on its own, the
-AJA FS1, the DPS-470 in its "Syn" mode, the Leitch X75 with its corrector
-off, and the Hotronic AT61 chain. On the still slanted detail they measure
+Five captures share a different signature: the Blackmagic Design DeckLink
+Studio 4K alone, the AJA FS1, the DPS 470 in its "Syn" mode, the Leitch
+X75-PQM with its corrector off, and the Hotronic AT61 chain. On the still slanted detail they measure
 {{span cc_still blackmagicdecklinkstudio4k/composite aja-fs1/composite dps-470-1/composite leitch-x75-1/composite hotronic-at61/composite}}
 false color, and the slanted detail itself comes through at
 {{span diag_luma blackmagicdecklinkstudio4k/composite aja-fs1/composite dps-470-1/composite leitch-x75-1/composite hotronic-at61/composite}}
 against the chart as drawn. Four more show the same false color with a deeper loss
 ({{span diag_luma snell-iq/composite snell-machmsc/composite datavideo-se-900/composite datavideo-standardsconverter/composite}}):
-the Snell IQ, the Snell MachMSc, the DataVideo SE-900 and the DataVideo
-standards converter.
+the Snell & Wilcox IQDEC05, the Snell & Wilcox MACH I M.Sc, the DataVideo
+SE-900 and the DataVideo STC-100.
 
 The same nine captures are nearly untouched on upright detail. At 4.2 MHz,
 the finest detail a broadcast carries, the wedge comes through at
@@ -116,22 +116,23 @@ successful."[@watkinson p.39]
 
 Two cautions about this group.
 
-The Snell IQ gives the best S-Video capture in the whole table
+The Snell & Wilcox IQDEC05 gives the best S-Video capture in the whole table
 ({{m snell-iq/svideo place}}) and is {{m snell-iq/composite place}} on
 composite. The difference is this one signature and nothing else: its
 levels, its color and its upright detail are as good on composite as on
 S-Video.
 
 The Hotronic AT61 has composite in and composite out, so another device had
-to decode its output, and here that was the Snell MachHD. The row describes
+to decode its output, and here that was the Snell & Wilcox MACH HD. The row
+describes
 the two together. The data cannot say which of them produced the line-comb
 signature.
 
 ## The notch: a hole in the detail
 
-{{chart response snell-machhd/composite aja-fs1/composite leitch-x75-2/composite caption="How much of the wedge's detail comes through, against how fine the detail is. 0 dB is all of it. The MachHD and the AJA FS1 lie on top of one another near the top: upright stripes do not tell these two apart."}}
+{{chart response snell-machhd/composite aja-fs1/composite leitch-x75-2/composite caption="How much of the wedge's detail comes through, against how fine the detail is. 0 dB is all of it. The Snell & Wilcox MACH HD and the AJA FS1 lie on top of one another near the top: upright stripes do not tell these two apart."}}
 
-One capture is unlike all the others: the Leitch X75 with its corrector on.
+One capture is unlike all the others: the Leitch X75-PQM with its corrector on.
 Its response has a hole centered on the ripple's frequency, reaching
 {{m leitch-x75-2/composite curve.low}} at
 {{m leitch-x75-2/composite curve.low_mhz}}. Detail has fallen to half
@@ -139,7 +140,7 @@ strength by {{m leitch-x75-2/composite luma_m6db}} (about
 {{m leitch-x75-2/composite luma_m6db tv-lines}}), and at 4.2 MHz it stands at
 {{m leitch-x75-2/composite luma_4p2}}.
 
-{{crops wedge snell-machhd/composite leitch-x75-2/composite scale=0.5 caption="The frequency wedge through the MachHD and through the Leitch X75 with its corrector on. The marks at the right are the report's frequency scale."}}
+{{crops wedge snell-machhd/composite leitch-x75-2/composite scale=0.5 caption="The frequency wedge through the Snell & Wilcox MACH HD and through the Leitch X75-PQM with its corrector on. The marks at the right are the report's frequency scale."}}
 
 The hole does not buy clean color. The upright bursts, which every other
 composite capture leaves almost untouched
@@ -159,11 +160,11 @@ capture.
 
 ### A dip in the response with a line comb's false color
 
-Two more captures have a hole in the same place: the Leitch X75-A3d with its
+Two more captures have a hole in the same place: the Harris X75-A3D with its
 corrector on and its combs off
 ({{m leitch-x75-a3d-1/composite curve.low}} at
 {{m leitch-x75-a3d-1/composite curve.low_mhz}}, half strength by
-{{m leitch-x75-a3d-1/composite luma_m6db}}), and the DPS-470 in its "TBC"
+{{m leitch-x75-a3d-1/composite luma_m6db}}), and the DPS 470 in its "TBC"
 mode ({{m dps-470-2/composite curve.low}} at
 {{m dps-470-2/composite curve.low_mhz}}, and
 {{m dps-470-2/composite luma_4p2}} at 4.2 MHz).
@@ -216,11 +217,11 @@ This page cannot tell you:
   mode."[@watkinson p.40] Noise, movement in real scenes and the choices an
   adaptive decoder makes are not assessed here.
 - **What another setting would have done.** Each device was measured as one
-  unit, at the settings its capture is named for. The Leitch X75's captures
-  record only whether its corrector was on, so whether that unit has a
+  unit, at the settings its capture is named for. The Leitch X75-PQM's
+  captures record only whether its corrector was on, so whether that unit has a
   better comb that was not switched on is unknown.
 - **How surely one capture was placed.** The notch is read from the Leitch
-  X75's capture with its corrector on, and the report flags that capture:
+  X75-PQM's capture with its corrector on, and the report flags that capture:
   "{{m leitch-x75-2/composite note "chart position degraded"}}". Its figures
   were read from a chart found a little less surely than the others'.
 - **Anything about tape.** The signal came from a generator and was steady.

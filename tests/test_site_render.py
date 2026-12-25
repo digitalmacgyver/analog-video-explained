@@ -390,3 +390,44 @@ def test_a_citation_mark_cannot_be_parted_from_the_word_it_follows(tmp_path):
     assert "claim." + joiner + "<sup" in out.body
     assert "spaced." + joiner + "<sup" in out.body          # and the space before a mark is taken up
     assert joiner not in BeautifulSoup(out.body, "html.parser").find("table").decode()
+
+
+# ---- small boxes of words that a name on the page can open ---------------------------
+
+def box_page(tmp_path, body: str, finish=None):
+    site, srcs = make_site(tmp_path, {"blogs/comb_filters/article.md": body,
+                                      "blogs/ntsc_color/article.md": "# Color on one wire\n\ntext\n",
+                                      "blogs/evaluation/composite.md": "# Composite in\n\ntext\n"})
+
+    def named(args, ctx):
+        ctx.tips["unit-" + args[0]] = f"<p>What {args[0]} was set to.</p>"
+        return f'<span data-tip="unit-{args[0]}">{args[0]}</span>'
+
+    out = render.render_page(site.pages["comb"], site, srcs, {"named": named}, finish=finish)
+    return out, BeautifulSoup(out.body, "html.parser")
+
+
+def test_a_placeholder_can_leave_a_box_of_words_and_the_page_carries_each_once(tmp_path):
+    _, soup = box_page(tmp_path, "# Comb filters\n\nThrough {{named a}} and {{named b}}, then {{named a}} again.\n")
+    held = soup.select("div.tips > div")
+    assert [box["id"] for box in held] == ["tip-unit-a", "tip-unit-b"]
+    assert held[0].get_text() == "What a was set to."
+    assert soup.select_one("div.tips").has_attr("hidden")                    # shown only when a name asks for it
+    assert soup.select_one("div.tips").find_previous("p") is not None        # after the article, not before it
+
+
+def test_a_page_without_such_boxes_carries_none(tmp_path):
+    _, soup = box_page(tmp_path, "# Comb filters\n\nNothing to open here.\n")
+    assert soup.select("div.tips") == []
+
+
+def test_whoever_knows_a_pages_subject_can_finish_its_text(tmp_path):
+    def finish(soup, ctx):
+        for node in soup.find_all(string=lambda s: "wobble" in s):
+            node.replace_with(node.replace("wobble", "time base error"))
+        ctx.tips["term"] = "<p>The engineers' word.</p>"
+
+    _, soup = box_page(tmp_path, "# Comb filters\n\nA wobble, cited.[@smpte170m p.8] {{named a}}\n", finish=finish)
+    assert "A time base error, cited." in soup.get_text()
+    assert soup.select_one("sup.cite") is not None                           # the page's own work is done first
+    assert [box["id"] for box in soup.select("div.tips > div")] == ["tip-unit-a", "tip-term"]

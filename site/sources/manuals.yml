@@ -1,0 +1,121 @@
+# The manuals and makers' literature of the devices in the evaluation, read
+# for "Device settings in each capture" (blogs/evaluation/device_settings.md)
+# and recorded in the reference index (`index` names the entry and the saved
+# file). Page numbers are those of the linked file, counted from its first
+# page. `verified` is the day the link was fetched and its checksum compared
+# with the copy that was read; `checked` says what was compared.
+#
+# A device with no entry here had no manual on a host these pages link to.
+
+bmd-desktop-video:
+  short: "Blackmagic Design, *Desktop Video* manual"
+  cite: "Blackmagic Design. *Installation and Operation Manual: Desktop Video (DeckLink, UltraStudio, Intensity).* January 2019."
+  url: "https://documents.blackmagicdesign.com/UserManuals/DesktopVideo/20190321-57b337/DesktopVideoManual.pdf"
+  page_url: "https://documents.blackmagicdesign.com/UserManuals/DesktopVideo/20190321-57b337/DesktopVideoManual.pdf#page={n}"
+  host: maker
+  access: free
+  verified: 2026-12-24
+  checked: The maker's own file at an address that names this edition. Fetched again when the link was added, it has the same checksum as the copy read. The English part is the first 78 pages, and its printed page numbers are the file's.
+  index: hotronic_blackmagic_manuals/blackmagic_desktop_video
+  pages_note: One manual covers the whole range of cards. No edition that was found names the DeckLink Studio 4K.
+  note: The manual of the capture card's setup program. It describes the "NTSC IRE" setting as one of the card's analog output levels.
+
+hotronic-at61-brochure:
+  short: "Hotronic, AT61 brochure"
+  cite: "Hotronic, Inc. *Hotronic AT61/AT61-F, AT61-AU/AT61-AUD.* Product brochure, one sheet, undated (the file was made in 2001)."
+  url: "https://web.archive.org/web/20030327231105/http://www.hotronics.com:80/pdf/AT61.pdf"
+  host: archive
+  access: free
+  verified: 2026-12-24
+  checked: The Internet Archive's 2003 capture of the maker's own file. Fetched again when the link was added, it has the same checksum as the copy read. The maker's site no longer exists.
+  index: hotronic_blackmagic_manuals/hotronic_at61
+  pages_note: One sheet with no page numbers. Its text is drawn as shapes, so it cannot be searched.
+  note: The maker's list of the AT61's features, connections and models. It is sales literature, not a manual, and explains no control.
+
+snell-mach-hd:
+  short: "Snell, *Mach HD (Version 4)* manual"
+  cite: "Snell Limited. *User Instruction Manual: Mach HD (Version 4). HD & SD Motion Compensated Standards Converter with Synchronizer, Up, Down, and Cross Conversion.* Issue 1 Rev 1, 2011."
+  url: "https://web.archive.org/web/20250905155150/https://wwwapps.grassvalley.com/docs/Manuals/sam/conversion_restoration/Mach-HD_V4_Operation.pdf"
+  page_url: "https://web.archive.org/web/20250905155150/https://wwwapps.grassvalley.com/docs/Manuals/sam/conversion_restoration/Mach-HD_V4_Operation.pdf#page={n}"
+  host: archive
+  access: free
+  verified: 2026-12-24
+  checked: The Internet Archive's 2025 capture of the file in the library of manuals on grassvalley.com. Fetched again when the link was added, it has the same checksum as the copy read. The library itself refused every request, so its live address is not linked.
+  index: snell_dps_manuals/snell_mach_hd
+  pages_note: The printed page number is ours less 1.
+  note: The manual of the unit's fourth version, with a paragraph on each control of its analog input. The manual of Version 3 (November 2010) has the same paragraphs. The three older manuals have no analog input at all.
+
+dps-470-brochure:
+  short: "DPS, DPS-470 brochure"
+  cite: "Digital Processing Systems Inc. *DPS-470 Serial Digital Component AV Synchronizer.* Product brochure, two pages, undated (the file was made in January 2000)."
+  url: "https://web.archive.org/web/20000925230315/http://www.dps.com:80/pdfs/dps_studio_products/dps-470/DPS-470_4c_Lit.pdf"
+  page_url: "https://web.archive.org/web/20000925230315/http://www.dps.com:80/pdfs/dps_studio_products/dps-470/DPS-470_4c_Lit.pdf#page={n}"
+  host: archive
+  access: free
+  verified: 2026-12-24
+  checked: The Internet Archive's 2000 capture of the maker's own file. Fetched again when the link was added, it has the same checksum as the copy read. The maker's site no longer exists.
+  index: snell_dps_manuals/dps_470
+  note: The maker's description of the unit and its specifications, which differ between its two modes. It is sales literature, not the operator's manual, which was not found.
+
+leitch-dps-575-manual:
+  short: "Leitch, *DPS-575* manual"
+  cite: "Leitch Technology Corporation. *DPS-575 Digital Processing Synchronizer: Installation and Operation Manual.* 707-575, Edition C, 2002."
+  url: "https://archive.org/details/dps-575-operations-manual"
+  page_url: "https://archive.org/download/dps-575-operations-manual/DPS-575%20Operations%20Manual.pdf#page={n}"
+  host: archive
+  access: free
+  verified: 2026-12-24
+  checked: An item in the Internet Archive's collection of manuals, put there by a reader and not by the maker. Its title page and copyright page are Leitch's. Fetched again when the link was added, the file has the same checksum as the copy read.
+  index: snell_dps_manuals/leitch_dps_575
+  pages_note: The printed page number is ours less 28.
+  note: The manual of the unit that followed the DPS-470. It is cited only for how the later unit's manual describes a setting of the same name, and is not a description of the DPS-470.
+
+leitch-x75-manual:
+  short: "Leitch, *X75HD/X75SD* manual"
+  cite: "Leitch Technology International Inc. *X75HD/X75SD Multiple Path Converters and Frame Synchronizers: Installation and Operation Manual.* 175-000243-00, Edition E, July 2006."
+  url: "https://web.archive.org/web/20061231225750/http://www.leitch.com:80/custserv/doclib.nsf/55f584d47a8fd27585256bf300554e9f/4c99ad29a3164a5785256ff000545731/%24FILE/X75Manual-EditionE.pdf"
+  page_url: "https://web.archive.org/web/20061231225750/http://www.leitch.com:80/custserv/doclib.nsf/55f584d47a8fd27585256bf300554e9f/4c99ad29a3164a5785256ff000545731/%24FILE/X75Manual-EditionE.pdf#page={n}"
+  host: archive
+  access: free
+  verified: 2026-12-24
+  checked: The Internet Archive's 2006 capture of the maker's own file. Fetched again when the link was added, it has the same checksum as the copy read.
+  index: leitch_harris_manuals/x75_edition_e_2006
+  pages_note: The printed page number is ours less 20. The cover carries both names, Leitch and Harris.
+  note: One manual for the X75 with either analog input module, the X75OPT-A3D or the X75OPT-PQM. It describes the modules and the TBC light, and sends the reader to a separate list for every menu setting.
+
+harris-x50-manual:
+  short: "Harris, *X50* manual"
+  cite: "Harris Corporation. *X50 Broadcast-Quality Up/Cross/Downconverter: Installation and Operation Manual.* 175-100159-00, Edition E, January 2013. The copy read was issued by Imagine Communications in 2014."
+  url: "https://web.archive.org/web/20180712180849/http://www.imaginecommunications.com:80/sites/default/files/documentation/selenio_x50_up_cross_downconverter_manual_edition_e_20140304.pdf"
+  page_url: "https://web.archive.org/web/20180712180849/http://www.imaginecommunications.com:80/sites/default/files/documentation/selenio_x50_up_cross_downconverter_manual_edition_e_20140304.pdf#page={n}"
+  host: archive
+  access: free
+  verified: 2026-12-24
+  checked: The Internet Archive's 2018 capture of the file on the site of Imagine Communications, whose name is on the cover. Fetched again when the link was added, it has the same checksum as the copy read.
+  index: leitch_harris_manuals/x50_edition_e_2014
+  pages_note: The printed page number is ours less 13.
+  note: The unit's manual. It names the kind of color decoder and sends the reader to separate lists for every menu setting.
+
+harris-x75-param-list:
+  short: "Harris, X85/X75 parameter list"
+  cite: "Harris. *X85/X75 parameter list* (the file is headed \"Up/Down/Cross Converter, Frame Synchronizer\"). 175-100113-00, Edition C, made in December 2009. A file on the maker's disc *Harris Documentation and Product Resources*, Edition O, 15 August 2013, at X50_X75_X85_Documentation/X75_and_X85/x85_X75_Param_List_Ed_C_175-100113-00.pdf."
+  url: "https://archive.org/details/harris-broadcast-documentation-software-dvd-2013"
+  host: archive
+  access: free
+  verified: 2026-12-24
+  checked: An item in the Internet Archive, put there by a reader and not by the maker. It is a copy of the maker's disc as one file of 4.3 GB. The whole file was fetched, and its checksum is the one the Internet Archive publishes for it. The disc's own index page gives the disc's title and edition. The link is to the item, because the documents inside the file cannot be linked one by one.
+  index: leitch_harris_manuals/harris_broadcast_documentation_dvd_2013
+  pages_note: The file has 623 pages with no printed numbers. Its number and edition are in its file name, not on its pages.
+  note: The list that the X75's manual sends the reader to for every menu setting. Each entry gives a setting's name, its place in the menu, one line on what it does, its choices and the choice the unit is delivered with.
+
+harris-x50-param-list:
+  short: "Harris, X50 advanced parameter list"
+  cite: "Harris. *X50 Advanced Controls Parameter List.* 175-100175-00, Edition A, made in November 2009. A file on the maker's disc *Harris Documentation and Product Resources*, Edition O, 15 August 2013, at Software_Applications/CCS_Navigator_5_1_0_Trial/ProductDocs/Manuals/x50/X50_Advanced_Param_List.pdf."
+  url: "https://archive.org/details/harris-broadcast-documentation-software-dvd-2013"
+  host: archive
+  access: free
+  verified: 2026-12-24
+  checked: An item in the Internet Archive, put there by a reader and not by the maker. It is a copy of the maker's disc as one file of 4.3 GB. The whole file was fetched, and its checksum is the one the Internet Archive publishes for it. The disc's own index page gives the disc's title and edition. The link is to the item, because the documents inside the file cannot be linked one by one.
+  index: leitch_harris_manuals/harris_broadcast_documentation_dvd_2013
+  pages_note: The file has 136 pages with no printed numbers. The same disc has Edition D of the list, of September 2012, as a web page with no pages to cite. Its entries for the two settings quoted here have the same words.
+  note: The list that the X50's manual sends the reader to for its menu settings. Each entry gives a setting's name, its place in the menu, one line on what it does, its choices and the choice the unit is delivered with.

@@ -1,7 +1,7 @@
 {
  "checked": "2026-12-24",
  "summary": {
-  "ok": 104
+  "ok": 113
  },
  "links": [
   {
@@ -13,6 +13,24 @@
     "explainers/kinds-of-time-base-corrector.html",
     "explainers/the-time-base-corrector.html",
     "reference/ntsc-numbers.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://archive.org/details/dps-575-operations-manual",
+   "pages": [
+    "evaluation/device-settings.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://archive.org/details/harris-broadcast-documentation-software-dvd-2013",
+   "pages": [
+    "evaluation/device-settings.html",
     "reference/sources.html"
    ],
    "status": 200,
@@ -71,6 +89,15 @@
    "moved_to": "https://dn720002.ca.archive.org/0/items/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf"
   },
   {
+   "url": "https://archive.org/download/dps-575-operations-manual/DPS-575%20Operations%20Manual.pdf",
+   "pages": [
+    "evaluation/device-settings.html"
+   ],
+   "status": 200,
+   "result": "ok",
+   "moved_to": "https://dn710005.ca.archive.org/0/items/dps-575-operations-manual/DPS-575%20Operations%20Manual.pdf"
+  },
+  {
    "url": "https://archive.org/download/tech-tip-index-6-93/TT189p%20-%20Comparison%20Of%20VCR%20Formats.pdf",
    "pages": [
     "explainers/fitting-a-color-picture-onto-tape.html",
@@ -109,6 +136,15 @@
    "url": "https://digitalmacgyver.github.io/analog-video-explained/index.html",
    "pages": [
     "404.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://documents.blackmagicdesign.com/UserManuals/DesktopVideo/20190321-57b337/DesktopVideoManual.pdf",
+   "pages": [
+    "evaluation/device-settings.html",
+    "reference/sources.html"
    ],
    "status": 200,
    "result": "ok"
@@ -193,6 +229,7 @@
    "pages": [
     "evaluation/all-results.html",
     "evaluation/composite-decoding.html",
+    "evaluation/device-settings.html",
     "evaluation/index.html",
     "evaluation/levels-and-clipping.html",
     "evaluation/reading-the-measures.html",
@@ -221,6 +258,7 @@
    "pages": [
     "evaluation/all-results.html",
     "evaluation/composite-decoding.html",
+    "evaluation/device-settings.html",
     "evaluation/index.html",
     "evaluation/levels-and-clipping.html",
     "evaluation/reading-the-measures.html",
@@ -799,6 +837,24 @@
    "result": "ok"
   },
   {
+   "url": "https://web.archive.org/web/20000925230315/http://www.dps.com:80/pdfs/dps_studio_products/dps-470/DPS-470_4c_Lit.pdf",
+   "pages": [
+    "evaluation/device-settings.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://web.archive.org/web/20030327231105/http://www.hotronics.com:80/pdf/AT61.pdf",
+   "pages": [
+    "evaluation/device-settings.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
    "url": "https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf",
    "pages": [
     "evaluation/composite-decoding.html",
@@ -845,6 +901,15 @@
    "result": "ok"
   },
   {
+   "url": "https://web.archive.org/web/20061231225750/http://www.leitch.com:80/custserv/doclib.nsf/55f584d47a8fd27585256bf300554e9f/4c99ad29a3164a5785256ff000545731/%24FILE/X75Manual-EditionE.pdf",
+   "pages": [
+    "evaluation/device-settings.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
    "url": "https://web.archive.org/web/20110716204711/http://www.tek.com/Measurement/App_Notes/25_7049/eng/?wt=480",
    "pages": [
     "explainers/color-on-one-wire.html",
@@ -867,10 +932,28 @@
    "result": "ok"
   },
   {
+   "url": "https://web.archive.org/web/20180712180849/http://www.imaginecommunications.com:80/sites/default/files/documentation/selenio_x50_up_cross_downconverter_manual_edition_e_20140304.pdf",
+   "pages": [
+    "evaluation/device-settings.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
    "url": "https://web.archive.org/web/20220629212239/http://www.vtoldboys.com/pdf/AVR2TBC.pdf",
    "pages": [
     "explainers/kinds-of-time-base-corrector.html",
     "explainers/the-time-base-corrector.html",
+    "reference/sources.html"
+   ],
+   "status": 200,
+   "result": "ok"
+  },
+  {
+   "url": "https://web.archive.org/web/20250905155150/https://wwwapps.grassvalley.com/docs/Manuals/sam/conversion_restoration/Mach-HD_V4_Operation.pdf",
+   "pages": [
+    "evaluation/device-settings.html",
     "reference/sources.html"
    ],
    "status": 200,
@@ -990,6 +1073,7 @@
    "pages": [
     "evaluation/all-results.html",
     "evaluation/composite-decoding.html",
+    "evaluation/device-settings.html",
     "evaluation/index.html",
     "evaluation/levels-and-clipping.html",
     "evaluation/reading-the-measures.html",

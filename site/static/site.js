@@ -159,6 +159,72 @@
     row.addEventListener("focus", show); row.addEventListener("blur", hide);
   });
 
+  // Device names on the evaluation's pages. Each carries the key of a box that lists the settings of
+  // that capture. The boxes are in the page, hidden, so a screen reader hears one as the name's
+  // description; here one floating card shows a copy on hover, on a tap and at the keyboard's place.
+  // The pointer can move onto the card and follow its link without the card going. A second tap on
+  // the name puts it away, and so does Escape. At the keyboard, Enter on a name opens its card, and
+  // Enter again follows the card's link (the card is outside the page's order of tab stops).
+  var devs = document.querySelectorAll(".dev[data-tip]");
+  if (devs.length) {
+    var card = document.createElement("div");
+    card.className = "chart-tip dev-tip"; card.hidden = true; card.setAttribute("aria-hidden", "true");
+    document.body.appendChild(card);
+    var shown = null, timer = 0, byTouch = false, wasShown = false, onCard = false;
+    var close = function () { clearTimeout(timer); card.hidden = true; shown = null; };
+    var later = function () { clearTimeout(timer); timer = setTimeout(close, 180); };
+    var open = function (el) {
+      var from = document.getElementById("tip-" + el.dataset.tip);
+      if (!from) return;
+      clearTimeout(timer);
+      card.innerHTML = from.innerHTML;
+      card.querySelectorAll("a").forEach(function (a) { a.tabIndex = -1; });   // the page's own text has these links
+      card.hidden = false; shown = el;
+      var r = el.getBoundingClientRect();           // of every line, where a long name runs onto a second
+      var w = card.offsetWidth, h = card.offsetHeight, page = document.documentElement.clientWidth;
+      var left = Math.max(8, Math.min(r.left, page - w - 8));
+      var below = r.bottom + 6, above = r.top - h - 6;
+      var top = below + h > window.innerHeight && above > 0 ? above : below;
+      // In a table the names are a column, and a card under one would lie over the next: it goes beside
+      // the name instead, where there is room, so the pointer can run down the column from card to card.
+      if (el.closest("th[scope=row]") && r.right + 12 + w <= page - 8) {
+        left = r.right + 12;
+        top = Math.max(8, Math.min(r.top - 8, window.innerHeight - h - 8));
+      }
+      card.style.left = (left + window.scrollX) + "px";
+      card.style.top = (top + window.scrollY) + "px";
+    };
+    devs.forEach(function (el) {
+      el.addEventListener("pointerenter", function (e) { if (e.pointerType !== "touch") open(el); });
+      el.addEventListener("pointerleave", function (e) { if (e.pointerType !== "touch") later(); });
+      el.addEventListener("focus", function () { open(el); });
+      // A press on the card takes the keyboard's place from the name. The card stays for it.
+      el.addEventListener("blur", function (e) { if (!onCard && !card.contains(e.relatedTarget)) close(); });
+      // A tap gives a name the keyboard's place first, which opens its card, and only then is a click.
+      // So what a tap does goes by how things stood when the finger came down, not by how they stand now.
+      el.addEventListener("click", function () { if (byTouch && wasShown) close(); else open(el); });
+      el.addEventListener("keydown", function (e) {
+        if (e.key !== "Enter") return;
+        var link = shown === el ? card.querySelector("a[href]") : null;
+        if (link) link.click(); else open(el);
+      });
+    });
+    card.addEventListener("pointerenter", function () { onCard = true; clearTimeout(timer); });
+    card.addEventListener("pointerleave", function () { onCard = false; later(); });
+    card.addEventListener("click", function (e) { if (e.target.closest("a")) { onCard = false; later(); } });
+    card.addEventListener("focusout", function (e) {
+      if (!card.contains(e.relatedTarget) && e.relatedTarget !== shown) later();
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+    document.addEventListener("pointerdown", function (e) {
+      byTouch = e.pointerType === "touch";
+      var on = e.target.closest ? e.target.closest(".dev[data-tip]") : null;
+      wasShown = !!on && shown === on;
+      onCard = card.contains(e.target);
+      if (shown && on !== shown && !onCard) close();
+    });
+  }
+
   // The opening clip on the home page plays only for readers who have not asked for less motion.
   var hero = document.querySelector("video[data-quiet-loop]");
   if (hero && window.matchMedia && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {

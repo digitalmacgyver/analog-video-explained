@@ -73,20 +73,23 @@ nothing here tests how a device steadies a wobbling picture.
 
 ## Devices and settings behind each name
 
-The device names are short labels taken from the recordings' file names.
-The maker and model behind each label are as their owner states them, and
-nothing about firmware, age or calibration is recorded.
+Each device is named by its maker and model, as their owner states them.
+Nothing about firmware, age or calibration is recorded. The recordings'
+file names, and the data file below, carry the shorter label in the second
+column.
 
 {{devices}}
 
-A device that was recorded with more than one group of settings carries a
-number.
+A unit that was recorded with more than one group of settings has a number
+after its name, one for each group.
 
 {{settings}}
 
 The settings come from the recordings' file names and from nowhere else.
-{{page eval-test "The test"}} adds three facts about the hardware that its
-owner supplied.
+Hold the pointer over a device's name, or tap it, to see them beside the
+name. {{page eval-settings "Device settings in each capture"}} says what
+each control does, and {{page eval-test "The test"}} adds three facts about
+the hardware that its owner supplied.
 
 ## Picture position in each recording
 
@@ -105,7 +108,7 @@ whole". The table lists the rest.
 Most of these are a shift of a pixel or two, which no one would notice. A
 few are larger.
 
-- **The Leitch X50's TBC setting moves the picture sideways.** With the TBC
+- **The Harris X50's TBC setting moves the picture sideways.** With the TBC
   off the report finds "{{m leitch-x50-1/composite position}}", and with it
   on, "{{m leitch-x50-2/composite position}}".
 - **Five of the names lose lines or columns of the chart.** A line that is
@@ -128,15 +131,15 @@ few are larger.
   Noise, noise reduction, movement in a scene and anything a device adapts
   to the picture are not assessed.
 - **It is one unit of each device, at the settings named.** Firmware,
-  calibration and age are not recorded. For the older Leitch X75 the file
+  calibration and age are not recorded. For the Leitch X75-PQM the file
   names record only the TBC setting, so it is not known whether it had a
   better comb setting that was not switched on.
 - **The Hotronic AT61's row is two devices.** Its output was decoded by the
-  Snell MachHD. The false-color figures in that row look like a line comb's,
-  and the data cannot say which of the two devices did that. Its levels
-  (black at {{m hotronic-at61/composite black}}, and white clipped) are
-  taken to be the Hotronic's own.
-- **One result is unexplained.** The older Leitch X75 shows
+  Snell & Wilcox MACH HD. The false-color figures in that row look like a
+  line comb's, and the data cannot say which of the two devices did that.
+  Its levels (black at {{m hotronic-at61/composite black}}, and white
+  clipped) are taken to be the Hotronic AT61's own.
+- **One result is unexplained.** The Leitch X75-PQM shows
   {{m leitch-x75-1/svideo cc_moving}} false color on the moving pattern on
   S-Video input, where every other S-Video recording shows
   {{span cc_moving rows=svideo not=leitch-x75-1/svideo,leitch-x75-2/svideo}}.
@@ -144,8 +147,8 @@ few are larger.
   picture moves. What it is, the measurements do not say.
 - **Everything passed through one capture card.** Most devices were recorded
   through their digital outputs, and there the card adds nothing. The
-  Panasonic ES35V and the DataVideo standards converter were recorded
-  through the card's analog component inputs, and the two direct recordings
+  Panasonic ES35V and the DataVideo STC-100 were recorded through the
+  card's analog component inputs, and the two direct recordings
   through its composite and S-Video inputs. Those six recordings include
   whatever the card's analog inputs do.
 - **The bands and the equal weighting are judgment calls**, as described
@@ -166,8 +169,9 @@ public.[@video-compare]
 ## Other measurements, not published here
 
 The same method has been run on three other sets of recordings: one of the
-Leitch X50, the Leitch X75-A3d and the Hotronic AT61 in many more settings,
-one of the Snell MachHD's settings, and an earlier, wider round. Their Ranks
+Harris X50, the Harris X75-A3D and the Hotronic AT61 in many more settings,
+one of the Snell & Wilcox MACH HD's settings, and an earlier, wider round.
+Their Ranks
 are not comparable with the Ranks here, for the reason given above.
 
 A second, different method also exists. It plays the same scene from a

@@ -1,31 +1,16 @@
 # Names and settings of the devices in the evaluation of 2026-12-20.
 #
-# The report labels each device with a piece of its capture's file name;
-# `names` gives the form used in sentences and tables. `models` gives each
-# label's maker and model as the owner of the devices stated them
-# (2026-12-24). Nothing here is a measurement, and nothing is added from
-# general knowledge.
+# The report labels each device with a piece of its capture's file name
+# ("Leitch-X75-A3d"). The pages name a device by its maker and model, as the
+# owner of the devices stated them (2026-12-24): `models`. Nothing here is a
+# measurement, and nothing is added from general knowledge.
 
-names:
-  Snell-IQ: Snell IQ
-  Snell-MachHD: Snell MachHD
-  Snell-MachMSc: Snell MachMSc
-  Leitch-X50: Leitch X50
-  Leitch-X75: Leitch X75
-  Leitch-X75-A3d: Leitch X75-A3d
-  BlackMagicDecklinkStudio4k: DeckLink Studio 4K alone
-  AJA-FS1: AJA FS1
-  DPS-470: DPS-470
-  DataVideo-SE-900: DataVideo SE-900
-  DataVideo-StandardsConverter: DataVideo standards converter
-  FORA-FA-9100: FORA FA-9100
-  Panasonic-ES35V: Panasonic ES35V
-  Hotronic-AT61: Hotronic AT61
-
-# The maker and model behind each label, in the owner's words. `note` is the
-# owner's remark on the device or on its part in the test. An entry whose
-# model is still in question has `model: ""` and the question under `open`:
-# the page then says "to be confirmed" and `build_site.py --todo` lists it.
+# The maker and model behind each label, in the owner's words: together they
+# are the device's name on every page. `note` is the owner's remark on the
+# device or on its part in the test. `as_a_capture` is a word put after the
+# name where a capture is meant, not the unit. An entry whose model is still
+# in question has `model: ""` and the question under `open`: the page then
+# says "to be confirmed" and `build_site.py --todo` lists it.
 # After a change here: ./venv/bin/python tools/sitegen/eval_extract.py --index
 models:
   Snell-IQ: {maker: Snell & Wilcox, model: IQDEC05}
@@ -37,6 +22,7 @@ models:
   BlackMagicDecklinkStudio4k:
     maker: Blackmagic Design
     model: DeckLink Studio 4K
+    as_a_capture: alone
     note: The capture card. It recorded every device's output, and in these two recordings the generator was plugged straight into it.
   AJA-FS1: {maker: AJA, model: FS1}
   DPS-470: {maker: DPS, model: "470"}
@@ -60,21 +46,73 @@ file_name_rules:
   - {mark: "`DataVideo` or `dv` with no other identifier", means: "DataVideo SE-900"}
   - {mark: "`_rp_` (perhaps `_rp_playback_` or `_rp_record_`)", means: "Red Pitaya Stemlab 125-14"}
 
-# The settings behind each numbered capture, as the file names record them.
-settings:
-  "DPS-470 (1)": 'sync mode "Syn", TBC normal'
-  "DPS-470 (2)": 'sync mode "TBC", TBC extreme'
-  "Leitch-X50 (1)": comb on, TBC off
-  "Leitch-X50 (2)": comb on, TBC on
-  "Leitch-X75 (1)": TBC off
-  "Leitch-X75 (2)": TBC on
-  "Leitch-X75-A3d (1)": "composite input: frame, field and line combs off, TBC on"
-  "Leitch-X75-A3d (2)": "composite input: frame, field and line combs on, TBC off"
-  "Leitch-X75-A3d (3)": "S-Video input: TBC off"
-  "Leitch-X75-A3d (4)": "S-Video input: TBC on"
-  "Snell-MachHD": pedestal on, comb on, ACC on, CTI off, noise reduction off
-  "Hotronic-AT61": '"normal" on, field on, frame on; its composite output was then decoded by the Snell MachHD'
-  "BlackMagicDecklinkStudio4k": "no processor: the generator fed the capture card's own analog inputs, pedestal on"
+# What is still to be found, or asked of the devices' owner, about a device's
+# settings. `build_site.py --todo` lists each line, and the device's section
+# of the settings page says the same in its own words. Take a line out when
+# it is settled.
+settings_open:
+  DPS-470:
+    - "no manual was found on a host the site links to (the maker's list of user guides names dps470_v1-41.pdf, which the Internet Archive never captured), so its settings are described from the brochure alone"
+    - "the owner has not said what tbcNormal and tbcExtreme stand for in the unit's menu, nor whether syncmodeSyn is the display's SYNCHRONIZER"
+  Hotronic-AT61:
+    - "no manual was found on a host the site links to, so its three settings are named and not described"
+    - "the owner has not said what normalOn, fieldOn and frameOn stand for on the unit's three switches, nor which of the four AT61 models it is"
+
+# The page that says what each control does. Every box of settings links to
+# its device's section there (a heading that is the device's name).
+settings_page: eval-settings
+
+# Each mark in a recording's file name, spelled out: the control it names and
+# how that control was set. A capture's marks are in captures.json
+# (`settings_in_file_name`); a mark that is not spelled out here stops the
+# build. `control` is the control's name in the device's own manual where the
+# manual was found, and otherwise the word in the file name: the page
+# "Device settings in each capture" (blogs/evaluation/device_settings.md)
+# says which, says what each control does and cites the manual. Quote "On"
+# and "Off": bare, YAML reads them as true and false.
+marks:
+  BlackMagicDecklinkStudio4k:
+    pedestalOn: {control: "Pedestal", state: "On"}
+  DPS-470:                     # "Sync mode" and "Synchronizer" are on the display in the brochure's photograph
+    syncmodeSyn: {control: "Sync mode", state: "Synchronizer"}
+    syncmodeTbc: {control: "Sync mode", state: "TBC"}
+    tbcNormal: {control: "TBC", state: "Normal"}
+    tbcExtreme: {control: "TBC", state: "Extreme"}
+  Hotronic-AT61:
+    normalOn: {control: "Normal", state: "On"}
+    fieldOn: {control: "Field", state: "On"}
+    frameOn: {control: "Frame", state: "On"}
+  Leitch-X50:                  # the names are the maker's (X50 Advanced Controls Parameter List, /Video/Analog Video)
+    combOn: {control: "3D Comb Decoding", state: "On"}
+    tbcOff: {control: "Analog TBC", state: "Off"}
+    tbcOn: {control: "Analog TBC", state: "On"}
+  Leitch-X75:                  # the maker's (X85/X75 parameter list, /Video Setup/Analog Input (PQM)/Proc)
+    tbcOff: {control: "TBC Mode", state: "Off"}
+    tbcOn: {control: "TBC Mode", state: "On"}
+  Leitch-X75-A3d:              # the maker's (X85/X75 parameter list, /Video Setup/Analog Input (A3D)/Proc)
+    frameCombOff: {control: "Frame Comb", state: "Off"}
+    frameCombOn: {control: "Frame Comb", state: "On"}
+    fieldCombOff: {control: "Field Comb", state: "Off"}
+    fieldCombOn: {control: "Field Comb", state: "On"}
+    lineCombOff: {control: "Line Comb", state: "Off"}
+    lineCombOn: {control: "Line Comb", state: "On"}
+    tbcOff: {control: "TBC Mode", state: "Off"}
+    tbcOn: {control: "TBC Mode", state: "On"}
+  Snell-MachHD:                # the names are the manual's (Mach HD Version 4, section 5.2.3)
+    pedOn: {control: "Analog pedestal in", state: "On"}
+    combOn: {control: "Comb filter", state: "On"}
+    accOn: {control: "Analog ACC", state: "On"}
+    ctiOff: {control: "Analog CTI", state: "Off"}
+    nrOff: {control: "Analog NR", state: "Off"}
+
+# How a device's output reached the capture card, by the last part of the
+# recording's file name.
+recorded_from:
+  sdi: Recorded from its SDI output.
+  component: Recorded from its analog component output, through the capture card's analog inputs.
+  machhdcomposite2sdi: Its composite output was decoded by the Snell & Wilcox MACH HD, and that unit's SDI output was recorded.
+  composite: "No processor: in the two captures named for the card alone, the generator fed the card's own analog inputs."
+  svideo: "No processor: in the two captures named for the card alone, the generator fed the card's own analog inputs."
 
 # Figures that may be typed in an evaluation article because they are not
 # measurements of a device: limits, sampling facts and the edges of the bands.

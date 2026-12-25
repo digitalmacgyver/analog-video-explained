@@ -66,13 +66,17 @@ that the act buttons cannot jump.
 | Template, stylesheet, script, fonts | `site/templates/`, `site/static/` |
 | The site's icon (drawn by the build) | `tools/sitegen/favicon.py` |
 | The measurements behind the evaluation pages | `site/data/sw2_2026-12-20/` |
+| Each device's maker and model, and its settings spelled out | `site/data/sw2_2026-12-20/devices.yml` |
 | The evaluation and reference pages | `blogs/evaluation/`, `blogs/reference/` |
 | The build | `tools/sitegen/` |
 
 An article cites a source as `[@key p.8]`; the build numbers it, links it
 to the page where the host allows, and stops on a key it does not know. No
 measured figure on an evaluation page is typed by hand: each is looked up in
-the data when the site is built.
+the data when the site is built. A device is named there by its maker and
+model, and each name opens a small box with the settings of that capture;
+"Device settings in each capture" says what each control does, from the
+device's manual where one was found.
 
 ## Roadmap
 

@@ -21,8 +21,8 @@ recordings.
    its S-Video input.
 3. **A capture card** records what the device puts out. Most devices have a
    digital output (SDI), which the card records as it is. Two, the Panasonic
-   ES35V and the DataVideo standards converter, were recorded from analog
-   component outputs. The card is a Blackmagic DeckLink Studio 4K, and the
+   ES35V and the DataVideo STC-100, were recorded from analog component
+   outputs. The card is a Blackmagic Design DeckLink Studio 4K, and the
    recordings are ten-bit, 720 pixels by 486 lines.
 4. **Software** finds the chart in each recording, lays a perfect chart over
    it, and measures the differences.[@video-compare]
@@ -93,36 +93,37 @@ The order matters, because one fault must not be counted five times.
 
 ## The devices under test
 
-Fourteen names appear in the tables: Snell IQ, Snell MachHD, Snell MachMSc,
-Leitch X50, Leitch X75, Leitch X75-A3d, AJA FS1, DPS-470, DataVideo SE-900,
-DataVideo standards converter, FORA FA-9100, Panasonic ES35V, Hotronic AT61,
-and the DeckLink Studio 4K on its own.
-
-**These names are short labels, taken from the recordings' file names.** The
-maker and model behind each label are as their owner states them. Nothing
-about firmware, age or calibration is recorded.
+Fourteen devices appear in the tables. Each is named by its maker and
+model, as the owner of the devices states them. Nothing about firmware, age
+or calibration is recorded.
 
 {{devices}}
 
-Where a label and its owner's entry differ, the tables keep the label, so
-that they match the recordings and the published figures. Two of the devices
-labeled "Leitch" are ones their owner lists under Harris.
+The recordings' file names carry a shorter label for each device, and so do
+the report behind these pages and the data file published with them. The
+table gives each label. Two labels say "Leitch" for units their owner lists
+under Harris.
 
-Where a device was recorded with more than one group of settings, the name
-carries a number:
+Where one unit was recorded with more than one group of settings, each
+group has a number after the unit's name. These are all the settings that
+the file names record:
 
 {{settings}}
 
+Hold the pointer over a device's name anywhere on these pages, or tap it,
+and a small box lists the settings of that capture.
+{{page eval-settings "Device settings in each capture"}} says what each
+control does, in the words of the device's manual where one was found.
+
 Three things about the hardware come from its owner and are in no file.
 
-- **The two X75s are different machines.** The one labeled "Leitch X75" has
-  the PQM analog input card. "Leitch X75-A3d" is a second unit, with the A3D
-  card.
-- **On the X75-A3d, the comb filters cannot be on while the TBC is on.**
-  They also cannot be switched on for S-Video input.
+- **The Leitch X75-PQM and the Harris X75-A3D are different machines.** The
+  first has the PQM analog input card. The second has the A3D card.
+- **On the Harris X75-A3D, the comb filters cannot be on while the TBC is
+  on.** They also cannot be switched on for S-Video input.
 - **The Hotronic AT61 has composite in and composite out only.** Something
-  after it has to decode its output, and here that was the Snell MachHD. Its
-  row in the tables describes the two together.
+  after it has to decode its output, and here that was the Snell & Wilcox
+  MACH HD. Its row in the tables describes the two together.
 
 ## Limitations
 

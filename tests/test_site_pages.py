@@ -43,9 +43,10 @@ def test_no_page_is_still_a_draft(site):
 
 
 def test_the_only_things_left_open_wait_on_publishing(built):
-    """Planned pages, and what cannot be filled in until the repo and the uploads exist."""
+    """Planned pages, what cannot be filled in until the uploads exist, and what is still to be found or
+    asked about a device's settings (`settings_open` in devices.yml)."""
     _, report = built
-    waiting = ("planned page", "YouTube", "repo_url", "base_url")
+    waiting = ("planned page", "YouTube", "repo_url", "base_url", "no manual was found", "the owner has not said")
     other = [t for t in report.todos if not any(w in t for w in waiting)]
     assert other == []
 
@@ -166,3 +167,132 @@ def test_what_the_build_adds_to_a_page_is_headed_as_an_outline_would(built, site
     soup = BeautifulSoup(page_file(out, site.pages["comb"]).read_text(encoding="utf-8"), "html.parser")
     made = [h.get_text() for h in soup.find_all("h2") if h.get("id") in ("sources", "see-also", "where-next")]
     assert made == ["Sources", "See also"]
+
+
+# ---- how the evaluation names its devices (the author's rule of 2026-12-24) ------------------
+# A device is named by the maker and model its owner gave, never by the short label in its
+# recordings' file names, and every such name carries a box with the settings of that capture.
+
+OLD_LABELS = [r"Leitch X50", r"Leitch X75(?!-PQM)", r"X75-A3d", r"\bX75s\b", r"MachHD", r"MachMSc", r"Snell IQ",
+              r"\bSnell\b(?! & Wilcox)", r"\bFORA\b", r"DPS-470", r"DataVideo standards converter",
+              r"DataVideo(?! SE-900| STC-100)", r"Panasonic(?! ES35V)", r"Hotronic(?! AT61)",
+              r"Blackmagic(?! Design)", r"(?<!Blackmagic Design )DeckLink"]
+PLAIN = ["h1", "h2", "h3", "h4", "a", "code", "pre", "summary", "caption", "thead", "script", "style"]
+
+
+def evaluation_pages(site, out):
+    for page in site.pages.values():
+        if page.status == "published" and page.source and page.source.parent.name == "evaluation":
+            yield page, BeautifulSoup(page_file(out, page).read_text(encoding="utf-8"), "html.parser")
+
+
+def words_of(soup) -> str:
+    """A page's article as a reader sees it, without the file names and labels it quotes as code."""
+    prose = BeautifulSoup(str(soup.select_one(".prose")), "html.parser")
+    for code in prose.find_all(["code", "script", "style"]):
+        code.decompose()
+    return " ".join(prose.get_text(" ").split())
+
+
+def test_no_evaluation_page_names_a_device_by_its_old_label(site, built):
+    out, _ = built
+    pages = list(evaluation_pages(site, out))
+    assert len(pages) >= 9
+    for page, soup in pages:
+        text = words_of(soup)
+        for old in OLD_LABELS:
+            found = re.search(old, text)
+            assert found is None, f"{page.id}: {text[max(0, found.start() - 60):found.end() + 40]!r}"
+
+
+def test_a_model_is_never_named_without_its_maker(site, built):
+    out, _ = built
+    ev = evaldata.Evaluation.load(ROOT)
+    for page, soup in evaluation_pages(site, out):
+        text = words_of(soup)
+        for stated in ev.devices["models"].values():
+            for found in re.finditer(rf"(?<![\w-]){re.escape(stated['model'])}(?![\w-])", text):
+                before = text[:found.start()]
+                assert before.endswith(stated["maker"] + " "), f"{page.id}: {text[max(0, found.start() - 50):found.end() + 30]!r}"
+
+
+def test_every_device_named_in_an_evaluation_page_carries_its_box_of_settings(site, built):
+    out, _ = built
+    ev = evaldata.Evaluation.load(ROOT)
+    boxed = 0
+    for page, soup in evaluation_pages(site, out):
+        prose = soup.select_one(".prose")
+        held = {box["id"] for box in prose.select("div.tips > div")}
+        for node in prose.find_all(string=ev._names):
+            if node.find_parent(PLAIN) is not None or node.find_parent(class_=["tips", "row"]) is not None:
+                continue
+            assert node.find_parent(class_="dev") is not None, f"{page.id}: {str(node)[:80]!r} has no box"
+        for span in prose.select("span.dev"):
+            assert "tip-" + span["data-tip"] in held, f"{page.id}: no box for {span.get_text()!r}"
+            assert span["aria-describedby"] == "tip-" + span["data-tip"]
+            boxed += 1
+        assert len(held) == len(prose.select("div.tips > div")), f"{page.id}: a box is there twice"
+    assert boxed > 150
+
+
+def test_a_page_that_is_not_about_the_evaluation_has_no_such_boxes(site, built):
+    out, _ = built
+    for page in site.pages.values():
+        if page.status == "published" and page.source and page.source.parent.name != "evaluation":
+            html = page_file(out, page).read_text(encoding="utf-8")
+            assert 'class="dev"' not in html and 'class="tips"' not in html, page.id
+
+
+# ---- the page that explains the settings ---------------------------------------------------
+
+def settings_sections(site, out):
+    ev = evaldata.Evaluation.load(ROOT)
+    page = site.pages[ev.devices["settings_page"]]
+    soup = BeautifulSoup(page_file(out, page).read_text(encoding="utf-8"), "html.parser")
+    sections = {}
+    for head in soup.select(".prose h2"):
+        body = []
+        for el in head.find_next_siblings():
+            if el.name == "h2":
+                break
+            body.append(el)
+        sections[head["id"]] = body
+    return ev, sections
+
+
+def test_the_settings_page_has_a_section_for_each_device_named_as_its_boxes_link_to_it(site, built):
+    from sitegen import render
+    ev, sections = settings_sections(site, built[0])
+    for label in ev.devices["marks"]:
+        assert render.github_anchor(ev.unit(label), {}) in sections, ev.unit(label)
+
+
+def test_the_settings_page_has_an_entry_for_every_setting_in_a_file_name(site, built):
+    """Each entry opens with the control and its state in bold, as the boxes and tables give them."""
+    from sitegen import render
+    ev, sections = settings_sections(site, built[0])
+    for label, marks in ev.devices["marks"].items():
+        body = sections[render.github_anchor(ev.unit(label), {})]
+        entries = {" ".join(b.get_text(" ").split()) for el in body for b in el.select("li strong")}
+        for mark in marks.values():
+            assert f"{mark['control']}: {mark['state']}." in entries, f"{ev.unit(label)}: {mark}"
+
+
+def test_every_entry_on_the_settings_page_cites_a_source_or_says_none_was_found(site, built):
+    from sitegen import render
+    ev, sections = settings_sections(site, built[0])
+    for label in ev.devices["marks"]:
+        for el in sections[render.github_anchor(ev.unit(label), {})]:
+            for entry in el.select("li"):
+                if entry.find("strong") is None:
+                    continue
+                words = " ".join(entry.get_text(" ").split())
+                assert entry.select_one("sup.cite, .cite-named") is not None or "not found" in words \
+                    or "no manual" in words.lower(), f"{ev.unit(label)}: {words[:90]!r}"
+
+
+def test_the_settings_page_names_every_device_that_has_no_setting_recorded(site, built):
+    ev, sections = settings_sections(site, built[0])
+    text = " ".join(" ".join(el.get_text(" ").split()) for body in sections.values() for el in body)
+    for label in {cap["device"].partition(" (")[0] for cap in ev.captures} - set(ev.devices["marks"]):
+        assert ev.unit(label) in text, ev.unit(label)

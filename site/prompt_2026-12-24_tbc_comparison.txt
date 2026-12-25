@@ -1,0 +1,42 @@
+The author's request of 2026-12-24 for the next part of the evaluation: a
+comparison of time base correctors on a real tape, by the stability of the
+picture's left edge and by luma legalization. Recorded verbatim, as typed.
+It arrived while the device names of Part 1 were being changed to maker and
+model, and is to be started once that is done.
+
+------------------------------------------------------------------------
+
+Once your current task is completed, let's begin on the part which compares TBC functionality as evaluated by left edge stability and luma legalization based on prior work and sample files from another agent detailed in /wintmp/analog_video\clip04_short_full_hstab\trimmed\eval
+
+We will generate or regenerate hstab annotated freeze frames from a uniform content pladce in the video (they should all be trimmed to the same start point, but some may varry a frame or two from othhers, starting at the beginning, or in the case of the four files with ds555tbc0 machhd_syncOn_combOn... and ds555tbc0 Leitch-X[50|75] starting at exactly 10 seconds (and going no further than 21 seconds, which is the 11 second end of the other clips).
+
+Our strategy is to for edge stabilization to allow human operators to just see the differences and pick the one they like, as auto classification of the edge has proven elusivev.
+
+In addition to article descriptive text, use https://jvccompare.com/ as a basis for how users should be able to compare outputs here.
+
+for this report we have a new hardware variable: the playback unit and its settings, as well as the signal path.
+
+In all cases the S-Video output of the playback unit and S-Video inputs of the video path were used, unless specified otherwise.
+
+Naming conventions on the various devices which may differ from our existing keyword / index:
+
+hstab [vrc Id and settings] [processor chain Id and settings] 04_VIEW_NOIVTC
+
+ds555 is a Panasonic; AG-DS555
+tbc0 means the deck's own TBC was disabled, tbc1 means it was enabled.
+nr or dnr0 with no TBC information means the deck's tbc was enabled, and the decks noise reduction was disabled
+nr or dnr1 with no tbc information means the deck's tbc was enabled and the noise reduction was enabled
+nr or dnr1 or 0 with tbc information means the decks dnr was on or off respecitvely with whatever tbc setting is described (tbc0dnr1 is an invalid combination)
+
+srmv50 is a JVC; SRMV50
+
+Where es35v or ES35V appears in the processor block followed by another processor, such as leitchtbc1, it means the Panasonic; ES35V was used in passthrough mode between the VCR deck before i taking in S-Video, and then the component output of the ES35V was sent to the processor
+
+"direct" means the processor was the Blackmagic Design; Decklink Studio 4k with S-Video input.
+
+We will utlimately esclude some of our hstab inpuuts from our final report, so make a config file / matrix where we can easily switch on and off inclusion from the raw data.
+
+We will want to produce small size / low bandwidth for streaming versions of the video files for sharing / streaming to the compare site with ffmpeg. This naturally carries the risk that some of the visual charactreristics a user views will be due to that processing, not the original files. Note this risk - but highlight since these are heavily sprocessed anyway (expanded width, left edge only, slowed down) that the point is to see the left edge stability.
+
+ag1980 is a Panasonic; AG-1980
+tbc0 or tbc1 suffix for the ag1980 indicates if the panasonic's own TBC waas enabled or not on this playbakc.

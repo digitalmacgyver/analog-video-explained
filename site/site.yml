@@ -161,6 +161,13 @@ shelves:
         source: blogs/evaluation/all_results.md
         summary: The full table for all 35 captures, the settings behind each, where the picture sat, how the bands were set, and what none of this shows.
         series: eval-part-1
+      - id: eval-settings
+        label: Part 1
+        title: Device settings in each capture
+        slug: evaluation/device-settings
+        source: blogs/evaluation/device_settings.md
+        summary: The settings each recording was made with, and what each control does in the words of its device's manual.
+        series: eval-part-1
 
   - id: evaluation-part-2
     title: "Part 2: real tapes"

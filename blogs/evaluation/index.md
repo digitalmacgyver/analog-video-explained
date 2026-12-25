@@ -52,9 +52,11 @@ read in any order.
 - {{page eval-svideo "S-Video in, and the capture card alone"}}. Why
   S-Video is easy, and what a processor adds to a capture card that the
   card could not do alone.
-- {{page eval-results "All results"}}. The whole table, the settings behind
-  every name, the tolerance bands and where they come from, and the limits
-  of the test in full.
+- {{page eval-results "All results"}}. The whole table, the tolerance bands
+  and where they come from, and the limits of the test in full.
+- {{page eval-settings "Device settings in each capture"}}. The settings
+  behind every name, and what each control does in the words of its
+  device's manual.
 
 ## Summary of findings
 
@@ -66,8 +68,8 @@ read in any order.
    {{span cc_still snell-machhd/composite leitch-x50-1/composite leitch-x50-2/composite leitch-x75-a3d-2/composite panasonic-es35v/composite fora-fa-9100/composite}}
    false color on still slanted detail. The other twelve show
    {{span cc_still rows=composite not=snell-machhd/composite,leitch-x50-1/composite,leitch-x50-2/composite,leitch-x75-a3d-2/composite,panasonic-es35v/composite,fora-fa-9100/composite}}.
-3. **"TBC on" is not one thing.** On the Leitch X50 it changes nothing that
-   was measured except the picture's position. On the Leitch X75-A3d, on
+3. **"TBC on" is not one thing.** On the Harris X50 it changes nothing that
+   was measured except the picture's position. On the Harris X75-A3D, on
    composite, it moves the point where fine detail is at half strength from
    {{m leitch-x75-a3d-2/composite luma_m6db}} to
    {{m leitch-x75-a3d-1/composite luma_m6db}}.
@@ -98,9 +100,12 @@ tolerance bands and an explanation of every unit.[@video-compare] Each
 measured figure on these pages is looked up from the measurement files when
 the site is built, not typed.
 
-The device names in the tables are short labels from the recordings' file
-names. {{page eval-results "All results"}} gives the maker and model behind
-each, as their owner states them.
+Each device is named by its maker and model, as their owner states them. A
+unit recorded with more than one group of settings has a number after its
+name, one for each group. Hold the pointer over a device's name, or tap it,
+and a small box lists the settings of that capture.
+{{page eval-settings "Device settings in each capture"}} says what each
+setting does.
 
 ## Part 2 and later
 

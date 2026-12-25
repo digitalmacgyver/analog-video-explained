@@ -22,18 +22,21 @@ It says what else comes with the setting.
 
 ## Composite input: the four devices
 
-{{chart response leitch-x50-1/composite leitch-x50-2/composite | leitch-x75-a3d-2/composite leitch-x75-a3d-1/composite | leitch-x75-1/composite leitch-x75-2/composite names="TBC off,TBC on" titles="Leitch X50,Leitch X75-A3d,Leitch X75" caption="How much of the fine upright detail comes through on composite input, with each device's TBC setting off and on. 0 dB is all of it. On the X50 the two lines lie on top of one another."}}
+{{chart response leitch-x50-1/composite leitch-x50-2/composite | leitch-x75-a3d-2/composite leitch-x75-a3d-1/composite | leitch-x75-1/composite leitch-x75-2/composite names="TBC off,TBC on" titles="Harris X50,Harris X75-A3D,Leitch X75-PQM" caption="How much of the fine upright detail comes through on composite input, with each device's TBC setting off and on. 0 dB is all of it. On the Harris X50 the two lines lie on top of one another."}}
 
-{{chart response dps-470-1/composite dps-470-2/composite names="Sync mode Syn (TBC normal),Sync mode TBC (TBC extreme)" caption="The DPS-470 on composite input, in the two groups of settings it was recorded with. Its settings have other names, so it has a chart of its own."}}
+{{chart response dps-470-1/composite dps-470-2/composite names="Sync mode Syn (TBC normal),Sync mode TBC (TBC extreme)" caption="The DPS 470 on composite input, in the two groups of settings it was recorded with. Its settings have other names, so it has a chart of its own."}}
 
 {{results rows=leitch-x50-1/composite,leitch-x50-2/composite,leitch-x75-a3d-2/composite,leitch-x75-a3d-1/composite,leitch-x75-1/composite,leitch-x75-2/composite,dps-470-1/composite,dps-470-2/composite cols=luma_m6db,luma_4p2,cc_still,c_m3db,yc_delay,ring}}
 
 The number after a device's name tells its captures apart. Hold the pointer
-over a name for its settings, or see the key at the foot of this page.
+over a name, or tap it, for the settings of that capture. The key at the
+foot of this page lists them all, and
+{{page eval-settings "Device settings in each capture"}} says what each
+control does.
 
-### Leitch X50: no change but the picture's place
+### Harris X50: no change but the picture's place
 
-With the setting off and on, the X50's two composite captures agree in every
+With the setting off and on, the Harris X50's two composite captures agree in every
 measured figure above (the one difference, in false color, is in the last
 digit), and
 their response curves are the same line. What changes is where the picture
@@ -44,7 +47,7 @@ sits. The report's note on the first capture reads
 This is what the theory leads you to expect: a store that hands on what it
 was given. Why the picture moves sideways, the measurements do not say.
 
-### Leitch X75-A3d: the combs go, and half the detail with them
+### Harris X75-A3D: the combs go, and half the detail with them
 
 This unit's two composite captures sit at opposite ends of the table. With
 its TBC off and its comb filters on it is {{m leitch-x75-a3d-2/composite place}}
@@ -68,10 +71,11 @@ how the test was run. According to the unit's owner, its comb filters cannot
 be switched on while its TBC is on. "Combs off, TBC on" is the only way this
 unit offers to correct a composite signal.
 
-### Leitch X75: a hole at the color ripple's frequency
+### Leitch X75-PQM: a hole at the color ripple's frequency
 
-The other X75 is a different machine with a different input card, by its
-owner's account. Its two captures are named only for their TBC setting, so
+The Leitch X75-PQM is a different machine from the Harris X75-A3D, with a
+different input card, by its owner's account. Its two captures are named
+only for their TBC setting, so
 that is the one known difference between them. With the setting off its
 response is flat
 ({{m leitch-x75-1/composite luma_4p2}} at 4.2 MHz). With it on there is a
@@ -83,9 +87,9 @@ hole around the frequency of the color ripple, reaching
 chart. The report flags this one capture as placed a little less surely
 than the others, and that page quotes its note.
 
-### DPS-470: softer, and it rings
+### DPS 470: softer, and it rings
 
-The DPS-470's two captures differ in two settings at once. Their file names
+The DPS 470's two captures differ in two settings at once. Their file names
 give a sync mode ("Syn" or "TBC") and a TBC setting ("normal" or "extreme"),
 and what each control does inside the machine is not recorded. In the second
 group the response at 4.2 MHz goes from
@@ -104,9 +108,9 @@ has to be separated, so there is less for a setting to change.
 
 {{results rows=leitch-x50-1/svideo,leitch-x50-2/svideo,leitch-x75-a3d-3/svideo,leitch-x75-a3d-4/svideo,leitch-x75-1/svideo,leitch-x75-2/svideo,dps-470-1/svideo,dps-470-2/svideo cols=luma_4p2,c_gain,c_m3db,yc_delay,clipping,cc_moving}}
 
-- **Leitch X50 and DPS-470.** The setting changes nothing here beyond the
-  last digit. On the X50 the picture moves, as it does on composite.
-- **Leitch X75-A3d.** The fine detail in the brightness hardly changes
+- **Harris X50 and DPS 470.** The setting changes nothing here beyond the
+  last digit. On the Harris X50 the picture moves, as it does on composite.
+- **Harris X75-A3D.** The fine detail in the brightness hardly changes
   ({{m leitch-x75-a3d-3/svideo luma_4p2}} and
   {{m leitch-x75-a3d-4/svideo luma_4p2}} at 4.2 MHz). The levels do: the
   brightness gain goes from {{m leitch-x75-a3d-3/svideo luma_gain}} to
@@ -117,16 +121,15 @@ has to be separated, so there is less for a setting to change.
   {{m leitch-x75-a3d-4/svideo c_m3db}}, it moves
   {{m leitch-x75-a3d-4/svideo yc_delay}} against the brightness, and the
   strongest colors on the chart are clipped.
-- **Leitch X75.** Off and on agree to the last digit, and both look like the
-  A3d with
-  its TBC on: color detail to {{m leitch-x75-1/svideo c_m3db}}, color
+- **Leitch X75-PQM.** Off and on agree to the last digit, and both look
+  like the Harris X75-A3D with its TBC on: color detail to {{m leitch-x75-1/svideo c_m3db}}, color
   {{m leitch-x75-1/svideo yc_delay}} from the brightness, strong colors
   clipped.
 
-{{crops chroma_bursts leitch-x75-a3d-3/svideo leitch-x75-a3d-4/svideo label=c_m3db scale=1 caption="The chart's three bursts of color stripes, at 0.5, 1.0 and 1.5 MHz, through the Leitch X75-A3d on S-Video with its TBC off and then on. With it on, the two finer bursts fade toward gray."}}
+{{crops chroma_bursts leitch-x75-a3d-3/svideo leitch-x75-a3d-4/svideo label=c_m3db scale=1 caption="The chart's three bursts of color stripes, at 0.5, 1.0 and 1.5 MHz, through the Harris X75-A3D on S-Video with its TBC off and then on. With it on, the two finer bursts fade toward gray."}}
 
-The X75's S-Video captures hold a result the report leaves unexplained. On the
-moving zone plate they show {{m leitch-x75-1/svideo cc_moving}} false color,
+The Leitch X75-PQM's S-Video captures hold a result the report leaves
+unexplained. On the moving zone plate they show {{m leitch-x75-1/svideo cc_moving}} false color,
 with the setting off or on. Every other S-Video capture measures
 {{span cc_moving rows=svideo not=leitch-x75-1/svideo,leitch-x75-2/svideo}}.
 Something in that unit's S-Video path
@@ -147,12 +150,13 @@ A videotape recorder is the usual source of an unsteady signal
 ([part 2](../helical_scan_timing/article.md) shows why). So a machine that
 is told to expect one, by switching its TBC on, could reasonably put its
 combs aside and fall back on the simple way of separating color. That would
-produce a hole like the one measured in the two X75s.
+produce a hole like the one measured in the Leitch X75-PQM and the Harris
+X75-A3D.
 
 This is a possible explanation and no more. It was not confirmed from either
 unit's documents. It does not account for the softer color on S-Video,
-where no separating is needed. And it fits only the hole: the X75-A3d's
-false color with the setting on is a line comb's, not a notch filter's, as
+where no separating is needed. And it fits only the hole: the Harris
+X75-A3D's false color with the setting on is a line comb's, not a notch filter's, as
 {{page eval-composite "Composite in"}} shows.
 
 ## Summary
@@ -162,7 +166,7 @@ false color with the setting on is a line comb's, not a notch filter's, as
   place. On the other three the fine detail, the false color or the
   sharpness of the color changed as well.
 - **On a clean signal, check what the setting costs before leaving it on.**
-  On the X75-A3d, on composite, off and on are the difference between the
+  On the Harris X75-A3D, on composite, off and on are the difference between the
   top of the table and the bottom.
 - **This page cannot say whether the cost is worth paying.** On a tape whose
   timing wobbles, a corrector may be what makes the picture watchable at
@@ -173,7 +177,7 @@ false color with the setting on is a line comb's, not a notch filter's, as
 
 {{settings}}
 
-The older X75's captures are named only for their TBC setting, so whether
-that unit has a comb filter that was not switched on is unknown. More
-settings of the X50, the X75-A3d and the Hotronic AT61 were recorded in a
-separate study, which is not part of this table.
+The Leitch X75-PQM's captures are named only for their TBC setting, so
+whether that unit has a comb filter that was not switched on is unknown.
+More settings of the Harris X50, the Harris X75-A3D and the Hotronic AT61
+were recorded in a separate study, which is not part of this table.

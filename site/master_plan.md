@@ -35,6 +35,7 @@ written). `site/site.yml` is the record; this table is the summary.
 | | Levels: setup, gain and clipping | `blogs/evaluation/levels_and_clipping.md` | live |
 | | S-Video in, and the capture card alone | `blogs/evaluation/s_video_and_the_capture_card.md` | live |
 | | All results | `blogs/evaluation/all_results.md` | live |
+| | Device settings in each capture | `blogs/evaluation/device_settings.md` | written 2026-12-24, not yet pushed |
 | Part 2: real tapes | A well mastered commercial tape | | planned |
 | | A "wild" tape | | planned |
 | | Two ways to measure: a chart, and real footage with no reference | | planned |
@@ -42,8 +43,8 @@ written). `site/site.yml` is the record; this table is the summary.
 | | NTSC in numbers | `blogs/reference/ntsc_numbers.md` | live |
 | | Sources | `blogs/reference/sources.md` | live |
 
-**Where it stands (2026-12-24).** The site is published. All 21 pages are
-written and built; the three Part 2 pages are named as planned. The author
+**Where it stands (2026-12-24).** The site is published. The 21 pages of
+the first push are written and built; the three Part 2 pages are named as planned. The author
 made the GitHub repo `digitalmacgyver/analog-video-explained` and asked for
 the first push: the sources are on `main` and the built site is the branch
 `gh-pages`, served at
@@ -56,6 +57,40 @@ eight evaluation pages were checked sentence by sentence against the
 measurement file by a fresh reviewer, and its findings are corrected. The
 written pages follow `blogs/STYLE_GUIDE.md`. What is still open is listed
 by `tools/build_site.py --todo`: the nine YouTube ids and the Part 2 pages.
+
+**Devices by maker and model, and what their settings mean** (2026-12-24,
+at the author's request; not yet pushed). The site now has 22 pages. On the
+evaluation pages every device is named by the maker and model its owner
+gave, and a unit recorded with more than one group of settings has a number
+after its name. Each name carries a box with that capture's settings, shown
+on hover, tap or keyboard focus. A new page, "Device settings in each
+capture" (`blogs/evaluation/device_settings.md`), spells out every mark in
+a file name and quotes what the maker's own documents say the control does,
+cited to the page (`site/sources/manuals.yml`). What was found:
+
+- Snell & Wilcox MACH HD: the operator's manual, with a paragraph on each
+  of the five controls.
+- Harris X75-A3D, Leitch X75-PQM and Harris X50: the manuals explain no
+  menu setting and send the reader to parameter lists. Those are on the
+  maker's documentation disc, an item in the Internet Archive, and give
+  each setting one line, its choices and its default.
+- Blackmagic Design DeckLink Studio 4K: the manual, which has the setting
+  under another name.
+- DPS 470: no operator's manual on a host the site links to, only the
+  maker's brochure. Two of its marks (`tbcNormal`, `tbcExtreme`) are not
+  described.
+- Hotronic AT61: no manual; its three marks are not described.
+
+The last two are listed by `--todo` (`settings_open` in `devices.yml`) with
+the questions for the devices' owner. The research is in the reference
+index: `hotronic_blackmagic_manuals`, `snell_dps_manuals`,
+`leitch_harris_manuals`.
+
+**Next: a comparison of time base correctors on a real tape** (the author's
+request of 2026-12-24, verbatim in `site/prompt_2026-12-24_tbc_comparison.txt`):
+left-edge stability and luma legalization, with the playback deck and the
+signal path as new variables, side-by-side viewing modeled on
+jvccompare.com, and a matrix that switches each recording in or out.
 
 **The icon** (2026-12-24, at the author's request) is the picture the videos
 show a tape's fault with: a white post on gray, each line landing early or
@@ -165,8 +200,18 @@ No measured figure is typed into an article. `tools/sitegen/eval_extract.py`
 reads the co-agent's report into `site/data/sw2_2026-12-20/captures.json`;
 tables are generated from it and a figure in a sentence is looked up by name
 (`{{m snell-iq/svideo luma_m6db}}`). A test checks all 35 rows against the
-briefing's table. The device names are the owner's labels from the capture
-file names; no model number is added from general knowledge.
+briefing's table.
+
+A device is named by its maker and model, as the owner gave them
+(`models` in `devices.yml`), with a number after the name where one unit
+was recorded with more than one group of settings. This replaced the short
+labels from the file names on 2026-12-24, at the author's request. Every
+name on an evaluation page carries a small box with the settings of that
+capture (hover, tap or keyboard), and "Device settings in each capture"
+(`blogs/evaluation/device_settings.md`) says what each control does, quoted
+from the device's manual and cited to the page. Where no manual was found
+on an acceptable host, the page says so and `build_site.py --todo` lists it.
+Nothing is added from general knowledge.
 
 ## Videos
 

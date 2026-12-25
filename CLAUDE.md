@@ -301,6 +301,9 @@ Always run from the repo root with the venv's interpreter.
   states no figure from the evaluation at all: it links to the page.
   A count of captures is looked up as well (`{{count figure band-or-words
   rows=...}}`); the one typed count on the site was the one that was wrong.
+  A manual's own figure may be quoted: the test leaves alone a quotation
+  that is followed at once by its citation (`"-3 dB ..."[@key p.2]`), so
+  put the citation straight after the closing quotation mark.
 - **Say only what a recording can show.** A figure belongs to a recording,
   not to a device's design: two devices (Panasonic ES35V, DataVideo
   standards converter) reached the capture card through its analog
@@ -313,12 +316,43 @@ Always run from the repo root with the venv's interpreter.
   signal and does not test time base correction. The build puts it there
   (`NOTICES` in `tools/sitegen/render.py`).
   Keep measured and inferred apart (the kind of decoder is inferred); never
-  word Rank as a buying guide or the bands as industry standards; device
-  names in tables and sentences are the owner's file-name labels; the maker
-  and model behind each are in `devices.yml` (`models`), exactly as the owner
-  gave them, and `{{devices}}` shows them. Nothing is added from general
-  knowledge. After changing one, run `tools/sitegen/eval_extract.py --index`
-  (it rewrites `device_index.md`, the recordings by file name).
+  word Rank as a buying guide or the bands as industry standards. Nothing is
+  added from general knowledge.
+- **A device is named by its maker and model** (the author's rule,
+  2026-12-24): `models` in `devices.yml`, exactly as the owner gave them,
+  never the short label in a file name ("Harris X75-A3D", not "Leitch
+  X75-A3d"). A unit recorded with more than one group of settings has a
+  number after its name ("Harris X50 (2)"). Type the name in full in prose,
+  captions and chart titles. The build finds every name on an evaluation
+  page and gives it a box of that capture's settings, shown on hover, tap
+  or focus (`Evaluation.tipped` and `finish`; the script is in
+  `site/static/site.js`), so a name must be spelled exactly. A test fails on
+  an old label or a model without its maker. Capture ids
+  (`leitch-x75-2/composite`) keep the file names' labels. After changing a
+  maker or model, run `tools/sitegen/eval_extract.py --index` (it rewrites
+  `device_index.md`, the recordings by file name).
+- **Each mark in a file name is spelled out** in `devices.yml` (`marks`:
+  `ctiOff` is the control "Analog CTI" in the state "Off"); a mark that is
+  not there stops the build. The control's name is the maker's where a
+  document of the maker's has it, and otherwise the owner's word. What each
+  control does is on "Device settings in each capture"
+  (`blogs/evaluation/device_settings.md`): one entry for each setting,
+  opening with the control and state in bold exactly as `marks` has them,
+  quoted from the device's manual or the maker's list of its settings and
+  cited to the page (`site/sources/manuals.yml`). A test fails if a setting
+  has no entry, or an entry neither cites a source nor says none was found.
+  Where no manual was found on an acceptable host, the entry says so and
+  describes nothing, and `settings_open` in `devices.yml` lists it in
+  `--todo`. The data is checked as it is loaded (`Evaluation.check`): a
+  label in `marks` or `settings_open` that no device has, or a numbered
+  name whose captures differ in their settings, stops the build.
+- A device's name and its number are typed as one run of text
+  ("the Harris X50 (2)"): bold or a link round the name alone would part
+  them, and the build stops on it.
+- The X75's and X50's settings are documented only in parameter lists on
+  the maker's documentation disc, kept whole on the share
+  (`web_sources/leitch_harris_manuals/harris_broadcast_documentation_dvd_2013/`,
+  4.3 GB; it holds manuals for many other Leitch, DPS and Harris units).
 - The glossary is gathered at build time from each explainer's
   `## Glossary` table (plain words, the engineers' word,
   an optional Source column). Rows that start with the same word before a

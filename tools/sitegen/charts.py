@@ -118,7 +118,7 @@ def _curve(ev, cap_id: str) -> list[list[float]]:
 
 
 def response(ev, panels: list[list[str]], names: list[str] | None = None, titles: list[str] | None = None,
-             caption: str = "") -> str:
+             caption: str = "", ctx=None) -> str:
     """Luma response against frequency. Each panel is a list of captures; `names` renames the lines
     (the first line of every panel gets the first name, and with it the first color)."""
     if not panels or not all(panels):
@@ -148,9 +148,12 @@ def response(ev, panels: list[list[str]], names: list[str] | None = None, titles
     lo, hi, step = _scale(lowest)
 
     legend_from = max(built, key=len)
-    legend = "".join(f'<li><span class="key {s["cls"]}"></span>{escape(s["name"])}</li>' for s in legend_from)
+    # An entry is a row of two parts, its key and its words. The words stay one part whatever is marked in them.
+    legend = "".join(f'<li><span class="key {s["cls"]}"></span>'
+                     f'<span class="legend-words">{ev.tipped(s["name"], ctx, focus=True)}</span></li>'
+                     for s in legend_from)
     if lo < -6 < hi:
-        legend += '<li><span class="key ref"></span>half amplitude, −6 dB</li>'
+        legend += '<li><span class="key ref"></span><span class="legend-words">half amplitude, −6 dB</span></li>'
     blocks, tables = [], []
     for n, series in enumerate(built):
         title = titles[n] if titles else ""
@@ -160,7 +163,7 @@ def response(ev, panels: list[list[str]], names: list[str] | None = None, titles
                  + "; ".join(s["full"] if not names else f"{s['name']} ({s['full']})" for s in series)
                  + f". The lowest point is {_db(low[0])} dB at {low[1]:.2f} MHz ({low[2]['name']}). "
                  "The table under the chart has every point.")
-        head = f'<div class="chart-panel-title">{escape(title)}</div>' if title else ""
+        head = f'<div class="chart-panel-title">{ev.tipped(title, ctx)}</div>' if title else ""
         blocks.append(f'<div class="chart-panel">{head}{_panel(series, lo, hi, step, label)}</div>')
         cols = "".join(f'<th scope="col">{escape(s["name"] if names else s["full"])}, dB</th>' for s in series)
         rows = "".join(
@@ -170,14 +173,14 @@ def response(ev, panels: list[list[str]], names: list[str] | None = None, titles
         cap = f"<caption>{escape(title)}</caption>" if title else ""
         tables.append(f'<div class="table-wrap"><table>{cap}<thead><tr><th scope="col">MHz</th>{cols}</tr></thead>'
                       f"<tbody>{rows}</tbody></table></div>")
-    fig = f"<figcaption>{escape(caption)}</figcaption>" if caption else ""
+    fig = f"<figcaption>{ev.tipped(caption, ctx)}</figcaption>" if caption else ""
     return (f'<figure class="chart chart-response panels-{min(len(panels), 2)}"><ul class="chart-legend">{legend}</ul>'
             f'<div class="chart-panels">{"".join(blocks)}</div>'
             f'<details class="chart-data"><summary>The numbers in this chart</summary>{"".join(tables)}</details>'
             f"{fig}</figure>")
 
 
-def false_color(ev, rows: str = "composite", caption: str = "") -> str:
+def false_color(ev, rows: str = "composite", caption: str = "", ctx=None) -> str:
     """False color on the still and on the moving pattern, a row for each capture, grouped by
     the kind of decoder the report inferred."""
     caps = ev._rows(rows)
@@ -211,7 +214,7 @@ def false_color(ev, rows: str = "composite", caption: str = "") -> str:
                 f'<i class="mark-moving" style="left:{float(moving["value"]):g}%"></i></span>'
                 f'<span class="vh">still pattern {escape(still["text"])}, moving pattern {escape(moving["text"])}'
                 f"</span></div>")
-            table.append(f'<tr><th scope="row">{escape(shown)}</th><td>{escape(setting)}</td><td>{escape(name)}</td>'
+            table.append(f'<tr><th scope="row">{ev.tipped(shown, ctx)}</th><td>{escape(setting)}</td><td>{escape(name)}</td>'
                          f'<td class="num">{escape(still["text"])}</td>'
                          f'<td class="num">{escape(moving["text"])}</td></tr>')
     out.append("</div>")
@@ -225,11 +228,11 @@ def false_color(ev, rows: str = "composite", caption: str = "") -> str:
             '<th scope="col">Decoder, as inferred</th>'
             '<th scope="col">Still</th><th scope="col">Moving</th></tr></thead>'
             f'<tbody>{"".join(table)}</tbody></table></div></details>')
-    fig = f"<figcaption>{escape(caption)}</figcaption>" if caption else ""
+    fig = f"<figcaption>{ev.tipped(caption, ctx)}</figcaption>" if caption else ""
     return f'<figure class="chart chart-dots">{legend}{"".join(out)}{note}{data}{fig}</figure>'
 
 
-def shortcode(ev, args: list[str], named: dict[str, str]) -> str:
+def shortcode(ev, args: list[str], named: dict[str, str], ctx=None) -> str:
     """{{chart response a b | c d names="x,y" titles="p,q" caption="..."}} or {{chart false-color rows=composite}}"""
     if not args:
         raise RenderError("{{chart}} needs a kind: response or false-color")
@@ -242,7 +245,7 @@ def shortcode(ev, args: list[str], named: dict[str, str]) -> str:
             else:
                 panels[-1].append(arg)
         split = lambda key: [v.strip() for v in named[key].split(",")] if named.get(key) else None  # noqa: E731
-        return response(ev, panels, split("names"), split("titles"), named.get("caption", ""))
+        return response(ev, panels, split("names"), split("titles"), named.get("caption", ""), ctx)
     if kind == "false-color":
-        return false_color(ev, named.get("rows", "composite"), named.get("caption", ""))
+        return false_color(ev, named.get("rows", "composite"), named.get("caption", ""), ctx)
     raise RenderError(f"no kind of chart called {kind!r} (there are: response, false-color)")
