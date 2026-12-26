@@ -146,16 +146,17 @@ def test_the_copy_names_only_recordings_that_are_shown_and_holds_no_file_name(fi
             assert clip[end] is None or 0 <= clip[end]["share"] < 100
 
 
-def test_a_recording_that_is_shown_has_figures_from_one_report_or_the_other_or_none(clips, rows, pages, ctx):
-    """The two reports counted other frames over another area, so no recording may be in both."""
+def test_every_recording_that_is_shown_has_figures_from_one_report_or_the_other(clips, rows, pages, ctx):
+    """The two reports counted other frames over another area, so no recording may be in both. The originals of
+    the last eleven were found on 2026-12-25, and the page says nothing of recordings without figures."""
     windows = {c["recording"] for w in pages.clipping["windows"] for c in w["clips"]}
     assert not windows & set(clips)
-    without = set(rows) - windows - set(clips)
+    assert set(rows) == windows | set(clips)
     count = pages.shortcodes()["tape-count"]
     assert count(["measured"], ctx) == str(len(clips))
-    assert count(["unmeasured"], ctx) == str(len(without))
     assert count(["clipping", "words"], ctx) == "four"          # the later round's own report, as before
-    assert {row.id for row in rows.values() if row.deck == "srmv50"} <= without      # the page says so of this deck
+    text = (ROOT / "blogs/tape_comparison/clipping.md").read_text(encoding="utf-8")
+    assert "no figures" not in text and "has been found" not in text
 
 
 # ---- what the page is given ---------------------------------------------------------------------
@@ -168,7 +169,7 @@ def lost(clip: dict) -> float:
     return sum(clip[end]["share"] for end in ("black", "white") if clip[end])
 
 
-@pytest.mark.parametrize("deck", ["ds555", "ag1980"])
+@pytest.mark.parametrize("deck", ["ds555", "ag1980", "srmv50"])
 def test_a_decks_chart_has_a_row_for_each_recording_least_lost_first(pages, ctx, clips, rows, deck):
     chart = soup_of(pages.shortcodes()["tape-levels"]([deck], ctx))
     mine = [name for name in clips if rows[name].deck == deck]
@@ -226,17 +227,17 @@ def pairs(clips, rows, deck: str) -> list[tuple[str, str]]:
 
 
 def test_the_table_of_pairs_has_each_path_recorded_with_the_decks_corrector_both_ways(pages, ctx, clips, rows):
-    grid = soup_of(pages.shortcodes()["tape-pairs"](["ds555", "ag1980"], ctx))
+    grid = soup_of(pages.shortcodes()["tape-pairs"](["ds555", "ag1980", "srmv50"], ctx))
     body = grid.select("tbody tr")
     decks = [tr.find("th").get_text(strip=True) for tr in body]
-    assert list(dict.fromkeys(decks)) == ["Panasonic AG-DS555", "Panasonic AG-1980"]      # in the order asked for
+    assert list(dict.fromkeys(decks)) == ["Panasonic AG-DS555", "Panasonic AG-1980", "JVC SRMV50"]      # in the order asked for
     with pytest.raises(render.RenderError):
         pages.shortcodes()["tape-pairs"](["betamax"], ctx)
-    both = {deck: pairs(clips, rows, deck) for deck in ("ds555", "ag1980")}
+    both = {deck: pairs(clips, rows, deck) for deck in ("ds555", "ag1980", "srmv50")}
     assert len(body) == sum(map(len, both.values()))
     count = pages.shortcodes()["tape-count"]
     assert count(["pairs", "ds555"], ctx) == str(len(both["ds555"])) == "10"
-    assert count(["pairs", "ag1980", "words"], ctx) == "five"
+    assert count(["pairs", "ag1980", "words"], ctx) == "eight" and len(both["srmv50"]) == 1
     off, on = next(pair for pair in both["ds555"] if "dvtbc1" in pair[0])
     cells = next(cells for cells in ([c.get_text(" ", strip=True) for c in tr.find_all(["th", "td"])] for tr in body)
                  if cells[0] == "Panasonic AG-DS555" and cells[1].startswith("DataVideo SE-900"))
@@ -316,24 +317,65 @@ def test_what_the_page_says_of_the_ds555_holds(clips, rows):
     assert max(end(clip, "white") for clip in on.values()) < 0.2
 
 
+def least_first(mine: dict[str, dict]) -> list[str]:
+    return sorted(mine, key=lambda name: lost(mine[name]))
+
+
+def taken(clip: dict) -> float:
+    """How much of the range the picture takes up, in percent."""
+    return clip["levels"]["bright"] - clip["levels"]["dark"]
+
+
 def test_what_the_page_says_of_the_ag1980_holds(clips, rows, figures):
-    """Its corrector moves the level by a few points, up on some paths and down on another; no path has more
-    stuck at black with it on; the FA-9100 lost least and the STC-100 most, with the corrector off and on."""
+    """Its corrector moves the level by a few points, up on some paths and down on others; only through the
+    ES35V is more stuck at black with it on. At both settings nothing is stuck in the recording through the
+    MACH I M.Sc and the X75-PQM with its corrector on, whose picture takes up little more than half of the
+    range and less than any other's; the FA-9100's come next, and the STC-100's lost most."""
     moved = [middle(clips[b]) - middle(clips[a]) for a, b in pairs(clips, rows, "ag1980")]
-    assert min(moved) < -1 and max(moved) > 3 and max(map(abs, moved)) < 4.5
-    for a, b in pairs(clips, rows, "ag1980"):
-        assert end(clips[b], "black") <= end(clips[a], "black")
+    assert min(moved) < -2 and max(moved) > 3 and max(map(abs, moved)) < 5
+    more = [a for a, b in pairs(clips, rows, "ag1980") if end(clips[b], "black") > end(clips[a], "black")]
+    assert more == ["ag1980tbc0-es35v-04"]
     for tbc in ("off", "on"):
         mine = of(clips, rows, "ag1980", tbc)
-        assert rows[min(mine, key=lambda name: lost(mine[name]))].path == ["fa9100"]
-        assert rows[max(mine, key=lambda name: lost(mine[name]))].path[0].startswith("stc100")
+        order = least_first(mine)
+        both = [name for name in order if [step.split()[0] for step in rows[name].path if step != "composite"] == ["sw", "leitch"]]
+        assert order[:len(both)] == both and lost(mine[order[0]]) == 0 and "tbc=on" in rows[order[0]].path[-1]
+        assert set(sorted(mine, key=lambda name: taken(mine[name]))[:len(both)]) == set(both)
+        assert all(50 < taken(mine[name]) < 60 for name in both)
+        after = order[len(both):len(both) + 2]
+        assert {tuple(rows[name].path) for name in after} == {("fa9100",), ("fa9100", "fs1")}
+        assert all(94 < taken(mine[name]) < 100 for name in after)          # "a picture of nearly full size"
+        assert rows[order[-1]].path[0].startswith("stc100")
+
+
+def test_what_the_page_says_of_the_jvc_holds(clips, rows):
+    """Straight into the card it lost the most of its recordings, with something stuck at both ends. Of the three
+    decks on that connection with their correctors on, it lies between the other two at black. Through the
+    FA-9100 the picture sits higher with the corrector on, nothing is stuck at black and next to nothing at white."""
+    mine = {name: clip for name, clip in clips.items() if rows[name].deck == "srmv50"}
+    assert len(mine) == 3 and least_first(mine)[-1] == "srmv50tbc1-04"
+    straight = mine["srmv50tbc1-04"]
+    assert end(straight, "black") > 1 and end(straight, "white") > 1
+    assert end(clips["ag1980tbc1-direct-04-01"], "black") < end(straight, "black") < end(clips[DIRECT], "black")
+    for name in ("ag1980tbc1-direct-04-01", "srmv50tbc1-04", DIRECT):
+        assert rows[name].deck_tbc == "on" and rows[name].path == ["card"]
+    off, on = mine["srmv50tbc0-fora-04"], mine["srmv50tbc1-fora-04"]
+    assert middle(on) > middle(off) + 3 and end(off, "black") > 0.5 and end(on, "black") == 0 and end(on, "white") < 0.01
+
+
+def test_what_the_page_says_of_an_analog_link_inside_a_path_holds(clips, rows):
+    """After the FA-9100, component into the X75-PQM: the picture sits lower than by SDI from the FA-9100, and
+    more is stuck at black. After the MACH I M.Sc, composite into it: far less of the range is taken up."""
+    alone, through = clips["ag1980tbc0-fora-04-01"], clips["ag1980tbc0-fora-component-leitch-tbc1-04"]
+    assert middle(alone) - middle(through) > 3 and end(through, "black") > 3 * end(alone, "black")
+    alone, through = clips["ag1980tbc0-sw-04"], clips["ag1980tbc0-sw-composite-leitchtbc1-04"]
+    assert taken(through) < 0.6 * taken(alone) and lost(through) == 0 < lost(alone)
 
 
 def test_what_the_page_says_of_the_paths_that_lost_least_holds(clips, rows, matrix):
     """The MACH I M.Sc with enhancements lost least of the AG-DS555's recordings at each of the deck's
     settings it was recorded at, and its picture takes up less of the range than any other's there. Of the
     AG-DS555's recordings with the corrector on and no enhancements, the FA-9100's lost least."""
-    taken = lambda clip: clip["levels"]["bright"] - clip["levels"]["dark"]
     seen = 0
     for label in {matrix.deck_label(row) for row in rows.values() if row.deck == "ds555"}:
         mine = {name: clip for name, clip in clips.items() if matrix.deck_label(rows[name]) == label}
@@ -356,7 +398,7 @@ def test_what_the_page_says_of_the_connection_to_the_card_holds(clips, rows, fig
     the ones that lost most."""
     low, high = figures["range"]["black"], figures["range"]["white"]
     analog = {name for name in clips if reach(rows[name]) in ("component", "direct")}
-    assert len(analog) == 8 and "ag1980tbc0-sonyframestore-04" in analog
+    assert {"ag1980tbc0-sonyframestore-04", "ag1980tbc0-es35v-04", "ag1980tbc1-es35v-04", "srmv50tbc1-04"} < analog
     for name in analog:
         assert clips[name]["lowest"] == low and high <= clips[name]["highest"] <= high + 3
         assert clips[name]["below"] == 0 and clips[name]["above"] <= 0.11
@@ -364,7 +406,7 @@ def test_what_the_page_says_of_the_connection_to_the_card_holds(clips, rows, fig
     beyond = [name for name in digital if clips[name]["lowest"] < low and clips[name]["highest"] > high]
     assert len(beyond) > 0.75 * len(digital)
     assert not [name for name in digital if (clips[name]["lowest"], clips[name]["highest"]) == (low, high)]
-    for tbc, count in (("off", 2), ("on", 3)):
+    for tbc, count in (("off", 3), ("on", 4)):
         mine = of(clips, rows, "ag1980", tbc)
         most = sorted(mine, key=lambda name: -lost(mine[name]))[:len(analog & set(mine))]
         assert set(most) == analog & set(mine) and len(most) == count
@@ -409,8 +451,13 @@ def test_what_the_page_says_of_the_cause_fits_the_figures(clips, rows, pages, ct
             key = (row.deck, row.deck_tbc, tuple(row.path[:-1]), enhanced(row))
             own.setdefault(key, {})["on" if "tbc=on" in row.path[-1] else "off"] = clips[name]
     both = [pair for pair in own.values() if len(pair) == 2]
-    assert len(both) == 5
+    assert len(both) == 6
     assert max(abs(middle(pair["on"]) - middle(pair["off"])) for pair in both) <= apart + 0.005
+    # the FA-9100 follows two decks with the corrector off and on: the picture rose each time, by nearly the same
+    fora = [(rows[a].deck, middle(clips[b]) - middle(clips[a])) for deck in ("ds555", "ag1980", "srmv50")
+            for a, b in pairs(clips, rows, deck) if rows[a].path[0] == "fa9100"]
+    assert {deck for deck, _ in fora} == {"ag1980", "srmv50"}
+    assert min(by for _, by in fora) > 3 and max(by for _, by in fora) - min(by for _, by in fora) <= apart
     film = json.loads((ROOT / "site/data/tape_twister/clipping.json").read_text(encoding="utf-8"))["sets"]["vcrs"]
     film = {clip["recording"]: middle(clip) for clip in film}
     assert film["ds555tbc1-dnroff-direct"] > film["ds555tbc0-dnroff-direct"] + 5
@@ -433,7 +480,7 @@ def test_the_page_says_what_the_comparison_is_for(site):
     text = " ".join((ROOT / site.pages[PAGE].source).read_text(encoding="utf-8").split())
     low = text.lower()
     assert "colorist" in low and "headroom" in low and "correct brightness" in low
-    for code in ("{{tape-levels ds555}}", "{{tape-levels ag1980}}", "{{tape-pairs ds555 ag1980}}", "{{tape-clipping 10-20}}"):
+    for code in ("{{tape-levels ds555}}", "{{tape-levels ag1980}}", "{{tape-levels srmv50}}", "{{tape-pairs ds555 ag1980 srmv50}}", "{{tape-clipping 10-20}}"):
         assert code in text, code
     assert "[@tek-ntsc p.25]" in text and "[@ennes p.284]" in text and "[@leitch-dps-575-manual p.84]" in text
     assert "possible cause" in low                          # it was not measured, and the page must not claim it was

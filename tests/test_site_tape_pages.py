@@ -165,9 +165,13 @@ def test_facts_of_the_clips_are_looked_up_from_what_the_media_tool_recorded(page
         fact(["nonsense"], ctx)
 
 
-def test_what_is_open_is_listed_for_the_reader_too(pages, ctx):
-    soup = soup_of(pages.shortcodes()["tape-open"]([], ctx))
-    assert len(soup.find_all("li")) == len(pages.matrix.open_items())
+def test_nothing_is_open_about_the_home_tape_so_its_page_has_no_list(pages, ctx):
+    """The last question was whether the captures of eleven recordings still existed. They were found on 2026-12-25."""
+    assert pages.matrix.open_items() == []
+    with pytest.raises(render.RenderError, match="nothing is open"):
+        pages.shortcodes()["tape-open"]([], ctx)
+    text = (ROOT / "blogs/tape_comparison/left_edge.md").read_text(encoding="utf-8")
+    assert "{{tape-open}}" not in text and "not yet confirmed" not in text and "has not yet said" not in " ".join(text.split())
 
 
 # ---- clipping ------------------------------------------------------------------------------

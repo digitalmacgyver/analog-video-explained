@@ -704,7 +704,6 @@ class TapePages:
         measured = {clip["recording"] for clip in self.counted.get("clips") or []}
         if measured:                                       # the home tape: one table of figures, and an older report
             counts["measured"] = len(measured)
-            counts["unmeasured"] = len({row.id for row in self.matrix.used} - measured) - counts["clipping"]
             if args and args[0] == "pairs":
                 counts["pairs"] = len(self._pairs(args[1] if len(args) > 1 and args[1] in self.matrix.decks else None))
         sets = self.clipping.get("sets") or {}

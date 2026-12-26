@@ -476,9 +476,7 @@ def test_what_is_open_is_each_pages_own(tapes, site):
         with pytest.raises(render.RenderError, match="nothing is open"):
             tapes.shortcodes()["tape-open"]([], on(site, page))
         assert "{{tape-open}}" not in (ROOT / site.pages[page].source).read_text(encoding="utf-8")
-    lines = tapes.open_items()                     # every tape's together, for `build_site.py --todo`
-    assert len(lines) == len(set(lines)) and not any(line.startswith("commercial tape: ") for line in lines)
-    assert any(line.startswith("tape comparison: ") for line in lines)
+    assert tapes.open_items() == []                # every tape's together, for `build_site.py --todo`
 
 
 def test_counts_and_facts_of_the_commercial_tape_are_looked_up(tapes, site):

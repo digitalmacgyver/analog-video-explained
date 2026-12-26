@@ -115,8 +115,7 @@ settings_say:
 # playback of its own; what the owner's script did (the page's "Preparation of the clips"); and `bmasdi`,
 # which the owner is not sure of and sets aside; and, later that day, the Sony MPU-F100A: analog outputs only,
 # so its component output went to the card's component inputs (`COMPONENT_OUT` in tools/sitegen/tape.py).
-open:
-  - "whether the original captures of the recordings that have no clipping figures still exist (the page on clipping can give figures only for a recording whose original capture was measured)"
+open: []
 
 # The deck's noise reduction, where the prepared copy's name leaves it out and the original capture's name has
 # it as `nr0`, `dnr0` or `nd0`. By the owner's word of 2026-12-25 all three mean it was off. Rows that say so
@@ -140,7 +139,7 @@ constants: ["64 columns", "654 pixels", "486 lines"]
 # are never put in one table.
 clipping:
   captures:
-    table: /wintmp/analog_video/blog/tape_comparison/clip04_brightness.csv
+    table: /wintmp/analog_video/blog/tape_comparison/clip04_brightness_all.csv
     made: 2026-12-25
     frames: 330
     seconds: 11.0

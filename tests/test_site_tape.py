@@ -331,15 +331,9 @@ def test_the_recordings_made_later_start_ten_seconds_in(matrix):
     assert matrix.row("ag1980tbc1-direct-04-01").start_s == 0
 
 
-def test_what_the_owner_has_not_confirmed_is_listed_as_open(matrix):
-    lines = matrix.open_items()
-    answered = ("sonyframestore", "extreme", "Head Switch", "found by a pattern", "reached the capture card",
-                "bmasdi", "dpstbc1", "component output", "names a deck and no processor", "one playback",
-                "preprocessing", "MPU-F100A")     # the owner's answers of 2026-12-24 and 2026-12-25
-    assert not any(word in line for word in answered for line in lines)
-    assert len(lines) == 1 and "original captures" in lines[0]        # the captures the owner has not found
-    assert not any("`sw`" in line or "`lg`" in line or "TUNED" in line or "syncOn" in line for line in lines)
-    assert all(line.startswith("tape comparison: the owner has not said ") for line in lines)
+def test_nothing_is_left_open_about_the_home_tape(matrix):
+    """The owner's answers of 2026-12-24 and 2026-12-25, and the last eleven original captures, found that day."""
+    assert matrix.open_items() == []
 
 
 def test_the_owners_answers_of_the_third_round_about_the_home_tape(matrix):

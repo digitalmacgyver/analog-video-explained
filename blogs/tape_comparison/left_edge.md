@@ -319,12 +319,4 @@ This page cannot tell you:
 - **Anything about sharpness, noise, color or levels.** The preparation and
   the compression both change them.
   {{page tape-clipping "Black and white clipping on a home tape"}} has what
-  was measured of levels, on the original captures of most of these
-  recordings.
-
-## Details not yet confirmed
-
-The names on this page come from the recordings' file names. Their owner
-has not yet said:
-
-{{tape-open}}
+  was measured of levels, on the original captures of these recordings.

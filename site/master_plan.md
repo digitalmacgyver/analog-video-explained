@@ -114,8 +114,7 @@ a name does not say.
 
 **A comparison of time base correctors on a real tape** (the author's
 request of 2026-12-24, verbatim in
-`site/prompt_2026-12-24_tbc_comparison.txt`; written the same day, not yet
-pushed). The material is another agent's: 75 prepared recordings of one
+`site/prompt_2026-12-24_tbc_comparison.txt`; written the same day). The material is another agent's: 75 prepared recordings of one
 scene of a home tape, and its briefing beside them. Two pages came of it.
 
 - *The left edge of a home tape, path by path.* Any two of the recordings
@@ -465,9 +464,11 @@ Known loose ends:
 
 **The home tape's clipping, from the original captures** (the author's
 message of 2026-12-25, verbatim in
-`site/prompt_2026-12-25_home_clipping.txt`; written the same day, not yet
-pushed). The captures of 45 of the 56 recordings of December 2025 that the
-site shows were found, and the owner had a report made on them.
+`site/prompt_2026-12-25_home_clipping.txt`; written the same day). The captures of 45 of the 56 recordings of December 2025 that the
+site shows were found, and the owner had a report made on them. The other
+eleven were found later that day, among them all of the JVC SRMV50's, and
+the report was made again with them in it. The figures of the first 45 are
+the same in both.
 *Black and white clipping on a home tape* is rewritten round it: what the
 comparison is for (what was lost, not the right brightness), a chart for
 each deck, each path with the deck's corrector off and on, a possible cause
@@ -487,18 +488,25 @@ Rulings made while building it, for the author to overturn:
   middle level came down by 6 to 13, so the step between blanking and
   picture changed too.
 - **The AG-1980 is said not to follow the AG-DS555.** Its corrector moved the
-  level both ways, and no path lost more at black with it on.
-- Three captures were counted again from the files. Over the frames the
-  report used, the averages and the shares stuck at the end that was
-  counted equal the report's to the last digit.
+  level both ways, and only the path through the ES35V lost more at black
+  with it on.
+- **The two AG-1980 recordings through the ES35V are component** into the
+  capture card, as the site had them. Their originals' names
+  (`svideo es35v sdivdeio direct`) had raised the question; the report's
+  agent came back with component on 2026-12-25.
+- **The JVC's recording straight into the card is said to have broken off**,
+  as the author asked (`site/prompt_2026-12-25_jvc_dropped.txt`). The page
+  gives what the files show: the first part ends with a picture missing as
+  the tape begins to play, before the scene, and there was no processor in
+  that path. The instability is given as the owner's account.
+- Captures were counted again from the files, three of the first report
+  and six of the second. Over the frames the report used, the averages and
+  the shares stuck at black equal the report's to the last digit.
 
 ## Needed from the author
 
 - The nine YouTube ids, when the uploads exist. A page then shows "Watch on
   YouTube" under its player.
-- **The original captures of eleven recordings of the home tape** that the
-  site shows and the clipping page has no figures for (all of the JVC
-  SRMV50's among them). The others were found on 2026-12-25.
 - Which recordings to show. The switches in `recordings.yml` are a first
   guess from the owner's review of January 2026.
 

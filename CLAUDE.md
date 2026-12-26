@@ -441,8 +441,8 @@ Always run from the repo root with the venv's interpreter.
   (`htsab srmv50tbc1 04`, which should have had `direct`).
 - **A page lists what is open only while something is.** `{{tape-open}}`
   stops the build when its matrix has nothing open, so the heading over it
-  goes when the last question is answered (the commercial tape,
-  2026-12-25) and comes back with the next one.
+  goes when the last question is answered (both tapes, 2026-12-25) and
+  comes back with the next one.
 - **The clips** (`tools/sitegen/tape_media.py`): each recording is matched
   to one reference recording by the content of its pictures, all are cut to
   the same stretch (what they share, held to `shown` under `scene` in the
@@ -477,11 +477,14 @@ Always run from the repo root with the venv's interpreter.
   off can be put right later, and what was clipped is gone. Its figures
   are two reports that counted other frames over another area and are
   never put in one table: `captures` in `clipping.json` (the owner's table
-  of the original captures of the earlier round, read by
-  `tapepages.clipping_from_table`, which refuses a row whose deck,
+  of the original captures of the earlier round, `clip04_brightness_all.csv`,
+  read by `tapepages.clipping_from_table`, which refuses a row whose deck,
   corrector or connection is not the matrix's) and `windows` (the four of
-  the later round). Shortcodes for the first: `{{tape-levels ds555}}` (the
-  chart, with what is stuck beside each bar), `{{tape-pairs ds555 ag1980}}`
+  the later round). Since 2026-12-25 every recording the site shows is in
+  one or the other. In that table the column `scene_first_decoded_frame` is
+  six frames early in every row: a recount that starts at that frame plus
+  six gives the table's figures to the last digit. Shortcodes for the first: `{{tape-levels ds555}}` (the
+  chart, with what is stuck beside each bar), `{{tape-pairs ds555 ag1980 srmv50}}`
   (each path with the deck's corrector off and on), `{{tape-change ds555
   middle fall}}`, `{{tape-takes middle}}`, and `{{tape-span of=ID,ID
   black}}` for the recordings named. The owner's explanation of why a

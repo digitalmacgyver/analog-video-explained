@@ -35,8 +35,8 @@ settings it was used at. Where a recording's name gives a setting, the
 charts give it too.
 
 The second thing to look for is what a deck's own time base corrector does.
-On one of the two decks here, switching it on lowered the whole picture and
-pushed more of the dark end out of range.
+On one of the {{tape-count decks words}} decks here, switching it on lowered
+the whole picture and pushed more of the dark end out of range.
 
 ## Method: samples stuck at the end of the range
 
@@ -99,17 +99,41 @@ the one through the For.A FA-9100 lost least.
 
 {{tape-levels ag1980}}
 
-With the corrector off and with it on, the recording through the For.A
-FA-9100 lost least and the one through the DataVideo STC-100 lost most. At
-both settings the recordings that lost most are the ones that reached the
-capture card through its analog inputs.
+**The least was lost where the picture is smallest, here too.** With the
+corrector off and with it on, nothing is stuck in the recording that went
+through the Snell & Wilcox MACH I M.Sc and on by composite to the Leitch X75-PQM
+with its TBC Mode on. Its picture takes up little more than half of the range.
+The recordings through the For.A FA-9100, alone and with the AJA FS1 after
+it, lost least after that path, with a picture of nearly full size.
+
+**The most was lost through the capture card's analog inputs.** At both
+settings the recordings that lost most are the ones that reached the card
+that way, and the one through the DataVideo STC-100 lost the most of all.
+
+## Results: JVC SRMV50
+
+{{tape-levels srmv50}}
+
+**The most was lost straight into the capture card.** Something is stuck at
+both ends of that recording. The other decks were recorded the same way with their
+correctors on, so the three can be compared on that connection. Stuck at
+black is {{tape-span of=ag1980tbc1-direct-04-01 black}}% of the picture from
+the Panasonic AG-1980, {{tape-span of=srmv50tbc1-04 black}}% from the JVC
+SRMV50 and {{tape-span of=ds555tbc1-direct-04 black}}% from the Panasonic
+AG-DS555. The JVC's is the recording that broke off as the tape began to
+play, described under
+[The recordings](left_edge.md#the-recordings-the-scene-the-decks-and-the-paths).
+The figures are of its second part, which holds the whole scene.
+
+**Through the For.A FA-9100 little was lost.** With the deck's corrector on,
+nothing is stuck at black and next to nothing at white.
 
 ## Effect of the deck's own corrector on level and clipping
 
 Some paths were recorded twice, once with the deck's own corrector off and
 once with it on. The table puts each such pair on one row.
 
-{{tape-pairs ds555 ag1980}}
+{{tape-pairs ds555 ag1980 srmv50}}
 
 **On the AG-DS555 every pair moved the same way.** On all
 {{tape-count pairs ds555 words}} paths the middle level of the picture fell
@@ -119,10 +143,13 @@ stuck at black, and on none was more stuck at white.
 
 **On the AG-1980 there was no common direction.** On its
 {{tape-count pairs ag1980 words}} paths the change runs from
-{{tape-change ag1980 middle}} points, and on none was more stuck at black
-with the corrector on. So a deck's corrector does not always cost detail.
-Which way it moves the picture depends on the deck and on what comes after
-it.
+{{tape-change ag1980 middle}} points. Only through the Panasonic ES35V was
+more stuck at black with the corrector on.
+
+**On the JVC SRMV50 the picture rose.** One path was recorded both ways, and
+with the corrector on nothing was stuck at black any more. So a deck's
+corrector does not always cost detail. Which way it moves the picture
+depends on the deck and on what comes after it.
 
 For scale, two takes of the same path with nothing changed differ by up to
 {{tape-takes middle}} points.
@@ -161,6 +188,9 @@ the end of its range is lost, although neither device is faulty.
   the same in every pair of the table above for that deck. If the deck
   alone set the level, each device after it would show about the same
   change. The changes differ by more than two takes of one path do.
+- **One device moved two decks' pictures alike.** The For.A FA-9100 follows
+  both the AG-1980 and the JVC SRMV50 with the corrector off and on. The
+  picture rose each time, by nearly the same amount.
 - **Black moved, and not only the size of the picture.** If only the gain
   had changed, dark parts would hardly have moved. On the AG-DS555 the dark
   end came down too, by {{tape-change ds555 low fall}} points. So the
@@ -213,6 +243,20 @@ where their enhancements were not on:
 of the picture below black and
 {{tape-span of=ds555tbc1-dvtbc1-04,ds555tbc1nr1-dpsnormal-04,ds555tbc1nr1-dpsextreme-04,ds555tbc1-sw-04,ds555tbc1-leitchtbc0-04-01,ds555tbc1-leitchtbc1-04-01,ds555tbc1-lg-leitchtbc1-04 black}}%
 stuck.
+
+**An analog link inside a path moves the level too.** Some paths have an
+analog cable between two processors:
+
+- From the For.A FA-9100 by component to the Leitch X75-PQM, the picture
+  sits lower than from the FA-9100 by SDI, and more of it is stuck at black:
+  {{tape-span of=ag1980tbc0-fora-component-leitch-tbc1-04 black}}% against
+  {{tape-span of=ag1980tbc0-fora-04-01 black}}%.
+- From the Snell & Wilcox MACH I M.Sc by composite to the Leitch X75-PQM, the
+  picture takes up far less of the range than from the MACH I M.Sc by SDI.
+  Nothing is stuck, and the contrast has to be put back later.
+
+The recordings do not show whether the device that sent the signal or the
+one that took it in made the difference.
 
 ## The later recordings, counted in another way
 
@@ -267,16 +311,13 @@ everything a recording held beyond the range, including picture that was
 still whole. The owner ran the earlier report's program on prepared copies
 of recordings in its first table, and it found no clipping in them at all.
 So clipping has to be measured on a recording as it was captured. The owner
-found the original captures of most of the recordings, and the new report
-was made from those.
+then found the original captures of all the recordings in the charts above,
+and the new report was made from those.
 
 ## Limitations
 
 This page cannot tell you:
 
-- **How much the remaining paths clip.** {{tape-count unmeasured words capital}}
-  recordings have edge clips and no figures, because no original capture of
-  them has been found. All the recordings of the JVC SRMV50 are among them.
 - **Whether the loss can be seen**, or where in the picture it is. No
   picture of the stuck samples has been made.
 - **What was lost early in a chain.** The count finds picture stuck at the
