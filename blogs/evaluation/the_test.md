@@ -134,8 +134,10 @@ The test leaves these out:
 - **Ordinary pictures.** A chart shows what a device does to stripes and
   patches. It does not show noise, movement in a scene, or the choices a
   device makes when the picture is hard.
-- **Other units and other settings.** One unit of each device was measured,
-  at the settings named.
+- **Other units.** One unit of each device was measured.
+- **Other settings.** The tables have each device at the settings named.
+  {{page eval-one-setting "The effect of each setting, one at a time"}} has
+  more settings for four of them.
 - **The capture card's share.** SDI is digital, so the card adds nothing to
   those recordings. The two devices recorded through the card's analog
   component inputs, and the two direct captures, include whatever those

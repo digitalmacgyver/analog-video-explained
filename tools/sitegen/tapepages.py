@@ -10,7 +10,6 @@
     {{tape-open}}                what the recordings' owner has not confirmed
     {{tape-count used}}          a count: used, all, left-out, decks, clipping (add `words` for "three")
     {{tape-fact columns}}        a fact of the clips, from what the media tool recorded
-    {{tape-clipping 10-25}}      the clipping figures of one stretch of the scene
     {{tape-clipping vcrs}}       on a tape with a report for each set of its recordings: that set's figures
     {{tape-levels vcrs}}         a chart of where the picture of each recording of a set sits between black and white
     {{tape-levels ds555}}        on the home tape: one deck's recordings, with what is stuck at each end beside the bar
@@ -18,7 +17,8 @@
     {{tape-span of=ID,ID below}} the same over the recordings named, or one recording's figure
     {{tape-pairs ds555 ag1980}}  the paths recorded with a deck's own corrector off and on, side by side
     {{tape-change ds555 middle fall}}   how far a level moved over those pairs; `fall` or `rise` says it did in every one
-    {{tape-takes middle}}        the most by which two takes of one path differ in a level
+    {{tape-takes}}               the paths that were captured more than once: each further take beside the one in the charts
+    {{tape-takes middle}}        the most by which two takes of one path differ in a level, or in what is stuck (`black`, `white`)
 
 Which recordings are used is the matrix's business (`tape.Matrix`,
 `site/data/tape_clip04/recordings.yml`); the clips are `tape_media.py`'s. No
@@ -33,6 +33,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 from fractions import Fraction
 from html import escape
 from pathlib import Path
@@ -41,6 +42,8 @@ from . import tape, tape_media
 from .evaldata import in_words
 from .render import Context, RenderError, Shortcode
 
+VERSION = re.compile(r"_(?:orig|trim|view|viewtrim)\d*(?:-[^_.]*)?\.\w+$")   # what follows a recording in its file name
+TAKE = re.compile(r"_take\d+$")
 WHERE = "media/tape"               # where the clips and stills go in the built site
 WHOLE = "media/tape-whole"         # and those of whole pictures
 # Where the settings that the recordings' names give are explained: the page, and its section.
@@ -61,147 +64,69 @@ MEASURES = {"dark": ("levels", 0), "middle": ("levels", 0), "bright": ("levels",
             "lowest": ("", 0), "highest": ("", 0), "black": ("share", 2), "white": ("share", 2)}
 
 
-def clipping_from_reports(folder: Path, matrix: tape.Matrix) -> dict:
-    """The clipping figures of the owner's reports on the raw captures, with nothing else of the reports.
-
-    A report names a capture by its file; here it is named by the recording in the matrix that was made
-    from that capture, so no file name or folder leaves the reports."""
-    spec = matrix.raw["clipping"]
-    windows = []
-    for window in spec["windows"]:
-        report = json.loads((Path(folder) / window["report"] / "bakeoff.json").read_text(encoding="utf-8"))
-        clips = []
-        for clip in report["clips"]:
-            name = Path(clip["file"]).name
-            if not (name.startswith(spec["file_prefix"]) and name.endswith(spec["file_suffix"])):
-                raise tape.MatrixError(f"{window['report']}: {name!r} is not named as the raw captures are")
-            middle = name[len(spec["file_prefix"]):-len(spec["file_suffix"])]
-            row = matrix.row(tape.parse_name(f"hstab {spec['deck']} {middle} {spec['take']}").id)
-            clips.append({"recording": row.id, "black": round(clip["floor_wall_pxf"], 2),
-                          "white": round(clip["ceiling_wall_pxf"], 2), "chroma": round(clip["chroma_clip_pxf"], 2),
-                          # what the report says of the processor's settings, with the report's own label for
-                          # the device taken out: the matrix names it
-                          "settings": ("its settings are not recorded" if "not recorded" in str(clip.get("settings"))
-                                       else str(clip.get("settings") or ""))})
-        windows.append({"id": window["id"], "seconds": window["seconds"], "clips": clips,
-                        "made": report.get("created", "")[:10]})
-    return {"windows": windows, "samples": spec["samples"], "codes": spec["codes"], "area": spec["area"]}
-
-
-def clipping_kept(copied: dict) -> dict:
-    """The figures of the reports on the raw captures of the later round, as they were copied earlier, for
-    when the reports themselves are not there any more. The owner's one table is not among them."""
-    if not copied.get("windows"):
-        raise tape.MatrixError("the reports named in the matrix are not there, and there is nothing to keep: no figures were copied before")
-    return {key: value for key, value in copied.items() if key != "captures"}
-
-
-def clipping_from_originals(matrix: tape.Matrix) -> dict:
-    """The clipping and the levels in the owner's reports on a tape's captures as they were made, with
-    nothing else of the reports: one report for each set of the tape's recordings.
-
-    A report names a capture by its file. Here it is named by the recording in the matrix that was made
-    from it, so no file name or folder leaves the reports. A share of the picture can be compared between
-    recordings only if each was counted over as many frames of the same area, so reports that differ in
-    either are refused."""
-    spec = matrix.raw["clipping"]
-    low, high = int(spec["range"]["black"]), int(spec["range"]["white"])
-    same = spec.get("same") or {}
-    sets, counted, made = {}, set(), ""
-    for name, folder in spec["reports"].items():
-        report = json.loads((Path(str(matrix.scene["folders"][name])) / folder / "bakeoff.json").read_text(encoding="utf-8"))
-        rows, columns = report["measured_area"]["rows"], report["measured_area"]["columns"]
-        samples = (rows[1] - rows[0]) * (columns[1] - columns[0])
-        found = {}
-        for clip in report["clips"]:
-            stem = Path(clip["file"]).stem
-            row = next((row for row in matrix.rows if row.file == stem and row.folder == name), None)
-            if row is None:
-                raise tape.MatrixError(f"{folder}: the matrix has no recording in the set {name!r} for the capture {stem!r}")
-            frames, luma, said = int(clip["histograms"]["frames"]), clip["histograms"]["Y"], clip["clipping"]
-            if sum(luma) != samples * frames:
-                raise tape.MatrixError(f"{folder}: {stem!r} was not counted over the area the report gives")
-            if f"below_{low}_pct" not in said or f"above_{high}_pct" not in said:
-                raise tape.MatrixError(f"{folder}: the report does not count what lies outside codes {low} to {high}")
-            start, end = clip["window_s"]
-            counted.add((frames, round(end - start, 1), (rows[0], rows[1] - 1), (columns[0], columns[1] - 1), samples))
-            pile = lambda side: said[side] and {"code": int(said[side]["code"]), "samples": round(said[side]["px_per_frame"], 2),
-                                                "share": round(said[side]["pct"], 4)}
-            found[same.get(row.id, row.id)] = {
-                "black": pile("black"), "white": pile("white"),
-                "lowest": int(said["lowest_code"]), "highest": int(said["highest_code"]),
-                "below": round(said[f"below_{low}_pct"], 4), "above": round(said[f"above_{high}_pct"], 4),
-                "chroma": round(said["chroma_px_per_frame"], 2),
-                "levels": {word: round(clip["levels"][key], 2) for word, key in (("dark", "p1"), ("middle", "p50"), ("bright", "p99"))}}
-        if len({frames for frames, *_ in counted}) > 1:
-            raise tape.MatrixError(f"{folder}: the captures were not all counted over the same number of frames")
-        if len(counted) > 1:
-            raise tape.MatrixError(f"{folder}: the captures were not all counted over the same area and stretch")
-        shown = [row.id for row in matrix.view(name).used]
-        without = [key for key in shown if key not in found]
-        if without:
-            raise tape.MatrixError(f"{folder}: no figures for {', '.join(without)}")
-        sets[name] = [{"recording": key, **found[key]} for key in shown]
-        made = max(made, str(report.get("created", ""))[:10])
-    frames, seconds, rows, columns, samples = counted.pop()
-    return {"made": made, "frames": frames, "seconds": seconds, "area": {"rows": list(rows), "columns": list(columns)},
-            "samples": samples, "range": {"black": low, "white": high}, "sets": sets}
+def recording_of(matrix: tape.Matrix, row: tape.Row) -> str:
+    """The name a row's recording has under sources/ since 2026-12-25: its file's, up to the version."""
+    return VERSION.sub("", matrix.file_of(row).name)
 
 
 def clipping_from_table(matrix: tape.Matrix, table: Path | None = None) -> dict:
-    """The clipping and the levels in the owner's one table of a tape's captures as they were made (the home
-    tape's, 2026-12-25), with nothing else of the table.
+    """The clipping and the levels in the owner's one table of a tape's captures as they were made
+    (2026-12-25), with nothing of its file names.
 
-    The table has a row for each recording's file, and says for itself what deck and connection the capture
-    was made with and how much of the scene it holds. A row that says something else than the matrix does is
-    refused: one of the two is wrong. Kept are the recordings that are shown (`clips`), and further takes of
-    their paths (`repeats`), which say how far two takes of one path differ. Two files prepared from one
-    capture are one playback, not two takes."""
+    The table has a row for each recording under sources/, by its name there, and that name says the deck, its
+    settings and the path. Kept are the recordings that are shown (`clips`; each has to be in the table, with
+    the whole scene), and the other takes of their paths (`repeats`), which say how far two takes differ."""
     spec = matrix.raw["clipping"]["captures"]
     low, high = int(spec["range"]["black"]), int(spec["range"]["white"])
-    into = {"SDI": "sdi", "component": "component", "S-Video": "S-Video"}
     percent = lambda code: round((int(code) - low) / (high - low) * 100, 2)
     with Path(table or spec["table"]).open(newline="", encoding="utf-8") as lines:
-        found = {line["eval_file"].removesuffix(tape.SUFFIX): line for line in csv.DictReader(lines)}
-    by_file = {row.file: row for row in matrix.rows if row.file}
-    unknown = [name for name in found if name not in by_file]
-    if unknown:
-        raise tape.MatrixError(f"the matrix has no recording for {unknown[0]!r}")
+        found = {line["recording"]: line for line in csv.DictReader(lines)}
 
     def figures(row: tape.Row, line: dict) -> dict:
-        said = [("deck", line["deck"], matrix.decks[row.deck]["model"]), ("deck's TBC", line["deck_tbc"], row.deck_tbc),
-                ("connection to the capture card", into.get(line["into_capture_card"]),
-                 {"direct": "S-Video", "svideo": "S-Video"}.get(reach_word(row), reach_word(row))),
-                ("whole scene", line["full_scene"], "yes"),
-                ("number of frames", line["frames_measured"], str(spec["frames"]))]
-        for what, theirs, ours in said:
-            if theirs != ours:
-                raise tape.MatrixError(f"{row.file!r}: the table has {theirs!r} for the {what}, and not {ours!r}")
-        pile = lambda end: ({"code": int(line[f"stuck_at_{end}_code"]), "share": float(line[f"stuck_at_{end}_pct"])}
-                            if line[f"stuck_at_{end}_code"] else None)
+        if line["whole_scene"] != "yes":
+            raise tape.MatrixError(f"{row.id}: the table says that this recording does not hold the whole scene")
+        if line["frames_counted"] != str(spec["frames"]):
+            raise tape.MatrixError(f"{row.id}: the table counted {line['frames_counted']} frames of it, and not {spec['frames']}")
+        pile = lambda end: ({"code": int(line[f"{end}_code"]), "share": round(float(line[f"{end}_pct"]), 4)}
+                            if line[f"{end}_code"] else None)
+        noise = re.search(r"-nr(On|Off)(?=[-_]|$)", line["recording"].split("_")[1])
         return {"black": pile("black"), "white": pile("white"),
                 "lowest": int(line["lowest_code"]), "highest": int(line["highest_code"]),
-                "below": float(line["below_video_black_pct"]), "above": float(line["above_video_white_pct"]),
-                # the noise reduction of the deck, where the capture's own name says how it was set
-                "nr": line["deck_noise_reduction"] if line["deck_noise_reduction"] in ("on", "off") else "",
+                "below": float(line["below_64_pct"]), "above": float(line["above_940_pct"]),
+                "chroma": float(line["chroma_pct"]), "note": line["note"],
+                # the noise reduction of the deck, where the recording's name says how it was set
+                "nr": noise[1].lower() if noise else "",
                 "levels": {word: percent(line[key]) for word, key in (
                     ("dark", "p1_code"), ("low", "p5_code"), ("middle", "median_code"), ("high", "p95_code"), ("bright", "p99_code"))}}
 
-    clips = [{"recording": row.id, **figures(row, found[row.file])} for row in matrix.used if row.file in found]
-    same = lambda a, b: (a.deck, a.deck_tbc, a.deck_nr, a.path) == (b.deck, b.deck_tbc, b.deck_nr, b.path)
-    repeats, seen = [], {found[row.file]["original_capture"] for row in matrix.used if row.file in found}
-    for row in matrix.rows:
-        shown = next((other for other in matrix.used if other.file in found and row.file and same(row, other)), None)
-        if row.use or shown is None or row.file not in found or found[row.file]["full_scene"] != "yes":
-            continue
-        if found[row.file]["original_capture"] not in seen:
-            seen.add(found[row.file]["original_capture"])
-            repeats.append({"recording": shown.id, "take": row.take, **figures(row, found[row.file])})
+    clips, repeats = [], []
+    for row in matrix.used:
+        name = recording_of(matrix, row)
+        if name not in found:
+            raise tape.MatrixError(f"{row.id}: the table has no row for this recording")
+        clips.append({"recording": row.id, **figures(row, found[name])})
+        path = TAKE.sub("", name)
+        for other, line in found.items():
+            if other != name and TAKE.sub("", other) == path and line["whole_scene"] == "yes":
+                take = TAKE.search(other)
+                repeats.append({"recording": row.id, "take": take[0].strip("_") if take else "take1", **figures(row, line)})
     (top, bottom), (left, right) = spec["area"]["rows"], spec["area"]["columns"]
     return {"made": str(spec["made"]), "frames": int(spec["frames"]), "seconds": float(spec["seconds"]),
             "area": {"rows": [top, bottom], "columns": [left, right]},
             "samples": (bottom - top + 1) * (right - left + 1), "range": {"black": low, "white": high},
             "clips": clips, "repeats": repeats}
+
+
+def clipping_of(matrix: tape.Matrix, table: Path | None = None) -> dict:
+    """What is kept of a tape's table as its clipping.json: the home tape's figures as one list, and those of
+    a tape whose recordings are in sets as a list for each set."""
+    counted = clipping_from_table(matrix, table)
+    sets = matrix.raw.get("sets")
+    if not sets:
+        return {"captures": counted}
+    clips = {clip["recording"]: clip for clip in counted.pop("clips")}
+    counted.pop("repeats")                                  # none of the commercial tape's paths has a second take
+    return {**counted, "sets": {name: [clips[row.id] for row in matrix.view(name).used] for name in sets}}
 
 
 def share_words(pile: dict | None) -> str:
@@ -336,7 +261,7 @@ class TapePages:
         return self.matrix.shown_label(row) + self._take(row)
 
     def _take(self, row: tape.Row) -> str:
-        return f" (take {row.take.split('.')[1]})" if "." in row.take and self._takes(row) > 1 else ""
+        return f" (take {row.take.split('.')[1]})" if "." in row.take and self._times(row) > 1 else ""
 
     def _words(self, row: tape.Row) -> str:
         """A recording in words, for a picture's description."""
@@ -409,7 +334,7 @@ class TapePages:
         return (f'<span class="dev{also}" data-tip="{key}" aria-describedby="tip-{key}"{stop}>'
                 f'{escape(words or self._option(row))}</span>')
 
-    def _takes(self, row: tape.Row) -> int:
+    def _times(self, row: tape.Row) -> int:
         return sum(1 for other in self.matrix.used
                    if (other.deck, other.deck_tbc, other.deck_nr, other.path) == (row.deck, row.deck_tbc, row.deck_nr, row.path))
 
@@ -706,13 +631,11 @@ class TapePages:
                   "decks": len({row.deck for row in self.matrix.used}),
                   "groups": len(self.groups()),
                   "later": len(self._later()),
-                  "moments": len(self.moments()),
-                  "windows": len(self.clipping.get("windows", [])),
-                  "clipping": len({clip["recording"] for window in self.clipping.get("windows", [])
-                                   for clip in window["clips"]})}
+                  "moments": len(self.moments())}
         measured = {clip["recording"] for clip in self.counted.get("clips") or []}
-        if measured:                                       # the home tape: one table of figures, and an older report
+        if measured:                                       # the home tape: one table of figures
             counts["measured"] = len(measured)
+            counts["takes"] = len(self.counted["repeats"])
             if args and args[0] == "pairs":
                 counts["pairs"] = len(self._pairs(args[1] if len(args) > 1 and args[1] in self.matrix.decks else None))
         sets = self.clipping.get("sets") or {}
@@ -782,9 +705,6 @@ class TapePages:
             "earlier-round": lambda: self._rounds()[0],
             "later-round": lambda: self._rounds()[-1],
             "later-start": self._later_start,
-            "samples": lambda: f"{self.clipping['samples']:,}",
-            "black-code": lambda: str(self.clipping["codes"]["black"]),
-            "white-code": lambda: str(self.clipping["codes"]["white"]),
             **self._counted_facts(),
         }
         if not args or args[0] not in facts:
@@ -862,7 +782,7 @@ class TapePages:
             if not found:
                 return '<td class="num" data-v="0">none</td>'
             where = "" if found["code"] == end else f'<br><span class="at">at code {found["code"]}</span>'
-            return (f'<td class="num" data-v="{found["samples"]}">{round(found["samples"]):,} '
+            return (f'<td class="num" data-v="{found["share"]}">{round(found["share"] / 100 * self.clipping["samples"]):,} '
                     f'({found["share"]:.2f}%){where}</td>')
 
         def above(share: float) -> str:
@@ -1022,12 +942,42 @@ class TapePages:
             words = [f"{step:+.0f}".replace("-", "\u2212") for step in (min(moved), max(moved))]
         return " to ".join(dict.fromkeys(words))
 
-    def _takes_apart(self, args: list[str], ctx: Context) -> str:
-        """The most by which two takes of one path differ in a level, in points."""
-        if len(args) != 1 or MEASURES.get(args[0], ("",))[0] != "levels" or not self.counted.get("repeats"):
-            raise RenderError(f"{ctx.page.id}: {{{{tape-takes}}}} needs a level, on a tape with further takes")
+    def _takes(self, args: list[str], ctx: Context) -> str:
+        """With a level or an end: the most by which two takes of one path differ in it, in points. Without:
+        a table of the paths that were captured more than once."""
+        kind = MEASURES.get(args[0], ("",))[0] if args else "table"
+        if len(args) > 1 or kind not in ("levels", "share", "table") or not self.counted.get("repeats"):
+            raise RenderError(f"{ctx.page.id}: {{{{tape-takes}}}} needs a level, black or white, or nothing for the table, "
+                              "on a tape with further takes")
         clips = {clip["recording"]: clip for clip in self.counted["clips"]}
-        return f'{max(abs(more["levels"][args[0]] - clips[more["recording"]]["levels"][args[0]]) for more in self.counted["repeats"]):.1f}'
+        more = self.counted["repeats"]
+        if kind == "table":
+            return self._take_table([(clips[clip["recording"]], clip) for row in self.ordered() for clip in more
+                                     if clip["recording"] == row.id], ctx)
+        value = lambda clip: clip["levels"][args[0]] if kind == "levels" else (clip[args[0]] or {"share": 0})["share"]
+        return rounded(max(abs(value(clip) - value(clips[clip["recording"]])) for clip in more), 1 if kind == "levels" else 2)
+
+    def _take_table(self, pairs: list[tuple[dict, dict]], ctx: Context) -> str:
+        body, last = [], None
+
+        def cells(what: str, clip: dict) -> str:
+            level = clip["levels"]["middle"]
+            shares = "".join(f'<td class="num" data-v="{(clip[end] or {"share": 0})["share"]}">{share_words(clip[end])}</td>'
+                             for end in ("black", "white"))
+            return f'<tr><th scope="row" class="kept">{what}</th><td class="num" data-v="{level}">{round(level)}%</td>{shares}</tr>'
+
+        for shown, other in pairs:
+            row = self.matrix.row(shown["recording"])
+            if row.id != last:                             # a heading for each path, and the take in the charts under it
+                last = row.id
+                body.append(f'<tr class="group"><th scope="colgroup" colspan="4">{escape(self.matrix.deck_label(row))}. '
+                            f'{escape(self.matrix.shown_label(row))}</th></tr>')
+                body.append(cells("In the charts", shown))
+            body.append(cells("Further take", other))
+        return ('<div class="table-wrap"><table class="settings-pairs">\n<caption>Paths that were captured more than once at '
+                'the same named settings</caption>\n<thead><tr><th scope="col">Take</th>'
+                + "".join(f'<th scope="col" class="num">{head}</th>' for head in ("Middle level", "Stuck at black", "Stuck at white"))
+                + "</tr></thead>\n<tbody>\n" + "\n".join(body) + "\n</tbody></table></div>")
 
     def _span(self, args: list[str], ctx: Context) -> str:
         """The lowest and the highest of one figure over the recordings of a set, or over those of them
@@ -1056,42 +1006,13 @@ class TapePages:
         ends = list(dict.fromkeys(rounded(value, places) for value in (min(values), max(values))))
         return " to ".join(ends)
 
-    def _clipping(self, args: list[str], ctx: Context) -> str:
-        if self.clipping.get("sets"):                       # a report for each set of the recordings
-            return self._clipping_sets(args, ctx)
-        window = next((w for w in self.clipping.get("windows", []) if args and w["id"] == args[0]), None)
-        if window is None:
-            known = ", ".join(w["id"] for w in self.clipping.get("windows", []))
-            raise RenderError(f"{ctx.page.id}: {{{{tape-clipping}}}} needs one of the stretches {known}")
-        samples = self.clipping["samples"]
-
-        def cell(count: float) -> str:
-            return f'<td class="num" data-v="{count}">{round(count):,} ({count / samples * 100:.2f}%)</td>'
-
-        body = []
-        for clip in window["clips"]:
-            row = self.matrix.row(clip["recording"])
-            chroma = "none" if clip["chroma"] == 0 else f"{round(clip['chroma']):,}"
-            body.append(f'<tr><th scope="row">{escape(self.matrix.path_label(row))}</th>{cell(clip["black"])}'
-                        f'{cell(clip["white"])}<td class="num">{chroma}</td></tr>')
-        codes = self.clipping["codes"]
-        start, end = window["seconds"]
-        return ('<div class="table-wrap"><table class="sortable clipping">\n'
-                f'<caption>Seconds {start} to {end} of the recordings: samples in each frame stuck at the end of the '
-                f'range, and their share of the picture measured</caption>\n'
-                '<thead><tr><th scope="col" data-sort="text">From the deck to the recording</th>'
-                f'<th scope="col" class="num" data-sort="num">Black (code {codes["black"]})</th>'
-                f'<th scope="col" class="num" data-sort="num">White (code {codes["white"]})</th>'
-                '<th scope="col" class="num">Color</th></tr></thead>\n<tbody>\n' + "\n".join(body)
-                + "\n</tbody></table></div>")
-
     def shortcodes(self) -> dict[str, Shortcode]:
         return {"tape-compare": self._compare, "tape-stills": self._stills, "tape-strip": self._strip,
                 "tape-moment": self._whole_moment,
                 "tape-recordings": self._recordings, "tape-left-out": self._left_out, "tape-open": self._open,
-                "tape-count": self._count, "tape-fact": self._fact, "tape-clipping": self._clipping,
+                "tape-count": self._count, "tape-fact": self._fact, "tape-clipping": self._clipping_sets,
                 "tape-levels": self._levels, "tape-span": self._span, "tape-pairs": self._pair_table,
-                "tape-change": self._change, "tape-takes": self._takes_apart}
+                "tape-change": self._change, "tape-takes": self._takes}
 
 
 class Tapes:

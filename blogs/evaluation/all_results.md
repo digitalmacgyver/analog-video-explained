@@ -165,19 +165,12 @@ The report these figures come from is a single large page with every
 picture in it, and it is not hosted here. The software that made it is
 public.[@video-compare]
 
-## Other measurements, not published here
+## Further recordings of the chart
 
-The same method has been run on three other sets of recordings: one of the
-Harris X50 and the Harris X75-A3D in many more settings,
-one of the Snell & Wilcox MACH HD's settings, and an earlier, wider round.
-Their Ranks
-are not comparable with the Ranks here, for the reason given above.
-
-A second, different method also exists. It plays the same scene from a
-videotape through each device and scores the recordings with no perfect
-copy to compare against. It can use a real tape, which this method cannot.
-It cannot tell whether "sharper" means more faithful or more processed,
-which this method can. Neither replaces the other, and comparing the two is
-planned for Part 2.
-
-{{shelf evaluation-part-2}}
+{{setting-count more words capital}} more recordings of the chart were
+measured in the same way, of four of the devices with their settings
+changed. {{page eval-one-setting "The effect of each setting, one at a time"}}
+has them, and says how large a difference between two recordings has to be
+before it means anything. They are not in the table above. Rank depends on
+which recordings are compared, so adding them would move every Rank and
+change no figure.

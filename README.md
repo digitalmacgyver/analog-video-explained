@@ -81,7 +81,10 @@ measured figure on an evaluation page is typed by hand: each is looked up in
 the data when the site is built. A device is named there by its maker and
 model, and each name opens a small box with the settings of that capture;
 "Device settings in each capture" says what each control does, from the
-device's manual where one was found.
+device's manual where one was found, and "The effect of each setting, one at
+a time" gives the figures of recordings that differ in one setting
+(`tools/sitegen/eval_extract.py --settings` copies them from the owner's
+report on all the recordings of the chart).
 
 The comparison on a home tape shows the left edge of the picture, widened
 and slowed, for any two recordings side by side. The comparison on a
@@ -90,8 +93,8 @@ through a set of processors on another, with freeze frames of chosen
 moments stored without loss. A third page has what was counted in those
 recordings as they were captured: how much of each is cut off at black and
 at white, and where its picture sits between the two
-(`tools/tape_media.py --tape twister --clipping` copies the figures from
-the owner's reports). The home tape has such a page as well, which also
+(`tools/tape_media.py --tape twister --clipping` copies the figures from the
+owner's table). The home tape has such a page as well, which also
 sets each path with the deck's own corrector off beside the same path with
 it on (`tools/tape_media.py --clipping`). Each row of a tape's
 `recordings.yml` has a switch, `use`, that puts a recording in or leaves it out;

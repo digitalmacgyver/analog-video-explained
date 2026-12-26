@@ -11,9 +11,8 @@ shows it on a test chart, where every level is known in advance.
 This page compares how much of one scene of a home tape was cut off on its
 way through different decks and processors. It is the scene on
 {{page tape-edge "The left edge of a home tape, path by path"}}.
-{{tape-count measured}} of the {{tape-count used}} recordings there were
-counted together and can be compared here. {{tape-count clipping words capital}}
-more were counted in another way and have a section of their own.
+All {{tape-count measured}} recordings there were counted in the same way and
+can be compared here.
 
 ## Purpose of the comparison: detail kept, not correct brightness
 
@@ -49,7 +48,9 @@ number, called a code here. The report counts how often each code occurs.
 If the last code at either end holds a pile of samples, that pile is
 picture that would have been darker or brighter and was stopped there. This
 page calls it **stuck**, and gives it as a share of the picture. "None"
-means the picture tails off with no pile.
+means the picture tails off with no pile. Some processors hand on brightness
+in coarser steps than the recording can hold. By the report's account that
+makes their piles read a little high beside the others.
 
 Every recording was matched to the others by its pictures and counted over
 the same {{tape-fact clipping-frames}} frames, which is
@@ -86,6 +87,13 @@ bottom. The share stuck at black runs from
 {{tape-span ds555 black tbc=on}}%. The largest loss on this page is the
 deck with no processor, connected straight to the capture card's S-Video
 input.
+
+**The recordings of {{tape-fact later-round}} are among those with the
+corrector off.** Of these {{tape-count later words}}, the one through the Snell
+& Wilcox MACH HD lost least, and the one through the Harris X75-A3D most.
+Switching the Analog TBC of the Harris X50 on made next to no difference:
+{{tape-span of=ds555tbc0-leitch-x50-tbcoff-04,ds555tbc0-leitch-x50-tbcon-04 black}}%
+is stuck at black either way.
 
 **The least was lost where the picture takes up least of the range.** The
 recordings through the Snell & Wilcox MACH I M.Sc with its enhancements on lost least
@@ -133,6 +141,26 @@ The figures are of its second part, which holds the whole scene.
 **Through the For.A FA-9100 little was lost.** With the deck's corrector on,
 nothing is stuck at black and next to nothing at white.
 
+## Differences between takes of one path
+
+Some paths were captured more than once, with the same settings in the
+recording's name each time. The charts show one take of each. The table has
+the further takes under it.
+
+{{tape-takes}}
+
+**The level can differ by {{tape-takes middle}} points.** That is the most
+between two takes here, and it is the JVC SRMV50 through the For.A FA-9100.
+Most of the others are much closer to each other.
+
+**The loss can differ more than the level does.** In the charts, the
+recordings of the AG-1980 through the Snell & Wilcox MACH HD have about one
+hundredth of the picture stuck at black. In every other take of the same paths
+next to nothing is. The recordings do not show why.
+
+So a difference between two paths that is no larger than these may be nothing
+more than a difference between two takes. The next section goes by that.
+
 ## Effect of the deck's own corrector on level and clipping
 
 Some paths were recorded twice, once with the deck's own corrector off and
@@ -143,26 +171,27 @@ once with it on. The table puts each such pair on one row.
 **On the AG-DS555 every pair moved the same way.** On all
 {{tape-count pairs ds555 words}} paths the middle level of the picture fell
 when the corrector was switched on, by {{tape-change ds555 middle fall}}
-percentage points of the range. On all of them more of the picture was
-stuck at black, and on none was more stuck at white.
+percentage points of the range. The smallest of these falls is as large as
+the largest difference between two takes of one path, and no path went the
+other way. On all of them more of the picture was stuck at black, and on none
+was more stuck at white.
 
-**On the AG-1980 there was no common direction.** On its
+**On the AG-1980 no effect can be told.** On its
 {{tape-count pairs ag1980 words}} paths the change runs from
-{{tape-change ag1980 middle}} points. Only through the Panasonic ES35V was
-more stuck at black with the corrector on.
+{{tape-change ag1980 middle}} points. Two takes of one path can differ by more
+than that.
 
-**On the JVC SRMV50 the picture rose.** One path was recorded both ways, and
-with the corrector on nothing was stuck at black any more. So a deck's
-corrector does not always cost detail. Which way it moves the picture
-depends on the deck and on what comes after it.
-
-For scale, two takes of the same path with nothing changed differ by up to
-{{tape-takes middle}} points.
+**On the JVC SRMV50 none can be told either.** One path was recorded both
+ways, and the picture sits {{tape-change srmv50 middle rise}} points higher with
+the corrector on. But the two takes of that path with the corrector on differ by
+more. What they share is that nothing is stuck at black in either, where
+{{tape-span of=srmv50tbc0-fora-04 black}}% is with the corrector off.
 
 ## Possible cause: replaced sync pulses and automatic gain control
 
 Why would a circuit that corrects timing change the brightness? The
-recordings' owner offers an explanation, and the figures fit it.
+recordings' owner offers an explanation, and the figures of the AG-DS555 fit
+it.
 
 An analog signal does not say in numbers how bright it is. The device that
 receives it has to work out two things: which level is black, and how far
@@ -190,28 +219,19 @@ the end of its range is lost, although neither device is faulty.
 **What fits this explanation:**
 
 - **The change depends on the next device.** The deck and its switch are
-  the same in every pair of the table above for that deck. If the deck
-  alone set the level, each device after it would show about the same
-  change. The changes differ by more than two takes of one path do.
-- **One device moved two decks' pictures alike.** The For.A FA-9100 follows
-  both the AG-1980 and the JVC SRMV50 with the corrector off and on. The
-  picture rose each time, by nearly the same amount.
+  the same in every one of the AG-DS555's pairs. If the deck alone set the
+  level, each device after it would show about the same change. The changes
+  differ by more than two takes of one path do.
 - **Black moved, and not only the size of the picture.** If only the gain
   had changed, dark parts would hardly have moved. On the AG-DS555 the dark
   end came down too, by {{tape-change ds555 low fall}} points. So the
   picture also stood differently against the level that the next device took
   for black.
-- **A second corrector with an analog output lowered the picture too.** One recording
-  has the AG-DS555 between the AG-1980 and the capture card, as a
-  processor with its corrector on. The picture sits lower than it does with
-  the AG-1980 straight into the same input, and more of it is stuck at
-  black: {{tape-span of=ag1980tbc1-ds555tbc1-direct-04 black}}% against
-  {{tape-span of=ag1980tbc1-direct-04-01 black}}%.
 - **A corrector with no analog signal after it changed little.** The Leitch
   X75-PQM has a corrector of its own, and its output here is digital, so no
   later device had to read a level from its pulses. Switching that
-  corrector on or off moved the middle level by no more than two takes of
-  one path differ.
+  corrector on or off moved the middle level far less than switching the
+  AG-DS555's did.
 
 **What it leaves open.** Nobody measured the sync pulses of these signals,
 or the gain of the devices that took them in. In the pairs marked in the
@@ -260,54 +280,18 @@ codes beyond both ends when other devices sent them by SDI, so here they were
 most likely cut in the converter. SDI can only carry what the device before it
 sends.
 
-**An analog link inside a path moves the level too.** Some paths have an
-analog cable between two processors:
-
-- From the For.A FA-9100 by component to the Leitch X75-PQM, the picture
-  sits lower than from the FA-9100 by SDI, and more of it is stuck at black:
-  {{tape-span of=ag1980tbc0-fora-component-leitch-tbc1-04 black}}% against
-  {{tape-span of=ag1980tbc0-fora-04-01 black}}%.
-- From the Snell & Wilcox MACH I M.Sc by composite to the Leitch X75-PQM, the
-  picture takes up far less of the range than from the MACH I M.Sc by SDI.
-  Nothing is stuck, and the contrast has to be put back later.
-
-The recordings do not show whether the device that sent the signal or the
-one that took it in made the difference.
-
-## The later recordings, counted in another way
-
-The recordings of {{tape-fact later-round}} have figures from an earlier
-report, made with the program that the owner uses to check
-captures.[@capture-eval] All of them are of the AG-DS555 with its corrector
-off, sent by S-Video through one processor. That report counted other
-frames and a larger area, {{tape-fact samples}} samples of each frame, so
-its figures must not be set beside the ones above. It gives samples stuck
-in each frame, with their share of the area. In all of these recordings the
-lowest code is {{tape-fact black-code}} and the highest is
-{{tape-fact white-code}}, and both hold a pile.
-
-{{tape-clipping 10-25}}
-
-The Harris X50 with its Analog TBC on is in the report for one stretch
-only. The next table is that stretch.
-
-{{tape-clipping 10-20}}
-
-{{tape-clipping 20-25}}
-
-In every table the recording through the Snell & Wilcox MACH HD has the
-fewest samples stuck at black and at white, and the one through the Harris
-X75-A3D has the most. The two recordings through the Harris X50, with its
-Analog TBC off and on, lie between those and close to each other. The later
-part of the scene clips more than the earlier part through each path that
-has a figure for both, so a figure belongs to a stretch of tape as well as
-to a path. The report records the Snell & Wilcox MACH HD's settings:
-"Analog pedestal in" enabled, and black level and contrast at zero.
+**An analog link inside a path can change the size of the picture.** Between
+the Snell & Wilcox MACH I M.Sc and the Leitch X75-PQM the signal went by
+composite. The picture then takes up far less of the range than it does from
+the MACH I M.Sc by SDI. Nothing is stuck, and the contrast has to be put back
+later. The recordings do not show whether the device that sent the signal or
+the one that took it in made the difference.
 
 ## Interpretation of the figures
 
-- **Compare, and do not grade.** Small differences mean nothing: two takes
-  of one path are not alike either. Most paths were recorded once.
+- **Compare, and do not grade.** Small differences mean nothing:
+  [two takes of one path](#differences-between-takes-of-one-path) are not
+  alike either. Most paths were recorded once.
 - **A small share means that a path left room, at the settings it had.** It
   does not show that the device copes better than another with a picture at
   the same level. The same device set lower or higher would give another
@@ -324,11 +308,10 @@ to a path. The report records the Snell & Wilcox MACH HD's settings:
 The clips on the left-edge page were prepared for viewing, and part of that
 preparation confines brightness to the legal range. That cuts off
 everything a recording held beyond the range, including picture that was
-still whole. The owner ran the earlier report's program on prepared copies
-of recordings in its first table, and it found no clipping in them at all.
-So clipping has to be measured on a recording as it was captured. The owner
-then found the original captures of all the recordings in the charts above,
-and the new report was made from those.
+still whole. An earlier count made on prepared copies found no clipping in
+them at all. So clipping has to be measured on a recording as it was captured.
+The owner found the original captures of all the recordings in the charts
+above, and the report was made from those.
 
 ## Limitations
 

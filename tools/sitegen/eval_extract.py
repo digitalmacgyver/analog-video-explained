@@ -22,6 +22,16 @@ With --index it writes only
 from the record of the recordings (sources/source-history.csv) and devices.yml; run it after changing a
 maker or model there, or renaming a recording.
 
+With --settings it writes only
+
+    site/data/sw2_2026-12-25/settings.json      every capture of the chart, with the comparisons between them
+                                                (one setting apart, the same settings twice)
+    /wintmp/analog_video/blog/evaluation/by_setting/   the crops that the page on one setting at a time shows
+
+from the report of all the captures (tp_compare/sw2_report_all, 2026-12-25), whose data files name each
+capture as its file under sources/ is named. The 34 of captures.json are among them, and it stops if a
+figure of theirs is not the same in both.
+
 Figures in the articles are looked up in captures.json by name; none is typed.
 """
 
@@ -49,6 +59,11 @@ HISTORY = Path("/wintmp/analog_video/sources/source-history.csv")
 SHARE = Path("/wintmp/analog_video/blog/evaluation")
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "site" / "data" / "sw2_2026-12-20"
+
+# The report of every capture, made for this site on 2026-12-25 (sources/TEST_PATTERN_DATA_NEEDED.md)
+EVERY = REPORT.parent / "sw2_report_all"
+SETTINGS = ROOT / "site" / "data" / "sw2_2026-12-25"
+SETTING_CROPS = ["overview_burst_300TVL", "overview_levels", "wedge"]
 
 # The fifteen columns of the at-a-glance table, in order, by the names the articles use.
 MEASURES = ["luma_m6db", "luma_4p2", "luma_gain", "black", "clipping", "cc_still", "cc_moving", "diag_luma",
@@ -226,6 +241,61 @@ def device_index(files: list[str], captures: list[dict], devices: dict, now: dic
     return "\n".join(lines) + "\n"
 
 
+def by_setting(report: Path, devices: dict, captures: list[dict], now: dict[str, str]) -> dict:
+    """Every capture of the report of all of them, and its comparisons, as the site's page on one setting at
+    a time needs them: a capture by its name under sources/ without the chart's and the generator's, its
+    settings spelled out by devices.yml, and the page name (`site`) of each that the other pages show."""
+    if str(ROOT / "tools") not in sys.path:
+        sys.path.insert(0, str(ROOT / "tools"))
+    import source_names
+    label_of = {source_names.PROCESSORS[word].split(" (")[0].split(",")[0]: word for word in source_names.PROCESSORS}
+    label_of = {label_of[name]: label for label, stated in devices["models"].items()
+                if (name := f"{stated['maker']} {stated['model']}") in label_of}
+    short = lambda recording: re.sub(r"^sw2_(tpg21_)?", "", recording)
+    site = {}
+    for cap in captures:
+        file = next(new for old, new in now.items() if re.sub(r"^tpgsw2_", "", Path(old).stem.lower()) == cap["capture"])
+        site[short(re.sub(r"_orig\.[a-z]+$", "", file))] = cap
+    found = {}
+    for cap in json.loads((report / "glance.json").read_text(encoding="utf-8"))["captures"]:
+        name = short(cap["recording"])
+        cable, path = re.fullmatch(r"(?:redpitaya_)?(cvbs|svideo)_([^_]+)(?:_.*)?", name).groups()
+        word, *marks = path.split("-")
+        label = label_of[word]
+        known = devices.get("marks", {}).get(label, {})
+        missing = [mark for mark in marks if mark not in known]
+        if missing:
+            raise SystemExit(f"devices.yml does not spell out {', '.join(missing)} of {label} ({cap['recording']})")
+        same = site.get(name)
+        figures = {key: {"text": fig["text"], "value": fig["value"], "band": fig["band"]} for key, fig in cap["figures"].items()}
+        for key, fig in figures.items():
+            if same and (fig["text"], fig["band"]) != (same["figures"][key]["text"], same["figures"][key]["band"]):
+                raise SystemExit(f"{name}: {key} is {fig['text']} here and {same['figures'][key]['text']} in captures.json")
+        found[name] = {"device": label, "input": {"cvbs": "composite", "svideo": "S-Video"}[cable], "marks": marks,
+                       "settings": [[known[mark]["control"], known[mark]["state"]] for mark in marks],
+                       "played_back": name.startswith("redpitaya_"), "site": same["id"] if same else None, "figures": figures}
+    said = json.loads((report / "comparisons.json").read_text(encoding="utf-8"))
+    changes = lambda pair: {key: {part: value[part] for part in ("change", "from", "to", "text")} for key, value in pair["changes"].items()}
+
+    def compared(pair: dict) -> dict:
+        return {"first": short(pair["first"]), "second": short(pair["second"]), "changes": changes(pair)}
+
+    pairs = []
+    for pair in said["settings"]:
+        one = compared(pair)
+        a, b = (dict(map(tuple, found[one[which]]["settings"])) for which in ("first", "second"))
+        control = next(control for control in a if a[control] != b[control])
+        pairs.append({**one, "device": found[one["first"]]["device"], "control": control, "from": a[control], "to": b[control]})
+    frames = said["frames"]["captures"]
+    return {"report": {"made": "2026-12-25", "captures": len(found), "frame": FRAME,
+                       "code": "https://github.com/digitalmacgyver/video-compare"},
+            "captures": found, "pairs": pairs,
+            "repeats": {"pairs": [compared(pair) for pair in said["repeats"]["pairs"]], "largest": said["repeats"]["largest"]},
+            "idle": said["comb_with_nothing_to_do"]["largest"],
+            "frames": {"captures": len(frames), "each": len(frames[0]["frames"]), "largest": said["frames"]["largest_range"]},
+            "noise": said["noise"], "source": [compared(pair) for pair in said["source"]]}
+
+
 def briefing_table(path: Path) -> str:
     """The 35-row results table of the briefing, with its heading row."""
     lines = path.read_text(encoding="utf-8").splitlines()
@@ -348,7 +418,27 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--no-pictures", action="store_true", help="write the figures only")
     ap.add_argument("--index", action="store_true", help="write only device_index.md, from the folder of "
                                                          "recordings and devices.yml")
+    ap.add_argument("--settings", action="store_true", help="write only the comparisons of one setting at a time, "
+                                                            "from the report of every capture, and copy their crops")
     args = ap.parse_args(argv)
+    if args.settings:
+        import yaml
+        ours = json.loads((DATA / "captures.json").read_text(encoding="utf-8"))["captures"]
+        devices = yaml.safe_load((DATA / "devices.yml").read_text(encoding="utf-8"))
+        shown = [cap for cap in ours if cap["device"].partition(" (")[0] not in (devices.get("left_out") or {})]
+        out = by_setting(EVERY, devices, shown, files_now(HISTORY))
+        text = json.dumps(out, indent=1, ensure_ascii=False)
+        if "/wintmp" in text or "/home/" in text:
+            raise SystemExit("a local path got into the figures")
+        SETTINGS.mkdir(parents=True, exist_ok=True)
+        (SETTINGS / "settings.json").write_text(text + "\n", encoding="utf-8")
+        (SHARE / "by_setting").mkdir(parents=True, exist_ok=True)
+        for name in out["captures"]:
+            full = ("sw2_" if name.startswith("redpitaya_") else "sw2_tpg21_") + name
+            for kind in SETTING_CROPS:
+                shutil.copyfile(EVERY / f"{full}_{kind}.png", SHARE / "by_setting" / f"{name}_{kind.replace('overview_', '')}.png")
+        print(f"{len(out['captures'])} captures, {len(out['pairs'])} pairs one setting apart -> {SETTINGS / 'settings.json'}")
+        return 0
     if args.index:
         import yaml
         now = files_now(HISTORY)

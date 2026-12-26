@@ -84,28 +84,11 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{data / 'recordings.yml'} names no reports (`clipping:`)", file=sys.stderr)
             return 2
         target = ROOT / data / "clipping.json"
-        if isinstance(spec["reports"], dict):               # a report for each set of the recordings
-            figures = tapepages.clipping_from_originals(matrix)
-            pile = lambda found: "none" if not found else f"{found['share']:.2f}% on code {found['code']}"
-            for name, clips in figures["sets"].items():
-                print(f"{name}: {figures['frames']} frames, {figures['samples']:,} samples in each")
-                for c in clips:
-                    print(f"  {c['recording']:44}  black {pile(c['black']):24}  white {pile(c['white']):24}  "
-                          f"levels {c['levels']['dark']:.0f} {c['levels']['middle']:.0f} {c['levels']['bright']:.0f}")
-        else:                                               # a report for each stretch of the scene
-            if Path(spec["reports"]).is_dir():
-                figures = tapepages.clipping_from_reports(Path(spec["reports"]), matrix)
-            else:                                           # not on the share since 2026-12-25
-                figures = tapepages.clipping_kept(json.loads(target.read_text(encoding="utf-8")) if target.is_file() else {})
-                print(f"{spec['reports']} is not there: the figures of the later round stay as they were copied")
-            if spec.get("captures"):                        # and one table of the captures of the earlier round
-                figures["captures"] = tapepages.clipping_from_table(matrix)
-                counted = figures["captures"]
-                print(f"{len(counted['clips'])} recordings and {len(counted['repeats'])} further takes, "
-                      f"{counted['frames']} frames of each, {counted['samples']:,} samples in a frame")
-            for window in figures["windows"]:
-                print(f"seconds {window['seconds'][0]} to {window['seconds'][1]}: "
-                      + "; ".join(f"{c['recording']} black {c['black']:.0f} white {c['white']:.0f}" for c in window["clips"]))
+        figures = tapepages.clipping_of(matrix)
+        counted = figures.get("captures") or figures
+        shown = {clip["recording"] for clips in counted.get("sets", {"all": counted.get("clips")}).values() for clip in clips}
+        print(f"{len(shown)} recordings and {len(counted.get('repeats', []))} further takes, "
+              f"{counted['frames']} frames of each, {counted['samples']:,} samples in a frame")
         target.write_text(json.dumps(figures, indent=1) + "\n", encoding="utf-8")
         print(f"written to {target.relative_to(ROOT)}")
         return 0

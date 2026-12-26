@@ -142,34 +142,19 @@ rounds: {htsab: December 2025, hstab: December 2026}
 # recordings' size and rate, and what the media tool does to them.
 constants: ["64 columns", "654 pixels", "486 lines"]
 
-# Black and white clipping, from the owner's reports on the raw captures
-# (tools/tape_media.py --clipping copies the figures to clipping.json).
-# `captures` is the table of 2026-12-25 on the captures of the earlier round: a
-# row for each recording, all counted over the same frames of the scene and the
-# same area, as its report says. The rest is the earlier report on the four
-# captures of the later round, whose measured area and codes are as its briefing
-# gives them. The two counted other frames over another area, so their figures
-# are never put in one table.
+# Black and white clipping, from the owner's one table of the captures as they
+# were made (tools/tape_media.py --clipping copies the figures to
+# clipping.json). It has a row for each recording under sources/, by its name
+# there, all counted over the same frames of the scene and the same area, as
+# its report says. Asked for in sources/CLIPPING_DATA_NEEDED.md.
 clipping:
   captures:
-    table: /wintmp/analog_video/blog/tape_comparison/clip04_brightness_all.csv
+    table: /wintmp/analog_video/blog/tape_comparison/clipping_clip04.csv
     made: 2026-12-25
     frames: 330
     seconds: 11.0
     area: {rows: [20, 459], columns: [40, 679]}
     range: {black: 64, white: 940}
-  reports: /wintmp/analog_video/clip04_leitch_machhd_bakeoff_20261220/trimmed/hstab_eval
-  windows:
-    - {id: "10-25", seconds: [10, 25], report: bakeoff_clip04_10-25s}
-    - {id: "10-20", seconds: [10, 20], report: bakeoff_clip04_10-20s}
-    - {id: "20-25", seconds: [20, 25], report: bakeoff_clip04_20-25s}
-  file_prefix: clip04_svideo_          # a raw capture's file name, round the words the matrix reads
-  file_suffix: _sdi_trimmed01.mov
-  deck: ds555tbc0
-  take: "04"
-  samples: 319176                      # rows 2 to 469 and columns 30 to 711 of the 720 by 486 frame
-  area: {rows: [2, 469], columns: [30, 711]}
-  codes: {black: 4, white: 1016}       # the lowest and highest luma code in all four captures
 
 # One row for each recording. `start` is the second at which the shown stretch
 # begins: the four recordings of December 2026 are longer, and the scene the

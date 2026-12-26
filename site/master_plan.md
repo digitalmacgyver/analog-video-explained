@@ -32,6 +32,7 @@ written). `site/site.yml` is the record; this table is the summary.
 | | Reading the measures | `blogs/evaluation/reading_the_measures.md` | live |
 | | Composite in: three ways to split color from brightness, measured | `blogs/evaluation/composite_decoding.md` | live (the pattern page) |
 | | What "TBC on" does to a clean signal | `blogs/evaluation/what_tbc_on_changes.md` | live |
+| | The effect of each setting, one at a time | `blogs/evaluation/one_setting.md` | live |
 | | Levels: setup, gain and clipping | `blogs/evaluation/levels_and_clipping.md` | live |
 | | S-Video in, and the capture card alone | `blogs/evaluation/s_video_and_the_capture_card.md` | live |
 | | All results | `blogs/evaluation/all_results.md` | live |
@@ -509,20 +510,31 @@ Rulings made while building it, for the author to overturn:
 - Which recordings to show. The switches in `recordings.yml` are a first
   guess from the owner's review of January 2026.
 
-Waiting on other agents, asked on 2026-12-25 (`CLIPPING_DATA_NEEDED.md` and
-`TEST_PATTERN_DATA_NEEDED.md` in `/wintmp/analog_video/sources/`):
+- Whether the pedestal setting differed between the takes of the MACH HD
+  on the chart (`sw2_tpg21_cvbs_machhd-ctiOn-nrOn-syncOn` and its `_take2`,
+  and the same two by S-Video). They differ in black level by about what
+  that setting makes, and in gain by about twice as much as it makes, and no name
+  gives the setting. The page says only that
+  two recordings with the same settings differ by so much.
 
-- **One clipping table for each tape**, keyed by the new names. It would
-  put the four recordings of the later round in the clipping page's main
-  charts, and let these go: the three readers of reports in `tapepages.py`,
-  `windows`, and the lists `clip04_original_captures*.csv`.
-- **One report on all the captures of the chart**, with a table of data.
-  It would let a page show what one setting changes, give the difference
-  between two captures of one path, and let the reading of figures out of a
-  web page go.
-- When both are here, the two matrices can be written with the new names,
+**The other agents' data came on 2026-12-25** (the author's message:
+`site/prompt_2026-12-25_answers_8.txt`), as asked in
+`CLIPPING_DATA_NEEDED.md` and `TEST_PATTERN_DATA_NEEDED.md`:
+
+- **One clipping table for each tape.** Every figure the site had was the
+  same in them. The recordings of the home tape's later round are in the
+  main charts now, and `windows` and the readers of the old reports are gone.
+- **The takes changed two claims.** Eight of the paths shown were captured more than
+  once, and two takes of one path differ by up to 5.8 points in level. The AG-1980's and the JVC's changes with the corrector are smaller
+  than that, so the page says that no effect can be told. The AG-DS555's is
+  larger on every path and stands.
+- **One report on all 66 recordings of the chart.** It made a new page,
+  *The effect of each setting, one at a time*. It settles which setting
+  of the DPS 470 costs detail on composite: Sync Mode, and not TBC Mode. And
+  the X75-A3D's corrector costs detail by itself, not only through its combs.
+- **Still possible:** the two matrices could be written with the new names,
   and `parse_name`, `parse_marked`, most of `as:` and the lookup by
-  `source-history.csv` can go. The ids stay, because the clips' addresses
+  `source-history.csv` could go. The ids stay, because the clips' addresses
   are made of them.
 
 Answered on 2026-12-25, seventh round (verbatim in

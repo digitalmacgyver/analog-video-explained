@@ -315,6 +315,13 @@ class Evaluation:
         note = f'<p class="tip-note">{escape(self.recorded(first["id"]), quote=False)}</p>'
         return _slug(head), f'<p class="tip-head">{escape(head, quote=False)}</p>{rows}{note}'
 
+    def plain_tip(self, label: str) -> tuple[str, str]:
+        """The box for a unit on a page whose recordings of it differ in their settings (`settings_vary_on` in
+        devices.yml): the settings stand beside each recording there, and the box gives none."""
+        unit = self.unit(label)
+        return _slug(unit), (f'<p class="tip-head">{escape(unit, quote=False)}</p><p class="tip-none">Its settings differ from '
+                             'recording to recording on this page, and are given beside each.</p>')
+
     @property
     def _names(self) -> re.Pattern:
         if not hasattr(self, "_names_re"):
@@ -336,7 +343,8 @@ class Evaluation:
             number = m.group("n") or ""
             if number and number not in self._groups(label):
                 raise RenderError(f"the evaluation has no capture called {self.unit(label)} ({number})")
-            key, html = self.tip(label, number)
+            vary = ctx is not None and ctx.page is not None and ctx.page.id in self.devices.get("settings_vary_on", [])
+            key, html = self.plain_tip(label) if vary else self.tip(label, number)
             if ctx is not None:
                 ctx.tips[key] = html + self._more(label, ctx)
             stop = ' tabindex="0"' if focus else ""

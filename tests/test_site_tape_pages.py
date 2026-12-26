@@ -174,30 +174,6 @@ def test_nothing_is_open_about_the_home_tape_so_its_page_has_no_list(pages, ctx)
     assert "{{tape-open}}" not in text and "not yet confirmed" not in text and "has not yet said" not in " ".join(text.split())
 
 
-# ---- clipping ------------------------------------------------------------------------------
-
-def test_the_clipping_figures_are_the_reports_own_and_name_recordings_in_the_matrix(pages):
-    data = json.loads((ROOT / tape.DATA / "clipping.json").read_text(encoding="utf-8"))
-    assert [w["id"] for w in data["windows"]] == ["10-25", "10-20", "20-25"]
-    for window in data["windows"]:
-        for clip in window["clips"]:
-            pages.matrix.row(clip["recording"])                     # raises if the matrix has no such recording
-            assert clip["black"] > 0 and clip["white"] > 0 and clip["chroma"] == 0
-    text = (ROOT / tape.DATA / "clipping.json").read_text(encoding="utf-8")
-    assert not render.LOCAL_PATH.search(text) and ".mov" not in text
-
-
-def test_the_clipping_table_shows_each_recording_of_a_window_with_its_share_of_the_picture(pages, ctx):
-    soup = soup_of(pages.shortcodes()["tape-clipping"](["10-25"], ctx))
-    rows = soup.select("tbody tr")
-    assert len(rows) == 3
-    cells = [c.get_text(" ", strip=True) for c in rows[0].find_all(["th", "td"])]
-    assert cells[0].startswith("Snell & Wilcox MACH HD")
-    assert re.fullmatch(r"[\d,]+ \(\d\.\d\d%\)", cells[1]) and re.fullmatch(r"[\d,]+ \(\d\.\d\d%\)", cells[2])
-    with pytest.raises(render.RenderError):
-        pages.shortcodes()["tape-clipping"](["1-2"], ctx)
-
-
 # ---- the pages themselves --------------------------------------------------------------------
 
 def tape_pages(site):
@@ -233,7 +209,6 @@ def test_the_rounds_the_decks_and_the_stretches_are_counted_and_named_from_the_d
     assert codes["tape-count"](["later", "words"], ctx) == "four"
     assert codes["tape-fact"](["later-start"], ctx) == "ten"                 # seconds into them the scene begins
     assert {row.start_s for row in later} == {10.0}
-    assert codes["tape-count"](["windows", "words"], ctx) == "three"
     assert codes["tape-count"](["decks", "words", "capital"], ctx) == "Three"
 
 
@@ -252,41 +227,6 @@ def test_the_page_with_the_viewer_says_what_the_small_clips_can_and_cannot_show(
     text = (ROOT / site.pages["tape-edge"].source).read_text(encoding="utf-8").lower()
     assert "compress" in text                 # the risk the author asked to be noted
     assert "deinterlac" in text               # and that the clips shown were processed before that
-
-
-# ---- what the clipping page says in words must hold in the figures ---------------------------
-
-def test_what_the_clipping_page_says_of_its_tables_holds_in_the_figures():
-    """The page says: in every table the MACH HD least and the X75-A3D most at both ends; the two X50
-    recordings between them and close to each other, TBC on a little lower at black and a little higher at
-    white; no color clipped; the later stretch worse than the earlier through the three paths in both."""
-    data = json.loads((ROOT / tape.DATA / "clipping.json").read_text(encoding="utf-8"))
-    windows = {w["id"]: {c["recording"]: c for c in w["clips"]} for w in data["windows"]}
-    mach, x75 = "ds555tbc0-machhd-syncon-combon-accon-04", "ds555tbc0-leitch-x75-a3d-tbcon-04"
-    off, on = "ds555tbc0-leitch-x50-tbcoff-04", "ds555tbc0-leitch-x50-tbcon-04"
-    for clips in windows.values():
-        for end in ("black", "white"):
-            order = sorted(clips, key=lambda name: clips[name][end])
-            assert order[0] == mach and order[-1] == x75
-        assert all(clip["chroma"] == 0 for clip in clips.values())
-    both = windows["10-20"]
-    for end in ("black", "white"):
-        assert abs(both[on][end] - both[off][end]) / both[off][end] < 0.05
-        between = sorted(both, key=lambda name: both[name][end])[1:-1]
-        assert set(between) == {on, off}
-    assert both[on]["black"] < both[off]["black"] and both[on]["white"] > both[off]["white"]
-    assert on not in windows["20-25"] and len(windows["20-25"]) == 3
-    for name, early in windows["10-20"].items():
-        if name in windows["20-25"]:
-            late = windows["20-25"][name]
-            assert late["black"] > early["black"] and late["white"] > early["white"]
-
-
-def test_the_mach_hds_settings_on_the_clipping_page_are_the_reports():
-    data = json.loads((ROOT / tape.DATA / "clipping.json").read_text(encoding="utf-8"))
-    said = {c["recording"]: c.get("settings", "") for w in data["windows"] for c in w["clips"]}
-    assert said["ds555tbc0-machhd-syncon-combon-accon-04"] == "Analog pedestal in enabled, black +0.0 mV, contrast +0.0 dB"
-    assert all("not recorded" in words for name, words in said.items() if "leitch" in name)
 
 
 # ---- a recording that is switched off leaves the built site ----------------------------------

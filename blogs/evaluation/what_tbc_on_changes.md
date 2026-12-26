@@ -14,8 +14,9 @@ from the same generator. On one of them the setting changes nothing that can
 be measured except where the picture sits. The other three come out
 differently with it on: on composite each has a hole or a dip in its fine
 detail, and two have lost about half of that detail. For two of the three
-the setting was not the only thing that differed between the recordings,
-and the sections below say what else did.
+the setting was not the only thing that differed between the recordings.
+The sections below say what else did, and what later recordings with one
+setting changed at a time show.
 
 None of this says how well any of them steadies a tape. No tape was played.
 It says what else comes with the setting.
@@ -71,6 +72,16 @@ how the test was run. According to the unit's owner, its comb filters cannot
 be switched on while its TBC is on. "Combs off, TBC on" is the only way this
 unit offers to correct a composite signal.
 
+A later recording separates the two. With the combs off and the TBC off as
+well, the unit keeps
+{{setting cvbs_x75a3d-frameCombOff-fieldCombOff-lineCombOff-tbcOff luma_4p2}}
+at 4.2 MHz. Switching the TBC on from there brings it to
+{{setting cvbs_x75a3d-frameCombOff-fieldCombOff-lineCombOff-tbcOn luma_4p2}}.
+So most of the lost detail goes with the corrector. The false color comes with
+the combs being off: it is strong then whether the corrector is on or not.
+{{page eval-one-setting "The effect of each setting, one at a time"}} has the
+figures.
+
 ### Leitch X75-PQM: a hole at the color ripple's frequency
 
 The Leitch X75-PQM is a different machine from the Harris X75-A3D, with a
@@ -99,8 +110,14 @@ with a dip near the ripple's frequency that reaches
 {{m dps-470-2/composite curve.low}}. Ringing beside a sharp edge goes from
 {{m dps-470-1/composite ring}} to {{m dps-470-2/composite ring}}, the only
 figure in that column of the whole table that is outside both of the
-report's bands. Which of the two settings is responsible, these two captures
-cannot say. The dip is where the maker's own specification for the TBC mode
+report's bands.
+
+A third group of settings, recorded later, shows which of the two is
+responsible. It is the Sync Mode. With that at TBC, the unit measures
+{{setting cvbs_dps470-syncmodeTbc-tbcNormal luma_4p2}} at 4.2 MHz whether its
+TBC Mode is at Normal or at Extreme.
+{{page eval-one-setting "The effect of each setting, one at a time"}} compares
+them. The dip is where the maker's own specification for the TBC mode
 puts one: "-3 dB (0 - 4.2 MHz NTSC notch at 3.58 MHz)".[@dps-470-brochure p.2]
 
 ## S-Video input: the same devices
@@ -181,5 +198,5 @@ X75-A3D's false color with the setting on is a line comb's, not a notch filter's
 
 The Leitch X75-PQM's captures are named only for their TBC setting, so
 whether that unit has a comb filter that was not switched on is unknown.
-More settings of the Harris X50 and the Harris X75-A3D were recorded in a
-separate study, which is not part of this table.
+More settings of the Harris X50, the Harris X75-A3D and the DPS 470 are on
+{{page eval-one-setting "The effect of each setting, one at a time"}}.

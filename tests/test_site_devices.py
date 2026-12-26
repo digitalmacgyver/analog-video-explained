@@ -9,6 +9,7 @@ state, and every device name on a page carries a small box with them.
 from __future__ import annotations
 
 import copy
+import json
 from pathlib import Path
 
 import pytest
@@ -109,6 +110,9 @@ def test_no_mark_is_spelled_out_that_no_file_name_has(ev):
     # a recording that is left out of the pages is still in the index of recordings, with its marks spelled out
     used |= {(c["device"].partition(" (")[0], mark) for c in ev.set_aside
              for mark in c["settings_in_file_name"].split(", ")}
+    # and so are those of the captures that the page on one setting at a time adds, by their names under sources/
+    more = json.loads((ROOT / "site/data/sw2_2026-12-25/settings.json").read_text(encoding="utf-8"))["captures"]
+    used |= {(c["device"], mark) for c in more.values() for mark in c["marks"]}
     listed = {(label, mark) for label, marks in ev.devices["marks"].items() for mark in marks}
     assert listed == used
 

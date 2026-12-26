@@ -35,7 +35,7 @@ tape and one of a commercial tape:
   picture's left edge that can be put side by side and judged by eye.
 - {{page tape-clipping "Black and white clipping on a home tape"}}. How
   much of that scene each path cut off at black and at white, which cannot
-  be put back later, and what a deck's own corrector does to it.
+  be put back later, and what one deck's own corrector does to it.
 - {{page tape-commercial-vcrs "A commercial tape, deck by deck"}}. One
   scene of a VHS copy of a feature film, played on four decks with their
   settings changed, as clips and freeze frames of the whole picture.
@@ -70,6 +70,9 @@ read in any order.
 - {{page eval-svideo "S-Video in, and the capture card alone"}}. Why
   S-Video is easy, and what a processor adds to a capture card that the
   card could not do alone.
+- {{page eval-one-setting "The effect of each setting, one at a time"}}.
+  Recordings that differ in one setting, and how small a difference is too
+  small to mean anything.
 - {{page eval-results "All results"}}. The whole table, the tolerance bands
   and where they come from, and the limits of the test in full.
 - {{page eval-settings "Device settings in each capture"}}. The settings
@@ -99,6 +102,14 @@ read in any order.
    devices leave black {{span black fora-fa-9100/svideo fora-fa-9100/composite panasonic-es35v/svideo panasonic-es35v/composite datavideo-standardsconverter/svideo datavideo-standardsconverter/composite}}
    too high. A wrong level can be corrected afterward. Clipped white or
    clipped color cannot.
+6. **On composite, a comb filter setting can decide the false color.**
+   Switching it on takes the Harris X50's false color on still slanted detail
+   from {{setting cvbs_x50-combOff-tbcOff cc_still}} to
+   {{setting cvbs_x50-combOn-tbcOff cc_still}}.
+7. **A difference between two recordings may mean nothing.** One
+   device recorded twice at the same named settings differed by up to
+   {{changed svideo_machhd-ctiOn-nrOn-syncOn svideo_machhd-ctiOn-nrOn-syncOn_take2 luma_gain size}}
+   in brightness gain.
 
 ## Limitations
 

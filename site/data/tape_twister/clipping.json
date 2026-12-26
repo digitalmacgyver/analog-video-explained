@@ -23,7 +23,6 @@
     "recording": "ag1980tbc0-direct",
     "black": {
      "code": 64,
-     "samples": 367.36,
      "share": 0.1178
     },
     "white": null,
@@ -32,9 +31,13 @@
     "below": 0.0,
     "above": 0.0,
     "chroma": 0.0,
+    "note": "",
+    "nr": "",
     "levels": {
      "dark": 1.6,
+     "low": 4.91,
      "middle": 23.86,
+     "high": 64.73,
      "bright": 76.94
     }
    },
@@ -42,12 +45,10 @@
     "recording": "ag1980tbc1-direct",
     "black": {
      "code": 64,
-     "samples": 224.9,
      "share": 0.0721
     },
     "white": {
      "code": 940,
-     "samples": 43.13,
      "share": 0.0138
     },
     "lowest": 64,
@@ -55,9 +56,13 @@
     "below": 0.0,
     "above": 0.0,
     "chroma": 0.0,
+    "note": "",
+    "nr": "",
     "levels": {
      "dark": 2.51,
+     "low": 6.39,
      "middle": 29.79,
+     "high": 80.25,
      "bright": 95.21
     }
    },
@@ -65,7 +70,6 @@
     "recording": "ag1980tbc1-sharpmin-direct-b2",
     "black": {
      "code": 64,
-     "samples": 117.16,
      "share": 0.0376
     },
     "white": null,
@@ -74,9 +78,13 @@
     "below": 0.0,
     "above": 0.0,
     "chroma": 0.0,
+    "note": "",
+    "nr": "",
     "levels": {
      "dark": 1.83,
+     "low": 5.59,
      "middle": 28.77,
+     "high": 77.51,
      "bright": 94.06
     }
    },
@@ -84,12 +92,10 @@
     "recording": "ag1980tbc1-sharpmax-direct-b2",
     "black": {
      "code": 64,
-     "samples": 863.75,
      "share": 0.277
     },
     "white": {
      "code": 940,
-     "samples": 332.87,
      "share": 0.1068
     },
     "lowest": 64,
@@ -97,9 +103,13 @@
     "below": 0.0,
     "above": 0.0,
     "chroma": 0.0,
+    "note": "",
+    "nr": "",
     "levels": {
      "dark": 1.94,
+     "low": 5.71,
      "middle": 29.45,
+     "high": 80.94,
      "bright": 94.98
     }
    },
@@ -107,7 +117,6 @@
     "recording": "ds555tbc0-dnroff-direct",
     "black": {
      "code": 64,
-     "samples": 161.78,
      "share": 0.0519
     },
     "white": null,
@@ -116,9 +125,13 @@
     "below": 0.0,
     "above": 0.0,
     "chroma": 0.0,
+    "note": "",
+    "nr": "off",
     "levels": {
      "dark": 2.17,
+     "low": 5.59,
      "middle": 23.97,
+     "high": 63.01,
      "bright": 74.66
     }
    },
@@ -126,12 +139,10 @@
     "recording": "ds555tbc1-dnroff-direct",
     "black": {
      "code": 64,
-     "samples": 131.95,
      "share": 0.0423
     },
     "white": {
      "code": 940,
-     "samples": 6029.16,
      "share": 1.9336
     },
     "lowest": 64,
@@ -139,9 +150,13 @@
     "below": 0.0,
     "above": 0.0,
     "chroma": 0.0,
+    "note": "",
+    "nr": "off",
     "levels": {
      "dark": 3.08,
+     "low": 7.65,
      "middle": 32.42,
+     "high": 85.16,
      "bright": 100.0
     }
    },
@@ -149,12 +164,10 @@
     "recording": "ds555tbc1-dnron-direct",
     "black": {
      "code": 64,
-     "samples": 66.32,
      "share": 0.0213
     },
     "white": {
      "code": 940,
-     "samples": 6957.38,
      "share": 2.2313
     },
     "lowest": 64,
@@ -162,9 +175,13 @@
     "below": 0.0,
     "above": 0.0,
     "chroma": 0.0,
+    "note": "",
+    "nr": "on",
     "levels": {
      "dark": 3.42,
+     "low": 7.88,
      "middle": 32.65,
+     "high": 85.73,
      "bright": 100.0
     }
    },
@@ -172,7 +189,6 @@
     "recording": "jvctbc0-pcedit-r3off-direct-b2",
     "black": {
      "code": 64,
-     "samples": 2103.46,
      "share": 0.6746
     },
     "white": null,
@@ -181,9 +197,13 @@
     "below": 0.0,
     "above": 0.0,
     "chroma": 0.0,
+    "note": "",
+    "nr": "",
     "levels": {
      "dark": 0.46,
+     "low": 4.22,
      "middle": 23.4,
+     "high": 64.38,
      "bright": 76.94
     }
    },
@@ -191,12 +211,10 @@
     "recording": "jvctbc1-pcedit-r3off-direct-b2",
     "black": {
      "code": 64,
-     "samples": 1760.35,
      "share": 0.5646
     },
     "white": {
      "code": 940,
-     "samples": 647.39,
      "share": 0.2076
     },
     "lowest": 64,
@@ -204,9 +222,13 @@
     "below": 0.0,
     "above": 0.0,
     "chroma": 0.0,
+    "note": "",
+    "nr": "",
     "levels": {
      "dark": 0.8,
+     "low": 5.59,
      "middle": 30.14,
+     "high": 82.99,
      "bright": 98.74
     }
    },
@@ -214,12 +236,10 @@
     "recording": "jvctbc1-pcauto-r3on-direct-b2",
     "black": {
      "code": 64,
-     "samples": 1791.24,
      "share": 0.5745
     },
     "white": {
      "code": 940,
-     "samples": 122.5,
      "share": 0.0393
     },
     "lowest": 64,
@@ -227,9 +247,13 @@
     "below": 0.0,
     "above": 0.0,
     "chroma": 0.0,
+    "note": "",
+    "nr": "",
     "levels": {
      "dark": 0.57,
+     "low": 5.37,
      "middle": 29.45,
+     "high": 81.74,
      "bright": 96.46
     }
    },
@@ -237,7 +261,6 @@
     "recording": "mitsutbc0-direct",
     "black": {
      "code": 64,
-     "samples": 1908.76,
      "share": 0.6122
     },
     "white": null,
@@ -246,9 +269,13 @@
     "below": 0.0,
     "above": 0.0,
     "chroma": 0.0,
+    "note": "",
+    "nr": "",
     "levels": {
      "dark": 0.57,
+     "low": 4.11,
      "middle": 23.06,
+     "high": 63.7,
      "bright": 75.11
     }
    },
@@ -256,12 +283,10 @@
     "recording": "mitsutbc1-direct",
     "black": {
      "code": 64,
-     "samples": 1825.65,
      "share": 0.5855
     },
     "white": {
      "code": 940,
-     "samples": 726.24,
      "share": 0.2329
     },
     "lowest": 64,
@@ -269,9 +294,13 @@
     "below": 0.0,
     "above": 0.0,
     "chroma": 0.0,
+    "note": "",
+    "nr": "",
     "levels": {
      "dark": 0.8,
+     "low": 5.37,
      "middle": 30.25,
+     "high": 83.56,
      "bright": 98.29
     }
    }
@@ -281,7 +310,6 @@
     "recording": "ds555tbc0-dnroff-direct",
     "black": {
      "code": 64,
-     "samples": 161.78,
      "share": 0.0519
     },
     "white": null,
@@ -290,9 +318,13 @@
     "below": 0.0,
     "above": 0.0,
     "chroma": 0.0,
+    "note": "",
+    "nr": "off",
     "levels": {
      "dark": 2.17,
+     "low": 5.59,
      "middle": 23.97,
+     "high": 63.01,
      "bright": 74.66
     }
    },
@@ -301,7 +333,6 @@
     "black": null,
     "white": {
      "code": 1019,
-     "samples": 105.43,
      "share": 0.0338
     },
     "lowest": 4,
@@ -309,9 +340,13 @@
     "below": 0.0265,
     "above": 2.1473,
     "chroma": 0.0,
+    "note": "",
+    "nr": "",
     "levels": {
      "dark": 3.2,
+     "low": 7.88,
      "middle": 32.53,
+     "high": 85.62,
      "bright": 101.48
     }
    },
@@ -320,7 +355,6 @@
     "black": null,
     "white": {
      "code": 1000,
-     "samples": 264.01,
      "share": 0.0847
     },
     "lowest": 12,
@@ -328,9 +362,13 @@
     "below": 0.0047,
     "above": 3.1016,
     "chroma": 0.0,
+    "note": "brightness in 8-bit steps",
+    "nr": "",
     "levels": {
      "dark": 4.57,
+     "low": 9.13,
      "middle": 34.25,
+     "high": 87.67,
      "bright": 104.11
     }
    },
@@ -339,7 +377,6 @@
     "black": null,
     "white": {
      "code": 1016,
-     "samples": 11339.84,
      "share": 3.6368
     },
     "lowest": 4,
@@ -347,9 +384,13 @@
     "below": 0.0155,
     "above": 4.6633,
     "chroma": 0.0,
+    "note": "brightness in 8-bit steps",
+    "nr": "",
     "levels": {
      "dark": 3.65,
+     "low": 9.13,
      "middle": 37.44,
+     "high": 97.26,
      "bright": 108.68
     }
    },
@@ -358,7 +399,6 @@
     "black": null,
     "white": {
      "code": 940,
-     "samples": 11001.15,
      "share": 3.5282
     },
     "lowest": 128,
@@ -366,9 +406,13 @@
     "below": 0.0,
     "above": 0.0544,
     "chroma": 0.0,
+    "note": "",
+    "nr": "",
     "levels": {
      "dark": 17.01,
+     "low": 21.23,
      "middle": 43.72,
+     "high": 91.1,
      "bright": 100.0
     }
    },
@@ -377,7 +421,6 @@
     "black": null,
     "white": {
      "code": 940,
-     "samples": 13005.91,
      "share": 4.1711
     },
     "lowest": 64,
@@ -385,9 +428,13 @@
     "below": 0.0,
     "above": 0.0483,
     "chroma": 0.0,
+    "note": "",
+    "nr": "",
     "levels": {
      "dark": 11.3,
+     "low": 16.21,
      "middle": 41.1,
+     "high": 94.52,
      "bright": 100.0
     }
    },
@@ -396,7 +443,6 @@
     "black": null,
     "white": {
      "code": 1019,
-     "samples": 384.6,
      "share": 0.1233
     },
     "lowest": 63,
@@ -404,9 +450,13 @@
     "below": 0.0,
     "above": 3.479,
     "chroma": 0.0,
+    "note": "",
+    "nr": "",
     "levels": {
      "dark": 11.53,
+     "low": 15.98,
      "middle": 39.38,
+     "high": 89.95,
      "bright": 105.02
     }
    },
@@ -415,7 +465,6 @@
     "black": null,
     "white": {
      "code": 1016,
-     "samples": 1462.22,
      "share": 0.4689
     },
     "lowest": 4,
@@ -423,9 +472,13 @@
     "below": 0.0347,
     "above": 3.8858,
     "chroma": 0.0,
+    "note": "",
+    "nr": "",
     "levels": {
      "dark": 3.42,
+     "low": 8.56,
      "middle": 35.05,
+     "high": 91.89,
      "bright": 107.42
     }
    },
@@ -434,7 +487,6 @@
     "black": null,
     "white": {
      "code": 1016,
-     "samples": 1519.04,
      "share": 0.4872
     },
     "lowest": 4,
@@ -442,9 +494,13 @@
     "below": 0.0335,
     "above": 3.7502,
     "chroma": 0.0,
+    "note": "",
+    "nr": "",
     "levels": {
      "dark": 3.42,
+     "low": 8.45,
      "middle": 34.82,
+     "high": 90.64,
      "bright": 107.65
     }
    },
@@ -453,7 +509,6 @@
     "black": null,
     "white": {
      "code": 1016,
-     "samples": 8154.62,
      "share": 2.6153
     },
     "lowest": 4,
@@ -461,9 +516,13 @@
     "below": 0.0379,
     "above": 4.1403,
     "chroma": 0.0,
+    "note": "brightness in 8-bit steps",
+    "nr": "",
     "levels": {
      "dark": 3.2,
+     "low": 8.22,
      "middle": 35.16,
+     "high": 93.61,
      "bright": 108.68
     }
    },
@@ -472,7 +531,6 @@
     "black": null,
     "white": {
      "code": 1016,
-     "samples": 10933.71,
      "share": 3.5066
     },
     "lowest": 4,
@@ -480,9 +538,13 @@
     "below": 0.0023,
     "above": 4.578,
     "chroma": 0.0,
+    "note": "brightness in 8-bit steps",
+    "nr": "",
     "levels": {
      "dark": 5.48,
+     "low": 10.5,
      "middle": 37.9,
+     "high": 96.35,
      "bright": 108.68
     }
    },
@@ -491,7 +553,6 @@
     "black": null,
     "white": {
      "code": 1016,
-     "samples": 317.0,
      "share": 0.1017
     },
     "lowest": 4,
@@ -499,9 +560,13 @@
     "below": 0.0106,
     "above": 3.2609,
     "chroma": 0.0,
+    "note": "",
+    "nr": "",
     "levels": {
      "dark": 4.11,
+     "low": 8.9,
      "middle": 34.02,
+     "high": 88.13,
      "bright": 104.57
     }
    },
@@ -510,7 +575,6 @@
     "black": null,
     "white": {
      "code": 1019,
-     "samples": 10697.19,
      "share": 3.4307
     },
     "lowest": 7,
@@ -518,9 +582,13 @@
     "below": 0.0063,
     "above": 4.6992,
     "chroma": 0.0,
+    "note": "",
+    "nr": "",
     "levels": {
      "dark": 4.79,
+     "low": 10.27,
      "middle": 37.9,
+     "high": 97.72,
      "bright": 109.02
     }
    }

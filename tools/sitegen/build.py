@@ -22,7 +22,7 @@ from bs4 import BeautifulSoup
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from PIL import Image
 
-from . import config, evaldata, favicon, render, tape, tapepages
+from . import config, evaldata, evalsettings, favicon, render, tape, tapepages
 from .sources import ACCESS, HOST_KINDS, Source, load_sources, refused
 
 ACT_NAMES = {"hook": "Opening", "capstone": "All together"}
@@ -143,6 +143,8 @@ class Builder:
         if (self.root / "site" / "data" / evaldata.REPORT / "captures.json").exists():
             self.evaluation = evaldata.Evaluation.load(self.root)
             self.codes.update(self.evaluation.shortcodes())
+            if (self.root / evalsettings.FOLDER / "settings.json").exists():
+                self.codes.update(evalsettings.Settings.load(self.root, self.evaluation).shortcodes())
         self.tape = None                               # the comparisons of recordings of real tapes
         if (self.root / tape.DATA / "recordings.yml").exists():
             self.tape = tapepages.Tapes.load(self.root)

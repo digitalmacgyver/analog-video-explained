@@ -30,27 +30,28 @@ MINI = "ag1980tbc1-bmasdi-04"        # by SDI, from a converter that made the de
 
 # ---- a table like the owner's, small enough to read ---------------------------------------------
 
-def line(file: str, *, deck="AG-DS555", tbc="on", into="SDI", black=("4", "2.500"), white=("1016", "0.002"),
-         codes=(4, 40, 288, 712, 840), lowest=4, highest=1016, below="12.000", above="0.080", full="yes",
-         frames=330, nr="not stated", original=None) -> dict:
-    """One row of the table, with the parts the copy reads and some of the parts it must leave."""
+def line(recording: str, *, black=("4", "2.5000"), white=("1016", "0.0020"), codes=(4, 40, 288, 712, 840), lowest=4,
+         highest=1016, below="12.0000", above="0.0800", whole="yes", frames=330, chroma="0.0000", note="") -> dict:
+    """One row of the table: a recording is named as its file under sources/ is, up to the version."""
     p1, p5, p50, p95, p99 = codes
-    return {"eval_file": file + tape.SUFFIX, "original_capture": original or f"/somewhere/on/a/disk/{file}.avi",
-            "used_on_site": "yes", "deck": deck, "deck_tbc": tbc, "deck_noise_reduction": nr, "path_after_deck": "words",
-            "into_capture_card": into, "full_scene": full, "frames_measured": str(frames), "average_pct": "29.0",
-            "p1_code": str(p1), "p5_code": str(p5), "median_code": str(p50), "p95_code": str(p95), "p99_code": str(p99),
-            "lowest_code": str(lowest), "highest_code": str(highest),
-            "stuck_at_black_pct": black[1], "stuck_at_black_code": black[0],
-            "stuck_at_white_pct": white[1], "stuck_at_white_code": white[0],
-            "below_video_black_pct": below, "above_video_white_pct": above, "note": "a remark"}
+    return {"recording": recording, "file": f"orig/{recording}_orig.avi", "whole_scene": whole, "first_frame": "42",
+            "frames_counted": str(frames), "lowest_code": str(lowest), "highest_code": str(highest),
+            "black_code": black[0], "black_pct": black[1], "white_code": white[0], "white_pct": white[1],
+            "below_64_pct": below, "above_940_pct": above, "p1_code": str(p1), "p5_code": str(p5),
+            "median_code": str(p50), "p95_code": str(p95), "p99_code": str(p99), "average_code": "300.0",
+            "chroma_pct": chroma, "note": note}
 
 
-def table(tmp_path: Path, rows: list[dict]) -> Path:
+def table(tmp_path: Path, matrix: tape.Matrix, rows: list[dict], frames: int = 330) -> Path:
+    """The rows given, and a plain one for every other recording that is shown: the table must have them all."""
+    given = {row["recording"].split("_take")[0] for row in rows}
+    rest = [line(name, frames=frames) for name in dict.fromkeys(tapepages.recording_of(matrix, row) for row in matrix.used)
+            if name.split("_take")[0] not in given]
     path = tmp_path / "figures.csv"
     with path.open("w", newline="", encoding="utf-8") as out:
         writer = csv.DictWriter(out, fieldnames=list(rows[0]))
         writer.writeheader()
-        writer.writerows(rows)
+        writer.writerows(rows + rest)
     return path
 
 
@@ -59,69 +60,55 @@ def matrix() -> tape.Matrix:
     return tape.Matrix.load(ROOT)
 
 
+NEW = {DIRECT: "clip04_ds555-tbcOn-nrOff_svideo_decklink", AJA: "clip04_ds555-tbcOn_svideo_aja"}      # their names under sources/
+
+
+def test_a_recording_is_found_in_the_table_by_the_name_its_file_has_now(matrix):
+    for old, new in NEW.items():
+        assert tapepages.recording_of(matrix, matrix.row(old)) == new
+
+
 def test_a_capture_is_named_by_its_recording_and_nothing_of_its_file_is_kept(tmp_path, matrix):
-    got = tapepages.clipping_from_table(matrix, table(tmp_path, [
-        line("htsab ds555tbc1 aja 04"),
-        line("htsab ds555tbc1 direct 04", into="S-Video", black=("64", "15.816"), white=("", "0.000"), lowest=64,
-             highest=940, codes=(64, 64, 274, 704, 830), below="0.000", above="0.000", nr="off")]))
+    got = tapepages.clipping_from_table(matrix, table(tmp_path, matrix, [
+        line(NEW[AJA], note="brightness in 8-bit steps"),
+        line(NEW[DIRECT], black=("64", "15.8160"), white=("", ""), lowest=64, highest=940, codes=(64, 64, 274, 704, 830),
+             below="0.0000", above="0.0000")]))
     direct, aja = {c["recording"]: c for c in got["clips"]}[DIRECT], {c["recording"]: c for c in got["clips"]}[AJA]
     assert direct["black"] == {"code": 64, "share": 15.816} and direct["white"] is None
     assert (direct["lowest"], direct["highest"], direct["nr"]) == (64, 940, "off")
     assert aja["black"] == {"code": 4, "share": 2.5} and aja["white"] == {"code": 1016, "share": 0.002}
-    assert aja["below"] == 12.0 and aja["above"] == 0.08 and aja["nr"] == ""
+    assert aja["below"] == 12.0 and aja["above"] == 0.08 and aja["nr"] == "" and aja["chroma"] == 0
+    assert aja["note"] == "brightness in 8-bit steps" and direct["note"] == ""
     # levels are in percent of the range from code 64 to code 940, as on the commercial tape's page
-    assert aja["levels"]["dark"] == pytest.approx((4 - 64) / 876 * 100, abs=0.01)
-    assert aja["levels"]["middle"] == pytest.approx((288 - 64) / 876 * 100, abs=0.01)
-    assert aja["levels"]["bright"] == pytest.approx((840 - 64) / 876 * 100, abs=0.01)
-    assert aja["levels"]["low"] == pytest.approx((40 - 64) / 876 * 100, abs=0.01)
-    assert aja["levels"]["high"] == pytest.approx((712 - 64) / 876 * 100, abs=0.01)
+    for word, code in (("dark", 4), ("low", 40), ("middle", 288), ("high", 712), ("bright", 840)):
+        assert aja["levels"][word] == pytest.approx((code - 64) / 876 * 100, abs=0.01)
     assert got["range"] == {"black": 64, "white": 940} and got["frames"] == 330
     assert got["samples"] == 440 * 640 and got["area"] == {"rows": [20, 459], "columns": [40, 679]}
     text = json.dumps(got)
-    assert "/somewhere" not in text and ".avi" not in text and ".mov" not in text and "remark" not in text
+    assert "clip04_" not in text and ".avi" not in text and "orig/" not in text
 
 
-def test_a_second_take_of_a_path_is_kept_apart_and_one_playback_prepared_twice_is_not_a_take(tmp_path, matrix):
-    """The site shows one take of each path. The others say how far two takes of one path differ."""
-    file = "htsab ds555tbc0 leitchtbc1 04"
-    got = tapepages.clipping_from_table(matrix, table(tmp_path, [
-        line(f"{file}.01", tbc="off", original="/a/one.avi"), line(f"{file}.02", tbc="off", original="/a/two.avi"),
-        line(f"{file}.03", tbc="off", original="/a/one.avi")]))
-    assert [c["recording"] for c in got["clips"]] == ["ds555tbc0-leitchtbc1-04-01"]
-    assert [(c["recording"], c["take"]) for c in got["repeats"]] == [("ds555tbc0-leitchtbc1-04-01", "04.02")]
+def test_the_other_takes_of_a_path_are_kept_apart(tmp_path, matrix):
+    """The site shows one take of each path. The others say how far two takes of one path differ, whether or
+    not the matrix has a row for them. One without the whole scene says nothing."""
+    name = NEW[AJA]
+    got = tapepages.clipping_from_table(matrix, table(tmp_path, matrix, [
+        line(name), line(f"{name}_take2", codes=(4, 40, 300, 712, 840)), line(f"{name}_take3", whole="no", codes=("",) * 5)]))
+    assert [(c["recording"], c["take"]) for c in got["repeats"]] == [(AJA, "take2")]
+    assert got["repeats"][0]["levels"]["middle"] == pytest.approx((300 - 64) / 876 * 100, abs=0.01)
 
 
-@pytest.mark.parametrize("change,says", [
-    ({"tbc": "off"}, "TBC"), ({"deck": "AG-1980"}, "deck"), ({"into": "component"}, "capture card"),
-    ({"full": "no"}, "scene"), ({"frames": 103}, "frames")])
-def test_a_row_that_does_not_fit_its_recording_is_refused(tmp_path, matrix, change, says):
-    """The table says for itself what each capture is. Where that is not what the matrix has, one is wrong."""
+@pytest.mark.parametrize("change,says", [({"whole": "no"}, "whole scene"), ({"frames": 103}, "frames")])
+def test_a_row_that_cannot_be_compared_is_refused(tmp_path, matrix, change, says):
     with pytest.raises(tape.MatrixError, match=says):
-        tapepages.clipping_from_table(matrix, table(tmp_path, [line("htsab ds555tbc1 aja 04", **change)]))
+        tapepages.clipping_from_table(matrix, table(tmp_path, matrix, [line(NEW[AJA], **change)]))
 
 
-def test_no_recording_is_let_off_the_check_of_its_connection(tmp_path, matrix):
-    """The table was put right on 2026-12-25: S-Video out of the ES35V. Component there is refused again."""
-    assert "table_behind" not in matrix.raw["clipping"]["captures"]
-    file = "htsab ag1980tbc1 es35v 04"
-    got = tapepages.clipping_from_table(matrix, table(tmp_path, [line(file, deck="AG-1980", into="S-Video")]))
-    assert [c["recording"] for c in got["clips"]] == ["ag1980tbc1-es35v-04"]
-    with pytest.raises(tape.MatrixError, match="capture card"):
-        tapepages.clipping_from_table(matrix, table(tmp_path, [line(file, deck="AG-1980", into="component")]))
-
-
-def test_figures_whose_report_is_gone_stay_as_they_were_copied(tmp_path, matrix):
-    """The folder with the report on the later round is not on the share since 2026-12-25. Its figures are in the repo."""
-    kept = {"windows": [{"id": "10-25"}], "samples": 1, "codes": {}, "area": {}, "captures": {"clips": ["old"]}}
-    got = tapepages.clipping_kept(kept)
-    assert got == {"windows": [{"id": "10-25"}], "samples": 1, "codes": {}, "area": {}}      # the table is copied anew
-    with pytest.raises(tape.MatrixError, match="nothing to keep"):
-        tapepages.clipping_kept({})
-
-
-def test_a_file_the_matrix_does_not_have_is_refused(tmp_path, matrix):
-    with pytest.raises(tape.MatrixError, match="no recording"):
-        tapepages.clipping_from_table(matrix, table(tmp_path, [line("htsab ds555tbc1 aja 09")]))
+def test_a_table_without_a_recording_that_is_shown_is_refused(tmp_path, matrix):
+    path = table(tmp_path, matrix, [line(NEW[AJA])])
+    path.write_text("".join(row for row in path.read_text().splitlines(True) if not row.startswith(NEW[DIRECT])))
+    with pytest.raises(tape.MatrixError, match=DIRECT):
+        tapepages.clipping_from_table(matrix, path)
 
 
 # ---- the copy in the repo -----------------------------------------------------------------------
@@ -166,17 +153,10 @@ def test_the_copy_names_only_recordings_that_are_shown_and_holds_no_file_name(fi
             assert clip[end] is None or 0 <= clip[end]["share"] < 100
 
 
-def test_every_recording_that_is_shown_has_figures_from_one_report_or_the_other(clips, rows, pages, ctx):
-    """The two reports counted other frames over another area, so no recording may be in both. The originals of
-    the last eleven were found on 2026-12-25, and the page says nothing of recordings without figures."""
-    windows = {c["recording"] for w in pages.clipping["windows"] for c in w["clips"]}
-    assert not windows & set(clips)
-    assert set(rows) == windows | set(clips)
-    count = pages.shortcodes()["tape-count"]
-    assert count(["measured"], ctx) == str(len(clips))
-    assert count(["clipping", "words"], ctx) == "four"          # the later round's own report, as before
-    text = (ROOT / "blogs/tape_comparison/clipping.md").read_text(encoding="utf-8")
-    assert "no figures" not in text and "has been found" not in text
+def test_every_recording_that_is_shown_has_figures_and_from_one_table(clips, rows, pages, ctx):
+    """Since 2026-12-25 one table has them all, the four of the later round too, counted over the same frames."""
+    assert set(clips) == set(rows) and "windows" not in pages.clipping
+    assert pages.shortcodes()["tape-count"](["measured"], ctx) == str(len(rows))
 
 
 # ---- what the page is given ---------------------------------------------------------------------
@@ -286,8 +266,10 @@ def test_ranges_and_changes_are_looked_up(pages, ctx, clips, rows, figures):
         codes["tape-change"](["ag1980", "middle", "fall"], ctx)
     moved = [clips[b]["levels"]["middle"] - clips[a]["levels"]["middle"] for a, b in pairs(clips, rows, "ag1980")]
     assert codes["tape-change"](["ag1980", "middle"], ctx) == f"\u2212{-min(moved):.0f} to +{max(moved):.0f}"
-    apart = max(abs(clip["levels"]["middle"] - clips[clip["recording"]]["levels"]["middle"]) for clip in figures["repeats"])
-    assert codes["tape-takes"](["middle"], ctx) == f"{apart:.1f}"
+    assert codes["tape-takes"](["middle"], ctx) == f"{apart(clips, figures):.1f}"
+    share = [abs(end(clip, "black") - end(clips[clip["recording"]], "black")) for clip in figures["repeats"]]
+    assert codes["tape-takes"](["black"], ctx) == f"{max(share):.2f}"
+    assert codes["tape-count"](["takes"], ctx) == str(len(figures["repeats"]))
 
 
 def test_the_area_and_the_frames_of_the_report_are_looked_up(pages, ctx, figures):
@@ -296,7 +278,6 @@ def test_the_area_and_the_frames_of_the_report_are_looked_up(pages, ctx, figures
     assert fact(["clipping-rows"], ctx) == "20 to 459" and fact(["clipping-columns"], ctx) == "40 to 679"
     assert fact(["clipping-samples"], ctx) == "281,600"
     assert fact(["range-black"], ctx) == "64" and fact(["range-white"], ctx) == "940"
-    assert fact(["samples"], ctx) == "319,176"                 # the later round's report keeps its own area
 
 
 # ---- what the page says in words must hold in the figures ---------------------------------------
@@ -315,6 +296,11 @@ def middle(clip: dict) -> float:
 
 def end(clip: dict, which: str) -> float:
     return clip[which]["share"] if clip[which] else 0.0
+
+
+def apart(clips, figures) -> float:
+    """The most by which the middle levels of two takes of one path differ, in points."""
+    return max(abs(middle(clip) - middle(clips[clip["recording"]])) for clip in figures["repeats"])
 
 
 def enhanced(row: tape.Row) -> bool:
@@ -347,15 +333,13 @@ def taken(clip: dict) -> float:
 
 
 def test_what_the_page_says_of_the_ag1980_holds(clips, rows, figures):
-    """Its corrector moves the level by a few points, up on some paths and down on others; only through the
-    ES35V is more stuck at black with it on. At both settings nothing is stuck in the recording through the
+    """Its corrector goes with a change of level that is up on some paths and down on others, and smaller than
+    two takes of one path can differ, so no effect is claimed. At both settings nothing is stuck in the recording through the
     MACH I M.Sc and the X75-PQM with its corrector on, whose picture takes up little more than half of the
     range and less than any other's; the FA-9100's comes next. The STC-100's lost most with the corrector off,
     and with it on only the Mini Converter's lost more."""
     moved = [middle(clips[b]) - middle(clips[a]) for a, b in pairs(clips, rows, "ag1980")]
-    assert min(moved) < -2 and max(moved) > 3 and max(map(abs, moved)) < 5
-    more = [a for a, b in pairs(clips, rows, "ag1980") if end(clips[b], "black") > end(clips[a], "black")]
-    assert more == ["ag1980tbc0-es35v-04"]
+    assert min(moved) < -2 and max(moved) > 2 and max(map(abs, moved)) < apart(clips, figures)
     for tbc in ("off", "on"):
         mine = of(clips, rows, "ag1980", tbc)
         order = least_first(mine)
@@ -369,10 +353,11 @@ def test_what_the_page_says_of_the_ag1980_holds(clips, rows, figures):
         assert rows[last].path[0].startswith("stc100") and order[-1] == (last if tbc == "off" else MINI)
 
 
-def test_what_the_page_says_of_the_jvc_holds(clips, rows):
+def test_what_the_page_says_of_the_jvc_holds(clips, rows, figures):
     """Straight into the card it lost the most of its recordings, with something stuck at both ends. Of the three
     decks on that connection with their correctors on, it lies between the other two at black. Through the
-    FA-9100 the picture sits higher with the corrector on, nothing is stuck at black and next to nothing at white."""
+    FA-9100 with the corrector on nothing is stuck at black, in either take, and next to nothing at white. The picture
+    sits higher with it on, but by less than those two takes differ, so no effect is claimed."""
     mine = {name: clip for name, clip in clips.items() if rows[name].deck == "srmv50"}
     assert len(mine) == 3 and least_first(mine)[-1] == "srmv50tbc1-04"
     straight = mine["srmv50tbc1-04"]
@@ -381,16 +366,54 @@ def test_what_the_page_says_of_the_jvc_holds(clips, rows):
     for name in ("ag1980tbc1-direct-04-01", "srmv50tbc1-04", DIRECT):
         assert rows[name].deck_tbc == "on" and rows[name].path == ["card"]
     off, on = mine["srmv50tbc0-fora-04"], mine["srmv50tbc1-fora-04"]
-    assert middle(on) > middle(off) + 3 and end(off, "black") > 0.5 and end(on, "black") == 0 and end(on, "white") < 0.01
+    again = next(clip for clip in figures["repeats"] if clip["recording"] == "srmv50tbc1-fora-04")
+    assert end(off, "black") > 0.5
+    for take in (on, again):
+        assert end(take, "black") == 0 and end(take, "white") < 0.01
+    assert 0 < middle(on) - middle(off) < abs(middle(on) - middle(again)) == apart(clips, figures)
 
 
 def test_what_the_page_says_of_an_analog_link_inside_a_path_holds(clips, rows):
-    """After the FA-9100, component into the X75-PQM: the picture sits lower than by SDI from the FA-9100, and
-    more is stuck at black. After the MACH I M.Sc, composite into it: far less of the range is taken up."""
-    alone, through = clips["ag1980tbc0-fora-04-01"], clips["ag1980tbc0-fora-component-leitch-tbc1-04"]
-    assert middle(alone) - middle(through) > 3 and end(through, "black") > 3 * end(alone, "black")
+    """From the MACH I M.Sc by composite into the X75-PQM: far less of the range is taken up than by SDI."""
     alone, through = clips["ag1980tbc0-sw-04"], clips["ag1980tbc0-sw-composite-leitchtbc1-04"]
     assert taken(through) < 0.6 * taken(alone) and lost(through) == 0 < lost(alone)
+
+
+LATER = ["ds555tbc0-machhd-syncon-combon-accon-04", "ds555tbc0-leitch-x50-tbcoff-04", "ds555tbc0-leitch-x50-tbcon-04",
+         "ds555tbc0-leitch-x75-a3d-tbcon-04"]
+
+
+def test_what_the_page_says_of_the_later_recordings_holds(clips, rows, pages, matrix):
+    """The four of the later round are in the chart with the rest. The MACH HD's lost least of them and the
+    X75-A3D's most, and the X50's Analog TBC made next to no difference."""
+    assert [row.id for row in matrix.used if row in pages._later()] and {row.id for row in pages._later()} == set(LATER)
+    assert least_first({name: clips[name] for name in LATER})[0] == LATER[0]
+    assert least_first({name: clips[name] for name in LATER})[-1] == LATER[3]
+    off, on = clips[LATER[1]], clips[LATER[2]]
+    assert abs(middle(off) - middle(on)) < 1 and all(abs(end(off, which) - end(on, which)) < 0.05 for which in ("black", "white"))
+    page = (ROOT / "blogs/tape_comparison/clipping.md").read_text()
+    assert "counted in another way" not in page and "{{tape-clipping" not in page
+
+
+def test_what_the_page_says_of_two_takes_of_one_path_holds(clips, rows, figures, pages, ctx):
+    """The widest gap in level is the JVC's through the FA-9100. The widest at black is the MACH HD's after the
+    AG-1980: about one hundredth of the picture in the take that the charts show, and next to nothing in the
+    others. Every path with a further take is in the table."""
+    widest = max(figures["repeats"], key=lambda clip: abs(middle(clip) - middle(clips[clip["recording"]])))
+    assert widest["recording"] == "srmv50tbc1-fora-04"
+    mach = [clip for clip in figures["repeats"] if rows[clip["recording"]].path == ["machhd"]]
+    assert {rows[clip["recording"]].deck for clip in mach} == {"ag1980"} and len(mach) == 3
+    for clip in mach:
+        assert end(clips[clip["recording"]], "black") > 1 and end(clip, "black") < 0.03
+    others = [clip for clip in figures["repeats"] if clip not in mach]
+    assert max(abs(end(clip, "black") - end(clips[clip["recording"]], "black")) for clip in others) < 0.6
+    grid = soup_of(pages.shortcodes()["tape-takes"]([], ctx))
+    paths = list(dict.fromkeys(clip["recording"] for clip in figures["repeats"]))
+    assert len(grid.select("tr.group")) == len(paths)                            # a heading for each path, then its takes
+    assert len(grid.select("tbody tr:not(.group)")) == len(paths) + len(figures["repeats"])
+    first = [[c.get_text(" ", strip=True) for c in row.find_all(["th", "td"])] for row in grid.select("tbody tr")[:3]]
+    assert first[0][0].startswith("Panasonic AG-1980, TBC off. Snell & Wilcox MACH HD")
+    assert first[1] == ["In the charts", "38%", "1.07%", "0.62%"] and first[2] == ["Further take", "38%", "0.02%", "0.01%"]
 
 
 def test_what_the_page_says_of_the_paths_that_lost_least_holds(clips, rows, matrix):
@@ -462,16 +485,14 @@ def test_what_the_page_says_of_the_same_dark_picture_by_sdi_and_by_the_analog_in
     assert not any(enhanced(rows[name]) for name in plain)
 
 
-def test_what_the_page_says_of_the_cause_fits_the_figures(clips, rows, pages, ctx, figures):
-    """One deck's corrector moved the level by different amounts into different devices, by more than two takes
-    of one path differ. On the AG-DS555 the dark end came down too. The X75-PQM's own corrector, whose unit
-    sends its picture on as numbers, moved the level by no more than two takes differ. On the commercial tape the
-    AG-DS555's corrector moved the picture up."""
-    apart = max(abs(middle(clip) - middle(clips[clip["recording"]])) for clip in figures["repeats"])
-    assert apart < 1.5
-    for deck in ("ds555", "ag1980"):
-        moved = [middle(clips[b]) - middle(clips[a]) for a, b in pairs(clips, rows, deck)]
-        assert max(moved) - min(moved) > 2 * apart, deck
+def test_what_the_page_says_of_the_cause_fits_the_figures(clips, rows, figures):
+    """The AG-DS555's corrector lowered the picture on every path, by at least as much as any two takes of one path
+    differ, and by different amounts into different devices, further apart than two takes are. The dark end came
+    down too. The X75-PQM's own corrector, whose unit sends its picture on as numbers, moved the level far less.
+    On the commercial tape the AG-DS555's corrector moved the picture up."""
+    gap = apart(clips, figures)
+    moved = [middle(clips[b]) - middle(clips[a]) for a, b in pairs(clips, rows, "ds555")]
+    assert max(moved) <= -gap and max(moved) - min(moved) > gap
     for a, b in pairs(clips, rows, "ds555"):
         assert clips[b]["levels"]["low"] - clips[a]["levels"]["low"] < -5
         assert clips[b]["levels"]["high"] - clips[a]["levels"]["high"] < -5
@@ -483,26 +504,18 @@ def test_what_the_page_says_of_the_cause_fits_the_figures(clips, rows, pages, ct
             own.setdefault(key, {})["on" if "tbc=on" in row.path[-1] else "off"] = clips[name]
     both = [pair for pair in own.values() if len(pair) == 2]
     assert len(both) == 6
-    assert max(abs(middle(pair["on"]) - middle(pair["off"])) for pair in both) <= apart + 0.005
-    # the FA-9100 follows two decks with the corrector off and on: the picture rose each time, by nearly the same
-    fora = [(rows[a].deck, middle(clips[b]) - middle(clips[a])) for deck in ("ds555", "ag1980", "srmv50")
-            for a, b in pairs(clips, rows, deck) if rows[a].path[0] == "fa9100"]
-    assert {deck for deck, _ in fora} == {"ag1980", "srmv50"}
-    assert min(by for _, by in fora) > 3 and max(by for _, by in fora) - min(by for _, by in fora) <= apart
+    assert max(abs(middle(pair["on"]) - middle(pair["off"])) for pair in both) < -max(moved) / 3
     film = json.loads((ROOT / "site/data/tape_twister/clipping.json").read_text(encoding="utf-8"))["sets"]["vcrs"]
     film = {clip["recording"]: middle(clip) for clip in film}
     assert film["ds555tbc1-dnroff-direct"] > film["ds555tbc0-dnroff-direct"] + 5
 
 
-def test_what_the_page_says_of_a_second_corrector_with_an_analog_output_holds(clips, rows, figures):
-    """The AG-DS555 with its corrector on, used as a processor between the AG-1980 and the card's S-Video
-    input: the picture sits lower than with the AG-1980 straight into that input, by more than two takes
-    differ, and more of it is stuck at black."""
-    alone, through = clips["ag1980tbc1-direct-04-01"], clips["ag1980tbc1-ds555tbc1-direct-04"]
-    assert rows["ag1980tbc1-ds555tbc1-direct-04"].path[0].startswith("ds555 tbc=on")
-    apart = max(abs(middle(clip) - middle(clips[clip["recording"]])) for clip in figures["repeats"])
-    assert middle(alone) - middle(through) > apart
-    assert end(through, "black") > end(alone, "black")
+def test_no_effect_is_claimed_that_two_takes_of_one_path_could_make(clips):
+    """2026-12-25: the further takes showed that a path can differ from itself by more than these did."""
+    page = " ".join((ROOT / "blogs/tape_comparison/clipping.md").read_text().split())
+    for gone in ("On the JVC SRMV50 the picture rose", "One device moved two decks", "A second corrector with an analog output",
+                 "From the For.A FA-9100 by component to the Leitch"):
+        assert gone not in page, gone
 
 
 def test_the_page_says_what_the_comparison_is_for(site):
@@ -511,7 +524,7 @@ def test_the_page_says_what_the_comparison_is_for(site):
     text = " ".join((ROOT / site.pages[PAGE].source).read_text(encoding="utf-8").split())
     low = text.lower()
     assert "colorist" in low and "headroom" in low and "correct brightness" in low
-    for code in ("{{tape-levels ds555}}", "{{tape-levels ag1980}}", "{{tape-levels srmv50}}", "{{tape-pairs ds555 ag1980 srmv50}}", "{{tape-clipping 10-20}}"):
+    for code in ("{{tape-levels ds555}}", "{{tape-levels ag1980}}", "{{tape-levels srmv50}}", "{{tape-pairs ds555 ag1980 srmv50}}", "{{tape-takes}}"):
         assert code in text, code
     assert "[@tek-ntsc p.25]" in text and "[@ennes p.284]" in text and "[@leitch-dps-575-manual p.84]" in text
     assert "possible cause" in low                          # it was not measured, and the page must not claim it was

@@ -165,6 +165,8 @@ the unit is delivered with.
   adaptive 3D comb filter color decoder".[@harris-x50-manual p.15] Neither
   document says how the unit decodes a composite signal with the setting
   off.
+- **3D Comb Decoding: Off.** The same setting, turned
+  off.[@harris-x50-param-list p.25]
 - **Analog TBC: Off.** The list says of this setting: "Enables time base
   correction for analog video inputs".[@harris-x50-param-list p.26] Its
   choices are "Off" and "On", and "Off" is the one the unit is delivered
@@ -290,10 +292,10 @@ what was measured on S-Video.
 
 {{settings Snell-MachHD}}
 
-The five marks in the file name are five controls of the unit's analog
-input. The names used here are the manual's. The manual quoted is the one
-for Version 4 of the unit, and the manual for Version 3 describes the same
-five controls in the same words. Which version this unit is was not
+The marks in the file names are controls of the unit. The names used here are
+the manual's. All but the last act on its analog input. The manual quoted is
+the one for Version 4 of the unit, and the manual for Version 3 describes
+those five controls in the same words. Which version this unit is was not
 recorded, and by the owner's account nothing on its outside tells the two
 apart.
 
@@ -303,28 +305,41 @@ apart.
   raised black that
   [Black level and setup](levels_and_clipping.md#black-level-and-setup)
   describes.
+- **Analog pedestal in: Off.** The same setting, turned
+  off.[@snell-mach-hd p.33]
 - **Comb filter: On.** "The comb filter employs a 5-line adaptive 2Dcomb
   filter that separates chrominance and luminance when decoding a composite
   video signal. It adapts to the video standard and signal quality
   automatically. This control improves the decoder performance and should
   only be switched off if the operator needs to see the source through only
   a low pass filter."[@snell-mach-hd p.33]
+- **Comb filter: Off.** The same setting, turned
+  off.[@snell-mach-hd p.33]
 - **Analog ACC: On.** "The automatic color gain control (ACC) function
   examines the input burst amplitude and adjusts chrominance gain to
   compensate for chroma level attenuation. Check this control when chroma
   levels are low compared to luminance. This may occur when using YC
   installations or composite from RF links."[@snell-mach-hd p.33]
-- **Analog CTI: Off.** "The chroma transient improvement (CTI) control
+- **Analog ACC: Off.** The same setting, turned
+  off.[@snell-mach-hd p.33]
+- **Analog CTI: On.** "The chroma transient improvement (CTI) control
   examines the input video data. It detects transitions of chroma and
   enhances chroma edges in order to artificially restore lost color
   bandwidth. Use this function when the input video has chroma bandwidth
   limitations."[@snell-mach-hd p.34]
-- **Analog NR: Off.** "The noise reduction is based on the assumption that
+- **Analog CTI: Off.** The same setting, turned
+  off.[@snell-mach-hd p.34]
+- **Analog NR: On.** "The noise reduction is based on the assumption that
   high frequency signals with low amplitude are probably noise and their
   removal improves picture quality. Improvements can be seen on most
-  material so this function is on by default."[@snell-mach-hd p.34] So for
-  these recordings this control was moved from the setting the unit is
+  material so this function is on by default."[@snell-mach-hd p.34]
+- **Analog NR: Off.** The same setting, turned off.[@snell-mach-hd p.34] So
+  for these recordings this control was moved from the setting the unit is
   delivered with.
+- **Sync Mode: On.** "When Sync Mode is On, the scaling filters are disabled
+  giving transparent operation while using the unit as a synchronizer. This
+  control is only effective if the input and output formats are
+  identical."[@snell-mach-hd p.37]
 
 The manual describes its comb filter in two ways. The entry above calls it
 a "5-line adaptive 2Dcomb filter". The list of specifications in the same

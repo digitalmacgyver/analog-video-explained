@@ -142,6 +142,12 @@ came by SDI the share stuck at white runs from
 {{tape-span processors white reach=sdi}}%. The two recordings of the
 Harris X50, with its Analog TBC off and on, differ little.
 
+**Some of these shares read a little high.** By the report's account the
+DPS 470, the DataVideo SE-900, the Harris X75-A3D and the Leitch X75-PQM
+hand on brightness in coarser steps than the recording can hold. Fewer steps
+put more of the picture on each one, so a pile holds more than it would in
+finer steps: usually up to a tenth more, and a quarter at most.
+
 {{tape-levels processors}}
 
 The picture sits at a different level through almost every path. Its middle

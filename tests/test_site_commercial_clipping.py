@@ -1,14 +1,14 @@
-"""Clipping and levels on the commercial tape: the owner's reports on the original captures.
+"""Clipping and levels on the commercial tape: the owner's table of the captures as they were made.
 
 The clips on the commercial tape's two pages of pictures were prepared for
-viewing. On 2026-12-25 the owner found the captures they were made from and
-ran a report on each folder of them (`bakeoff.json`): for each capture, how
-much of the picture is piled up on one code at each end of the range, and
-where the picture sits in the range. `tools/tape_media.py --tape twister
---clipping` copies those figures to `site/data/tape_twister/clipping.json`,
-naming each capture by its recording in the matrix, and the page
-`blogs/tape_comparison/commercial_clipping.md` is built from that copy.
-Nothing of it is typed into the page.
+viewing. On 2026-12-25 the owner found the captures they were made from. One
+table has the figures of each: how much of the picture is piled up on one
+code at each end of the range, and where the picture sits in the range.
+`tools/tape_media.py --tape twister --clipping` copies those figures to
+`site/data/tape_twister/clipping.json`, naming each capture by its recording
+in the matrix, and the page `blogs/tape_comparison/commercial_clipping.md` is
+built from that copy. Nothing of it is typed into the page. (Two older
+reports gave the same figures; every one of them agreed.)
 """
 
 from __future__ import annotations
@@ -21,6 +21,7 @@ import pytest
 from bs4 import BeautifulSoup
 
 from sitegen import config, render, tape, tapepages
+from test_site_home_clipping import line, table
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = Path("site") / "data" / "tape_twister"
@@ -28,115 +29,40 @@ PAGE = "tape-commercial-clipping"
 DECK_ALONE = "ds555tbc0-dnroff-direct"          # the one recording that is in both sets
 
 
-# ---- a report like the owner's, small enough to read --------------------------------------------
-
-def capture(file: str, *, black=None, white=None, lowest=64, highest=940, frames=4, levels=(2.0, 30.0, 95.0),
-            below=0.0, above=0.0, area=(464, 672)) -> dict:
-    """One capture of a report, with the parts the copy reads and some of the parts it must leave."""
-    samples = area[0] * area[1] * frames
-    luma = [0] * 1024
-    luma[500] = samples
-    side = lambda found: None if found is None else {"code": found[0], "px_per_frame": found[1], "pct": found[2]}
-    return {"label": "a short label", "path": "/somewhere/on/a/disk/" + file, "file": file,
-            "settings": "what the report says of the path",
-            "histograms": {"frames": frames, "Y": luma}, "window_s": [1.001, 24.524],
-            "clipping": {"black": side(black), "white": side(white), "lowest_code": lowest, "highest_code": highest,
-                         "below_64_pct": below, "above_940_pct": above, "chroma_px_per_frame": 0.0},
-            "levels": {"p1": levels[0], "p10": 9.0, "p50": levels[1], "p90": 60.0, "p99": levels[2]}}
-
-
-def write_reports(tmp_path: Path, matrix: tape.Matrix, change=None) -> tape.Matrix:
-    """A report for each set of the matrix's recordings in folders of `tmp_path`, and the matrix looking there.
-    `change(set, captures)` may alter a set's captures before they are written."""
-    spec = matrix.raw["clipping"]
-    folders = {}
-    for name, report in spec["reports"].items():
-        folders[name] = tmp_path / name
-        clips = [capture(row.file + ".avi", black=(64, 100.0, 0.03)) for row in matrix.rows if row.folder == name]
-        if change:
-            clips = change(name, clips) or clips
-        target = folders[name] / report
-        target.mkdir(parents=True)
-        (target / "bakeoff.json").write_text(json.dumps({
-            "created": "2026-12-25T04:19:33", "measured_area": {"rows": [6, 470], "columns": [28, 700]}, "clips": clips}))
-    there = tape.Matrix.load(ROOT, DATA)
-    there.scene = {**there.scene, "folders": {name: str(path) for name, path in folders.items()}}
-    return there
-
-
 @pytest.fixture(scope="module")
 def matrix() -> tape.Matrix:
     return tape.Matrix.load(ROOT, DATA)
 
 
-def test_a_capture_is_named_by_its_recording_and_nothing_of_its_file_is_kept(tmp_path, matrix):
-    def change(name, clips):
-        if name == "vcrs":
-            clips[0] = capture(clips[0]["file"], black=(64, 367.25, 0.11778), lowest=64, highest=811,
-                               levels=(1.6, 23.9, 76.94))
-            clips[1] = capture(clips[1]["file"], black=(64, 225.0, 0.072), white=(940, 43.4, 0.0139), highest=940)
-
-    got = tapepages.clipping_from_originals(write_reports(tmp_path, matrix, change))
-    first, second = got["sets"]["vcrs"][:2]
-    assert first == {"recording": "ag1980tbc0-direct", "black": {"code": 64, "samples": 367.25, "share": 0.1178},
-                     "white": None, "lowest": 64, "highest": 811, "below": 0.0, "above": 0.0, "chroma": 0.0,
-                     "levels": {"dark": 1.6, "middle": 23.9, "bright": 76.94}}
-    assert second["recording"] == "ag1980tbc1-direct" and second["white"] == {"code": 940, "samples": 43.4, "share": 0.0139}
+def test_the_figures_of_each_set_are_read_from_the_one_table(tmp_path, matrix):
+    """A recording is found by the name its file has under sources/, and nothing of that name is kept."""
+    rows = [line("twister_ag1980-tbcOff_svideo_decklink", black=("64", "0.1178"), white=("", ""), codes=(78, 107, 273, 631, 738),
+                 lowest=64, highest=811, below="0.0000", above="0.0000", frames=705),
+            line("twister_ds555-tbcOff_svideo_se900", frames=705, note="brightness in 8-bit steps")]
+    path = table(tmp_path, matrix, rows, frames=705)
+    got = tapepages.clipping_of(matrix, path)
+    assert set(got) == {"made", "frames", "seconds", "area", "samples", "range", "sets"} and set(got["sets"]) == {"vcrs", "processors"}
+    assert got["frames"] == 705 and got["samples"] == 464 * 672
+    for name in ("vcrs", "processors"):
+        assert [clip["recording"] for clip in got["sets"][name]] == [row.id for row in matrix.view(name).used]
+    first = got["sets"]["vcrs"][0]
+    assert first["recording"] == "ag1980tbc0-direct" and first["black"] == {"code": 64, "share": 0.1178} and first["white"] is None
+    assert first["levels"]["middle"] == pytest.approx((273 - 64) / 876 * 100, abs=0.01)
+    assert got["sets"]["processors"][0]["recording"] == DECK_ALONE
+    assert next(clip for clip in got["sets"]["processors"] if clip["recording"] == "ds555tbc0-dv-sdi")["note"] == "brightness in 8-bit steps"
     text = json.dumps(got)
-    for kept_out in (".avi", ".mov", "twister_", "/somewhere", "short label", "what the report says", str(tmp_path)):
+    for kept_out in (".avi", "twister_", str(tmp_path)):
         assert kept_out not in text, kept_out
 
 
-def test_what_the_figures_were_counted_over_is_read_from_the_reports(tmp_path, matrix):
-    got = tapepages.clipping_from_originals(write_reports(tmp_path, matrix))
-    assert got["frames"] == 4 and got["seconds"] == 23.5 and got["made"] == "2026-12-25"
-    assert got["area"] == {"rows": [6, 469], "columns": [28, 699]}       # the last row and column that are counted
-    assert got["samples"] == 464 * 672
-    assert got["range"] == {"black": 64, "white": 940}
-    assert set(got["sets"]) == {"vcrs", "processors"}
-
-
-def test_every_recording_that_is_shown_has_figures_in_its_set(tmp_path, matrix):
-    got = tapepages.clipping_from_originals(write_reports(tmp_path, matrix))
-    for name in ("vcrs", "processors"):
-        assert [clip["recording"] for clip in got["sets"][name]] == [row.id for row in matrix.view(name).used]
-
-
-def test_the_deck_alone_is_one_recording_whichever_folder_its_capture_is_in(tmp_path, matrix):
-    """The folder of the processors holds the deck's capture under another name: the same file, byte for
-    byte. Its figures belong to the recording both pages show."""
-    got = tapepages.clipping_from_originals(write_reports(tmp_path, matrix))
-    assert got["sets"]["processors"][0]["recording"] == DECK_ALONE
-    assert "ds555tbc0-direct" not in json.dumps(got)
-
-
-def test_a_capture_the_matrix_has_no_recording_for_is_refused(tmp_path, matrix):
-    def change(name, clips):
-        clips[0] = capture("twister_betamax_svideo_direct_trimmed.avi")
-
-    with pytest.raises(tape.MatrixError, match="betamax"):
-        tapepages.clipping_from_originals(write_reports(tmp_path, matrix, change))
-
-
-def test_a_recording_that_is_shown_and_has_no_figures_is_refused(tmp_path, matrix):
-    with pytest.raises(tape.MatrixError, match="no figures"):
-        tapepages.clipping_from_originals(write_reports(tmp_path, matrix, lambda name, clips: clips[1:]))
-
-
-def test_captures_counted_over_different_pictures_are_refused(tmp_path, matrix):
-    """A share of the picture is compared between recordings only if each was counted over the same number
-    of frames and the same area."""
-    def other_frames(name, clips):
-        clips[2] = capture(clips[2]["file"], frames=5)
-
+def test_a_table_that_lacks_a_recording_or_counted_other_frames_is_refused(tmp_path, matrix):
+    rows = [line("twister_ag1980-tbcOff_svideo_decklink", frames=704)]
     with pytest.raises(tape.MatrixError, match="frames"):
-        tapepages.clipping_from_originals(write_reports(tmp_path / "a", matrix, other_frames))
-
-    def other_area(name, clips):
-        clips[2] = capture(clips[2]["file"], area=(460, 672))
-
-    with pytest.raises(tape.MatrixError, match="area"):
-        tapepages.clipping_from_originals(write_reports(tmp_path / "b", matrix, other_area))
+        tapepages.clipping_of(matrix, table(tmp_path, matrix, rows, frames=705))
+    whole = table(tmp_path, matrix, [line("twister_ag1980-tbcOff_svideo_decklink", frames=705)], frames=705)
+    whole.write_text("\n".join(whole.read_text().splitlines()[:-1]) + "\n")
+    with pytest.raises(tape.MatrixError, match="no row"):
+        tapepages.clipping_of(matrix, whole)
 
 
 # ---- the copy that is kept in the repo ----------------------------------------------------------
@@ -163,14 +89,22 @@ def test_the_deck_alone_has_the_same_figures_in_both_sets(figures):
     assert by_recording(figures, "vcrs")[DECK_ALONE] == by_recording(figures, "processors")[DECK_ALONE]
 
 
-def test_a_share_is_the_samples_of_a_frame_over_the_area_that_was_counted(figures):
+def test_the_levels_of_each_recording_are_in_order(figures):
     for clips in figures["sets"].values():
         for clip in clips:
-            for end in ("black", "white"):
-                if clip[end]:
-                    assert clip[end]["share"] == pytest.approx(clip[end]["samples"] / figures["samples"] * 100, abs=0.001)
             assert clip["lowest"] <= clip["highest"]
             assert clip["levels"]["dark"] < clip["levels"]["middle"] < clip["levels"]["bright"]
+
+
+def test_what_the_page_says_of_coarse_steps_holds(figures, site):
+    """Four processors hand on brightness in 8-bit steps, by the report's note, and their piles read a little high."""
+    coarse = {clip["recording"] for clip in figures["sets"]["processors"] if "8-bit steps" in clip["note"]}
+    assert coarse == {"ds555tbc0-dps-sdi", "ds555tbc0-dv-sdi", "ds555tbc0-leitch-x75-a3d-tbcon-sdi-01", "ds555tbc0-leitch-x75-pqm-sdi"}
+    assert not any(clip["note"] for clip in figures["sets"]["vcrs"])
+    page = " ".join((ROOT / "blogs/tape_comparison/commercial_clipping.md").read_text(encoding="utf-8").split())
+    said = page[page.index("in coarser steps") - 400:page.index("in coarser steps") + 300]
+    for name in ("DPS 470", "DataVideo SE-900", "Harris X75-A3D", "Leitch X75-PQM"):
+        assert name in said, name
 
 
 # ---- the page's tables, chart, counts and facts -------------------------------------------------
@@ -216,7 +150,7 @@ def test_the_table_of_the_decks_has_a_row_for_each_recording_with_its_deck_and_s
     first = cells(rows[0])
     off = by_recording(figures, "vcrs")["ag1980tbc0-direct"]
     assert first[:2] == ["Panasonic AG-1980", "TBC off"]
-    assert first[2:] == [str(off["lowest"]), f'{round(off["black"]["samples"]):,} ({off["black"]["share"]:.2f}%)',
+    assert first[2:] == [str(off["lowest"]), f'{round(off["black"]["share"] / 100 * figures["samples"]):,} ({off["black"]["share"]:.2f}%)',
                          str(off["highest"]), "none"]
     assert rows[0].select_one("span.dev[data-tip]")          # the settings open the recording's box
     assert "rec-ag1980tbc0-direct" in ctx.tips

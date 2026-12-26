@@ -48,7 +48,9 @@ On one other device it is known to be a setting: the Snell & Wilcox MACH
 HD's recordings were made with its "pedestal" setting on, and its black
 measures
 {{span black snell-machhd/svideo snell-machhd/composite}}, which is as good
-as correct.
+as correct. With the setting off, the same device leaves black
+{{setting-span black cvbs_machhd-pedOff-combOff-accOff-ctiOff-nrOff svideo_machhd-pedOff-combOff-accOff-ctiOff-nrOff}}
+too high.
 
 ## Gain: the span from black to white
 
@@ -156,6 +158,11 @@ This page cannot tell you:
 - **Whether a setting would cure it.** One unit of each device was recorded,
   at the settings named in its file name, and for several devices no setting
   is named.
+- **Whether a device would give the same level again.** The Snell & Wilcox
+  MACH HD was recorded more than once with the same named settings, and black
+  was not at the same level each time.
+  {{page eval-one-setting "The effect of each setting, one at a time"}} has
+  the figures. A level on this page belongs to a recording.
 - **What happens above white.** The chart stays between black and white. Real
   tapes often go past white, and how much room a device leaves up there is a
   question for Part 2.

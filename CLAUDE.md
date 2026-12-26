@@ -53,8 +53,8 @@ engineer would want but a newcomer does not need.
 | The copies for YouTube: each video with its end card, its title and description | `/wintmp/analog_video/blog/youtube/<video>/` |
 | Every capture and viewing copy of the test chart, the home tape and the commercial tape (read-only; the owner's) | `/wintmp/analog_video/sources/` (`orig/`, `trimmed/`, `view/`; how they are named: `NAMING.md` there) |
 | Where each of those files was before 2026-12-25, and under what name | `/wintmp/analog_video/sources/source-history.csv` |
-| The owner's reports (read-only): on the two tapes, on the test chart | `/wintmp/analog_video/blog/tape_comparison/clip04_brightness_all*`, `/wintmp/analog_video/twister_compare/`; `/wintmp/analog_video/tp_compare/` (`sw2_report_2026-12-20/report-02.html` is the one the site is built from) |
-| What other agents are told and asked for: the new names, a clipping table for each tape, one report on the chart | `/wintmp/analog_video/sources/VIDEO_NAME_UPDATES.md`, `CLIPPING_DATA_NEEDED.md`, `TEST_PATTERN_DATA_NEEDED.md` |
+| The owner's reports (read-only): the clipping tables of the two tapes, on the test chart | `/wintmp/analog_video/blog/tape_comparison/clipping_clip04.csv`, `clipping_twister.csv`; `/wintmp/analog_video/tp_compare/` (`sw2_report_2026-12-20/report-02.html` for the captures the site compares, `sw2_report_all/` with a table of all 66, for the page on single settings) |
+| What other agents were told and asked for (all of it delivered 2026-12-25): the new names, a clipping table for each tape, one report on the chart | `/wintmp/analog_video/sources/VIDEO_NAME_UPDATES.md`, `CLIPPING_DATA_NEEDED.md`, `TEST_PATTERN_DATA_NEEDED.md` |
 | Manim working cache | `./media/` (gitignored, safe to delete) |
 
 Repo layout:
@@ -383,6 +383,23 @@ Always run from the repo root with the venv's interpreter.
   the maker's documentation disc, kept whole on the share
   (`web_sources/leitch_harris_manuals/harris_broadcast_documentation_dvd_2013/`,
   4.3 GB; it holds manuals for many other Leitch, DPS and Harris units).
+- **What one setting changes** is its own page (`one_setting.md`), from
+  the owner's report on all 66 recordings of the chart (`sw2_report_all`).
+  `tools/sitegen/eval_extract.py --settings` copies the figures to
+  `site/data/sw2_2026-12-25/settings.json` and the crops to
+  `/wintmp/analog_video/blog/evaluation/by_setting/`. It refuses a figure
+  that differs from the one the site already shows for a capture. The
+  shortcodes are in `tools/sitegen/evalsettings.py`: `{{one-setting
+  dps470:syncmode in=composite cols=ring}}` (pairs of recordings that differ in
+  that setting alone, by their file names), `{{changed A B measure}}`,
+  `{{setting A measure}}`, `{{alike}}` (how far figures differ where nothing
+  that matters was changed), `{{setting-crops}}`. "same" in a table is a
+  change no larger than between frames of one recording. A device's name
+  there has a box with no settings, because its recordings differ in them
+  (`settings_vary_on` in `devices.yml`).
+- **The extra 32 recordings are on that page only.** The other pages' tables,
+  counts and Rank stay with the 34 captures of the earlier report: Rank
+  depends on what is in the set.
 - The glossary is gathered at build time from each explainer's
   `## Glossary` table (plain words, the engineers' word,
   an optional Source column). Rows that start with the same word before a
@@ -514,20 +531,24 @@ Always run from the repo root with the venv's interpreter.
 - **The home tape's clipping page** (`clipping.md`; the owner's message of
   2026-12-25, `site/prompt_2026-12-25_home_clipping.txt`) **compares what
   each path lost, not which has the right brightness**: a level that is
-  off can be put right later, and what was clipped is gone. Its figures
-  are two reports that counted other frames over another area and are
-  never put in one table: `captures` in `clipping.json` (the owner's table
-  of the original captures of the earlier round, `clip04_brightness_all.csv`,
-  read by `tapepages.clipping_from_table`, which refuses a row whose deck,
-  corrector or connection is not the matrix's) and `windows` (the four of
-  the later round). Since 2026-12-25 every recording the site shows is in
-  one or the other. In that table the column `scene_first_decoded_frame` is
-  six frames early in every row: a recount that starts at that frame plus
-  six gives the table's figures to the last digit. Shortcodes for the first: `{{tape-levels ds555}}` (the
+  off can be put right later, and what was clipped is gone. Since the
+  evening of 2026-12-25 all its figures are from one table of the original
+  captures (`clipping_clip04.csv`, made at this project's request; the
+  commercial tape has `clipping_twister.csv`), a row for each recording
+  under `sources/` by its name there, the same frames and area counted in
+  all. `tapepages.clipping_from_table` reads it and refuses a shown
+  recording that is missing, has not the whole scene or was counted over
+  another number of frames. Shortcodes: `{{tape-levels ds555}}` (the
   chart, with what is stuck beside each bar), `{{tape-pairs ds555 ag1980 srmv50}}`
   (each path with the deck's corrector off and on), `{{tape-change ds555
-  middle fall}}`, `{{tape-takes middle}}`, and `{{tape-span of=ID,ID
-  black}}` for the recordings named. The owner's explanation of why a
+  middle fall}}`, `{{tape-takes}}` (a table of the paths captured more than
+  once), `{{tape-takes middle}}` (the most two takes differ by), and
+  `{{tape-span of=ID,ID black}}` for the recordings named.
+- **A difference is claimed only where it is larger than two takes of one
+  path differ by.** That took two claims off the page on 2026-12-25: what
+  the corrector of the AG-1980 and of the JVC does to the level cannot be
+  told, because two takes of one path differ by more. The AG-DS555's
+  effect stands. The owner's explanation of why a
   corrector moves the level (new sync and blanking, then the next device's
   gain control) is on the page as a possible cause: nobody measured the
   sync, and the page says what fits it and what does not settle it.
@@ -584,13 +605,12 @@ Always run from the repo root with the venv's interpreter.
   tape page. A line of `open:` may be about one set only (`sets:`).
 - **The commercial tape's clipping and levels** (`commercial_clipping.md`;
   the owner's message of 2026-12-25, `site/prompt_2026-12-25_clipping.txt`)
-  are from the owner's reports on the captures as they were made: a folder
-  `trimmed_originals` and a report (`bakeoff.json`) in each of the tape's
-  two folders. `tools/tape_media.py --tape twister --clipping` copies the
-  figures to `site/data/tape_twister/clipping.json`
-  (`tapepages.clipping_from_originals`), naming each capture by its
-  recording in the matrix; no file name or folder is copied, and reports
-  that were not counted over the same frames and area are refused. The
+  are from the owner's table of the captures as they were made
+  (`clipping_twister.csv`, read as the home tape's is).
+  `tools/tape_media.py --tape twister --clipping` copies the figures to
+  `site/data/tape_twister/clipping.json` (`tapepages.clipping_of`), a list
+  for each set, naming each capture by its recording in the matrix; no file
+  name or folder is copied. The
   page is given every recording of the tape (`clipping: pages:` in the
   matrix) and shows a set with `{{tape-clipping vcrs}}`,
   `{{tape-levels vcrs}}` (a chart) and `{{tape-span vcrs bright tbc=off}}`
@@ -601,8 +621,8 @@ Always run from the repo root with the venv's interpreter.
   belongs to the pairing of an output with that input, not to a deck. A
   test holds each sentence of the page to the figures; write the test
   before the sentence (one sentence was wrong until its test ran). The
-  reports' figures for the picture's edge, for noise and for detail are
-  not used.
+  owner's figures for the picture's edge, for noise and for detail are not
+  used.
 - **Its file names are joined by underscores** and read by
   `tape.parse_marked`
   (`twister_<deck>tbc<0|1>[_deck settings]_svideo_<path>_trimmed[NN]`). A
@@ -747,6 +767,10 @@ Always run from the repo root with the venv's interpreter.
   absolute paths.
 - Two Manim renders in the same working directory can collide on the shared
   `media/` cache. Give parallel renders separate `--media-dir`s (`--jobs` does).
+- The same holds for the tests: run in parts side by side, they fail by the
+  dozen on the shared cache with nothing wrong in the code. Give each part its
+  own with the plugin `tools/qa/own_media.py` (its header has the command)
+  and its own `--basetemp`. Four parts take about 10 minutes.
 - Manim `Text.text` has its spaces removed; the glyph list does not. Match
   letters to glyphs with `Text.original_text` (see `style.baseline_y`).
 - `Scene.wait()` is a frozen frame unless a mobject has an updater with a

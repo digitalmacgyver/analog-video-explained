@@ -211,7 +211,9 @@ This page cannot tell you:
   mode."[@watkinson p.40] Noise, movement in real scenes and the choices an
   adaptive decoder makes are not assessed here.
 - **What another setting would have done.** Each device was measured as one
-  unit, at the settings its capture is named for. The Leitch X75-PQM's
+  unit, at the settings its capture is named for.
+  {{page eval-one-setting "The effect of each setting, one at a time"}} has
+  three of these devices with their comb filters on and off. The Leitch X75-PQM's
   captures record only whether its corrector was on, so whether that unit has a
   better comb that was not switched on is unknown.
 - **How surely one capture was placed.** The notch is read from the Leitch

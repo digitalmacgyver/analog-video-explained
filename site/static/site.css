@@ -557,3 +557,14 @@ table.clipping.wide .at { color: var(--muted); }
   .site-head, .rail, .acts, .onward, .site-foot, .video video, .compare, .still-to { display: none; }
   body { background: #fff; color: #000; }
 }
+
+/* One setting at a time: a row for each pair of recordings, with what each figure went from and to */
+table.settings-pairs { font-size: 0.86rem; }
+table.settings-pairs thead th { white-space: normal; vertical-align: bottom; }
+table.settings-pairs td.num { white-space: nowrap; }
+table.settings-pairs th.kept { font-weight: 400; min-width: 11rem; }
+table.settings-pairs tr.group th { padding-top: 1rem; }
+table.settings-pairs caption { padding: 0.7rem 0.9rem 0.2rem; text-align: left; }
+@media (max-width: 34rem) { table.settings-pairs th, table.settings-pairs td { padding-left: 0.5rem; padding-right: 0.5rem; }
+  table.settings-pairs th.kept { min-width: 7.5rem; } }
+table.settings-pairs td.quiet { color: var(--muted); }

@@ -54,6 +54,10 @@ file_name_rules:
   - {mark: "`DataVideo` or `dv` with no other identifier", means: "DataVideo SE-900"}
   - {mark: "`_rp_` (perhaps `_rp_playback_` or `_rp_record_`)", means: "Red Pitaya Stemlab 125-14"}
 
+# Pages whose recordings of one device differ in their settings: a name there opens a box
+# without settings, which stand beside each recording.
+settings_vary_on: [eval-one-setting]
+
 # What is still to be found, or asked of the devices' owner, about a device's
 # settings. `build_site.py --todo` lists each line, and the device's section
 # of the settings page says the same in its own words. Take a line out when
@@ -75,6 +79,7 @@ settings_page: eval-settings
 marks:
   BlackMagicDecklinkStudio4k:  # the owner's word. The owner, 2026-12-24: with it on the card expects an analog input
     pedestalOn: {control: "Pedestal", state: "On"}     # with setup; where a name says nothing of it, it was on
+    pedOn: {control: "Pedestal", state: "On"}          # the same, as the files' names under sources/ have it
   DPS-470:                     # the names are the manual's (Operator's Manual rev. 1.41, Video Configuration menu)
     syncmodeSyn: {control: "Sync Mode", state: "Synchronizer"}
     syncmodeTbc: {control: "Sync Mode", state: "TBC"}
@@ -86,6 +91,7 @@ marks:
     frameOn: {control: "Frame", state: "On"}
   Leitch-X50:                  # the names are the maker's (X50 Advanced Controls Parameter List, /Video/Analog Video)
     combOn: {control: "3D Comb Decoding", state: "On"}
+    combOff: {control: "3D Comb Decoding", state: "Off"}
     tbcOff: {control: "Analog TBC", state: "Off"}
     tbcOn: {control: "Analog TBC", state: "On"}
   Leitch-X75:                  # the maker's (X85/X75 parameter list, /Video Setup/Analog Input (PQM)/Proc)
@@ -102,10 +108,16 @@ marks:
     tbcOn: {control: "TBC Mode", state: "On"}
   Snell-MachHD:                # the names are the manual's (Mach HD Version 4, section 5.2.3)
     pedOn: {control: "Analog pedestal in", state: "On"}
+    pedOff: {control: "Analog pedestal in", state: "Off"}
     combOn: {control: "Comb filter", state: "On"}
+    combOff: {control: "Comb filter", state: "Off"}
     accOn: {control: "Analog ACC", state: "On"}
+    accOff: {control: "Analog ACC", state: "Off"}
+    ctiOn: {control: "Analog CTI", state: "On"}
     ctiOff: {control: "Analog CTI", state: "Off"}
+    nrOn: {control: "Analog NR", state: "On"}
     nrOff: {control: "Analog NR", state: "Off"}
+    syncOn: {control: "Sync Mode", state: "On"}        # section 5.2.4.15
 
 # How a device's output reached the capture card, by the last part of the
 # recording's file name.
