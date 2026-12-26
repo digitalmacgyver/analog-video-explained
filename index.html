@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analog video from the ground up</title>
+<meta name="description" content="Nine short animated explainers and the articles that go with them, from how an analog television draws a picture to what a time base corrector does, with measurements of real video processors.">
+<link rel="canonical" href="https://digitalmacgyver.github.io/analog-video-explained/index.html">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" href="assets/fonts/NotoSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="shelf-home is-home">
+<a class="skip" href="#main">Skip to the article</a>
+<header class="site-head">
+  <a class="site-name" href="index.html">
+    <svg class="mark" viewBox="0 0 64 24" width="48" height="18" aria-hidden="true"><path d="M1 13h6v8h5v-8h4l1-3 1 6 1-6 1 6 1-6 1 3h3l26-11v11h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <span>Analog video from the ground up</span>
+  </a>
+  <nav class="site-nav" aria-label="Sections">
+<a href="index.html#explainers">Explainers</a>
+<a href="index.html#measuring-vcrs-tbcs-and-video-processors">Measurements</a>
+<a href="index.html#reference">Reference</a>
+  </nav>
+</header>
+<div class="frame">
+  <main id="main">
+    <article>
+      <header class="title">
+        <h1>Analog video from the ground up</h1>
+      </header>
+      <div class="prose">
+
+<div class="hero"><video data-quiet-loop controls muted loop playsinline preload="metadata" width="1280" height="720" poster="media/home_loop.jpg" aria-label="A toy television drawing a picture, slowed until the moving dot can be seen"><source src="media/home_loop.mp4" type="video/mp4"></video><div class="hero-words"><p>An analog television picture is one dot of light, moving too fast to see. Slow the dot down and the whole of analog video can be explained from what it does.</p><p>These pages do that in nine short animations. Each has an article with more detail.</p></div></div>
+<h2 id="explainers">Explainers</h2>
+<p>Parts 1 to 3 build on each other and are meant to be watched in order.
+They need no electronics and no mathematics: a toy television with eight
+lines, drawn slowly, shows everything a real one does with 525. The
+appendices each take one idea further. They can be read in any order,
+except B1 to B3, which are one subject in three steps and are read in
+order.</p>
+<ol class="shelf-list with-pictures">
+<li><a class="shelf-thumb" href="explainers/how-a-television-draws-a-picture.html" tabindex="-1" aria-hidden="true"><img src="media/crt_illustration.jpg" alt="" width="1280" height="720" loading="lazy"></a><div class="shelf-text"><span class="shelf-label">Part 1</span><span class="shelf-title"><a href="explainers/how-a-television-draws-a-picture.html">How a television draws a picture</a></span><span class="shelf-what">One wire and one moving dot. How a changing voltage becomes lines, two interlaced passes and a picture.</span><span class="shelf-length">Video, 5 min 12 s</span></div></li>
+<li><a class="shelf-thumb" href="explainers/why-videotape-wobbles.html" tabindex="-1" aria-hidden="true"><img src="media/helical_scan.jpg" alt="" width="1280" height="720" loading="lazy"></a><div class="shelf-text"><span class="shelf-label">Part 2</span><span class="shelf-title"><a href="explainers/why-videotape-wobbles.html">Why videotape playback wobbles</a></span><span class="shelf-what">How tape is recorded: along its length for sound, in slanted stripes across it for pictures. How one stripe holds one pass of the picture, and why lines of video come off the tape a little early or late.</span><span class="shelf-length">Video, 7 min 25 s</span></div></li>
+<li><a class="shelf-thumb" href="explainers/the-time-base-corrector.html" tabindex="-1" aria-hidden="true"><img src="media/time_base_corrector.jpg" alt="" width="1280" height="720" loading="lazy"></a><div class="shelf-text"><span class="shelf-label">Part 3</span><span class="shelf-title"><a href="explainers/the-time-base-corrector.html">The time base corrector (TBC)</a></span><span class="shelf-what">A device that makes every line wait, then sends them on at a steady beat. What it can and cannot repair, and how it patches a gap.</span><span class="shelf-length">Video, 7 min 14 s</span></div></li>
+<li><a class="shelf-thumb" href="explainers/kinds-of-time-base-corrector.html" tabindex="-1" aria-hidden="true"><img src="media/tbc_kinds.jpg" alt="" width="1280" height="720" loading="lazy"></a><div class="shelf-text"><span class="shelf-label">Appendix A</span><span class="shelf-title"><a href="explainers/kinds-of-time-base-corrector.html">Kinds of time base corrector (TBC)</a></span><span class="shelf-what">TBCs sorted by how much they can store: from those that hold a fraction of one line to software that corrects a whole recording afterward.</span><span class="shelf-length">Video, 5 min 35 s</span></div></li>
+<li><a class="shelf-thumb" href="explainers/color-on-one-wire.html" tabindex="-1" aria-hidden="true"><img src="media/ntsc_color.jpg" alt="" width="1280" height="720" loading="lazy"></a><div class="shelf-text"><span class="shelf-label">Appendix B1</span><span class="shelf-title"><a href="explainers/color-on-one-wire.html">Color and brightness on one wire</a></span><span class="shelf-what">How color rides on the analog black-and-white signal as a small, fast ripple, and why pulling the two apart again is hard.</span><span class="shelf-length">Video, 5 min 00 s</span></div></li>
+<li><a class="shelf-thumb" href="explainers/comb-filters.html" tabindex="-1" aria-hidden="true"><img src="media/comb_filters.jpg" alt="" width="1280" height="720" loading="lazy"></a><div class="shelf-text"><span class="shelf-label">Appendix B2</span><span class="shelf-title"><a href="explainers/comb-filters.html">Color and brightness: comb filters</a></span><span class="shelf-what">A comb filter tells color from fine detail by comparing each line with its neighbors, with the picture before, or with whichever suits each spot.</span><span class="shelf-length">Video, 5 min 39 s</span></div></li>
+<li><a class="shelf-thumb" href="explainers/s-video.html" tabindex="-1" aria-hidden="true"><img src="media/s_video.jpg" alt="" width="1280" height="720" loading="lazy"></a><div class="shelf-text"><span class="shelf-label">Appendix B3</span><span class="shelf-title"><a href="explainers/s-video.html">Color and brightness: S-Video</a></span><span class="shelf-what">Keep brightness and color on two wires and there is nothing to pull apart. What each wire carries, what the four pins of an S-Video plug are for, and what two wires cannot do.</span><span class="shelf-length">Video, 4 min 04 s</span></div></li>
+<li><a class="shelf-thumb" href="explainers/sending-the-picture-through-the-air.html" tabindex="-1" aria-hidden="true"><img src="media/rf_broadcast.jpg" alt="" width="1280" height="720" loading="lazy"></a><div class="shelf-text"><span class="shelf-label">Appendix C</span><span class="shelf-title"><a href="explainers/sending-the-picture-through-the-air.html">Sending the picture through the air</a></span><span class="shelf-what">How an analog television picture rides on a radio wave, how stations share the air, and what is inside one channel.</span><span class="shelf-length">Video, 4 min 56 s</span></div></li>
+<li><a class="shelf-thumb" href="explainers/fitting-a-color-picture-onto-tape.html" tabindex="-1" aria-hidden="true"><img src="media/color_under.jpg" alt="" width="1280" height="720" loading="lazy"></a><div class="shelf-text"><span class="shelf-label">Appendix D</span><span class="shelf-title"><a href="explainers/fitting-a-color-picture-onto-tape.html">Fitting a color picture onto tape</a></span><span class="shelf-what">A home recorder stores brightness as the speed of a wave and moves the color down below it, in a scheme named &quot;color-under&quot;.</span><span class="shelf-length">Video, 4 min 14 s</span></div></li>
+</ol>
+<h2 id="measuring-vcrs-tbcs-and-video-processors">Measuring VCRs, TBCs and video processors</h2>
+<p>The explainers say what a time base corrector, a comb filter and an S-Video
+connection are supposed to do. These pages measure what real machines do.</p>
+<ol class="shelf-list">
+<li><div class="shelf-text"><span class="shelf-title"><a href="evaluation/index.html">Overview of the measurements</a></span><span class="shelf-what">The two ways these pages look at VCRs, time base correctors and video processors. A test chart finds each device&#x27;s ceiling on a perfect signal, and real tapes show the recordings side by side, to be compared by eye.</span></div></li>
+</ol>
+<h3 id="measurements-on-a-test-chart">Measurements on a test chart</h3>
+<p>These pages give thirteen devices a perfect signal from a test generator and
+measure what comes out. That finds the ceiling of each one: how faithfully
+it passes brightness, color and fine detail when nothing is wrong with what
+it is given. It does not test time base correction, because a perfect signal
+has no timing errors to correct.</p>
+<ol class="shelf-list">
+<li><div class="shelf-text"><span class="shelf-title"><a href="evaluation/the-test.html">The test: one chart, one generator, 34 captures</a></span><span class="shelf-what">What was sent into each device, how the recordings were measured against a perfect copy of the chart, and how the figures are graded.</span></div></li>
+<li><div class="shelf-text"><span class="shelf-title"><a href="evaluation/reading-the-measures.html">Reading the measures</a></span><span class="shelf-what">Decibels, megahertz and TV lines, IRE, nanoseconds, degrees of hue and ringing, each with what it looks like in a picture.</span></div></li>
+<li><div class="shelf-text"><span class="shelf-title"><a href="evaluation/composite-decoding.html">Composite in: three ways to split color from brightness, measured</a></span><span class="shelf-what">A notch filter, a line comb and a frame comb each leave a signature on the test chart. Which device shows which, and what it costs.</span></div></li>
+<li><div class="shelf-text"><span class="shelf-title"><a href="evaluation/what-tbc-on-changes.html">What &quot;TBC on&quot; does to a clean signal</a></span><span class="shelf-what">On one device, switching the corrector on changes nothing but the picture&#x27;s position. On another it costs half the fine detail.</span></div></li>
+<li><div class="shelf-text"><span class="shelf-title"><a href="evaluation/levels-and-clipping.html">Levels: setup, gain and clipping</a></span><span class="shelf-what">Black set too high, color run too hot, white clipped off. Which of these can be put right afterward, and which cannot.</span></div></li>
+<li><div class="shelf-text"><span class="shelf-title"><a href="evaluation/s-video-and-the-capture-card.html">S-Video in, and the capture card alone</a></span><span class="shelf-what">With brightness and color on separate wires most devices do well, and a capture card on its own is a baseline worth knowing.</span></div></li>
+<li><div class="shelf-text"><span class="shelf-title"><a href="evaluation/effect-of-each-setting.html">The effect of each setting, one at a time</a></span><span class="shelf-what">What a comb filter, a TBC, a pedestal and other settings each change on the test chart when nothing else is changed, and how small a difference is too small to mean anything.</span></div></li>
+<li><div class="shelf-text"><span class="shelf-title"><a href="evaluation/all-results.html">All results</a></span><span class="shelf-what">The full table for all 34 captures, the settings behind each, where the picture sat, how the bands were set, and what none of this shows.</span></div></li>
+<li><div class="shelf-text"><span class="shelf-title"><a href="evaluation/device-settings.html">Device settings in each capture</a></span><span class="shelf-what">The settings each recording was made with, and what each control does in the words of its device&#x27;s manual.</span></div></li>
+</ol>
+<h3 id="comparisons-on-real-tapes">Comparisons on real tapes</h3>
+<p>These pages play real tapes, and ask what a test chart cannot: does the
+picture hold steady? One scene of a home tape, the poor source, goes through
+three decks and a set of processors. One scene of a commercial tape, the good
+one, goes through four decks, and from one deck through a set of processors.
+You compare the recordings by eye, and two of the pages count how much of
+each is cut off at black and at white.</p>
+<ol class="shelf-list">
+<li><div class="shelf-text"><span class="shelf-title"><a href="evaluation/tape-left-edge.html">The left edge of a home tape, path by path</a></span><span class="shelf-what">One scene of a VHS home recording, played on three decks and recorded through a set of processors. Put any two recordings side by side and judge the steadiness of the picture&#x27;s left edge by eye.</span></div></li>
+<li><div class="shelf-text"><span class="shelf-title"><a href="evaluation/tape-clipping.html">Black and white clipping on a home tape</a></span><span class="shelf-what">How much of the same scene each path cut off at black and at white, which no later work can bring back, and what one deck&#x27;s own corrector does to it. Counted on the recordings as they were captured.</span></div></li>
+<li><div class="shelf-text"><span class="shelf-title"><a href="evaluation/commercial-tape-decks.html">A commercial tape, deck by deck</a></span><span class="shelf-what">One scene of a commercially released VHS tape, played on four decks with their own settings changed and recorded with no processor. Put any two recordings side by side and compare the whole picture.</span></div></li>
+<li><div class="shelf-text"><span class="shelf-title"><a href="evaluation/commercial-tape-processors.html">A commercial tape, processor by processor</a></span><span class="shelf-what">The same scene played on one deck with its corrector off, recorded through each of a set of processors. Put any two recordings side by side and compare the whole picture.</span></div></li>
+<li><div class="shelf-text"><span class="shelf-title"><a href="evaluation/commercial-tape-clipping.html">Black and white clipping on a commercial tape</a></span><span class="shelf-what">How much of the same scene is cut off at black and at white in each recording of the commercial tape, and where each recording&#x27;s picture sits between the two. Counted on the recordings as they were captured.</span></div></li>
+</ol>
+<h2 id="reference">Reference</h2>
+<ol class="shelf-list">
+<li><div class="shelf-text"><span class="shelf-title"><a href="reference/glossary.html">Glossary</a></span><span class="shelf-what">The plain words the videos use, beside the words engineers use for the same things.</span></div></li>
+<li><div class="shelf-text"><span class="shelf-title"><a href="reference/ntsc-numbers.html">NTSC in numbers</a></span><span class="shelf-what">The figures of the 525-line NTSC signal on one page, each with its source.</span></div></li>
+<li><div class="shelf-text"><span class="shelf-title"><a href="reference/sources.html">Sources</a></span><span class="shelf-what">Every document the articles cite, what each is good for, and where to read it.</span></div></li>
+</ol>
+
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-foot">
+  <p><a href="index.html">Analog video from the ground up</a>. Every figure is cited: see the <a href="reference/sources.html">sources</a>. The plain words and the engineers' words are in the <a href="reference/glossary.html">glossary</a>.</p>
+<p>The animations are made with <a href="https://www.manim.community/" rel="noopener">Manim</a>. Code, plans and article sources: <a href="https://github.com/digitalmacgyver/analog-video-explained" rel="noopener">github.com/digitalmacgyver/analog-video-explained</a>.</p><p>The articles, the videos and the code are free to reuse under the MIT License. Quoted passages, the test chart and the scene from the film &#34;Twister&#34; belong to their owners. <a href="https://github.com/digitalmacgyver/analog-video-explained/blob/main/LICENSE" rel="noopener">The license in full</a>.</p>  <p class="quiet">This site sets no cookies and loads nothing from other sites.</p>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

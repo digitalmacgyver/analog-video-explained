@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The effect of each setting, one at a time | Analog video from the ground up</title>
+<meta name="description" content="What a comb filter, a TBC, a pedestal and other settings each change on the test chart when nothing else is changed, and how small a difference is too small to mean anything.">
+<link rel="canonical" href="https://digitalmacgyver.github.io/analog-video-explained/evaluation/effect-of-each-setting.html">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" href="../assets/fonts/NotoSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="shelf-evaluation">
+<a class="skip" href="#main">Skip to the article</a>
+<header class="site-head">
+  <a class="site-name" href="../index.html">
+    <svg class="mark" viewBox="0 0 64 24" width="48" height="18" aria-hidden="true"><path d="M1 13h6v8h5v-8h4l1-3 1 6 1-6 1 6 1-6 1 3h3l26-11v11h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <span>Analog video from the ground up</span>
+  </a>
+  <nav class="site-nav" aria-label="Sections">
+<a href="../index.html#explainers">Explainers</a>
+<a href="../index.html#measuring-vcrs-tbcs-and-video-processors" aria-current="true">Measurements</a>
+<a href="../index.html#reference">Reference</a>
+  </nav>
+</header>
+<div class="frame has-rail">
+  <nav class="rail" aria-label="On this page, and the rest of the site">
+    <p class="rail-title">On this page</p>
+    <div class="rail-scroll">
+    <ol class="rail-toc">
+<li><a href="#the-recordings-compared">The recordings compared</a></li>
+<li><a href="#the-size-of-a-difference-that-means-something">The size of a difference that means something</a></li>
+<li><a href="#comb-filters-on-composite-input">Comb filters on composite input</a></li>
+<li><a href="#tbc-settings">TBC settings</a></li>
+<li><a href="#levels-color-noise-and-scaling-the-snell--wilcox-mach-hd">Levels, color, noise and scaling: the Snell &amp; Wilcox MACH HD</a></li>
+<li><a href="#the-signal-played-back-from-a-recording">The signal played back from a recording</a></li>
+<li><a href="#limitations">Limitations</a></li>
+<li><a href="#sources">Sources</a></li>    </ol>
+    </div>
+    <div class="site-links">
+      <p class="site-links-step">
+<a class="step-prior" href="s-video-and-the-capture-card.html" title="S-Video in, and the capture card alone"><span aria-hidden="true">&larr;</span> Prior page</a><a class="step-next" href="all-results.html" title="All results">Next page <span aria-hidden="true">&rarr;</span></a>      </p>
+      <p class="site-links-top"><a class="site-links-home" href="../index.html">Analog video from the ground up</a></p>
+      <ul class="site-links-sections">
+<li><a href="../index.html#explainers">Explainers</a></li>
+<li><a href="../index.html#measuring-vcrs-tbcs-and-video-processors" aria-current="true">Measurements</a></li>
+<li><a href="../index.html#reference">Reference</a></li>
+      </ul>
+    </div>
+
+  </nav>
+  <main id="main">
+    <article>
+      <header class="title">
+<p class="kicker">Measurements on a test chart</p>        <h1>The effect of each setting, one at a time</h1>
+<p class="standfirst">What a comb filter, a TBC, a pedestal and other settings each change on the test chart when nothing else is changed, and how small a difference is too small to mean anything.</p>      </header>
+<aside class="notice" role="note"><strong>This is a test on a perfect signal.</strong> Every figure here was measured on a clean, stable test chart from a signal generator. It shows the ceiling of each device: how faithfully it passes brightness, color and fine detail when nothing is wrong with what it is given. <strong>It does not test time base correction.</strong> No tape was played, so there was no jitter, no dropout and no weak sync to put right. A device can lead these tables and cope badly with a poor tape, and the reverse. The comparisons on real tapes show what some of the same devices do with one.</aside>      <details class="contents">
+        <summary>On this page, and the rest of the site</summary>
+        <ol>
+<li><a href="#the-recordings-compared">The recordings compared</a></li>
+<li><a href="#the-size-of-a-difference-that-means-something">The size of a difference that means something</a></li>
+<li><a href="#comb-filters-on-composite-input">Comb filters on composite input</a></li>
+<li><a href="#tbc-settings">TBC settings</a></li>
+<li><a href="#levels-color-noise-and-scaling-the-snell--wilcox-mach-hd">Levels, color, noise and scaling: the Snell &amp; Wilcox MACH HD</a></li>
+<li><a href="#the-signal-played-back-from-a-recording">The signal played back from a recording</a></li>
+<li><a href="#limitations">Limitations</a></li>
+<li><a href="#sources">Sources</a></li>        </ol>
+    <div class="site-links">
+      <p class="site-links-step">
+<a class="step-prior" href="s-video-and-the-capture-card.html" title="S-Video in, and the capture card alone"><span aria-hidden="true">&larr;</span> Prior page</a><a class="step-next" href="all-results.html" title="All results">Next page <span aria-hidden="true">&rarr;</span></a>      </p>
+      <p class="site-links-top"><a class="site-links-home" href="../index.html">Analog video from the ground up</a></p>
+      <ul class="site-links-sections">
+<li><a href="../index.html#explainers">Explainers</a></li>
+<li><a href="../index.html#measuring-vcrs-tbcs-and-video-processors" aria-current="true">Measurements</a></li>
+<li><a href="../index.html#reference">Reference</a></li>
+      </ul>
+    </div>
+
+      </details>
+      <div class="prose">
+
+
+<p>Two recordings of the test chart can differ in several settings at once, and
+then the difference belongs to all of them together. This page has pairs of
+recordings that differ in one. It first works out how large a difference has to
+be before it means anything.</p>
+<p><a href="reading-the-measures.html">Reading the measures</a> explains the units used here,
+and <a href="device-settings.html">Device settings in each capture</a> says what each
+control is for in the words of its device's manual.</p>
+<h2 id="the-recordings-compared">The recordings compared</h2>
+<p>This page compares 60 recordings of the chart. The other pages
+about the chart show thirty-four of these recordings, and the
+twenty-six that this page adds were made with the same
+generator and measured in the same way. They are of four devices, recorded
+again and again with their settings changed. In
+34 pairs of recordings the file names give the same
+device, the same input and the same settings, except for one. Those pairs
+are the subject of this page.</p>
+<p>The file names give the settings. On the <span aria-describedby="tip-snell-wilcox-mach-hd" class="dev" data-tip="snell-wilcox-mach-hd">Snell &amp; Wilcox MACH HD</span>, where a
+recording was not labeled with its pedestal setting or its Sync Mode, those
+two are read from the picture: a pedestal left in raises black, and the
+unit's scaling filters soften detail from line to line.</p>
+<p>Six more recordings of that unit are left out. All of them are about a tenth
+dimmer than the unit's usual picture, and their owner takes them for trial runs
+or a wrong setting.</p>
+<h2 id="the-size-of-a-difference-that-means-something">The size of a difference that means something</h2>
+<p>Two kinds of comparison were made in which no setting that matters was
+changed. The table gives the most by which each figure differed in each.</p>
+<div class="table-wrap"><table class="settings-pairs">
+<caption>The most by which each figure differed where no setting that matters was changed</caption>
+<thead><tr><th scope="col">Figure</th><th scope="col" class="num">Frames of one recording</th><th scope="col" class="num">Idle comb off and on</th></tr></thead>
+<tbody>
+<tr><th scope="row">luma at 4.2 MHz</th><td class="num">0.01 dB</td><td class="num">0.00 dB</td></tr>
+<tr><th scope="row">luma gain</th><td class="num">0.06%</td><td class="num">0.07%</td></tr>
+<tr><th scope="row">black level</th><td class="num">0.02 IRE</td><td class="num">0.01 IRE</td></tr>
+<tr><th scope="row">cross-color, still</th><td class="num">0.12%</td><td class="num">0.07%</td></tr>
+<tr><th scope="row">cross-color, moving</th><td class="num">9.24%</td><td class="num">0.09%</td></tr>
+<tr><th scope="row">diagonal luma</th><td class="num">0.01 dB</td><td class="num">0.00 dB</td></tr>
+<tr><th scope="row">color gain</th><td class="num">0.12%</td><td class="num">0.06%</td></tr>
+<tr><th scope="row">hue</th><td class="num">0.15°</td><td class="num">0.02°</td></tr>
+<tr><th scope="row">color error</th><td class="num">0.18%</td><td class="num">0.04%</td></tr>
+<tr><th scope="row">Y/C delay</th><td class="num">0.1 ns</td><td class="num">0.1 ns</td></tr>
+<tr><th scope="row">2T ringing</th><td class="num">0.03%</td><td class="num">0.03%</td></tr>
+<tr><th scope="row">vertical 300 TVL</th><td class="num">0.09%</td><td class="num">0.04%</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Frames of one recording.</strong> Five
+recordings were each measured at seven moments.
+The picture on the chart is the same each time, so this is how finely the
+measuring itself can tell two pictures apart. The moving pattern is the
+exception: its figure depends on where the pattern happens to be.</li>
+<li><strong>Idle comb off and on.</strong> On S-Video,
+brightness and color come in on separate wires, and a comb filter has
+nothing to separate. Switching the <span aria-describedby="tip-harris-x50" class="dev" data-tip="harris-x50">Harris X50</span>'s on and off there gave two
+recordings as alike as two frames of one.</li>
+</ul>
+<p>A difference between two recordings of the chart that is no larger than these
+means nothing. The table says how finely the measuring can tell two pictures
+apart. It does not say how closely a device repeats itself from one recording
+to the next, so a change only a little larger than these is weak evidence.</p>
+<p>In the tables below, a change is given as the figure before and the figure
+after. "Same" means that the figure moved no more than it does between the
+frames of one recording, or that both are printed alike.</p>
+<h2 id="comb-filters-on-composite-input">Comb filters on composite input</h2>
+<p>A comb filter tells color from fine detail by comparing nearby lines, or one
+picture with the next.
+<a href="../explainers/comb-filters.html">Color and brightness: comb filters</a> shows how.</p>
+<h3 id="harris-x50-and-snell--wilcox-mach-hd-one-comb-setting">Harris X50 and Snell &amp; Wilcox MACH HD: one comb setting</h3>
+<div class="table-wrap"><table class="settings-pairs">
+<caption>One setting changed at a time, composite input: each figure before and after</caption>
+<thead><tr><th scope="col">Kept the same</th><th scope="col" class="num">Cross-color, still</th><th scope="col" class="num">Cross-color, moving</th><th scope="col" class="num">Diagonal luma</th><th scope="col" class="num">Chroma −3 dB point</th><th scope="col" class="num">Y/C delay</th></tr></thead>
+<tbody>
+<tr class="group"><th scope="colgroup" colspan="6"><span class="dev" data-tip="harris-x50" aria-describedby="tip-harris-x50" tabindex="0">Harris X50</span>. 3D Comb Decoding: Off → On</th></tr>
+<tr><th scope="row" class="kept">Analog TBC: Off</th><td class="num">75% → 0.0%</td><td class="num quiet">same</td><td class="num">−24 dB → +0.2 dB</td><td class="num">0.55 MHz → 1.35 MHz</td><td class="num">+28 ns → +15 ns</td></tr>
+<tr><th scope="row" class="kept">Analog TBC: On</th><td class="num">75% → 0.1%</td><td class="num quiet">same</td><td class="num">−24 dB → +0.2 dB</td><td class="num">0.55 MHz → 1.35 MHz</td><td class="num">+28 ns → +15 ns</td></tr>
+<tr class="group"><th scope="colgroup" colspan="6"><span class="dev" data-tip="snell-wilcox-mach-hd" aria-describedby="tip-snell-wilcox-mach-hd" tabindex="0">Snell &amp; Wilcox MACH HD</span>. Comb filter: Off → On</th></tr>
+<tr><th scope="row" class="kept">Analog pedestal in: On; Analog ACC: Off; Analog CTI: Off; Analog NR: Off</th><td class="num">92% → 0.3%</td><td class="num quiet">same</td><td class="num">−24 dB → −0.4 dB</td><td class="num">0.54 MHz → 1.45 MHz</td><td class="num">+10 ns → +3 ns</td></tr>
+</tbody></table></div>
+<figure class="crops crops-burst_300TVL"><div class="crop-row"><div class="crop"><img src="../assets/img/evaluation/by_setting/cvbs_x50-combOff-tbcOff_burst_300TVL.png" width="193" height="175" alt="The 300 tv-line burst as recorded through the Harris X50, composite input, 3D Comb Decoding: Off" loading="lazy"><div class="crop-under" style="max-width:193px"><span class="crop-name"><span class="dev" data-tip="harris-x50" aria-describedby="tip-harris-x50" tabindex="0">Harris X50</span></span> <span class="crop-input">3D Comb Decoding: Off</span> <span class="crop-fig">cross-color, still: 75%</span></div></div><div class="crop"><img src="../assets/img/evaluation/by_setting/cvbs_x50-combOn-tbcOff_burst_300TVL.png" width="193" height="175" alt="The 300 tv-line burst as recorded through the Harris X50, composite input, 3D Comb Decoding: On" loading="lazy"><div class="crop-under" style="max-width:193px"><span class="crop-name"><span class="dev" data-tip="harris-x50" aria-describedby="tip-harris-x50" tabindex="0">Harris X50</span></span> <span class="crop-input">3D Comb Decoding: On</span> <span class="crop-fig">cross-color, still: 0.0%</span></div></div><div class="crop"><img src="../assets/img/evaluation/by_setting/cvbs_machhd-pedOn-combOff-accOff-ctiOff-nrOff_burst_300TVL.png" width="193" height="175" alt="The 300 tv-line burst as recorded through the Snell &amp; Wilcox MACH HD, composite input, Comb filter: Off" loading="lazy"><div class="crop-under" style="max-width:193px"><span class="crop-name"><span class="dev" data-tip="snell-wilcox-mach-hd" aria-describedby="tip-snell-wilcox-mach-hd" tabindex="0">Snell &amp; Wilcox MACH HD</span></span> <span class="crop-input">Comb filter: Off</span> <span class="crop-fig">cross-color, still: 92%</span></div></div><div class="crop"><img src="../assets/img/evaluation/by_setting/cvbs_machhd-pedOn-combOn-accOff-ctiOff-nrOff_burst_300TVL.png" width="193" height="175" alt="The 300 tv-line burst as recorded through the Snell &amp; Wilcox MACH HD, composite input, Comb filter: On" loading="lazy"><div class="crop-under" style="max-width:193px"><span class="crop-name"><span class="dev" data-tip="snell-wilcox-mach-hd" aria-describedby="tip-snell-wilcox-mach-hd" tabindex="0">Snell &amp; Wilcox MACH HD</span></span> <span class="crop-input">Comb filter: On</span> <span class="crop-fig">cross-color, still: 0.3%</span></div></div></div><figcaption>The slanted burst at 300 TV lines through two devices, each with its comb setting off and then on. The chart has only black and white here. The figure is measured on the worse of the chart's two slanted bursts.</figcaption></figure>
+<p><strong>On composite, false color on a still picture depends on this setting.</strong> With
+it off, both devices turn still slanted detail into strong false color, as
+most of the devices on <a href="composite-decoding.html">Composite in</a> do.
+With it on, almost none is left, and the slanted detail itself comes back.
+The finest color detail comes through better as well.</p>
+<h3 id="harris-x75-a3d-frame-field-and-line-combs">Harris X75-A3D: frame, field and line combs</h3>
+<p>This unit has three comb settings, and each can be on or off by itself.</p>
+<figure class="crops crops-burst_300TVL"><div class="crop-row"><div class="crop"><img src="../assets/img/evaluation/by_setting/cvbs_x75a3d-frameCombOff-fieldCombOff-lineCombOff-tbcOff_burst_300TVL.png" width="193" height="175" alt="The 300 tv-line burst as recorded through the Harris X75-A3D, composite input, Frame Comb: Off; Field Comb: Off; Line Comb: Off" loading="lazy"><div class="crop-under" style="max-width:193px"><span class="crop-name"><span class="dev" data-tip="harris-x75-a3d" aria-describedby="tip-harris-x75-a3d" tabindex="0">Harris X75-A3D</span></span> <span class="crop-input">Frame Comb: Off; Field Comb: Off; Line Comb: Off</span> <span class="crop-fig">cross-color, still: 85%</span></div></div><div class="crop"><img src="../assets/img/evaluation/by_setting/cvbs_x75a3d-frameCombOff-fieldCombOff-lineCombOn-tbcOff_burst_300TVL.png" width="193" height="175" alt="The 300 tv-line burst as recorded through the Harris X75-A3D, composite input, Frame Comb: Off; Field Comb: Off; Line Comb: On" loading="lazy"><div class="crop-under" style="max-width:193px"><span class="crop-name"><span class="dev" data-tip="harris-x75-a3d" aria-describedby="tip-harris-x75-a3d" tabindex="0">Harris X75-A3D</span></span> <span class="crop-input">Frame Comb: Off; Field Comb: Off; Line Comb: On</span> <span class="crop-fig">cross-color, still: 93%</span></div></div><div class="crop"><img src="../assets/img/evaluation/by_setting/cvbs_x75a3d-frameCombOff-fieldCombOn-lineCombOff-tbcOff_burst_300TVL.png" width="193" height="175" alt="The 300 tv-line burst as recorded through the Harris X75-A3D, composite input, Frame Comb: Off; Field Comb: On; Line Comb: Off" loading="lazy"><div class="crop-under" style="max-width:193px"><span class="crop-name"><span class="dev" data-tip="harris-x75-a3d" aria-describedby="tip-harris-x75-a3d" tabindex="0">Harris X75-A3D</span></span> <span class="crop-input">Frame Comb: Off; Field Comb: On; Line Comb: Off</span> <span class="crop-fig">cross-color, still: 79%</span></div></div><div class="crop"><img src="../assets/img/evaluation/by_setting/cvbs_x75a3d-frameCombOn-fieldCombOff-lineCombOff-tbcOff_burst_300TVL.png" width="193" height="175" alt="The 300 tv-line burst as recorded through the Harris X75-A3D, composite input, Frame Comb: On; Field Comb: Off; Line Comb: Off" loading="lazy"><div class="crop-under" style="max-width:193px"><span class="crop-name"><span class="dev" data-tip="harris-x75-a3d" aria-describedby="tip-harris-x75-a3d" tabindex="0">Harris X75-A3D</span></span> <span class="crop-input">Frame Comb: On; Field Comb: Off; Line Comb: Off</span> <span class="crop-fig">cross-color, still: 0.3%</span></div></div></div><figcaption>The same burst through the <span class="dev" data-tip="harris-x75-a3d" aria-describedby="tip-harris-x75-a3d">Harris X75-A3D</span> with all three combs off, and with each of them on alone.</figcaption></figure>
+<div class="table-wrap"><table class="settings-pairs">
+<caption>One setting changed at a time, composite input: each figure before and after</caption>
+<thead><tr><th scope="col">Kept the same</th><th scope="col" class="num">Cross-color, still</th><th scope="col" class="num">Cross-color, moving</th><th scope="col" class="num">Diagonal luma</th><th scope="col" class="num">Luma at 4.2 MHz</th></tr></thead>
+<tbody>
+<tr class="group"><th scope="colgroup" colspan="5"><span class="dev" data-tip="harris-x75-a3d" aria-describedby="tip-harris-x75-a3d" tabindex="0">Harris X75-A3D</span>. Frame Comb: Off → On</th></tr>
+<tr><th scope="row" class="kept">Field Comb: Off; Line Comb: Off; TBC Mode: Off</th><td class="num">85% → 0.3%</td><td class="num quiet">same</td><td class="num">−12 dB → 0.0 dB</td><td class="num">−2.0 dB → 0.0 dB</td></tr>
+<tr><th scope="row" class="kept">Field Comb: Off; Line Comb: On; TBC Mode: Off</th><td class="num">93% → 0.3%</td><td class="num quiet">same</td><td class="num">−26 dB → 0.0 dB</td><td class="num quiet">same</td></tr>
+<tr><th scope="row" class="kept">Field Comb: On; Line Comb: Off; TBC Mode: Off</th><td class="num">79% → 0.3%</td><td class="num">34% → 49%</td><td class="num">−4.3 dB → 0.0 dB</td><td class="num quiet">same</td></tr>
+<tr><th scope="row" class="kept">Field Comb: On; Line Comb: On; TBC Mode: Off</th><td class="num">81% → 0.2%</td><td class="num quiet">same</td><td class="num">−9.7 dB → 0.0 dB</td><td class="num quiet">same</td></tr>
+<tr class="group"><th scope="colgroup" colspan="5"><span class="dev" data-tip="harris-x75-a3d" aria-describedby="tip-harris-x75-a3d" tabindex="0">Harris X75-A3D</span>. Field Comb: Off → On</th></tr>
+<tr><th scope="row" class="kept">Frame Comb: Off; Line Comb: Off; TBC Mode: Off</th><td class="num">85% → 79%</td><td class="num">44% → 34%</td><td class="num">−12 dB → −4.3 dB</td><td class="num">−2.0 dB → 0.0 dB</td></tr>
+<tr><th scope="row" class="kept">Frame Comb: Off; Line Comb: On; TBC Mode: Off</th><td class="num">93% → 81%</td><td class="num quiet">same</td><td class="num">−26 dB → −9.7 dB</td><td class="num quiet">same</td></tr>
+<tr><th scope="row" class="kept">Frame Comb: On; Line Comb: Off; TBC Mode: Off</th><td class="num quiet">same</td><td class="num quiet">same</td><td class="num quiet">same</td><td class="num quiet">same</td></tr>
+<tr><th scope="row" class="kept">Frame Comb: On; Line Comb: On; TBC Mode: Off</th><td class="num quiet">same</td><td class="num quiet">same</td><td class="num quiet">same</td><td class="num quiet">same</td></tr>
+<tr class="group"><th scope="colgroup" colspan="5"><span class="dev" data-tip="harris-x75-a3d" aria-describedby="tip-harris-x75-a3d" tabindex="0">Harris X75-A3D</span>. Line Comb: Off → On</th></tr>
+<tr><th scope="row" class="kept">Frame Comb: Off; Field Comb: Off; TBC Mode: Off</th><td class="num">85% → 93%</td><td class="num quiet">same</td><td class="num">−12 dB → −26 dB</td><td class="num">−2.0 dB → 0.0 dB</td></tr>
+<tr><th scope="row" class="kept">Frame Comb: Off; Field Comb: On; TBC Mode: Off</th><td class="num">79% → 81%</td><td class="num">34% → 47%</td><td class="num">−4.3 dB → −9.7 dB</td><td class="num quiet">same</td></tr>
+<tr><th scope="row" class="kept">Frame Comb: On; Field Comb: Off; TBC Mode: Off</th><td class="num quiet">same</td><td class="num quiet">same</td><td class="num quiet">same</td><td class="num quiet">same</td></tr>
+<tr><th scope="row" class="kept">Frame Comb: On; Field Comb: On; TBC Mode: Off</th><td class="num quiet">same</td><td class="num">49% → 38%</td><td class="num quiet">same</td><td class="num quiet">same</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>The frame comb does the work on a still picture.</strong> With it on, the other
+two settings change nothing in the still figures. With it off, no
+combination of the other two brings false color on still slanted detail
+below
+79%.</li>
+<li><strong>Any one of the three restores the finest upright detail.</strong> With all three
+off the unit passes 4.2 MHz at
+−2.0 dB,
+and with any of them on it loses nothing there.</li>
+</ul>
+<h3 id="the-moving-pattern">The moving pattern</h3>
+<p>No setting cleans the moving pattern. Over all the composite recordings, its
+false color runs from 23% to 63%. A frame comb
+compares one picture with the next, and where the picture has moved in
+between, the two do not match.</p>
+<h2 id="tbc-settings">TBC settings</h2>
+<p><a href="what-tbc-on-changes.html">What &quot;TBC on&quot; does to a clean signal</a> compares
+devices with their time base corrector off and on. For two of them more than
+one setting differed between the recordings on that page. These pairs differ
+in one.</p>
+<div class="table-wrap"><table class="settings-pairs">
+<caption>One setting changed at a time, composite input: each figure before and after</caption>
+<thead><tr><th scope="col">Kept the same</th><th scope="col" class="num">Luma at 4.2 MHz</th><th scope="col" class="num">Cross-color, still</th><th scope="col" class="num">Diagonal luma</th><th scope="col" class="num">Chroma −3 dB point</th></tr></thead>
+<tbody>
+<tr class="group"><th scope="colgroup" colspan="5"><span class="dev" data-tip="harris-x50" aria-describedby="tip-harris-x50" tabindex="0">Harris X50</span>. Analog TBC: Off → On</th></tr>
+<tr><th scope="row" class="kept">3D Comb Decoding: Off</th><td class="num quiet">same</td><td class="num quiet">same</td><td class="num quiet">same</td><td class="num quiet">same</td></tr>
+<tr><th scope="row" class="kept">3D Comb Decoding: On</th><td class="num quiet">same</td><td class="num quiet">same</td><td class="num quiet">same</td><td class="num quiet">same</td></tr>
+<tr class="group"><th scope="colgroup" colspan="5"><span class="dev" data-tip="harris-x75-a3d" aria-describedby="tip-harris-x75-a3d" tabindex="0">Harris X75-A3D</span>. TBC Mode: Off → On</th></tr>
+<tr><th scope="row" class="kept">Frame Comb: Off; Field Comb: Off; Line Comb: Off</th><td class="num">−2.0 dB → −11.9 dB</td><td class="num">85% → 95%</td><td class="num">−12 dB → −51 dB</td><td class="num">1.22 MHz → 0.61 MHz</td></tr>
+<tr class="group"><th scope="colgroup" colspan="5"><span class="dev" data-tip="leitch-x75-pqm" aria-describedby="tip-leitch-x75-pqm" tabindex="0">Leitch X75-PQM</span>. TBC Mode: Off → On</th></tr>
+<tr><th scope="row" class="kept">no other setting is named</th><td class="num">−0.5 dB → −21.0 dB</td><td class="num">93% → 100%</td><td class="num">−24 dB → −66 dB</td><td class="num">1.03 MHz → 1.11 MHz</td></tr>
+</tbody></table></div>
+<figure class="crops crops-wedge"><div class="crop-row"><div class="crop"><img src="../assets/img/evaluation/by_setting/cvbs_x75a3d-frameCombOff-fieldCombOff-lineCombOff-tbcOff_wedge.png" width="161" height="477" alt="The frequency wedge as recorded through the Harris X75-A3D, composite input, TBC Mode: Off" loading="lazy"><div class="crop-under" style="max-width:170px"><span class="crop-name"><span class="dev" data-tip="harris-x75-a3d" aria-describedby="tip-harris-x75-a3d" tabindex="0">Harris X75-A3D</span></span> <span class="crop-input">TBC Mode: Off</span> <span class="crop-fig">luma at 4.2 MHz: −2.0 dB</span></div></div><div class="crop"><img src="../assets/img/evaluation/by_setting/cvbs_x75a3d-frameCombOff-fieldCombOff-lineCombOff-tbcOn_wedge.png" width="158" height="477" alt="The frequency wedge as recorded through the Harris X75-A3D, composite input, TBC Mode: On" loading="lazy"><div class="crop-under" style="max-width:170px"><span class="crop-name"><span class="dev" data-tip="harris-x75-a3d" aria-describedby="tip-harris-x75-a3d" tabindex="0">Harris X75-A3D</span></span> <span class="crop-input">TBC Mode: On</span> <span class="crop-fig">luma at 4.2 MHz: −11.9 dB</span></div></div><div class="crop"><img src="../assets/img/evaluation/by_setting/cvbs_dps470-syncmodeSyn-tbcNormal_wedge.png" width="158" height="477" alt="The frequency wedge as recorded through the DPS 470, composite input, Sync Mode: Synchronizer; TBC Mode: Normal" loading="lazy"><div class="crop-under" style="max-width:170px"><span class="crop-name"><span class="dev" data-tip="dps-470" aria-describedby="tip-dps-470" tabindex="0">DPS 470</span></span> <span class="crop-input">Sync Mode: Synchronizer; TBC Mode: Normal</span> <span class="crop-fig">luma at 4.2 MHz: 0.0 dB</span></div></div><div class="crop"><img src="../assets/img/evaluation/by_setting/cvbs_dps470-syncmodeTbc-tbcNormal_wedge.png" width="158" height="477" alt="The frequency wedge as recorded through the DPS 470, composite input, Sync Mode: TBC; TBC Mode: Normal" loading="lazy"><div class="crop-under" style="max-width:170px"><span class="crop-name"><span class="dev" data-tip="dps-470" aria-describedby="tip-dps-470" tabindex="0">DPS 470</span></span> <span class="crop-input">Sync Mode: TBC; TBC Mode: Normal</span> <span class="crop-fig">luma at 4.2 MHz: −4.1 dB</span></div></div></div><figcaption>The frequency wedge, in which the stripes get finer from top to bottom. The <span class="dev" data-tip="harris-x75-a3d" aria-describedby="tip-harris-x75-a3d">Harris X75-A3D</span> with all its combs off, its TBC Mode off and then on; the <span class="dev" data-tip="dps-470" aria-describedby="tip-dps-470">DPS 470</span> with its Sync Mode at Synchronizer and then at TBC.</figcaption></figure>
+<ul>
+<li><strong><span aria-describedby="tip-harris-x50" class="dev" data-tip="harris-x50">Harris X50</span>.</strong> Nothing changes that was measured, with its comb on or off,
+except where the picture sits.</li>
+<li><strong><span aria-describedby="tip-harris-x75-a3d" class="dev" data-tip="harris-x75-a3d">Harris X75-A3D</span>.</strong> The corrector costs fine detail by itself, not only
+because the combs have to be off while it is on. With the combs off in both
+recordings, switching it on takes another
+9.92 dB
+at 4.2 MHz and softens the color. It also moves the color sideways, by
+67.4 ns.</li>
+<li><strong><span aria-describedby="tip-leitch-x75-pqm" class="dev" data-tip="leitch-x75-pqm">Leitch X75-PQM</span>.</strong> This is the largest loss of detail on the page:
+20.56 dB at 4.2 MHz.</li>
+</ul>
+<h3 id="dps-470-sync-mode-and-tbc-mode">DPS 470: Sync Mode and TBC Mode</h3>
+<div class="table-wrap"><table class="settings-pairs">
+<caption>One setting changed at a time: each figure before and after</caption>
+<thead><tr><th scope="col">Kept the same</th><th scope="col" class="num">Luma at 4.2 MHz</th><th scope="col" class="num">Diagonal luma</th><th scope="col" class="num">Chroma −3 dB point</th><th scope="col" class="num">2T ringing</th></tr></thead>
+<tbody>
+<tr class="group"><th scope="colgroup" colspan="5"><span class="dev" data-tip="dps-470" aria-describedby="tip-dps-470" tabindex="0">DPS 470</span>. Sync Mode: Synchronizer → TBC</th></tr>
+<tr><th scope="row" class="kept">Composite; TBC Mode: Normal</th><td class="num">0.0 dB → −4.1 dB</td><td class="num">−24 dB → −48 dB</td><td class="num">1.18 MHz → 0.67 MHz</td><td class="num">0.2% → 5.2%</td></tr>
+<tr><th scope="row" class="kept">S-Video; TBC Mode: Normal</th><td class="num quiet">same</td><td class="num quiet">same</td><td class="num quiet">same</td><td class="num">0.8% → 0.7%</td></tr>
+<tr class="group"><th scope="colgroup" colspan="5"><span class="dev" data-tip="dps-470" aria-describedby="tip-dps-470" tabindex="0">DPS 470</span>. TBC Mode: Normal → Extreme</th></tr>
+<tr><th scope="row" class="kept">Composite; Sync Mode: TBC</th><td class="num quiet">same</td><td class="num">−48 dB → −49 dB</td><td class="num quiet">same</td><td class="num">5.2% → 5.4%</td></tr>
+<tr><th scope="row" class="kept">S-Video; Sync Mode: TBC</th><td class="num quiet">same</td><td class="num quiet">same</td><td class="num quiet">same</td><td class="num">0.7% → 0.6%</td></tr>
+</tbody></table></div>
+<p><strong>On composite the Sync Mode makes the difference and the TBC Mode does
+not.</strong> Set to TBC, the Sync Mode costs
+4.04 dB
+at 4.2 MHz and adds ringing beside sharp edges. The TBC Mode, Normal or
+Extreme, changes almost nothing on this chart. The unit's manual gives it for
+kinds of deck: Normal is "used for high-end broadcast
+VCRs"⁠<sup class="cite">[<a href="#src-1">1</a>, p. 32]</sup> and the other choice is for "home type or extreme
+head switch VCRs".⁠<sup class="cite">[<a href="#src-1">1</a>, p. 32]</sup> There is no deck here. On S-Video
+neither setting moves a figure in the table by more than one in its last
+digit.</p>
+<h2 id="levels-color-noise-and-scaling-the-snell--wilcox-mach-hd">Levels, color, noise and scaling: the Snell &amp; Wilcox MACH HD</h2>
+<p>This unit was recorded with its pedestal, color gain (ACC), color edges (CTI)
+and noise reduction (NR) switched one at a time.</p>
+<div class="table-wrap"><table class="settings-pairs">
+<caption>One setting changed at a time, composite input: each figure before and after</caption>
+<thead><tr><th scope="col">Kept the same</th><th scope="col" class="num">Black level</th><th scope="col" class="num">Luma gain</th><th scope="col" class="num">Color gain</th><th scope="col" class="num">Chroma −3 dB point</th></tr></thead>
+<tbody>
+<tr class="group"><th scope="colgroup" colspan="5"><span class="dev" data-tip="snell-wilcox-mach-hd" aria-describedby="tip-snell-wilcox-mach-hd" tabindex="0">Snell &amp; Wilcox MACH HD</span>. Analog pedestal in: Off → On</th></tr>
+<tr><th scope="row" class="kept">Comb filter: Off; Analog ACC: Off; Analog CTI: Off; Analog NR: Off</th><td class="num">+7.5 IRE → −0.1 IRE</td><td class="num">−6.3% → +1.2%</td><td class="num">−9.2% → −1.8%</td><td class="num quiet">same</td></tr>
+<tr class="group"><th scope="colgroup" colspan="5"><span class="dev" data-tip="snell-wilcox-mach-hd" aria-describedby="tip-snell-wilcox-mach-hd" tabindex="0">Snell &amp; Wilcox MACH HD</span>. Analog ACC: Off → On</th></tr>
+<tr><th scope="row" class="kept">Analog pedestal in: On; Comb filter: On; Analog CTI: Off; Analog NR: Off</th><td class="num quiet">same</td><td class="num quiet">same</td><td class="num">−1.6% → +1.8%</td><td class="num quiet">same</td></tr>
+<tr class="group"><th scope="colgroup" colspan="5"><span class="dev" data-tip="snell-wilcox-mach-hd" aria-describedby="tip-snell-wilcox-mach-hd" tabindex="0">Snell &amp; Wilcox MACH HD</span>. Analog CTI: Off → On</th></tr>
+<tr><th scope="row" class="kept">Analog pedestal in: On; Comb filter: On; Analog ACC: Off; Analog NR: Off</th><td class="num quiet">same</td><td class="num quiet">same</td><td class="num quiet">same</td><td class="num">1.45 MHz → &gt;1.5 MHz</td></tr>
+<tr class="group"><th scope="colgroup" colspan="5"><span class="dev" data-tip="snell-wilcox-mach-hd" aria-describedby="tip-snell-wilcox-mach-hd" tabindex="0">Snell &amp; Wilcox MACH HD</span>. Analog NR: Off → On</th></tr>
+<tr><th scope="row" class="kept">Analog pedestal in: On; Comb filter: On; Analog ACC: Off; Analog CTI: Off</th><td class="num quiet">same</td><td class="num quiet">same</td><td class="num quiet">same</td><td class="num quiet">same</td></tr>
+</tbody></table></div>
+<figure class="crops crops-levels"><div class="crop-row"><div class="crop"><img src="../assets/img/evaluation/by_setting/cvbs_machhd-pedOff-combOff-accOff-ctiOff-nrOff_levels.png" width="375" height="116" alt="The white, gray and black cells as recorded through the Snell &amp; Wilcox MACH HD, composite input, Analog pedestal in: Off" loading="lazy"><div class="crop-under" style="max-width:375px"><span class="crop-name"><span class="dev" data-tip="snell-wilcox-mach-hd" aria-describedby="tip-snell-wilcox-mach-hd" tabindex="0">Snell &amp; Wilcox MACH HD</span></span> <span class="crop-input">Analog pedestal in: Off</span> <span class="crop-fig">black level: +7.5 IRE</span></div></div><div class="crop"><img src="../assets/img/evaluation/by_setting/cvbs_machhd-pedOn-combOff-accOff-ctiOff-nrOff_levels.png" width="375" height="116" alt="The white, gray and black cells as recorded through the Snell &amp; Wilcox MACH HD, composite input, Analog pedestal in: On" loading="lazy"><div class="crop-under" style="max-width:375px"><span class="crop-name"><span class="dev" data-tip="snell-wilcox-mach-hd" aria-describedby="tip-snell-wilcox-mach-hd" tabindex="0">Snell &amp; Wilcox MACH HD</span></span> <span class="crop-input">Analog pedestal in: On</span> <span class="crop-fig">black level: −0.1 IRE</span></div></div></div><figcaption>The chart's white, gray and black cells through the <span class="dev" data-tip="snell-wilcox-mach-hd" aria-describedby="tip-snell-wilcox-mach-hd">Snell &amp; Wilcox MACH HD</span> with its pedestal setting off and then on.</figcaption></figure>
+<ul>
+<li><strong>Analog pedestal in.</strong> An NTSC signal has its black raised a little, by a
+step called setup or pedestal. With the setting on, the unit takes the step
+out and black is where it belongs. With it off, black measures
++7.5 IRE, which is
+the size of the step.
+<a href="levels-and-clipping.html">Levels: setup, gain and clipping</a> has more on it.</li>
+<li><strong>Analog ACC.</strong> It raises the color gain by
+3.39%
+and changes nothing else.</li>
+<li><strong>Analog CTI.</strong> It lets slightly finer color detail through.</li>
+<li><strong>Analog NR.</strong> The noise reduction changes nothing here. The chart comes
+clean from its generator, so there is hardly any noise to reduce.</li>
+<li><strong>Sync Mode.</strong> "When Sync Mode is On, the scaling filters are disabled
+giving transparent operation".⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://web.archive.org/web/20250905155150/https://wwwapps.grassvalley.com/docs/Manuals/sam/conversion_restoration/Mach-HD_V4_Operation.pdf#page=37" rel="noopener">p. 37</a>]</sup> With it off, the
+filters soften detail from line to line. On composite, stripes at 300 TV
+lines down the picture keep 39% of
+their strength, against 100% in the recording named for Sync
+Mode on. Slanted detail stands at −9.2 dB, against
+−0.1 dB. S-Video shows the same. These recordings
+differ in other settings too, so they are not in the table.</li>
+</ul>
+<h2 id="the-signal-played-back-from-a-recording">The signal played back from a recording</h2>
+<p>One recording of the chart did not come from the generator directly. The
+generator's signal had been recorded, and a Red Pitaya Stemlab 125-14 played
+it back into the <span aria-describedby="tip-snell-wilcox-mach-hd" class="dev" data-tip="snell-wilcox-mach-hd">Snell &amp; Wilcox MACH HD</span>. If that gave the same picture, a signal could be
+kept and used again without its generator.</p>
+<div class="table-wrap"><table class="settings-pairs">
+<caption>The chart sent by its generator and played back from a recording, through the Snell &amp; Wilcox MACH HD, composite input</caption>
+<thead><tr><th scope="col">Figure</th><th scope="col" class="num">From the generator</th><th scope="col" class="num">Played back</th></tr></thead>
+<tbody>
+<tr><th scope="row">luma at 4.2 MHz</th><td class="num">−0.2 dB</td><td class="num">−2.0 dB</td></tr>
+<tr><th scope="row">luma gain</th><td class="num">−1.7%</td><td class="num">−1.3%</td></tr>
+<tr><th scope="row">black level</th><td class="num">−0.2 IRE</td><td class="num">+9.1 IRE</td></tr>
+<tr><th scope="row">cross-color, still</th><td class="num">0.4%</td><td class="num">0.6%</td></tr>
+<tr><th scope="row">cross-color, moving</th><td class="num">28%</td><td class="num">28%</td></tr>
+<tr><th scope="row">diagonal luma</th><td class="num">−0.1 dB</td><td class="num">−1.6 dB</td></tr>
+<tr><th scope="row">color gain</th><td class="num">+1.8%</td><td class="num">−7.0%</td></tr>
+<tr><th scope="row">hue</th><td class="num">0.0°</td><td class="num">−1.2°</td></tr>
+<tr><th scope="row">color error</th><td class="num">0.9%</td><td class="num">2.9%</td></tr>
+<tr><th scope="row">Y/C delay</th><td class="num">+7 ns</td><td class="num">−3 ns</td></tr>
+<tr><th scope="row">2T ringing</th><td class="num">0.4%</td><td class="num">0.1%</td></tr>
+<tr><th scope="row">vertical 300 TVL</th><td class="num">100%</td><td class="num">95%</td></tr>
+<tr><th scope="row">clipping</th><td class="num">none</td><td class="num">white clipped</td></tr>
+</tbody></table></div>
+<p>Against the direct recording, the playback loses fine detail, weakens the
+color, turns the hue a little, puts the color a little earlier and clips
+white. Its black is raised, as it is with the unit's pedestal setting off.</p>
+<h2 id="limitations">Limitations</h2>
+<p>This page cannot tell you:</p>
+<ul>
+<li><strong>What any of these settings does to a tape.</strong> The signal is steady and
+clean. A corrector, a color gain control and a noise reducer are made for
+signals that are neither.</li>
+<li><strong>How surely a small change belongs to its setting.</strong> Each pair was made
+once. A change just above the spread of one recording's frames is not proof
+that the setting made it.</li>
+<li><strong>What a setting does on another device.</strong> Two controls with one name can
+do different things, as the TBC settings above show.</li>
+</ul>
+<p><a href="../data/sw2_2026-12-25/settings.json">The figures for every recording on this page</a> are published
+with the site as one file.</p>
+
+<div class="tips" hidden><div id="tip-harris-x50"><p class="tip-head">Harris X50</p><p class="tip-none">Its settings differ from recording to recording on this page, and are given beside each.</p><p class="tip-more"><a href="device-settings.html#harris-x50">What each setting does</a></p></div><div id="tip-snell-wilcox-mach-hd"><p class="tip-head">Snell &amp; Wilcox MACH HD</p><p class="tip-none">Its settings differ from recording to recording on this page, and are given beside each.</p><p class="tip-more"><a href="device-settings.html#snell--wilcox-mach-hd">What each setting does</a></p></div><div id="tip-harris-x75-a3d"><p class="tip-head">Harris X75-A3D</p><p class="tip-none">Its settings differ from recording to recording on this page, and are given beside each.</p><p class="tip-more"><a href="device-settings.html#harris-x75-a3d">What each setting does</a></p></div><div id="tip-leitch-x75-pqm"><p class="tip-head">Leitch X75-PQM</p><p class="tip-none">Its settings differ from recording to recording on this page, and are given beside each.</p><p class="tip-more"><a href="device-settings.html#leitch-x75-pqm">What each setting does</a></p></div><div id="tip-dps-470"><p class="tip-head">DPS 470</p><p class="tip-none">Its settings differ from recording to recording on this page, and are given beside each.</p><p class="tip-more"><a href="device-settings.html#dps-470">What each setting does</a></p></div></div>
+      </div>
+      <section class="sources-block" aria-labelledby="sources">
+        <h2 id="sources">Sources</h2>
+        <p class="sources-note">Page numbers are those of the copies in this project's reference library, counted from the first page of the file. Where a linked copy numbers its pages differently, the link opens the right page. Every source the series uses is on the <a href="../reference/sources.html">sources page</a>.</p>
+<ol class="sources">
+<li id="src-1"><span class="source-cite">Digital Processing Systems Inc. <em>DPS-470 Digital Component AV Synchronizer: Operator's Manual.</em> Rev. 1.41 (DPS part number 707-470), copyright 1998; this printing is dated April 2000.</span> <span class="source-nolink">Not linked: No copy was found on a site these pages link to. The maker&#x27;s list of its user guides, as the Internet Archive holds it, names the file, and the file itself was never captured. The copy read is the one that came with the unit&#x27;s owner&#x27;s papers.</span> <span class="source-pages">Cited here: p. 32. The printed page number is ours less 9.</span></li>
+<li id="src-2"><span class="source-cite">Snell Limited. <em>User Instruction Manual: Mach HD (Version 4). HD &amp; SD Motion Compensated Standards Converter with Synchronizer, Up, Down, and Cross Conversion.</em> Issue 1 Rev 1, 2011.</span> <a class="source-link" href="https://web.archive.org/web/20250905155150/https://wwwapps.grassvalley.com/docs/Manuals/sam/conversion_restoration/Mach-HD_V4_Operation.pdf" rel="noopener">Read it at the Internet Archive</a>. <span class="source-pages">Cited here: p. 37. The printed page number is ours less 1.</span></li>
+</ol>
+      </section>
+      <nav class="onward" aria-labelledby="see-also">
+        <h2 id="see-also">See also</h2>
+        <ul>
+<li><span class="onward-why">Next</span> <a href="all-results.html">All results</a><span class="onward-what">The full table for all 34 captures, the settings behind each, where the picture sat, how the bands were set, and what none of this shows.</span></li>
+<li><span class="onward-why">Before this</span> <a href="s-video-and-the-capture-card.html">S-Video in, and the capture card alone</a><span class="onward-what">With brightness and color on separate wires most devices do well, and a capture card on its own is a baseline worth knowing.</span></li>
+<li><span class="onward-why">Related</span> <a href="../explainers/comb-filters.html">Color and brightness: comb filters</a><span class="onward-what">A comb filter tells color from fine detail by comparing each line with its neighbors, with the picture before, or with whichever suits each spot.</span></li>
+<li><span class="onward-why">Related</span> <a href="../explainers/the-time-base-corrector.html">The time base corrector (TBC)</a><span class="onward-what">A device that makes every line wait, then sends them on at a steady beat. What it can and cannot repair, and how it patches a gap.</span></li>
+<li><span class="onward-why">All pages</span> <a href="../index.html">Analog video from the ground up</a></li>
+        </ul>
+      </nav>
+    </article>
+  </main>
+</div>
+<footer class="site-foot">
+  <p><a href="../index.html">Analog video from the ground up</a>. Every figure is cited: see the <a href="../reference/sources.html">sources</a>. The plain words and the engineers' words are in the <a href="../reference/glossary.html">glossary</a>.</p>
+<p>The animations are made with <a href="https://www.manim.community/" rel="noopener">Manim</a>. Code, plans and article sources: <a href="https://github.com/digitalmacgyver/analog-video-explained" rel="noopener">github.com/digitalmacgyver/analog-video-explained</a>.</p><p>The articles, the videos and the code are free to reuse under the MIT License. Quoted passages, the test chart and the scene from the film &#34;Twister&#34; belong to their owners. <a href="https://github.com/digitalmacgyver/analog-video-explained/blob/main/LICENSE" rel="noopener">The license in full</a>.</p>  <p class="quiet">This site sets no cookies and loads nothing from other sites.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

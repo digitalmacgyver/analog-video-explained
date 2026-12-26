@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The test: one chart, one generator, 34 captures | Analog video from the ground up</title>
+<meta name="description" content="What was sent into each device, how the recordings were measured against a perfect copy of the chart, and how the figures are graded.">
+<link rel="canonical" href="https://digitalmacgyver.github.io/analog-video-explained/evaluation/the-test.html">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" href="../assets/fonts/NotoSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="shelf-evaluation">
+<a class="skip" href="#main">Skip to the article</a>
+<header class="site-head">
+  <a class="site-name" href="../index.html">
+    <svg class="mark" viewBox="0 0 64 24" width="48" height="18" aria-hidden="true"><path d="M1 13h6v8h5v-8h4l1-3 1 6 1-6 1 6 1-6 1 3h3l26-11v11h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <span>Analog video from the ground up</span>
+  </a>
+  <nav class="site-nav" aria-label="Sections">
+<a href="../index.html#explainers">Explainers</a>
+<a href="../index.html#measuring-vcrs-tbcs-and-video-processors" aria-current="true">Measurements</a>
+<a href="../index.html#reference">Reference</a>
+  </nav>
+</header>
+<div class="frame has-rail">
+  <nav class="rail" aria-label="On this page, and the rest of the site">
+    <p class="rail-title">On this page</p>
+    <div class="rail-scroll">
+    <ol class="rail-toc">
+<li><a href="#the-signal-chain">The signal chain</a></li>
+<li><a href="#the-test-chart">The test chart</a></li>
+<li><a href="#the-measurement-procedure">The measurement procedure</a></li>
+<li><a href="#the-devices-under-test">The devices under test</a></li>
+<li><a href="#limitations">Limitations</a></li>
+<li><a href="#sources">Sources</a></li>    </ol>
+    </div>
+    <div class="site-links">
+      <p class="site-links-step">
+<a class="step-prior" href="index.html" title="Overview of the measurements"><span aria-hidden="true">&larr;</span> Prior page</a><a class="step-next" href="reading-the-measures.html" title="Reading the measures">Next page <span aria-hidden="true">&rarr;</span></a>      </p>
+      <p class="site-links-top"><a class="site-links-home" href="../index.html">Analog video from the ground up</a></p>
+      <ul class="site-links-sections">
+<li><a href="../index.html#explainers">Explainers</a></li>
+<li><a href="../index.html#measuring-vcrs-tbcs-and-video-processors" aria-current="true">Measurements</a></li>
+<li><a href="../index.html#reference">Reference</a></li>
+      </ul>
+    </div>
+
+  </nav>
+  <main id="main">
+    <article>
+      <header class="title">
+<p class="kicker">Measurements on a test chart</p>        <h1>The test: one chart, one generator, 34 captures</h1>
+<p class="standfirst">What was sent into each device, how the recordings were measured against a perfect copy of the chart, and how the figures are graded.</p>      </header>
+<aside class="notice" role="note"><strong>This is a test on a perfect signal.</strong> Every figure here was measured on a clean, stable test chart from a signal generator. It shows the ceiling of each device: how faithfully it passes brightness, color and fine detail when nothing is wrong with what it is given. <strong>It does not test time base correction.</strong> No tape was played, so there was no jitter, no dropout and no weak sync to put right. A device can lead these tables and cope badly with a poor tape, and the reverse. The comparisons on real tapes show what some of the same devices do with one.</aside>      <details class="contents">
+        <summary>On this page, and the rest of the site</summary>
+        <ol>
+<li><a href="#the-signal-chain">The signal chain</a></li>
+<li><a href="#the-test-chart">The test chart</a></li>
+<li><a href="#the-measurement-procedure">The measurement procedure</a></li>
+<li><a href="#the-devices-under-test">The devices under test</a></li>
+<li><a href="#limitations">Limitations</a></li>
+<li><a href="#sources">Sources</a></li>        </ol>
+    <div class="site-links">
+      <p class="site-links-step">
+<a class="step-prior" href="index.html" title="Overview of the measurements"><span aria-hidden="true">&larr;</span> Prior page</a><a class="step-next" href="reading-the-measures.html" title="Reading the measures">Next page <span aria-hidden="true">&rarr;</span></a>      </p>
+      <p class="site-links-top"><a class="site-links-home" href="../index.html">Analog video from the ground up</a></p>
+      <ul class="site-links-sections">
+<li><a href="../index.html#explainers">Explainers</a></li>
+<li><a href="../index.html#measuring-vcrs-tbcs-and-video-processors" aria-current="true">Measurements</a></li>
+<li><a href="../index.html#reference">Reference</a></li>
+      </ul>
+    </div>
+
+      </details>
+      <div class="prose">
+
+
+<p>To learn what a device does to a picture, give it a picture you know
+exactly, and compare what comes out. This page describes the picture, the
+wiring and the measuring behind every figure from the chart.</p>
+<h2 id="the-signal-chain">The signal chain</h2>
+<p>One test pattern generator made one chart. The chart went into each device
+as composite and again as S-Video, except for one device that has no
+S-Video input. Each device's output was recorded, and software measured the
+recordings.</p>
+<ol>
+<li><strong>The generator</strong> is a Snell &amp; Wilcox TPG21. It makes its composite
+signal with numbers, to a resolution of ten bits, and puts out the
+standard one volt.⁠<sup class="cite">[<a href="#src-1">1</a>, p. 1; <a href="#src-2">2</a>, <a href="https://download.tek.com/manual/070893802.pdf#page=15" rel="noopener">p. 15</a>]</sup> Nothing in the chain before
+the device under test is a tape or a camera.</li>
+<li><strong>The device under test</strong> takes the signal in on its composite input or
+its S-Video input.</li>
+<li><strong>A capture card</strong> records what the device puts out. Most devices have a
+digital output (SDI), which the card records as it is. Two, the <span aria-describedby="tip-panasonic-es35v" class="dev" data-tip="panasonic-es35v">Panasonic
+ES35V</span> and the <span aria-describedby="tip-datavideo-stc-100" class="dev" data-tip="datavideo-stc-100">DataVideo STC-100</span>, were recorded from analog component
+outputs. The card is a <span aria-describedby="tip-blackmagic-design-decklink-studio-4k" class="dev" data-tip="blackmagic-design-decklink-studio-4k">Blackmagic Design DeckLink Studio 4K</span>, and the
+recordings are ten-bit, 720 pixels by 486 lines.</li>
+<li><strong>Software</strong> finds the chart in each recording, lays a perfect chart over
+it, and measures the differences.⁠<sup class="cite">[<a href="#src-3">3</a>]</sup></li>
+</ol>
+<p>The recordings are sampled 13.5 million times a second, the rate the digital
+video standard gives for brightness, with 720 samples to a
+line.⁠<sup class="cite">[<a href="#src-4">4</a>, <a href="https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.601-7-201103-I!!PDF-E.pdf#page=9" rel="noopener">p. 9</a>]</sup> One sample therefore lasts 74 ns. That is the ruler for
+everything measured in time.</p>
+<p>Two of the thirty-four recordings have no device in them at all. The
+generator was plugged straight into the capture card's own analog inputs.
+They show what the card does unaided, and they are the baseline in
+<a href="s-video-and-the-capture-card.html">S-Video in, and the capture card alone</a>.</p>
+<h2 id="the-test-chart">The test chart</h2>
+<figure class="overview"><div class="overview-picture"><img src="../assets/img/evaluation/overview.png" width="560" height="416" alt="The whole test chart in one recorded frame, with a number beside each part that is measured"><span class="pin" aria-hidden="true" style="left:71.5%;top:49.5%">1</span><span class="pin" aria-hidden="true" style="left:34.0%;top:26.5%">2</span><span class="pin" aria-hidden="true" style="left:66.5%;top:26.5%">2</span><span class="pin" aria-hidden="true" style="left:4.2%;top:16.5%">3</span><span class="pin" aria-hidden="true" style="left:48.0%;top:38.0%">4</span><span class="pin" aria-hidden="true" style="left:8.6%;top:5.2%">5</span><span class="pin" aria-hidden="true" style="left:30.0%;top:93.6%">6</span><span class="pin" aria-hidden="true" style="left:88.2%;top:46.3%">7</span><span class="pin" aria-hidden="true" style="left:10.8%;top:49.4%">8</span></div><ol class="overview-key"><li>Frequency wedge</li><li>Slanted and upright bursts at 300 and 400 TV lines</li><li>Upright burst at 3.58 MHz</li><li>Moving zone plate</li><li>Color patches and gray steps</li><li>Color bursts at 1.0, 0.5 and 1.5 MHz</li><li>Pulses</li><li>Nearly level stripes at 100, 200 and 300 TV lines</li></ol><figcaption>Snell &amp; Wilcox Test Chart #2 in its NTSC version: one frame as recorded through one of the devices on S-Video input, shown small. The numbers are the parts of the chart that are measured.</figcaption></figure>
+<p>The chart is Snell &amp; Wilcox Test Chart #2, a standard pattern of the
+company's TPG20 and TPG21 generators. Its makers describe it as "a general
+purpose TV test chart" for "testing signal processors, mixers, decoders,
+encoders, standard converters and display devices".⁠<sup class="cite">[<a href="#src-1">1</a>, p. 1]</sup> It packs
+many small tests into one picture. These are the ones used here. What each
+part is comes from its makers' description.⁠<sup class="cite">[<a href="#src-1">1</a>, pp. 1–3]</sup> What is read
+from it is the measuring software's choice, and is not always the use its
+makers had in mind.⁠<sup class="cite">[<a href="#src-3">3</a>]</sup></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Part of the chart</th>
+<th>What it is</th>
+<th>What is read from it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Frequency wedge</td>
+<td>Upright stripes, finer down the picture, from 1.5 MHz to 5.5 MHz</td>
+<td>How much fine brightness detail comes through</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Slanted and upright bursts</td>
+<td>Stripes at 300 and 400 TV lines, upright and on the slant</td>
+<td>Fine detail on the slant, and false color made from it</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Upright burst at 3.58 MHz</td>
+<td>Stripes at the color ripple's own frequency</td>
+<td>False color from detail a decoder cannot tell from color. The report measures this and four other upright bursts and gives the worst</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Moving zone plate</td>
+<td>Rings that travel across the picture</td>
+<td>The same, on something that moves</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Color patches and gray steps</td>
+<td>Blocks of color at 75% strength over steps of gray. Boxes of full-strength red and magenta are elsewhere on the chart</td>
+<td>Color strength, hue, brightness scale and black level</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Color bursts</td>
+<td>Stripes of two colors at 1.0, 0.5 and 1.5 MHz</td>
+<td>How fine a color detail comes through, and whether color lines up with brightness</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Pulses</td>
+<td>Thin lines: white on black, black on white, and white on dark gray</td>
+<td>Ringing, but only where too few of the grid's lines are in the picture</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Nearly level stripes</td>
+<td>Bursts at 100, 200 and 300 TV lines</td>
+<td>Detail from top to bottom of the picture</td>
+</tr>
+<tr>
+<td></td>
+<td>Grid and circle</td>
+<td>Thin black lines on gray, all over the chart</td>
+<td>Where the picture sits, whether any of it is missing, and ringing beside a sharp edge</td>
+</tr>
+</tbody>
+</table></div>
+<p>The chart's description was written for more than one television system,
+and a few of its figures do not agree with each other or with the chart as
+recorded. None of those figures is used here. Every measurement compares a
+recording with a perfect chart drawn by the measuring software, not with a
+number in the description.</p>
+<h2 id="the-measurement-procedure">The measurement procedure</h2>
+<p>The order matters, because one fault must not be counted five times.</p>
+<ol>
+<li><strong>Find the chart.</strong> The grid lines give its position to a fraction of a
+pixel across and to the line up and down. If a device has blanked or lost
+lines at an edge, that is written down as a fact, and everything after is
+measured on the picture that is there. A device that drops three lines is
+not marked down for it anywhere else.</li>
+<li><strong>Levels first.</strong> Black level, brightness scale, color strength and hue
+are read from the gray steps and the color patches, along with whether
+white, black or color has been clipped.</li>
+<li><strong>Everything else, relative to the capture's own levels.</strong> The
+recording's own scale and offset are taken out before detail and color
+errors are measured. A device that is a little dark is marked for being
+dark, once, and its figures for sharpness are not dragged down with it.</li>
+<li><strong>Compare with the perfect chart.</strong> Each figure is a departure from the
+chart as it should be. One frame of each recording is measured, and the
+moving zone plate is followed over several frames.</li>
+<li><strong>Grade.</strong> Each figure falls in a "good" band, a "warning" band or
+outside both. <a href="all-results.html">All results</a> gives every band and
+where it comes from. Most are the report's own working thresholds.</li>
+</ol>
+<h2 id="the-devices-under-test">The devices under test</h2>
+<p>Thirteen devices appear in the tables. Each is named by
+its maker and model, as the owner of the devices states them. Nothing about
+firmware, age or calibration is recorded.</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Device</th><th scope="col">Label in the file names</th><th scope="col">What its owner adds</th></tr></thead>
+<tbody>
+<tr><th scope="row"><span class="dev" data-tip="aja-fs1" aria-describedby="tip-aja-fs1">AJA FS1</span></th><td><code>AJA-FS1</code></td><td></td></tr>
+<tr><th scope="row"><span class="dev" data-tip="blackmagic-design-decklink-studio-4k" aria-describedby="tip-blackmagic-design-decklink-studio-4k">Blackmagic Design DeckLink Studio 4K</span></th><td><code>BlackMagicDecklinkStudio4k</code></td><td>The capture card. It recorded every device&#x27;s output, and in these two recordings the generator was plugged straight into it.</td></tr>
+<tr><th scope="row"><span class="dev" data-tip="datavideo-se-900" aria-describedby="tip-datavideo-se-900">DataVideo SE-900</span></th><td><code>DataVideo-SE-900</code></td><td></td></tr>
+<tr><th scope="row"><span class="dev" data-tip="datavideo-stc-100" aria-describedby="tip-datavideo-stc-100">DataVideo STC-100</span></th><td><code>DataVideo-StandardsConverter</code></td><td></td></tr>
+<tr><th scope="row"><span class="dev" data-tip="dps-470" aria-describedby="tip-dps-470">DPS 470</span></th><td><code>DPS-470</code></td><td></td></tr>
+<tr><th scope="row"><span class="dev" data-tip="for-a-fa-9100" aria-describedby="tip-for-a-fa-9100">For.A FA-9100</span></th><td><code>FORA-FA-9100</code></td><td></td></tr>
+<tr><th scope="row"><span class="dev" data-tip="harris-x50" aria-describedby="tip-harris-x50">Harris X50</span></th><td><code>Leitch-X50</code></td><td></td></tr>
+<tr><th scope="row"><span class="dev" data-tip="harris-x75-a3d" aria-describedby="tip-harris-x75-a3d">Harris X75-A3D</span></th><td><code>Leitch-X75-A3d</code></td><td></td></tr>
+<tr><th scope="row"><span class="dev" data-tip="leitch-x75-pqm" aria-describedby="tip-leitch-x75-pqm">Leitch X75-PQM</span></th><td><code>Leitch-X75</code></td><td></td></tr>
+<tr><th scope="row"><span class="dev" data-tip="panasonic-es35v" aria-describedby="tip-panasonic-es35v">Panasonic ES35V</span></th><td><code>Panasonic-ES35V</code></td><td>A combined DVD and VCR unit, which also processes a signal passed from its inputs to its outputs.</td></tr>
+<tr><th scope="row"><span class="dev" data-tip="snell-wilcox-iqdec05" aria-describedby="tip-snell-wilcox-iqdec05">Snell &amp; Wilcox IQDEC05</span></th><td><code>Snell-IQ</code></td><td></td></tr>
+<tr><th scope="row"><span class="dev" data-tip="snell-wilcox-mach-hd" aria-describedby="tip-snell-wilcox-mach-hd">Snell &amp; Wilcox MACH HD</span></th><td><code>Snell-MachHD</code></td><td></td></tr>
+<tr><th scope="row"><span class="dev" data-tip="snell-wilcox-mach-i-m-sc" aria-describedby="tip-snell-wilcox-mach-i-m-sc">Snell &amp; Wilcox MACH I M.Sc</span></th><td><code>Snell-MachMSc</code></td><td></td></tr>
+</tbody></table></div>
+The Hotronic AT61 was recorded too. It is left out of every table, chart and count on these pages: its owner found that the unit was not working properly.
+<p>The recordings' file names carry a shorter label for each device, and so do
+the report behind these pages and the data file published with them. The
+table gives each label. Two labels say "Leitch" for units their owner lists
+under Harris.</p>
+<p>Where one unit was recorded with more than one group of settings, each
+group has a number after the unit's name. These are all the settings that
+the file names record:</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Capture</th><th scope="col">Input</th><th scope="col">In the file name</th><th scope="col">Settings</th></tr></thead>
+<tbody>
+<tr><th scope="row"><span class="dev" data-tip="blackmagic-design-decklink-studio-4k" aria-describedby="tip-blackmagic-design-decklink-studio-4k">Blackmagic Design DeckLink Studio 4K</span> alone</th><td>S-Video and composite</td><td><code>pedestalOn</code></td><td>Pedestal: On</td></tr>
+<tr><th scope="row"><span class="dev" data-tip="dps-470-1" aria-describedby="tip-dps-470-1">DPS 470 (1)</span></th><td>S-Video and composite</td><td><code>syncmodeSyn</code> <code>tbcNormal</code></td><td>Sync Mode: Synchronizer; TBC Mode: Normal</td></tr>
+<tr><th scope="row"><span class="dev" data-tip="dps-470-2" aria-describedby="tip-dps-470-2">DPS 470 (2)</span></th><td>S-Video and composite</td><td><code>syncmodeTbc</code> <code>tbcExtreme</code></td><td>Sync Mode: TBC; TBC Mode: Extreme</td></tr>
+<tr><th scope="row"><span class="dev" data-tip="harris-x50-1" aria-describedby="tip-harris-x50-1">Harris X50 (1)</span></th><td>S-Video and composite</td><td><code>combOn</code> <code>tbcOff</code></td><td>3D Comb Decoding: On; Analog TBC: Off</td></tr>
+<tr><th scope="row"><span class="dev" data-tip="harris-x50-2" aria-describedby="tip-harris-x50-2">Harris X50 (2)</span></th><td>S-Video and composite</td><td><code>combOn</code> <code>tbcOn</code></td><td>3D Comb Decoding: On; Analog TBC: On</td></tr>
+<tr><th scope="row"><span class="dev" data-tip="harris-x75-a3d-1" aria-describedby="tip-harris-x75-a3d-1">Harris X75-A3D (1)</span></th><td>composite</td><td><code>frameCombOff</code> <code>fieldCombOff</code> <code>lineCombOff</code> <code>tbcOn</code></td><td>Frame Comb: Off; Field Comb: Off; Line Comb: Off; TBC Mode: On</td></tr>
+<tr><th scope="row"><span class="dev" data-tip="harris-x75-a3d-2" aria-describedby="tip-harris-x75-a3d-2">Harris X75-A3D (2)</span></th><td>composite</td><td><code>frameCombOn</code> <code>fieldCombOn</code> <code>lineCombOn</code> <code>tbcOff</code></td><td>Frame Comb: On; Field Comb: On; Line Comb: On; TBC Mode: Off</td></tr>
+<tr><th scope="row"><span class="dev" data-tip="harris-x75-a3d-3" aria-describedby="tip-harris-x75-a3d-3">Harris X75-A3D (3)</span></th><td>S-Video</td><td><code>tbcOff</code></td><td>TBC Mode: Off</td></tr>
+<tr><th scope="row"><span class="dev" data-tip="harris-x75-a3d-4" aria-describedby="tip-harris-x75-a3d-4">Harris X75-A3D (4)</span></th><td>S-Video</td><td><code>tbcOn</code></td><td>TBC Mode: On</td></tr>
+<tr><th scope="row"><span class="dev" data-tip="leitch-x75-pqm-1" aria-describedby="tip-leitch-x75-pqm-1">Leitch X75-PQM (1)</span></th><td>S-Video and composite</td><td><code>tbcOff</code></td><td>TBC Mode: Off</td></tr>
+<tr><th scope="row"><span class="dev" data-tip="leitch-x75-pqm-2" aria-describedby="tip-leitch-x75-pqm-2">Leitch X75-PQM (2)</span></th><td>S-Video and composite</td><td><code>tbcOn</code></td><td>TBC Mode: On</td></tr>
+<tr><th scope="row"><span class="dev" data-tip="snell-wilcox-mach-hd" aria-describedby="tip-snell-wilcox-mach-hd">Snell &amp; Wilcox MACH HD</span></th><td>S-Video and composite</td><td><code>pedOn</code> <code>combOn</code> <code>accOn</code> <code>ctiOff</code> <code>nrOff</code></td><td>Analog pedestal in: On; Comb filter: On; Analog ACC: On; Analog CTI: Off; Analog NR: Off</td></tr>
+</tbody></table></div>
+<p>Hold the pointer over a device's name anywhere on these pages, or tap it,
+and a small box lists the settings of that capture.
+<a href="device-settings.html">Device settings in each capture</a> says what each
+control does, in the words of the device's manual where one was found.</p>
+<p>Two things about the hardware come from its owner and are in no file.</p>
+<ul>
+<li><strong>The <span aria-describedby="tip-leitch-x75-pqm" class="dev" data-tip="leitch-x75-pqm">Leitch X75-PQM</span> and the <span aria-describedby="tip-harris-x75-a3d" class="dev" data-tip="harris-x75-a3d">Harris X75-A3D</span> are different machines.</strong> The
+first has the PQM analog input card. The second has the A3D card.</li>
+<li><strong>On the <span aria-describedby="tip-harris-x75-a3d" class="dev" data-tip="harris-x75-a3d">Harris X75-A3D</span>, the comb filters cannot be on while the TBC is
+on.</strong> They also cannot be switched on for S-Video input.</li>
+</ul>
+<h2 id="limitations">Limitations</h2>
+<p>The test leaves these out:</p>
+<ul>
+<li><strong>Time base correction.</strong> The source is steady. Jitter, dropouts, the
+disturbance where the heads change over, and weak sync are what a
+corrector is bought for, and none of them is here.</li>
+<li><strong>Ordinary pictures.</strong> A chart shows what a device does to stripes and
+patches. It does not show noise, movement in a scene, or the choices a
+device makes when the picture is hard.</li>
+<li><strong>Other units.</strong> One unit of each device was measured.</li>
+<li><strong>Other settings.</strong> The tables have each device at the settings named.
+<a href="effect-of-each-setting.html">The effect of each setting, one at a time</a> has
+more settings for four of them.</li>
+<li><strong>The capture card's share.</strong> SDI is digital, so the card adds nothing to
+those recordings. The two devices recorded through the card's analog
+component inputs, and the two direct captures, include whatever those
+inputs do.</li>
+</ul>
+
+<div class="tips" hidden><div id="tip-aja-fs1"><p class="tip-head">AJA FS1</p><p class="tip-none">No settings are recorded in the file name.</p><p class="tip-note">Recorded from its SDI output.</p></div><div id="tip-blackmagic-design-decklink-studio-4k"><p class="tip-head">Blackmagic Design DeckLink Studio 4K</p><p class="tip-set">Pedestal: <b>On</b></p><p class="tip-note">No processor: in the two captures named for the card alone, the generator fed the card's own analog inputs.</p><p class="tip-more"><a href="device-settings.html#blackmagic-design-decklink-studio-4k">What each setting does</a></p></div><div id="tip-datavideo-se-900"><p class="tip-head">DataVideo SE-900</p><p class="tip-none">No settings are recorded in the file name.</p><p class="tip-note">Recorded from its SDI output.</p></div><div id="tip-datavideo-stc-100"><p class="tip-head">DataVideo STC-100</p><p class="tip-none">No settings are recorded in the file name.</p><p class="tip-note">Recorded from its analog component output, through the capture card's analog inputs.</p></div><div id="tip-dps-470"><p class="tip-head">DPS 470</p><p class="tip-group">(1) Sync Mode: Synchronizer; TBC Mode: Normal</p><p class="tip-group">(2) Sync Mode: TBC; TBC Mode: Extreme</p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="device-settings.html#dps-470">What each setting does</a></p></div><div id="tip-for-a-fa-9100"><p class="tip-head">For.A FA-9100</p><p class="tip-none">No settings are recorded in the file name.</p><p class="tip-note">Recorded from its SDI output.</p></div><div id="tip-harris-x50"><p class="tip-head">Harris X50</p><p class="tip-group">(1) 3D Comb Decoding: On; Analog TBC: Off</p><p class="tip-group">(2) 3D Comb Decoding: On; Analog TBC: On</p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="device-settings.html#harris-x50">What each setting does</a></p></div><div id="tip-harris-x75-a3d"><p class="tip-head">Harris X75-A3D</p><p class="tip-group">(1) Composite input. Frame Comb: Off; Field Comb: Off; Line Comb: Off; TBC Mode: On</p><p class="tip-group">(2) Composite input. Frame Comb: On; Field Comb: On; Line Comb: On; TBC Mode: Off</p><p class="tip-group">(3) S-Video input. TBC Mode: Off</p><p class="tip-group">(4) S-Video input. TBC Mode: On</p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="device-settings.html#harris-x75-a3d">What each setting does</a></p></div><div id="tip-leitch-x75-pqm"><p class="tip-head">Leitch X75-PQM</p><p class="tip-group">(1) TBC Mode: Off</p><p class="tip-group">(2) TBC Mode: On</p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="device-settings.html#leitch-x75-pqm">What each setting does</a></p></div><div id="tip-panasonic-es35v"><p class="tip-head">Panasonic ES35V</p><p class="tip-none">No settings are recorded in the file name.</p><p class="tip-note">Recorded from its analog component output, through the capture card's analog inputs.</p></div><div id="tip-snell-wilcox-iqdec05"><p class="tip-head">Snell &amp; Wilcox IQDEC05</p><p class="tip-none">No settings are recorded in the file name.</p><p class="tip-note">Recorded from its SDI output.</p></div><div id="tip-snell-wilcox-mach-hd"><p class="tip-head">Snell &amp; Wilcox MACH HD</p><p class="tip-set">Analog pedestal in: <b>On</b></p><p class="tip-set">Comb filter: <b>On</b></p><p class="tip-set">Analog ACC: <b>On</b></p><p class="tip-set">Analog CTI: <b>Off</b></p><p class="tip-set">Analog NR: <b>Off</b></p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="device-settings.html#snell--wilcox-mach-hd">What each setting does</a></p></div><div id="tip-snell-wilcox-mach-i-m-sc"><p class="tip-head">Snell &amp; Wilcox MACH I M.Sc</p><p class="tip-none">No settings are recorded in the file name.</p><p class="tip-note">Recorded from its SDI output.</p></div><div id="tip-dps-470-1"><p class="tip-head">DPS 470 (1)</p><p class="tip-set">Sync Mode: <b>Synchronizer</b></p><p class="tip-set">TBC Mode: <b>Normal</b></p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="device-settings.html#dps-470">What each setting does</a></p></div><div id="tip-dps-470-2"><p class="tip-head">DPS 470 (2)</p><p class="tip-set">Sync Mode: <b>TBC</b></p><p class="tip-set">TBC Mode: <b>Extreme</b></p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="device-settings.html#dps-470">What each setting does</a></p></div><div id="tip-harris-x50-1"><p class="tip-head">Harris X50 (1)</p><p class="tip-set">3D Comb Decoding: <b>On</b></p><p class="tip-set">Analog TBC: <b>Off</b></p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="device-settings.html#harris-x50">What each setting does</a></p></div><div id="tip-harris-x50-2"><p class="tip-head">Harris X50 (2)</p><p class="tip-set">3D Comb Decoding: <b>On</b></p><p class="tip-set">Analog TBC: <b>On</b></p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="device-settings.html#harris-x50">What each setting does</a></p></div><div id="tip-harris-x75-a3d-1"><p class="tip-head">Harris X75-A3D (1)</p><p class="tip-in">Composite input</p><p class="tip-set">Frame Comb: <b>Off</b></p><p class="tip-set">Field Comb: <b>Off</b></p><p class="tip-set">Line Comb: <b>Off</b></p><p class="tip-set">TBC Mode: <b>On</b></p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="device-settings.html#harris-x75-a3d">What each setting does</a></p></div><div id="tip-harris-x75-a3d-2"><p class="tip-head">Harris X75-A3D (2)</p><p class="tip-in">Composite input</p><p class="tip-set">Frame Comb: <b>On</b></p><p class="tip-set">Field Comb: <b>On</b></p><p class="tip-set">Line Comb: <b>On</b></p><p class="tip-set">TBC Mode: <b>Off</b></p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="device-settings.html#harris-x75-a3d">What each setting does</a></p></div><div id="tip-harris-x75-a3d-3"><p class="tip-head">Harris X75-A3D (3)</p><p class="tip-in">S-Video input</p><p class="tip-set">TBC Mode: <b>Off</b></p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="device-settings.html#harris-x75-a3d">What each setting does</a></p></div><div id="tip-harris-x75-a3d-4"><p class="tip-head">Harris X75-A3D (4)</p><p class="tip-in">S-Video input</p><p class="tip-set">TBC Mode: <b>On</b></p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="device-settings.html#harris-x75-a3d">What each setting does</a></p></div><div id="tip-leitch-x75-pqm-1"><p class="tip-head">Leitch X75-PQM (1)</p><p class="tip-set">TBC Mode: <b>Off</b></p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="device-settings.html#leitch-x75-pqm">What each setting does</a></p></div><div id="tip-leitch-x75-pqm-2"><p class="tip-head">Leitch X75-PQM (2)</p><p class="tip-set">TBC Mode: <b>On</b></p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="device-settings.html#leitch-x75-pqm">What each setting does</a></p></div></div>
+      </div>
+      <section class="sources-block" aria-labelledby="sources">
+        <h2 id="sources">Sources</h2>
+        <p class="sources-note">Page numbers are those of the copies in this project's reference library, counted from the first page of the file. Where a linked copy numbers its pages differently, the link opens the right page. Every source the series uses is on the <a href="../reference/sources.html">sources page</a>.</p>
+<ol class="sources">
+<li id="src-1"><span class="source-cite">Snell &amp; Wilcox. <em>The Snell &amp; Wilcox Test Chart #2</em> (a page of the company's website describing the chart area by area). Undated; this wording was online by 2005.</span> <a class="source-link" href="https://web.archive.org/web/20060411195406/http://www.snellwilcox.com/community/knowledge_center/engineering_guides/testchart.php" rel="noopener">Read it at the Internet Archive</a>. <span class="source-pages">Cited here: pp. 1, 1–3. Page numbers are those of our four-page print of the page.</span></li>
+<li id="src-2"><span class="source-cite">Snell &amp; Wilcox. <em>TPG20/21 Test Pattern Generator: Operator's Manual.</em> Version 2, issue 4, July 1997. Issued by Tektronix as <em>TPG 20/21 Test Pattern Generator: User Manual</em>, part number 070-8938-02, revised February 1998.</span> <a class="source-link" href="https://download.tek.com/manual/070893802.pdf" rel="noopener">Read it at the maker</a>. <span class="source-pages">Cited here: p. 15.</span></li>
+<li id="src-3"><span class="source-cite">video-compare project. <em>Tools for comparing video captures against a test chart, and without a reference</em> (source code and documentation).</span> <a class="source-link" href="https://github.com/digitalmacgyver/video-compare" rel="noopener">Read it at the project&#x27;s own pages</a>.</li>
+<li id="src-4"><span class="source-cite">International Telecommunication Union. <em>Recommendation ITU-R BT.601-7: Studio encoding parameters of digital television for standard 4:3 and wide-screen 16:9 aspect ratios.</em> March 2011.</span> <a class="source-link" href="https://www.itu.int/rec/R-REC-BT.601-7-201103-I/en" rel="noopener">Read it at the standards body</a>. <span class="source-pages">Cited here: p. 9. The printed page number is ours less 2.</span></li>
+</ol>
+      </section>
+      <nav class="onward" aria-labelledby="see-also">
+        <h2 id="see-also">See also</h2>
+        <ul>
+<li><span class="onward-why">Next</span> <a href="reading-the-measures.html">Reading the measures</a><span class="onward-what">Decibels, megahertz and TV lines, IRE, nanoseconds, degrees of hue and ringing, each with what it looks like in a picture.</span></li>
+<li><span class="onward-why">Before this</span> <a href="index.html">Overview of the measurements</a><span class="onward-what">The two ways these pages look at VCRs, time base correctors and video processors. A test chart finds each device&#39;s ceiling on a perfect signal, and real tapes show the recordings side by side, to be compared by eye.</span></li>
+<li><span class="onward-why">All pages</span> <a href="../index.html">Analog video from the ground up</a></li>
+        </ul>
+      </nav>
+    </article>
+  </main>
+</div>
+<footer class="site-foot">
+  <p><a href="../index.html">Analog video from the ground up</a>. Every figure is cited: see the <a href="../reference/sources.html">sources</a>. The plain words and the engineers' words are in the <a href="../reference/glossary.html">glossary</a>.</p>
+<p>The animations are made with <a href="https://www.manim.community/" rel="noopener">Manim</a>. Code, plans and article sources: <a href="https://github.com/digitalmacgyver/analog-video-explained" rel="noopener">github.com/digitalmacgyver/analog-video-explained</a>.</p><p>The articles, the videos and the code are free to reuse under the MIT License. Quoted passages, the test chart and the scene from the film &#34;Twister&#34; belong to their owners. <a href="https://github.com/digitalmacgyver/analog-video-explained/blob/main/LICENSE" rel="noopener">The license in full</a>.</p>  <p class="quiet">This site sets no cookies and loads nothing from other sites.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Color and brightness: S-Video | Analog video from the ground up</title>
+<meta name="description" content="Keep brightness and color on two wires and there is nothing to pull apart. What each wire carries, what the four pins of an S-Video plug are for, and what two wires cannot do.">
+<link rel="canonical" href="https://digitalmacgyver.github.io/analog-video-explained/explainers/s-video.html">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" href="../assets/fonts/NotoSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="shelf-explainers">
+<a class="skip" href="#main">Skip to the article</a>
+<header class="site-head">
+  <a class="site-name" href="../index.html">
+    <svg class="mark" viewBox="0 0 64 24" width="48" height="18" aria-hidden="true"><path d="M1 13h6v8h5v-8h4l1-3 1 6 1-6 1 6 1-6 1 3h3l26-11v11h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <span>Analog video from the ground up</span>
+  </a>
+  <nav class="site-nav" aria-label="Sections">
+<a href="../index.html#explainers" aria-current="true">Explainers</a>
+<a href="../index.html#measuring-vcrs-tbcs-and-video-processors">Measurements</a>
+<a href="../index.html#reference">Reference</a>
+  </nav>
+</header>
+<div class="frame has-rail">
+  <nav class="rail" aria-label="On this page, and the rest of the site">
+    <p class="rail-title">On this page</p>
+    <div class="rail-scroll">
+    <ol class="rail-toc">
+<li><a href="#video">The video</a></li><li><a href="#overview-one-picture-on-one-wire-and-on-two">Overview: one picture on one wire and on two</a></li>
+<li><a href="#composite-video-brightness-and-color-added-together">Composite video: brightness and color added together</a></li>
+<li><a href="#separation-in-the-television-a-guess">Separation in the television: a guess</a></li>
+<li><a href="#s-video-brightness-and-color-on-separate-wires">S-Video: brightness and color on separate wires</a></li>
+<li><a href="#the-s-video-connector">The S-Video connector</a></li>
+<li><a href="#comparison-one-wire-and-two-on-the-same-picture">Comparison: one wire and two, on the same picture</a></li>
+<li><a href="#s-video-in-detail">S-Video in detail</a></li>
+<li><a href="#glossary">Glossary</a></li>
+<li><a href="#simplifications-in-the-video">Simplifications in the video</a></li>
+<li><a href="#reference-values">Reference values</a></li>
+<li><a href="#rendering-the-video">Rendering the video</a></li>
+<li><a href="#sources">Sources</a></li>    </ol>
+    </div>
+    <div class="site-links">
+      <p class="site-links-step">
+<a class="step-prior" href="comb-filters.html" title="Appendix B2: Color and brightness: comb filters"><span aria-hidden="true">&larr;</span> Prior video</a><a class="step-next" href="sending-the-picture-through-the-air.html" title="Appendix C: Sending the picture through the air">Next video <span aria-hidden="true">&rarr;</span></a>      </p>
+      <p class="site-links-top"><a class="site-links-home" href="../index.html">Analog video from the ground up</a></p>
+      <ul class="site-links-sections">
+<li><a href="../index.html#explainers" aria-current="true">Explainers</a></li>
+<li><a href="../index.html#measuring-vcrs-tbcs-and-video-processors">Measurements</a></li>
+<li><a href="../index.html#reference">Reference</a></li>
+      </ul>
+    </div>
+
+  </nav>
+  <main id="main">
+    <article>
+      <header class="title">
+<p class="kicker">Appendix B3</p>        <h1>Color and brightness: S-Video</h1>
+<p class="standfirst">Keep brightness and color on two wires and there is nothing to pull apart. What each wire carries, what the four pins of an S-Video plug are for, and what two wires cannot do.</p>      </header>
+      <details class="contents">
+        <summary>On this page, and the rest of the site</summary>
+        <ol>
+<li><a href="#video">The video</a></li><li><a href="#overview-one-picture-on-one-wire-and-on-two">Overview: one picture on one wire and on two</a></li>
+<li><a href="#composite-video-brightness-and-color-added-together">Composite video: brightness and color added together</a></li>
+<li><a href="#separation-in-the-television-a-guess">Separation in the television: a guess</a></li>
+<li><a href="#s-video-brightness-and-color-on-separate-wires">S-Video: brightness and color on separate wires</a></li>
+<li><a href="#the-s-video-connector">The S-Video connector</a></li>
+<li><a href="#comparison-one-wire-and-two-on-the-same-picture">Comparison: one wire and two, on the same picture</a></li>
+<li><a href="#s-video-in-detail">S-Video in detail</a></li>
+<li><a href="#glossary">Glossary</a></li>
+<li><a href="#simplifications-in-the-video">Simplifications in the video</a></li>
+<li><a href="#reference-values">Reference values</a></li>
+<li><a href="#rendering-the-video">Rendering the video</a></li>
+<li><a href="#sources">Sources</a></li>        </ol>
+    <div class="site-links">
+      <p class="site-links-step">
+<a class="step-prior" href="comb-filters.html" title="Appendix B2: Color and brightness: comb filters"><span aria-hidden="true">&larr;</span> Prior video</a><a class="step-next" href="sending-the-picture-through-the-air.html" title="Appendix C: Sending the picture through the air">Next video <span aria-hidden="true">&rarr;</span></a>      </p>
+      <p class="site-links-top"><a class="site-links-home" href="../index.html">Analog video from the ground up</a></p>
+      <ul class="site-links-sections">
+<li><a href="../index.html#explainers" aria-current="true">Explainers</a></li>
+<li><a href="../index.html#measuring-vcrs-tbcs-and-video-processors">Measurements</a></li>
+<li><a href="../index.html#reference">Reference</a></li>
+      </ul>
+    </div>
+
+      </details>
+      <figure class="video" id="video">
+        <video controls preload="none" playsinline width="1920" height="1080" poster="../media/s_video.jpg">
+          <source src="../media/s_video.mp4" type="video/mp4">
+        </video>
+        <div class="acts" role="group" aria-label="Jump to a part of the video">
+<button type="button" data-t="0.0"><span class="act-time">0:00</span> Opening</button>
+<button type="button" data-t="27.05"><span class="act-time">0:27</span> Added together</button>
+<button type="button" data-t="66.42"><span class="act-time">1:06</span> Guessed apart</button>
+<button type="button" data-t="105.78"><span class="act-time">1:45</span> Two wires</button>
+<button type="button" data-t="147.15"><span class="act-time">2:27</span> The plug</button>
+<button type="button" data-t="188.52"><span class="act-time">3:08</span> Side by side</button>
+        </div>
+        <figcaption>4 min 04 s, silent, with captions on screen.</figcaption>
+      </figure>
+      <div class="prose">
+
+
+<p><a href="color-on-one-wire.html">Appendix B1</a> ended with a problem. A color picture
+travels as one signal, brightness with a ripple of color added on top, and
+the television has to pull the two apart again. Its simple way of doing so
+paints color that was never sent. Appendix B1 listed three ways of dealing
+with that. The third was not to add the two in the first place, and to give
+each a wire of its own. That is S-Video, and it is the subject of this page.</p>
+<p>The video at the top of this page shows it. No electronics background is
+needed, but it leans on appendix B1: what the
+ripple is, and what "false color" and "dots" are. By the end you will know
+what is on each of the two wires, why the television's job becomes easy,
+what the four pins of the plug are for, and what two wires cannot do.</p>
+<p>The page then goes a step further than the video.
+<a href="#s-video-in-detail">S-Video in detail</a> gives the two signals in volts, says why the
+color is still less sharp than the brightness, sets S-Video beside its
+three-wire relative, and lists what a second wire cannot put right.
+<a href="../evaluation/s-video-and-the-capture-card.html">S-Video in, and the capture card alone</a> has the
+measurements of real machines fed on two wires.</p>
+<p>The toy is the one from <a href="how-a-television-draws-a-picture.html">part 1</a> and appendix B1: a small picture drawn slowly,
+with a color ripple much coarser than the real one so that it can be seen.
+What was changed is listed under <a href="#simplifications-in-the-video">Simplifications in the video</a>.</p>
+<h2 id="overview-one-picture-on-one-wire-and-on-two">Overview: one picture on one wire and on two</h2>
+<figure><img alt="A television painting bands of false color where fine stripes were sent" decoding="async" height="1080" loading="lazy" src="../assets/img/s_video/stills/s_video_hook/01_false_color.png" width="1920"/><figcaption aria-hidden="true">A television painting bands of false color where fine stripes were sent</figcaption></figure>
+<p>This is where appendix B1 left its television. The picture sent has fine
+black-and-white stripes on the left and a green patch against a magenta one
+on the right. The stripes come out as bands of color that nobody sent.</p>
+<figure><img alt="The same picture arriving on two wires: the stripes are gray" decoding="async" height="1080" loading="lazy" src="../assets/img/s_video/stills/s_video_hook/02_a_different_cable.png" width="1920"/><figcaption aria-hidden="true">The same picture arriving on two wires: the stripes are gray</figcaption></figure>
+<p>Here is the same picture from the same source, down a different cable. The
+stripes are stripes again. Nothing about the television's screen has
+changed, and nothing about the picture. What changed is how the picture got
+there: on two wires in place of one.</p>
+<h2 id="composite-video-brightness-and-color-added-together">Composite video: brightness and color added together</h2>
+<figure><img alt="The two signals a color picture starts out as: brightness above, color below" decoding="async" height="1080" loading="lazy" src="../assets/img/s_video/stills/s_video_act1/02_the_color.png" width="1920"/><figcaption aria-hidden="true">The two signals a color picture starts out as: brightness above, color below</figcaption></figure>
+<p>A color picture starts out as two signals.</p>
+<p>The upper plot is the first: how bright the picture is, moment by moment
+along one line. It is part 1's signal, sync pulse and all, without the
+colorburst. You can see the fine stripes as a run of square steps, and then
+two flat stretches where the green and magenta patches are. A
+black-and-white set needs nothing else.</p>
+<p>The lower plot is the second: the color. It is the ripple of appendix B1, by
+itself. Where the picture has no color the ripple is absent and the plot is
+flat. Under the green patch and the magenta patch there is ripple, and its
+size and its timing say which color and how strong. At the start of the line
+is the short burst of bare ripple that the television times everything else
+against.</p>
+<p>To send both down one wire, they are added together.</p>
+<figure><img alt="The two sliding together into one signal in the middle" decoding="async" height="1080" loading="lazy" src="../assets/img/s_video/stills/s_video_act1/03_added_together.png" width="1920"/><figcaption aria-hidden="true">The two sliding together into one signal in the middle</figcaption></figure>
+<p>In the video a copy of each plot lifts off and the two slide toward each
+other until they are one curve: the ripple now rides on top of the
+brightness. That sum, in the middle, is the signal of parts 1 to 3 and of
+appendix B1. Its name is <strong>composite video</strong>: composite means put together
+out of parts.</p>
+<p>Nothing has gone wrong yet. Every number in the middle plot is simply the
+number above it plus the number below it.</p>
+<h2 id="separation-in-the-television-a-guess">Separation in the television: a guess</h2>
+<figure><img alt="Only the sum is left" decoding="async" height="1080" loading="lazy" src="../assets/img/s_video/stills/s_video_act2/01_only_the_sum.png" width="1920"/><figcaption aria-hidden="true">Only the sum is left</figcaption></figure>
+<p>The trouble starts at the far end of the wire. The television is handed only
+the sum. The two signals it was made from are gone, and a sum does not say
+what it was the sum of. Seven might be three and four, or five and two.</p>
+<p>So the television guesses. The simple guess, from appendix B1, goes by speed:
+whatever changes slowly is brightness, and whatever changes fast is color.</p>
+<figure><img alt="What the television takes as brightness and as color, each over a thin line of what was sent" decoding="async" height="1080" loading="lazy" src="../assets/img/s_video/stills/s_video_act2/04_dots.png" width="1920"/><figcaption aria-hidden="true">What the television takes as brightness and as color, each over a thin line of what was sent</figcaption></figure>
+<p>The top and bottom plots are now the television's two guesses, and under
+each one is a thin line showing what was really sent. Where the guess is
+right, the thin line is hidden behind it.</p>
+<p>On the green and magenta patches the guess is right. On the fine stripes it
+is badly wrong. Fine stripes change fast, so most of each stripe has gone
+into the bottom plot, as color. The lower screen shows what the television
+paints from its guesses: bands of <strong>false color</strong> where the stripes should
+be, and the stripes themselves worn nearly flat.</p>
+<p>There is a second, smaller mistake where the green begins and where green
+meets magenta. The ripple changes suddenly there, and for a moment some of it
+is left behind in the top plot, in the brightness. The screen shows that as
+<strong>dots</strong> along the edge.</p>
+<h2 id="s-video-brightness-and-color-on-separate-wires">S-Video: brightness and color on separate wires</h2>
+<p>Why were the two added in the first place? Only so that they would fit on
+one wire, or, when the picture is broadcast, in one channel on the
+air.⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=5" rel="noopener">p. 5</a>]</sup> That
+is a good reason over the air, where a channel is all a station has. It is
+not much of a reason for the short cable between two boxes on the same
+shelf. A cable can have two wires in it as easily as one.</p>
+<figure><img alt="The sum has gone; the two signals each have a wire" decoding="async" height="1080" loading="lazy" src="../assets/img/s_video/stills/s_video_act3/02_two_wires.png" width="1920"/><figcaption aria-hidden="true">The sum has gone; the two signals each have a wire</figcaption></figure>
+<p>So the two are never added. One wire carries the brightness, with the sync
+pulses. The other carries the color, with its
+burst.⁠<sup class="cite">[<a href="#src-2">2</a>; <a href="#src-3">3</a>, p. 25]</sup> These are the same two
+plots that the section on
+<a href="#composite-video-brightness-and-color-added-together">composite video</a>
+began with, and the middle of the screen, where
+the sum was, is empty.</p>
+<figure><img alt="The picture painted from two wires matches the picture sent" decoding="async" height="1080" loading="lazy" src="../assets/img/s_video/stills/s_video_act3/04_nothing_to_pull_apart.png" width="1920"/><figcaption aria-hidden="true">The picture painted from two wires matches the picture sent</figcaption></figure>
+<p>The television now has nothing to pull apart, so it makes no guess, and the
+two mistakes of the guess cannot happen. The stripes are painted as stripes,
+because the wire they arrive on carries nothing else. In the video you can
+watch the lower screen being repainted row by row as the cable is changed,
+the false color going as the dot passes.</p>
+<p>The maker of one studio monitor put it this way in its instructions: the two
+signals "can be input through this connector, eliminating the interference
+between the two signals, which tends to occur in a composite video
+signal".⁠<sup class="cite">[<a href="#src-3">3</a>, p. 5]</sup></p>
+<h2 id="the-s-video-connector">The S-Video connector</h2>
+<figure><img alt="A drawing of the socket between the two signals it carries" decoding="async" height="1080" loading="lazy" src="../assets/img/s_video/stills/s_video_act4/03_the_sizes.png" width="1920"/><figcaption aria-hidden="true">A drawing of the socket between the two signals it carries</figcaption></figure>
+<p>The cable ends in a small round plug with four pins. Two of them carry the
+two signals. Each of the other two is the return for one of the signals: an
+electrical signal needs a way out and a way back, and here each signal has
+its own. There is a key at the bottom so that the plug goes in only one way
+round. There is no pin for sound: the four are all spoken
+for.⁠<sup class="cite">[<a href="#src-3">3</a>, p. 25]</sup></p>
+<p>On equipment the two signals are lettered <strong>Y</strong>, for brightness, and <strong>C</strong>,
+for color. One home recorder's manual sets the two kinds of socket side by
+side: "VIDEO (composite)" and "S VIDEO (Y/C separate
+signals)".⁠<sup class="cite">[<a href="#src-4">4</a>]</sup></p>
+<p>The two signals are not the same size. The brightness signal spans one volt
+from the bottom of a sync pulse to white, the same as the one-wire signal
+measured the same way.⁠<sup class="cite">[<a href="#src-3">3</a>, p. 25; <a href="#src-5">5</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=19" rel="noopener">p. 19</a>]</sup> The color signal
+is smaller, and its size is given by its
+burst, because the burst is the one part of it that is the same in every
+picture: 0.286 volt from trough to crest.⁠<sup class="cite">[<a href="#src-3">3</a>, p. 25]</sup></p>
+<p>One thing the two wires do not change: the color is still a ripple, and
+which color it means is still told by its timing against the burst.
+Everything appendix B1 said about timing still holds. An error of a few
+billionths of a second in the ripple's timing is still an error in color,
+whichever wire the ripple is on.⁠<sup class="cite">[<a href="#src-6">6</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Broadcasting-Systems-Maintenance-Ennes.pdf#page=150" rel="noopener">p. 150</a>]</sup></p>
+<h2 id="comparison-one-wire-and-two-on-the-same-picture">Comparison: one wire and two, on the same picture</h2>
+<figure><img alt="One wire and the simple guess on the left, two wires on the right" decoding="async" height="1080" loading="lazy" src="../assets/img/s_video/stills/s_video_act5/02_two_wires.png" width="1920"/><figcaption aria-hidden="true">One wire and the simple guess on the left, two wires on the right</figcaption></figure>
+<p>Here are both ways at once, on the same picture, painted in step. On the
+left the picture came down one wire and the television made its simple
+guess. On the right it came down two. On the right there is no false color
+and there are no dots, and the fine stripes are still fine.</p>
+<p>Two wires add nothing to the picture. Everything on the right-hand screen
+was in the picture that was sent. What two wires do is avoid losing it.</p>
+<figure><img alt="The right-hand set fed a picture that was on one wire first: the same damage" decoding="async" height="1080" loading="lazy" src="../assets/img/s_video/stills/s_video_act5/03_one_wire_first.png" width="1920"/><figcaption aria-hidden="true">The right-hand set fed a picture that was on one wire first: the same damage</figcaption></figure>
+<p>That has a consequence. Feed the right-hand television a picture that was on
+one wire first, and was split onto two by some other box on the way, and it
+paints the same damage as the left. The guess has already been made, by
+that other box. Two wires carry its answer faithfully, mistakes included.
+They cannot undo an adding that has already been done.</p>
+<p>So S-Video pays where the two signals are already apart at the source. The
+home video recorder is the great example. It does not record the sum. It
+takes brightness and color apart and puts them on the tape by two different
+methods, and it has them apart again every time it plays. An ordinary
+recorder then adds them together at its output socket, only for the
+television to guess them apart once more.⁠<sup class="cite">[<a href="#src-7">7</a>; <a href="#src-8">8</a>]</sup> A
+recorder with an S-Video socket
+skips both steps.⁠<sup class="cite">[<a href="#src-7">7</a>]</sup> How the recorder stores the two on tape is
+the subject of
+<a href="fitting-a-color-picture-onto-tape.html">appendix D</a>.</p>
+<p>That is also where the name comes from. The connection arrived in the late
+1980s with a better home recorder format, S-VHS, whose S stood for
+"super".⁠<sup class="cite">[<a href="#src-9">9</a>]</sup>
+A recorder maker's patent, first filed in June 1987, already speaks of "a
+so-called S (super) output terminal".⁠<sup class="cite">[<a href="#src-7">7</a>]</sup> A television maker's,
+filed in 1990,
+says the socket is commonly called an "S-terminal".⁠<sup class="cite">[<a href="#src-9">9</a>]</sup> The
+standard that
+defines the connection, published in 1992, is titled for what it carries:
+"Y/C connector for video systems".⁠<sup class="cite">[<a href="#src-2">2</a>]</sup></p>
+<h2 id="s-video-in-detail">S-Video in detail</h2>
+<p>The video stops at two wires and a plug. This part gives the real sizes, and
+says what the second wire does and does not buy.</p>
+<h3 id="signals-and-levels-on-each-wire">Signals and levels on each wire</h3>
+<p>The standard's public summary names the two signals. One is "a Y-signal,
+consisting of luminance + blanking + sync". The other is "a C-signal, the
+same as the modulated chrominance signal of the composite video
+signal".⁠<sup class="cite">[<a href="#src-2">2</a>]</sup> Nothing new was invented for the second wire: it
+carries the ripple that would have been added to the first.</p>
+<p>One studio monitor's manual gives the sizes at its socket. Brightness is
+"1 Vp-p, sync negative": one volt from the lowest point of the signal to the
+highest, with the sync pulses pointing down.⁠<sup class="cite">[<a href="#src-3">3</a>, p. 25]</sup> That is the
+one-wire signal's own scale, on which white is 0.714 volt above the signal's
+zero (its blanking level) and the bottom of a sync pulse is 0.286 volt below
+it.⁠<sup class="cite">[<a href="#src-5">5</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=19" rel="noopener">p. 19</a>]</sup> Color is sized by its burst, "286 mVp-p
+(NTSC)".⁠<sup class="cite">[<a href="#src-3">3</a>, p. 25]</sup> The burst is 40 IRE units, the units of
+<a href="how-a-television-draws-a-picture.html">part 1</a>, and 140 of them make one volt:
+40 / 140 is 0.286.⁠<sup class="cite">[<a href="#src-5">5</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a>; <a href="#src-5">5</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=19" rel="noopener">p. 19</a>]</sup></p>
+<p>Seen from the front with the key at the bottom, that monitor's socket has
+its two signal pins on top, color on the left and brightness on the right.
+Under each is its own ground: the signal's return.⁠<sup class="cite">[<a href="#src-3">3</a>, p. 25]</sup></p>
+<h3 id="color-bandwidth-why-color-stays-less-sharp-than-brightness">Color bandwidth: why color stays less sharp than brightness</h3>
+<p>The color is less sharp than the brightness even on a wire of its own,
+because it was made that way before the two were ever added. The eye sees
+fine detail less well in color than in brightness, so the color is sent with
+less.⁠<sup class="cite">[<a href="#src-10">10</a>, <a href="https://download.tek.com/document/25W_7247_1_rfs.pdf#page=44" rel="noopener">pp. 44–45</a>]</sup> The standard smooths the color signals to about
+1.3 MHz before they go onto the ripple, where a broadcast carries brightness
+detail up to 4.2 MHz.⁠<sup class="cite">[<a href="#src-5">5</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=5" rel="noopener">p. 5</a>; <a href="#src-1">1</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=11" rel="noopener">p. 11</a>]</sup> The second wire
+carries that same ripple, so it holds no more color detail than one wire
+did.⁠<sup class="cite">[<a href="#src-2">2</a>]</sup> Home tape holds less. One maker's white paper says the
+one-wire signal put narrow limits on the detail in the color, and that VHS
+made them narrower.⁠<sup class="cite">[<a href="#src-11">11</a>, <a href="https://web.archive.org/web/20060321214825/http://www.snellwilcox.com/knowledge_center/engineering_guides/compositedecoder_wp.pdf#page=1" rel="noopener">p. 1</a>]</sup> On a standard VHS tape the color keeps
+"approximately 500 kHz", which is 0.5 MHz.⁠<sup class="cite">[<a href="#src-12">12</a>]</sup></p>
+<p>What two wires protect is the brightness. The simple one-wire television
+cuts a band out of the brightness to be rid of the ripple, "removing high
+frequency luminance" with it.⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=35" rel="noopener">p. 35</a>]</sup> Older sets of that kind kept
+about 3 MHz of brightness detail.⁠<sup class="cite">[<a href="#src-13">13</a>]</sup> On a wire of its own the
+brightness has no ripple in it, so nothing has to be cut
+out.⁠<sup class="cite">[<a href="#src-2">2</a>]</sup></p>
+<h3 id="s-video-compared-with-component-video">S-Video compared with component video</h3>
+<p>Taking a one-wire signal apart is two jobs: "One is to separate the
+chrominance signal from the luminance; the other is to demodulate the
+chrominance into the original colour difference
+signals."⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=34" rel="noopener">p. 34</a>]</sup> The first is the guess. The second is reading
+the color off the ripple. The ripple carries two <strong>color-difference
+signals</strong> at once, told apart by their timing against the burst, as
+<a href="color-on-one-wire.html">appendix B1</a> explains.⁠<sup class="cite">[<a href="#src-10">10</a>, <a href="https://download.tek.com/document/25W_7247_1_rfs.pdf#page=45" rel="noopener">p. 45</a>]</sup> S-Video
+spares a television the first job and leaves it the second.⁠<sup class="cite">[<a href="#src-2">2</a>]</sup></p>
+<p>A third arrangement spares it both. Before any ripple is made, a color
+picture is three signals: brightness and the two color-difference
+signals.⁠<sup class="cite">[<a href="#src-10">10</a>, <a href="https://download.tek.com/document/25W_7247_1_rfs.pdf#page=44" rel="noopener">p. 44</a>]</sup> Equipment that keeps all three apart, each on a
+wire of its own, is called <strong>component</strong> video: a test equipment maker's
+primer speaks of "2-wire (Y/C) or 3-wire analog component
+systems".⁠<sup class="cite">[<a href="#src-10">10</a>, <a href="https://download.tek.com/document/25W_7247_1_rfs.pdf#page=40" rel="noopener">p. 40</a>]</sup> S-Video is the middle rung of three. The top rung
+is the one later systems kept: "Digital transmission, DVDs and Internet
+delivery all work in the component domain."⁠<sup class="cite">[<a href="#src-11">11</a>, <a href="https://web.archive.org/web/20060321214825/http://www.snellwilcox.com/knowledge_center/engineering_guides/compositedecoder_wp.pdf#page=1" rel="noopener">p. 1</a>]</sup></p>
+<h3 id="why-tape-sources-gain-the-most">Why tape sources gain the most</h3>
+<p>The walk-through gave one reason: a recorder has the two signals apart
+inside it.⁠<sup class="cite">[<a href="#src-7">7</a>]</sup> There is a second. The better guesses of
+<a href="comb-filters.html">appendix B2</a> compare one line with the next,
+and that needs lines that arrive exactly on time. A tape's do not. The
+textbook is blunt: signals as unsteady as a home recorder's "can only be
+separated with a notch filter", which is its name for the simple
+guess.⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=35" rel="noopener">pp. 35–36</a>]</sup> By that account a tape played down one wire gets
+the simple guess, false color and soft picture included. Down two wires it
+needs none. A maker of studio decoders says as much: a Y/C input "can help
+maintain the quality" when the recorder has the socket.⁠<sup class="cite">[<a href="#src-11">11</a>, <a href="https://web.archive.org/web/20060321214825/http://www.snellwilcox.com/knowledge_center/engineering_guides/compositedecoder_wp.pdf#page=2" rel="noopener">p. 2</a>]</sup>
+How well real machines guess when one wire is all they get is in
+<a href="../evaluation/composite-decoding.html">the measurements of composite decoding</a>.</p>
+<h3 id="limits-what-two-wires-cannot-fix">Limits: what two wires cannot fix</h3>
+<p><strong>A guess made earlier.</strong> A home recorder that is given a one-wire signal
+to record, a broadcast for one, takes the color out "by a 3.58 MHz bandpass
+filter or comb filter" before recording it: the simple guess, or
+appendix B2's.⁠<sup class="cite">[<a href="#src-14">14</a>; <a href="#src-1">1</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=5" rel="noopener">p. 5</a>]</sup> Whatever that guess got wrong
+is on the tape, and the S-Video socket hands it on faithfully.</p>
+<p><strong>What leaked on the tape.</strong> Even there the two are not perfectly apart. A
+servicing note says the lowest frequencies of the brightness "mix slightly"
+with the color as recorded.⁠<sup class="cite">[<a href="#src-15">15</a>]</sup> One software decoder, given a
+tape's two signals, still runs its comb over the color alone, to remove
+"any luma left in the chroma": any brightness left in the
+color.⁠<sup class="cite">[<a href="#src-16">16</a>]</sup></p>
+<p><strong>Timing.</strong> A tape's lines come early and late on two wires as on one. Such
+sources "can exhibit a far greater degree of instability", and steadying
+them is the job of the time base corrector of
+<a href="the-time-base-corrector.html">part 3</a>.⁠<sup class="cite">[<a href="#src-11">11</a>, <a href="https://web.archive.org/web/20060321214825/http://www.snellwilcox.com/knowledge_center/engineering_guides/compositedecoder_wp.pdf#page=2" rel="noopener">p. 2</a>]</sup> The two
+wires add a timing of their own: the color must arrive in step with the
+brightness.⁠<sup class="cite">[<a href="#src-3">3</a>, p. 25]</sup> The chart used for this site's
+measurements has stripes of color for "Y/C timing tests".⁠<sup class="cite">[<a href="#src-17">17</a>, p. 3]</sup>
+<a href="../evaluation/s-video-and-the-capture-card.html">S-Video in, and the capture card alone</a> shows what
+real machines make of a picture that arrives on two wires.</p>
+<h2 id="glossary">Glossary</h2>
+<p>The video uses plain words. If you read further you will meet these:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>In the video</th>
+<th>The engineers' word</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>brightness</td>
+<td>luminance, or luma; written Y</td>
+</tr>
+<tr>
+<td>color, the signal on the second wire</td>
+<td>chrominance, or chroma; written C</td>
+</tr>
+<tr>
+<td>the ripple</td>
+<td>the color subcarrier</td>
+</tr>
+<tr>
+<td>the two added together on one wire</td>
+<td>composite video, or CVBS</td>
+</tr>
+<tr>
+<td>two wires</td>
+<td>Y/C, or S-Video</td>
+</tr>
+<tr>
+<td>guessing the two apart</td>
+<td>Y/C separation</td>
+</tr>
+<tr>
+<td>false color</td>
+<td>cross-color</td>
+</tr>
+<tr>
+<td>dots</td>
+<td>cross-luminance</td>
+</tr>
+<tr>
+<td>one signal leaking into the other</td>
+<td>crosstalk</td>
+</tr>
+<tr>
+<td>the ripple's timing</td>
+<td>phase</td>
+</tr>
+<tr>
+<td>how much fine detail a signal has room for</td>
+<td>bandwidth</td>
+</tr>
+<tr>
+<td>a signal's return</td>
+<td>ground</td>
+</tr>
+<tr>
+<td>the plug</td>
+<td>a 4-pin mini-DIN connector</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="simplifications-in-the-video">Simplifications in the video</h2>
+<ul>
+<li><strong>The ripple is fat.</strong> The toy has 36½ ripples to a line, where the real
+signal has 227½.⁠<sup class="cite">[<a href="#src-5">5</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a>]</sup> The false color on the left-hand screen is
+correspondingly
+coarse. Real false color appears only on detail about as fine as the real
+ripple: a striped shirt, a herringbone suit.⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=35" rel="noopener">p. 35</a>]</sup></li>
+<li><strong>The one-wire television is the simplest there is.</strong> It takes the average
+over one ripple as the brightness and the rest as color. Televisions with a
+comb filter (<a href="comb-filters.html">appendix B2</a>) guess better. The monitor whose instructions are
+quoted above has one for its one-wire input, "to make more accurate Y/C
+separation".⁠<sup class="cite">[<a href="#src-3">3</a>, p. 5]</sup> Two wires matter most to a set that guesses
+simply.</li>
+<li><strong>Two wires are not perfect either.</strong> Look closely at the right-hand screen
+and the edges of the green and magenta patches are a little soft. The
+television still has to read the color off a ripple, which takes it about
+one ripple's length, so a change of color is spread over that distance.
+That is true on one wire as well.</li>
+<li><strong>The sliding together is a picture of an adding.</strong> In a real machine the
+two are added by a circuit, all at once. The video draws the adding as a
+movement so that you can see what goes where.</li>
+<li><strong>The drawing of the plug is a diagram.</strong> The four pins are laid out as in
+one maker's drawing of its socket, seen from the front: the two signals
+above, each one's return beneath it.⁠<sup class="cite">[<a href="#src-3">3</a>, p. 25]</sup> Pins are named by
+what they carry and
+not by number, because the standard that numbers them is sold and was not
+read for this post.</li>
+<li><strong>The sizes are the North American ones.</strong> In the European system the
+color signal's burst is 0.3 volt.⁠<sup class="cite">[<a href="#src-3">3</a>, p. 25]</sup></li>
+<li><strong>The two wires must keep step with each other.</strong> If the color arrived
+later than the brightness it would be painted to one side of where it
+belongs. The monitor quoted above asks for the two within a tenth of a
+millionth of a second of each other.⁠<sup class="cite">[<a href="#src-3">3</a>, p. 25]</sup> The toy's two
+wires are exactly in
+step.</li>
+<li><strong>"One wire first" is tidier than life.</strong> The toy splits the one-wire
+picture with the same simple guess as the left-hand television, so the two
+screens match exactly. A real box in the middle might guess better or
+worse. The point stands either way: whatever it got wrong stays wrong.</li>
+<li><strong>Every line of the picture is the same,</strong> and the screens run slowly: a
+picture every four seconds in the side-by-side, where a real set paints
+about thirty a second.⁠<sup class="cite">[<a href="#src-5">5</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a>]</sup></li>
+<li><strong>Where the two signals come from is left out.</strong> A camera makes three
+signals, one for each of three colors, and turns them into brightness and
+a color signal.⁠<sup class="cite">[<a href="#src-18">18</a>, <a href="https://www.worldradiohistory.com/ARCHIVE-RCA/RCA-Engineer/1977-06-07.pdf#page=72" rel="noopener">p. 72</a>; <a href="#src-10">10</a>, <a href="https://download.tek.com/document/25W_7247_1_rfs.pdf#page=44" rel="noopener">p. 44</a>]</sup> Appendix B1 has a little
+more on that.</li>
+</ul>
+<h2 id="reference-values">Reference values</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Value</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What the two signals are</td>
+<td>"a Y-signal, consisting of luminance + blanking + sync, and a C-signal, the same as the modulated chrominance signal of the composite video signal"</td>
+<td><span class="cite-named"><a href="#src-2">IEC 60933-5:1992</a></span></td>
+</tr>
+<tr>
+<td>What the connection is for</td>
+<td>"the transfer of video signals between two pieces of equipment"</td>
+<td><span class="cite-named"><a href="#src-2">IEC 60933-5:1992</a></span></td>
+</tr>
+<tr>
+<td>Its name in the standard</td>
+<td>"Y/C connector for video systems"</td>
+<td><span class="cite-named"><a href="#src-2">IEC 60933-5:1992</a></span></td>
+</tr>
+<tr>
+<td>Why it helps</td>
+<td>"eliminating the interference between the two signals, which tends to occur in a composite video signal"</td>
+<td><span class="cite-named"><a href="#src-3">Sony PVM-14L4 operating instructions</a>, p. 5</span></td>
+</tr>
+<tr>
+<td>The plug</td>
+<td>"Y/C IN connector (4-pin mini-DIN)"</td>
+<td><span class="cite-named"><a href="#src-3">Sony PVM-14L4 operating instructions</a>, p. 25</span></td>
+</tr>
+<tr>
+<td>The four pins</td>
+<td>a signal pin and a "GND" pin for each of Y and C; in the drawing the two signal pins are the upper pair, color on the left</td>
+<td><span class="cite-named"><a href="#src-3">Sony PVM-14L4 operating instructions</a>, p. 25</span></td>
+</tr>
+<tr>
+<td>Size of the brightness signal</td>
+<td>"1 Vp-p, sync negative, 75 ohms"</td>
+<td><span class="cite-named"><a href="#src-3">Sony PVM-14L4 operating instructions</a>, p. 25</span></td>
+</tr>
+<tr>
+<td>Size of the color signal</td>
+<td>"286 mVp-p (NTSC)/ 300 mVp-p (PAL)", measured on the burst</td>
+<td><span class="cite-named"><a href="#src-3">Sony PVM-14L4 operating instructions</a>, p. 25</span></td>
+</tr>
+<tr>
+<td>The same two sizes in the series' own units</td>
+<td>the one-wire signal is 140 units from the bottom of a sync pulse to white, and "140 IRE units = 1.0 V p-p"; the burst is 40 units, and 40 / 140 = 0.286</td>
+<td><span class="cite-named"><a href="#src-5">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=19" rel="noopener">p. 19</a>; <a href="#src-5">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a></span></td>
+</tr>
+<tr>
+<td>White and sync on that scale</td>
+<td>white +0.714 V and sync −0.286 V, measured from the blanking level</td>
+<td><span class="cite-named"><a href="#src-5">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=19" rel="noopener">p. 19</a></span></td>
+</tr>
+<tr>
+<td>The two wires in step</td>
+<td>"Delay time between Y and C: within 0 ±100 nsec."</td>
+<td><span class="cite-named"><a href="#src-3">Sony PVM-14L4 operating instructions</a>, p. 25</span></td>
+</tr>
+<tr>
+<td>What that monitor does with one wire</td>
+<td>"a comb filter activates to make more accurate Y/C separation"</td>
+<td><span class="cite-named"><a href="#src-3">Sony PVM-14L4 operating instructions</a>, p. 5</span></td>
+</tr>
+<tr>
+<td>The two sockets' names on a home recorder</td>
+<td>"either VIDEO (composite) or S VIDEO (Y/C separate signals)"</td>
+<td><span class="cite-named"><a href="#src-4">JVC HR-S3800U instructions</a></span></td>
+</tr>
+<tr>
+<td>The two mistakes, by name</td>
+<td>it "eliminates interference effects such as cross-color and cross-luminance"</td>
+<td><span class="cite-named"><a href="#src-9">U.S. patent 5,032,900</a></span></td>
+</tr>
+<tr>
+<td>A perfect guess does not exist</td>
+<td>"Ideal separation is impossible"</td>
+<td><span class="cite-named"><a href="#src-1">Watkinson, <em>The Engineer's Guide to Decoding &amp; Encoding</em></a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=34" rel="noopener">p. 34</a></span></td>
+</tr>
+<tr>
+<td>Fine detail read as color</td>
+<td>"Herringbone suits and zebras at the right distance from the camera"</td>
+<td><span class="cite-named"><a href="#src-1">Watkinson, <em>The Engineer's Guide to Decoding &amp; Encoding</em></a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=35" rel="noopener">p. 35</a></span></td>
+</tr>
+<tr>
+<td>How little timing error changes a color</td>
+<td>"a signal time-base accuracy of a few nanoseconds"</td>
+<td><span class="cite-named"><a href="#src-6">Ennes, <em>Television Broadcasting: Systems Maintenance</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Broadcasting-Systems-Maintenance-Ennes.pdf#page=150" rel="noopener">p. 150</a></span></td>
+</tr>
+<tr>
+<td>Why one wire</td>
+<td>"the addition of colour should not increase the bandwidth of the TV channel"</td>
+<td><span class="cite-named"><a href="#src-1">Watkinson, <em>The Engineer's Guide to Decoding &amp; Encoding</em></a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=5" rel="noopener">p. 5</a></span></td>
+</tr>
+<tr>
+<td>A recorder keeps the two apart</td>
+<td>"a luminance signal and a carrier chrominance signal are separated and then recorded on the magnetic tape", then "mixed or added to each other" on playback "to provide a composite color video signal"</td>
+<td><span class="cite-named"><a href="#src-7">U.S. patent 4,922,331</a></span></td>
+</tr>
+<tr>
+<td>What adding and splitting again costs</td>
+<td>"the risk that the quality of the color video signal will be deteriorated in the course of the repeated separation and mixing together"</td>
+<td><span class="cite-named"><a href="#src-7">U.S. patent 4,922,331</a></span></td>
+</tr>
+<tr>
+<td>The two kept apart in a recorder's own specification</td>
+<td>brightness: "Luminance FM recording"; the color is listed separately, recorded by another method</td>
+<td><span class="cite-named"><a href="#src-8">Sony SVO-9500MDP operating instructions</a></span></td>
+</tr>
+<tr>
+<td>The S</td>
+<td>"a so-called S (super) output terminal arrangement"; an output connector "commonly called an", in its words, "S-terminal"; a format name "which stands for", again in its words, "super VHS"</td>
+<td><span class="cite-named"><a href="#src-7">U.S. patent 4,922,331</a>; <a href="#src-9">U.S. patent 5,032,900</a></span></td>
+</tr>
+<tr>
+<td>The better picture of S-VHS belongs to the tape, not the cable</td>
+<td>"horizontal resolution of 400 lines, comparing with the 230 lines of resolution of conventional VHS recordings"</td>
+<td><span class="cite-named"><a href="#src-4">JVC HR-S3800U instructions</a></span></td>
+</tr>
+<tr>
+<td>Two-wire and three-wire connections in the trade</td>
+<td>"2-wire (Y/C) or 3-wire analog component systems"; "signals in NTSC, Y/B-Y/R-Y and Y/C formats"</td>
+<td><span class="cite-named"><a href="#src-10">Tektronix, <em>NTSC Video Measurements</em></a>, <a href="https://download.tek.com/document/25W_7247_1_rfs.pdf#page=40" rel="noopener">p. 40</a></span></td>
+</tr>
+<tr>
+<td>Why color is sent with less detail</td>
+<td>"we can't see fine detail nearly as well for changes in coloring as we can for changes in luminance"</td>
+<td><span class="cite-named"><a href="#src-10">Tektronix, <em>NTSC Video Measurements</em></a>, <a href="https://download.tek.com/document/25W_7247_1_rfs.pdf#page=44" rel="noopener">p. 44</a></span></td>
+</tr>
+<tr>
+<td>Detail in the color signals</td>
+<td>"less than 2 db down at 1.3 MHz"</td>
+<td><span class="cite-named"><a href="#src-5">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=5" rel="noopener">p. 5</a></span></td>
+</tr>
+<tr>
+<td>Detail in broadcast brightness</td>
+<td>"The composite signal should be band-limited to 4.2 MHz for broadcast."</td>
+<td><span class="cite-named"><a href="#src-1">Watkinson, <em>The Engineer's Guide to Decoding &amp; Encoding</em></a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=11" rel="noopener">p. 11</a></span></td>
+</tr>
+<tr>
+<td>Color on one wire, and on home tape</td>
+<td>"had to put narrow limits on color bandwidth. This was compounded by the ubiquitous VHS system."</td>
+<td><span class="cite-named"><a href="#src-11">Snell &amp; Wilcox, <em>Ultimate Quality Composite Decoding</em></a>, <a href="https://web.archive.org/web/20060321214825/http://www.snellwilcox.com/knowledge_center/engineering_guides/compositedecoder_wp.pdf#page=1" rel="noopener">p. 1</a></span></td>
+</tr>
+<tr>
+<td>Color on a standard VHS tape</td>
+<td>"approximately 500 kHz on both sides" of the frequency it is recorded at</td>
+<td><span class="cite-named"><a href="#src-12">U.S. patent 5,606,423</a></span></td>
+</tr>
+<tr>
+<td>What the simple guess costs the brightness</td>
+<td>"removed chroma from the composite signal as well as removing high frequency luminance"; "the 3 MHz utilized in older TV receivers wherein a 3.58 MHz trap is used"</td>
+<td><span class="cite-named"><a href="#src-1">Watkinson, <em>The Engineer's Guide to Decoding &amp; Encoding</em></a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=35" rel="noopener">p. 35</a>; <a href="#src-13">U.S. patent 4,845,547</a></span></td>
+</tr>
+<tr>
+<td>The two jobs of taking one wire apart</td>
+<td>"One is to separate the chrominance signal from the luminance; the other is to demodulate the chrominance into the original colour difference signals."</td>
+<td><span class="cite-named"><a href="#src-1">Watkinson, <em>The Engineer's Guide to Decoding &amp; Encoding</em></a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=34" rel="noopener">p. 34</a></span></td>
+</tr>
+<tr>
+<td>Two color signals on one ripple</td>
+<td>"maintained in phase quadrature (90 degrees apart) so the B-Y and R-Y information can be kept separated"</td>
+<td><span class="cite-named"><a href="#src-10">Tektronix, <em>NTSC Video Measurements</em></a>, <a href="https://download.tek.com/document/25W_7247_1_rfs.pdf#page=45" rel="noopener">p. 45</a></span></td>
+</tr>
+<tr>
+<td>Three signals before any ripple</td>
+<td>"luminance (Y) and color difference components (B-Y and R-Y)"</td>
+<td><span class="cite-named"><a href="#src-10">Tektronix, <em>NTSC Video Measurements</em></a>, <a href="https://download.tek.com/document/25W_7247_1_rfs.pdf#page=44" rel="noopener">p. 44</a></span></td>
+</tr>
+<tr>
+<td>Where three signals are used</td>
+<td>"Digital transmission, DVDs and Internet delivery all work in the component domain."</td>
+<td><span class="cite-named"><a href="#src-11">Snell &amp; Wilcox, <em>Ultimate Quality Composite Decoding</em></a>, <a href="https://web.archive.org/web/20060321214825/http://www.snellwilcox.com/knowledge_center/engineering_guides/compositedecoder_wp.pdf#page=1" rel="noopener">p. 1</a></span></td>
+</tr>
+<tr>
+<td>A tape on one wire gets the simple guess</td>
+<td>"Unstable signals such as from colour-under VCRs can only be separated with a notch filter."</td>
+<td><span class="cite-named"><a href="#src-1">Watkinson, <em>The Engineer's Guide to Decoding &amp; Encoding</em></a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=36" rel="noopener">p. 36</a></span></td>
+</tr>
+<tr>
+<td>A decoder maker's advice</td>
+<td>"A choice of Y/C input can help maintain the quality if the VTR is equipped with an S-VHS connector or equivalent Y/C feed."</td>
+<td><span class="cite-named"><a href="#src-11">Snell &amp; Wilcox, <em>Ultimate Quality Composite Decoding</em></a>, <a href="https://web.archive.org/web/20060321214825/http://www.snellwilcox.com/knowledge_center/engineering_guides/compositedecoder_wp.pdf#page=2" rel="noopener">p. 2</a></span></td>
+</tr>
+<tr>
+<td>A recorder guesses too, when it records one wire</td>
+<td>the color "is separated from the NTSC composite video signal by a 3.58 MHz bandpass filter or comb filter"</td>
+<td><span class="cite-named"><a href="#src-14">Sencore Tech Tip 198</a></span></td>
+</tr>
+<tr>
+<td>The two are not perfectly apart on tape</td>
+<td>"The lower frequencies of the luminance signal mix slightly with the down-converted chroma signal."</td>
+<td><span class="cite-named"><a href="#src-15">Sencore Tech Tip 189</a></span></td>
+</tr>
+<tr>
+<td>Cleaning the color of a two-signal source</td>
+<td>a comb "on the chroma channel alone, where it removes noise (and any luma left in the chroma)"</td>
+<td><span class="cite-named"><a href="#src-16">decode-orc documentation, "chroma decoder guide"</a></span></td>
+</tr>
+<tr>
+<td>A tape's unsteady timing</td>
+<td>"These sources can exhibit a far greater degree of instability"</td>
+<td><span class="cite-named"><a href="#src-11">Snell &amp; Wilcox, <em>Ultimate Quality Composite Decoding</em></a>, <a href="https://web.archive.org/web/20060321214825/http://www.snellwilcox.com/knowledge_center/engineering_guides/compositedecoder_wp.pdf#page=2" rel="noopener">p. 2</a></span></td>
+</tr>
+<tr>
+<td>Checking that the two wires are in step</td>
+<td>stripes of color "useful for chroma resolution and Y/C timing tests"</td>
+<td><span class="cite-named"><a href="#src-17">Snell &amp; Wilcox, <em>Test Chart #2</em></a>, p. 3</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Page numbers are pages of the PDF files. The books, the booklets and the
+SMPTE standard are in the project's reference library. The manuals, the
+patents, the servicing notes, the software project's page and the IEC
+catalog page were read on the web on 22 December 2026. What was read of
+each, with every quotation checked against the text as fetched, is filed in
+the reference index, most of it under <code>web_s_video</code> (see
+<code>docs/reference_index.md</code>).</p>
+<p>Three cautions about those sources. The IEC standard is sold, and only its
+public abstract was read, so its own drawing and pin numbers are not used
+here. Three of the patents (4,922,331, 5,032,900 and 5,606,423) and the
+abstract could be read only through a fetching
+tool and not downloaded, so their quotations were read twice but could not
+be checked by program. And nothing here says who built the first S-Video
+recorder or when it went on sale: the usual answer (JVC, in 1987) could not
+be confirmed from a primary source, so the post says only what the patents
+show: the idea had been put forward by June 1987.</p>
+<p>The 0.286 volt on screen is not typed in. The model works it out from the
+burst's size and the size of a volt in the signal's own units, and the tests
+check it against the monitor's figure (<code>tests/test_svideo.py</code>).</p>
+<h2 id="rendering-the-video">Rendering the video</h2>
+<pre><code class="language-bash">./venv/bin/python viz/s_video.py --help
+./venv/bin/python viz/s_video.py --quality draft          # a quick look at the whole video
+./venv/bin/python viz/s_video.py --act 3 --stills-only --quality medium   # one act's stills, in seconds
+./venv/bin/python viz/s_video.py --act 5 --picture 8      # the two screens side by side, more slowly
+./venv/bin/python viz/s_video.py --ripples 60.5 --act 2   # a finer ripple: finer false color
+./venv/bin/python viz/s_video.py --jobs 2                 # the full 1080p60 video
+./venv/bin/python blogs/s_video/build_script.py           # rebuild script.md after a render
+</code></pre>
+<p>The narration script, timed to the video, is <a href="https://github.com/digitalmacgyver/analog-video-explained/blob/main/blogs/s_video/script.md" rel="noopener"><code>script.md</code></a>. The
+design, the storyboard and the build plan are in
+<code>viz/s_video_project_plan.md</code>.</p>
+
+      </div>
+      <section class="sources-block" aria-labelledby="sources">
+        <h2 id="sources">Sources</h2>
+        <p class="sources-note">Page numbers are those of the copies in this project's reference library, counted from the first page of the file. Where a linked copy numbers its pages differently, the link opens the right page. Every source the series uses is on the <a href="../reference/sources.html">sources page</a>.</p>
+<ol class="sources">
+<li id="src-1"><span class="source-cite">Watkinson, John. <em>The Engineer's Guide to Decoding &amp; Encoding.</em> Snell &amp; Wilcox, 1994.</span> <a class="source-link" href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf" rel="noopener">Read it at the Internet Archive</a>. <span class="source-pages">Cited here: pp. 5, 11, 34, 35, 35–36, 36. The printed page number is ours less 3.</span></li>
+<li id="src-2"><span class="source-cite">International Electrotechnical Commission. <em>IEC 60933-5:1992, Audio, video and audiovisual systems: Interconnections and matching values. Part 5: Y/C connector for video systems; electrical matching values and description of the connector.</em> 1992.</span> <a class="source-link" href="https://webstore.iec.ch/publication/3932" rel="noopener">Read it at the standards body</a> (catalog record only).</li>
+<li id="src-3"><span class="source-cite">Sony Corporation. <em>Operating instructions: PVM-14L4, PVM-20L4 and PVM-14L3 Trinitron color video monitors.</em> Part number 4-086-475-16 (1), 2001.</span> <a class="source-link" href="https://archive.org/details/sony-pdf-repository-cea53ed298dc" rel="noopener">Read it at the Internet Archive</a>. <span class="source-pages">Cited here: pp. 5, 25.</span></li>
+<li id="src-4"><span class="source-cite">JVC. <em>Instructions: HR-S3800U and HR-S4800U S-VHS video cassette recorders.</em> Part number LPT0348-001A.</span> <a class="source-link" href="https://archive.org/details/jvc-hr-s-3800-u-vcr-manual" rel="noopener">Read it at the Internet Archive</a>.</li>
+<li id="src-5"><span class="source-cite">Society of Motion Picture and Television Engineers. <em>SMPTE 170M-2004: Television: Composite Analog Video Signal: NTSC for Studio Applications.</em> 2004 (now listed as SMPTE ST 170:2004).</span> <a class="source-link" href="https://doi.org/10.5594/SMPTE.ST170.2004" rel="noopener">Read it at the publisher</a>. <span class="source-pages">Cited here: pp. 5, 8, 19.</span></li>
+<li id="src-6"><span class="source-cite">Ennes, Harold E. <em>Television Broadcasting: Systems Maintenance.</em> Second edition. Howard W. Sams &amp; Co., 1978.</span> <a class="source-link" href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Broadcasting-Systems-Maintenance-Ennes.pdf" rel="noopener">Read it at World Radio History</a>. <span class="source-pages">Cited here: p. 150. The printed page number is ours plus 1.</span></li>
+<li id="src-7"><span class="source-cite">Ezaki, Tadashi. <em>Color video signal reproducing apparatus having trap circuit and comb-filter for filtering a chrominance signal band of a wide band luminance signal.</em> U.S. patent 4,922,331, assigned to Sony Corporation, granted May 1, 1990.</span> <a class="source-link" href="https://patents.google.com/patent/US4922331A/en" rel="noopener">Read it at Google Patents</a>.</li>
+<li id="src-8"><span class="source-cite">Sony Corporation. <em>Operating instructions: SVO-9500MDP S-VHS videocassette recorder.</em> 1992.</span> <a class="source-link" href="https://archive.org/details/sony-svo-9500mdp-svhs-vhs-manual" rel="noopener">Read it at the Internet Archive</a>.</li>
+<li id="src-9"><span class="source-cite">Sendelweck, Gene K. <em>Television receiver with auxiliary input connector for video signals of a separated Y-C format.</em> U.S. patent 5,032,900, assigned to Thomson Consumer Electronics, granted July 16, 1991.</span> <a class="source-link" href="https://patents.google.com/patent/US5032900A/en" rel="noopener">Read it at Google Patents</a>.</li>
+<li id="src-10"><span class="source-cite">Tektronix. <em>NTSC Video Measurements</em> (primer). Literature number 25W-7247-1, August 2003.</span> <a class="source-link" href="https://download.tek.com/document/25W_7247_1_rfs.pdf" rel="noopener">Read it at the maker</a>. <span class="source-pages">Cited here: pp. 40, 44, 44–45, 45. The booklet prints page numbers by section (&quot;2-2&quot;); ours count from the first page of the file.</span></li>
+<li id="src-11"><span class="source-cite">Schiller, Richard. <em>The Use of Ultimate Quality Composite Decoding: The Snell &amp; Wilcox IQDAMDA and IQDAMDD.</em> Snell &amp; Wilcox white paper, reference 0150/06/02, about 2002.</span> <a class="source-link" href="https://web.archive.org/web/20060321214825/http://www.snellwilcox.com/knowledge_center/engineering_guides/compositedecoder_wp.pdf" rel="noopener">Read it at the Internet Archive</a>. <span class="source-pages">Cited here: pp. 1, 2.</span></li>
+<li id="src-12"><span class="source-cite">Wedam, Werner F. <em>Compatible high-resolution video recording format.</em> U.S. patent 5,606,423, assigned to Samsung Electronics, granted February 25, 1997.</span> <a class="source-link" href="https://patents.google.com/patent/US5606423A/en" rel="noopener">Read it at Google Patents</a>.</li>
+<li id="src-13"><span class="source-cite">Naimpally, Saiprasad V. <em>Non-linear comb filter for color TV receivers.</em> U.S. patent 4,845,547, assigned to North American Philips Corporation, granted July 4, 1989.</span> <a class="source-link" href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4845547" rel="noopener">Read it at the patent office</a>.</li>
+<li id="src-14"><span class="source-cite">Sencore. <em>Tech Tip #198: Troubleshooting VCR Chroma Circuits Using the VC93.</em> Form 4802, undated.</span> <a class="source-link" href="https://archive.org/download/tech-tip-index-6-93/TT198p%20-%20Troubleshooting%20VCR%20Chroma%20Circuits%20Using%20The%20VC93.pdf" rel="noopener">Read it at the Internet Archive</a>.</li>
+<li id="src-15"><span class="source-cite">Sencore. <em>Tech Tip #189: Comparison of VCR Formats.</em> Form 4611, undated.</span> <a class="source-link" href="https://archive.org/download/tech-tip-index-6-93/TT189p%20-%20Comparison%20Of%20VCR%20Formats.pdf" rel="noopener">Read it at the Internet Archive</a>.</li>
+<li id="src-16"><span class="source-cite">decode-orc project. <em>Documentation: chroma decoder guide.</em></span> <a class="source-link" href="https://decode-orc.github.io/decode-orc/gui-user-guide/stages/chroma-decoder-guide/" rel="noopener">Read it at the project&#x27;s own pages</a>.</li>
+<li id="src-17"><span class="source-cite">Snell &amp; Wilcox. <em>The Snell &amp; Wilcox Test Chart #2</em> (a page of the company's website describing the chart area by area). Undated; this wording was online by 2005.</span> <a class="source-link" href="https://web.archive.org/web/20060411195406/http://www.snellwilcox.com/community/knowledge_center/engineering_guides/testchart.php" rel="noopener">Read it at the Internet Archive</a>. <span class="source-pages">Cited here: p. 3. Page numbers are those of our four-page print of the page.</span></li>
+<li id="src-18"><span class="source-cite">Pritchard, D. H. &quot;U.S. color television fundamentals: a review.&quot; <em>RCA Engineer</em>, vol. 23, no. 1, June/July 1977, pp. 64-75.</span> <a class="source-link" href="https://www.worldradiohistory.com/ARCHIVE-RCA/RCA-Engineer/1977-06-07.pdf#page=66" rel="noopener">Read it at World Radio History</a>. <span class="source-pages">Cited here: p. 72. The file is the whole issue; the article begins on its page 66. The printed page number is ours less 2.</span></li>
+</ol>
+      </section>
+      <nav class="onward" aria-labelledby="see-also">
+        <h2 id="see-also">See also</h2>
+        <ul>
+<li><span class="onward-why">Next</span> <a href="sending-the-picture-through-the-air.html">Sending the picture through the air</a><span class="onward-what">How an analog television picture rides on a radio wave, how stations share the air, and what is inside one channel.</span></li>
+<li><span class="onward-why">Before this</span> <a href="comb-filters.html">Color and brightness: comb filters</a><span class="onward-what">A comb filter tells color from fine detail by comparing each line with its neighbors, with the picture before, or with whichever suits each spot.</span></li>
+<li><span class="onward-why">Related</span> <a href="../evaluation/s-video-and-the-capture-card.html">S-Video in, and the capture card alone</a><span class="onward-what">With brightness and color on separate wires most devices do well, and a capture card on its own is a baseline worth knowing.</span></li>
+<li><span class="onward-why">All pages</span> <a href="../index.html">Analog video from the ground up</a></li>
+        </ul>
+      </nav>
+    </article>
+  </main>
+</div>
+<footer class="site-foot">
+  <p><a href="../index.html">Analog video from the ground up</a>. Every figure is cited: see the <a href="../reference/sources.html">sources</a>. The plain words and the engineers' words are in the <a href="../reference/glossary.html">glossary</a>.</p>
+<p>The animations are made with <a href="https://www.manim.community/" rel="noopener">Manim</a>. Code, plans and article sources: <a href="https://github.com/digitalmacgyver/analog-video-explained" rel="noopener">github.com/digitalmacgyver/analog-video-explained</a>.</p><p>The articles, the videos and the code are free to reuse under the MIT License. Quoted passages, the test chart and the scene from the film &#34;Twister&#34; belong to their owners. <a href="https://github.com/digitalmacgyver/analog-video-explained/blob/main/LICENSE" rel="noopener">The license in full</a>.</p>  <p class="quiet">This site sets no cookies and loads nothing from other sites.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

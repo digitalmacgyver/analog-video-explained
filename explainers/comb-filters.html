@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Color and brightness: comb filters | Analog video from the ground up</title>
+<meta name="description" content="A comb filter tells color from fine detail by comparing each line with its neighbors, with the picture before, or with whichever suits each spot.">
+<link rel="canonical" href="https://digitalmacgyver.github.io/analog-video-explained/explainers/comb-filters.html">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" href="../assets/fonts/NotoSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="shelf-explainers">
+<a class="skip" href="#main">Skip to the article</a>
+<header class="site-head">
+  <a class="site-name" href="../index.html">
+    <svg class="mark" viewBox="0 0 64 24" width="48" height="18" aria-hidden="true"><path d="M1 13h6v8h5v-8h4l1-3 1 6 1-6 1 6 1-6 1 3h3l26-11v11h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <span>Analog video from the ground up</span>
+  </a>
+  <nav class="site-nav" aria-label="Sections">
+<a href="../index.html#explainers" aria-current="true">Explainers</a>
+<a href="../index.html#measuring-vcrs-tbcs-and-video-processors">Measurements</a>
+<a href="../index.html#reference">Reference</a>
+  </nav>
+</header>
+<div class="frame has-rail">
+  <nav class="rail" aria-label="On this page, and the rest of the site">
+    <p class="rail-title">On this page</p>
+    <div class="rail-scroll">
+    <ol class="rail-toc">
+<li><a href="#video">The video</a></li><li><a href="#the-starting-point-simple-separation-and-its-faults">The starting point: simple separation and its faults</a></li>
+<li><a href="#the-line-comb-comparing-a-line-with-the-one-before">The line comb: comparing a line with the one before</a></li>
+<li><a href="#where-a-line-comb-fails-edges-between-lines-and-the-2d-comb">Where a line comb fails: edges between lines, and the 2D comb</a></li>
+<li><a href="#the-3d-comb-comparing-with-the-picture-before">The 3D comb: comparing with the picture before</a></li>
+<li><a href="#motion-where-a-3d-comb-fails">Motion: where a 3D comb fails</a></li>
+<li><a href="#the-adaptive-comb-a-choice-at-every-spot">The adaptive comb: a choice at every spot</a></li>
+<li><a href="#related-topics-time-base-correction-and-s-video">Related topics: time base correction and S-Video</a></li>
+<li><a href="#measured-comparison-of-the-separators">Measured comparison of the separators</a></li>
+<li><a href="#comb-filters-in-detail">Comb filters in detail</a></li>
+<li><a href="#glossary">Glossary</a></li>
+<li><a href="#simplifications-in-the-video">Simplifications in the video</a></li>
+<li><a href="#reference-values">Reference values</a></li>
+<li><a href="#rendering-the-video">Rendering the video</a></li>
+<li><a href="#sources">Sources</a></li>    </ol>
+    </div>
+    <div class="site-links">
+      <p class="site-links-step">
+<a class="step-prior" href="color-on-one-wire.html" title="Appendix B1: Color and brightness on one wire"><span aria-hidden="true">&larr;</span> Prior video</a><a class="step-next" href="s-video.html" title="Appendix B3: Color and brightness: S-Video">Next video <span aria-hidden="true">&rarr;</span></a>      </p>
+      <p class="site-links-top"><a class="site-links-home" href="../index.html">Analog video from the ground up</a></p>
+      <ul class="site-links-sections">
+<li><a href="../index.html#explainers" aria-current="true">Explainers</a></li>
+<li><a href="../index.html#measuring-vcrs-tbcs-and-video-processors">Measurements</a></li>
+<li><a href="../index.html#reference">Reference</a></li>
+      </ul>
+    </div>
+
+  </nav>
+  <main id="main">
+    <article>
+      <header class="title">
+<p class="kicker">Appendix B2</p>        <h1>Color and brightness: comb filters</h1>
+<p class="standfirst">A comb filter tells color from fine detail by comparing each line with its neighbors, with the picture before, or with whichever suits each spot.</p>      </header>
+      <details class="contents">
+        <summary>On this page, and the rest of the site</summary>
+        <ol>
+<li><a href="#video">The video</a></li><li><a href="#the-starting-point-simple-separation-and-its-faults">The starting point: simple separation and its faults</a></li>
+<li><a href="#the-line-comb-comparing-a-line-with-the-one-before">The line comb: comparing a line with the one before</a></li>
+<li><a href="#where-a-line-comb-fails-edges-between-lines-and-the-2d-comb">Where a line comb fails: edges between lines, and the 2D comb</a></li>
+<li><a href="#the-3d-comb-comparing-with-the-picture-before">The 3D comb: comparing with the picture before</a></li>
+<li><a href="#motion-where-a-3d-comb-fails">Motion: where a 3D comb fails</a></li>
+<li><a href="#the-adaptive-comb-a-choice-at-every-spot">The adaptive comb: a choice at every spot</a></li>
+<li><a href="#related-topics-time-base-correction-and-s-video">Related topics: time base correction and S-Video</a></li>
+<li><a href="#measured-comparison-of-the-separators">Measured comparison of the separators</a></li>
+<li><a href="#comb-filters-in-detail">Comb filters in detail</a></li>
+<li><a href="#glossary">Glossary</a></li>
+<li><a href="#simplifications-in-the-video">Simplifications in the video</a></li>
+<li><a href="#reference-values">Reference values</a></li>
+<li><a href="#rendering-the-video">Rendering the video</a></li>
+<li><a href="#sources">Sources</a></li>        </ol>
+    <div class="site-links">
+      <p class="site-links-step">
+<a class="step-prior" href="color-on-one-wire.html" title="Appendix B1: Color and brightness on one wire"><span aria-hidden="true">&larr;</span> Prior video</a><a class="step-next" href="s-video.html" title="Appendix B3: Color and brightness: S-Video">Next video <span aria-hidden="true">&rarr;</span></a>      </p>
+      <p class="site-links-top"><a class="site-links-home" href="../index.html">Analog video from the ground up</a></p>
+      <ul class="site-links-sections">
+<li><a href="../index.html#explainers" aria-current="true">Explainers</a></li>
+<li><a href="../index.html#measuring-vcrs-tbcs-and-video-processors">Measurements</a></li>
+<li><a href="../index.html#reference">Reference</a></li>
+      </ul>
+    </div>
+
+      </details>
+      <figure class="video" id="video">
+        <video controls preload="none" playsinline width="1920" height="1080" poster="../media/comb_filters.jpg">
+          <source src="../media/comb_filters.mp4" type="video/mp4">
+        </video>
+        <div class="acts" role="group" aria-label="Jump to a part of the video">
+<button type="button" data-t="0.0"><span class="act-time">0:00</span> Opening</button>
+<button type="button" data-t="29.07"><span class="act-time">0:29</span> The clue in the signal</button>
+<button type="button" data-t="112.25"><span class="act-time">1:52</span> Where two lines differ</button>
+<button type="button" data-t="167.3"><span class="act-time">2:47</span> Back in time</button>
+<button type="button" data-t="229.43"><span class="act-time">3:49</span> When something moves</button>
+<button type="button" data-t="261.03"><span class="act-time">4:21</span> Spot by spot</button>
+        </div>
+        <figcaption>5 min 39 s, silent, with captions on screen.</figcaption>
+      </figure>
+      <div class="prose">
+
+
+<p><a href="color-on-one-wire.html">Appendix B1</a> put a color picture on one wire: the
+old black-and-white brightness signal, with a small fast ripple on top to
+carry the color. It ended with the hard half of the job. A television is
+handed the two added together and has to pull them apart, and the simple way
+of doing that goes wrong in two places. Fine stripes are painted in color
+that was never sent, and dots are left where two colors meet.</p>
+<p>The video at the top of this page shows the cure. It is called a comb
+filter, and it comes in several kinds. You will meet the names "2D", "3D"
+and "adaptive" in television menus, on the chips inside televisions and
+recorders, and in capture software. By the end you will know what each one
+does, what each still gets wrong, and why they were built in that order. No
+electronics background is needed, but appendix B1 is: this one starts where
+it stopped.</p>
+<p>The page then goes a step further than the video. <a href="#comb-filters-in-detail">Comb filters in detail</a>
+gives the real frequencies, says where the odd name comes from, and counts
+what each kind costs. <a href="../evaluation/composite-decoding.html">The measurements</a> show the
+same three kinds at work inside real machines.</p>
+<p>The toy is the same as before, with more lines so that a picture can change
+from top to bottom: 15 lines to a picture and 36½ ripples to a line, drawn
+slowly. What was changed from the real thing is listed under
+<a href="#simplifications-in-the-video">Simplifications in the video</a>.</p>
+<h2 id="the-starting-point-simple-separation-and-its-faults">The starting point: simple separation and its faults</h2>
+<figure><img alt="The toy screen painted the simple way: stripes in false color" decoding="async" height="1080" loading="lazy" src="../assets/img/comb_filters/stills/comb_filters_hook/01_where_appendix_b1_ended.png" width="1920"/><figcaption aria-hidden="true">The toy screen painted the simple way: stripes in false color</figcaption></figure>
+<p>This is appendix B1's last picture, painted by a television that separates
+the signal the simple way: whatever changes slowly is brightness, and
+whatever is fast is color. The fine black-and-white stripes on the left are
+fast, so they are taken for color and painted in bands of it. Where the
+green patch meets the magenta one, a piece of ripple is left behind in the
+brightness on every row.</p>
+<figure><img alt="The same screen painted through a comb filter: clean" decoding="async" height="1080" loading="lazy" src="../assets/img/comb_filters/stills/comb_filters_hook/02_a_comb_filter.png" width="1920"/><figcaption aria-hidden="true">The same screen painted through a comb filter: clean</figcaption></figure>
+<p>Here is the same signal painted by a television with a comb filter. Nothing
+about the signal has changed. The television has only become cleverer about
+which part of it is which.</p>
+<h2 id="the-line-comb-comparing-a-line-with-the-one-before">The line comb: comparing a line with the one before</h2>
+<p>The simple way looks at one moment of the signal and asks: is this fast? A
+comb filter asks a different question. It compares the signal with itself,
+one line apart.</p>
+<figure><img alt="This line of signal drawn over the line before it" decoding="async" height="1080" loading="lazy" src="../assets/img/comb_filters/stills/comb_filters_act1/01_two_lines.png" width="1920"/><figcaption aria-hidden="true">This line of signal drawn over the line before it</figcaption></figure>
+<p>The plot shows two lines of the signal at once. The amber one is the line
+the dot is painting now. The teal one is the line before it. On the small
+screen, the ring marks the place on the line before that the dot's place is
+being compared with. It is two rows up, not one, because a picture is sent
+as two passes of alternate rows, as in <a href="how-a-television-draws-a-picture.html">part 1</a>, and "the line before" is the
+row above in the same pass.</p>
+<p>In most of a picture, one line is very like the next. So the two curves lie
+on top of each other: across the stripes you can only see the amber. But
+look at the short burst of ripple at the start of the line, and at the
+colored patches.</p>
+<figure><img alt="Up close: the two ripples are mirror images" decoding="async" height="1080" loading="lazy" src="../assets/img/comb_filters/stills/comb_filters_act1/02_upside_down.png" width="1920"/><figcaption aria-hidden="true">Up close: the two ripples are mirror images</figcaption></figure>
+<p>The ripple on this line is upside down compared with the line before. The
+close-up shows the two as mirror images.</p>
+<p>That was built in. The real signal has exactly 227½ ripples to a
+line.⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a>]</sup> After a whole number of ripples the next line would
+start in step with this one. The odd half ripple puts it exactly out of
+step: where one line has a crest, the next has a trough.⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://archive.org/download/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf#page=22" rel="noopener">p. 24</a>]</sup> The toy
+has 36½, so it does the same.</p>
+<p>Now the arithmetic is easy.</p>
+<figure><img alt="Adding the two lines: the ripples cancel" decoding="async" height="1080" loading="lazy" src="../assets/img/comb_filters/stills/comb_filters_act1/04_add.png" width="1920"/><figcaption aria-hidden="true">Adding the two lines: the ripples cancel</figcaption></figure>
+<p><strong>Add the two lines.</strong> A crest lands on a trough and the ripples cancel.
+What is left (halved, because there were two lines) is the brightness.</p>
+<figure><img alt="Taking one line from the other: the brightness cancels" decoding="async" height="1080" loading="lazy" src="../assets/img/comb_filters/stills/comb_filters_act1/05_take_away.png" width="1920"/><figcaption aria-hidden="true">Taking one line from the other: the brightness cancels</figcaption></figure>
+<p><strong>Take one from the other.</strong> Now it is the brightness that cancels, because
+it was the same on both lines, and what is left is the ripple: the color.</p>
+<p>The fine stripes come through this correctly. They are the same on both
+lines, so they stay in the sum and vanish from the difference. They are
+never taken for color at all. And nothing was smoothed, so the edge between
+green and magenta is clean too.</p>
+<figure><img alt="Whole pictures: the simple way, and comparing lines" decoding="async" height="1080" loading="lazy" src="../assets/img/comb_filters/stills/comb_filters_act1/07_side_by_side.png" width="1920"/><figcaption aria-hidden="true">Whole pictures: the simple way, and comparing lines</figcaption></figure>
+<p>Engineers call this a <strong>line comb</strong>.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=37" rel="noopener">p. 37</a>]</sup> The odd name comes
+from a graph the video does not need: drawn the engineers' way, what such a
+filter lets through looks like the teeth of a comb. The graph is under
+<a href="#the-frequency-view-why-it-is-called-a-comb">The frequency view: why it is called a comb</a>.</p>
+<h2 id="where-a-line-comb-fails-edges-between-lines-and-the-2d-comb">Where a line comb fails: edges between lines, and the 2D comb</h2>
+<p>All of that rested on one line being like the next. In appendix B1's picture
+every line was the same. Real pictures change from top to bottom.</p>
+<figure><img alt="A patch's edge: the line before is not alike" decoding="async" height="1080" loading="lazy" src="../assets/img/comb_filters/stills/comb_filters_act2/02_an_edge.png" width="1920"/><figcaption aria-hidden="true">A patch's edge: the line before is not alike</figcaption></figure>
+<p>Here the colored patches have been cut short, so they have a top edge and a
+bottom edge. On a line at an edge, the line before is not alike: one of the
+two has a colored patch and the other is plain gray. In the picture the dot
+is on the top line of a patch. The amber line has a ripple and the teal line
+before it has none, so there is nothing to cancel it. Adding the two leaves
+half a ripple in the brightness. Taking one from the other finds only half
+the color. On the line just under a patch it is the other way about, and the
+comb finds color on a line that had none.</p>
+<p>On the screen, half a ripple in the brightness is a row of dots. They hang
+along the top and bottom edge of anything colored, and engineers call them
+hanging dots.⁠<sup class="cite">[<a href="#src-4">4</a>, <a href="https://web.archive.org/web/20060321214825/http://www.snellwilcox.com/knowledge_center/engineering_guides/compositedecoder_wp.pdf#page=5" rel="noopener">p. 5</a>]</sup></p>
+<p>The cure is to stop insisting on the line before.</p>
+<figure><img alt="The comb leans on whichever neighbor is more alike" decoding="async" height="1080" loading="lazy" src="../assets/img/comb_filters/stills/comb_filters_act2/03_the_more_alike_neighbor.png" width="1920"/><figcaption aria-hidden="true">The comb leans on whichever neighbor is more alike</figcaption></figure>
+<p>A line has two neighbors: the one above and the one below. On the top line
+of a patch, the line above is no use, but the line below is part of the same
+patch. On the bottom line it is the other way round. So this comb looks at
+both and leans on whichever is more alike. The ring on the small screen
+shows which one it has chosen: here, on a top line again, the line below.</p>
+<figure><img alt="Whole pictures: a line comb, and one that picks its neighbor" decoding="async" height="1080" loading="lazy" src="../assets/img/comb_filters/stills/comb_filters_act2/04_side_by_side.png" width="1920"/><figcaption aria-hidden="true">Whole pictures: a line comb, and one that picks its neighbor</figcaption></figure>
+<p>On the left is the line comb: dots along the top and bottom of the patches,
+and thin color there. On the right, the comb that picks its neighbor: no
+dots.</p>
+<p>It looks up and down as well as along the line, and engineers call it a
+<strong>2D comb</strong>. A patent of 1989 describes exactly this choice: a filter that
+"selects the line above or the line below" to suit the colors around the
+line it is working on.⁠<sup class="cite">[<a href="#src-5">5</a>]</sup></p>
+<h2 id="the-3d-comb-comparing-with-the-picture-before">The 3D comb: comparing with the picture before</h2>
+<p>A 2D comb still needs some neighbor that is alike. Here is a picture where
+there is none.</p>
+<figure><img alt="Leaning stripes: no neighbor is alike" decoding="async" height="1080" loading="lazy" src="../assets/img/comb_filters/stills/comb_filters_act3/02_no_neighbor_alike.png" width="1920"/><figcaption aria-hidden="true">Leaning stripes: no neighbor is alike</figcaption></figure>
+<p>The stripes now lean. On every line they have moved along a little, so no
+line matches the one above or the one below. In the top plot the two sets of
+stripes are out of step. An honest comb has nothing to lean on, and it falls
+back on the simple way. The false color is back.</p>
+<p>There is one more place to look.</p>
+<figure><img alt="This line over the same line of the picture before" decoding="async" height="1080" loading="lazy" src="../assets/img/comb_filters/stills/comb_filters_act3/03_one_picture_earlier.png" width="1920"/><figcaption aria-hidden="true">This line over the same line of the picture before</figcaption></figure>
+<p>A television picture is sent again and again, about thirty times a
+second.⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a>]</sup> So for every spot on the screen there is the same
+spot, one whole picture earlier. If nothing has moved, it is exactly alike: stripes, edges and all.</p>
+<p>And the ripple there is upside down again. A picture has 525 lines, an odd
+number. With 227½ ripples to a line, a whole picture holds 119,437½ ripples:
+once more, a whole number and a half.⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://archive.org/download/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf#page=22" rel="noopener">p. 24</a>]</sup></p>
+<figure><img alt="Up close: this picture's ripple and the last picture's are mirror images" decoding="async" height="1080" loading="lazy" src="../assets/img/comb_filters/stills/comb_filters_act3/04_upside_down_again.png" width="1920"/><figcaption aria-hidden="true">Up close: this picture's ripple and the last picture's are mirror images</figcaption></figure>
+<p>So the same arithmetic works. Add this picture to the one before and the
+ripple cancels. Take one from the other and the brightness cancels.</p>
+<figure><img alt="Whole pictures: a 2D comb, and comparing with the picture before" decoding="async" height="1080" loading="lazy" src="../assets/img/comb_filters/stills/comb_filters_act3/05_side_by_side.png" width="1920"/><figcaption aria-hidden="true">Whole pictures: a 2D comb, and comparing with the picture before</figcaption></figure>
+<p>On a picture that is standing still this is exact.⁠<sup class="cite">[<a href="#src-4">4</a>, <a href="https://web.archive.org/web/20060321214825/http://www.snellwilcox.com/knowledge_center/engineering_guides/compositedecoder_wp.pdf#page=5" rel="noopener">p. 5</a>]</sup> There
+is no false color on the leaning stripes and no dots anywhere. It looks back
+in time as well as up, down and along, and engineers call it a <strong>3D comb</strong>.</p>
+<p>Notice what it has not done. It has not sharpened anything or added any
+detail. Every stripe on the right-hand screen was in the signal all along.
+The comb only stopped mistaking it for color.</p>
+<h2 id="motion-where-a-3d-comb-fails">Motion: where a 3D comb fails</h2>
+<p>"If nothing has moved" was doing a lot of work in that sentence.</p>
+<figure><img alt="The patches slide; the 3D comb leaves a mess where they moved" decoding="async" height="1080" loading="lazy" src="../assets/img/comb_filters/stills/comb_filters_act4/03_a_mess.png" width="1920"/><figcaption aria-hidden="true">The patches slide; the 3D comb leaves a mess where they moved</figcaption></figure>
+<p>Here the colored patches slide across the stripes and back. Wherever
+something has moved, this picture and the one before are not alike, and the
+3D comb is in the same trouble as the line comb at an edge, only worse. It
+adds and subtracts two different pictures. The result is a mess of dots and
+false color, and the mess follows the movement around. Everything that kept
+still is as clean as before. One textbook puts it bluntly: "even the
+slightest image motion will result in cross effects and blur."⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=36" rel="noopener">p. 36</a>]</sup></p>
+<h2 id="the-adaptive-comb-a-choice-at-every-spot">The adaptive comb: a choice at every spot</h2>
+<p>No one way of comparing is right everywhere. So a good comb does not pick
+one. It decides again at every spot of the picture.</p>
+<figure><img alt="A map of which way was used at each spot, beside the picture" decoding="async" height="1080" loading="lazy" src="../assets/img/comb_filters/stills/comb_filters_act5/04_moved.png" width="1920"/><figcaption aria-hidden="true">A map of which way was used at each spot, beside the picture</figcaption></figure>
+<p>The left-hand screen is a map of what this comb did. Each spot is colored by
+which way it leaned:</p>
+<ul>
+<li><strong>Where nothing has moved</strong>, it compares with the picture before. That is
+most of the picture, and there the result is exact.</li>
+<li><strong>Where something has moved</strong>, it falls back on the lines above and below,
+like the 2D comb.</li>
+<li><strong>Where even those are not alike</strong>, it falls back on the simple way.</li>
+</ul>
+<p>Engineers call this an <strong>adaptive comb</strong>.⁠<sup class="cite">[<a href="#src-4">4</a>, <a href="https://web.archive.org/web/20060321214825/http://www.snellwilcox.com/knowledge_center/engineering_guides/compositedecoder_wp.pdf#page=5" rel="noopener">p. 5</a>]</sup> It is not perfect. Look at the
+strip just behind the moving patches, where leaning stripes have just been
+uncovered. They are new, so the picture before is no use, and they lean, so
+the neighboring lines are no use either. That strip is painted the simple
+way, false color and all. But the patches themselves are clean, and the mess
+of the plain 3D comb is gone.</p>
+<figure><img alt="The four kinds and their names" decoding="async" height="1080" loading="lazy" src="../assets/img/comb_filters/stills/comb_filters_act5/06_the_names.png" width="1920"/><figcaption aria-hidden="true">The four kinds and their names</figcaption></figure>
+<p>The numbers in the names count directions. Working along one line is one
+direction. Looking up and down as well makes two. Looking back in time makes
+three.</p>
+<h2 id="related-topics-time-base-correction-and-s-video">Related topics: time base correction and S-Video</h2>
+<p>Two things about all this lead to other parts of the series.</p>
+<p><strong>Every line has to arrive on time.</strong> A comb lays one line over another, or
+one picture over another, and expects each spot to fall exactly on the same
+spot. The signal off a videotape does not do that: its lines arrive early
+and late, as <a href="why-videotape-wobbles.html">part 2</a> showed. Until that
+is put right there is nothing to compare. Putting it right is the job of the
+time base corrector of <a href="the-time-base-corrector.html">part 3</a>. The
+textbook is firm about it: comparing lines or pictures "cannot be used on
+PAL or NTSC signals unless they are perfectly stable", and an unsteady
+signal off a home recorder can only be separated the simple
+way.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=36" rel="noopener">p. 36</a>]</sup></p>
+<p>The two are separate machines doing separate jobs. A comb filter does not
+correct timing, and "2D" and "3D" are not kinds of time base corrector. One
+chip made for televisions and recorders does both jobs, and its maker lists
+them as two separate features.⁠<sup class="cite">[<a href="#src-6">6</a>]</sup></p>
+<p><strong>None of it is needed if the two never share a wire.</strong> The whole problem
+comes from adding brightness and color together. Keep them on two wires all
+the way and there is nothing to pull apart. That is S-Video, and
+<a href="s-video.html">appendix B3</a>.⁠<sup class="cite">[<a href="#src-4">4</a>, <a href="https://web.archive.org/web/20060321214825/http://www.snellwilcox.com/knowledge_center/engineering_guides/compositedecoder_wp.pdf#page=2" rel="noopener">p. 2</a>]</sup></p>
+<h2 id="measured-comparison-of-the-separators">Measured comparison of the separators</h2>
+<p>How far out is each television's idea of the brightness, on average over
+the whole picture? This is measured on the toy, in the signal's own units,
+where white is 100. A zero means exact.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Patches with edges</th>
+<th>Leaning stripes, still</th>
+<th>Leaning stripes, patches sliding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The simple way</td>
+<td>8.1</td>
+<td>8.3</td>
+<td>7.5</td>
+</tr>
+<tr>
+<td>Line comb</td>
+<td>1.8</td>
+<td>6.4</td>
+<td>5.8</td>
+</tr>
+<tr>
+<td>2D comb</td>
+<td>0</td>
+<td>7.5</td>
+<td>6.8</td>
+</tr>
+<tr>
+<td>3D comb</td>
+<td>0</td>
+<td>0</td>
+<td>1.6</td>
+</tr>
+<tr>
+<td>Adaptive comb</td>
+<td>0</td>
+<td>0</td>
+<td>0.5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each rung is exact where the story says it is, and wrong where the story
+says it is wrong. One figure looks out of order: on the leaning stripes the
+plain line comb does a little better than the 2D comb. The toy's 2D comb
+refuses to lean on a neighbor that is not alike, and on those stripes that
+leaves it with the simple way. The line comb leans regardless, which
+happens to help a little there and is what makes the dots at an edge.</p>
+<h2 id="comb-filters-in-detail">Comb filters in detail</h2>
+<p>The video stops at what each comb does. This part is for a reader who wants
+the real numbers and the engineers' way of looking at it.</p>
+<h3 id="subcarrier-and-line-frequencies">Subcarrier and line frequencies</h3>
+<p>The ripple is the <strong>color subcarrier</strong>, and it runs at 3.579545 MHz: about
+3.58 million ripples a second. A line lasts 63.556 µs, so there are
+15,734.26 lines a second. Divide one by the other and you get the 227½
+ripples to a line that everything above depends on.⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=7" rel="noopener">pp. 7–8</a>]</sup></p>
+<p>The half was chosen. The subcarrier was set at "an odd multiple of half line
+rate; 227.5 times to be precise", so that the color would turn over from one
+line to the next.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=24" rel="noopener">p. 24</a>]</sup> One reason had nothing to do with combs.
+On a black-and-white set the ripple makes the picture "alternately too dark
+or too bright". Because it turns over every line and every picture, the
+effect cancels "over pairs of lines and over pairs of frames", and the set's
+owner hardly sees it.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=26" rel="noopener">p. 26</a>]</sup> A comb filter uses the same property
+for a different purpose.</p>
+<h3 id="the-frequency-view-why-it-is-called-a-comb">The frequency view: why it is called a comb</h3>
+<p>Most of a picture is the same from one line to the next. A signal that
+repeats every line has its energy at the line rate and at whole multiples of
+it: 15,734 Hz, twice that, three times that, and so on up. The color, turned
+over on every line, repeats every two lines, so its energy falls half-way
+between those multiples. In the textbook's words, "the luminance repeats at
+multiples of line rate with the chroma between."⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=37" rel="noopener">p. 37</a>]</sup></p>
+<p>Brightness and color share the same band, but they are interleaved in it,
+like the teeth of two combs pushed together.</p>
+<p>Now look at what adding two lines does. Write this line as Y + C: the
+brightness Y, plus the color ripple C. If the line before is alike, it is
+Y − C, because its ripple is upside down. Then:</p>
+<pre><code>(this line + the line before) / 2  =  Y     the color cancels
+(this line - the line before) / 2  =  C     the brightness cancels
+</code></pre>
+<p>Seen as a filter, the sum passes whatever repeats every line and stops
+whatever turns over every line. Its graph against frequency is a row of
+evenly spaced humps, one at every multiple of the line rate, with a gap
+half-way to the next: the teeth of a comb.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=37" rel="noopener">p. 37</a>]</sup> The difference
+is the same comb moved half a tooth along. The only part needed to build it
+is a store that holds one line, 63.556 µs, so that a line can be laid over
+the next.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=38" rel="noopener">p. 38</a>]</sup></p>
+<h3 id="costs-of-a-notch-filter">Costs of a notch filter</h3>
+<p>The simple way has a name too. The brightness is taken through a <strong>notch
+filter</strong>, which cuts out a band around the subcarrier, and the color through
+a <strong>bandpass filter</strong>, which keeps only that band.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=35" rel="noopener">p. 35</a>]</sup> It costs
+twice over.</p>
+<p>Fine brightness detail that falls in the band is cut out with the color, so
+the picture is softer. Early sets worked this way and "the resulting picture
+was quite soft".⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=35" rel="noopener">p. 35</a>]</sup> And the same detail arrives in the color
+channel, where it is painted as color: with simple filters, "all luminance
+information 1 MHz either side of the sub-carrier is decoded as
+cross-color".⁠<sup class="cite">[<a href="#src-4">4</a>, <a href="https://web.archive.org/web/20060321214825/http://www.snellwilcox.com/knowledge_center/engineering_guides/compositedecoder_wp.pdf#page=4" rel="noopener">p. 4</a>]</sup> A broadcast signal carries detail up to
+4.2 MHz,⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=11" rel="noopener">p. 11</a>]</sup> so the band at risk runs from about 2.6 MHz to
+the top: the finest detail the signal holds.</p>
+<h3 id="costs-of-a-line-comb">Costs of a line comb</h3>
+<p>A line comb keeps the fine detail and loses the false color, but only where
+two lines are alike. Detail that changes from line to line is the price:
+"quite a lot of vertical luminance resolution is being lost, and becoming
+cross luminance".⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=38" rel="noopener">p. 38</a>]</sup> Practical combs limit the damage by
+combing only the band around the subcarrier and leaving the rest of the
+signal alone.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=38" rel="noopener">p. 38</a>]</sup> What remains is a weakness on slanted
+detail: "man-made subjects such as buildings give good results, but more
+natural scenes containing diagonal edges are less
+successful."⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=39" rel="noopener">p. 39</a>]</sup></p>
+<p>At the edge of a colored patch the comb fails outright, as the video shows.
+The textbook's name for it is <strong>comb mesh failure</strong>: "uncancelled chroma
+breaks through onto the luminance signal and causes dots at vertical
+transitions", and a practical comb has to "revert to simple Y/C separation"
+there.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=40" rel="noopener">p. 40</a>]</sup></p>
+<h3 id="costs-of-an-adaptive-comb">Costs of an adaptive comb</h3>
+<p>The comb that looks back in time is exact on a still picture and wrong on a
+moving one, so every practical one is adaptive: it must decide, spot by
+spot, whether anything has moved. That decision is the hard part. The
+change from one way of working to another "can be visible", "particularly
+noticeable on moving objects", and "there will always be signals which will
+not be handled well by any mode."⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=40" rel="noopener">p. 40</a>]</sup> One design changes over
+by degrees instead of switching, giving the line comb a share that "varies
+from zero for no motion to one for a large degree of motion".⁠<sup class="cite">[<a href="#src-7">7</a>]</sup></p>
+<p>It also needs far more storage. A line comb holds a line or two. A comb
+that looks back a picture must hold a whole picture: 525 lines.⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a>]</sup></p>
+<h3 id="identifying-a-decoder-from-a-test-chart">Identifying a decoder from a test chart</h3>
+<p>Each kind leaves its own mark on a test chart, so a machine's kind can be
+worked out without opening it. A notch shows as fine detail that is missing
+from the brightness. A line comb shows as false color on slanted stripes
+even when nothing moves, and as slanted detail that has been weakened. A
+comb that looks back in time shows almost no false color on a still chart
+and a great deal on a pattern that moves.
+<a href="../evaluation/composite-decoding.html">Composite in: three ways to split color from brightness, measured</a>
+looks for exactly these marks in real devices.</p>
+<h2 id="glossary">Glossary</h2>
+<p>The video uses plain words. If you read further you will meet these:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>In the video</th>
+<th>The engineers' word</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>brightness</td>
+<td>luminance, or luma; written Y</td>
+</tr>
+<tr>
+<td>the color part of the signal</td>
+<td>chrominance, or chroma; written C</td>
+</tr>
+<tr>
+<td>the ripple</td>
+<td>the color subcarrier</td>
+</tr>
+<tr>
+<td>upside down</td>
+<td>reversed in phase, or 180 degrees out of phase</td>
+</tr>
+<tr>
+<td>pulling the two apart</td>
+<td>Y/C separation; in capture software, chroma decoding</td>
+</tr>
+<tr>
+<td>the simple way</td>
+<td>a notch filter for the brightness and a bandpass filter for the color</td>
+</tr>
+<tr>
+<td>fine detail</td>
+<td>high spatial frequencies</td>
+</tr>
+<tr>
+<td>color that was never sent</td>
+<td>cross-color</td>
+</tr>
+<tr>
+<td>ripple left in the brightness</td>
+<td>cross-luminance; along an edge, hanging dots</td>
+</tr>
+<tr>
+<td>two lines being alike</td>
+<td>correlation between lines</td>
+</tr>
+<tr>
+<td>comparing with the line before</td>
+<td>a line comb</td>
+</tr>
+<tr>
+<td>comparing with the picture before</td>
+<td>a frame comb, or temporal comb</td>
+</tr>
+<tr>
+<td>the lines above and below</td>
+<td>2D</td>
+</tr>
+<tr>
+<td>the picture before as well</td>
+<td>3D</td>
+</tr>
+<tr>
+<td>choosing spot by spot</td>
+<td>adaptive, or motion adaptive</td>
+</tr>
+</tbody>
+</table></div>
+<p>The names are used loosely. In the ld-decode tools, which decode captured
+video in software, "2D" is a three-line comb that weighs the lines above and
+below, and "3D" already chooses spot by spot; the plain kind that always
+uses the picture before is a separate setting. Their "1D" works along one
+line only, which is this series' simple way.⁠<sup class="cite">[<a href="#src-8">8</a>]</sup></p>
+<h2 id="simplifications-in-the-video">Simplifications in the video</h2>
+<ul>
+<li><strong>The toy is coarse.</strong> It has 15 lines to a picture where the real signal
+has 525, and 36½ ripples to a line where the real one has 227½. A colored
+patch is only three lines tall in each pass, so the lines at its edges are
+most of it. Real dots and real false color are far finer.</li>
+<li><strong>In the side-by-sides, pictures run at two a second,</strong> where a real set
+paints about thirty. That is slow enough to see the dot sweep, and slow
+enough that nothing on screen flashes faster than is safe to watch. On the sliding patches it has
+a side effect: alternate rows show the patch in two places at once,
+because the two passes that make a picture are painted a quarter of a
+second apart. A real set does the same thing, too quickly to notice.</li>
+<li><strong>The first line of each pass has no line before it.</strong> The toy's line comb
+compares that one line with the line after instead.</li>
+<li><strong>"Alike" is the toy's own test.</strong> Two lines next to each other carry the
+ripple opposite ways up, so the toy's 2D comb judges likeness from lines
+two apart, which carry it the same way up: it trusts the line above if the
+lines above and below match, or if this line matches the line two above.
+It calls two stretches alike if they differ by less than 1 unit on
+average, and not alike above 5. Real combs each have their own rule, and
+the documentation of one calls its rule a heuristic.</li>
+<li><strong>The leaning stripes lean at an awkward angle on purpose:</strong> one where no
+line within two is alike. How a real 2D comb fares on leaning detail
+depends on the angle and on its rule.</li>
+<li><strong>The toy's 3D comb looks one picture back and no further.</strong> Real ones may
+use pictures on both sides, and the two passes within a picture: one chip
+works across three pictures, and one software decoder across five passes.</li>
+<li><strong>The toy decides that something has moved</strong> by comparing a spot with
+itself two pictures back, the nearest picture whose ripple is the same way
+up. Real combs detect movement in many ways and change over by degrees,
+and the join between their ways of working can itself be seen.</li>
+<li><strong>The movement is in steps,</strong> about a twelfth of the picture's width at a
+time, out and back.</li>
+<li><strong>Nothing here has noise or timing error.</strong> Both make lines less alike and
+make every comb's job harder.</li>
+<li><strong>Everything else is appendix B1's:</strong> the same fat ripple, the same short
+burst, and a television that reads the color out of the ripple perfectly
+once it has been separated.</li>
+</ul>
+<h2 id="reference-values">Reference values</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Value</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The ripple's frequency</td>
+<td>3.579545 MHz</td>
+<td><span class="cite-named"><a href="#src-1">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=7" rel="noopener">p. 7</a></span></td>
+</tr>
+<tr>
+<td>Lines a second</td>
+<td>15,734.26 (a line lasts 63.556 µs)</td>
+<td><span class="cite-named"><a href="#src-1">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=7" rel="noopener">pp. 7–8</a></span></td>
+</tr>
+<tr>
+<td>Ripples to a line</td>
+<td>227½</td>
+<td><span class="cite-named"><a href="#src-1">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a></span></td>
+</tr>
+<tr>
+<td>The ripple turns over every line</td>
+<td>"there are 227.5 subcarrier cycles per horizontal line, so subcarrier phase reverses every line"</td>
+<td><span class="cite-named"><a href="#src-2">Grass Valley Group, <em>NTSC Studio Timing</em></a>, <a href="https://archive.org/download/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf#page=22" rel="noopener">p. 24</a></span></td>
+</tr>
+<tr>
+<td>Lines to a picture</td>
+<td>525, in two interlaced passes</td>
+<td><span class="cite-named"><a href="#src-1">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a></span></td>
+</tr>
+<tr>
+<td>Pictures a second</td>
+<td>59.94 passes a second, two to a picture: about 30</td>
+<td><span class="cite-named"><a href="#src-1">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=1" rel="noopener">p. 1</a></span></td>
+</tr>
+<tr>
+<td>The ripple turns over every picture</td>
+<td>"with 525 lines per frame, there are 119437.5 subcarrier cycles each frame. This causes subcarrier phase to reverse every frame."</td>
+<td><span class="cite-named"><a href="#src-2">Grass Valley Group, <em>NTSC Studio Timing</em></a>, <a href="https://archive.org/download/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf#page=22" rel="noopener">p. 24</a></span></td>
+</tr>
+<tr>
+<td>The simple way</td>
+<td>"A bandpass filter centred on subcarrier was used to produce the chroma"; "older TV receivers wherein a 3.58 MHz trap is used"</td>
+<td><span class="cite-named"><a href="#src-3">Watkinson, <em>The Engineer's Guide to Decoding &amp; Encoding</em></a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=35" rel="noopener">p. 35</a>; <a href="#src-5">U.S. patent 4,845,547</a></span></td>
+</tr>
+<tr>
+<td>Why "comb"</td>
+<td>the graph of what the filter lets through is a row of evenly spaced "teeth"</td>
+<td><span class="cite-named"><a href="#src-3">Watkinson, <em>The Engineer's Guide to Decoding &amp; Encoding</em></a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=37" rel="noopener">p. 37</a></span></td>
+</tr>
+<tr>
+<td>Comparing lines</td>
+<td>"The delays needed are of one line period"; "subtracting two adjacent lines that contain the same information will give you just the chroma signal"</td>
+<td><span class="cite-named"><a href="#src-3">Watkinson, <em>The Engineer's Guide to Decoding &amp; Encoding</em></a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=38" rel="noopener">p. 38</a>; <a href="#src-9">ld-decode tools, <code>comb.cpp</code></a></span></td>
+</tr>
+<tr>
+<td>Lines are compared within one pass</td>
+<td>line combs "work by correlating information in adjacent lines within video fields"</td>
+<td><span class="cite-named"><a href="#src-4">Snell &amp; Wilcox, <em>Ultimate Quality Composite Decoding</em></a>, <a href="https://web.archive.org/web/20060321214825/http://www.snellwilcox.com/knowledge_center/engineering_guides/compositedecoder_wp.pdf#page=5" rel="noopener">p. 5</a></span></td>
+</tr>
+<tr>
+<td>Dots at an edge</td>
+<td>"vertical transitions in the picture can cause artifacts such as 'hanging dots'"; "uncancelled chroma breaks through onto the luminance signal and causes dots at vertical transitions"</td>
+<td><span class="cite-named"><a href="#src-4">Snell &amp; Wilcox, <em>Ultimate Quality Composite Decoding</em></a>, <a href="https://web.archive.org/web/20060321214825/http://www.snellwilcox.com/knowledge_center/engineering_guides/compositedecoder_wp.pdf#page=5" rel="noopener">p. 5</a>; <a href="#src-3">Watkinson, <em>The Engineer's Guide to Decoding &amp; Encoding</em></a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=40" rel="noopener">p. 40</a></span></td>
+</tr>
+<tr>
+<td>Half a ripple is left</td>
+<td>the sum of a plain line and a colored one is the average brightness "with a chrominance ripple thereon having an amplitude C/2"</td>
+<td><span class="cite-named"><a href="#src-5">U.S. patent 4,845,547</a></span></td>
+</tr>
+<tr>
+<td>Picking a neighbor</td>
+<td>"an adaptive filter which selects the line above or the line below for combining with the line of interest in accordance with the color transitions about the line of interest"</td>
+<td><span class="cite-named"><a href="#src-5">U.S. patent 4,845,547</a></span></td>
+</tr>
+<tr>
+<td>The 2D comb</td>
+<td>"an adaptive 3-line decoder that uses a heuristic to combine information from adjacent lines within a single field"</td>
+<td><span class="cite-named"><a href="#src-8">ld-decode tools documentation, "ld-analyse"</a></span></td>
+</tr>
+<tr>
+<td>When no line is alike</td>
+<td>"it is necessary to revert to simple Y/C separation when comb mesh failure occurs"</td>
+<td><span class="cite-named"><a href="#src-3">Watkinson, <em>The Engineer's Guide to Decoding &amp; Encoding</em></a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=40" rel="noopener">p. 40</a></span></td>
+</tr>
+<tr>
+<td>The 3D comb on a still picture</td>
+<td>"frame-comb filtering can actually provide perfect decoding but only if there is no movement"</td>
+<td><span class="cite-named"><a href="#src-4">Snell &amp; Wilcox, <em>Ultimate Quality Composite Decoding</em></a>, <a href="https://web.archive.org/web/20060321214825/http://www.snellwilcox.com/knowledge_center/engineering_guides/compositedecoder_wp.pdf#page=5" rel="noopener">p. 5</a></span></td>
+</tr>
+<tr>
+<td>The 3D comb on a moving one</td>
+<td>"With still images separation is perfect. However, even the slightest image motion will result in cross effects and blur."; "horrible results for moving images, but essentially perfect output for a still image"</td>
+<td><span class="cite-named"><a href="#src-3">Watkinson, <em>The Engineer's Guide to Decoding &amp; Encoding</em></a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=36" rel="noopener">p. 36</a>; <a href="#src-8">ld-decode tools documentation, "ld-analyse"</a></span></td>
+</tr>
+<tr>
+<td>Choosing spot by spot</td>
+<td>"temporal-comb filters need to be switched off if there is movement. The alternative would be to use line comb filters. If the line-comb filter has a problem, typically in the case of sharp, vertical changes in color, then a simpler low-pass filter can be used."; "Each pixel is then individually considered"</td>
+<td><span class="cite-named"><a href="#src-4">Snell &amp; Wilcox, <em>Ultimate Quality Composite Decoding</em></a>, <a href="https://web.archive.org/web/20060321214825/http://www.snellwilcox.com/knowledge_center/engineering_guides/compositedecoder_wp.pdf#page=5" rel="noopener">p. 5</a></span></td>
+</tr>
+<tr>
+<td>The same, in software</td>
+<td>"a frame comb against the neighbouring frames where the picture is still ...; elsewhere a 2D line comb"</td>
+<td><span class="cite-named"><a href="#src-10">decode-orc documentation, "chroma decoder guide"</a></span></td>
+</tr>
+<tr>
+<td>The switch can show</td>
+<td>"The switch between operating modes can be visible in an adaptive filter. It is particularly noticeable on moving objects"</td>
+<td><span class="cite-named"><a href="#src-3">Watkinson, <em>The Engineer's Guide to Decoding &amp; Encoding</em></a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=40" rel="noopener">p. 40</a></span></td>
+</tr>
+<tr>
+<td>Changing over by degrees</td>
+<td>a line comb's share that "varies from zero for no motion to one for a large degree of motion"</td>
+<td><span class="cite-named"><a href="#src-7">U.S. patent 4,617,589</a></span></td>
+</tr>
+<tr>
+<td>Pictures on both sides</td>
+<td>"3-frame NTSC and PAL color separation"; "The 3D decoder uses a heuristic that combines information from lines across five fields."</td>
+<td><span class="cite-named"><a href="#src-6">Texas Instruments, TVP5160 product page</a>; <a href="#src-8">ld-decode tools documentation, "ld-analyse"</a></span></td>
+</tr>
+<tr>
+<td>The names</td>
+<td>"1D/2D/3D NTSC ... Chroma-Decoders (Comb-Filter)"; "The 1D decoder is a simple notch filter"</td>
+<td><span class="cite-named"><a href="#src-11">vhs-decode wiki, "Home"</a>; <a href="#src-8">ld-decode tools documentation, "ld-analyse"</a></span></td>
+</tr>
+<tr>
+<td>The names on things you can buy</td>
+<td>"Supports 3D Y/C Separation, or 2D 5-Line (5H) Adaptive Comb and Chroma Trap Filter"; a television's menu item "3D Y/C filter"</td>
+<td><span class="cite-named"><a href="#src-6">Texas Instruments, TVP5160 product page</a>; <a href="#src-12">Panasonic PZ700U operating instructions</a>, p. 29</span></td>
+</tr>
+<tr>
+<td>Fine detail</td>
+<td>"high spatial frequencies"</td>
+<td><span class="cite-named"><a href="#src-4">Snell &amp; Wilcox, <em>Ultimate Quality Composite Decoding</em></a>, <a href="https://web.archive.org/web/20060321214825/http://www.snellwilcox.com/knowledge_center/engineering_guides/compositedecoder_wp.pdf#page=2" rel="noopener">p. 2</a></span></td>
+</tr>
+<tr>
+<td>It needs steady timing</td>
+<td>"Line and field based separation cannot be used on PAL or NTSC signals unless they are perfectly stable. Unstable signals such as from colour-under VCRs can only be separated with a notch filter."</td>
+<td><span class="cite-named"><a href="#src-3">Watkinson, <em>The Engineer's Guide to Decoding &amp; Encoding</em></a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=36" rel="noopener">p. 36</a></span></td>
+</tr>
+<tr>
+<td>A comb does not correct timing</td>
+<td>"Chroma decoding cannot correct ... poor time-base correction"; the chip above lists "Line-Based Time Base Correction (TBC)" as a feature of its own</td>
+<td><span class="cite-named"><a href="#src-10">decode-orc documentation, "chroma decoder guide"</a>; <a href="#src-6">Texas Instruments, TVP5160 product page</a></span></td>
+</tr>
+<tr>
+<td>Two wires</td>
+<td>"A choice of Y/C input can help maintain the quality if the VTR is equipped with an S-VHS connector or equivalent Y/C feed."</td>
+<td><span class="cite-named"><a href="#src-4">Snell &amp; Wilcox, <em>Ultimate Quality Composite Decoding</em></a>, <a href="https://web.archive.org/web/20060321214825/http://www.snellwilcox.com/knowledge_center/engineering_guides/compositedecoder_wp.pdf#page=2" rel="noopener">p. 2</a></span></td>
+</tr>
+</tbody>
+</table></div>
+<p>The software projects' pages, the two patents, the chip maker's pages and
+the television's manual were read on 22 December 2026.</p>
+<p>119,437½ is 525 times 227½. The toy keeps both halves: 15 lines of 36½
+ripples make 547½, so its ripple also turns over from one line to the next
+and from one picture to the next. The model is tested for exactly that, and
+the table under
+<a href="#measured-comparison-of-the-separators">Measured comparison of the separators</a>
+is tested figure by figure
+(<code>tests/test_comb.py</code>).</p>
+<h2 id="rendering-the-video">Rendering the video</h2>
+<pre><code class="language-bash">./venv/bin/python viz/comb_filters.py --help
+./venv/bin/python viz/comb_filters.py --quality draft          # a quick look at the whole video
+./venv/bin/python viz/comb_filters.py --act 2 --stills-only --quality medium   # one act's stills, in seconds
+./venv/bin/python viz/comb_filters.py --act 4 --step 0.04      # slower movement
+./venv/bin/python viz/comb_filters.py --ripples 60.5 --act 1   # a finer ripple
+./venv/bin/python viz/comb_filters.py --jobs 2                 # the full 1080p60 video
+./venv/bin/python blogs/comb_filters/build_script.py           # rebuild script.md after a render
+</code></pre>
+<p>The narration script, timed to the video, is <a href="https://github.com/digitalmacgyver/analog-video-explained/blob/main/blogs/comb_filters/script.md" rel="noopener"><code>script.md</code></a>. The
+design, the storyboard and the build plan are in
+<code>viz/comb_filters_project_plan.md</code>.</p>
+
+      </div>
+      <section class="sources-block" aria-labelledby="sources">
+        <h2 id="sources">Sources</h2>
+        <p class="sources-note">Page numbers are those of the copies in this project's reference library, counted from the first page of the file. Where a linked copy numbers its pages differently, the link opens the right page. Every source the series uses is on the <a href="../reference/sources.html">sources page</a>.</p>
+<ol class="sources">
+<li id="src-1"><span class="source-cite">Society of Motion Picture and Television Engineers. <em>SMPTE 170M-2004: Television: Composite Analog Video Signal: NTSC for Studio Applications.</em> 2004 (now listed as SMPTE ST 170:2004).</span> <a class="source-link" href="https://doi.org/10.5594/SMPTE.ST170.2004" rel="noopener">Read it at the publisher</a>. <span class="source-pages">Cited here: pp. 1, 7, 7–8, 8.</span></li>
+<li id="src-2"><span class="source-cite">Grass Valley Group. <em>NTSC Studio Timing: Principles and Applications.</em> Issue 3, 1988.</span> <a class="source-link" href="https://archive.org/details/JL10335" rel="noopener">Read it at the Internet Archive</a>. <span class="source-pages">Cited here: p. 24. The printed page number is ours less 6.</span></li>
+<li id="src-3"><span class="source-cite">Watkinson, John. <em>The Engineer's Guide to Decoding &amp; Encoding.</em> Snell &amp; Wilcox, 1994.</span> <a class="source-link" href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf" rel="noopener">Read it at the Internet Archive</a>. <span class="source-pages">Cited here: pp. 11, 24, 26, 35, 36, 37, 38, 39, 40. The printed page number is ours less 3.</span></li>
+<li id="src-4"><span class="source-cite">Schiller, Richard. <em>The Use of Ultimate Quality Composite Decoding: The Snell &amp; Wilcox IQDAMDA and IQDAMDD.</em> Snell &amp; Wilcox white paper, reference 0150/06/02, about 2002.</span> <a class="source-link" href="https://web.archive.org/web/20060321214825/http://www.snellwilcox.com/knowledge_center/engineering_guides/compositedecoder_wp.pdf" rel="noopener">Read it at the Internet Archive</a>. <span class="source-pages">Cited here: pp. 2, 4, 5.</span></li>
+<li id="src-5"><span class="source-cite">Naimpally, Saiprasad V. <em>Non-linear comb filter for color TV receivers.</em> U.S. patent 4,845,547, assigned to North American Philips Corporation, granted July 4, 1989.</span> <a class="source-link" href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4845547" rel="noopener">Read it at the patent office</a>.</li>
+<li id="src-6"><span class="source-cite">Texas Instruments. <em>TVP5160 data sheet, product information and support.</em> Product page of a video decoder chip.</span> <a class="source-link" href="https://www.ti.com/product/TVP5160" rel="noopener">Read it at the maker</a>.</li>
+<li id="src-7"><span class="source-cite">Weckenbrock, Hermann J. <em>Adaptive frame comb filter system.</em> U.S. patent 4,617,589, assigned to RCA Corporation, granted October 14, 1986.</span> <a class="source-link" href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4617589" rel="noopener">Read it at the patent office</a>.</li>
+<li id="src-8"><span class="source-cite">ld-decode tools project. <em>Documentation: ld-analyse.</em></span> <a class="source-link" href="https://github.com/simoninns/ld-decode-tools/blob/main/docs/Tools/ld-analyse.md" rel="noopener">Read it at the project&#x27;s own pages</a>.</li>
+<li id="src-9"><span class="source-cite">ld-decode tools project. <em>src/ld-chroma-decoder/comb.cpp</em> (source code), commit f8182c7.</span> <a class="source-link" href="https://github.com/simoninns/ld-decode-tools/blob/f8182c7d6bcc50c77b1fe512c588b32f03134e6d/src/ld-chroma-decoder/comb.cpp" rel="noopener">Read it at the project&#x27;s own pages</a>.</li>
+<li id="src-10"><span class="source-cite">decode-orc project. <em>Documentation: chroma decoder guide.</em></span> <a class="source-link" href="https://decode-orc.github.io/decode-orc/gui-user-guide/stages/chroma-decoder-guide/" rel="noopener">Read it at the project&#x27;s own pages</a>.</li>
+<li id="src-11"><span class="source-cite">vhs-decode project. <em>Wiki: Home.</em></span> <a class="source-link" href="https://github.com/oyvindln/vhs-decode/wiki" rel="noopener">Read it at the project&#x27;s own pages</a>.</li>
+<li id="src-12"><span class="source-cite">Panasonic. <em>Operating Instructions: High Definition Plasma Television, TH-42PZ700U, TH-50PZ700U, TH-58PZ700U.</em> Document TQB2AA0761-1, 2007.</span> <a class="source-link" href="https://help.na.panasonic.com/wp-content/uploads/2023/02/TH42PZ700_50PZ700_58PZ700_TQB2AA0761_ENG_ESP.pdf" rel="noopener">Read it at the maker</a>. <span class="source-pages">Cited here: p. 29. Page numbers are the printed ones. The maker&#x27;s file shows two printed pages to a sheet, so printed page 29 is on its sheet 15.</span></li>
+</ol>
+      </section>
+      <nav class="onward" aria-labelledby="see-also">
+        <h2 id="see-also">See also</h2>
+        <ul>
+<li><span class="onward-why">Next</span> <a href="s-video.html">Color and brightness: S-Video</a><span class="onward-what">Keep brightness and color on two wires and there is nothing to pull apart. What each wire carries, what the four pins of an S-Video plug are for, and what two wires cannot do.</span></li>
+<li><span class="onward-why">Before this</span> <a href="color-on-one-wire.html">Color and brightness on one wire</a><span class="onward-what">How color rides on the analog black-and-white signal as a small, fast ripple, and why pulling the two apart again is hard.</span></li>
+<li><span class="onward-why">Related</span> <a href="../evaluation/composite-decoding.html">Composite in: three ways to split color from brightness, measured</a><span class="onward-what">A notch filter, a line comb and a frame comb each leave a signature on the test chart. Which device shows which, and what it costs.</span></li>
+<li><span class="onward-why">All pages</span> <a href="../index.html">Analog video from the ground up</a></li>
+        </ul>
+      </nav>
+    </article>
+  </main>
+</div>
+<footer class="site-foot">
+  <p><a href="../index.html">Analog video from the ground up</a>. Every figure is cited: see the <a href="../reference/sources.html">sources</a>. The plain words and the engineers' words are in the <a href="../reference/glossary.html">glossary</a>.</p>
+<p>The animations are made with <a href="https://www.manim.community/" rel="noopener">Manim</a>. Code, plans and article sources: <a href="https://github.com/digitalmacgyver/analog-video-explained" rel="noopener">github.com/digitalmacgyver/analog-video-explained</a>.</p><p>The articles, the videos and the code are free to reuse under the MIT License. Quoted passages, the test chart and the scene from the film &#34;Twister&#34; belong to their owners. <a href="https://github.com/digitalmacgyver/analog-video-explained/blob/main/LICENSE" rel="noopener">The license in full</a>.</p>  <p class="quiet">This site sets no cookies and loads nothing from other sites.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

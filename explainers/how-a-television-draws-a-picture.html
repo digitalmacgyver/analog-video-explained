@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a television draws a picture | Analog video from the ground up</title>
+<meta name="description" content="One wire and one moving dot. How a changing voltage becomes lines, two interlaced passes and a picture.">
+<link rel="canonical" href="https://digitalmacgyver.github.io/analog-video-explained/explainers/how-a-television-draws-a-picture.html">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" href="../assets/fonts/NotoSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="shelf-explainers">
+<a class="skip" href="#main">Skip to the article</a>
+<header class="site-head">
+  <a class="site-name" href="../index.html">
+    <svg class="mark" viewBox="0 0 64 24" width="48" height="18" aria-hidden="true"><path d="M1 13h6v8h5v-8h4l1-3 1 6 1-6 1 6 1-6 1 3h3l26-11v11h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <span>Analog video from the ground up</span>
+  </a>
+  <nav class="site-nav" aria-label="Sections">
+<a href="../index.html#explainers" aria-current="true">Explainers</a>
+<a href="../index.html#measuring-vcrs-tbcs-and-video-processors">Measurements</a>
+<a href="../index.html#reference">Reference</a>
+  </nav>
+</header>
+<div class="frame has-rail">
+  <nav class="rail" aria-label="On this page, and the rest of the site">
+    <p class="rail-title">On this page</p>
+    <div class="rail-scroll">
+    <ol class="rail-toc">
+<li><a href="#video">The video</a></li><li><a href="#scanning-one-moving-dot-draws-the-picture">Scanning: one moving dot draws the picture</a></li>
+<li><a href="#the-video-signal-voltage-sets-brightness">The video signal: voltage sets brightness</a></li>
+<li><a href="#horizontal-scanning-time-along-a-line-becomes-position">Horizontal scanning: time along a line becomes position</a></li>
+<li><a href="#horizontal-sync-and-retrace">Horizontal sync and retrace</a></li>
+<li><a href="#vertical-scanning-lines-stacked-into-a-picture">Vertical scanning: lines stacked into a picture</a></li>
+<li><a href="#video-field-structure-interlacing">Video field structure: interlacing</a></li>
+<li><a href="#summary-signal-sweeps-and-dot-together">Summary: signal, sweeps and dot together</a></li>
+<li><a href="#the-ntsc-signal-in-detail">The NTSC signal in detail</a></li>
+<li><a href="#glossary">Glossary</a></li>
+<li><a href="#simplifications-in-the-video">Simplifications in the video</a></li>
+<li><a href="#reference-values">Reference values</a></li>
+<li><a href="#rendering-the-video">Rendering the video</a></li>
+<li><a href="#sources">Sources</a></li>    </ol>
+    </div>
+    <div class="site-links">
+      <p class="site-links-step">
+<a class="step-next" href="why-videotape-wobbles.html" title="Part 2: Why videotape playback wobbles">Next video <span aria-hidden="true">&rarr;</span></a>      </p>
+      <p class="site-links-top"><a class="site-links-home" href="../index.html">Analog video from the ground up</a></p>
+      <ul class="site-links-sections">
+<li><a href="../index.html#explainers" aria-current="true">Explainers</a></li>
+<li><a href="../index.html#measuring-vcrs-tbcs-and-video-processors">Measurements</a></li>
+<li><a href="../index.html#reference">Reference</a></li>
+      </ul>
+    </div>
+
+  </nav>
+  <main id="main">
+    <article>
+      <header class="title">
+<p class="kicker">Part 1</p>        <h1>How a television draws a picture</h1>
+<p class="standfirst">One wire and one moving dot. How a changing voltage becomes lines, two interlaced passes and a picture.</p>      </header>
+      <details class="contents">
+        <summary>On this page, and the rest of the site</summary>
+        <ol>
+<li><a href="#video">The video</a></li><li><a href="#scanning-one-moving-dot-draws-the-picture">Scanning: one moving dot draws the picture</a></li>
+<li><a href="#the-video-signal-voltage-sets-brightness">The video signal: voltage sets brightness</a></li>
+<li><a href="#horizontal-scanning-time-along-a-line-becomes-position">Horizontal scanning: time along a line becomes position</a></li>
+<li><a href="#horizontal-sync-and-retrace">Horizontal sync and retrace</a></li>
+<li><a href="#vertical-scanning-lines-stacked-into-a-picture">Vertical scanning: lines stacked into a picture</a></li>
+<li><a href="#video-field-structure-interlacing">Video field structure: interlacing</a></li>
+<li><a href="#summary-signal-sweeps-and-dot-together">Summary: signal, sweeps and dot together</a></li>
+<li><a href="#the-ntsc-signal-in-detail">The NTSC signal in detail</a></li>
+<li><a href="#glossary">Glossary</a></li>
+<li><a href="#simplifications-in-the-video">Simplifications in the video</a></li>
+<li><a href="#reference-values">Reference values</a></li>
+<li><a href="#rendering-the-video">Rendering the video</a></li>
+<li><a href="#sources">Sources</a></li>        </ol>
+    <div class="site-links">
+      <p class="site-links-step">
+<a class="step-next" href="why-videotape-wobbles.html" title="Part 2: Why videotape playback wobbles">Next video <span aria-hidden="true">&rarr;</span></a>      </p>
+      <p class="site-links-top"><a class="site-links-home" href="../index.html">Analog video from the ground up</a></p>
+      <ul class="site-links-sections">
+<li><a href="../index.html#explainers" aria-current="true">Explainers</a></li>
+<li><a href="../index.html#measuring-vcrs-tbcs-and-video-processors">Measurements</a></li>
+<li><a href="../index.html#reference">Reference</a></li>
+      </ul>
+    </div>
+
+      </details>
+      <figure class="video" id="video">
+        <video controls preload="none" playsinline width="1920" height="1080" poster="../media/crt_illustration.jpg">
+          <source src="../media/crt_illustration.mp4" type="video/mp4">
+        </video>
+        <div class="acts" role="group" aria-label="Jump to a part of the video">
+<button type="button" data-t="0.0"><span class="act-time">0:00</span> Opening</button>
+<button type="button" data-t="31.73"><span class="act-time">0:31</span> Voltage in, brightness out</button>
+<button type="button" data-t="57.53"><span class="act-time">0:57</span> When becomes where</button>
+<button type="button" data-t="91.83"><span class="act-time">1:31</span> Getting back</button>
+<button type="button" data-t="154.93"><span class="act-time">2:34</span> Stacking lines</button>
+<button type="button" data-t="186.58"><span class="act-time">3:06</span> Two passes</button>
+<button type="button" data-t="242.88"><span class="act-time">4:02</span> The whole machine</button>
+        </div>
+        <figcaption>5 min 12 s, silent, with captions on screen.</figcaption>
+      </figure>
+      <div class="prose">
+
+
+<p>An old picture-tube television never shows you a whole picture. At any instant
+it shows you <strong>one glowing dot</strong>. The dot moves so fast, and the screen keeps
+glowing for just long enough, that your eye fills in the
+rest.⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=22" rel="noopener">p. 22</a>; <a href="#src-2">2</a>, <a href="https://archive.org/download/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf#page=6" rel="noopener">p. 8</a>]</sup> (The dot is where a thin beam of electrons
+strikes the inside of the glass.⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://archive.org/download/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf#page=6" rel="noopener">p. 8</a>]</sup> Here it is simply called the dot.)</p>
+<p>The video at the top of this page slows a toy television down until you can
+watch the dot work. No electronics background is needed. By the end you will
+know what the wiggly line called a <em>video signal</em> actually says, and why its
+<strong>timing</strong> matters so much. That last point is what the rest of this series
+is about.</p>
+<p>The page then goes a step further than the video.
+<a href="#the-ntsc-signal-in-detail">The NTSC signal in detail</a> gives the real times and levels of one line,
+says why a real television sweeps down its screen 59.94 times a second and
+not 60, opens up the gap between one sweep down the screen and the next, and
+works out how fine a detail the signal can carry.
+<a href="../reference/ntsc-numbers.html">NTSC in numbers</a> keeps the figures on one page.</p>
+<p>The toy is a shrunken copy of the American broadcast system, called NTSC. It
+has 9 lines instead of 525, and draws one line every two seconds instead of
+15,734 lines a second.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a>]</sup>
+The proportions inside each line are the real ones.</p>
+<h2 id="scanning-one-moving-dot-draws-the-picture">Scanning: one moving dot draws the picture</h2>
+<figure><img alt="A steady picture of eight gray stripes" decoding="async" height="1080" loading="lazy" src="../assets/img/simple_cvbs_signals/stills/crt_illustration_hook/01_steady_picture.png" width="1920"/><figcaption aria-hidden="true">A steady picture of eight gray stripes</figcaption></figure>
+<p>At full speed the toy's picture looks steady: eight stripes, each fading from
+black on the left to white on the right. The top and bottom stripes are only
+half as long as the rest. That is not a mistake; real television does the
+same,⁠<sup class="cite">[<a href="#src-4">4</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=10" rel="noopener">p. 10</a>]</sup> and the section on
+<a href="#video-field-structure-interlacing">interlacing</a> below explains why. Slow it down about 31,000 times and
+the stripes start to flicker, then roll, and finally you can see what is really
+there: a single dot, sweeping from left to right, leaving a glowing trail that
+fades behind it.</p>
+<figure><img alt="The same screen slowed down, with one bright dot and a fading trail" decoding="async" height="1080" loading="lazy" src="../assets/img/simple_cvbs_signals/stills/crt_illustration_hook/03_one_moving_dot.png" width="1920"/><figcaption aria-hidden="true">The same screen slowed down, with one bright dot and a fading trail</figcaption></figure>
+<p>Everything else on this page is about how that dot knows where to go and how
+bright to be.</p>
+<h2 id="the-video-signal-voltage-sets-brightness">The video signal: voltage sets brightness</h2>
+<figure><img alt="A dot on the screen and a plot of voltage over time" decoding="async" height="1080" loading="lazy" src="../assets/img/simple_cvbs_signals/stills/crt_illustration_act1/02_bright_dot.png" width="1920"/><figcaption aria-hidden="true">A dot on the screen and a plot of voltage over time</figcaption></figure>
+<p>A video signal is a voltage that changes over time. That is all it is: one
+number, going up and down.</p>
+<p>Park the dot in the middle of the screen and feed it a voltage that rises and
+falls. Higher voltage, brighter dot. Lower voltage, darker dot.⁠<sup class="cite">[<a href="#src-4">4</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=8" rel="noopener">p. 8</a>]</sup></p>
+<p>Engineers measure the signal in <strong>IRE units</strong>, a scale made for
+television.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=19" rel="noopener">p. 19</a>]</sup> Near 0 is black and 100 is white. (The signal
+also goes below zero, down to −40. We will see what lives down there
+shortly.)⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a>]</sup></p>
+<h2 id="horizontal-scanning-time-along-a-line-becomes-position">Horizontal scanning: time along a line becomes position</h2>
+<figure><img alt="The dot sweeping across the screen with the signal plotted above it" decoding="async" height="1080" loading="lazy" src="../assets/img/simple_cvbs_signals/stills/crt_illustration_act2/03_when_is_where.png" width="1920"/><figcaption aria-hidden="true">The dot sweeping across the screen with the signal plotted above it</figcaption></figure>
+<p>Now sweep the dot steadily from left to right while the voltage climbs. The
+screen keeps glowing briefly wherever the dot has been, so the dot leaves a
+stripe: dark on the left, where the voltage was low, bright on the right, where
+it was high.</p>
+<p>This is the central idea. The signal has no notion of "left" or "right". It
+only has <em>earlier</em> and <em>later</em>. The steady sweep turns time into position:
+whatever the voltage was early in the sweep lands on the left of the screen,
+and whatever it was late in the sweep lands on the right.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=2" rel="noopener">p. 2</a>]</sup> In the still above,
+the same signal is drawn twice: on the right against time, and directly above
+the screen against position. The marker sits exactly over the dot.</p>
+<p><strong>Timing decides position.</strong> Hold on to that.</p>
+<h2 id="horizontal-sync-and-retrace">Horizontal sync and retrace</h2>
+<p>At the right-hand edge the dot has to return to the left and start again. How
+does the television know when?</p>
+<figure><img alt="The signal with a dip below zero at the start of each line" decoding="async" height="1080" loading="lazy" src="../assets/img/simple_cvbs_signals/stills/crt_illustration_act3/02_sync_pulse.png" width="1920"/><figcaption aria-hidden="true">The signal with a dip below zero at the start of each line</figcaption></figure>
+<p>The signal tells it. At the start of every line there is a sharp dip, well
+below black: the <strong>sync pulse</strong> (short for synchronizing). When the television
+sees it, it throws the dot back to the left edge.⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://archive.org/download/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf#page=7" rel="noopener">p. 9</a>]</sup> The dot is switched off for
+the trip back, so nothing is drawn on the way.⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://archive.org/download/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf#page=8" rel="noopener">p. 10</a>]</sup></p>
+<p>Zoom in on the gap between one line and the next and there is a little more
+going on:</p>
+<figure><img alt="The gap between two lines, enlarged and labeled" decoding="async" height="1080" loading="lazy" src="../assets/img/simple_cvbs_signals/stills/crt_illustration_act3/06_colorburst.png" width="1920"/><figcaption aria-hidden="true">The gap between two lines, enlarged and labeled</figcaption></figure>
+<ul>
+<li>The <strong>sync pulse</strong> is the dip, down at −40.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a>]</sup></li>
+<li>The flat steps on either side of it are called the <strong>front porch</strong> and the
+<strong>back porch</strong>. They give the television a moment to settle before and after
+the pulse.⁠<sup class="cite">[<a href="#src-4">4</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=9" rel="noopener">pp. 9–10</a>]</sup></li>
+<li>The short ripple on the back porch is the <strong>colorburst</strong>. It is a reference
+the television uses to get color right.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=5" rel="noopener">p. 5</a>]</sup> Color is a story of its own,
+told in <a href="color-on-one-wire.html">appendix B1</a>.</li>
+</ul>
+<p>The whole gap is about one-sixth of the line. The remaining five-sixths
+carries picture.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=9" rel="noopener">p. 9</a>]</sup></p>
+<figure><img alt="The dot's sideways position plotted over time: a sawtooth" decoding="async" height="1080" loading="lazy" src="../assets/img/simple_cvbs_signals/stills/crt_illustration_act3/07_sawtooth.png" width="1920"/><figcaption aria-hidden="true">The dot's sideways position plotted over time: a sawtooth</figcaption></figure>
+<p>Plot the dot's sideways position over time and you get a <strong>sawtooth</strong>: a slow,
+steady ramp to the right, then a quick snap back. Engineers call this steering
+<em>deflection</em>;⁠<sup class="cite">[<a href="#src-4">4</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=56" rel="noopener">p. 56</a>]</sup> the animation calls it the <em>horizontal sweep</em>. The plot grows from
+the bottom: the newest position is nearest the screen and older ones drift
+upward, which is why its small arrow labeled <em>time</em> points down.</p>
+<h2 id="vertical-scanning-lines-stacked-into-a-picture">Vertical scanning: lines stacked into a picture</h2>
+<figure><img alt="A second sweep moves the dot down the screen, row by row" decoding="async" height="1080" loading="lazy" src="../assets/img/simple_cvbs_signals/stills/crt_illustration_act4/02_rows.png" width="1920"/><figcaption aria-hidden="true">A second sweep moves the dot down the screen, row by row</figcaption></figure>
+<p>One stripe is not a picture. So there is a second sweep, much slower, that
+moves the dot down the screen.⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://archive.org/download/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf#page=6" rel="noopener">p. 8</a>]</sup> Each time the dot snaps back to the left, it is
+a little lower, and the next line of signal becomes the next row of the
+picture. The table on the right of the animation keeps a copy of each line of
+signal, level with the row it painted. Notice that the rows are drawn with
+gaps between them. We will come back to that.</p>
+<p>In this part of the animation the same pass down the screen is drawn again and
+again, so you can watch the rows appear, see the gaps stay empty, and learn to
+expect what comes at the bottom.</p>
+<p>At the bottom, a much longer dip arrives: <strong>vertical sync</strong>. It is the same
+idea as the sync pulse at the start of a line, only longer, and it means "back
+to the top".⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://archive.org/download/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf#page=7" rel="noopener">p. 9</a>]</sup></p>
+<figure><img alt="The long vertical sync pulse, with the dot on its way back to the top" decoding="async" height="1080" loading="lazy" src="../assets/img/simple_cvbs_signals/stills/crt_illustration_act4/03_vertical_sync.png" width="1920"/><figcaption aria-hidden="true">The long vertical sync pulse, with the dot on its way back to the top</figcaption></figure>
+<h2 id="video-field-structure-interlacing">Video field structure: interlacing</h2>
+<p>A full picture in the NTSC system is drawn in two passes down the screen.
+You may have noticed that the first pass skipped every other row. That is
+deliberate. The second pass fills in the rows the first one missed.</p>
+<figure><img alt="The second pass filling in the skipped rows" decoding="async" height="1080" loading="lazy" src="../assets/img/simple_cvbs_signals/stills/crt_illustration_act5/02_fields.png" width="1920"/><figcaption aria-hidden="true">The second pass filling in the skipped rows</figcaption></figure>
+<p>Each pass is called a <strong>field</strong>, and two fields make one complete picture,
+called a <strong>frame</strong>. The trick is called <em>interlacing</em>.⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://archive.org/download/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf#page=6" rel="noopener">p. 8</a>]</sup> It exists because the
+glow fades quickly: two quick half-pictures flicker less than one slow full
+one, and they need no more signal.</p>
+<p>How does the second field manage to land in the gaps? On a real screen the dot
+does not move down in steps as the toy's does. It sinks steadily as it
+sweeps,⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://archive.org/download/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf#page=6" rel="noopener">p. 8</a>]</sup> so every row slopes a little:</p>
+<figure><img alt="The true path of the dot: sloping rows, the second field's between the first field's" decoding="async" height="1080" loading="lazy" src="../assets/img/simple_cvbs_signals/stills/crt_illustration_act5/05_in_the_gaps.png" width="1920"/><figcaption aria-hidden="true">The true path of the dot: sloping rows, the second field's between the first field's</figcaption></figure>
+<p>Each field is four and a half lines long, not four or five. So the first field
+ends half-way along a line, and the second field starts half-way along one.
+Because the dot is sinking steadily the whole time, that half-line shift puts
+every row of the second field half-way between two rows of the first: exactly
+in the gaps. A real television does the same with 262½ lines in each
+field.⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://archive.org/download/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf#page=6" rel="noopener">p. 8</a>; <a href="#src-4">4</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=10" rel="noopener">p. 10</a>]</sup></p>
+<h2 id="summary-signal-sweeps-and-dot-together">Summary: signal, sweeps and dot together</h2>
+<figure><img alt="All the panels running together" decoding="async" height="1080" loading="lazy" src="../assets/img/simple_cvbs_signals/stills/crt_illustration_act6/01_first_picture.png" width="1920"/><figcaption aria-hidden="true">All the panels running together</figcaption></figure>
+<p>Here is everything at once. Signal in, on the top right. Two sweeps steering:
+the fast horizontal sawtooth above the screen, the slow vertical one to its
+left. One dot painting. Watch one thing at a time and you can see each part
+doing its job in step with the others.</p>
+<p>A real television does exactly this, with more lines and far
+faster:⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">pp. 8–13</a>]</sup></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>This toy</th>
+<th>A real (NTSC) television</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lines in one complete picture</td>
+<td>9</td>
+<td>525</td>
+</tr>
+<tr>
+<td>Lines with no picture in them</td>
+<td>2</td>
+<td>40</td>
+</tr>
+<tr>
+<td>Lines in each field</td>
+<td>4½</td>
+<td>262½</td>
+</tr>
+<tr>
+<td>Lines drawn each second</td>
+<td>0.5</td>
+<td>15,734</td>
+</tr>
+<tr>
+<td>Time to draw one line</td>
+<td>2 seconds</td>
+<td>63.6 millionths of a second</td>
+</tr>
+<tr>
+<td>Time for one field</td>
+<td>9 seconds</td>
+<td>1/59.94 of a second</td>
+</tr>
+</tbody>
+</table></div>
+<p>Count the rows on the toy's screen and you will find eight, not nine. One line
+of each field is spent on vertical sync and carries no picture. That leaves
+seven lines of picture, and because one field ends with half a line and the
+other starts with half a line, those seven lines land on eight rows: six full
+ones and two halves. A real television sets aside 20 lines of each field in the
+same way.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=13" rel="noopener">p. 13</a>]</sup></p>
+<p>The animation ends by speeding the toy back up. The dot blurs into rolling
+bands, and the bands settle into the steady stripes we started with. Nothing
+about the machine has changed; it is simply too fast to follow again.</p>
+<figure><img alt="The toy back at full speed: a steady picture again" decoding="async" height="1080" loading="lazy" src="../assets/img/simple_cvbs_signals/stills/crt_illustration_act6/04_a_picture_again.png" width="1920"/><figcaption aria-hidden="true">The toy back at full speed: a steady picture again</figcaption></figure>
+<p>Every part of this depends on timing. The television finds the left edge of
+each line, and the top of each picture, purely from <em>when</em> the sync pulses
+arrive.⁠<sup class="cite">[<a href="#src-4">4</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=8" rel="noopener">p. 8</a>]</sup> If they arrive a little early or a little late, the picture lands in
+the wrong place.</p>
+<p>That is exactly what goes wrong with videotape, and it is where <a href="why-videotape-wobbles.html">the next part</a>
+picks up.</p>
+<h2 id="the-ntsc-signal-in-detail">The NTSC signal in detail</h2>
+<p>The video shows the shape of the signal. This part gives its real sizes, for
+a reader who wants the numbers and the engineers' names for the parts.</p>
+<h3 id="line-timing-the-parts-of-one-line">Line timing: the parts of one line</h3>
+<p>One line lasts 63.556 µs (millionths of a second).⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=9" rel="noopener">p. 9</a>]</sup> The gap
+between two lines
+(engineers call it the <strong>horizontal blanking interval</strong>) takes 10.7 µs of
+that: a front porch of 1.5 µs, a sync pulse of 4.7 µs and a back porch of
+4.5 µs.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=9" rel="noopener">p. 9</a>; <a href="#src-5">5</a>, <a href="https://download.tek.com/manual/070893802.pdf#page=47" rel="noopener">p. 47</a>]</sup> That leaves 52.86 µs, about 83% of the
+line, for picture.</p>
+<p>Each piece has a job. The front porch keeps the end of the picture away from
+the sync pulse, so that a sharp edge in the picture cannot set the sweep off
+early.⁠<sup class="cite">[<a href="#src-4">4</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=9" rel="noopener">p. 9</a>]</sup> The back porch gives the dot time to finish its trip
+back before the next line of picture begins.⁠<sup class="cite">[<a href="#src-4">4</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=10" rel="noopener">p. 10</a>]</sup> No edge is
+instant: each takes about 140 ns (billionths of a second) to rise or
+fall.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=9" rel="noopener">p. 9</a>]</sup></p>
+<h3 id="signal-levels-ire-units-in-volts">Signal levels: IRE units in volts</h3>
+<p>The unit is named for the Institute of Radio Engineers.⁠<sup class="cite">[<a href="#src-6">6</a>, <a href="https://download.tek.com/document/25W_7247_1_rfs.pdf#page=10" rel="noopener">p. 10</a>]</sup> It
+is a relative scale, with no fixed voltage of its own. Zero is the resting
+level of the gaps (the <strong>blanking level</strong>), white is 100 and the bottom of
+the sync pulse (the <strong>sync tip</strong>) is −40.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=19" rel="noopener">p. 19</a>]</sup> From sync tip to
+white is therefore 140 IRE, and on a studio cable those 140 IRE are
+1 V.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=15" rel="noopener">p. 15</a>]</sup> One IRE is then 1/140 of a volt, about 7.14 mV
+(thousandths of a volt).⁠<sup class="cite">[<a href="#src-6">6</a>, <a href="https://download.tek.com/document/25W_7247_1_rfs.pdf#page=10" rel="noopener">p. 10</a>]</sup> White sits
+0.714 V above the blanking level, and the sync tip 0.286 V below
+it.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=19" rel="noopener">p. 19</a>]</sup></p>
+<p>Black is not at zero. It sits at 7.5 IRE, a small step above the blanking
+level that engineers call <strong>setup</strong>.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a>; <a href="#src-4">4</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=8" rel="noopener">p. 8</a>]</sup> That
+leaves 92.5 IRE for the picture, from black to white.⁠<sup class="cite">[<a href="#src-4">4</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=9" rel="noopener">p. 9</a>]</sup></p>
+<h3 id="field-rate-why-5994-a-second-and-not-60">Field rate: why 59.94 a second and not 60</h3>
+<p>A frame has 525 lines, so a field has 262½.⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://archive.org/download/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf#page=6" rel="noopener">p. 8</a>]</sup> Divide the line rate
+by 262½ and you have the field rate: 59.94 fields a
+second.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a>]</sup> A field lasts 16.68 ms (thousandths of a second)
+and a frame 33.37 ms.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=13" rel="noopener">p. 13</a>]</sup></p>
+<p>Black-and-white television ran at rounder figures: 15,750 lines and 60
+fields a second.⁠<sup class="cite">[<a href="#src-4">4</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=12" rel="noopener">p. 12</a>]</sup> Color changed them. The color rides on the
+signal as a fine ripple, and a broadcast station sends its sound on a radio
+wave of its own, 4.5 MHz (4.5 million cycles a second) above the
+picture's.⁠<sup class="cite">[<a href="#src-7">7</a>, <a href="https://www.worldradiohistory.com/ARCHIVE-RCA/RCA-Engineer/1977-06-07.pdf#page=77" rel="noopener">p. 77</a>; <a href="#src-8">8</a>]</sup> Together the ripple and the sound
+can make a pattern that shows in the picture. To make it hard to see, the
+line rate was set at exactly 4.5 MHz divided by 286, about 15,734 lines a
+second, and the field rate followed it down. The change was small: the new
+rates "fell within the previous tolerance ranges" of black-and-white
+television.⁠<sup class="cite">[<a href="#src-7">7</a>, <a href="https://www.worldradiohistory.com/ARCHIVE-RCA/RCA-Engineer/1977-06-07.pdf#page=77" rel="noopener">p. 77</a>]</sup> <a href="color-on-one-wire.html">Appendix B1</a> is about
+the ripple, and <a href="sending-the-picture-through-the-air.html">appendix C</a> tells this story
+with the whole broadcast channel in view.</p>
+<h3 id="the-gap-between-fields-vertical-blanking-interval">The gap between fields (vertical blanking interval)</h3>
+<p>The toy spends one line on vertical sync. The real signal sets aside 20
+lines in every field, the <strong>vertical blanking interval</strong>.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=13" rel="noopener">p. 13</a>]</sup>
+The first nine hold the sync, in three groups of three lines: six narrow
+<strong>equalizing pulses</strong>, then the long vertical sync pulse, cut by six notches
+called <strong>serrations</strong>, then six more equalizing pulses.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=13" rel="noopener">p. 13</a>]</sup>
+All of these come twice in every line.⁠<sup class="cite">[<a href="#src-4">4</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=11" rel="noopener">p. 11</a>]</sup></p>
+<p>The equalizing pulses are there because of the half line. One field ends
+with a whole line and the other with half a line, so vertical sync arrives
+half a line sooner after one than after the other. Left alone, that
+difference would upset the interlace. The pulses make the run-up to vertical
+sync the same after either field, so that the sweep down the screen starts
+at the same moment each
+time.⁠<sup class="cite">[<a href="#src-4">4</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=10" rel="noopener">pp. 10–11</a>; <a href="#src-4">4</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=56" rel="noopener">p. 56</a>]</sup> The serrations "keep the television
+receiver's horizontal sync circuitry from drifting off frequency" while the
+long pulse lasts.⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://archive.org/download/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf#page=8" rel="noopener">p. 10</a>; <a href="#src-4">4</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=11" rel="noopener">p. 11</a>]</sup></p>
+<p>The lines that remain give the dot time to get back to the
+top.⁠<sup class="cite">[<a href="#src-4">4</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=11" rel="noopener">p. 11</a>]</sup> Take 20 lines from each field and 485 of the 525 are
+left for picture.</p>
+<h3 id="bandwidth-the-finest-detail-the-signal-can-carry">Bandwidth: the finest detail the signal can carry</h3>
+<p>Up and down, detail is fixed by the number of lines.⁠<sup class="cite">[<a href="#src-4">4</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=59" rel="noopener">p. 59</a>]</sup> Along a
+line it depends on how fast the voltage is allowed to change. Engineers call
+that limit the <strong>bandwidth</strong> and give it in MHz, where one cycle is one
+swing up and back down.⁠<sup class="cite">[<a href="#src-9">9</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Broadcasting-Systems-Maintenance-Ennes.pdf#page=64" rel="noopener">p. 64</a>]</sup> The studio
+standard sets no limit, but a signal sent out for broadcast is cut off at
+4.2 MHz.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=5" rel="noopener">p. 5</a>; <a href="#src-1">1</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=11" rel="noopener">p. 11</a>]</sup></p>
+<p>One cycle at 4 MHz lasts 0.25 µs and draws one dark stripe and one light
+one, so the narrowest stripe lasts 0.125 µs.⁠<sup class="cite">[<a href="#src-9">9</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Broadcasting-Systems-Maintenance-Ennes.pdf#page=74" rel="noopener">p. 74</a>]</sup> The 52.86 µs of
+picture in a line has room for about 420 of them. Engineers count the
+stripes that fit in three quarters of the picture's width, and call the
+count <strong>TV lines</strong>.⁠<sup class="cite">[<a href="#src-4">4</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=59" rel="noopener">p. 59</a>; <a href="#src-9">9</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Broadcasting-Systems-Maintenance-Ennes.pdf#page=64" rel="noopener">p. 64</a>]</sup> A rule of thumb is 80 TV lines for each
+MHz, which makes 320 at 4 MHz.⁠<sup class="cite">[<a href="#src-4">4</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=36" rel="noopener">p. 36</a>; <a href="#src-9">9</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Broadcasting-Systems-Maintenance-Ennes.pdf#page=64" rel="noopener">p. 64</a>]</sup>
+<a href="../evaluation/reading-the-measures.html">Reading the measures</a> shows what such figures look
+like in a picture.</p>
+<h2 id="glossary">Glossary</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>In the video</th>
+<th>The engineers' word</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the dot</td>
+<td>the spot where the electron beam strikes the screen</td>
+<td><span class="cite-named"><a href="#src-2">Grass Valley Group, <em>NTSC Studio Timing</em></a>, <a href="https://archive.org/download/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf#page=6" rel="noopener">p. 8</a></span></td>
+</tr>
+<tr>
+<td>a row of the picture</td>
+<td>a scanning line</td>
+<td><span class="cite-named"><a href="#src-4">AT&amp;T, <em>Television Signal Analysis</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=8" rel="noopener">p. 8</a></span></td>
+</tr>
+<tr>
+<td>the lit area the rows fill</td>
+<td>the raster</td>
+<td><span class="cite-named"><a href="#src-4">AT&amp;T, <em>Television Signal Analysis</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=10" rel="noopener">p. 10</a></span></td>
+</tr>
+<tr>
+<td>the sweep</td>
+<td>scanning; the steering that does it is deflection</td>
+<td><span class="cite-named"><a href="#src-2">Grass Valley Group, <em>NTSC Studio Timing</em></a>, <a href="https://archive.org/download/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf#page=6" rel="noopener">p. 8</a>; <a href="#src-4">AT&amp;T, <em>Television Signal Analysis</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=56" rel="noopener">p. 56</a></span></td>
+</tr>
+<tr>
+<td>the trip back</td>
+<td>retrace</td>
+<td><span class="cite-named"><a href="#src-4">AT&amp;T, <em>Television Signal Analysis</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=10" rel="noopener">p. 10</a></span></td>
+</tr>
+<tr>
+<td>the dip that starts each line</td>
+<td>the horizontal sync pulse</td>
+<td><span class="cite-named"><a href="#src-2">Grass Valley Group, <em>NTSC Studio Timing</em></a>, <a href="https://archive.org/download/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf#page=7" rel="noopener">p. 9</a></span></td>
+</tr>
+<tr>
+<td>the bottom of the sync pulse</td>
+<td>sync tip</td>
+<td><span class="cite-named"><a href="#src-3">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=19" rel="noopener">p. 19</a></span></td>
+</tr>
+<tr>
+<td>the gap between two lines</td>
+<td>the horizontal blanking interval</td>
+<td><span class="cite-named"><a href="#src-4">AT&amp;T, <em>Television Signal Analysis</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=8" rel="noopener">p. 8</a>; <a href="#src-3">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=9" rel="noopener">p. 9</a></span></td>
+</tr>
+<tr>
+<td>the resting level of the gaps</td>
+<td>blanking level</td>
+<td><span class="cite-named"><a href="#src-3">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=19" rel="noopener">p. 19</a></span></td>
+</tr>
+<tr>
+<td>the flat step before the dip, and the one after it</td>
+<td>the front porch and the back porch</td>
+<td><span class="cite-named"><a href="#src-4">AT&amp;T, <em>Television Signal Analysis</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=9" rel="noopener">pp. 9–10</a></span></td>
+</tr>
+<tr>
+<td>the short ripple on the back porch</td>
+<td>colorburst, or burst</td>
+<td><span class="cite-named"><a href="#src-3">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=5" rel="noopener">p. 5</a></span></td>
+</tr>
+<tr>
+<td>black sitting a little above the resting level</td>
+<td>setup</td>
+<td><span class="cite-named"><a href="#src-3">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a>; <a href="#src-4">AT&amp;T, <em>Television Signal Analysis</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=8" rel="noopener">p. 8</a></span></td>
+</tr>
+<tr>
+<td>the scale the signal is measured on</td>
+<td>IRE units</td>
+<td><span class="cite-named"><a href="#src-3">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=19" rel="noopener">p. 19</a></span></td>
+</tr>
+<tr>
+<td>one pass down the screen</td>
+<td>a field</td>
+<td><span class="cite-named"><a href="#src-2">Grass Valley Group, <em>NTSC Studio Timing</em></a>, <a href="https://archive.org/download/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf#page=6" rel="noopener">p. 8</a></span></td>
+</tr>
+<tr>
+<td>two passes, one complete picture</td>
+<td>a frame</td>
+<td><span class="cite-named"><a href="#src-2">Grass Valley Group, <em>NTSC Studio Timing</em></a>, <a href="https://archive.org/download/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf#page=6" rel="noopener">p. 8</a></span></td>
+</tr>
+<tr>
+<td>the second pass filling the gaps of the first</td>
+<td>interlaced scanning, or interlace</td>
+<td><span class="cite-named"><a href="#src-2">Grass Valley Group, <em>NTSC Studio Timing</em></a>, <a href="https://archive.org/download/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf#page=6" rel="noopener">p. 8</a>; <a href="#src-4">AT&amp;T, <em>Television Signal Analysis</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=10" rel="noopener">p. 10</a></span></td>
+</tr>
+<tr>
+<td>the long dip that means "back to the top"</td>
+<td>vertical sync</td>
+<td><span class="cite-named"><a href="#src-2">Grass Valley Group, <em>NTSC Studio Timing</em></a>, <a href="https://archive.org/download/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf#page=7" rel="noopener">p. 9</a></span></td>
+</tr>
+<tr>
+<td>the gap between two fields</td>
+<td>the vertical blanking interval</td>
+<td><span class="cite-named"><a href="#src-3">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=13" rel="noopener">p. 13</a>; <a href="#src-4">AT&amp;T, <em>Television Signal Analysis</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=10" rel="noopener">p. 10</a></span></td>
+</tr>
+<tr>
+<td>the narrow pulses on either side of vertical sync</td>
+<td>equalizing pulses</td>
+<td><span class="cite-named"><a href="#src-3">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=13" rel="noopener">p. 13</a></span></td>
+</tr>
+<tr>
+<td>the notches in the long pulse</td>
+<td>serrations</td>
+<td><span class="cite-named"><a href="#src-3">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=13" rel="noopener">p. 13</a></span></td>
+</tr>
+<tr>
+<td>how fast the voltage may change</td>
+<td>bandwidth</td>
+<td><span class="cite-named"><a href="#src-9">Ennes, <em>Television Broadcasting: Systems Maintenance</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Broadcasting-Systems-Maintenance-Ennes.pdf#page=64" rel="noopener">p. 64</a></span></td>
+</tr>
+<tr>
+<td>how many stripes fit across the picture</td>
+<td>horizontal resolution, counted in TV lines</td>
+<td><span class="cite-named"><a href="#src-4">AT&amp;T, <em>Television Signal Analysis</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=59" rel="noopener">p. 59</a>; <a href="#src-9">Ennes, <em>Television Broadcasting: Systems Maintenance</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Broadcasting-Systems-Maintenance-Ennes.pdf#page=64" rel="noopener">p. 64</a></span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="simplifications-in-the-video">Simplifications in the video</h2>
+<p>The animation is a faithful miniature, but a miniature all the same. Here is
+what it leaves out or changes.</p>
+<ul>
+<li><strong>Far fewer lines, far slower.</strong> 9 lines and one line every two seconds,
+against 525 lines and 15,734 lines a second.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a>]</sup> The "31,000 times slower" in
+the opening compares line rates only.</li>
+<li><strong>The first pass on repeat.</strong> In the act "Stacking lines" the
+animation draws the first pass over and over, with half a line of nothing
+added so that each repeat lands on the same rows. A real signal goes
+straight on to the second pass, as the animation does from the act
+"Two passes" onward.</li>
+<li><strong>Rows are flat.</strong> The toy moves the dot down in steps, so each row is
+level. On a real screen the dot sinks steadily, so real rows slope very
+slightly.⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://archive.org/download/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf#page=6" rel="noopener">p. 8</a>]</sup> The aside in the act "Two passes" shows the true path.</li>
+<li><strong>Vertical sync is shrunk.</strong> The toy spends one line per field on vertical
+sync, as one long pulse with brief notches in it. The real system sets aside
+20 lines per field: three lines of narrow "equalizing" pulses, three lines
+of long pulses, three more lines of equalizing pulses, then blank lines
+before the picture begins.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=13" rel="noopener">p. 13</a>]</sup></li>
+<li><strong>The picture is as simple as possible.</strong> Every line is the same ramp from
+black to white. A real picture's voltage wiggles in whatever way the scene
+demands.</li>
+<li><strong>Color is one sentence.</strong> How the colorburst is used, and how color rides
+on the signal, is left to <a href="color-on-one-wire.html">appendix B1</a>.</li>
+<li><strong>Edges are perfectly sharp, and the snap-back is tidy.</strong> Real pulses take a
+moment to rise and fall,⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=9" rel="noopener">p. 9</a>]</sup> and a real snap-back is not the neat curve drawn
+here.</li>
+<li><strong>The glow is tuned to be watchable.</strong> The toy's screen fades to about 3% in
+the time the dot takes to come round again. Real screens differ.</li>
+<li><strong>Black is not quite zero.</strong> In NTSC, black sits at 7.5 IRE, slightly above
+the 0 IRE resting level of the gaps.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a>]</sup> The animation draws this correctly; the
+text rounds it to "near 0".</li>
+<li><strong>One standard was used for the numbers.</strong> Proportions come from SMPTE
+170M-2004.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=9" rel="noopener">p. 9</a>]</sup> Older documents give slightly different widths for the gap
+between lines (10.9 or 11.1 millionths of a second instead of
+10.7).⁠<sup class="cite">[<a href="#src-10">10</a>, p. 13; <a href="#src-4">4</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=12" rel="noopener">p. 12</a>]</sup> The
+difference is far too small to see here.</li>
+</ul>
+<h2 id="reference-values">Reference values</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Value</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lines per frame</td>
+<td>525, in two interlaced fields</td>
+<td><span class="cite-named"><a href="#src-3">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a></span></td>
+</tr>
+<tr>
+<td>Lines per field</td>
+<td>262½</td>
+<td><span class="cite-named"><a href="#src-2">Grass Valley Group, <em>NTSC Studio Timing</em></a>, <a href="https://archive.org/download/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf#page=6" rel="noopener">p. 8</a></span></td>
+</tr>
+<tr>
+<td>Line rate</td>
+<td>15,734.26 lines per second</td>
+<td><span class="cite-named"><a href="#src-3">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a></span></td>
+</tr>
+<tr>
+<td>Time for one line</td>
+<td>63.556 µs</td>
+<td><span class="cite-named"><a href="#src-3">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=9" rel="noopener">p. 9</a></span></td>
+</tr>
+<tr>
+<td>Field rate</td>
+<td>59.94 fields per second</td>
+<td><span class="cite-named"><a href="#src-3">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a></span></td>
+</tr>
+<tr>
+<td>Time for one field, and for one frame</td>
+<td>16.6833 ms and 33.3667 ms</td>
+<td><span class="cite-named"><a href="#src-3">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=13" rel="noopener">p. 13</a></span></td>
+</tr>
+<tr>
+<td>The rates before color</td>
+<td>15,750 lines and 60 fields per second</td>
+<td><span class="cite-named"><a href="#src-4">AT&amp;T, <em>Television Signal Analysis</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=12" rel="noopener">p. 12</a></span></td>
+</tr>
+<tr>
+<td>Where a station's sound is sent</td>
+<td>4.5 MHz above its picture</td>
+<td><span class="cite-named"><a href="#src-7">Pritchard, "U.S. color television fundamentals"</a>, <a href="https://www.worldradiohistory.com/ARCHIVE-RCA/RCA-Engineer/1977-06-07.pdf#page=77" rel="noopener">p. 77</a>; <a href="#src-8">47 CFR 73.682</a></span></td>
+</tr>
+<tr>
+<td>Why the rates changed</td>
+<td>the line rate was set at 4.5 MHz divided by 286; the new rates "fell within the previous tolerance ranges"</td>
+<td><span class="cite-named"><a href="#src-7">Pritchard, "U.S. color television fundamentals"</a>, <a href="https://www.worldradiohistory.com/ARCHIVE-RCA/RCA-Engineer/1977-06-07.pdf#page=77" rel="noopener">p. 77</a></span></td>
+</tr>
+<tr>
+<td>White, black, resting level, sync tip</td>
+<td>100, 7.5, 0, −40 IRE</td>
+<td><span class="cite-named"><a href="#src-3">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a></span></td>
+</tr>
+<tr>
+<td>Sync tip to white</td>
+<td>140 IRE, which is 1 V on a studio cable</td>
+<td><span class="cite-named"><a href="#src-3">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=15" rel="noopener">p. 15</a></span></td>
+</tr>
+<tr>
+<td>One IRE</td>
+<td>1/140 of that: about 7.14 mV</td>
+<td><span class="cite-named"><a href="#src-6">Tektronix, <em>NTSC Video Measurements</em></a>, <a href="https://download.tek.com/document/25W_7247_1_rfs.pdf#page=10" rel="noopener">p. 10</a></span></td>
+</tr>
+<tr>
+<td>White and sync tip in volts</td>
+<td>0.714 V above the resting level and 0.286 V below it</td>
+<td><span class="cite-named"><a href="#src-3">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=19" rel="noopener">p. 19</a></span></td>
+</tr>
+<tr>
+<td>Front porch</td>
+<td>1.5 µs (2.4% of a line)</td>
+<td><span class="cite-named"><a href="#src-3">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=9" rel="noopener">p. 9</a></span></td>
+</tr>
+<tr>
+<td>Sync pulse</td>
+<td>4.7 µs (7.4% of a line)</td>
+<td><span class="cite-named"><a href="#src-3">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=9" rel="noopener">p. 9</a></span></td>
+</tr>
+<tr>
+<td>Back porch</td>
+<td>4.5 µs (7.1% of a line)</td>
+<td><span class="cite-named"><a href="#src-5">Snell &amp; Wilcox TPG20/21 manual</a>, <a href="https://download.tek.com/manual/070893802.pdf#page=47" rel="noopener">p. 47</a></span></td>
+</tr>
+<tr>
+<td>Colorburst</td>
+<td>9 cycles, starting 19 cycles after the sync pulse begins</td>
+<td><span class="cite-named"><a href="#src-3">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=9" rel="noopener">p. 9</a></span></td>
+</tr>
+<tr>
+<td>Picture starts</td>
+<td>9.2 µs after the sync pulse begins (14.5% of a line)</td>
+<td><span class="cite-named"><a href="#src-3">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=9" rel="noopener">p. 9</a></span></td>
+</tr>
+<tr>
+<td>The whole gap between lines</td>
+<td>10.7 µs (16.8% of a line); 10.9 µs and 11.1 µs in other documents</td>
+<td><span class="cite-named"><a href="#src-5">Snell &amp; Wilcox TPG20/21 manual</a>, <a href="https://download.tek.com/manual/070893802.pdf#page=47" rel="noopener">p. 47</a>; <a href="#src-10">Tektronix, <em>Television Measurements: NTSC Systems</em></a>, p. 13; <a href="#src-4">AT&amp;T, <em>Television Signal Analysis</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=12" rel="noopener">p. 12</a></span></td>
+</tr>
+<tr>
+<td>What the porches are for</td>
+<td>the front porch keeps the picture's last edges off the sync pulse; the back porch gives time for the trip back</td>
+<td><span class="cite-named"><a href="#src-4">AT&amp;T, <em>Television Signal Analysis</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=9" rel="noopener">pp. 9–10</a></span></td>
+</tr>
+<tr>
+<td>Time for an edge to rise or fall</td>
+<td>140 ns</td>
+<td><span class="cite-named"><a href="#src-3">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=9" rel="noopener">p. 9</a></span></td>
+</tr>
+<tr>
+<td>Lines with no picture</td>
+<td>20 in each field</td>
+<td><span class="cite-named"><a href="#src-3">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=13" rel="noopener">p. 13</a></span></td>
+</tr>
+<tr>
+<td>Vertical sync</td>
+<td>nine lines: six equalizing pulses 2.3 µs wide, a long pulse with six serrations 4.7 µs wide, six more equalizing pulses</td>
+<td><span class="cite-named"><a href="#src-3">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=13" rel="noopener">p. 13</a></span></td>
+</tr>
+<tr>
+<td>What the equalizing pulses are for</td>
+<td>"to cause the video fields to begin at the proper points to achieve interlace"</td>
+<td><span class="cite-named"><a href="#src-2">Grass Valley Group, <em>NTSC Studio Timing</em></a>, <a href="https://archive.org/download/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf#page=8" rel="noopener">p. 10</a></span></td>
+</tr>
+<tr>
+<td>What the serrations are for</td>
+<td>"six serrations provided to maintain horizontal synchronization"</td>
+<td><span class="cite-named"><a href="#src-3">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=13" rel="noopener">p. 13</a></span></td>
+</tr>
+<tr>
+<td>Where each field starts on the screen</td>
+<td>first field top-left, second field top-center</td>
+<td><span class="cite-named"><a href="#src-4">AT&amp;T, <em>Television Signal Analysis</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=10" rel="noopener">p. 10</a>; <a href="#src-2">Grass Valley Group, <em>NTSC Studio Timing</em></a>, <a href="https://archive.org/download/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf#page=6" rel="noopener">p. 8</a></span></td>
+</tr>
+<tr>
+<td>The limit on detail when broadcast</td>
+<td>4.2 MHz</td>
+<td><span class="cite-named"><a href="#src-3">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=5" rel="noopener">p. 5</a>; <a href="#src-1">Watkinson, <em>The Engineer's Guide to Decoding &amp; Encoding</em></a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=11" rel="noopener">p. 11</a></span></td>
+</tr>
+<tr>
+<td>The narrowest stripe at 4 MHz</td>
+<td>0.125 µs</td>
+<td><span class="cite-named"><a href="#src-9">Ennes, <em>Television Broadcasting: Systems Maintenance</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Broadcasting-Systems-Maintenance-Ennes.pdf#page=74" rel="noopener">p. 74</a></span></td>
+</tr>
+<tr>
+<td>Detail for each MHz</td>
+<td>about 80 TV lines, so 320 at 4 MHz</td>
+<td><span class="cite-named"><a href="#src-4">AT&amp;T, <em>Television Signal Analysis</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=36" rel="noopener">p. 36</a>; <a href="#src-9">Ennes, <em>Television Broadcasting: Systems Maintenance</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Broadcasting-Systems-Maintenance-Ennes.pdf#page=64" rel="noopener">p. 64</a></span></td>
+</tr>
+</tbody>
+</table></div>
+<p>The project's reference index (see <code>docs/reference_index.md</code>) has the page
+text and the figures behind each of these.</p>
+<h2 id="rendering-the-video">Rendering the video</h2>
+<pre><code class="language-bash">./venv/bin/python viz/crt_illustration.py --help
+./venv/bin/python viz/crt_illustration.py --quality draft        # a quick look at the whole video
+./venv/bin/python viz/crt_illustration.py --jobs 3               # the full 1080p video
+./venv/bin/python viz/crt_illustration.py --pace 1 --quality medium   # a brisker cut, to compare
+./venv/bin/python viz/crt_illustration.py --act capstone --lines 13 --hz 0.25
+</code></pre>
+<p><code>--lines</code> sets the number of lines in the toy (any odd number from 5 to 63),
+<code>--hz</code> how many lines it draws per second (0.5 unless you say otherwise), and
+<code>--pace</code> how long each sentence stays on screen (1.5 is the default; 1.0 is
+brisk, 2.0 leisurely). The picture never pauses: captions change while it
+keeps running. The narration script for the video is in
+<a href="https://github.com/digitalmacgyver/analog-video-explained/blob/main/blogs/simple_cvbs_signals/script.md" rel="noopener"><code>script.md</code></a>.</p>
+
+      </div>
+      <section class="sources-block" aria-labelledby="sources">
+        <h2 id="sources">Sources</h2>
+        <p class="sources-note">Page numbers are those of the copies in this project's reference library, counted from the first page of the file. Where a linked copy numbers its pages differently, the link opens the right page. Every source the series uses is on the <a href="../reference/sources.html">sources page</a>.</p>
+<ol class="sources">
+<li id="src-1"><span class="source-cite">Watkinson, John. <em>The Engineer's Guide to Decoding &amp; Encoding.</em> Snell &amp; Wilcox, 1994.</span> <a class="source-link" href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf" rel="noopener">Read it at the Internet Archive</a>. <span class="source-pages">Cited here: pp. 11, 22. The printed page number is ours less 3.</span></li>
+<li id="src-2"><span class="source-cite">Grass Valley Group. <em>NTSC Studio Timing: Principles and Applications.</em> Issue 3, 1988.</span> <a class="source-link" href="https://archive.org/details/JL10335" rel="noopener">Read it at the Internet Archive</a>. <span class="source-pages">Cited here: pp. 8, 9, 10. The printed page number is ours less 6.</span></li>
+<li id="src-3"><span class="source-cite">Society of Motion Picture and Television Engineers. <em>SMPTE 170M-2004: Television: Composite Analog Video Signal: NTSC for Studio Applications.</em> 2004 (now listed as SMPTE ST 170:2004).</span> <a class="source-link" href="https://doi.org/10.5594/SMPTE.ST170.2004" rel="noopener">Read it at the publisher</a>. <span class="source-pages">Cited here: pp. 2, 5, 8, 8–13, 9, 13, 15, 19.</span></li>
+<li id="src-4"><span class="source-cite">Network Transmission Committee of the Video Transmission Engineering Advisory Committee. <em>Television Signal Analysis.</em> Second edition. American Telephone and Telegraph Company, Long Lines Department, April 1963.</span> <a class="source-link" href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf" rel="noopener">Read it at World Radio History</a>. <span class="source-pages">Cited here: pp. 8, 9, 9–10, 10, 10–11, 11, 12, 36, 56, 59. The printed page number is ours less 4.</span></li>
+<li id="src-5"><span class="source-cite">Snell &amp; Wilcox. <em>TPG20/21 Test Pattern Generator: Operator's Manual.</em> Version 2, issue 4, July 1997. Issued by Tektronix as <em>TPG 20/21 Test Pattern Generator: User Manual</em>, part number 070-8938-02, revised February 1998.</span> <a class="source-link" href="https://download.tek.com/manual/070893802.pdf" rel="noopener">Read it at the maker</a>. <span class="source-pages">Cited here: p. 47.</span></li>
+<li id="src-6"><span class="source-cite">Tektronix. <em>NTSC Video Measurements</em> (primer). Literature number 25W-7247-1, August 2003.</span> <a class="source-link" href="https://download.tek.com/document/25W_7247_1_rfs.pdf" rel="noopener">Read it at the maker</a>. <span class="source-pages">Cited here: p. 10. The booklet prints page numbers by section (&quot;2-2&quot;); ours count from the first page of the file.</span></li>
+<li id="src-7"><span class="source-cite">Pritchard, D. H. &quot;U.S. color television fundamentals: a review.&quot; <em>RCA Engineer</em>, vol. 23, no. 1, June/July 1977, pp. 64-75.</span> <a class="source-link" href="https://www.worldradiohistory.com/ARCHIVE-RCA/RCA-Engineer/1977-06-07.pdf#page=66" rel="noopener">Read it at World Radio History</a>. <span class="source-pages">Cited here: p. 77. The file is the whole issue; the article begins on its page 66. The printed page number is ours less 2.</span></li>
+<li id="src-8"><span class="source-cite"><em>Code of Federal Regulations</em>, title 47, revised as of October 1, 2008, section 73.682, &quot;TV transmission standards&quot;.</span> <a class="source-link" href="https://www.govinfo.gov/content/pkg/CFR-2008-title47-vol4/xml/CFR-2008-title47-vol4-sec73-682.xml" rel="noopener">Read it at a government site</a>.</li>
+<li id="src-9"><span class="source-cite">Ennes, Harold E. <em>Television Broadcasting: Systems Maintenance.</em> Second edition. Howard W. Sams &amp; Co., 1978.</span> <a class="source-link" href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Broadcasting-Systems-Maintenance-Ennes.pdf" rel="noopener">Read it at World Radio History</a>. <span class="source-pages">Cited here: pp. 64, 74. The printed page number is ours plus 1.</span></li>
+<li id="src-10"><span class="source-cite">Tektronix. <em>Television Measurements: NTSC Systems.</em> Literature number 25W-7049-3, August 1998.</span> <a class="source-link" href="https://web.archive.org/web/20110716204711/http://www.tek.com/Measurement/App_Notes/25_7049/eng/?wt=480" rel="noopener">Read it at the Internet Archive</a>. <span class="source-pages">Cited here: p. 13. The printed page number is ours less 1. The linked copy is the 1999 printing, in seven sections with the same text.</span></li>
+</ol>
+      </section>
+      <nav class="onward" aria-labelledby="see-also">
+        <h2 id="see-also">See also</h2>
+        <ul>
+<li><span class="onward-why">Next</span> <a href="why-videotape-wobbles.html">Why videotape playback wobbles</a><span class="onward-what">How tape is recorded: along its length for sound, in slanted stripes across it for pictures. How one stripe holds one pass of the picture, and why lines of video come off the tape a little early or late.</span></li>
+<li><span class="onward-why">Related</span> <a href="../reference/ntsc-numbers.html">NTSC in numbers</a><span class="onward-what">The figures of the 525-line NTSC signal on one page, each with its source.</span></li>
+<li><span class="onward-why">All pages</span> <a href="../index.html">Analog video from the ground up</a></li>
+        </ul>
+      </nav>
+    </article>
+  </main>
+</div>
+<footer class="site-foot">
+  <p><a href="../index.html">Analog video from the ground up</a>. Every figure is cited: see the <a href="../reference/sources.html">sources</a>. The plain words and the engineers' words are in the <a href="../reference/glossary.html">glossary</a>.</p>
+<p>The animations are made with <a href="https://www.manim.community/" rel="noopener">Manim</a>. Code, plans and article sources: <a href="https://github.com/digitalmacgyver/analog-video-explained" rel="noopener">github.com/digitalmacgyver/analog-video-explained</a>.</p><p>The articles, the videos and the code are free to reuse under the MIT License. Quoted passages, the test chart and the scene from the film &#34;Twister&#34; belong to their owners. <a href="https://github.com/digitalmacgyver/analog-video-explained/blob/main/LICENSE" rel="noopener">The license in full</a>.</p>  <p class="quiet">This site sets no cookies and loads nothing from other sites.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

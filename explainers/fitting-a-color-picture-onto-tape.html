@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fitting a color picture onto tape | Analog video from the ground up</title>
+<meta name="description" content="A home recorder stores brightness as the speed of a wave and moves the color down below it, in a scheme named &#34;color-under&#34;.">
+<link rel="canonical" href="https://digitalmacgyver.github.io/analog-video-explained/explainers/fitting-a-color-picture-onto-tape.html">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" href="../assets/fonts/NotoSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="shelf-explainers">
+<a class="skip" href="#main">Skip to the article</a>
+<header class="site-head">
+  <a class="site-name" href="../index.html">
+    <svg class="mark" viewBox="0 0 64 24" width="48" height="18" aria-hidden="true"><path d="M1 13h6v8h5v-8h4l1-3 1 6 1-6 1 6 1-6 1 3h3l26-11v11h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <span>Analog video from the ground up</span>
+  </a>
+  <nav class="site-nav" aria-label="Sections">
+<a href="../index.html#explainers" aria-current="true">Explainers</a>
+<a href="../index.html#measuring-vcrs-tbcs-and-video-processors">Measurements</a>
+<a href="../index.html#reference">Reference</a>
+  </nav>
+</header>
+<div class="frame has-rail">
+  <nav class="rail" aria-label="On this page, and the rest of the site">
+    <p class="rail-title">On this page</p>
+    <div class="rail-scroll">
+    <ol class="rail-toc">
+<li><a href="#video">The video</a></li><li><a href="#overview-why-the-picture-signal-cannot-be-recorded-as-it-is">Overview: why the picture signal cannot be recorded as it is</a></li>
+<li><a href="#frequency-modulation-brightness-as-a-carriers-speed">Frequency modulation: brightness as a carrier&#39;s speed</a></li>
+<li><a href="#the-tapes-bandwidth-too-narrow-for-the-whole-signal">The tape&#39;s bandwidth: too narrow for the whole signal</a></li>
+<li><a href="#color-under-moving-the-color-below-the-brightness">Color-under: moving the color below the brightness</a></li>
+<li><a href="#playback-restoring-the-color">Playback: restoring the color</a></li>
+<li><a href="#related-topics-s-video-and-kinds-of-corrector">Related topics: S-Video and kinds of corrector</a></li>
+<li><a href="#color-under-recording-in-detail">Color-under recording in detail</a></li>
+<li><a href="#glossary">Glossary</a></li>
+<li><a href="#simplifications-in-the-video">Simplifications in the video</a></li>
+<li><a href="#reference-values">Reference values</a></li>
+<li><a href="#rendering-the-video">Rendering the video</a></li>
+<li><a href="#sources">Sources</a></li>    </ol>
+    </div>
+    <div class="site-links">
+      <p class="site-links-step">
+<a class="step-prior" href="sending-the-picture-through-the-air.html" title="Appendix C: Sending the picture through the air"><span aria-hidden="true">&larr;</span> Prior video</a>      </p>
+      <p class="site-links-top"><a class="site-links-home" href="../index.html">Analog video from the ground up</a></p>
+      <ul class="site-links-sections">
+<li><a href="../index.html#explainers" aria-current="true">Explainers</a></li>
+<li><a href="../index.html#measuring-vcrs-tbcs-and-video-processors">Measurements</a></li>
+<li><a href="../index.html#reference">Reference</a></li>
+      </ul>
+    </div>
+
+  </nav>
+  <main id="main">
+    <article>
+      <header class="title">
+<p class="kicker">Appendix D</p>        <h1>Fitting a color picture onto tape</h1>
+<p class="standfirst">A home recorder stores brightness as the speed of a wave and moves the color down below it, in a scheme named &#34;color-under&#34;.</p>      </header>
+      <details class="contents">
+        <summary>On this page, and the rest of the site</summary>
+        <ol>
+<li><a href="#video">The video</a></li><li><a href="#overview-why-the-picture-signal-cannot-be-recorded-as-it-is">Overview: why the picture signal cannot be recorded as it is</a></li>
+<li><a href="#frequency-modulation-brightness-as-a-carriers-speed">Frequency modulation: brightness as a carrier&#39;s speed</a></li>
+<li><a href="#the-tapes-bandwidth-too-narrow-for-the-whole-signal">The tape&#39;s bandwidth: too narrow for the whole signal</a></li>
+<li><a href="#color-under-moving-the-color-below-the-brightness">Color-under: moving the color below the brightness</a></li>
+<li><a href="#playback-restoring-the-color">Playback: restoring the color</a></li>
+<li><a href="#related-topics-s-video-and-kinds-of-corrector">Related topics: S-Video and kinds of corrector</a></li>
+<li><a href="#color-under-recording-in-detail">Color-under recording in detail</a></li>
+<li><a href="#glossary">Glossary</a></li>
+<li><a href="#simplifications-in-the-video">Simplifications in the video</a></li>
+<li><a href="#reference-values">Reference values</a></li>
+<li><a href="#rendering-the-video">Rendering the video</a></li>
+<li><a href="#sources">Sources</a></li>        </ol>
+    <div class="site-links">
+      <p class="site-links-step">
+<a class="step-prior" href="sending-the-picture-through-the-air.html" title="Appendix C: Sending the picture through the air"><span aria-hidden="true">&larr;</span> Prior video</a>      </p>
+      <p class="site-links-top"><a class="site-links-home" href="../index.html">Analog video from the ground up</a></p>
+      <ul class="site-links-sections">
+<li><a href="../index.html#explainers" aria-current="true">Explainers</a></li>
+<li><a href="../index.html#measuring-vcrs-tbcs-and-video-processors">Measurements</a></li>
+<li><a href="../index.html#reference">Reference</a></li>
+      </ul>
+    </div>
+
+      </details>
+      <figure class="video" id="video">
+        <video controls preload="none" playsinline width="1920" height="1080" poster="../media/color_under.jpg">
+          <source src="../media/color_under.mp4" type="video/mp4">
+        </video>
+        <div class="acts" role="group" aria-label="Jump to a part of the video">
+<button type="button" data-t="0.0"><span class="act-time">0:00</span> Opening</button>
+<button type="button" data-t="27.2"><span class="act-time">0:27</span> Speed, not strength</button>
+<button type="button" data-t="94.9"><span class="act-time">1:34</span> A narrow road</button>
+<button type="button" data-t="152.1"><span class="act-time">2:32</span> Room for the color</button>
+<button type="button" data-t="195.3"><span class="act-time">3:15</span> Playing it back</button>
+        </div>
+        <figcaption>4 min 14 s, silent, with captions on screen.</figcaption>
+      </figure>
+      <div class="prose">
+
+
+<p><a href="sending-the-picture-through-the-air.html">Appendix C</a> ended on a map: one television
+signal laid out from its slowest wiggles to its fastest, with the picture's
+brightness taking most of the room and the color tucked in near the fast end.
+It also ended on a promise. Tape cannot hold a signal arranged like that, and
+a home video recorder had to rearrange it first.</p>
+<p>The video at the top of this page shows the rearranging. No electronics
+background is needed. By the end you will know why a recorder writes the
+brightness as the <em>speed</em> of a wave and not as its strength, why a home tape
+is a narrow road, where the color goes, why the scheme is called
+<strong>color under</strong>, and what it costs the picture.</p>
+<p>The page then goes a step further than the video.
+<a href="#color-under-recording-in-detail">Color-under recording in detail</a> gives the real frequencies, shows how a signal
+is slid down and back, and says how a recorder keeps the neighboring
+stripe's color out, what S-VHS changes, and why a tape's color defeats a
+comb filter. That last point may explain something measured on real video
+processors: see <a href="../evaluation/what-tbc-on-changes.html">What &quot;TBC on&quot; does to a clean signal</a>.</p>
+<p>The toy is the television of the earlier parts: a 9-line picture, painted at
+half a line a second. The recorder's wave is slowed down far more than that,
+and one thing about it is exaggerated, so that you can see it work. Both are
+owned up to in a table further down. The real numbers in this post are those
+of VHS, a home cassette format, in its American version.</p>
+<h2 id="overview-why-the-picture-signal-cannot-be-recorded-as-it-is">Overview: why the picture signal cannot be recorded as it is</h2>
+<figure><img alt="A television painting the picture a recorder is handed" decoding="async" height="1080" loading="lazy" src="../assets/img/color_under/stills/color_under_hook/01_a_picture_to_record.png" width="1920"/><figcaption aria-hidden="true">A television painting the picture a recorder is handed</figcaption></figure>
+<p>Here is the picture a recorder is handed, the white post on gray from the
+tape chapters, and the dot that paints it.</p>
+<figure><img alt="The map of what its signal is made of: brightness, with color near the fast end" decoding="async" height="1080" loading="lazy" src="../assets/img/color_under/stills/color_under_hook/02_what_it_is_made_of.png" width="1920"/><figcaption aria-hidden="true">The map of what its signal is made of: brightness, with color near the fast end</figcaption></figure>
+<p>And here is the last appendix's map of what its signal is made of. Read it
+from left to right as slow to fast: slow changes of brightness (a wall, a
+sky) at the left, fast ones (fine detail) at the right. Brightness takes all
+of it. Color rides inside the fast end.</p>
+<p>That signal will not go onto tape as it is, for two separate reasons. The
+video takes them one at a time.</p>
+<h2 id="frequency-modulation-brightness-as-a-carriers-speed">Frequency modulation: brightness as a carrier's speed</h2>
+<figure><img alt="The picture signal, recorded as it is and played back" decoding="async" height="1080" loading="lazy" src="../assets/img/color_under/stills/color_under_act1/01_as_it_is.png" width="1920"/><figcaption aria-hidden="true">The picture signal, recorded as it is and played back</figcaption></figure>
+<p>Start with the simplest thing a recorder could do: write the picture signal
+onto the tape just as it is, strong where the signal is high and weak where it
+is low, and read it back. The plot shows two lines of the signal: a dip for
+the sync pulse, then a ramp from dark to bright. The small television beside
+it paints what comes back.</p>
+<figure><img alt="Over a weak patch of tape the signal sags and the picture dims" decoding="async" height="1080" loading="lazy" src="../assets/img/color_under/stills/color_under_act1/02_a_weak_patch.png" width="1920"/><figcaption aria-hidden="true">Over a weak patch of tape the signal sags and the picture dims</figcaption></figure>
+<p>The trouble is that tape does not give strength back evenly. A speck of dust,
+a thin spot in the coating, a head riding a hair further from the tape: each
+makes a patch that plays back weaker than it was
+recorded.⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://www.digiommel.fi/images/Video%20Signal%20Dropouts%20in%20Analog%20VCRs.pdf#page=1" rel="noopener">p. 1</a>; <a href="#src-2">2</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=24" rel="noopener">p. 24</a>; <a href="#src-2">2</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=68" rel="noopener">p. 68</a>]</sup> In the toy, one
+stretch of every line is a weak patch that gives back half. Over it the
+signal sags, and since the height of this signal <em>is</em> the brightness, the
+picture gets a dim stripe.</p>
+<p>A handbook from one of the makers of studio recorders weighs up carrying
+the picture as the strength of a wave, and rules it out: "such systems are
+excessively sensitive to head-to-tape spacing". But it also points out what
+tape is good at. Losses of that kind
+"have the property that variations in them produce no time jitter": whether
+the tape is close to the head or far from it, a mark on the tape passes the
+head "at precisely the same moment".⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=68" rel="noopener">p. 68</a>]</sup> Tape is poor at
+<em>how much</em>. It is good at <em>when</em>.</p>
+<figure><img alt="A steady wave on the same tape: a carrier" decoding="async" height="1080" loading="lazy" src="../assets/img/color_under/stills/color_under_act1/03_a_plain_carrier.png" width="1920"/><figcaption aria-hidden="true">A steady wave on the same tape: a carrier</figcaption></figure>
+<p>So a recorder does not write the picture signal on the tape at all. It writes
+a steady wave: a <strong>carrier</strong>, like the radio wave of the last
+appendix.⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=14" rel="noopener">p. 14</a>]</sup> Here it is, played back off the same tape. The
+weak patch does to it exactly what it did to the signal above: the waves
+there are half as tall.</p>
+<figure><img alt="The picture signal now sets the carrier's speed" decoding="async" height="1080" loading="lazy" src="../assets/img/color_under/stills/color_under_act1/04_speed_follows_the_signal.png" width="1920"/><figcaption aria-hidden="true">The picture signal now sets the carrier's speed</figcaption></figure>
+<p>Now let the picture signal take hold of the carrier's <em>speed</em>. Where the
+picture is bright the carrier runs fast, and its waves crowd together. In the
+sync pulse it runs slow, and they spread out.⁠<sup class="cite">[<a href="#src-3">3</a>]</sup> Its strength is
+not touched. This is the trick the last appendix's sound used. A broadcast
+picture set its carrier's strength; a tape recorder cannot afford to, so it
+sets the speed.⁠<sup class="cite">[<a href="#src-4">4</a>; <a href="#src-2">2</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=68" rel="noopener">p. 68</a>]</sup></p>
+<p>Engineers call the speed of a wave its <em>frequency</em>, and this way of carrying
+a signal <em>frequency modulation</em>: the FM of FM radio. How far the signal
+pushes the carrier's speed is the <em>deviation</em>.⁠<sup class="cite">[<a href="#src-4">4</a>; <a href="#src-3">3</a>]</sup></p>
+<figure><img alt="Over the weak patch the waves are smaller, but spaced as before" decoding="async" height="1080" loading="lazy" src="../assets/img/color_under/stills/color_under_act1/05_smaller_not_slower.png" width="1920"/><figcaption aria-hidden="true">Over the weak patch the waves are smaller, but spaced as before</figcaption></figure>
+<p>Look at the carrier inside the weak patch. Its waves are smaller. But they
+are no closer together and no further apart than they would have been on
+good tape. The patch changed how much came back. It did not change when.</p>
+<figure><img alt="Read back from the carrier's speed, the signal is unharmed" decoding="async" height="1080" loading="lazy" src="../assets/img/color_under/stills/color_under_act1/06_read_from_the_speed.png" width="1920"/><figcaption aria-hidden="true">Read back from the carrier's speed, the signal is unharmed</figcaption></figure>
+<p>On playback the recorder ignores the height of the waves and only times them.
+From how closely they follow one another it works out how fast the carrier
+was running, and from that, what the picture signal must have
+been.⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=76" rel="noopener">p. 76</a>]</sup> The bottom plot is the result: the whole ramp,
+straight through the weak patches. The television beside it has no stripe.</p>
+<p>(There is a limit. If a patch is so weak that the waves all but vanish, there
+is nothing left to time, and the picture breaks up for that
+stretch.⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=68" rel="noopener">p. 68</a>]</sup> That is the <em>dropout</em> that
+<a href="the-time-base-corrector.html">part 3</a> patched.)</p>
+<figure><img alt="The toy against a VHS recorder" decoding="async" height="1080" loading="lazy" src="../assets/img/color_under/stills/color_under_act1/07_the_real_numbers.png" width="1920"/><figcaption aria-hidden="true">The toy against a VHS recorder</figcaption></figure>
+<p>On a VHS tape the brightness carrier runs at 3.4 megahertz in the bottom of
+the sync pulse and 4.4 megahertz at full white, with every level between on a
+straight line.⁠<sup class="cite">[<a href="#src-3">3</a>; <a href="#src-5">5</a>]</sup> A megahertz is a million
+waves a second, so in the time of one line of picture the real carrier makes
+about 216 waves at its slowest and about 280 at its fastest. The toy makes 12
+and 36. That is two cheats: the toy carrier makes eighteen times too few
+waves in a line, so that you can see them, and it runs three times faster at
+white than in the sync pulse, where a real one runs only 1.3 times faster.
+With the real swing you could hardly see the waves bunch up at all.</p>
+<h2 id="the-tapes-bandwidth-too-narrow-for-the-whole-signal">The tape's bandwidth: too narrow for the whole signal</h2>
+<figure><img alt="Two maps on one ruler: the picture signal above, the tape below" decoding="async" height="1080" loading="lazy" src="../assets/img/color_under/stills/color_under_act2/01_a_road.png" width="1920"/><figcaption aria-hidden="true">Two maps on one ruler: the picture signal above, the tape below</figcaption></figure>
+<p>That was the first reason. The second is about room. From here on the video
+shows two maps, one above the other, on one ruler marked in megahertz. The
+upper one is the picture signal: brightness out to 4.2 megahertz, color near
+the fast end.⁠<sup class="cite">[<a href="#src-6">6</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Broadcasting-Systems-Maintenance-Ennes.pdf#page=60" rel="noopener">pp. 60–61</a>; <a href="#src-7">7</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=7" rel="noopener">p. 7</a>]</sup> The lower one is the tape:
+how fast a wiggle it can hold.</p>
+<p><a href="why-videotape-wobbles.html">Part 2</a> showed where that limit comes
+from. A head lays the signal down as a row of marks, and a mark cannot be
+made smaller than the head can write and read. The faster the head sweeps
+over the tape, the more room each wiggle gets, and the faster a wiggle will
+fit.⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=15" rel="noopener">p. 15</a>]</sup></p>
+<figure><img alt="A home recorder's road ends at 7 megahertz" decoding="async" height="1080" loading="lazy" src="../assets/img/color_under/stills/color_under_act2/02_a_narrow_road.png" width="1920"/><figcaption aria-hidden="true">A home recorder's road ends at 7 megahertz</figcaption></figure>
+<p>A studio machine of the time swept its heads over the tape at 1,000 inches a
+second and could record wiggles up to 15 megahertz. A home recorder, with its
+small drum and its slow, thrifty tape, managed 220 inches a second and 7
+megahertz.⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=15" rel="noopener">p. 15</a>]</sup> That is the slab in the lower map: a narrow
+road.</p>
+<figure><img alt="The brightness carrier on the road, swaying between 3.4 and 4.4" decoding="async" height="1080" loading="lazy" src="../assets/img/color_under/stills/color_under_act2/03_the_carrier.png" width="1920"/><figcaption aria-hidden="true">The brightness carrier on the road, swaying between 3.4 and 4.4</figcaption></figure>
+<p>Here is the brightness carrier on that road. A carrier is one speed at any
+moment, so it is one thin mark, and it sways between 3.4 and 4.4 megahertz as
+the picture goes from sync pulse to white.⁠<sup class="cite">[<a href="#src-3">3</a>]</sup> In the video it
+moves in step with the dot on the small television.</p>
+<figure><img alt="What it carries takes room on each side of it" decoding="async" height="1080" loading="lazy" src="../assets/img/color_under/stills/color_under_act2/04_room_on_each_side.png" width="1920"/><figcaption aria-hidden="true">What it carries takes room on each side of it</figcaption></figure>
+<p>But a carrier that is carrying something is no longer a single pure wave. As
+in the last appendix, what it carries takes up room on <em>both</em> sides of it,
+and the finer the detail, the further out the room reaches. Engineers call
+the two sides <em>sidebands</em>.⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=69" rel="noopener">p. 69</a>]</sup> On a VHS tape they reach down to
+about 1.2 megahertz and up to about 6.4.⁠<sup class="cite">[<a href="#src-8">8</a>]</sup></p>
+<figure><img alt="The road is full, and only the slower 3 megahertz of the picture got on" decoding="async" height="1080" loading="lazy" src="../assets/img/color_under/stills/color_under_act2/05_three_megahertz.png" width="1920"/><figcaption aria-hidden="true">The road is full, and only the slower 3 megahertz of the picture got on</figcaption></figure>
+<p>That all but fills the road. And for all that room, the carrier brings with
+it only the slower part of the picture: about 3 megahertz of the 4.2 that
+was broadcast.⁠<sup class="cite">[<a href="#src-9">9</a>, p. 52]</sup> One servicing note puts it as 240 lines of
+detail across the screen where a broadcast could show 330.⁠<sup class="cite">[<a href="#src-3">3</a>]</sup></p>
+<figure><img alt="The fast end is left out, and that is where the color lives" decoding="async" height="1080" loading="lazy" src="../assets/img/color_under/stills/color_under_act2/06_left_out.png" width="1920"/><figcaption aria-hidden="true">The fast end is left out, and that is where the color lives</figcaption></figure>
+<p>So the fast end of the picture signal is left out. And the fast end is
+exactly where the color lives.</p>
+<h2 id="color-under-moving-the-color-below-the-brightness">Color-under: moving the color below the brightness</h2>
+<figure><img alt="A box with one wire in and two out: the signal taken apart" decoding="async" height="1080" loading="lazy" src="../assets/img/color_under/stills/color_under_act3/01_taken_apart.png" width="1920"/><figcaption aria-hidden="true">A box with one wire in and two out: the signal taken apart</figcaption></figure>
+<p>The recorder's answer starts with taking the picture signal apart:
+brightness one way, color the other.⁠<sup class="cite">[<a href="#src-3">3</a>; <a href="#src-10">10</a>]</sup> In the
+video this is a box with one wire in and two out. How a circuit tells the two
+apart is a story of its own
+(<a href="color-on-one-wire.html">appendix B1</a> and <a href="comb-filters.html">appendix B2</a>). Engineers call the
+two halves <em>luminance</em> and <em>chrominance</em>, or luma and chroma, or just Y and
+C.⁠<sup class="cite">[<a href="#src-3">3</a>; <a href="#src-8">8</a>; <a href="#src-5">5</a>]</sup></p>
+<figure><img alt="The color belongs at 3.58 megahertz, where the brightness carrier already is" decoding="async" height="1080" loading="lazy" src="../assets/img/color_under/stills/color_under_act3/02_in_the_way.png" width="1920"/><figcaption aria-hidden="true">The color belongs at 3.58 megahertz, where the brightness carrier already is</figcaption></figure>
+<p>The brightness goes onto the tape on its carrier, as before. The color is
+the problem. It belongs at 3.58 megahertz,⁠<sup class="cite">[<a href="#src-7">7</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=7" rel="noopener">p. 7</a>]</sup> and on the tape
+that is right in the middle of the brightness carrier's sway. It cannot stay
+there.</p>
+<p>(In the upper map the color has also been trimmed. Only a narrow band of it,
+about half a megahertz either side of its center, goes any
+further.⁠<sup class="cite">[<a href="#src-8">8</a>]</sup>)</p>
+<figure><img alt="The slow end of the road is empty" decoding="async" height="1080" loading="lazy" src="../assets/img/color_under/stills/color_under_act3/03_room_at_the_slow_end.png" width="1920"/><figcaption aria-hidden="true">The slow end of the road is empty</figcaption></figure>
+<p>But look at the slow end of the road. Below about 1.2 megahertz there is
+nothing on it.⁠<sup class="cite">[<a href="#src-8">8</a>]</sup></p>
+<figure><img alt="The color slid down to 0.63 megahertz" decoding="async" height="1080" loading="lazy" src="../assets/img/color_under/stills/color_under_act3/04_slid_down.png" width="1920"/><figcaption aria-hidden="true">The color slid down to 0.63 megahertz</figcaption></figure>
+<p>So the recorder slides the color down there, from 3.58 megahertz to 0.63.
+Nothing about the color is rewritten. Every wiggle in it is simply made
+slower by the same amount, 2.95 megahertz, the way a tune can be moved down
+the keyboard without changing the tune. On VHS the new place is exactly 40
+times the rate at which lines go by, which comes to 629
+kilohertz.⁠<sup class="cite">[<a href="#src-5">5</a>; <a href="#src-3">3</a>]</sup></p>
+<p>Engineers call the sliding <em>heterodyning</em>, the circuit that does it a
+<em>mixer</em> or <em>frequency converter</em>, and a slide downward a
+<em>down-conversion</em>.⁠<sup class="cite">[<a href="#src-3">3</a>; <a href="#src-10">10</a>; <a href="#src-11">11</a>]</sup></p>
+<figure><img alt="Color under: the color at the slow end, the brightness above it" decoding="async" height="1080" loading="lazy" src="../assets/img/color_under/stills/color_under_act3/05_color_under.png" width="1920"/><figcaption aria-hidden="true">Color under: the color at the slow end, the brightness above it</figcaption></figure>
+<p>Now both halves are on the tape at once, side by side on the map, and
+neither is in the other's way. Engineers count slower as lower, so the color
+is <em>under</em> the brightness, and that is the name. One servicing note says it
+in a single sentence: "Because the color information is recorded at a lower
+frequency than the luminance, it is called color under."⁠<sup class="cite">[<a href="#src-10">10</a>]</sup></p>
+<p>The slow end is also a kinder place for the color. The same note lists what
+the move buys, and one item is that "the lower frequency inherently has
+reduced frequency error": a tape's unsteady speed disturbs a slow wave less
+than a fast one.⁠<sup class="cite">[<a href="#src-10">10</a>]</sup></p>
+<h2 id="playback-restoring-the-color">Playback: restoring the color</h2>
+<figure><img alt="Brightness read back from its carrier's speed" decoding="async" height="1080" loading="lazy" src="../assets/img/color_under/stills/color_under_act4/01_brightness_read.png" width="1920"/><figcaption aria-hidden="true">Brightness read back from its carrier's speed</figcaption></figure>
+<p>Playback runs all of it backward.⁠<sup class="cite">[<a href="#src-10">10</a>]</sup> The upper map is now what
+comes <em>off</em> the tape. First the brightness: read from its carrier's speed,
+as in the first act. It comes back from 0 to 3 megahertz.</p>
+<figure><img alt="The color slid back up to 3.58 megahertz" decoding="async" height="1080" loading="lazy" src="../assets/img/color_under/stills/color_under_act4/02_color_slid_back.png" width="1920"/><figcaption aria-hidden="true">The color slid back up to 3.58 megahertz</figcaption></figure>
+<p>Then the color. A television expects to find it at 3.58 megahertz, so the
+recorder slides it back up by the 2.95 megahertz it came down.</p>
+<figure><img alt="A box with two wires in and one out: the signal put back together" decoding="async" height="1080" loading="lazy" src="../assets/img/color_under/stills/color_under_act4/03_together_again.png" width="1920"/><figcaption aria-hidden="true">A box with two wires in and one out: the signal put back together</figcaption></figure>
+<p>And the two are added together again. What leaves the recorder is an
+ordinary picture signal that any television can use: the second box, two
+wires in and one out. In the servicing note's words, the color is
+"heterodyned back up to its original 3.58 MHz frequency" and added to the
+brightness, restoring the signal to "its original NTSC
+form".⁠<sup class="cite">[<a href="#src-10">10</a>]</sup></p>
+<h3 id="what-the-scheme-costs-the-picture">What the scheme costs the picture</h3>
+<figure><img alt="Faint outlines of what was broadcast, behind what came back" decoding="async" height="1080" loading="lazy" src="../assets/img/color_under/stills/color_under_act4/04_what_it_costs.png" width="1920"/><figcaption aria-hidden="true">Faint outlines of what was broadcast, behind what came back</figcaption></figure>
+<p>What comes back is not quite the original form. The faint outlines are the
+two bands as they
+were broadcast. The brightness has lost everything past about 3 megahertz,
+which is the fine detail: a VHS picture is softer than the broadcast it was
+recorded from.⁠<sup class="cite">[<a href="#src-3">3</a>; <a href="#src-9">9</a>, p. 52]</sup> The color kept only its narrow
+band, half a megahertz either side, far less than the brightness kept, so
+colors on tape change slowly across the screen and smear a little at sharp
+edges.⁠<sup class="cite">[<a href="#src-8">8</a>]</sup></p>
+<figure><img alt="The two halves came back by different routes" decoding="async" height="1080" loading="lazy" src="../assets/img/color_under/stills/color_under_act4/05_out_of_step.png" width="1920"/><figcaption aria-hidden="true">The two halves came back by different routes</figcaption></figure>
+<p>The other cost is subtler, and it is why this appendix belongs in a series
+about time base correctors. A tape's speed is never quite steady
+(<a href="why-videotape-wobbles.html">part 2</a>), and the two halves of the
+picture now come off the tape by different routes. The brightness comes back
+with all of the tape's wobble in it. The color does not: the wave used to
+slide it back up is made to follow the tape's own unsteadiness, which
+cancels most of the wobble out of the color.⁠<sup class="cite">[<a href="#src-10">10</a>]</sup> That is a good
+thing for the color, and a home television copes with the
+result.⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=90" rel="noopener">p. 90</a>]</sup> But it leaves the halves out of step with each
+other. The studio handbook describes the output as
+"relatively stable chrominance encoded with relatively unstable luminance",
+so that each half "now contains its own timebase error
+profile".⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=90" rel="noopener">p. 90</a>]</sup> The simple corrector of
+<a href="the-time-base-corrector.html">part 3</a> took one signal with one
+wobble. This is two.</p>
+<h2 id="related-topics-s-video-and-kinds-of-corrector">Related topics: S-Video and kinds of corrector</h2>
+<figure><img alt="The same stage, still running" decoding="async" height="1080" loading="lazy" src="../assets/img/color_under/stills/color_under_act4/06_two_doors_out.png" width="1920"/><figcaption aria-hidden="true">The same stage, still running</figcaption></figure>
+<p><strong>S-Video (<a href="s-video.html">appendix B3</a>).</strong> Inside the recorder the brightness and the color
+are already apart. Putting them back together only for the television to
+pull them apart again is wasted effort, and each time it is done a little
+more is lost.⁠<sup class="cite">[<a href="#src-12">12</a>]</sup> A recorder can hand the two over still apart, on
+two wires in one cable. The servicing note says of the sharper recorders
+that came later: "a Y/C connector is provided to feed the chroma and
+luminance signals directly to specially equipped monitors."⁠<sup class="cite">[<a href="#src-3">3</a>]</sup></p>
+<p><strong>Kinds of corrector (<a href="kinds-of-time-base-corrector.html">appendix A</a>).</strong> What can be done about a signal whose
+timing wanders depends on how much of it a corrector can hold at once.</p>
+<h2 id="color-under-recording-in-detail">Color-under recording in detail</h2>
+<p>The video stops at where each half of the picture goes on the tape. This
+part is for a reader who wants the real numbers, and the two tricks the
+video leaves out.</p>
+<h3 id="carrier-frequencies-in-vhs">Carrier frequencies in VHS</h3>
+<p>The height of a picture signal is counted in IRE units, with white at 100
+and the bottom of the sync pulse at −40.⁠<sup class="cite">[<a href="#src-7">7</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a>]</sup> A working VHS
+decoder puts white at 4.4 MHz and moves the brightness carrier 1 MHz for
+those 140 units: about 7,143 Hz for each.⁠<sup class="cite">[<a href="#src-5">5</a>]</sup> One patent
+adds the level between: sync tips "at about 3.4 MHz, black level is at about
+3.7 MHz and white level is at about 4.4 MHz."⁠<sup class="cite">[<a href="#src-8">8</a>]</sup> A studio
+recorder had more room: its carrier ran at 8 to 10 MHz, for detail up to
+about 5 MHz.⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=69" rel="noopener">p. 69</a>]</sup></p>
+<p>The color sits at 40 times the line rate. There are 15,734.26 lines a
+second,⁠<sup class="cite">[<a href="#src-7">7</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=7" rel="noopener">pp. 7–8</a>]</sup> so that is about 629,370 Hz.⁠<sup class="cite">[<a href="#src-5">5</a>]</sup></p>
+<p>The servicing note says every standard cassette format of its day recorded
+this way, each with its own numbers.⁠<sup class="cite">[<a href="#src-3">3</a>]</sup> The European version of
+VHS is one: its carrier runs from 3.8 to
+4.8 MHz.⁠<sup class="cite">[<a href="#src-5">5</a>; <a href="#src-9">9</a>, p. 52]</sup></p>
+<h3 id="frequency-conversion-moving-the-color-down-and-back">Frequency conversion: moving the color down and back</h3>
+<p>Mix a signal with a steady wave and two copies of it come out: one at the
+sum of the two frequencies and one at the
+difference.⁠<sup class="cite">[<a href="#src-11">11</a>]</sup> The recorder keeps the lower copy: "A low
+pass filter after the frequency converter passes only the difference, or
+color-under signal."⁠<sup class="cite">[<a href="#src-10">10</a>]</sup> Playback mixes again and keeps the copy
+that lands back at 3.58 MHz.⁠<sup class="cite">[<a href="#src-10">10</a>; <a href="#src-11">11</a>]</sup></p>
+<p>The color is steadied in that second mixing. The sync pulses that come off
+the tape "have jitter (fast frequency changes) caused by the mechanical
+instabilities of the VCR. These pulses are used to correct the
+jitter."⁠<sup class="cite">[<a href="#src-10">10</a>]</sup> The steady wave is made to wobble with them, and the
+difference between two things that wobble together holds still. The note
+counts this among the gains of moving the color: it "can be referenced to
+other signals for near-perfect phase and frequency
+reproduction".⁠<sup class="cite">[<a href="#src-10">10</a>]</sup></p>
+<h3 id="crosstalk-keeping-the-neighboring-stripes-color-out">Crosstalk: keeping the neighboring stripe's color out</h3>
+<p>The stripes of <a href="why-videotape-wobbles.html">part 2</a> lie side by side,
+and a head picks up a little of its neighbors.⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=24" rel="noopener">p. 24</a>]</sup> VHS leaves
+little or no gap between them. It tilts the gaps of its two heads at
+different angles, which the studio handbook calls <strong>azimuth recording</strong>: it
+"permits the reduction or elimination of inter-track guard
+bands".⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=104" rel="noopener">p. 104</a>; <a href="#src-13">13</a>]</sup></p>
+<p>In the handbook's formula, what a tilted head loses shrinks as the marks on
+the tape get longer,⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=23" rel="noopener">p. 23</a>]</sup> and it calls reading a neighbor "a
+long wavelength phenomenon".⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=25" rel="noopener">p. 25</a>]</sup> The color's marks are several
+times longer than the brightness carrier's, so the tilt protects the color
+least.</p>
+<p>The color gets a defense of its own: "Color-under formats use phase
+shifting to minimize chroma crosstalk by rotating the color phase for each
+horizontal line."⁠<sup class="cite">[<a href="#src-10">10</a>]</sup> On American VHS the step is a quarter turn
+of the wave, forward on one head's stripes and backward on the
+other's.⁠<sup class="cite">[<a href="#src-11">11</a>]</sup> Playback turns its own stripe's color
+back.⁠<sup class="cite">[<a href="#src-11">11</a>]</sup> A neighbor's leak was turned the other way, so
+it comes out a further half turn round on every line: against the wanted
+color, it turns over from each line to the next. That is what a line comb of
+<a href="comb-filters.html">appendix B2</a> works on, and one software decoder
+applies such a comb here with the note "VCRs do this to reduce
+crosstalk."⁠<sup class="cite">[<a href="#src-11">11</a>]</sup></p>
+<h3 id="comb-filters-and-a-tapes-color-why-they-fail">Comb filters and a tape's color: why they fail</h3>
+<p>The comb filters of <a href="comb-filters.html">appendix B2</a> depend on a
+count: exactly 227½ ripples of color to every line.⁠<sup class="cite">[<a href="#src-7">7</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a>]</sup> Off a
+tape that count no longer holds. The color has been steadied and the lines
+have not, so the recorder puts out a "color subcarrier which is not coherent
+with horizontal sync".⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=90" rel="noopener">p. 90</a>]</sup> As the lines stretch and shrink, the
+number of ripples in each one changes.</p>
+<p>A television copes: "a high quality picture can be obtained by viewing this
+signal on a color monitor".⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=90" rel="noopener">p. 90</a>]</sup> A comb does not. One textbook
+says that comparing lines or pictures "cannot be used on PAL or NTSC signals
+unless they are perfectly stable", and goes on: "Unstable signals such as
+from colour-under VCRs can only be separated with a notch
+filter."⁠<sup class="cite">[<a href="#src-14">14</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=36" rel="noopener">p. 36</a>]</sup> A notch filter is the simple way of
+<a href="color-on-one-wire.html">appendix B1</a>.
+<a href="../evaluation/what-tbc-on-changes.html">What &quot;TBC on&quot; does to a clean signal</a> quotes the
+same passage. It measures processors whose way of separating color changes
+when their corrector is switched on, and offers this as a possible reason
+and no more.</p>
+<p>A corrector has both halves to steady. The handbook's plainest method
+separates them, corrects each by its own measure, and puts them together
+again.⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=90" rel="noopener">pp. 90–91</a>]</sup></p>
+<h3 id="s-vhs-what-it-changes">S-VHS: what it changes</h3>
+<p>S-VHS is the same scheme with more room for the brightness. Its carrier
+swings from 5.4 to 7.0 MHz, in the American and European versions
+alike.⁠<sup class="cite">[<a href="#src-5">5</a>; <a href="#src-9">9</a>, p. 52]</sup> That needs a wider road than the
+walk-through's 7 MHz, a figure printed in 1986.⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=15" rel="noopener">p. 15</a>]</sup> What
+changed in the tape and heads to make the room is not in the sources read
+for this page.</p>
+<p>The filter ahead of the carrier passes 5 MHz of brightness where the one in
+VHS passes 3.⁠<sup class="cite">[<a href="#src-9">9</a>, p. 52]</sup> One S-VHS recorder's manual claims
+"horizontal resolution of 400 lines, comparing with the 230 lines of
+resolution of conventional VHS recordings".⁠<sup class="cite">[<a href="#src-15">15</a>]</sup></p>
+<p>The color does not move: the decoder's S-VHS settings start from its VHS
+ones and leave the color at 40 times the line rate.⁠<sup class="cite">[<a href="#src-5">5</a>]</sup> So
+S-VHS is still color under, and a maker of studio decoders lists it beside
+VHS as a source of unsteady signals.⁠<sup class="cite">[<a href="#src-16">16</a>, <a href="https://web.archive.org/web/20060321214825/http://www.snellwilcox.com/knowledge_center/engineering_guides/compositedecoder_wp.pdf#page=2" rel="noopener">p. 2</a>]</sup> What its recorders add
+is the two-wire connection of
+<a href="s-video.html">appendix B3</a>.⁠<sup class="cite">[<a href="#src-15">15</a>; <a href="#src-3">3</a>]</sup></p>
+<h2 id="glossary">Glossary</h2>
+<p>The video uses plain words. If you read further you will meet these:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>In the video</th>
+<th>The engineers' word</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a steady wave that carries a signal</td>
+<td>a carrier</td>
+<td><span class="cite-named"><a href="#src-3">Sencore Tech Tip 189</a></span></td>
+</tr>
+<tr>
+<td>the speed of a wave</td>
+<td>frequency</td>
+<td><span class="cite-named"><a href="#src-4">47 CFR 73.681</a></span></td>
+</tr>
+<tr>
+<td>the picture setting the carrier's speed</td>
+<td>frequency modulation, or FM</td>
+<td><span class="cite-named"><a href="#src-4">47 CFR 73.681</a>; <a href="#src-2">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=68" rel="noopener">p. 68</a></span></td>
+</tr>
+<tr>
+<td>how far the carrier's speed is pushed</td>
+<td>deviation</td>
+<td><span class="cite-named"><a href="#src-3">Sencore Tech Tip 189</a></span></td>
+</tr>
+<tr>
+<td>the bottom of the sync pulse</td>
+<td>the sync tip</td>
+<td><span class="cite-named"><a href="#src-3">Sencore Tech Tip 189</a></span></td>
+</tr>
+<tr>
+<td>the room on each side of a carrier</td>
+<td>sidebands</td>
+<td><span class="cite-named"><a href="#src-2">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=69" rel="noopener">p. 69</a>; <a href="#src-8">U.S. patent 5,606,423</a></span></td>
+</tr>
+<tr>
+<td>a patch too weak to read</td>
+<td>a dropout</td>
+<td><span class="cite-named"><a href="#src-1">Backman, <em>Video Signal Dropouts in Analog VCRs</em></a>, <a href="https://www.digiommel.fi/images/Video%20Signal%20Dropouts%20in%20Analog%20VCRs.pdf#page=1" rel="noopener">p. 1</a></span></td>
+</tr>
+<tr>
+<td>brightness</td>
+<td>luminance, or luma; written Y</td>
+<td><span class="cite-named"><a href="#src-3">Sencore Tech Tip 189</a>; <a href="#src-5">vhs-decode, <code>format_defs/vhs.py</code></a></span></td>
+</tr>
+<tr>
+<td>color</td>
+<td>chrominance, or chroma; written C</td>
+<td><span class="cite-named"><a href="#src-8">U.S. patent 5,606,423</a>; <a href="#src-3">Sencore Tech Tip 189</a></span></td>
+</tr>
+<tr>
+<td>the ripple that carries the color</td>
+<td>the color subcarrier</td>
+<td><span class="cite-named"><a href="#src-2">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=90" rel="noopener">p. 90</a></span></td>
+</tr>
+<tr>
+<td>taking the two apart</td>
+<td>Y/C separation</td>
+<td><span class="cite-named"><a href="#src-14">Watkinson, <em>The Engineer's Guide to Decoding &amp; Encoding</em></a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=36" rel="noopener">p. 36</a></span></td>
+</tr>
+<tr>
+<td>sliding the color down</td>
+<td>heterodyning; down-conversion</td>
+<td><span class="cite-named"><a href="#src-3">Sencore Tech Tip 189</a>; <a href="#src-10">Sencore Tech Tip 198</a></span></td>
+</tr>
+<tr>
+<td>the circuit that slides it</td>
+<td>a frequency converter, or mixer</td>
+<td><span class="cite-named"><a href="#src-10">Sencore Tech Tip 198</a>; <a href="#src-11">vhs-decode, <code>chroma.py</code></a></span></td>
+</tr>
+<tr>
+<td>color at the slow end, below the brightness</td>
+<td>color under</td>
+<td><span class="cite-named"><a href="#src-10">Sencore Tech Tip 198</a></span></td>
+</tr>
+<tr>
+<td>a stripe on the tape</td>
+<td>a track</td>
+<td><span class="cite-named"><a href="#src-2">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=104" rel="noopener">p. 104</a></span></td>
+</tr>
+<tr>
+<td>a neighbor's signal leaking in</td>
+<td>crosstalk</td>
+<td><span class="cite-named"><a href="#src-2">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=24" rel="noopener">p. 24</a>; <a href="#src-10">Sencore Tech Tip 198</a></span></td>
+</tr>
+<tr>
+<td>tilting the two heads' gaps differently</td>
+<td>azimuth recording</td>
+<td><span class="cite-named"><a href="#src-2">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=104" rel="noopener">p. 104</a></span></td>
+</tr>
+<tr>
+<td>a gap left between stripes</td>
+<td>a guard band</td>
+<td><span class="cite-named"><a href="#src-2">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=104" rel="noopener">p. 104</a></span></td>
+</tr>
+<tr>
+<td>turning the color wave a step on each line</td>
+<td>chroma phase rotation</td>
+<td><span class="cite-named"><a href="#src-10">Sencore Tech Tip 198</a></span></td>
+</tr>
+<tr>
+<td>the tape's wobble</td>
+<td>time base error; from one line to the next, jitter</td>
+<td><span class="cite-named"><a href="#src-2">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=90" rel="noopener">p. 90</a>; <a href="#src-10">Sencore Tech Tip 198</a></span></td>
+</tr>
+<tr>
+<td>color that keeps step with the lines</td>
+<td>coherent with horizontal sync</td>
+<td><span class="cite-named"><a href="#src-2">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=90" rel="noopener">p. 90</a></span></td>
+</tr>
+<tr>
+<td>the two halves handed over apart</td>
+<td>Y/C, or S-Video</td>
+<td><span class="cite-named"><a href="#src-3">Sencore Tech Tip 189</a>; <a href="#src-15">JVC HR-S3800U instructions</a></span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="simplifications-in-the-video">Simplifications in the video</h2>
+<p>The animation is a faithful miniature, but a miniature all the same.</p>
+<ul>
+<li><strong>The carrier is slowed down, and its swing is exaggerated.</strong> 12 waves to a
+line in the sync pulse against about 216, and three times faster at white
+against 1.3 times. <code>--swing 1.3</code> shows the real proportion: the waves hardly
+seem to change.</li>
+<li><strong>Nothing could really be recorded "as it is".</strong> The first plot is a
+thought experiment. A playback head answers only to change, so a signal
+that sits still at one level gives it nothing to read at
+all,⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=15" rel="noopener">p. 15</a>]</sup> and the studio handbook says flatly of a television
+signal that "it is impractical to record it without
+modulation".⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=68" rel="noopener">p. 68</a>]</sup> A carrier solves that problem too: it never
+sits still.</li>
+<li><strong>The weak patch is tidy.</strong> It comes round at the same place on every line
+and gives back exactly half. Real weak patches come when they
+like.⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://www.digiommel.fi/images/Video%20Signal%20Dropouts%20in%20Analog%20VCRs.pdf#page=3" rel="noopener">p. 3</a>]</sup></li>
+<li><strong>Playback is shown as perfect.</strong> The toy reads the carrier's speed
+exactly. A real circuit does it well, not perfectly, and adds a little
+noise of its own.⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=68" rel="noopener">p. 68</a>]</sup></li>
+<li><strong>The maps are schematic.</strong> The bands have straight sloping ends and the
+road ends in a clean edge. The places along the ruler are to scale.</li>
+<li><strong>The toy picture is black and white.</strong> The toy carrier makes too few
+waves to carry color, so the color appears only on the maps.</li>
+<li><strong>The halves overlap a little.</strong> The maps show brightness and color lying
+neatly apart on the tape. One servicing note admits that "the lower
+frequencies of the luminance signal mix slightly with the down-converted
+chroma signal."⁠<sup class="cite">[<a href="#src-3">3</a>]</sup></li>
+<li><strong>One trick is left out.</strong> Stripes of tape lie packed side by side, and a
+head picks up a little of its neighbors. To keep the neighbors' color out,
+the recorder turns the color wave a step further round on each line, one
+way on one head's stripes and the other way on the other's: "rotating the
+color phase for each horizontal
+line".⁠<sup class="cite">[<a href="#src-10">10</a>; <a href="#src-11">11</a>]</sup>
+<a href="#crosstalk-keeping-the-neighboring-stripes-color-out">Crosstalk: keeping the neighboring stripe's color out</a>
+has more.</li>
+<li><strong>"Out of step" is only said.</strong> The video states that the two halves come
+back with different timing. It does not show it.</li>
+<li><strong>VHS only, American version.</strong> The other cassette formats of the time
+worked the same way with other numbers: Beta's brightness carrier swung
+between 3.6 and 4.8 megahertz, and its color went to 688
+kilohertz.⁠<sup class="cite">[<a href="#src-3">3</a>]</sup></li>
+</ul>
+<h2 id="reference-values">Reference values</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Value</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A picture signal cannot go onto tape as it is</td>
+<td>a recorder has "a null at DC" (it gives back nothing for a level that sits still), so "it is impractical to record it without modulation"</td>
+<td><span class="cite-named"><a href="#src-2">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=68" rel="noopener">p. 68</a></span></td>
+</tr>
+<tr>
+<td>A wave's strength is at the mercy of the tape</td>
+<td>of a carrier whose strength carries the picture: "such systems are excessively sensitive to head-to-tape spacing"</td>
+<td><span class="cite-named"><a href="#src-2">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=68" rel="noopener">p. 68</a></span></td>
+</tr>
+<tr>
+<td>Where weak patches come from</td>
+<td>head tips hit particles on the tape, which can "throw the tape briefly out of contact with the head tips"</td>
+<td><span class="cite-named"><a href="#src-1">Backman, <em>Video Signal Dropouts in Analog VCRs</em></a>, <a href="https://www.digiommel.fi/images/Video%20Signal%20Dropouts%20in%20Analog%20VCRs.pdf#page=1" rel="noopener">p. 1</a></span></td>
+</tr>
+<tr>
+<td>Timing is not at its mercy</td>
+<td>such losses "have the property that variations in them produce no time jitter"; a mark passes the head "at precisely the same moment"</td>
+<td><span class="cite-named"><a href="#src-2">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=68" rel="noopener">pp. 68–69</a></span></td>
+</tr>
+<tr>
+<td>Brightness is recorded as the speed of a carrier</td>
+<td>"The luminance signal is then used to FM modulate a carrier before it is recorded on the video tape."</td>
+<td><span class="cite-named"><a href="#src-3">Sencore Tech Tip 189</a></span></td>
+</tr>
+<tr>
+<td>Reading the speed back (a studio machine)</td>
+<td>"a pulse is formed at each cross-over of the limited RF"</td>
+<td><span class="cite-named"><a href="#src-2">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=76" rel="noopener">p. 76</a></span></td>
+</tr>
+<tr>
+<td>The carrier's two speeds on VHS</td>
+<td>3.4 MHz in the sync pulse, 4.4 MHz at white, a straight line between</td>
+<td><span class="cite-named"><a href="#src-3">Sencore Tech Tip 189</a>; <a href="#src-5">vhs-decode, <code>format_defs/vhs.py</code></a>; <a href="#src-8">U.S. patent 5,606,423</a></span></td>
+</tr>
+<tr>
+<td>How far the carrier moves for each unit of signal</td>
+<td>1 MHz for the 140 IRE units from sync tip to white: about 7,143 Hz a unit</td>
+<td><span class="cite-named"><a href="#src-5">vhs-decode, <code>format_defs/vhs.py</code></a>; <a href="#src-7">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a></span></td>
+</tr>
+<tr>
+<td>The carrier at black</td>
+<td>"black level is at about 3.7 MHz"</td>
+<td><span class="cite-named"><a href="#src-8">U.S. patent 5,606,423</a></span></td>
+</tr>
+<tr>
+<td>A studio recorder's carrier</td>
+<td>"the highest modulation frequency is around 5 MHz, and carrier frequencies are in the 8 to 10 MHz range"</td>
+<td><span class="cite-named"><a href="#src-2">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=69" rel="noopener">p. 69</a></span></td>
+</tr>
+<tr>
+<td>What a tape can hold</td>
+<td>studio (Type C): 1,000 inches a second, 15 MHz; home video: 220 inches a second, 7 MHz</td>
+<td><span class="cite-named"><a href="#src-2">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=15" rel="noopener">p. 15</a></span></td>
+</tr>
+<tr>
+<td>Room the brightness takes on tape</td>
+<td>down "to about 1.2 MHz", up "to about 6.4 MHz"</td>
+<td><span class="cite-named"><a href="#src-8">U.S. patent 5,606,423</a></span></td>
+</tr>
+<tr>
+<td>Whole picture signal</td>
+<td>brightness to 4.2 MHz; color at 3.579545 MHz</td>
+<td><span class="cite-named"><a href="#src-6">Ennes, <em>Television Broadcasting: Systems Maintenance</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Broadcasting-Systems-Maintenance-Ennes.pdf#page=60" rel="noopener">pp. 60–61</a>; <a href="#src-7">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=7" rel="noopener">pp. 7–8</a></span></td>
+</tr>
+<tr>
+<td>Picture detail that survives</td>
+<td>"the frequency range limits the resolution to 240 lines. The NTSC signal is capable of 330 lines of resolution."; a 3 MHz filter before recording; "only 2.5 MHz bandwidth"</td>
+<td><span class="cite-named"><a href="#src-3">Sencore Tech Tip 189</a>; <a href="#src-9">Beeching, <em>Video and Camcorder Servicing and Technology</em></a>, p. 52; <a href="#src-8">U.S. patent 5,606,423</a></span></td>
+</tr>
+<tr>
+<td>The signal is taken apart first</td>
+<td>the color "is separated from the NTSC composite video signal by a 3.58 MHz bandpass filter or comb filter"</td>
+<td><span class="cite-named"><a href="#src-10">Sencore Tech Tip 198</a></span></td>
+</tr>
+<tr>
+<td>The color is slid down</td>
+<td>to 40 times the line rate, 629 kHz</td>
+<td><span class="cite-named"><a href="#src-5">vhs-decode, <code>format_defs/vhs.py</code></a>; <a href="#src-3">Sencore Tech Tip 189</a>; <a href="#src-8">U.S. patent 5,606,423</a></span></td>
+</tr>
+<tr>
+<td>How the slide is done</td>
+<td>"Mixing the signals will produce waves at the difference and sum of the frequencies."; "A low pass filter after the frequency converter passes only the difference, or color-under signal."</td>
+<td><span class="cite-named"><a href="#src-11">vhs-decode, <code>chroma.py</code></a>; <a href="#src-10">Sencore Tech Tip 198</a></span></td>
+</tr>
+<tr>
+<td>Room the color takes on tape</td>
+<td>"approximately 500 kHz on both sides"</td>
+<td><span class="cite-named"><a href="#src-8">U.S. patent 5,606,423</a></span></td>
+</tr>
+<tr>
+<td>The name</td>
+<td>"Because the color information is recorded at a lower frequency than the luminance, it is called color under."</td>
+<td><span class="cite-named"><a href="#src-10">Sencore Tech Tip 198</a></span></td>
+</tr>
+<tr>
+<td>A slow wave is disturbed less</td>
+<td>"the lower frequency inherently has reduced frequency error"</td>
+<td><span class="cite-named"><a href="#src-10">Sencore Tech Tip 198</a></span></td>
+</tr>
+<tr>
+<td>Playback</td>
+<td>"The color-under signal is separated from the FM luminance and then heterodyned back up to its original 3.58 MHz frequency."</td>
+<td><span class="cite-named"><a href="#src-10">Sencore Tech Tip 198</a></span></td>
+</tr>
+<tr>
+<td>The color's slide back up follows the tape</td>
+<td>the sync pulses off the tape "are used to correct the jitter"</td>
+<td><span class="cite-named"><a href="#src-10">Sencore Tech Tip 198</a></span></td>
+</tr>
+<tr>
+<td>The halves come back out of step</td>
+<td>"relatively stable chrominance encoded with relatively unstable luminance"; each "now contains its own timebase error profile"</td>
+<td><span class="cite-named"><a href="#src-2">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=90" rel="noopener">p. 90</a></span></td>
+</tr>
+<tr>
+<td>The color no longer keeps step with the lines</td>
+<td>the standard signal has 227½ ripples to a line; a recorder's output has a "color subcarrier which is not coherent with horizontal sync"</td>
+<td><span class="cite-named"><a href="#src-7">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a>; <a href="#src-2">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=90" rel="noopener">p. 90</a></span></td>
+</tr>
+<tr>
+<td>A television copes</td>
+<td>such machines give "a video signal which can be monitored directly without the use of a timebase corrector"</td>
+<td><span class="cite-named"><a href="#src-2">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=90" rel="noopener">p. 90</a></span></td>
+</tr>
+<tr>
+<td>A comb filter does not</td>
+<td>"Unstable signals such as from colour-under VCRs can only be separated with a notch filter."</td>
+<td><span class="cite-named"><a href="#src-14">Watkinson, <em>The Engineer's Guide to Decoding &amp; Encoding</em></a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=36" rel="noopener">p. 36</a></span></td>
+</tr>
+<tr>
+<td>Tapes as a maker of decoders sees them</td>
+<td>color-under recorders "can exhibit a far greater degree of instability"</td>
+<td><span class="cite-named"><a href="#src-16">Snell &amp; Wilcox, <em>Ultimate Quality Composite Decoding</em></a>, <a href="https://web.archive.org/web/20060321214825/http://www.snellwilcox.com/knowledge_center/engineering_guides/compositedecoder_wp.pdf#page=2" rel="noopener">p. 2</a></span></td>
+</tr>
+<tr>
+<td>What a corrector must do</td>
+<td>"stabilize two non-coherent and uniquely unstable components into one coherent composite video signal"</td>
+<td><span class="cite-named"><a href="#src-2">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=90" rel="noopener">p. 90</a></span></td>
+</tr>
+<tr>
+<td>The halves overlap a little</td>
+<td>"The lower frequencies of the luminance signal mix slightly with the down-converted chroma signal."</td>
+<td><span class="cite-named"><a href="#src-3">Sencore Tech Tip 189</a></span></td>
+</tr>
+<tr>
+<td>Stripes with little or no gap between them</td>
+<td>azimuth recording "permits the reduction or elimination of inter-track guard bands"; one recorder's specification: "Rotary 2-head azimuth recording, VHS format"</td>
+<td><span class="cite-named"><a href="#src-2">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=104" rel="noopener">p. 104</a>; <a href="#src-13">Sony SVO-9500MDP operating instructions</a></span></td>
+</tr>
+<tr>
+<td>A tilt protects short marks more than long ones</td>
+<td>the loss has the wavelength underneath; reading a neighbor "is a long wavelength phenomenon"</td>
+<td><span class="cite-named"><a href="#src-2">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=23" rel="noopener">p. 23</a>; <a href="#src-2">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=25" rel="noopener">p. 25</a></span></td>
+</tr>
+<tr>
+<td>The color wave is turned line by line</td>
+<td>"rotating the color phase for each horizontal line", to "minimize chroma crosstalk"; a quarter turn, opposite ways on the two heads' stripes ("VHS NTSC: Track1 +90, Track2 -90"; <code>NTSC_ROTATION = [-1, 1]</code>)</td>
+<td><span class="cite-named"><a href="#src-10">Sencore Tech Tip 198</a>; <a href="#src-11">vhs-decode, <code>chroma.py</code></a>; <a href="#src-5">vhs-decode, <code>format_defs/vhs.py</code></a></span></td>
+</tr>
+<tr>
+<td>A comb takes the neighbor's color out</td>
+<td>"VCRs do this to reduce crosstalk."</td>
+<td><span class="cite-named"><a href="#src-11">vhs-decode, <code>chroma.py</code></a></span></td>
+</tr>
+<tr>
+<td>A format that leaves gaps instead</td>
+<td>"The U-Matic format does not use chroma phase rotation. Instead, guards bands exist between tracks to minimize crosstalk."</td>
+<td><span class="cite-named"><a href="#src-10">Sencore Tech Tip 198</a></span></td>
+</tr>
+<tr>
+<td>Handing the halves over apart</td>
+<td>"a Y/C connector is provided to feed the chroma and luminance signals directly to specially equipped monitors"</td>
+<td><span class="cite-named"><a href="#src-3">Sencore Tech Tip 189</a></span></td>
+</tr>
+<tr>
+<td>Taking apart and adding again costs a little each time</td>
+<td>"the repeated separation and mixing together of the luminance signal and the carrier chrominance signal" puts the picture's quality at risk</td>
+<td><span class="cite-named"><a href="#src-12">U.S. patent 4,922,331</a></span></td>
+</tr>
+<tr>
+<td>Another format</td>
+<td>Beta: carrier 3.6 to 4.8 MHz, color at 688 kHz</td>
+<td><span class="cite-named"><a href="#src-3">Sencore Tech Tip 189</a></span></td>
+</tr>
+<tr>
+<td>The European version of VHS</td>
+<td>carrier 3.8 to 4.8 MHz</td>
+<td><span class="cite-named"><a href="#src-5">vhs-decode, <code>format_defs/vhs.py</code></a>; <a href="#src-9">Beeching, <em>Video and Camcorder Servicing and Technology</em></a>, p. 52</span></td>
+</tr>
+<tr>
+<td>S-VHS</td>
+<td>carrier 5.4 to 7.0 MHz in both versions; a 5 MHz filter where VHS has 3; "horizontal resolution of 400 lines" against 230; color still at 40 times the line rate</td>
+<td><span class="cite-named"><a href="#src-5">vhs-decode, <code>format_defs/vhs.py</code></a>; <a href="#src-9">Beeching, <em>Video and Camcorder Servicing and Technology</em></a>, p. 52; <a href="#src-15">JVC HR-S3800U instructions</a></span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Some figures are arithmetic on the rows above. A line lasts one 15,734.26th
+of a second,⁠<sup class="cite">[<a href="#src-7">7</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=7" rel="noopener">pp. 7–8</a>]</sup> so a 3.4 megahertz carrier makes 3,400,000 /
+15,734.26 = 216 waves in a line and a 4.4 megahertz one makes 280; 4.4 / 3.4
+is 1.29. Forty times 15,734.26 is about 629,370 waves a second, 0.63 megahertz, and
+3.58 less 0.63 is the 2.95 megahertz of the slide. Half a megahertz either
+side of 0.63 runs from 0.13 to 1.13 megahertz, just under the 1.2 where the
+brightness begins. And 240 lines of 330 is 73 percent, which of 4.2
+megahertz is 3.0. One megahertz shared among 140 units is 7,143 hertz a
+unit. A mark on the tape is as long as the head's speed divided by the
+frequency,⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=15" rel="noopener">p. 15</a>]</sup> so a mark of color at 0.63 megahertz is between
+five and seven times as long as a mark of the brightness carrier. A quarter
+turn one way and a quarter turn the other make the half turn by which a
+neighbor's color differs from line to line.</p>
+<p>How sure each of these is. The sources differ on how much brightness
+survives: the patent says 2.5 megahertz, the servicing note's 240 lines works
+out at 3.0, and the textbook page gives a 3 megahertz filter. This post says
+"about 3". They differ a little on the lines too: the servicing note gives
+VHS 240, and the S-VHS recorder's manual gives it 230. The widths of the two
+bands on tape (1.2 to 6.4 megahertz for brightness, half a megahertz either
+side for color) rest on the patent alone, which could only be read through a
+web page and not downloaded, so they are the least certain figures here. How
+the color's half megahertz compares with the color detail of a broadcast was
+not confirmed in any source read, which is why this post says only that the
+color keeps far less than the brightness does. The servicing textbook is a
+British one, and the carrier figures it gives for VHS are the European
+ones. Two steps in
+<a href="#color-under-recording-in-detail">Color-under recording in detail</a> are this
+page's own reasoning from the
+sources and are not spelled out in them: that the heads' tilt protects the
+color least, which is read off the handbook's formula, and that a neighbor's
+color turns over from line to line, which is arithmetic on the decoder's two
+quarter turns. The format's own standard was not read: it is sold, not
+published.</p>
+<p>Page numbers are pages of the PDF, except for the servicing textbook, where
+they are the book's own. The two servicing notes, the decoder's source
+files, the patents and the two recorders' manuals were read on 22 December
+2026. The servicing notes are machine-read scans in which some words run
+together or carry stray spaces; "FM modulate a carrier" is printed there as
+"FM modulate acarrier".</p>
+<h2 id="rendering-the-video">Rendering the video</h2>
+<pre><code class="language-bash">./venv/bin/python viz/color_under.py --help
+./venv/bin/python viz/color_under.py --quality draft        # a quick look at the whole video
+./venv/bin/python viz/color_under.py --jobs 2               # the full 1080p video
+./venv/bin/python viz/color_under.py --act 1 --swing 1.3 --quality medium   # the carrier's real swing
+./venv/bin/python viz/color_under.py --act 1 --weak 0.2 --quality medium    # a much weaker patch of tape
+./venv/bin/python viz/color_under.py --pace 1 --quality medium    # a brisker cut, to compare
+./venv/bin/python viz/color_under.py --act capstone --frames 4    # one tape played back three ways, for looping
+</code></pre>
+<p><code>--cycles</code> sets how many waves the toy carrier makes in a line at its
+slowest, <code>--swing</code> how many times faster it runs at white, and <code>--weak</code> how
+much of a signal's strength the weak patch gives back. <code>--hz</code> sets how fast
+the toy runs and <code>--pace</code> how long each sentence stays up. The design and
+storyboard are in
+<a href="https://github.com/digitalmacgyver/analog-video-explained/blob/main/viz/color_under_project_plan.md" rel="noopener"><code>viz/color_under_project_plan.md</code></a>,
+and the narration is in <a href="https://github.com/digitalmacgyver/analog-video-explained/blob/main/blogs/color_under/script.md" rel="noopener"><code>script.md</code></a>.</p>
+
+      </div>
+      <section class="sources-block" aria-labelledby="sources">
+        <h2 id="sources">Sources</h2>
+        <p class="sources-note">Page numbers are those of the copies in this project's reference library, counted from the first page of the file. Where a linked copy numbers its pages differently, the link opens the right page. Every source the series uses is on the <a href="../reference/sources.html">sources page</a>.</p>
+<ol class="sources">
+<li id="src-1"><span class="source-cite">Backman, Leo E. <em>Video Signal Dropouts in Analog VCRs: Dropout origins, concealment and compensator comparison.</em> DigiOmmel &amp; Co., undated (the file is dated 2016).</span> <a class="source-link" href="https://www.digiommel.fi/images/Video%20Signal%20Dropouts%20in%20Analog%20VCRs.pdf" rel="noopener">Read it at the publisher</a>. <span class="source-pages">Cited here: pp. 1, 3.</span></li>
+<li id="src-2"><span class="source-cite">Ginsburg, Charles P., ed. <em>Videotape Recording.</em> Ampex Corporation, February 1986.</span> <a class="source-link" href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf" rel="noopener">Read it at World Radio History</a>. <span class="source-pages">Cited here: pp. 14, 15, 23, 24, 25, 68, 68–69, 69, 76, 90, 90–91, 104. The printed page number is ours less 5.</span></li>
+<li id="src-3"><span class="source-cite">Sencore. <em>Tech Tip #189: Comparison of VCR Formats.</em> Form 4611, undated.</span> <a class="source-link" href="https://archive.org/download/tech-tip-index-6-93/TT189p%20-%20Comparison%20Of%20VCR%20Formats.pdf" rel="noopener">Read it at the Internet Archive</a>.</li>
+<li id="src-4"><span class="source-cite"><em>Code of Federal Regulations</em>, title 47, revised as of October 1, 2008, section 73.681, &quot;Definitions&quot;.</span> <a class="source-link" href="https://www.govinfo.gov/content/pkg/CFR-2008-title47-vol4/xml/CFR-2008-title47-vol4-sec73-681.xml" rel="noopener">Read it at a government site</a>.</li>
+<li id="src-5"><span class="source-cite">vhs-decode project. <em>vhsdecode/format_defs/vhs.py</em> (source code), commit 15e480a.</span> <a class="source-link" href="https://github.com/oyvindln/vhs-decode/blob/15e480ac00941d135f283fbfa1b98dd420097a74/vhsdecode/format_defs/vhs.py" rel="noopener">Read it at the project&#x27;s own pages</a>.</li>
+<li id="src-6"><span class="source-cite">Ennes, Harold E. <em>Television Broadcasting: Systems Maintenance.</em> Second edition. Howard W. Sams &amp; Co., 1978.</span> <a class="source-link" href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Broadcasting-Systems-Maintenance-Ennes.pdf" rel="noopener">Read it at World Radio History</a>. <span class="source-pages">Cited here: pp. 60–61. The printed page number is ours plus 1.</span></li>
+<li id="src-7"><span class="source-cite">Society of Motion Picture and Television Engineers. <em>SMPTE 170M-2004: Television: Composite Analog Video Signal: NTSC for Studio Applications.</em> 2004 (now listed as SMPTE ST 170:2004).</span> <a class="source-link" href="https://doi.org/10.5594/SMPTE.ST170.2004" rel="noopener">Read it at the publisher</a>. <span class="source-pages">Cited here: pp. 7, 7–8, 8.</span></li>
+<li id="src-8"><span class="source-cite">Wedam, Werner F. <em>Compatible high-resolution video recording format.</em> U.S. patent 5,606,423, assigned to Samsung Electronics, granted February 25, 1997.</span> <a class="source-link" href="https://patents.google.com/patent/US5606423A/en" rel="noopener">Read it at Google Patents</a>.</li>
+<li id="src-9"><span class="source-cite">Beeching, Steve. <em>Video and Camcorder Servicing and Technology.</em> Fifth edition. Newnes, 2001. Chapter 3, pp. 52-53.</span> <a class="source-link" href="https://shop.elsevier.com/books/video-and-camcorder-servicing-and-technology/beeching/978-0-08-052051-3" rel="noopener">Read it at the publisher</a> (paid access). <span class="source-pages">Cited here: p. 52. Page numbers are the book&#x27;s own.</span></li>
+<li id="src-10"><span class="source-cite">Sencore. <em>Tech Tip #198: Troubleshooting VCR Chroma Circuits Using the VC93.</em> Form 4802, undated.</span> <a class="source-link" href="https://archive.org/download/tech-tip-index-6-93/TT198p%20-%20Troubleshooting%20VCR%20Chroma%20Circuits%20Using%20The%20VC93.pdf" rel="noopener">Read it at the Internet Archive</a>.</li>
+<li id="src-11"><span class="source-cite">vhs-decode project. <em>vhsdecode/chroma.py</em> (source code), commit 15e480a.</span> <a class="source-link" href="https://github.com/oyvindln/vhs-decode/blob/15e480ac00941d135f283fbfa1b98dd420097a74/vhsdecode/chroma.py" rel="noopener">Read it at the project&#x27;s own pages</a>.</li>
+<li id="src-12"><span class="source-cite">Ezaki, Tadashi. <em>Color video signal reproducing apparatus having trap circuit and comb-filter for filtering a chrominance signal band of a wide band luminance signal.</em> U.S. patent 4,922,331, assigned to Sony Corporation, granted May 1, 1990.</span> <a class="source-link" href="https://patents.google.com/patent/US4922331A/en" rel="noopener">Read it at Google Patents</a>.</li>
+<li id="src-13"><span class="source-cite">Sony Corporation. <em>Operating instructions: SVO-9500MDP S-VHS videocassette recorder.</em> 1992.</span> <a class="source-link" href="https://archive.org/details/sony-svo-9500mdp-svhs-vhs-manual" rel="noopener">Read it at the Internet Archive</a>.</li>
+<li id="src-14"><span class="source-cite">Watkinson, John. <em>The Engineer's Guide to Decoding &amp; Encoding.</em> Snell &amp; Wilcox, 1994.</span> <a class="source-link" href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf" rel="noopener">Read it at the Internet Archive</a>. <span class="source-pages">Cited here: p. 36. The printed page number is ours less 3.</span></li>
+<li id="src-15"><span class="source-cite">JVC. <em>Instructions: HR-S3800U and HR-S4800U S-VHS video cassette recorders.</em> Part number LPT0348-001A.</span> <a class="source-link" href="https://archive.org/details/jvc-hr-s-3800-u-vcr-manual" rel="noopener">Read it at the Internet Archive</a>.</li>
+<li id="src-16"><span class="source-cite">Schiller, Richard. <em>The Use of Ultimate Quality Composite Decoding: The Snell &amp; Wilcox IQDAMDA and IQDAMDD.</em> Snell &amp; Wilcox white paper, reference 0150/06/02, about 2002.</span> <a class="source-link" href="https://web.archive.org/web/20060321214825/http://www.snellwilcox.com/knowledge_center/engineering_guides/compositedecoder_wp.pdf" rel="noopener">Read it at the Internet Archive</a>. <span class="source-pages">Cited here: p. 2.</span></li>
+</ol>
+      </section>
+      <nav class="onward" aria-labelledby="see-also">
+        <h2 id="see-also">See also</h2>
+        <ul>
+<li><span class="onward-why">Before this</span> <a href="sending-the-picture-through-the-air.html">Sending the picture through the air</a><span class="onward-what">How an analog television picture rides on a radio wave, how stations share the air, and what is inside one channel.</span></li>
+<li><span class="onward-why">All pages</span> <a href="../index.html">Analog video from the ground up</a></li>
+        </ul>
+      </nav>
+    </article>
+  </main>
+</div>
+<footer class="site-foot">
+  <p><a href="../index.html">Analog video from the ground up</a>. Every figure is cited: see the <a href="../reference/sources.html">sources</a>. The plain words and the engineers' words are in the <a href="../reference/glossary.html">glossary</a>.</p>
+<p>The animations are made with <a href="https://www.manim.community/" rel="noopener">Manim</a>. Code, plans and article sources: <a href="https://github.com/digitalmacgyver/analog-video-explained" rel="noopener">github.com/digitalmacgyver/analog-video-explained</a>.</p><p>The articles, the videos and the code are free to reuse under the MIT License. Quoted passages, the test chart and the scene from the film &#34;Twister&#34; belong to their owners. <a href="https://github.com/digitalmacgyver/analog-video-explained/blob/main/LICENSE" rel="noopener">The license in full</a>.</p>  <p class="quiet">This site sets no cookies and loads nothing from other sites.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

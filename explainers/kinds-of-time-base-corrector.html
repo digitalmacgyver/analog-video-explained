@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinds of time base corrector (TBC) | Analog video from the ground up</title>
+<meta name="description" content="TBCs sorted by how much they can store: from those that hold a fraction of one line to software that corrects a whole recording afterward.">
+<link rel="canonical" href="https://digitalmacgyver.github.io/analog-video-explained/explainers/kinds-of-time-base-corrector.html">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" href="../assets/fonts/NotoSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="shelf-explainers">
+<a class="skip" href="#main">Skip to the article</a>
+<header class="site-head">
+  <a class="site-name" href="../index.html">
+    <svg class="mark" viewBox="0 0 64 24" width="48" height="18" aria-hidden="true"><path d="M1 13h6v8h5v-8h4l1-3 1 6 1-6 1 6 1-6 1 3h3l26-11v11h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <span>Analog video from the ground up</span>
+  </a>
+  <nav class="site-nav" aria-label="Sections">
+<a href="../index.html#explainers" aria-current="true">Explainers</a>
+<a href="../index.html#measuring-vcrs-tbcs-and-video-processors">Measurements</a>
+<a href="../index.html#reference">Reference</a>
+  </nav>
+</header>
+<div class="frame has-rail">
+  <nav class="rail" aria-label="On this page, and the rest of the site">
+    <p class="rail-title">On this page</p>
+    <div class="rail-scroll">
+    <ol class="rail-toc">
+<li><a href="#video">The video</a></li><li><a href="#the-limit-of-a-small-store-a-source-that-drifts">The limit of a small store: a source that drifts</a></li>
+<li><a href="#method-1-steering-the-tape-machine">Method 1: steering the tape machine</a></li>
+<li><a href="#method-2-storing-a-whole-picture">Method 2: storing a whole picture</a></li>
+<li><a href="#method-3-correcting-a-recording-afterward">Method 3: correcting a recording afterward</a></li>
+<li><a href="#comparison-of-the-kinds-of-corrector">Comparison of the kinds of corrector</a></li>
+<li><a href="#real-correctors-in-detail">Real correctors in detail</a></li>
+<li><a href="#glossary">Glossary</a></li>
+<li><a href="#simplifications-in-the-video">Simplifications in the video</a></li>
+<li><a href="#reference-values">Reference values</a></li>
+<li><a href="#rendering-the-video">Rendering the video</a></li>
+<li><a href="#sources">Sources</a></li>    </ol>
+    </div>
+    <div class="site-links">
+      <p class="site-links-step">
+<a class="step-prior" href="the-time-base-corrector.html" title="Part 3: The time base corrector (TBC)"><span aria-hidden="true">&larr;</span> Prior video</a><a class="step-next" href="color-on-one-wire.html" title="Appendix B1: Color and brightness on one wire">Next video <span aria-hidden="true">&rarr;</span></a>      </p>
+      <p class="site-links-top"><a class="site-links-home" href="../index.html">Analog video from the ground up</a></p>
+      <ul class="site-links-sections">
+<li><a href="../index.html#explainers" aria-current="true">Explainers</a></li>
+<li><a href="../index.html#measuring-vcrs-tbcs-and-video-processors">Measurements</a></li>
+<li><a href="../index.html#reference">Reference</a></li>
+      </ul>
+    </div>
+
+  </nav>
+  <main id="main">
+    <article>
+      <header class="title">
+<p class="kicker">Appendix A</p>        <h1>Kinds of time base corrector (TBC)</h1>
+<p class="standfirst">TBCs sorted by how much they can store: from those that hold a fraction of one line to software that corrects a whole recording afterward.</p>      </header>
+      <details class="contents">
+        <summary>On this page, and the rest of the site</summary>
+        <ol>
+<li><a href="#video">The video</a></li><li><a href="#the-limit-of-a-small-store-a-source-that-drifts">The limit of a small store: a source that drifts</a></li>
+<li><a href="#method-1-steering-the-tape-machine">Method 1: steering the tape machine</a></li>
+<li><a href="#method-2-storing-a-whole-picture">Method 2: storing a whole picture</a></li>
+<li><a href="#method-3-correcting-a-recording-afterward">Method 3: correcting a recording afterward</a></li>
+<li><a href="#comparison-of-the-kinds-of-corrector">Comparison of the kinds of corrector</a></li>
+<li><a href="#real-correctors-in-detail">Real correctors in detail</a></li>
+<li><a href="#glossary">Glossary</a></li>
+<li><a href="#simplifications-in-the-video">Simplifications in the video</a></li>
+<li><a href="#reference-values">Reference values</a></li>
+<li><a href="#rendering-the-video">Rendering the video</a></li>
+<li><a href="#sources">Sources</a></li>        </ol>
+    <div class="site-links">
+      <p class="site-links-step">
+<a class="step-prior" href="the-time-base-corrector.html" title="Part 3: The time base corrector (TBC)"><span aria-hidden="true">&larr;</span> Prior video</a><a class="step-next" href="color-on-one-wire.html" title="Appendix B1: Color and brightness on one wire">Next video <span aria-hidden="true">&rarr;</span></a>      </p>
+      <p class="site-links-top"><a class="site-links-home" href="../index.html">Analog video from the ground up</a></p>
+      <ul class="site-links-sections">
+<li><a href="../index.html#explainers" aria-current="true">Explainers</a></li>
+<li><a href="../index.html#measuring-vcrs-tbcs-and-video-processors">Measurements</a></li>
+<li><a href="../index.html#reference">Reference</a></li>
+      </ul>
+    </div>
+
+      </details>
+      <figure class="video" id="video">
+        <video controls preload="none" playsinline width="1920" height="1080" poster="../media/tbc_kinds.jpg">
+          <source src="../media/tbc_kinds.mp4" type="video/mp4">
+        </video>
+        <div class="acts" role="group" aria-label="Jump to a part of the video">
+<button type="button" data-t="0.0"><span class="act-time">0:00</span> Opening</button>
+<button type="button" data-t="28.4"><span class="act-time">0:28</span> A tape that keeps losing time</button>
+<button type="button" data-t="64.75"><span class="act-time">1:04</span> Steer the tape machine</button>
+<button type="button" data-t="127.55"><span class="act-time">2:07</span> Store a whole picture</button>
+<button type="button" data-t="214.97"><span class="act-time">3:34</span> Correct it afterwards</button>
+<button type="button" data-t="271.37"><span class="act-time">4:31</span> The ladder</button>
+        </div>
+        <figcaption>5 min 35 s, silent, with captions on screen.</figcaption>
+      </figure>
+      <div class="prose">
+
+
+<p><a href="the-time-base-corrector.html">Part 3</a> built a time base corrector out
+of two things: a store that holds a little of the signal, and a steady beat on
+which every line is let out again. Kept half full, the store made up for a
+tape whose lines came a little early or a little late.</p>
+<p>That works for a tape that slips and then catches up. This appendix asks what
+happens when the tape never catches up, because it runs a little slow all the
+time. Part 3's corrector cannot cope with that, and there are three ways out.
+Each of them is a kind of time base corrector you can buy, borrow or
+download.</p>
+<p>The video at the top of this page shows all three. By the end you will know
+what each kind stores, what it can keep in step, and what it gives up to do
+so. No electronics background is needed, but it leans on part 3, so read
+that first.</p>
+<p>The page then goes a step further than the video.
+<a href="#real-correctors-in-detail">Real correctors in detail</a> gives the size of the store in real machines
+of each kind, says what else a real frame synchronizer has to do and what
+the small corrector inside a recorder or a chip does, follows the software
+through its steps, and sorts out the names: "line" and "frame" on one side,
+"2D" and "3D" on the other.
+<a href="../evaluation/what-tbc-on-changes.html">A page of measurements</a> shows what switching a real
+corrector on does to a signal that needs no correcting.</p>
+<p>The toy is the one from parts 1 to 3: a 9-line picture of a white post on
+gray, slowed until half a line goes by each second. The faults are made
+enormous so that you can see them.</p>
+<h2 id="the-limit-of-a-small-store-a-source-that-drifts">The limit of a small store: a source that drifts</h2>
+<figure><img alt="Part 3's corrector at work: a steady picture, the store half full" decoding="async" height="1080" loading="lazy" src="../assets/img/tbc_kinds/stills/tbc_kinds_hook/01_steady.png" width="1920"/><figcaption aria-hidden="true">Part 3's corrector at work: a steady picture, the store half full</figcaption></figure>
+<p>Here is part 3's corrector doing its job at full speed. The tape's lines
+arrive early and late, the store takes up the difference, and the picture
+holds still. The gauge on the right shows how much is waiting in the store. It
+trembles around half full, which is the store at work.</p>
+<figure><img alt="The tape runs slow: the store is empty and the picture is torn" decoding="async" height="1080" loading="lazy" src="../assets/img/tbc_kinds/stills/tbc_kinds_hook/02_torn.png" width="1920"/><figcaption aria-hidden="true">The tape runs slow: the store is empty and the picture is torn</figcaption></figure>
+<p>Now let the tape run a little slow, and stay slow. The gauge drops to empty
+and stays there, and the picture tears.</p>
+<figure><img alt="The corrector slowed down, with a new gauge for the machine's speed" decoding="async" height="1080" loading="lazy" src="../assets/img/tbc_kinds/stills/tbc_kinds_act1/01_the_machine_s_speed.png" width="1920"/><figcaption aria-hidden="true">The corrector slowed down, with a new gauge for the machine's speed</figcaption></figure>
+<p>Slowed down, this is the corrector as part 3 left it: the signal off the tape
+on top, the signal sent on at the bottom, and between them how long each line
+waited in the store. There is one new gauge, for the speed of the tape
+machine. So far it is in step with the beat.</p>
+<figure><img alt="The machine runs slow, and the store has run dry" decoding="async" height="1080" loading="lazy" src="../assets/img/tbc_kinds/stills/tbc_kinds_act1/02_run_dry.png" width="1920"/><figcaption aria-hidden="true">The machine runs slow, and the store has run dry</figcaption></figure>
+<p>Slow the machine a little. Every line now arrives a little later than the one
+before it. The store gives up some of its reserve for each one, and the
+reserve only goes one way. It runs dry, and this time nothing will fill it
+again.</p>
+<p>A bigger store does not help. Part 3 showed that a bigger store makes up for
+a bigger slip, and that is still true. But this is not a slip. A tape that is
+always slow falls further behind for as long as it plays, and any store, of
+any size, is used up in the end. Ampex's handbook on videotape recording
+says the same of the real thing. With a constant error in speed, the error
+in timing is "forever increasing, requiring an infinite time window" in the
+corrector.⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=88" rel="noopener">p. 88</a>]</sup></p>
+<figure><img alt="Every line later than the last: the picture slides sideways" decoding="async" height="1080" loading="lazy" src="../assets/img/tbc_kinds/stills/tbc_kinds_act1/03_sliding.png" width="1920"/><figcaption aria-hidden="true">Every line later than the last: the picture slides sideways</figcaption></figure>
+<p>With the store dry, the corrector can only pass lines on as they arrive, each
+one later than the last. On the screen the post slides sideways from row to
+row.</p>
+<h2 id="method-1-steering-the-tape-machine">Method 1: steering the tape machine</h2>
+<figure><img alt="The machine is given the beat and runs fast to catch up" decoding="async" height="1080" loading="lazy" src="../assets/img/tbc_kinds/stills/tbc_kinds_act2/02_catching_up.png" width="1920"/><figcaption aria-hidden="true">The machine is given the beat and runs fast to catch up</figcaption></figure>
+<p>The first way out is not to let the tape lose time at all. Give the tape
+machine the corrector's beat, and make the machine keep time to
+it.⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=81" rel="noopener">p. 81</a>; <a href="#src-1">1</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=112" rel="noopener">p. 112</a>]</sup></p>
+<p>In the animation the machine is slow and the store is dry. Then it is
+steered. It runs fast until it has made up all the time it lost, and the
+store fills again.</p>
+<figure><img alt="Back in step, the store half full" decoding="async" height="1080" loading="lazy" src="../assets/img/tbc_kinds/stills/tbc_kinds_act2/03_in_step.png" width="1920"/><figcaption aria-hidden="true">Back in step, the store half full</figcaption></figure>
+<p>It ends in step with the beat, with the store half full, which is just where
+part 3 kept it.</p>
+<figure><img alt="The wobble is still there, and the store soaks it up" decoding="async" height="1080" loading="lazy" src="../assets/img/tbc_kinds/stills/tbc_kinds_act2/04_soaks_up_the_wobble.png" width="1920"/><figcaption aria-hidden="true">The wobble is still there, and the store soaks it up</figcaption></figure>
+<p>The tape's everyday wobble has not gone away. No machine can be steered
+finely enough to remove that, because it changes too
+quickly.⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=78" rel="noopener">p. 78</a>]</sup> But a wobble only swings to and fro. It never adds
+up. So a small store is enough for it: a few lines, and often
+less.⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=81" rel="noopener">p. 81</a>; <a href="#src-2">2</a>, <a href="https://web.archive.org/web/20220629212239/http://www.vtoldboys.com/pdf/AVR2TBC.pdf#page=3" rel="noopener">p. 3</a>]</sup></p>
+<p>This pair, a machine that takes its beat from outside and a corrector with a
+store of a few lines, is the <strong>studio time base corrector</strong>. The beat does
+not really belong to the corrector: a studio has one beat for everything in
+the building, and the corrector and the machine are both given
+it.⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=81" rel="noopener">p. 81</a>; <a href="#src-3">3</a>, <a href="https://archive.org/download/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf#page=9" rel="noopener">p. 11</a>]</sup></p>
+<p>(Two words you will meet elsewhere: the part of a tape machine that holds its
+speed is called a <em>servo</em>, and making one piece of equipment keep another's
+beat is called <em>genlock</em>.)⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=78" rel="noopener">p. 78</a>; <a href="#src-4">4</a>, <a href="https://download.tek.com/document/25W_7247_1_rfs.pdf#page=23" rel="noopener">p. 23</a>]</sup></p>
+<p>It only works if the machine takes orders.</p>
+<h2 id="method-2-storing-a-whole-picture">Method 2: storing a whole picture</h2>
+<p>Plenty of sources take no orders. A tape machine that was never built to be
+steered is one. A picture arriving from a satellite, or over a radio link
+from somewhere else, is another. Nobody in the studio can steer those. They
+run at their own speed, which is never exactly anyone
+else's.⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=92" rel="noopener">p. 92</a>]</sup></p>
+<figure><img alt="Pictures off the tape above, pictures sent on below" decoding="async" height="1080" loading="lazy" src="../assets/img/tbc_kinds/stills/tbc_kinds_act3/02_sent_on_the_beat.png" width="1920"/><figcaption aria-hidden="true">Pictures off the tape above, pictures sent on below</figcaption></figure>
+<p>For those there is a corrector with a much bigger store: room for a whole
+picture.⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=92" rel="noopener">p. 92</a>]</sup> The animation is sped up here, so that a whole
+picture goes by in the time one line took before. The top strip shows
+pictures coming off the tape, numbered. The bottom strip shows pictures
+being sent on, at the corrector's own steady beat. While the tape keeps
+time, each picture goes out one picture after it came in.</p>
+<figure><img alt="The tape runs slow and the store drains" decoding="async" height="1080" loading="lazy" src="../assets/img/tbc_kinds/stills/tbc_kinds_act3/03_draining.png" width="1920"/><figcaption aria-hidden="true">The tape runs slow and the store drains</figcaption></figure>
+<p>Now the tape runs slow. Pictures arrive more slowly than they leave (the
+blocks in the top strip are wider than those in the bottom one), and the
+store drains, just as the small one did.</p>
+<figure><img alt="With nothing new ready, picture 13 is sent a second time" decoding="async" height="1080" loading="lazy" src="../assets/img/tbc_kinds/stills/tbc_kinds_act3/04_sent_twice.png" width="1920"/><figcaption aria-hidden="true">With nothing new ready, picture 13 is sent a second time</figcaption></figure>
+<p>The difference is what happens at the bottom. When the store is about to run
+dry, there is no new picture ready to send. So the corrector sends the last
+whole picture a second time.⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=92" rel="noopener">p. 92</a>]</sup> While it does, a whole new
+picture's worth of signal arrives, and the store is full again.</p>
+<p>The cost is one picture shown twice. A television picture lasts a thirtieth
+of a second,⁠<sup class="cite">[<a href="#src-5">5</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=13" rel="noopener">p. 13</a>]</sup> so the hitch is a thirtieth of a second long,
+and then everything carries on. If something in the picture is moving
+steadily, a sharp eye can sometimes catch it.⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=92" rel="noopener">p. 92</a>]</sup></p>
+<figure><img alt="A fast source: picture 27 is left out" decoding="async" height="1080" loading="lazy" src="../assets/img/tbc_kinds/stills/tbc_kinds_act3/06_left_out.png" width="1920"/><figcaption aria-hidden="true">A fast source: picture 27 is left out</figcaption></figure>
+<p>A source that runs fast does the opposite. The store fills, and when it is
+about to overflow, one picture is left out.⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=92" rel="noopener">p. 92</a>]</sup></p>
+<p>Either way, every line still leaves exactly on the beat. Nothing is ever sent
+half-finished. The only thing given up is, now and then, one whole picture.</p>
+<figure><img alt="The signal has stopped: the last good picture is sent again and again" decoding="async" height="1080" loading="lazy" src="../assets/img/tbc_kinds/stills/tbc_kinds_act3/07_last_good_picture.png" width="1920"/><figcaption aria-hidden="true">The signal has stopped: the last good picture is sent again and again</figcaption></figure>
+<p>A store that holds a whole picture can do one more thing. Part 3's corrector
+patched a short gap in the signal with the same part of the line before it.
+This one can do that with whole pictures: if the signal stops altogether, it
+keeps sending the last good picture it has, until the signal comes
+back.⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=93" rel="noopener">p. 93</a>]</sup></p>
+<p>This is the <strong>frame synchronizer</strong>. ("Frame" is the engineer's word for one
+whole picture.) It keeps any source on the beat, whatever that source
+does.⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=92" rel="noopener">p. 92</a>]</sup> What else a real one has to do is under
+<a href="#frame-synchronizer-and-time-base-corrector-the-difference">Frame synchronizer and time base corrector: the difference</a>.</p>
+<h2 id="method-3-correcting-a-recording-afterward">Method 3: correcting a recording afterward</h2>
+<p>Both of those correctors work while the tape plays, with a television waiting
+for every line. The third way out is to not do that.</p>
+<figure><img alt="The signal being recorded as it comes" decoding="async" height="1080" loading="lazy" src="../assets/img/tbc_kinds/stills/tbc_kinds_act4/01_the_recording.png" width="1920"/><figcaption aria-hidden="true">The signal being recorded as it comes</figcaption></figure>
+<p>Play the tape, and correct nothing yet. Just record the signal as it comes
+off the tape, wobble and all, into a computer.</p>
+<figure><img alt="A program finding the sync pulses in the recording" decoding="async" height="1080" loading="lazy" src="../assets/img/tbc_kinds/stills/tbc_kinds_act4/02_every_sync_pulse.png" width="1920"/><figcaption aria-hidden="true">A program finding the sync pulses in the recording</figcaption></figure>
+<p>Later, a program goes through the recording and finds every sync pulse in
+it.⁠<sup class="cite">[<a href="#src-6">6</a>]</sup> Part 3's corrector dealt with each pulse as
+it arrived. The program has them all at once, the later ones as well as the
+earlier ones, because the whole recording is there.</p>
+<figure><img alt="Each line redrawn between two marks of an even grid" decoding="async" height="1080" loading="lazy" src="../assets/img/tbc_kinds/stills/tbc_kinds_act4/03_onto_the_grid.png" width="1920"/><figcaption aria-hidden="true">Each line redrawn between two marks of an even grid</figcaption></figure>
+<p>Then it redraws the signal. It lays out an evenly spaced grid, one mark for
+the start of each line, and redraws each line between two
+marks.⁠<sup class="cite">[<a href="#src-7">7</a>]</sup></p>
+<figure><img alt="Long or short, each line is made to fit" decoding="async" height="1080" loading="lazy" src="../assets/img/tbc_kinds/stills/tbc_kinds_act4/04_squeezed_and_stretched.png" width="1920"/><figcaption aria-hidden="true">Long or short, each line is made to fit</figcaption></figure>
+<p>A line that came off the tape long is squeezed to fit. A short one is
+stretched. The middle band shows each line on its way from the stretch of
+recording it came from to its place on the grid.</p>
+<p>Part 3's corrector could not do that. It could only make a whole line wait,
+which slides it later without changing its length. The program can change a
+line's length because it knows where the <em>next</em> line starts before it draws
+this one.</p>
+<p>And nothing can run dry. The store is the whole recording, and no television
+is waiting for the next line. A tape that ran slow from end to end simply
+makes a recording with long lines in it, and every one of them is squeezed to
+fit.</p>
+<p>Free programs work this way: vhs-decode, for videotape, and ld-decode, for
+LaserDisc, which it grew out
+of.⁠<sup class="cite">[<a href="#src-8">8</a>; <a href="#src-9">9</a>; <a href="#src-7">7</a>]</sup> Their
+steps are set out under
+<a href="#software-correction-what-is-measured-and-redrawn">Software correction: what is measured and redrawn</a>.</p>
+<h2 id="comparison-of-the-kinds-of-corrector">Comparison of the kinds of corrector</h2>
+<p>Every one of these is part 3's idea: a store, and a steady beat. They differ
+in how much they store, and in whether the machine can be steered. Set out
+in order of the size of the store, they make a ladder with four rungs.</p>
+<figure><img alt="The ladder: four kinds of corrector, smallest store first" decoding="async" height="1080" loading="lazy" src="../assets/img/tbc_kinds/stills/tbc_kinds_act5/06_rung_4.png" width="1920"/><figcaption aria-hidden="true">The ladder: four kinds of corrector, smallest store first</figcaption></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>It stores</th>
+<th>It keeps time to</th>
+<th>Past its range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Adjustable delay</strong> (the first correctors)</td>
+<td>a sliver of a line: a millionth of a second</td>
+<td>the studio's beat; the machine is steered</td>
+<td>the rest gets through</td>
+</tr>
+<tr>
+<td><strong>Studio corrector</strong> (with a steered machine)</td>
+<td>1 to 32 lines</td>
+<td>the studio's beat; the machine is steered</td>
+<td>lines are sent twice or left out</td>
+</tr>
+<tr>
+<td><strong>Frame synchronizer</strong> (for any source)</td>
+<td>a whole picture</td>
+<td>the studio's beat; the source runs free</td>
+<td>a picture is sent twice or left out</td>
+</tr>
+<tr>
+<td><strong>Software</strong> (on a recording, later)</td>
+<td>the whole recording</td>
+<td>its own even grid, 910 points to a line</td>
+<td>a lost pulse is placed by its neighbors</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first rung is not in the animation. The earliest correctors could hold a
+line back by only about a millionth of a second, which is a sixtieth of one
+line. They relied completely on the machine being steered very
+well.⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=112" rel="noopener">p. 112</a>]</sup> The real machines behind each rung are under
+<a href="#store-sizes-in-real-machines">Store sizes in real machines</a>.</p>
+<p>One more thing. In descriptions of video equipment you will meet the words
+"2D", "3D" and "adaptive". They are not rungs of this ladder. They sort the
+ways of separating the color in a signal from its brightness, which is a
+different job, done after the timing has been put
+right.⁠<sup class="cite">[<a href="#src-10">10</a>; <a href="#src-6">6</a>]</sup> That is the subject of
+<a href="comb-filters.html">Appendix B2</a>. The words "line" and "frame" are
+used of both jobs, which is where the muddle starts:
+<a href="#terminology-line-frame-2d-and-3d">Terminology: line, frame, 2D and 3D</a>
+sorts them out.</p>
+<h2 id="real-correctors-in-detail">Real correctors in detail</h2>
+<p>This part puts real machines on each rung and sorts out the names they are
+sold under.</p>
+<h3 id="store-sizes-in-real-machines">Store sizes in real machines</h3>
+<p>The first electronic correctors were an adjustable delay with a range of 2.5
+to 3.5 µs (millionths of a second): "only one microsecond" of
+correction.⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=79" rel="noopener">p. 79</a>; <a href="#src-1">1</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=112" rel="noopener">p. 112</a>]</sup> One line lasts
+63.556 µs.⁠<sup class="cite">[<a href="#src-5">5</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=9" rel="noopener">p. 9</a>]</sup></p>
+<p>Recorders with a spinning drum, as in
+<a href="why-videotape-wobbles.html">part 2</a>, needed "a correction range of
+tens of microseconds".⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=81" rel="noopener">p. 81</a>]</sup> That became practical in 1973, when
+the store became digital memory.⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=66" rel="noopener">p. 66</a>; <a href="#src-1">1</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=81" rel="noopener">p. 81</a>]</sup></p>
+<p>The Ampex AVR-2's corrector could move a line by "plus or minus half a line
+period", in a memory of "just under 2 horizontal
+lines".⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://web.archive.org/web/20220629212239/http://www.vtoldboys.com/pdf/AVR2TBC.pdf#page=3" rel="noopener">p. 3</a>; <a href="#src-2">2</a>, <a href="https://web.archive.org/web/20220629212239/http://www.vtoldboys.com/pdf/AVR2TBC.pdf#page=6" rel="noopener">p. 6</a>]</sup> The Ampex TBC-6 of 1985 stores 32 lines and
+gives its range as "28 horizontal lines".⁠<sup class="cite">[<a href="#src-11">11</a>, p. 24; <a href="#src-11">11</a>, p. 21]</sup> Both
+documents describe PAL versions.</p>
+<p>A long store is for slow motion and fast play. At twice normal speed, an
+NTSC studio recorder builds up "slightly more than five horizontal lines" of
+error in each <strong>field</strong> (one of a picture's two passes), so its corrector
+needs at least six.⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=81" rel="noopener">p. 81</a>; <a href="#src-1">1</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=88" rel="noopener">p. 88</a>]</sup></p>
+<p>A synchronizer's range is "one field or one frame", and a frame is 525
+lines.⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=92" rel="noopener">p. 92</a>; <a href="#src-5">5</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a>]</sup></p>
+<h3 id="frame-synchronizer-and-time-base-corrector-the-difference">Frame synchronizer and time base corrector: the difference</h3>
+<p>A studio corrector counts on a machine steered until the store sits half
+full.⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=81" rel="noopener">p. 81</a>]</sup> A synchronizer counts on nothing: the rate coming in
+"may be permanently different from the output rate".⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=92" rel="noopener">p. 92</a>]</sup></p>
+<p>A real one can give up less than the toy does. Dropping or repeating one
+field, not a whole frame,
+makes the jerk smaller, though the machine must then build a field that
+keeps odd and even in turn.⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=92" rel="noopener">p. 92</a>]</sup></p>
+<p>It makes the picture late, so the sound "must also be delayed to avoid
+lip-sync errors".⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://archive.org/download/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf#page=9" rel="noopener">p. 11</a>]</sup></p>
+<p>It hitches rarely when both beats are good ones. The studio standard lets a
+signal's color subcarrier, the frequency it counts everything else from, be
+off by 10 Hz either way in 3,579,545 Hz.⁠<sup class="cite">[<a href="#src-5">5</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=7" rel="noopener">pp. 7–8</a>]</sup> Two sources at
+opposite ends of that allowance drift one picture apart in about 100
+minutes. That is arithmetic, not a measurement.</p>
+<h3 id="correctors-built-into-recorders-and-chips">Correctors built into recorders and chips</h3>
+<p>Away from a studio there may be no outside beat to keep. A cheaper corrector
+makes its own from the tape: "the stable frequency may be derived from the
+playback signal", averaged over a long time.⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=81" rel="noopener">p. 81</a>]</sup></p>
+<p>The corrector built into a camcorder or home recorder, in one servicing
+textbook, writes the signal into "line memories" and reads it out "in a
+stable timing sequence". It puts right where each line starts (<strong>jitter</strong>)
+and how long it lasts (<strong>velocity error</strong>).⁠<sup class="cite">[<a href="#src-12">12</a>, p. 53]</sup></p>
+<p>A <strong>video decoder</strong>, the chip that turns an analog signal into numbers in a
+television or a capture device, can do a similar job. Texas Instruments lists
+"Line-Based Time Base Correction (TBC)" among one chip's
+features.⁠<sup class="cite">[<a href="#src-13">13</a>]</sup> Analog Devices says how its chips do it: they
+measure the signal 54 million times a second (each measurement is a
+<strong>sample</strong>), then work out new ones (<strong>resampling</strong>) so that "a fixed number
+of samples per line is consistently output".⁠<sup class="cite">[<a href="#src-14">14</a>, <a href="https://web.archive.org/web/20140308200950/http://www.analog.com/static/imported-files/application_notes/237557357AN_850.pdf#page=6" rel="noopener">p. 6</a>]</sup></p>
+<p>The lines do not leave on a fixed beat. The output rate follows the incoming
+signal, within 5 percent either way, and only the quick wobble is smoothed
+out.⁠<sup class="cite">[<a href="#src-14">14</a>, <a href="https://web.archive.org/web/20140308200950/http://www.analog.com/static/imported-files/application_notes/237557357AN_850.pdf#page=6" rel="noopener">p. 6</a>]</sup> <a href="../evaluation/what-tbc-on-changes.html">The measurements</a> show what a real
+device's corrector does to a signal that needs none.</p>
+<h3 id="software-correction-what-is-measured-and-redrawn">Software correction: what is measured and redrawn</h3>
+<p>vhs-decode and ld-decode work through one field at a time, in five
+steps.⁠<sup class="cite">[<a href="#src-7">7</a>; <a href="#src-15">15</a>]</sup></p>
+<ol>
+<li><strong>Find the pulses:</strong> wherever the signal dips below a level half-way down
+a sync pulse.⁠<sup class="cite">[<a href="#src-6">6</a>]</sup></li>
+<li><strong>Give every line a start.</strong> Each is expected one average line length
+after the one before, and takes the nearest real pulse. With none near,
+"the line keeps the estimated location".⁠<sup class="cite">[<a href="#src-16">16</a>]</sup></li>
+<li><strong>Refine it on the pulse's edge.</strong> vhs-decode prefers the trailing edge:
+the leading one "tends to be more affected by
+overshoot".⁠<sup class="cite">[<a href="#src-6">6</a>]</sup></li>
+<li><strong>Refine it on the color burst,</strong> a short piece of the color reference at
+the start of each NTSC line.⁠<sup class="cite">[<a href="#src-7">7</a>; <a href="#src-17">17</a>]</sup></li>
+<li><strong>Redraw.</strong> A smooth curve through "expected vs. actual line locations"
+says where in the recording to read each new sample, worked out from the
+16 samples around that place.⁠<sup class="cite">[<a href="#src-7">7</a>; <a href="#src-18">18</a>]</sup></li>
+</ol>
+<p>Every NTSC line comes out 910 samples long.⁠<sup class="cite">[<a href="#src-19">19</a>]</sup></p>
+<p>The software is no frame synchronizer. It is "not a frame store": a picture
+missing from the tape stays missing.⁠<sup class="cite">[<a href="#src-20">20</a>]</sup> The most
+vhs-decode does is repeat or drop one field, to keep the two kinds of field
+in turn.⁠<sup class="cite">[<a href="#src-21">21</a>]</sup></p>
+<h3 id="terminology-line-frame-2d-and-3d">Terminology: line, frame, 2D and 3D</h3>
+<p>The words that sort correctors say how much is stored. A Texas Instruments
+chip has a "Line-Based" corrector, and Ampex gives a synchronizer's range as
+"one field or one frame".⁠<sup class="cite">[<a href="#src-13">13</a>; <a href="#src-1">1</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=92" rel="noopener">p. 92</a>]</sup> The vhs-decode
+project sorts them the same way, by line, by frame or by "entire signal",
+and puts its own software last.⁠<sup class="cite">[<a href="#src-22">22</a>]</sup></p>
+<p>"2D" and "3D" are names of comb filters, which separate color from
+brightness: see <a href="comb-filters.html">appendix B2</a>. The same project
+lists "1D/2D/3D" among its "Chroma-Decoders
+(Comb-Filter)".⁠<sup class="cite">[<a href="#src-10">10</a>]</sup> None of the sources behind this page
+describes a 2D or a 3D time base corrector.</p>
+<p>The two jobs can share a chip. In one VHS recorder the chips "responsible
+for the TBC are also part of the three dimensional Y/C separation", the
+engineers' name for that job.⁠<sup class="cite">[<a href="#src-12">12</a>, p. 52]</sup> And comparing lines or
+pictures "cannot be used on PAL or NTSC signals unless they are perfectly
+stable", so the timing has to be put right first.⁠<sup class="cite">[<a href="#src-23">23</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=36" rel="noopener">p. 36</a>]</sup></p>
+<h2 id="glossary">Glossary</h2>
+<p>The video uses plain words. If you read further you will meet these:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>In the video</th>
+<th>The engineers' word</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the store</td>
+<td>memory, or buffer</td>
+</tr>
+<tr>
+<td>the steady beat</td>
+<td>the reference; in a studio it comes from the synchronizing generator</td>
+</tr>
+<tr>
+<td>making one machine keep another's beat</td>
+<td>genlock</td>
+</tr>
+<tr>
+<td>the part of a tape machine that holds its speed</td>
+<td>a servo</td>
+</tr>
+<tr>
+<td>the tape's small, quick timing errors</td>
+<td>jitter</td>
+</tr>
+<tr>
+<td>a line that comes off the tape too long or too short</td>
+<td>velocity error</td>
+</tr>
+<tr>
+<td>a whole picture</td>
+<td>a frame</td>
+</tr>
+<tr>
+<td>one of a picture's two passes</td>
+<td>a field</td>
+</tr>
+<tr>
+<td>a corrector that stores a whole picture</td>
+<td>a frame synchronizer</td>
+</tr>
+<tr>
+<td>the grid's points</td>
+<td>samples</td>
+</tr>
+<tr>
+<td>redrawing a line onto the grid</td>
+<td>resampling</td>
+</tr>
+<tr>
+<td>telling color from brightness (a different job)</td>
+<td>Y/C separation; a comb filter is one way of doing it</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="simplifications-in-the-video">Simplifications in the video</h2>
+<p>The animation is a faithful miniature, but a miniature all the same.</p>
+<ul>
+<li><strong>The drift is huge.</strong> The toy's tape runs a fifth slow, so one picture in
+five is sent twice. A real source is off by a tiny fraction, and a real
+frame synchronizer goes a long time between one repeated picture and the
+next. The arithmetic for two studio sources is under
+<a href="#frame-synchronizer-and-time-base-corrector-the-difference">Frame synchronizer and time base corrector: the difference</a>.</li>
+<li><strong>The toy's television cannot follow a drift.</strong> A real set follows a slow,
+steady change of timing by itself,⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=78" rel="noopener">p. 78</a>]</sup> so a tape that is
+merely a little slow would not slide across a real screen like this. The
+trouble is real all the same wherever several pictures have to keep one
+beat, which is everywhere in a studio. The toy's set keeps a rigid beat so
+that the trouble can be seen.</li>
+<li><strong>A dry store in the toy just passes lines on late.</strong> A real store of a few
+lines can do something tidier at the end of its range: send lines twice, or
+leave lines out. The manual of one such corrector describes exactly that
+for a tape being wound backward or forward with the picture
+on.⁠<sup class="cite">[<a href="#src-11">11</a>, p. 51; <a href="#src-11">11</a>, p. 53]</sup> The ladder says so; the animation does not
+show it.</li>
+<li><strong>Hardware can stretch and squeeze too.</strong> A studio corrector with a line or
+more in its store has the next sync pulse in hand before it sends a line,
+and real ones use it to put right the timing along the line as well as at
+its start.⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=83" rel="noopener">p. 83</a>; <a href="#src-11">11</a>, p. 53]</sup> Part 3's toy does not, and this
+appendix shows stretching only in software, where it is easiest to see.</li>
+<li><strong>The steering is too neat.</strong> The toy's machine runs exactly as fast as it
+ran slow, for exactly long enough, and lands in step. A real machine is
+steered gently and all the time, so that the store stays half full on
+average.⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=81" rel="noopener">p. 81</a>]</sup></li>
+<li><strong>The store of pictures is simplified.</strong> It has room for a picture and a
+bit, and it works in whole pictures. Real ones may work in fields (the two
+passes that make up a picture in <a href="how-a-television-draws-a-picture.html">part 1</a>) and repeat or leave out one of
+those.⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=92" rel="noopener">p. 92</a>]</sup></li>
+<li><strong>The gauge is tidied after a gap.</strong> When the signal comes back after
+stopping, the store holds old pictures that will never be sent. The gauge
+leaves those out.</li>
+<li><strong>The picture-store scenes are sped up,</strong> so that a picture takes two
+seconds instead of eighteen.</li>
+<li><strong>The recording's wobble is one slow swing,</strong> nine lines long, on top of a
+tape that runs a fifth slow. That keeps the toy program's smooth curve
+through the line starts accurate. A real program copes with rougher timing
+and does more: it also reads the color burst at the start of each line to
+place the line more finely.⁠<sup class="cite">[<a href="#src-7">7</a>; <a href="#src-17">17</a>]</sup></li>
+<li><strong>The toy program takes four lines at a time.</strong> A real one takes one field
+at a time, 263 lines.⁠<sup class="cite">[<a href="#src-7">7</a>]</sup></li>
+<li><strong>The top and bottom plots of that scene are at different scales.</strong> The
+recording shows six and a quarter line periods across and the grid shows
+four lines. That is why every line seems to widen on its way down. What
+matters is that the ends are uneven at the top and even at the bottom.</li>
+<li><strong>"A millionth of a second" and "1 to 32 lines" are examples,</strong> taken from
+the machines in our references, not limits.</li>
+</ul>
+<h2 id="reference-values">Reference values</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Value</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A television follows a slow change of timing, not a quick one</td>
+<td>its sweep "could follow a slowly changing phase, but not a rapidly varied one"</td>
+<td><span class="cite-named"><a href="#src-1">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=78" rel="noopener">p. 78</a></span></td>
+</tr>
+<tr>
+<td>The first electronic correctors</td>
+<td>an adjustable delay with a range of 2.5 to 3.5 µs (millionths of a second); "only one microsecond correction range"</td>
+<td><span class="cite-named"><a href="#src-1">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=79" rel="noopener">p. 79</a>; <a href="#src-1">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=112" rel="noopener">p. 112</a></span></td>
+</tr>
+<tr>
+<td>One line lasts</td>
+<td>63.556 µs</td>
+<td><span class="cite-named"><a href="#src-5">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=9" rel="noopener">p. 9</a></span></td>
+</tr>
+<tr>
+<td>A tape that stays slow or fast</td>
+<td>the error is "forever increasing, requiring an infinite time window in the TBC", unless the machine is locked to the studio's beat</td>
+<td><span class="cite-named"><a href="#src-1">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=88" rel="noopener">p. 88</a></span></td>
+</tr>
+<tr>
+<td>What steering a machine cannot remove</td>
+<td>"Only slowly changing perturbations were corrected"</td>
+<td><span class="cite-named"><a href="#src-1">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=78" rel="noopener">p. 78</a></span></td>
+</tr>
+<tr>
+<td>The machine is steered so that the corrector sits in mid-range</td>
+<td>"the average delay through the TBC is half the total available, maximizing the correction range"</td>
+<td><span class="cite-named"><a href="#src-1">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=81" rel="noopener">p. 81</a>; <a href="#src-1">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=79" rel="noopener">p. 79</a></span></td>
+</tr>
+<tr>
+<td>Whose beat a studio corrector keeps</td>
+<td>"always derived from the studio's synchronizing generator"</td>
+<td><span class="cite-named"><a href="#src-1">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=81" rel="noopener">p. 81</a>; <a href="#src-3">Grass Valley Group, <em>NTSC Studio Timing</em></a>, <a href="https://archive.org/download/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf#page=9" rel="noopener">p. 11</a></span></td>
+</tr>
+<tr>
+<td>Keeping that beat</td>
+<td>equipment synchronized by a master generator is "genlocked"</td>
+<td><span class="cite-named"><a href="#src-4">Tektronix, <em>NTSC Video Measurements</em></a>, <a href="https://download.tek.com/document/25W_7247_1_rfs.pdf#page=23" rel="noopener">p. 23</a></span></td>
+</tr>
+<tr>
+<td>A corrector with no studio beat</td>
+<td>"the stable frequency may be derived from the playback signal"</td>
+<td><span class="cite-named"><a href="#src-1">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=81" rel="noopener">p. 81</a></span></td>
+</tr>
+<tr>
+<td>Store of a studio corrector</td>
+<td>"from one horizontal line time to several lines"</td>
+<td><span class="cite-named"><a href="#src-1">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=81" rel="noopener">p. 81</a></span></td>
+</tr>
+<tr>
+<td>What recorders with a spinning drum needed</td>
+<td>"a correction range of tens of microseconds"</td>
+<td><span class="cite-named"><a href="#src-1">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=81" rel="noopener">p. 81</a></span></td>
+</tr>
+<tr>
+<td>The store becomes digital memory</td>
+<td>1973; it allowed "far wider windows in time base correctors than was practical in analog correctors"</td>
+<td><span class="cite-named"><a href="#src-1">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=66" rel="noopener">p. 66</a></span></td>
+</tr>
+<tr>
+<td>One studio corrector (Ampex TBC-6, 1985, PAL edition)</td>
+<td>stores 32 lines; correction range "28 horizontal lines"; one passage of the same manual says "a 14-line window"</td>
+<td><span class="cite-named"><a href="#src-11">Ampex TBC-6 service manual</a>, p. 24; <a href="#src-11">Ampex TBC-6 service manual</a>, p. 21; <a href="#src-11">Ampex TBC-6 service manual</a>, p. 17</span></td>
+</tr>
+<tr>
+<td>An earlier one (Ampex AVR-2, PAL version)</td>
+<td>"plus or minus half a line period"; a memory of "just under 2 horizontal lines"</td>
+<td><span class="cite-named"><a href="#src-2"><em>AVR-2 Timebase Corrector</em> handout</a>, <a href="https://web.archive.org/web/20220629212239/http://www.vtoldboys.com/pdf/AVR2TBC.pdf#page=3" rel="noopener">p. 3</a>; <a href="#src-2"><em>AVR-2 Timebase Corrector</em> handout</a>, <a href="https://web.archive.org/web/20220629212239/http://www.vtoldboys.com/pdf/AVR2TBC.pdf#page=6" rel="noopener">p. 6</a></span></td>
+</tr>
+<tr>
+<td>Memory needed to play at twice normal speed (NTSC, Type C recorder)</td>
+<td>the error over a field is "slightly more than five horizontal lines", which "sets a lower bound of six" lines</td>
+<td><span class="cite-named"><a href="#src-1">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=88" rel="noopener">p. 88</a></span></td>
+</tr>
+<tr>
+<td>At the end of its range, a store of lines</td>
+<td>repeats lines, or deletes them (described for a tape wound backward or forward with the picture on)</td>
+<td><span class="cite-named"><a href="#src-11">Ampex TBC-6 service manual</a>, p. 51; <a href="#src-11">Ampex TBC-6 service manual</a>, p. 53; <a href="#src-11">Ampex TBC-6 service manual</a>, p. 60</span></td>
+</tr>
+<tr>
+<td>Correcting the timing along a line, not only at its start</td>
+<td>needs the next line's error in advance, "which can be performed with some type of video delay of at least one horizontal line"</td>
+<td><span class="cite-named"><a href="#src-1">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=83" rel="noopener">p. 83</a></span></td>
+</tr>
+<tr>
+<td>A synchronizer</td>
+<td>"a time-base corrector having a correction range of one field or one frame"</td>
+<td><span class="cite-named"><a href="#src-1">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=92" rel="noopener">p. 92</a></span></td>
+</tr>
+<tr>
+<td>It cannot steer its source</td>
+<td>"it cannot be assumed that the synchronizer has any influence over the average timing of the input video"</td>
+<td><span class="cite-named"><a href="#src-1">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=92" rel="noopener">p. 92</a></span></td>
+</tr>
+<tr>
+<td>Sources it is for</td>
+<td>machines that are not steered, pictures arriving by microwave link and by satellite</td>
+<td><span class="cite-named"><a href="#src-1">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=92" rel="noopener">p. 92</a></span></td>
+</tr>
+<tr>
+<td>A source that runs fast; one that runs slow</td>
+<td>a field or frame "is not output at all"; "it becomes necessary to repeat the field or frame just stored"</td>
+<td><span class="cite-named"><a href="#src-1">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=92" rel="noopener">p. 92</a></span></td>
+</tr>
+<tr>
+<td>Can the hitch be seen</td>
+<td>"sometimes visible, depending on the picture content"; it "can be lessened by adjusting only one field at a time"</td>
+<td><span class="cite-named"><a href="#src-1">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=92" rel="noopener">p. 92</a></span></td>
+</tr>
+<tr>
+<td>With no signal at all</td>
+<td>"will present the last good frame stored within it"</td>
+<td><span class="cite-named"><a href="#src-1">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=93" rel="noopener">p. 93</a></span></td>
+</tr>
+<tr>
+<td>A synchronizer delays the picture</td>
+<td>the sound "must also be delayed to avoid lip-sync errors"</td>
+<td><span class="cite-named"><a href="#src-3">Grass Valley Group, <em>NTSC Studio Timing</em></a>, <a href="https://archive.org/download/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf#page=9" rel="noopener">p. 11</a></span></td>
+</tr>
+<tr>
+<td>How far a studio signal's frequency may be off</td>
+<td>3.579545 MHz, give or take 10 Hz; the line rate and the picture rate are counted from it</td>
+<td><span class="cite-named"><a href="#src-5">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=7" rel="noopener">pp. 7–8</a></span></td>
+</tr>
+<tr>
+<td>One picture lasts</td>
+<td>33.3667 ms (thousandths of a second): a thirtieth of a second</td>
+<td><span class="cite-named"><a href="#src-5">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=13" rel="noopener">p. 13</a></span></td>
+</tr>
+<tr>
+<td>Lines to a picture</td>
+<td>525</td>
+<td><span class="cite-named"><a href="#src-5">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a></span></td>
+</tr>
+<tr>
+<td>The corrector built into a camcorder or recorder</td>
+<td>"line memories", read out "in a stable timing sequence"</td>
+<td><span class="cite-named"><a href="#src-12">Beeching, <em>Video and Camcorder Servicing and Technology</em></a>, p. 53</span></td>
+</tr>
+<tr>
+<td>The corrector in a decoder chip</td>
+<td>"Line-Based Time Base Correction (TBC)"</td>
+<td><span class="cite-named"><a href="#src-13">Texas Instruments, TVP5160 product page</a></span></td>
+</tr>
+<tr>
+<td>How one maker's chips do it</td>
+<td>the signal is measured at 54 MHz; "a fixed number of samples per line is consistently output"; samples leave at 27 MHz, 5% either way</td>
+<td><span class="cite-named"><a href="#src-14">Analog Devices, AN-850</a>, <a href="https://web.archive.org/web/20140308200950/http://www.analog.com/static/imported-files/application_notes/237557357AN_850.pdf#page=6" rel="noopener">p. 6</a></span></td>
+</tr>
+<tr>
+<td>What such a chip leaves in</td>
+<td>"the long-term clock jitter is still present on the output clock"</td>
+<td><span class="cite-named"><a href="#src-14">Analog Devices, AN-850</a>, <a href="https://web.archive.org/web/20140308200950/http://www.analog.com/static/imported-files/application_notes/237557357AN_850.pdf#page=6" rel="noopener">p. 6</a></span></td>
+</tr>
+<tr>
+<td>Software: finding the pulses</td>
+<td>where the signal crosses "the half-way point between sync tip/0 ire"</td>
+<td><span class="cite-named"><a href="#src-6">vhs-decode wiki, "Technical Breakdowns"</a></span></td>
+</tr>
+<tr>
+<td>Software: one field at a time</td>
+<td>263 lines to a field (NTSC); the same steps are in ld-decode's own current code</td>
+<td><span class="cite-named"><a href="#src-7">vhs-decode, <code>core.py</code></a>; <a href="#src-15">ld-decode, <code>field.py</code></a></span></td>
+</tr>
+<tr>
+<td>A line whose pulse cannot be found</td>
+<td>"the line keeps the estimated location", which is counted in average line lengths from a good pulse; the ld-decode code inside vhs-decode spaces such lines evenly between the good lines on either side</td>
+<td><span class="cite-named"><a href="#src-16">vhs-decode, <code>sync.pyx</code></a>; <a href="#src-7">vhs-decode, <code>core.py</code></a></span></td>
+</tr>
+<tr>
+<td>Which edge of the pulse</td>
+<td>"Using the right edge is usually better as the left one tends to be more affected by overshoot"</td>
+<td><span class="cite-named"><a href="#src-6">vhs-decode wiki, "Technical Breakdowns"</a></span></td>
+</tr>
+<tr>
+<td>Refining on the color burst</td>
+<td>the ld-decode code adjusts each NTSC line by its burst; vhs-decode's tape code does the same for NTSC, with an option that "Disables using the color burst phase to refine hsync". The project's wiki says of tape that this is "not added as of now"; the source code we read has it</td>
+<td><span class="cite-named"><a href="#src-7">vhs-decode, <code>core.py</code></a>; <a href="#src-15">ld-decode, <code>field.py</code></a>; <a href="#src-17">vhs-decode, <code>field.py</code></a>; <a href="#src-21">vhs-decode, <code>main.py</code>, <code>cmdcommons.py</code></a>; <a href="#src-6">vhs-decode wiki, "Technical Breakdowns"</a></span></td>
+</tr>
+<tr>
+<td>The redrawing</td>
+<td>a curve through "expected vs. actual line locations"; each new sample is worked out from 16 of the recording's</td>
+<td><span class="cite-named"><a href="#src-7">vhs-decode, <code>core.py</code></a>; <a href="#src-18">vhs-decode, <code>utils.py</code></a></span></td>
+</tr>
+<tr>
+<td>The grid</td>
+<td>910 samples to a line (NTSC); "Sample rate is always 4fsc", which is "Four times the frequency of sub-carrier"</td>
+<td><span class="cite-named"><a href="#src-19">ld-decode documentation, "file formats"</a>; <a href="#src-20">vhs-decode wiki, "File &amp; Data Formats"</a>; <a href="#src-22">vhs-decode wiki, "Acronyms Guide"</a></span></td>
+</tr>
+<tr>
+<td>The software is not a synchronizer</td>
+<td>"not a frame store"; when two fields of the same kind come in a row, vhs-decode can "duplicate" or "drop" a field to put them back in turn</td>
+<td><span class="cite-named"><a href="#src-20">vhs-decode wiki, "File &amp; Data Formats"</a>; <a href="#src-21">vhs-decode, <code>main.py</code>, <code>cmdcommons.py</code></a></span></td>
+</tr>
+<tr>
+<td>The names that sort correctors</td>
+<td>"on a line level, 4fsc frame level, or entire signal level"</td>
+<td><span class="cite-named"><a href="#src-22">vhs-decode wiki, "Acronyms Guide"</a></span></td>
+</tr>
+<tr>
+<td>"2D", "3D" and "adaptive" name color separators, not time base correctors</td>
+<td>"1D/2D/3D NTSC and PAL Transform 2D &amp; Transform 3D Chroma-Decoders (Comb-Filter)"; a chip with "3D Y/C Separation, or 2D 5-Line (5H) Adaptive Comb" lists its time base correction as a separate feature</td>
+<td><span class="cite-named"><a href="#src-10">vhs-decode wiki, "Home"</a>; <a href="#src-13">Texas Instruments, TVP5160 product page</a></span></td>
+</tr>
+<tr>
+<td>Both jobs in one set of chips</td>
+<td>the circuits "responsible for the TBC are also part of the three dimensional Y/C separation"</td>
+<td><span class="cite-named"><a href="#src-12">Beeching, <em>Video and Camcorder Servicing and Technology</em></a>, p. 52</span></td>
+</tr>
+<tr>
+<td>A color separator needs steady timing</td>
+<td>"Line and field based separation cannot be used on PAL or NTSC signals unless they are perfectly stable."</td>
+<td><span class="cite-named"><a href="#src-23">Watkinson, <em>The Engineer's Guide to Decoding &amp; Encoding</em></a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=36" rel="noopener">p. 36</a></span></td>
+</tr>
+<tr>
+<td>It cannot put the timing right itself</td>
+<td>"Chroma decoding cannot correct a wrong video standard, poor time-base correction, or a bad colour burst."</td>
+<td><span class="cite-named"><a href="#src-24">decode-orc documentation, "chroma decoder guide"</a></span></td>
+</tr>
+</tbody>
+</table></div>
+<p>The software projects' pages and the chip maker's page were read on
+22 December 2026.</p>
+<p>"A sixtieth of one line" is arithmetic on two rows of the table: one
+millionth of a second out of 63.556. "About 100 minutes" is arithmetic too.
+Two sources 10 Hz off in opposite directions differ by 20 Hz in
+3,579,545 Hz, which is 5.6 parts in a million. One picture of 33.3667 ms,
+divided by that, is about 5,970 seconds.</p>
+<p>Two of these machines are described in PAL documents. The TBC-6 manual is
+the PAL edition, with 625-line figures. The AVR-2 handout describes the PAL
+machine too; its appendix says the NTSC version has the same half-line
+range, in a memory half the size.⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://web.archive.org/web/20220629212239/http://www.vtoldboys.com/pdf/AVR2TBC.pdf#page=14" rel="noopener">p. 14</a>]</sup> Their store sizes are given
+here as examples of scale.</p>
+<p>The project's reference index (see <code>docs/reference_index.md</code>) has the page
+text behind each of these.</p>
+<h2 id="rendering-the-video">Rendering the video</h2>
+<pre><code class="language-bash">./venv/bin/python viz/tbc_kinds.py --help
+./venv/bin/python viz/tbc_kinds.py --quality draft        # a quick look at the whole video
+./venv/bin/python viz/tbc_kinds.py --jobs 2               # the full 1080p video
+./venv/bin/python viz/tbc_kinds.py --act 3 --drift 0.1 --quality medium   # a tape that loses time half as fast
+./venv/bin/python viz/tbc_kinds.py --pace 1 --quality medium    # a brisker cut, to compare
+./venv/bin/python viz/tbc_kinds.py --act capstone --frames 12   # the store of pictures alone, for looping
+</code></pre>
+<p><code>--drift</code> sets how slow the tape runs, <code>--store</code> how many lines the small
+store holds and <code>--wobble</code> how big the everyday wobble is. <code>--hz</code> sets how
+fast the toy runs and <code>--pace</code> how long each sentence stays up. The design
+and storyboard are in
+<a href="https://github.com/digitalmacgyver/analog-video-explained/blob/main/viz/tbc_kinds_project_plan.md" rel="noopener"><code>viz/tbc_kinds_project_plan.md</code></a>, and
+the narration is in <a href="https://github.com/digitalmacgyver/analog-video-explained/blob/main/blogs/tbc_kinds/script.md" rel="noopener"><code>script.md</code></a>.</p>
+
+      </div>
+      <section class="sources-block" aria-labelledby="sources">
+        <h2 id="sources">Sources</h2>
+        <p class="sources-note">Page numbers are those of the copies in this project's reference library, counted from the first page of the file. Where a linked copy numbers its pages differently, the link opens the right page. Every source the series uses is on the <a href="../reference/sources.html">sources page</a>.</p>
+<ol class="sources">
+<li id="src-1"><span class="source-cite">Ginsburg, Charles P., ed. <em>Videotape Recording.</em> Ampex Corporation, February 1986.</span> <a class="source-link" href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf" rel="noopener">Read it at World Radio History</a>. <span class="source-pages">Cited here: pp. 66, 78, 79, 81, 83, 88, 92, 93, 112. The printed page number is ours less 5.</span></li>
+<li id="src-2"><span class="source-cite">Brown, Jeremy. <em>AVR-2 Timebase Corrector: A detailed look.</em> Television Recording Operations Handout No. 5, issue one, March 1981.</span> <a class="source-link" href="https://web.archive.org/web/20220629212239/http://www.vtoldboys.com/pdf/AVR2TBC.pdf" rel="noopener">Read it at the Internet Archive</a>. <span class="source-pages">Cited here: pp. 3, 6, 14.</span></li>
+<li id="src-3"><span class="source-cite">Grass Valley Group. <em>NTSC Studio Timing: Principles and Applications.</em> Issue 3, 1988.</span> <a class="source-link" href="https://archive.org/details/JL10335" rel="noopener">Read it at the Internet Archive</a>. <span class="source-pages">Cited here: p. 11. The printed page number is ours less 6.</span></li>
+<li id="src-4"><span class="source-cite">Tektronix. <em>NTSC Video Measurements</em> (primer). Literature number 25W-7247-1, August 2003.</span> <a class="source-link" href="https://download.tek.com/document/25W_7247_1_rfs.pdf" rel="noopener">Read it at the maker</a>. <span class="source-pages">Cited here: p. 23. The booklet prints page numbers by section (&quot;2-2&quot;); ours count from the first page of the file.</span></li>
+<li id="src-5"><span class="source-cite">Society of Motion Picture and Television Engineers. <em>SMPTE 170M-2004: Television: Composite Analog Video Signal: NTSC for Studio Applications.</em> 2004 (now listed as SMPTE ST 170:2004).</span> <a class="source-link" href="https://doi.org/10.5594/SMPTE.ST170.2004" rel="noopener">Read it at the publisher</a>. <span class="source-pages">Cited here: pp. 7–8, 8, 9, 13.</span></li>
+<li id="src-6"><span class="source-cite">vhs-decode project. <em>Wiki: Technical Breakdowns.</em></span> <a class="source-link" href="https://github.com/oyvindln/vhs-decode/wiki/Technical-Breakdowns" rel="noopener">Read it at the project&#x27;s own pages</a>.</li>
+<li id="src-7"><span class="source-cite">vhs-decode project. <em>lddecode/core.py</em> (source code), commit 15e480a.</span> <a class="source-link" href="https://github.com/oyvindln/vhs-decode/blob/15e480ac00941d135f283fbfa1b98dd420097a74/lddecode/core.py" rel="noopener">Read it at the project&#x27;s own pages</a>.</li>
+<li id="src-8"><span class="source-cite">vhs-decode project. <em>README.</em></span> <a class="source-link" href="https://github.com/oyvindln/vhs-decode" rel="noopener">Read it at the project&#x27;s own pages</a>.</li>
+<li id="src-9"><span class="source-cite">ld-decode project. <em>README.</em></span> <a class="source-link" href="https://github.com/happycube/ld-decode" rel="noopener">Read it at the project&#x27;s own pages</a>.</li>
+<li id="src-10"><span class="source-cite">vhs-decode project. <em>Wiki: Home.</em></span> <a class="source-link" href="https://github.com/oyvindln/vhs-decode/wiki" rel="noopener">Read it at the project&#x27;s own pages</a>.</li>
+<li id="src-11"><span class="source-cite">Ampex Corporation. <em>TBC-6 Digital Time-Base Corrector (PAL): Service Manual.</em> Catalog number 1809670-01, August 1985.</span> <span class="source-nolink">Not linked: No copy was found on a site we link to.</span> <span class="source-pages">Cited here: pp. 17, 21, 24, 51, 53, 60.</span></li>
+<li id="src-12"><span class="source-cite">Beeching, Steve. <em>Video and Camcorder Servicing and Technology.</em> Fifth edition. Newnes, 2001. Chapter 3, pp. 52-53.</span> <a class="source-link" href="https://shop.elsevier.com/books/video-and-camcorder-servicing-and-technology/beeching/978-0-08-052051-3" rel="noopener">Read it at the publisher</a> (paid access). <span class="source-pages">Cited here: pp. 52, 53. Page numbers are the book&#x27;s own.</span></li>
+<li id="src-13"><span class="source-cite">Texas Instruments. <em>TVP5160 data sheet, product information and support.</em> Product page of a video decoder chip.</span> <a class="source-link" href="https://www.ti.com/product/TVP5160" rel="noopener">Read it at the maker</a>.</li>
+<li id="src-14"><span class="source-cite">Kearney, Frank. <em>AN-850: Adaptive Digital Line Length Tracking (ADLLT).</em> Analog Devices application note, revision 0, July 2006.</span> <a class="source-link" href="https://web.archive.org/web/20140308200950/http://www.analog.com/static/imported-files/application_notes/237557357AN_850.pdf" rel="noopener">Read it at the Internet Archive</a>. <span class="source-pages">Cited here: p. 6.</span></li>
+<li id="src-15"><span class="source-cite">ld-decode project. <em>lddecode/field.py</em> (source code), commit 432b7e5.</span> <a class="source-link" href="https://github.com/happycube/ld-decode/blob/432b7e57b54663eed6bfaa30040b10f430345b6e/lddecode/field.py" rel="noopener">Read it at the project&#x27;s own pages</a>.</li>
+<li id="src-16"><span class="source-cite">vhs-decode project. <em>vhsdecode/sync.pyx</em> (source code), commit 15e480a.</span> <a class="source-link" href="https://github.com/oyvindln/vhs-decode/blob/15e480ac00941d135f283fbfa1b98dd420097a74/vhsdecode/sync.pyx" rel="noopener">Read it at the project&#x27;s own pages</a>.</li>
+<li id="src-17"><span class="source-cite">vhs-decode project. <em>vhsdecode/field.py</em> (source code), commit 15e480a.</span> <a class="source-link" href="https://github.com/oyvindln/vhs-decode/blob/15e480ac00941d135f283fbfa1b98dd420097a74/vhsdecode/field.py" rel="noopener">Read it at the project&#x27;s own pages</a>.</li>
+<li id="src-18"><span class="source-cite">vhs-decode project. <em>lddecode/utils.py</em> (source code), commit 15e480a.</span> <a class="source-link" href="https://github.com/oyvindln/vhs-decode/blob/15e480ac00941d135f283fbfa1b98dd420097a74/lddecode/utils.py" rel="noopener">Read it at the project&#x27;s own pages</a>.</li>
+<li id="src-19"><span class="source-cite">ld-decode project. <em>Documentation: file formats.</em></span> <a class="source-link" href="https://happycube.github.io/ld-decode/technical/file-formats/" rel="noopener">Read it at the project&#x27;s own pages</a>.</li>
+<li id="src-20"><span class="source-cite">vhs-decode project. <em>Wiki: File &amp; Data Formats.</em></span> <a class="source-link" href="https://github.com/oyvindln/vhs-decode/wiki/File-&amp;-Data-Formats" rel="noopener">Read it at the project&#x27;s own pages</a>.</li>
+<li id="src-21"><span class="source-cite">vhs-decode project. <em>vhsdecode/main.py; vhsdecode/cmdcommons.py</em> (source code), commit 15e480a.</span> <a class="source-link" href="https://github.com/oyvindln/vhs-decode/tree/15e480ac00941d135f283fbfa1b98dd420097a74" rel="noopener">Read it at the project&#x27;s own pages</a>.</li>
+<li id="src-22"><span class="source-cite">vhs-decode project. <em>Wiki: Acronyms Guide.</em></span> <a class="source-link" href="https://github.com/oyvindln/vhs-decode/wiki/Acronyms-Guide" rel="noopener">Read it at the project&#x27;s own pages</a>.</li>
+<li id="src-23"><span class="source-cite">Watkinson, John. <em>The Engineer's Guide to Decoding &amp; Encoding.</em> Snell &amp; Wilcox, 1994.</span> <a class="source-link" href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf" rel="noopener">Read it at the Internet Archive</a>. <span class="source-pages">Cited here: p. 36. The printed page number is ours less 3.</span></li>
+<li id="src-24"><span class="source-cite">decode-orc project. <em>Documentation: chroma decoder guide.</em></span> <a class="source-link" href="https://decode-orc.github.io/decode-orc/gui-user-guide/stages/chroma-decoder-guide/" rel="noopener">Read it at the project&#x27;s own pages</a>.</li>
+</ol>
+      </section>
+      <nav class="onward" aria-labelledby="see-also">
+        <h2 id="see-also">See also</h2>
+        <ul>
+<li><span class="onward-why">Next</span> <a href="color-on-one-wire.html">Color and brightness on one wire</a><span class="onward-what">How color rides on the analog black-and-white signal as a small, fast ripple, and why pulling the two apart again is hard.</span></li>
+<li><span class="onward-why">Before this</span> <a href="the-time-base-corrector.html">The time base corrector (TBC)</a><span class="onward-what">A device that makes every line wait, then sends them on at a steady beat. What it can and cannot repair, and how it patches a gap.</span></li>
+<li><span class="onward-why">All pages</span> <a href="../index.html">Analog video from the ground up</a></li>
+        </ul>
+      </nav>
+    </article>
+  </main>
+</div>
+<footer class="site-foot">
+  <p><a href="../index.html">Analog video from the ground up</a>. Every figure is cited: see the <a href="../reference/sources.html">sources</a>. The plain words and the engineers' words are in the <a href="../reference/glossary.html">glossary</a>.</p>
+<p>The animations are made with <a href="https://www.manim.community/" rel="noopener">Manim</a>. Code, plans and article sources: <a href="https://github.com/digitalmacgyver/analog-video-explained" rel="noopener">github.com/digitalmacgyver/analog-video-explained</a>.</p><p>The articles, the videos and the code are free to reuse under the MIT License. Quoted passages, the test chart and the scene from the film &#34;Twister&#34; belong to their owners. <a href="https://github.com/digitalmacgyver/analog-video-explained/blob/main/LICENSE" rel="noopener">The license in full</a>.</p>  <p class="quiet">This site sets no cookies and loads nothing from other sites.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

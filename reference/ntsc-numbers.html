@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NTSC in numbers | Analog video from the ground up</title>
+<meta name="description" content="The figures of the 525-line NTSC signal on one page, each with its source.">
+<link rel="canonical" href="https://digitalmacgyver.github.io/analog-video-explained/reference/ntsc-numbers.html">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" href="../assets/fonts/NotoSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="shelf-reference">
+<a class="skip" href="#main">Skip to the article</a>
+<header class="site-head">
+  <a class="site-name" href="../index.html">
+    <svg class="mark" viewBox="0 0 64 24" width="48" height="18" aria-hidden="true"><path d="M1 13h6v8h5v-8h4l1-3 1 6 1-6 1 6 1-6 1 3h3l26-11v11h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <span>Analog video from the ground up</span>
+  </a>
+  <nav class="site-nav" aria-label="Sections">
+<a href="../index.html#explainers">Explainers</a>
+<a href="../index.html#measuring-vcrs-tbcs-and-video-processors">Measurements</a>
+<a href="../index.html#reference" aria-current="true">Reference</a>
+  </nav>
+</header>
+<div class="frame has-rail">
+  <nav class="rail" aria-label="On this page, and the rest of the site">
+    <p class="rail-title">On this page</p>
+    <div class="rail-scroll">
+    <ol class="rail-toc">
+<li><a href="#rates">Rates</a></li>
+<li><a href="#signal-levels">Signal levels</a></li>
+<li><a href="#line-timing">Line timing</a></li>
+<li><a href="#vertical-blanking-interval">Vertical blanking interval</a></li>
+<li><a href="#color-encoding">Color encoding</a></li>
+<li><a href="#bandwidth">Bandwidth</a></li>
+<li><a href="#broadcast-channel">Broadcast channel</a></li>
+<li><a href="#digital-sampling">Digital sampling</a></li>
+<li><a href="#related-pages">Related pages</a></li>
+<li><a href="#sources">Sources</a></li>    </ol>
+    </div>
+    <div class="site-links">
+      <p class="site-links-step">
+<a class="step-prior" href="glossary.html" title="Glossary"><span aria-hidden="true">&larr;</span> Prior page</a><a class="step-next" href="sources.html" title="Sources">Next page <span aria-hidden="true">&rarr;</span></a>      </p>
+      <p class="site-links-top"><a class="site-links-home" href="../index.html">Analog video from the ground up</a></p>
+      <ul class="site-links-sections">
+<li><a href="../index.html#explainers">Explainers</a></li>
+<li><a href="../index.html#measuring-vcrs-tbcs-and-video-processors">Measurements</a></li>
+<li><a href="../index.html#reference" aria-current="true">Reference</a></li>
+      </ul>
+    </div>
+
+  </nav>
+  <main id="main">
+    <article>
+      <header class="title">
+<p class="kicker">Reference</p>        <h1>NTSC in numbers</h1>
+<p class="standfirst">The figures of the 525-line NTSC signal on one page, each with its source.</p>      </header>
+      <details class="contents">
+        <summary>On this page, and the rest of the site</summary>
+        <ol>
+<li><a href="#rates">Rates</a></li>
+<li><a href="#signal-levels">Signal levels</a></li>
+<li><a href="#line-timing">Line timing</a></li>
+<li><a href="#vertical-blanking-interval">Vertical blanking interval</a></li>
+<li><a href="#color-encoding">Color encoding</a></li>
+<li><a href="#bandwidth">Bandwidth</a></li>
+<li><a href="#broadcast-channel">Broadcast channel</a></li>
+<li><a href="#digital-sampling">Digital sampling</a></li>
+<li><a href="#related-pages">Related pages</a></li>
+<li><a href="#sources">Sources</a></li>        </ol>
+    <div class="site-links">
+      <p class="site-links-step">
+<a class="step-prior" href="glossary.html" title="Glossary"><span aria-hidden="true">&larr;</span> Prior page</a><a class="step-next" href="sources.html" title="Sources">Next page <span aria-hidden="true">&rarr;</span></a>      </p>
+      <p class="site-links-top"><a class="site-links-home" href="../index.html">Analog video from the ground up</a></p>
+      <ul class="site-links-sections">
+<li><a href="../index.html#explainers">Explainers</a></li>
+<li><a href="../index.html#measuring-vcrs-tbcs-and-video-processors">Measurements</a></li>
+<li><a href="../index.html#reference" aria-current="true">Reference</a></li>
+      </ul>
+    </div>
+
+      </details>
+      <div class="prose">
+
+
+<p>Unless a row says otherwise, these are the values in the studio standard
+for the 525-line color signal, SMPTE 170M-2004. The explainers give the
+reasons behind them, and each section links to the one that does.</p>
+<h2 id="rates">Rates</h2>
+<p>Every rate in the signal is tied to the others by whole-number ratios, so
+one frequency fixes them all.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Value</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Color subcarrier</td>
+<td>3.579545 MHz, which is 63/88 of 5 MHz, held within 10 Hz</td>
+<td><span class="cite-named"><a href="#src-1">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=7" rel="noopener">p. 7</a></span></td>
+</tr>
+<tr>
+<td>Subcarrier cycles in one line</td>
+<td>227½</td>
+<td><span class="cite-named"><a href="#src-1">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a></span></td>
+</tr>
+<tr>
+<td>Line rate</td>
+<td>15,734.26 lines a second, which is 2/455 of the subcarrier</td>
+<td><span class="cite-named"><a href="#src-1">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a>; <a href="#src-2">Pritchard, "U.S. color television fundamentals"</a>, <a href="https://www.worldradiohistory.com/ARCHIVE-RCA/RCA-Engineer/1977-06-07.pdf#page=77" rel="noopener">p. 77</a></span></td>
+</tr>
+<tr>
+<td>Time for one line</td>
+<td>63.556 µs</td>
+<td><span class="cite-named"><a href="#src-1">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=9" rel="noopener">p. 9</a></span></td>
+</tr>
+<tr>
+<td>Lines in a frame</td>
+<td>525, in two interlaced fields of 262½</td>
+<td><span class="cite-named"><a href="#src-1">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a>; <a href="#src-3">Grass Valley Group, <em>NTSC Studio Timing</em></a>, <a href="https://archive.org/download/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf#page=6" rel="noopener">p. 8</a></span></td>
+</tr>
+<tr>
+<td>Field rate</td>
+<td>59.94 fields a second, which is 2/525 of the line rate</td>
+<td><span class="cite-named"><a href="#src-1">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a></span></td>
+</tr>
+<tr>
+<td>Time for one field, and for one frame</td>
+<td>16.6833 ms and 33.3667 ms</td>
+<td><span class="cite-named"><a href="#src-1">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=13" rel="noopener">p. 13</a></span></td>
+</tr>
+<tr>
+<td>The rates before color</td>
+<td>15,750 lines and 60 fields a second</td>
+<td><span class="cite-named"><a href="#src-4">AT&amp;T, <em>Television Signal Analysis</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=12" rel="noopener">p. 12</a></span></td>
+</tr>
+<tr>
+<td>Why they changed</td>
+<td>the line rate was set at 4.5 MHz divided by 286, and the new rates "fell within the previous tolerance ranges"</td>
+<td><span class="cite-named"><a href="#src-2">Pritchard, "U.S. color television fundamentals"</a>, <a href="https://www.worldradiohistory.com/ARCHIVE-RCA/RCA-Engineer/1977-06-07.pdf#page=77" rel="noopener">p. 77</a></span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The last digits of the line rate.</strong> Documents print it three ways. The
+studio standard prints "15,734.265 ...Hz", the broadcasting rules print
+15,734.264, and a review of 1977 prints 15,734.26.⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a>; <a href="#src-5">5</a>; <a href="#src-2">2</a>, <a href="https://www.worldradiohistory.com/ARCHIVE-RCA/RCA-Engineer/1977-06-07.pdf#page=77" rel="noopener">p. 77</a>]</sup>
+They do not disagree about the signal. The first is what a subcarrier of
+exactly 63/88 of 5 MHz gives, and the second is what that figure rounded to
+3.579545 MHz gives. These pages write 15,734.26.</p>
+<p><a href="../explainers/how-a-television-draws-a-picture.html">Part 1</a> explains lines, fields and
+frames. <a href="../explainers/sending-the-picture-through-the-air.html#the-origin-of-the-line-rate-15734-lines-a-second">Appendix C</a>
+explains why the rates moved when color arrived.</p>
+<h2 id="signal-levels">Signal levels</h2>
+<p>Levels are counted in IRE units, on a scale that puts the resting level of
+the signal at 0 and white at 100.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Value</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>White</td>
+<td>100 IRE</td>
+<td><span class="cite-named"><a href="#src-1">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a></span></td>
+</tr>
+<tr>
+<td>Black (the "setup")</td>
+<td>7.5 IRE</td>
+<td><span class="cite-named"><a href="#src-1">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a></span></td>
+</tr>
+<tr>
+<td>Blanking, the resting level</td>
+<td>0 IRE</td>
+<td><span class="cite-named"><a href="#src-1">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a></span></td>
+</tr>
+<tr>
+<td>Sync tip</td>
+<td>−40 IRE</td>
+<td><span class="cite-named"><a href="#src-1">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a></span></td>
+</tr>
+<tr>
+<td>Colorburst, from trough to crest</td>
+<td>40 IRE</td>
+<td><span class="cite-named"><a href="#src-1">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a></span></td>
+</tr>
+<tr>
+<td>Sync tip to white</td>
+<td>140 IRE, which is 1 V on a studio cable</td>
+<td><span class="cite-named"><a href="#src-1">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=15" rel="noopener">p. 15</a></span></td>
+</tr>
+<tr>
+<td>One IRE unit</td>
+<td>1/140 of that, about 7.14 mV</td>
+<td><span class="cite-named"><a href="#src-6">Tektronix, <em>NTSC Video Measurements</em></a>, <a href="https://download.tek.com/document/25W_7247_1_rfs.pdf#page=10" rel="noopener">p. 10</a></span></td>
+</tr>
+<tr>
+<td>White and sync tip in volts</td>
+<td>0.714 V above the resting level and 0.286 V below it</td>
+<td><span class="cite-named"><a href="#src-1">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=19" rel="noopener">p. 19</a></span></td>
+</tr>
+<tr>
+<td>The same unit in an older book</td>
+<td>"IEEE units in each direction from blanking level"</td>
+<td><span class="cite-named"><a href="#src-7">Ennes, <em>Television Broadcasting: Systems Maintenance</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Broadcasting-Systems-Maintenance-Ennes.pdf#page=53" rel="noopener">p. 53</a></span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="line-timing">Line timing</h2>
+<p>Times are counted from the middle of the falling edge that begins the sync
+pulse.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Part of the line</th>
+<th>Value</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Front porch</td>
+<td>1.5 µs</td>
+<td><span class="cite-named"><a href="#src-1">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=9" rel="noopener">p. 9</a></span></td>
+</tr>
+<tr>
+<td>Sync pulse</td>
+<td>4.7 µs</td>
+<td><span class="cite-named"><a href="#src-1">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=9" rel="noopener">p. 9</a></span></td>
+</tr>
+<tr>
+<td>Colorburst begins</td>
+<td>19 cycles of the subcarrier after the sync pulse begins, which is 5.3 µs</td>
+<td><span class="cite-named"><a href="#src-1">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=9" rel="noopener">pp. 9–10</a>; <a href="#src-8">Tektronix, <em>Television Measurements: NTSC Systems</em></a>, p. 73</span></td>
+</tr>
+<tr>
+<td>Colorburst lasts</td>
+<td>9 cycles, give or take one</td>
+<td><span class="cite-named"><a href="#src-1">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=9" rel="noopener">p. 9</a></span></td>
+</tr>
+<tr>
+<td>Picture begins</td>
+<td>9.2 µs after the sync pulse begins</td>
+<td><span class="cite-named"><a href="#src-1">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=9" rel="noopener">p. 9</a></span></td>
+</tr>
+<tr>
+<td>The whole gap between lines (horizontal blanking)</td>
+<td>10.7 µs, which is 16.8% of a line</td>
+<td><span class="cite-named"><a href="#src-1">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=9" rel="noopener">p. 9</a>; <a href="#src-9">Snell &amp; Wilcox TPG20/21 manual</a>, <a href="https://download.tek.com/manual/070893802.pdf#page=47" rel="noopener">p. 47</a></span></td>
+</tr>
+<tr>
+<td>An edge takes</td>
+<td>140 ns to rise or fall</td>
+<td><span class="cite-named"><a href="#src-1">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=9" rel="noopener">p. 9</a></span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Older documents give slightly different widths. The whole gap is 10.9 µs
+in drawings of the earlier studio standard and about 11.1 µs in texts that
+follow the broadcasting rules.⁠<sup class="cite">[<a href="#src-8">8</a>, p. 13; <a href="#src-4">4</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=12" rel="noopener">p. 12</a>]</sup> The differences
+are a fraction of a percent of a line.</p>
+<h2 id="vertical-blanking-interval">Vertical blanking interval</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Value</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lines with no picture</td>
+<td>20 in each field</td>
+<td><span class="cite-named"><a href="#src-1">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=13" rel="noopener">p. 13</a></span></td>
+</tr>
+<tr>
+<td>Vertical sync</td>
+<td>nine lines: six equalizing pulses, a long pulse cut by six serrations, six more equalizing pulses</td>
+<td><span class="cite-named"><a href="#src-1">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=13" rel="noopener">p. 13</a></span></td>
+</tr>
+<tr>
+<td>An equalizing pulse</td>
+<td>2.3 µs wide</td>
+<td><span class="cite-named"><a href="#src-1">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=13" rel="noopener">p. 13</a></span></td>
+</tr>
+<tr>
+<td>A serration</td>
+<td>4.7 µs wide</td>
+<td><span class="cite-named"><a href="#src-1">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=13" rel="noopener">p. 13</a></span></td>
+</tr>
+<tr>
+<td>Colorburst during those nine lines</td>
+<td>none</td>
+<td><span class="cite-named"><a href="#src-1">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">pp. 8–9</a></span></td>
+</tr>
+<tr>
+<td>Where each field starts on the screen</td>
+<td>the first at the top left, the second at the top center</td>
+<td><span class="cite-named"><a href="#src-4">AT&amp;T, <em>Television Signal Analysis</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=10" rel="noopener">p. 10</a>; <a href="#src-3">Grass Valley Group, <em>NTSC Studio Timing</em></a>, <a href="https://archive.org/download/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf#page=6" rel="noopener">p. 8</a></span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="color-encoding">Color encoding</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Value</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Brightness (luma) from red, green and blue</td>
+<td>0.299 red + 0.587 green + 0.114 blue</td>
+<td><span class="cite-named"><a href="#src-1">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=4" rel="noopener">p. 4</a></span></td>
+</tr>
+<tr>
+<td>The two color signals</td>
+<td>B−Y and R−Y, the "color-difference signals"</td>
+<td><span class="cite-named"><a href="#src-1">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=4" rel="noopener">p. 4</a></span></td>
+</tr>
+<tr>
+<td>Their scaling before they go on the subcarrier</td>
+<td>B−Y to 0.492 of its size, R−Y to 0.877</td>
+<td><span class="cite-named"><a href="#src-1">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=16" rel="noopener">p. 16</a></span></td>
+</tr>
+<tr>
+<td>How far the signal swings on full-strength color bars</td>
+<td>up to 130.8 IRE and down to −23.3 IRE</td>
+<td><span class="cite-named"><a href="#src-1">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=17" rel="noopener">p. 17</a></span></td>
+</tr>
+<tr>
+<td>One cycle of the subcarrier lasts</td>
+<td>279.37 ns, so one degree of it is 0.776 ns</td>
+<td><span class="cite-named"><a href="#src-3">Grass Valley Group, <em>NTSC Studio Timing</em></a>, <a href="https://archive.org/download/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf#page=28" rel="noopener">p. 30</a></span></td>
+</tr>
+<tr>
+<td>A hue error that shows</td>
+<td>"Hue error becomes noticeable at ±10°"</td>
+<td><span class="cite-named"><a href="#src-7">Ennes, <em>Television Broadcasting: Systems Maintenance</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Broadcasting-Systems-Maintenance-Ennes.pdf#page=150" rel="noopener">p. 150</a></span></td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../explainers/color-on-one-wire.html">Appendix B1</a> explains how one ripple carries two
+color signals, and what the burst is for.</p>
+<h2 id="bandwidth">Bandwidth</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Value</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Brightness detail, as broadcast</td>
+<td>up to 4.2 MHz</td>
+<td><span class="cite-named"><a href="#src-1">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=5" rel="noopener">p. 5</a>; <a href="#src-10">Watkinson, <em>The Engineer's Guide to Decoding &amp; Encoding</em></a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=11" rel="noopener">p. 11</a></span></td>
+</tr>
+<tr>
+<td>Color detail in the studio standard</td>
+<td>both color signals "less than 2 db down at 1.3 MHz"</td>
+<td><span class="cite-named"><a href="#src-1">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=5" rel="noopener">p. 5</a></span></td>
+</tr>
+<tr>
+<td>Color detail in the broadcast standard of 1953</td>
+<td>one of the pair (Q) held to "0.5 MHz less than 6 dB down"</td>
+<td><span class="cite-named"><a href="#src-11">SMPTE EG 27-2004</a>, <a href="https://pub.smpte.org/doc/eg27/20041108-pub/eg0027-2004_stable2010.pdf#page=4" rel="noopener">p. 4</a></span></td>
+</tr>
+<tr>
+<td>TV lines for each megahertz</td>
+<td>about 80, so 320 at 4 MHz</td>
+<td><span class="cite-named"><a href="#src-4">AT&amp;T, <em>Television Signal Analysis</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=36" rel="noopener">p. 36</a>; <a href="#src-7">Ennes, <em>Television Broadcasting: Systems Maintenance</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Broadcasting-Systems-Maintenance-Ennes.pdf#page=64" rel="noopener">p. 64</a></span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="broadcast-channel">Broadcast channel</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Value</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Width of a channel</td>
+<td>6 MHz</td>
+<td><span class="cite-named"><a href="#src-5">47 CFR 73.682</a>; <a href="#src-11">SMPTE EG 27-2004</a>, <a href="https://pub.smpte.org/doc/eg27/20041108-pub/eg0027-2004_stable2010.pdf#page=9" rel="noopener">p. 9</a></span></td>
+</tr>
+<tr>
+<td>Picture carrier</td>
+<td>1.25 MHz above the bottom of the channel</td>
+<td><span class="cite-named"><a href="#src-5">47 CFR 73.682</a>; <a href="#src-11">SMPTE EG 27-2004</a>, <a href="https://pub.smpte.org/doc/eg27/20041108-pub/eg0027-2004_stable2010.pdf#page=9" rel="noopener">p. 9</a></span></td>
+</tr>
+<tr>
+<td>Sound carrier</td>
+<td>4.5 MHz above the picture carrier</td>
+<td><span class="cite-named"><a href="#src-5">47 CFR 73.682</a>; <a href="#src-11">SMPTE EG 27-2004</a>, <a href="https://pub.smpte.org/doc/eg27/20041108-pub/eg0027-2004_stable2010.pdf#page=10" rel="noopener">p. 10</a></span></td>
+</tr>
+<tr>
+<td>Color subcarrier</td>
+<td>3.579545 MHz above the picture carrier</td>
+<td><span class="cite-named"><a href="#src-2">Pritchard, "U.S. color television fundamentals"</a>, <a href="https://www.worldradiohistory.com/ARCHIVE-RCA/RCA-Engineer/1977-06-07.pdf#page=77" rel="noopener">p. 77</a>; <a href="#src-11">SMPTE EG 27-2004</a>, <a href="https://pub.smpte.org/doc/eg27/20041108-pub/eg0027-2004_stable2010.pdf#page=10" rel="noopener">p. 10</a>; <a href="#src-5">47 CFR 73.682</a></span></td>
+</tr>
+<tr>
+<td>Carrier strength at sync tip, at blanking and at white</td>
+<td>100%, 75% and 12½%</td>
+<td><span class="cite-named"><a href="#src-12">47 CFR 73.681</a>; <a href="#src-5">47 CFR 73.682</a>; <a href="#src-11">SMPTE EG 27-2004</a>, <a href="https://pub.smpte.org/doc/eg27/20041108-pub/eg0027-2004_stable2010.pdf#page=11" rel="noopener">p. 11</a>; <a href="#src-7">Ennes, <em>Television Broadcasting: Systems Maintenance</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Broadcasting-Systems-Maintenance-Ennes.pdf#page=428" rel="noopener">p. 428</a></span></td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../explainers/sending-the-picture-through-the-air.html">Appendix C</a> explains the channel.</p>
+<h2 id="digital-sampling">Digital sampling</h2>
+<p>The digital standard for studio video samples this signal at a fixed rate
+and gives black and white fixed codes.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Value</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sampling rate for brightness</td>
+<td>13.5 MHz</td>
+<td><span class="cite-named"><a href="#src-13">ITU-R BT.601-7</a>, <a href="https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.601-7-201103-I!!PDF-E.pdf#page=9" rel="noopener">p. 9</a></span></td>
+</tr>
+<tr>
+<td>Samples in one whole line</td>
+<td>858</td>
+<td><span class="cite-named"><a href="#src-13">ITU-R BT.601-7</a>, <a href="https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.601-7-201103-I!!PDF-E.pdf#page=9" rel="noopener">p. 9</a></span></td>
+</tr>
+<tr>
+<td>Samples in the picture part of a line</td>
+<td>720</td>
+<td><span class="cite-named"><a href="#src-13">ITU-R BT.601-7</a>, <a href="https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.601-7-201103-I!!PDF-E.pdf#page=9" rel="noopener">p. 9</a></span></td>
+</tr>
+<tr>
+<td>Black and white on the eight-bit scale</td>
+<td>16 and 235</td>
+<td><span class="cite-named"><a href="#src-13">ITU-R BT.601-7</a>, <a href="https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.601-7-201103-I!!PDF-E.pdf#page=10" rel="noopener">p. 10</a></span></td>
+</tr>
+</tbody>
+</table></div>
+<p>On a ten-bit scale those two codes are four times as large, 64 and 940.
+<a href="../evaluation/reading-the-measures.html">Reading the measures</a> uses them: the processor
+measurements count 0 IRE at code 64 and 100 IRE at code 940.</p>
+<h2 id="related-pages">Related pages</h2>
+<ul>
+<li><a href="glossary.html">Glossary</a>: the plain words of the videos beside the
+engineers' words.</li>
+<li><a href="sources.html">Sources</a>: every document cited on this site, and where
+to read it.</li>
+</ul>
+
+      </div>
+      <section class="sources-block" aria-labelledby="sources">
+        <h2 id="sources">Sources</h2>
+        <p class="sources-note">Page numbers are those of the copies in this project's reference library, counted from the first page of the file. Where a linked copy numbers its pages differently, the link opens the right page. Every source the series uses is on the <a href="sources.html">sources page</a>.</p>
+<ol class="sources">
+<li id="src-1"><span class="source-cite">Society of Motion Picture and Television Engineers. <em>SMPTE 170M-2004: Television: Composite Analog Video Signal: NTSC for Studio Applications.</em> 2004 (now listed as SMPTE ST 170:2004).</span> <a class="source-link" href="https://doi.org/10.5594/SMPTE.ST170.2004" rel="noopener">Read it at the publisher</a>. <span class="source-pages">Cited here: pp. 4, 5, 7, 8, 8–9, 9, 9–10, 13, 15, 16, 17, 19.</span></li>
+<li id="src-2"><span class="source-cite">Pritchard, D. H. &quot;U.S. color television fundamentals: a review.&quot; <em>RCA Engineer</em>, vol. 23, no. 1, June/July 1977, pp. 64-75.</span> <a class="source-link" href="https://www.worldradiohistory.com/ARCHIVE-RCA/RCA-Engineer/1977-06-07.pdf#page=66" rel="noopener">Read it at World Radio History</a>. <span class="source-pages">Cited here: p. 77. The file is the whole issue; the article begins on its page 66. The printed page number is ours less 2.</span></li>
+<li id="src-3"><span class="source-cite">Grass Valley Group. <em>NTSC Studio Timing: Principles and Applications.</em> Issue 3, 1988.</span> <a class="source-link" href="https://archive.org/details/JL10335" rel="noopener">Read it at the Internet Archive</a>. <span class="source-pages">Cited here: pp. 8, 30. The printed page number is ours less 6.</span></li>
+<li id="src-4"><span class="source-cite">Network Transmission Committee of the Video Transmission Engineering Advisory Committee. <em>Television Signal Analysis.</em> Second edition. American Telephone and Telegraph Company, Long Lines Department, April 1963.</span> <a class="source-link" href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf" rel="noopener">Read it at World Radio History</a>. <span class="source-pages">Cited here: pp. 10, 12, 36. The printed page number is ours less 4.</span></li>
+<li id="src-5"><span class="source-cite"><em>Code of Federal Regulations</em>, title 47, revised as of October 1, 2008, section 73.682, &quot;TV transmission standards&quot;.</span> <a class="source-link" href="https://www.govinfo.gov/content/pkg/CFR-2008-title47-vol4/xml/CFR-2008-title47-vol4-sec73-682.xml" rel="noopener">Read it at a government site</a>.</li>
+<li id="src-6"><span class="source-cite">Tektronix. <em>NTSC Video Measurements</em> (primer). Literature number 25W-7247-1, August 2003.</span> <a class="source-link" href="https://download.tek.com/document/25W_7247_1_rfs.pdf" rel="noopener">Read it at the maker</a>. <span class="source-pages">Cited here: p. 10. The booklet prints page numbers by section (&quot;2-2&quot;); ours count from the first page of the file.</span></li>
+<li id="src-7"><span class="source-cite">Ennes, Harold E. <em>Television Broadcasting: Systems Maintenance.</em> Second edition. Howard W. Sams &amp; Co., 1978.</span> <a class="source-link" href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Broadcasting-Systems-Maintenance-Ennes.pdf" rel="noopener">Read it at World Radio History</a>. <span class="source-pages">Cited here: pp. 53, 64, 150, 428. The printed page number is ours plus 1.</span></li>
+<li id="src-8"><span class="source-cite">Tektronix. <em>Television Measurements: NTSC Systems.</em> Literature number 25W-7049-3, August 1998.</span> <a class="source-link" href="https://web.archive.org/web/20110716204711/http://www.tek.com/Measurement/App_Notes/25_7049/eng/?wt=480" rel="noopener">Read it at the Internet Archive</a>. <span class="source-pages">Cited here: pp. 13, 73. The printed page number is ours less 1. The linked copy is the 1999 printing, in seven sections with the same text.</span></li>
+<li id="src-9"><span class="source-cite">Snell &amp; Wilcox. <em>TPG20/21 Test Pattern Generator: Operator's Manual.</em> Version 2, issue 4, July 1997. Issued by Tektronix as <em>TPG 20/21 Test Pattern Generator: User Manual</em>, part number 070-8938-02, revised February 1998.</span> <a class="source-link" href="https://download.tek.com/manual/070893802.pdf" rel="noopener">Read it at the maker</a>. <span class="source-pages">Cited here: p. 47.</span></li>
+<li id="src-10"><span class="source-cite">Watkinson, John. <em>The Engineer's Guide to Decoding &amp; Encoding.</em> Snell &amp; Wilcox, 1994.</span> <a class="source-link" href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf" rel="noopener">Read it at the Internet Archive</a>. <span class="source-pages">Cited here: p. 11. The printed page number is ours less 3.</span></li>
+<li id="src-11"><span class="source-cite">Society of Motion Picture and Television Engineers. <em>SMPTE EG 27-2004: Supplemental Information for SMPTE 170M and Background on the Development of NTSC Color Standards.</em> 2004.</span> <a class="source-link" href="https://doi.org/10.5594/SMPTE.EG27.2004" rel="noopener">Read it at the publisher</a>. <span class="source-pages">Cited here: pp. 4, 9, 10, 11.</span></li>
+<li id="src-12"><span class="source-cite"><em>Code of Federal Regulations</em>, title 47, revised as of October 1, 2008, section 73.681, &quot;Definitions&quot;.</span> <a class="source-link" href="https://www.govinfo.gov/content/pkg/CFR-2008-title47-vol4/xml/CFR-2008-title47-vol4-sec73-681.xml" rel="noopener">Read it at a government site</a>.</li>
+<li id="src-13"><span class="source-cite">International Telecommunication Union. <em>Recommendation ITU-R BT.601-7: Studio encoding parameters of digital television for standard 4:3 and wide-screen 16:9 aspect ratios.</em> March 2011.</span> <a class="source-link" href="https://www.itu.int/rec/R-REC-BT.601-7-201103-I/en" rel="noopener">Read it at the standards body</a>. <span class="source-pages">Cited here: pp. 9, 10. The printed page number is ours less 2.</span></li>
+</ol>
+      </section>
+      <nav class="onward" aria-labelledby="see-also">
+        <h2 id="see-also">See also</h2>
+        <ul>
+<li><span class="onward-why">Next</span> <a href="sources.html">Sources</a><span class="onward-what">Every document the articles cite, what each is good for, and where to read it.</span></li>
+<li><span class="onward-why">Before this</span> <a href="glossary.html">Glossary</a><span class="onward-what">The plain words the videos use, beside the words engineers use for the same things.</span></li>
+<li><span class="onward-why">All pages</span> <a href="../index.html">Analog video from the ground up</a></li>
+        </ul>
+      </nav>
+    </article>
+  </main>
+</div>
+<footer class="site-foot">
+  <p><a href="../index.html">Analog video from the ground up</a>. Every figure is cited: see the <a href="sources.html">sources</a>. The plain words and the engineers' words are in the <a href="glossary.html">glossary</a>.</p>
+<p>The animations are made with <a href="https://www.manim.community/" rel="noopener">Manim</a>. Code, plans and article sources: <a href="https://github.com/digitalmacgyver/analog-video-explained" rel="noopener">github.com/digitalmacgyver/analog-video-explained</a>.</p><p>The articles, the videos and the code are free to reuse under the MIT License. Quoted passages, the test chart and the scene from the film &#34;Twister&#34; belong to their owners. <a href="https://github.com/digitalmacgyver/analog-video-explained/blob/main/LICENSE" rel="noopener">The license in full</a>.</p>  <p class="quiet">This site sets no cookies and loads nothing from other sites.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

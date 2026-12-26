@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S-Video in, and the capture card alone | Analog video from the ground up</title>
+<meta name="description" content="With brightness and color on separate wires most devices do well, and a capture card on its own is a baseline worth knowing.">
+<link rel="canonical" href="https://digitalmacgyver.github.io/analog-video-explained/evaluation/s-video-and-the-capture-card.html">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" href="../assets/fonts/NotoSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="shelf-evaluation">
+<a class="skip" href="#main">Skip to the article</a>
+<header class="site-head">
+  <a class="site-name" href="../index.html">
+    <svg class="mark" viewBox="0 0 64 24" width="48" height="18" aria-hidden="true"><path d="M1 13h6v8h5v-8h4l1-3 1 6 1-6 1 6 1-6 1 3h3l26-11v11h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <span>Analog video from the ground up</span>
+  </a>
+  <nav class="site-nav" aria-label="Sections">
+<a href="../index.html#explainers">Explainers</a>
+<a href="../index.html#measuring-vcrs-tbcs-and-video-processors" aria-current="true">Measurements</a>
+<a href="../index.html#reference">Reference</a>
+  </nav>
+</header>
+<div class="frame has-rail">
+  <nav class="rail" aria-label="On this page, and the rest of the site">
+    <p class="rail-title">On this page</p>
+    <div class="rail-scroll">
+    <ol class="rail-toc">
+<li><a href="#false-color-and-fine-detail-on-s-video-input">False color and fine detail on S-Video input</a></li>
+<li><a href="#remaining-differences-between-s-video-recordings">Remaining differences between S-Video recordings</a></li>
+<li><a href="#the-capture-card-with-no-processor">The capture card with no processor</a></li>
+<li><a href="#small-differences-and-the-ranking">Small differences and the ranking</a></li>
+<li><a href="#limitations">Limitations</a></li>
+    </ol>
+    </div>
+    <div class="site-links">
+      <p class="site-links-step">
+<a class="step-prior" href="levels-and-clipping.html" title="Levels: setup, gain and clipping"><span aria-hidden="true">&larr;</span> Prior page</a><a class="step-next" href="effect-of-each-setting.html" title="The effect of each setting, one at a time">Next page <span aria-hidden="true">&rarr;</span></a>      </p>
+      <p class="site-links-top"><a class="site-links-home" href="../index.html">Analog video from the ground up</a></p>
+      <ul class="site-links-sections">
+<li><a href="../index.html#explainers">Explainers</a></li>
+<li><a href="../index.html#measuring-vcrs-tbcs-and-video-processors" aria-current="true">Measurements</a></li>
+<li><a href="../index.html#reference">Reference</a></li>
+      </ul>
+    </div>
+
+  </nav>
+  <main id="main">
+    <article>
+      <header class="title">
+<p class="kicker">Measurements on a test chart</p>        <h1>S-Video in, and the capture card alone</h1>
+<p class="standfirst">With brightness and color on separate wires most devices do well, and a capture card on its own is a baseline worth knowing.</p>      </header>
+<aside class="notice" role="note"><strong>This is a test on a perfect signal.</strong> Every figure here was measured on a clean, stable test chart from a signal generator. It shows the ceiling of each device: how faithfully it passes brightness, color and fine detail when nothing is wrong with what it is given. <strong>It does not test time base correction.</strong> No tape was played, so there was no jitter, no dropout and no weak sync to put right. A device can lead these tables and cope badly with a poor tape, and the reverse. The comparisons on real tapes show what some of the same devices do with one.</aside>      <details class="contents">
+        <summary>On this page, and the rest of the site</summary>
+        <ol>
+<li><a href="#false-color-and-fine-detail-on-s-video-input">False color and fine detail on S-Video input</a></li>
+<li><a href="#remaining-differences-between-s-video-recordings">Remaining differences between S-Video recordings</a></li>
+<li><a href="#the-capture-card-with-no-processor">The capture card with no processor</a></li>
+<li><a href="#small-differences-and-the-ranking">Small differences and the ranking</a></li>
+<li><a href="#limitations">Limitations</a></li>
+        </ol>
+    <div class="site-links">
+      <p class="site-links-step">
+<a class="step-prior" href="levels-and-clipping.html" title="Levels: setup, gain and clipping"><span aria-hidden="true">&larr;</span> Prior page</a><a class="step-next" href="effect-of-each-setting.html" title="The effect of each setting, one at a time">Next page <span aria-hidden="true">&rarr;</span></a>      </p>
+      <p class="site-links-top"><a class="site-links-home" href="../index.html">Analog video from the ground up</a></p>
+      <ul class="site-links-sections">
+<li><a href="../index.html#explainers">Explainers</a></li>
+<li><a href="../index.html#measuring-vcrs-tbcs-and-video-processors" aria-current="true">Measurements</a></li>
+<li><a href="../index.html#reference">Reference</a></li>
+      </ul>
+    </div>
+
+      </details>
+      <div class="prose">
+
+
+<p><a href="../explainers/s-video.html">Appendix B3 of the explainers</a> made a claim: keep
+brightness and color on separate wires, and a television no longer has to
+guess which is which. This page puts numbers on that claim, from the
+seventeen recordings made through S-Video inputs.</p>
+<p>It also asks a practical question. The capture card that recorded everything
+has analog inputs of its own. On a clean signal, what does a processor in
+front of it add?</p>
+<h2 id="false-color-and-fine-detail-on-s-video-input">False color and fine detail on S-Video input</h2>
+<p>On composite, the devices in this test are split by how each tells color
+from brightness, and the differences are large.
+<a href="composite-decoding.html">Composite in</a> shows false color on still slanted
+detail anywhere from 0.0% to 100%.</p>
+<p>On S-Video the same figure is 0.0% to 1.0%, for every one
+of the seventeen. Nothing had to be told apart, so nothing was mistaken.</p>
+<div class="table-wrap results"><table class="sortable">
+<thead><tr><th scope="col" data-sort="num">#</th><th scope="col" data-sort="text">Device</th><th scope="col" data-sort="text">Input</th><th scope="col" data-sort="num" title="The average of a capture's place in each of the fifteen figures. Lower is better.">Rank</th><th scope="col" data-sort="num" title="luma −6 dB point. Frequency at which luma detail has fallen to half amplitude, from the frequency wedge. Luma -6 dB point: good at or above 4.2 MHz, warn at or above 3 MHz (proposal (4.2 MHz is the NTSC broadcast luma bandwidth))">−6 dB</th><th scope="col" data-sort="num" title="luma at 4.2 MHz. Luma response at 4.2 MHz (the NTSC broadcast limit, about 333 TVL).">4.2 MHz</th><th scope="col" data-sort="num" title="cross-color, still. Color created from luma detail on the still bursts, as a percentage of a 100% color. Cross-color (chroma made from luma detail): good under 2 %, warn under 10 % (proposal)">CC still</th><th scope="col" data-sort="num" title="cross-color, moving. Color created from luma detail on the moving zone plate, as a percentage of a 100% color.">CC moving</th><th scope="col" data-sort="num" title="diagonal luma. Luma detail kept on the diagonal bursts (lost when a comb filter takes it for color). Luma detail kept near the subcarrier: good at or above -1 dB, warn at or above -3 dB (proposal)">diag luma</th><th scope="col" data-sort="num" title="chroma −3 dB point. Chroma bandwidth, from the 0.5 / 1.0 / 1.5 MHz color bursts. Chroma -3 dB point: good at or above 1 MHz, warn at or above 0.5 MHz (proposal; NTSC chroma is nominally 1.3 MHz (I) / 0.5 MHz (Q))">C −3 dB</th><th scope="col" data-sort="num" title="Y/C delay. Chroma position against luma: positive is chroma late (to the right). Chroma to luma delay: good within 40 ns, warn within 75 ns (unverified; needs a primary source)">Y/C dly</th></tr></thead>
+<tbody>
+<tr><td class="num" data-v="1">1</td><th scope="row"><span class="dev" data-tip="snell-wilcox-iqdec05" aria-describedby="tip-snell-wilcox-iqdec05" tabindex="0">Snell &amp; Wilcox IQDEC05</span></th><td data-v="s-video">S-Video</td><td class="num" data-v="5.5333">5.5</td><td class="num band-good" data-v="5.371">&gt;5.4 MHz</td><td class="num band-good" data-v="-0.1">−0.1 dB</td><td class="num band-good" data-v="0.2">0.2%</td><td class="num band-good" data-v="0.2">0.2%</td><td class="num band-good" data-v="-0.1">−0.1 dB</td><td class="num band-good" data-v="1.491">&gt;1.5 MHz</td><td class="num band-good" data-v="5.0">+5 ns</td></tr>
+<tr><td class="num" data-v="2">2</td><th scope="row"><span class="dev" data-tip="snell-wilcox-mach-hd" aria-describedby="tip-snell-wilcox-mach-hd" tabindex="0">Snell &amp; Wilcox MACH HD</span></th><td data-v="s-video">S-Video</td><td class="num" data-v="9.0667">9.1</td><td class="num band-good" data-v="5.371">&gt;5.4 MHz</td><td class="num band-good" data-v="-0.5">−0.5 dB</td><td class="num band-good" data-v="0.2">0.2%</td><td class="num band-good" data-v="0.1">0.1%</td><td class="num band-good" data-v="-0.4">−0.4 dB</td><td class="num band-good" data-v="1.45">1.45 MHz</td><td class="num band-good" data-v="1.0">+1 ns</td></tr>
+<tr><td class="num" data-v="3">3=</td><th scope="row"><span class="dev" data-tip="harris-x50-1" aria-describedby="tip-harris-x50-1" tabindex="0">Harris X50 (1)</span></th><td data-v="s-video">S-Video</td><td class="num" data-v="9.4">9.4</td><td class="num band-good" data-v="5.371">&gt;5.4 MHz</td><td class="num band-good" data-v="0.4">+0.4 dB</td><td class="num band-good" data-v="0.1">0.1%</td><td class="num band-good" data-v="0.2">0.2%</td><td class="num band-good" data-v="0.2">+0.2 dB</td><td class="num band-good" data-v="1.36">1.36 MHz</td><td class="num band-good" data-v="10.0">+10 ns</td></tr>
+<tr><td class="num" data-v="6">6</td><th scope="row"><span class="dev" data-tip="harris-x75-a3d-3" aria-describedby="tip-harris-x75-a3d-3" tabindex="0">Harris X75-A3D (3)</span></th><td data-v="s-video">S-Video</td><td class="num" data-v="9.6667">9.7</td><td class="num band-good" data-v="5.371">&gt;5.4 MHz</td><td class="num band-good" data-v="0.0">0.0 dB</td><td class="num band-good" data-v="0.4">0.4%</td><td class="num band-good" data-v="0.3">0.3%</td><td class="num band-good" data-v="0.0">0.0 dB</td><td class="num band-good" data-v="1.491">&gt;1.5 MHz</td><td class="num band-good" data-v="0.0">0 ns</td></tr>
+<tr><td class="num" data-v="7">7</td><th scope="row"><span class="dev" data-tip="blackmagic-design-decklink-studio-4k" aria-describedby="tip-blackmagic-design-decklink-studio-4k" tabindex="0">Blackmagic Design DeckLink Studio 4K</span> alone</th><td data-v="s-video">S-Video</td><td class="num" data-v="9.8667">9.9</td><td class="num band-good" data-v="5.371">&gt;5.4 MHz</td><td class="num band-good" data-v="-0.3">−0.3 dB</td><td class="num band-good" data-v="0.4">0.4%</td><td class="num band-good" data-v="0.3">0.3%</td><td class="num band-good" data-v="-0.3">−0.3 dB</td><td class="num band-good" data-v="1.491">&gt;1.5 MHz</td><td class="num band-good" data-v="2.0">+2 ns</td></tr>
+<tr><td class="num" data-v="9">9=</td><th scope="row"><span class="dev" data-tip="harris-x50-2" aria-describedby="tip-harris-x50-2" tabindex="0">Harris X50 (2)</span></th><td data-v="s-video">S-Video</td><td class="num" data-v="11.0667">11.1</td><td class="num band-good" data-v="5.371">&gt;5.4 MHz</td><td class="num band-good" data-v="0.4">+0.4 dB</td><td class="num band-good" data-v="0.3">0.3%</td><td class="num band-good" data-v="0.4">0.4%</td><td class="num band-good" data-v="0.2">+0.2 dB</td><td class="num band-good" data-v="1.36">1.36 MHz</td><td class="num band-good" data-v="10.0">+10 ns</td></tr>
+<tr><td class="num" data-v="12">12</td><th scope="row"><span class="dev" data-tip="aja-fs1" aria-describedby="tip-aja-fs1" tabindex="0">AJA FS1</span></th><td data-v="s-video">S-Video</td><td class="num" data-v="11.9333">11.9</td><td class="num band-good" data-v="5.371">&gt;5.4 MHz</td><td class="num band-good" data-v="-0.1">−0.1 dB</td><td class="num band-good" data-v="0.2">0.2%</td><td class="num band-good" data-v="0.1">0.1%</td><td class="num band-good" data-v="-0.2">−0.2 dB</td><td class="num band-warn" data-v="0.61" title="in the warning band">0.61 MHz<span class="vh"> (in the warning band)</span></td><td class="num band-good" data-v="10.0">+10 ns</td></tr>
+<tr><td class="num" data-v="14">14</td><th scope="row"><span class="dev" data-tip="snell-wilcox-mach-i-m-sc" aria-describedby="tip-snell-wilcox-mach-i-m-sc" tabindex="0">Snell &amp; Wilcox MACH I M.Sc</span></th><td data-v="s-video">S-Video</td><td class="num" data-v="13.9333">13.9</td><td class="num band-good" data-v="5.371">&gt;5.4 MHz</td><td class="num band-good" data-v="-0.5">−0.5 dB</td><td class="num band-good" data-v="1.0">1.0%</td><td class="num band-good" data-v="1.0">1.0%</td><td class="num band-good" data-v="-0.5">−0.5 dB</td><td class="num band-warn" data-v="0.99" title="in the warning band">0.99 MHz<span class="vh"> (in the warning band)</span></td><td class="num band-good" data-v="-4.0">−4 ns</td></tr>
+<tr><td class="num" data-v="17">17</td><th scope="row"><span class="dev" data-tip="datavideo-se-900" aria-describedby="tip-datavideo-se-900" tabindex="0">DataVideo SE-900</span></th><td data-v="s-video">S-Video</td><td class="num" data-v="14.6">14.6</td><td class="num band-good" data-v="5.371">&gt;5.4 MHz</td><td class="num band-good" data-v="-0.8">−0.8 dB</td><td class="num band-good" data-v="0.5">0.5%</td><td class="num band-good" data-v="0.4">0.4%</td><td class="num band-good" data-v="-0.5">−0.5 dB</td><td class="num band-warn" data-v="0.62" title="in the warning band">0.62 MHz<span class="vh"> (in the warning band)</span></td><td class="num band-good" data-v="5.0">+5 ns</td></tr>
+<tr><td class="num" data-v="20">20</td><th scope="row"><span class="dev" data-tip="for-a-fa-9100" aria-describedby="tip-for-a-fa-9100" tabindex="0">For.A FA-9100</span></th><td data-v="s-video">S-Video</td><td class="num" data-v="15.8667">15.9</td><td class="num band-good" data-v="5.371">&gt;5.4 MHz</td><td class="num band-good" data-v="-0.5">−0.5 dB</td><td class="num band-good" data-v="0.2">0.2%</td><td class="num band-good" data-v="0.2">0.2%</td><td class="num band-good" data-v="-0.3">−0.3 dB</td><td class="num band-good" data-v="1.04">1.04 MHz</td><td class="num band-good" data-v="-3.0">−3 ns</td></tr>
+<tr><td class="num" data-v="21">21</td><th scope="row"><span class="dev" data-tip="dps-470-1" aria-describedby="tip-dps-470-1" tabindex="0">DPS 470 (1)</span></th><td data-v="s-video">S-Video</td><td class="num" data-v="16.0667">16.1</td><td class="num band-good" data-v="4.97">4.97 MHz</td><td class="num band-warn" data-v="-2.3" title="in the warning band">−2.3 dB<span class="vh"> (in the warning band)</span></td><td class="num band-good" data-v="0.1">0.1%</td><td class="num band-good" data-v="0.0">0.0%</td><td class="num band-out" data-v="-12.0" title="outside both bands">−12 dB<span class="vh"> (outside both bands)</span></td><td class="num band-warn" data-v="0.81" title="in the warning band">0.81 MHz<span class="vh"> (in the warning band)</span></td><td class="num band-warn" data-v="56.0" title="in the warning band">+56 ns<span class="vh"> (in the warning band)</span></td></tr>
+<tr><td class="num" data-v="22">22</td><th scope="row"><span class="dev" data-tip="dps-470-2" aria-describedby="tip-dps-470-2" tabindex="0">DPS 470 (2)</span></th><td data-v="s-video">S-Video</td><td class="num" data-v="16.2667">16.3</td><td class="num band-good" data-v="4.97">4.97 MHz</td><td class="num band-warn" data-v="-2.3" title="in the warning band">−2.3 dB<span class="vh"> (in the warning band)</span></td><td class="num band-good" data-v="0.0">0.0%</td><td class="num band-good" data-v="0.0">0.0%</td><td class="num band-out" data-v="-12.0" title="outside both bands">−12 dB<span class="vh"> (outside both bands)</span></td><td class="num band-warn" data-v="0.81" title="in the warning band">0.81 MHz<span class="vh"> (in the warning band)</span></td><td class="num band-warn" data-v="56.0" title="in the warning band">+56 ns<span class="vh"> (in the warning band)</span></td></tr>
+<tr><td class="num" data-v="23">23</td><th scope="row"><span class="dev" data-tip="panasonic-es35v" aria-describedby="tip-panasonic-es35v" tabindex="0">Panasonic ES35V</span></th><td data-v="s-video">S-Video</td><td class="num" data-v="18.0">18.0</td><td class="num band-good" data-v="5.371">&gt;5.4 MHz</td><td class="num band-good" data-v="-0.1">−0.1 dB</td><td class="num band-good" data-v="0.8">0.8%</td><td class="num band-good" data-v="0.8">0.8%</td><td class="num band-good" data-v="0.1">+0.1 dB</td><td class="num band-good" data-v="1.17">1.17 MHz</td><td class="num band-out" data-v="78.0" title="outside both bands">+78 ns<span class="vh"> (outside both bands)</span></td></tr>
+<tr><td class="num" data-v="24">24</td><th scope="row"><span class="dev" data-tip="harris-x75-a3d-4" aria-describedby="tip-harris-x75-a3d-4" tabindex="0">Harris X75-A3D (4)</span></th><td data-v="s-video">S-Video</td><td class="num" data-v="18.5333">18.5</td><td class="num band-good" data-v="5.371">&gt;5.4 MHz</td><td class="num band-good" data-v="-0.5">−0.5 dB</td><td class="num band-good" data-v="0.3">0.3%</td><td class="num band-good" data-v="0.2">0.2%</td><td class="num band-good" data-v="-0.5">−0.5 dB</td><td class="num band-warn" data-v="0.61" title="in the warning band">0.61 MHz<span class="vh"> (in the warning band)</span></td><td class="num band-warn" data-v="-67.0" title="in the warning band">−67 ns<span class="vh"> (in the warning band)</span></td></tr>
+<tr><td class="num" data-v="27">27</td><th scope="row"><span class="dev" data-tip="leitch-x75-pqm-2" aria-describedby="tip-leitch-x75-pqm-2" tabindex="0">Leitch X75-PQM (2)</span></th><td data-v="s-video">S-Video</td><td class="num" data-v="19.5333">19.5</td><td class="num band-good" data-v="5.371">&gt;5.4 MHz</td><td class="num band-good" data-v="-0.8">−0.8 dB</td><td class="num band-good" data-v="0.4">0.4%</td><td class="num band-out" data-v="24.0" title="outside both bands">24%<span class="vh"> (outside both bands)</span></td><td class="num band-good" data-v="-0.8">−0.8 dB</td><td class="num band-warn" data-v="0.61" title="in the warning band">0.61 MHz<span class="vh"> (in the warning band)</span></td><td class="num band-warn" data-v="-69.0" title="in the warning band">−69 ns<span class="vh"> (in the warning band)</span></td></tr>
+<tr><td class="num" data-v="28">28</td><th scope="row"><span class="dev" data-tip="leitch-x75-pqm-1" aria-describedby="tip-leitch-x75-pqm-1" tabindex="0">Leitch X75-PQM (1)</span></th><td data-v="s-video">S-Video</td><td class="num" data-v="19.8667">19.9</td><td class="num band-good" data-v="5.371">&gt;5.4 MHz</td><td class="num band-good" data-v="-0.8">−0.8 dB</td><td class="num band-good" data-v="0.4">0.4%</td><td class="num band-out" data-v="24.0" title="outside both bands">24%<span class="vh"> (outside both bands)</span></td><td class="num band-good" data-v="-0.8">−0.8 dB</td><td class="num band-warn" data-v="0.61" title="in the warning band">0.61 MHz<span class="vh"> (in the warning band)</span></td><td class="num band-warn" data-v="-70.0" title="in the warning band">−70 ns<span class="vh"> (in the warning band)</span></td></tr>
+<tr><td class="num" data-v="33">33</td><th scope="row"><span class="dev" data-tip="datavideo-stc-100" aria-describedby="tip-datavideo-stc-100" tabindex="0">DataVideo STC-100</span></th><td data-v="s-video">S-Video</td><td class="num" data-v="27.3333">27.3</td><td class="num band-good" data-v="5.27">5.27 MHz</td><td class="num band-warn" data-v="-2.0" title="in the warning band">−2.0 dB<span class="vh"> (in the warning band)</span></td><td class="num band-good" data-v="0.6">0.6%</td><td class="num band-good" data-v="0.6">0.6%</td><td class="num band-warn" data-v="-1.3" title="in the warning band">−1.3 dB<span class="vh"> (in the warning band)</span></td><td class="num band-good" data-v="1.03">1.03 MHz</td><td class="num band-out" data-v="-173.0" title="outside both bands">−173 ns<span class="vh"> (outside both bands)</span></td></tr>
+</tbody></table></div>
+<p>The same goes for fine detail. In
+fourteen of the seventeen, upright detail
+is still above half strength at the top of the chart's wedge, which the
+table prints as "&gt;5.4 MHz". The report's grades say it in one line:
+four S-Video recordings have all fifteen figures in the "good" band, and
+five more have nothing worse than a warning. No composite recording manages
+either.</p>
+<h2 id="remaining-differences-between-s-video-recordings">Remaining differences between S-Video recordings</h2>
+<h3 id="color-detail">Color detail</h3>
+<p>The largest difference left is in the color. The chart has three bursts of
+colored stripes, at 0.5, 1.0 and 1.5 MHz, and the finest of them comes
+through some devices whole and through others hardly at all. The figure is
+the chroma −3 dB point, and on S-Video it runs from
+0.61 MHz to beyond 1.5 MHz.</p>
+<figure class="crops crops-chroma_bursts"><div class="crop-row"><div class="crop"><img src="../assets/img/evaluation/crops/snell-iq_svideo_chroma_bursts.png" width="752" height="108" alt="The color bursts at 0.5, 1.0 and 1.5 mhz, from left to right as recorded through the Snell &amp; Wilcox IQDEC05, S-Video input" loading="lazy"><div class="crop-under"><span class="crop-name"><span class="dev" data-tip="snell-wilcox-iqdec05" aria-describedby="tip-snell-wilcox-iqdec05" tabindex="0">Snell &amp; Wilcox IQDEC05</span></span> <span class="crop-input">S-Video in</span><span class="crop-fig">chroma −3 dB point: beyond 1.5 MHz</span></div></div><div class="crop"><img src="../assets/img/evaluation/crops/snell-machmsc_svideo_chroma_bursts.png" width="752" height="108" alt="The color bursts at 0.5, 1.0 and 1.5 mhz, from left to right as recorded through the Snell &amp; Wilcox MACH I M.Sc, S-Video input" loading="lazy"><div class="crop-under"><span class="crop-name"><span class="dev" data-tip="snell-wilcox-mach-i-m-sc" aria-describedby="tip-snell-wilcox-mach-i-m-sc" tabindex="0">Snell &amp; Wilcox MACH I M.Sc</span></span> <span class="crop-input">S-Video in</span><span class="crop-fig">chroma −3 dB point: 0.99 MHz</span></div></div><div class="crop"><img src="../assets/img/evaluation/crops/aja-fs1_svideo_chroma_bursts.png" width="752" height="108" alt="The color bursts at 0.5, 1.0 and 1.5 mhz, from left to right as recorded through the AJA FS1, S-Video input" loading="lazy"><div class="crop-under"><span class="crop-name"><span class="dev" data-tip="aja-fs1" aria-describedby="tip-aja-fs1" tabindex="0">AJA FS1</span></span> <span class="crop-input">S-Video in</span><span class="crop-fig">chroma −3 dB point: 0.61 MHz</span></div></div><div class="crop"><img src="../assets/img/evaluation/crops/datavideo-se-900_svideo_chroma_bursts.png" width="752" height="108" alt="The color bursts at 0.5, 1.0 and 1.5 mhz, from left to right as recorded through the DataVideo SE-900, S-Video input" loading="lazy"><div class="crop-under"><span class="crop-name"><span class="dev" data-tip="datavideo-se-900" aria-describedby="tip-datavideo-se-900" tabindex="0">DataVideo SE-900</span></span> <span class="crop-input">S-Video in</span><span class="crop-fig">chroma −3 dB point: 0.62 MHz</span></div></div></div><figcaption>The chart's three bursts of color stripes on S-Video input. The finest burst, at 1.5 MHz, is the one on the right of each picture.</figcaption></figure>
+<p>The report grades the lower of these figures as warnings. Narrow color is
+not a fault of the kind false color is: nothing is put into the picture
+that was not there.
+<a href="../explainers/s-video.html#color-bandwidth-why-color-stays-less-sharp-than-brightness">Color bandwidth: why color stays less sharp than brightness</a>
+explains why color has less detail than brightness to begin with.</p>
+<h3 id="two-devices-that-behave-as-if-the-signal-were-composite">Two devices that behave as if the signal were composite</h3>
+<p>Two results on S-Video look like the work of a comb filter, where no comb
+filter should have anything to do.</p>
+<ul>
+<li><strong><span aria-describedby="tip-dps-470" class="dev" data-tip="dps-470">DPS 470</span>.</strong> Slanted detail near the color ripple's frequency comes
+through at −12 dB on S-Video, at both of its
+settings. In every
+other S-Video recording that figure is
+−1.3 dB to +0.2 dB. Its
+color is also late, by +56 ns.</li>
+<li><strong><span aria-describedby="tip-leitch-x75-pqm" class="dev" data-tip="leitch-x75-pqm">Leitch X75-PQM</span>.</strong> On the moving zone plate its two S-Video recordings show
+24% false color. Every other S-Video
+recording shows
+0.0% to 1.0%.</li>
+</ul>
+<p>The report's own summary of each recording says as much. Its note on the
+<span aria-describedby="tip-leitch-x75-pqm" class="dev" data-tip="leitch-x75-pqm">Leitch X75-PQM</span> reads "S-Video input: luma and color arrived apart, yet the Y/C figures resemble a 3D (frame) comb".</p>
+<h3 id="levels">Levels</h3>
+<p>Several S-Video recordings are marked down for black level, gain or
+clipping. For some devices the fault is the same on both inputs: the <span aria-describedby="tip-for-a-fa-9100" class="dev" data-tip="for-a-fa-9100">For.A
+FA-9100</span> and the <span aria-describedby="tip-datavideo-stc-100" class="dev" data-tip="datavideo-stc-100">DataVideo STC-100</span> leave black high either way. For others
+the inputs differ. The <span aria-describedby="tip-leitch-x75-pqm" class="dev" data-tip="leitch-x75-pqm">Leitch X75-PQM</span> clips strong color on S-Video and not
+on composite, and the <span aria-describedby="tip-blackmagic-design-decklink-studio-4k" class="dev" data-tip="blackmagic-design-decklink-studio-4k">Blackmagic Design DeckLink Studio 4K</span> alone compresses
+white on S-Video only. <a href="levels-and-clipping.html">Levels: setup, gain and clipping</a> covers all of
+them.</p>
+<h2 id="the-capture-card-with-no-processor">The capture card with no processor</h2>
+<p>Two of the thirty-four recordings have no processor in them. The generator
+was plugged straight into the analog inputs of the capture card, a
+<span aria-describedby="tip-blackmagic-design-decklink-studio-4k" class="dev" data-tip="blackmagic-design-decklink-studio-4k">Blackmagic Design DeckLink Studio 4K</span>, once as S-Video and once as composite.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>S-Video into the card</th>
+<th>Composite into the card</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Place among the thirty-four</td>
+<td>7th</td>
+<td>16th</td>
+</tr>
+<tr>
+<td>Fine detail at 4.2 MHz</td>
+<td>−0.3 dB</td>
+<td>−0.4 dB</td>
+</tr>
+<tr>
+<td>False color, still slanted detail</td>
+<td>0.4%</td>
+<td>91%</td>
+</tr>
+<tr>
+<td>False color, moving zone plate</td>
+<td>0.3%</td>
+<td>27%</td>
+</tr>
+<tr>
+<td>Slanted detail near the ripple</td>
+<td>−0.3 dB</td>
+<td>−24 dB</td>
+</tr>
+<tr>
+<td>Finest color detail</td>
+<td>beyond 1.5 MHz</td>
+<td>0.56 MHz</td>
+</tr>
+<tr>
+<td>Decoder, as the report infers it</td>
+<td>no composite decoding seen</td>
+<td>2D (line) comb</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>On S-Video the card needs no help that this test can see.</strong> Fourteen of
+its fifteen figures are in the "good" band. The fifteenth is a warning, and
+the report's note on it reads
+"white is compressed near code 940: detail above 98.9% is reduced".</p>
+<p><strong>On composite it is held back by how it separates color.</strong> Its figures are
+those of a line comb: clean on upright detail, wrong on slanted detail.</p>
+<figure class="crops crops-burst_300TVL"><div class="crop-row"><div class="crop"><img src="../assets/img/evaluation/crops/blackmagicdecklinkstudio4k_svideo_burst_300TVL.png" width="252" height="228" alt="The 300 tv-line burst as recorded through the Blackmagic Design DeckLink Studio 4K alone, S-Video input" loading="lazy"><div class="crop-under"><span class="crop-name"><span class="dev" data-tip="blackmagic-design-decklink-studio-4k" aria-describedby="tip-blackmagic-design-decklink-studio-4k" tabindex="0">Blackmagic Design DeckLink Studio 4K</span> alone</span> <span class="crop-input">S-Video in</span><span class="crop-fig">cross-color, still: 0.4%</span></div></div><div class="crop"><img src="../assets/img/evaluation/crops/blackmagicdecklinkstudio4k_composite_burst_300TVL.png" width="252" height="228" alt="The 300 tv-line burst as recorded through the Blackmagic Design DeckLink Studio 4K alone, composite input" loading="lazy"><div class="crop-under"><span class="crop-name"><span class="dev" data-tip="blackmagic-design-decklink-studio-4k" aria-describedby="tip-blackmagic-design-decklink-studio-4k" tabindex="0">Blackmagic Design DeckLink Studio 4K</span> alone</span> <span class="crop-input">composite in</span><span class="crop-fig">cross-color, still: 91%</span></div></div><div class="crop"><img src="../assets/img/evaluation/crops/snell-machhd_composite_burst_300TVL.png" width="252" height="228" alt="The 300 tv-line burst as recorded through the Snell &amp; Wilcox MACH HD, composite input" loading="lazy"><div class="crop-under"><span class="crop-name"><span class="dev" data-tip="snell-wilcox-mach-hd" aria-describedby="tip-snell-wilcox-mach-hd" tabindex="0">Snell &amp; Wilcox MACH HD</span></span> <span class="crop-input">composite in</span><span class="crop-fig">cross-color, still: 0.3%</span></div></div></div><figcaption>The chart's slanted stripes at 300 TV lines. From left: S-Video straight into the card; composite straight into the card; composite through the <span class="dev" data-tip="snell-wilcox-mach-hd" aria-describedby="tip-snell-wilcox-mach-hd">Snell &amp; Wilcox MACH HD</span> and into the card digitally. The figure under each is the report's for still slanted detail, the worse of the chart's two slanted bursts, so it can be more than this one burst shows.</figcaption></figure>
+<p>So for a clean composite source, a processor can improve on the card.
+Through the <span aria-describedby="tip-snell-wilcox-mach-hd" class="dev" data-tip="snell-wilcox-mach-hd">Snell &amp; Wilcox MACH HD</span>, which the report takes to have a frame
+comb, the false color on the chart's still slanted detail falls from
+91% to
+0.3%. For a clean S-Video source, a
+processor adds little that these measurements can show.</p>
+<p>That is a statement about clean signals and nothing more. The reason to put
+a processor in front of a capture card is usually a tape whose timing
+wobbles, and no tape was played here. Recordings of a real
+tape made that way, with the deck's own corrector off, are on
+<a href="commercial-tape-decks.html">A commercial tape, deck by deck</a>.</p>
+<h2 id="small-differences-and-the-ranking">Small differences and the ranking</h2>
+<p>The table's ranking puts the <span aria-describedby="tip-snell-wilcox-iqdec05" class="dev" data-tip="snell-wilcox-iqdec05">Snell &amp; Wilcox IQDEC05</span> first on S-Video by a
+clear margin.
+The margin is made of many small wins: slightly flatter detail, slightly
+finer color, slightly less ringing.</p>
+<p>Take fine detail at 4.2 MHz. The <span aria-describedby="tip-snell-wilcox-iqdec05" class="dev" data-tip="snell-wilcox-iqdec05">Snell &amp; Wilcox IQDEC05</span> measures
+−0.1 dB and the <span aria-describedby="tip-snell-wilcox-mach-hd" class="dev" data-tip="snell-wilcox-mach-hd">Snell &amp; Wilcox MACH HD</span>
+−0.5 dB. That is a difference of about one part
+in twenty in the contrast of the very finest stripes. The report's authors
+give a rule of thumb that the eye needs a change of roughly 1 to 2 dB before
+it notices. By that rule these two are the same picture, and so are a color
+figure of 1.45 MHz and one beyond 1.5 MHz. The
+ranking counts them as different places all the same.</p>
+<p>The safer reading is by group. On S-Video the <span aria-describedby="tip-snell-wilcox-iqdec05" class="dev" data-tip="snell-wilcox-iqdec05">Snell &amp; Wilcox IQDEC05</span>, the
+<span aria-describedby="tip-snell-wilcox-mach-hd" class="dev" data-tip="snell-wilcox-mach-hd">Snell &amp; Wilcox MACH HD</span>, the <span aria-describedby="tip-harris-x50" class="dev" data-tip="harris-x50">Harris X50</span>, the <span aria-describedby="tip-harris-x75-a3d" class="dev" data-tip="harris-x75-a3d">Harris X75-A3D</span> with its TBC off,
+and the <span aria-describedby="tip-blackmagic-design-decklink-studio-4k" class="dev" data-tip="blackmagic-design-decklink-studio-4k">Blackmagic Design DeckLink Studio 4K</span> alone are all in one class, and this test cannot order them in a way a
+viewer would see.</p>
+<h2 id="limitations">Limitations</h2>
+<p>This page cannot tell you:</p>
+<ul>
+<li><strong>What a tape's S-Video looks like.</strong> The S-Video here came straight from
+a generator. A videocassette recorder's S-Video output has been
+through the tape first, where the color was stored in a narrower form.
+<a href="../explainers/fitting-a-color-picture-onto-tape.html">Appendix D</a> explains that.</li>
+<li><strong>Anything about unsteady signals.</strong> The generator's signal
+was steady.</li>
+<li><strong>Other units or other settings.</strong> One unit of each device was measured,
+at the settings in <a href="all-results.html">All results</a>.</li>
+</ul>
+
+<div class="tips" hidden><div id="tip-snell-wilcox-iqdec05"><p class="tip-head">Snell &amp; Wilcox IQDEC05</p><p class="tip-none">No settings are recorded in the file name.</p><p class="tip-note">Recorded from its SDI output.</p></div><div id="tip-snell-wilcox-mach-hd"><p class="tip-head">Snell &amp; Wilcox MACH HD</p><p class="tip-set">Analog pedestal in: <b>On</b></p><p class="tip-set">Comb filter: <b>On</b></p><p class="tip-set">Analog ACC: <b>On</b></p><p class="tip-set">Analog CTI: <b>Off</b></p><p class="tip-set">Analog NR: <b>Off</b></p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="device-settings.html#snell--wilcox-mach-hd">What each setting does</a></p></div><div id="tip-harris-x50-1"><p class="tip-head">Harris X50 (1)</p><p class="tip-set">3D Comb Decoding: <b>On</b></p><p class="tip-set">Analog TBC: <b>Off</b></p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="device-settings.html#harris-x50">What each setting does</a></p></div><div id="tip-harris-x75-a3d-3"><p class="tip-head">Harris X75-A3D (3)</p><p class="tip-in">S-Video input</p><p class="tip-set">TBC Mode: <b>Off</b></p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="device-settings.html#harris-x75-a3d">What each setting does</a></p></div><div id="tip-blackmagic-design-decklink-studio-4k"><p class="tip-head">Blackmagic Design DeckLink Studio 4K</p><p class="tip-set">Pedestal: <b>On</b></p><p class="tip-note">No processor: in the two captures named for the card alone, the generator fed the card's own analog inputs.</p><p class="tip-more"><a href="device-settings.html#blackmagic-design-decklink-studio-4k">What each setting does</a></p></div><div id="tip-harris-x50-2"><p class="tip-head">Harris X50 (2)</p><p class="tip-set">3D Comb Decoding: <b>On</b></p><p class="tip-set">Analog TBC: <b>On</b></p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="device-settings.html#harris-x50">What each setting does</a></p></div><div id="tip-aja-fs1"><p class="tip-head">AJA FS1</p><p class="tip-none">No settings are recorded in the file name.</p><p class="tip-note">Recorded from its SDI output.</p></div><div id="tip-snell-wilcox-mach-i-m-sc"><p class="tip-head">Snell &amp; Wilcox MACH I M.Sc</p><p class="tip-none">No settings are recorded in the file name.</p><p class="tip-note">Recorded from its SDI output.</p></div><div id="tip-datavideo-se-900"><p class="tip-head">DataVideo SE-900</p><p class="tip-none">No settings are recorded in the file name.</p><p class="tip-note">Recorded from its SDI output.</p></div><div id="tip-for-a-fa-9100"><p class="tip-head">For.A FA-9100</p><p class="tip-none">No settings are recorded in the file name.</p><p class="tip-note">Recorded from its SDI output.</p></div><div id="tip-dps-470-1"><p class="tip-head">DPS 470 (1)</p><p class="tip-set">Sync Mode: <b>Synchronizer</b></p><p class="tip-set">TBC Mode: <b>Normal</b></p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="device-settings.html#dps-470">What each setting does</a></p></div><div id="tip-dps-470-2"><p class="tip-head">DPS 470 (2)</p><p class="tip-set">Sync Mode: <b>TBC</b></p><p class="tip-set">TBC Mode: <b>Extreme</b></p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="device-settings.html#dps-470">What each setting does</a></p></div><div id="tip-panasonic-es35v"><p class="tip-head">Panasonic ES35V</p><p class="tip-none">No settings are recorded in the file name.</p><p class="tip-note">Recorded from its analog component output, through the capture card's analog inputs.</p></div><div id="tip-harris-x75-a3d-4"><p class="tip-head">Harris X75-A3D (4)</p><p class="tip-in">S-Video input</p><p class="tip-set">TBC Mode: <b>On</b></p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="device-settings.html#harris-x75-a3d">What each setting does</a></p></div><div id="tip-leitch-x75-pqm-2"><p class="tip-head">Leitch X75-PQM (2)</p><p class="tip-set">TBC Mode: <b>On</b></p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="device-settings.html#leitch-x75-pqm">What each setting does</a></p></div><div id="tip-leitch-x75-pqm-1"><p class="tip-head">Leitch X75-PQM (1)</p><p class="tip-set">TBC Mode: <b>Off</b></p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="device-settings.html#leitch-x75-pqm">What each setting does</a></p></div><div id="tip-datavideo-stc-100"><p class="tip-head">DataVideo STC-100</p><p class="tip-none">No settings are recorded in the file name.</p><p class="tip-note">Recorded from its analog component output, through the capture card's analog inputs.</p></div><div id="tip-dps-470"><p class="tip-head">DPS 470</p><p class="tip-group">(1) Sync Mode: Synchronizer; TBC Mode: Normal</p><p class="tip-group">(2) Sync Mode: TBC; TBC Mode: Extreme</p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="device-settings.html#dps-470">What each setting does</a></p></div><div id="tip-leitch-x75-pqm"><p class="tip-head">Leitch X75-PQM</p><p class="tip-group">(1) TBC Mode: Off</p><p class="tip-group">(2) TBC Mode: On</p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="device-settings.html#leitch-x75-pqm">What each setting does</a></p></div><div id="tip-harris-x50"><p class="tip-head">Harris X50</p><p class="tip-group">(1) 3D Comb Decoding: On; Analog TBC: Off</p><p class="tip-group">(2) 3D Comb Decoding: On; Analog TBC: On</p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="device-settings.html#harris-x50">What each setting does</a></p></div><div id="tip-harris-x75-a3d"><p class="tip-head">Harris X75-A3D</p><p class="tip-group">(1) Composite input. Frame Comb: Off; Field Comb: Off; Line Comb: Off; TBC Mode: On</p><p class="tip-group">(2) Composite input. Frame Comb: On; Field Comb: On; Line Comb: On; TBC Mode: Off</p><p class="tip-group">(3) S-Video input. TBC Mode: Off</p><p class="tip-group">(4) S-Video input. TBC Mode: On</p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="device-settings.html#harris-x75-a3d">What each setting does</a></p></div></div>
+      </div>
+      <nav class="onward" aria-labelledby="see-also">
+        <h2 id="see-also">See also</h2>
+        <ul>
+<li><span class="onward-why">Next</span> <a href="effect-of-each-setting.html">The effect of each setting, one at a time</a><span class="onward-what">What a comb filter, a TBC, a pedestal and other settings each change on the test chart when nothing else is changed, and how small a difference is too small to mean anything.</span></li>
+<li><span class="onward-why">Before this</span> <a href="levels-and-clipping.html">Levels: setup, gain and clipping</a><span class="onward-what">Black set too high, color run too hot, white clipped off. Which of these can be put right afterward, and which cannot.</span></li>
+<li><span class="onward-why">Related</span> <a href="../explainers/s-video.html">Color and brightness: S-Video</a><span class="onward-what">Keep brightness and color on two wires and there is nothing to pull apart. What each wire carries, what the four pins of an S-Video plug are for, and what two wires cannot do.</span></li>
+<li><span class="onward-why">All pages</span> <a href="../index.html">Analog video from the ground up</a></li>
+        </ul>
+      </nav>
+    </article>
+  </main>
+</div>
+<footer class="site-foot">
+  <p><a href="../index.html">Analog video from the ground up</a>. Every figure is cited: see the <a href="../reference/sources.html">sources</a>. The plain words and the engineers' words are in the <a href="../reference/glossary.html">glossary</a>.</p>
+<p>The animations are made with <a href="https://www.manim.community/" rel="noopener">Manim</a>. Code, plans and article sources: <a href="https://github.com/digitalmacgyver/analog-video-explained" rel="noopener">github.com/digitalmacgyver/analog-video-explained</a>.</p><p>The articles, the videos and the code are free to reuse under the MIT License. Quoted passages, the test chart and the scene from the film &#34;Twister&#34; belong to their owners. <a href="https://github.com/digitalmacgyver/analog-video-explained/blob/main/LICENSE" rel="noopener">The license in full</a>.</p>  <p class="quiet">This site sets no cookies and loads nothing from other sites.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

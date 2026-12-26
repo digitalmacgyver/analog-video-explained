@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why videotape playback wobbles | Analog video from the ground up</title>
+<meta name="description" content="How tape is recorded: along its length for sound, in slanted stripes across it for pictures. How one stripe holds one pass of the picture, and why lines of video come off the tape a little early or late.">
+<link rel="canonical" href="https://digitalmacgyver.github.io/analog-video-explained/explainers/why-videotape-wobbles.html">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" href="../assets/fonts/NotoSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="shelf-explainers">
+<a class="skip" href="#main">Skip to the article</a>
+<header class="site-head">
+  <a class="site-name" href="../index.html">
+    <svg class="mark" viewBox="0 0 64 24" width="48" height="18" aria-hidden="true"><path d="M1 13h6v8h5v-8h4l1-3 1 6 1-6 1 6 1-6 1 3h3l26-11v11h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <span>Analog video from the ground up</span>
+  </a>
+  <nav class="site-nav" aria-label="Sections">
+<a href="../index.html#explainers" aria-current="true">Explainers</a>
+<a href="../index.html#measuring-vcrs-tbcs-and-video-processors">Measurements</a>
+<a href="../index.html#reference">Reference</a>
+  </nav>
+</header>
+<div class="frame has-rail">
+  <nav class="rail" aria-label="On this page, and the rest of the site">
+    <p class="rail-title">On this page</p>
+    <div class="rail-scroll">
+    <ol class="rail-toc">
+<li><a href="#video">The video</a></li><li><a href="#the-symptom-a-picture-bent-by-tape-playback">The symptom: a picture bent by tape playback</a></li>
+<li><a href="#head-to-tape-speed-why-the-head-spins">Head-to-tape speed: why the head spins</a></li>
+<li><a href="#helical-scanning-slanted-stripes-on-the-tape">Helical scanning: slanted stripes on the tape</a></li>
+<li><a href="#one-stripe-for-each-field">One stripe for each field</a></li>
+<li><a href="#tracking-keeping-the-head-on-its-stripe">Tracking: keeping the head on its stripe</a></li>
+<li><a href="#how-distance-along-a-stripe-becomes-timing">How distance along a stripe becomes timing</a></li>
+<li><a href="#the-televisions-response-to-timing-errors">The television&#39;s response to timing errors</a></li>
+<li><a href="#helical-scan-recording-in-detail">Helical-scan recording in detail</a></li>
+<li><a href="#glossary">Glossary</a></li>
+<li><a href="#simplifications-in-the-video">Simplifications in the video</a></li>
+<li><a href="#reference-values">Reference values</a></li>
+<li><a href="#rendering-the-video">Rendering the video</a></li>
+<li><a href="#sources">Sources</a></li>    </ol>
+    </div>
+    <div class="site-links">
+      <p class="site-links-step">
+<a class="step-prior" href="how-a-television-draws-a-picture.html" title="Part 1: How a television draws a picture"><span aria-hidden="true">&larr;</span> Prior video</a><a class="step-next" href="the-time-base-corrector.html" title="Part 3: The time base corrector (TBC)">Next video <span aria-hidden="true">&rarr;</span></a>      </p>
+      <p class="site-links-top"><a class="site-links-home" href="../index.html">Analog video from the ground up</a></p>
+      <ul class="site-links-sections">
+<li><a href="../index.html#explainers" aria-current="true">Explainers</a></li>
+<li><a href="../index.html#measuring-vcrs-tbcs-and-video-processors">Measurements</a></li>
+<li><a href="../index.html#reference">Reference</a></li>
+      </ul>
+    </div>
+
+  </nav>
+  <main id="main">
+    <article>
+      <header class="title">
+<p class="kicker">Part 2</p>        <h1>Why videotape playback wobbles</h1>
+<p class="standfirst">How tape is recorded: along its length for sound, in slanted stripes across it for pictures. How one stripe holds one pass of the picture, and why lines of video come off the tape a little early or late.</p>      </header>
+      <details class="contents">
+        <summary>On this page, and the rest of the site</summary>
+        <ol>
+<li><a href="#video">The video</a></li><li><a href="#the-symptom-a-picture-bent-by-tape-playback">The symptom: a picture bent by tape playback</a></li>
+<li><a href="#head-to-tape-speed-why-the-head-spins">Head-to-tape speed: why the head spins</a></li>
+<li><a href="#helical-scanning-slanted-stripes-on-the-tape">Helical scanning: slanted stripes on the tape</a></li>
+<li><a href="#one-stripe-for-each-field">One stripe for each field</a></li>
+<li><a href="#tracking-keeping-the-head-on-its-stripe">Tracking: keeping the head on its stripe</a></li>
+<li><a href="#how-distance-along-a-stripe-becomes-timing">How distance along a stripe becomes timing</a></li>
+<li><a href="#the-televisions-response-to-timing-errors">The television&#39;s response to timing errors</a></li>
+<li><a href="#helical-scan-recording-in-detail">Helical-scan recording in detail</a></li>
+<li><a href="#glossary">Glossary</a></li>
+<li><a href="#simplifications-in-the-video">Simplifications in the video</a></li>
+<li><a href="#reference-values">Reference values</a></li>
+<li><a href="#rendering-the-video">Rendering the video</a></li>
+<li><a href="#sources">Sources</a></li>        </ol>
+    <div class="site-links">
+      <p class="site-links-step">
+<a class="step-prior" href="how-a-television-draws-a-picture.html" title="Part 1: How a television draws a picture"><span aria-hidden="true">&larr;</span> Prior video</a><a class="step-next" href="the-time-base-corrector.html" title="Part 3: The time base corrector (TBC)">Next video <span aria-hidden="true">&rarr;</span></a>      </p>
+      <p class="site-links-top"><a class="site-links-home" href="../index.html">Analog video from the ground up</a></p>
+      <ul class="site-links-sections">
+<li><a href="../index.html#explainers" aria-current="true">Explainers</a></li>
+<li><a href="../index.html#measuring-vcrs-tbcs-and-video-processors">Measurements</a></li>
+<li><a href="../index.html#reference">Reference</a></li>
+      </ul>
+    </div>
+
+      </details>
+      <figure class="video" id="video">
+        <video controls preload="none" playsinline width="1920" height="1080" poster="../media/helical_scan.jpg">
+          <source src="../media/helical_scan.mp4" type="video/mp4">
+        </video>
+        <div class="acts" role="group" aria-label="Jump to a part of the video">
+<button type="button" data-t="0.0"><span class="act-time">0:00</span> Opening</button>
+<button type="button" data-t="23.0"><span class="act-time">0:23</span> Why the head spins</button>
+<button type="button" data-t="95.23"><span class="act-time">1:35</span> A slanted stripe</button>
+<button type="button" data-t="169.82"><span class="act-time">2:49</span> One stripe, one field</button>
+<button type="button" data-t="235.82"><span class="act-time">3:55</span> Staying on the stripe</button>
+<button type="button" data-t="273.1"><span class="act-time">4:33</span> Distance becomes time</button>
+<button type="button" data-t="360.88"><span class="act-time">6:00</span> What the television does</button>
+        </div>
+        <figcaption>7 min 25 s, silent, with captions on screen.</figcaption>
+      </figure>
+      <div class="prose">
+
+
+<p><a href="how-a-television-draws-a-picture.html">Part 1</a> ended on one idea: a television
+decides <em>where</em> to paint each piece of the picture purely from <em>when</em> it
+arrives. Feed it a signal with perfect timing and the picture is rock steady.</p>
+<p>A videotape cannot give it perfect timing. Play a tape straight into a
+television and anything that ought to be straight up and down, such as the
+edge of a door, comes out a little bent, and the bend
+wanders.⁠<sup class="cite">[<a href="#src-1">1</a>, p. 53; <a href="#src-2">2</a>]</sup> Nothing is wrong with the
+picture that was recorded. What slips is its timing.</p>
+<p>The video at the top of this page builds a toy video recorder and slows it
+down until you can watch it happen. No electronics background is needed. By
+the end you will know how a tape holds a picture, why the heads have to spin,
+and what a <em>time base error</em> is. Fixing it is the job of
+<a href="the-time-base-corrector.html">part 3</a>.</p>
+<p>The page then goes a step further than the video.
+<a href="#helical-scan-recording-in-detail">Helical-scan recording in detail</a> gives the real speeds of broadcast and home
+machines, says what one stripe holds on each, names the kinds of timing error
+as engineers do, says how big they are, and says what a television can and
+cannot follow.</p>
+<p>The toy matches the toy television of part 1: a 9-line picture, with half a
+line coming off the tape each second. The faults it demonstrates are made
+enormous so that you can see them. A real machine's slips in speed are far
+smaller, and still enough to spoil a picture.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=66" rel="noopener">p. 66</a>]</sup></p>
+<h2 id="the-symptom-a-picture-bent-by-tape-playback">The symptom: a picture bent by tape playback</h2>
+<figure><img alt="A steady picture of a white post on gray" decoding="async" height="1080" loading="lazy" src="../assets/img/helical_scan_timing/stills/helical_scan_hook/01_steady_picture.png" width="1920"/><figcaption aria-hidden="true">A steady picture of a white post on gray</figcaption></figure>
+<p>The picture this time is as plain as can be: a white post on a gray
+background. Straight from a camera, it stands perfectly straight.</p>
+<figure><img alt="The same picture off a tape: the post is bent" decoding="async" height="1080" loading="lazy" src="../assets/img/helical_scan_timing/stills/helical_scan_hook/02_wobbling.png" width="1920"/><figcaption aria-hidden="true">The same picture off a tape: the post is bent</figcaption></figure>
+<p>Played back from a tape, the same post bends like a reed in a stream, and the
+bend rolls slowly through the picture. Every line of the picture is intact.
+Each has simply been painted a little too far left or a little too far right.</p>
+<p>To see why, we need to know how the picture got onto the tape.</p>
+<h2 id="head-to-tape-speed-why-the-head-spins">Head-to-tape speed: why the head spins</h2>
+<figure><img alt="A signal being written onto tape as it slides past a head" decoding="async" height="1080" loading="lazy" src="../assets/img/helical_scan_timing/stills/helical_scan_act1/02_one_mark_each.png" width="1920"/><figcaption aria-hidden="true">A signal being written onto tape as it slides past a head</figcaption></figure>
+<p>Start with sound. A tape recorder slides tape past a small electromagnet
+called a head. As the signal rises and falls, the head leaves a magnetic mark
+on the tape: one mark for each rise and fall. Play the tape past the head
+again and the marks turn back into the signal.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=14" rel="noopener">p. 14</a>]</sup></p>
+<figure><img alt="A faster signal: the marks crowd together and fade out" decoding="async" height="1080" loading="lazy" src="../assets/img/helical_scan_timing/stills/helical_scan_act1/04_blurred_away.png" width="1920"/><figcaption aria-hidden="true">A faster signal: the marks crowd together and fade out</figcaption></figure>
+<p>Video changes far faster than sound. A faster signal, written on tape moving
+at the same speed, makes smaller marks, and a head can only make marks so
+small. Below that size they blur into nothing.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=15" rel="noopener">p. 15</a>; <a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=21" rel="noopener">p. 21</a>]</sup></p>
+<figure><img alt="The tape running twelve times faster: the marks are back" decoding="async" height="1080" loading="lazy" src="../assets/img/helical_scan_timing/stills/helical_scan_act1/05_faster_tape.png" width="1920"/><figcaption aria-hidden="true">The tape running twelve times faster: the marks are back</figcaption></figure>
+<p>The cure is to spread the marks out again by moving the tape past the head
+faster. But look at how much faster:⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=15" rel="noopener">p. 15</a>]</sup></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Tape passing the head each second</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sound, on an audio cassette</td>
+<td>1⅞ inches</td>
+</tr>
+<tr>
+<td>Video, on a home video recorder</td>
+<td>220 inches</td>
+</tr>
+</tbody>
+</table></div>
+<p>At 220 inches a second, an hour of video would use about twelve miles of
+tape.</p>
+<p>So a video recorder does something clever. It gets the speed by moving the
+<em>head</em> instead. The head spins, fast, and the tape only has to
+creep.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=14" rel="noopener">p. 14</a>]</sup></p>
+<h2 id="helical-scanning-slanted-stripes-on-the-tape">Helical scanning: slanted stripes on the tape</h2>
+<figure><img alt="A drum with two heads, and the first stripe being laid on the tape" decoding="async" height="1080" loading="lazy" src="../assets/img/helical_scan_timing/stills/helical_scan_act2/03_first_stripe.png" width="1920"/><figcaption aria-hidden="true">A drum with two heads, and the first stripe being laid on the tape</figcaption></figure>
+<p>The heads ride on the rim of a spinning drum. The toy has two, on opposite
+sides: head A in green and head B in violet. The tape is wrapped halfway
+around the drum, and it is wrapped on a slant, like the stripe on a barber's
+pole. (That spiral shape is a helix, which is why engineers call this
+<em>helical scan</em>.)⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=99" rel="noopener">p. 99</a>]</sup></p>
+<p>Because of the slant, a head meets the tape at its bottom edge and leaves at
+its top edge.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=100" rel="noopener">p. 100</a>]</sup> Unwrap the tape and lay it flat, and the path
+the head took is a long, slanted stripe.</p>
+<figure><img alt="Four stripes side by side on the tape" decoding="async" height="1080" loading="lazy" src="../assets/img/helical_scan_timing/stills/helical_scan_act2/05_taking_turns.png" width="1920"/><figcaption aria-hidden="true">Four stripes side by side on the tape</figcaption></figure>
+<p>Meanwhile the tape creeps along, slowly. By the time the next head comes
+round, the tape has moved on by just the width of one stripe, so the new
+stripe lands beside the last one. As one head leaves the tape, the other
+arrives, so nothing is missed.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=99" rel="noopener">p. 99</a>]</sup> The tape fills up with
+slanted stripes, side by side, each one many times longer than the tape is
+wide.</p>
+<h2 id="one-stripe-for-each-field">One stripe for each field</h2>
+<figure><img alt="Playback: the head traces a stripe while the signal plot draws one field" decoding="async" height="1080" loading="lazy" src="../assets/img/helical_scan_timing/stills/helical_scan_act3/02_one_field.png" width="1920"/><figcaption aria-hidden="true">Playback: the head traces a stripe while the signal plot draws one field</figcaption></figure>
+<p>To play the tape back, the heads trace the same stripes and read the signal
+off. The machine is arranged so that one sweep of a head covers exactly one
+<em>field</em>, one of the two passes that make up a picture in
+part 1.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=99" rel="noopener">p. 99</a>]</sup> So one stripe holds one field, the next stripe holds
+the next field, and so on.</p>
+<p>Here is the idea the rest of this post leans on. <strong>Along a stripe, distance is
+time.</strong> The start of the field is at the bottom of the stripe and the end is
+at the top. A point a little further along the stripe is a moment a little
+later in the field. The tape is a ruler, marked off in time.</p>
+<figure><img alt="Ticks along the tape's edge, with one under the fixed head that reads them" decoding="async" height="1080" loading="lazy" src="../assets/img/helical_scan_timing/stills/helical_scan_act3/04_ticks.png" width="1920"/><figcaption aria-hidden="true">Ticks along the tape's edge, with one under the fixed head that reads them</figcaption></figure>
+<p>One more thing is recorded: a row of ticks along the edge of the tape, one for
+every turn of the drum. They are how the machine finds the stripes again when
+the tape is played.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=112" rel="noopener">pp. 112–113</a>]</sup></p>
+<p>A real recorder works the same way, only finer and far
+faster:⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=99" rel="noopener">p. 99</a>; <a href="#src-4">4</a>, <a href="https://www.digiommel.fi/images/Video%20Signal%20Dropouts%20in%20Analog%20VCRs.pdf#page=10" rel="noopener">p. 10</a>]</sup></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>This toy</th>
+<th>A home video recorder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Heads on the drum</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Lines on one stripe</td>
+<td>4½</td>
+<td>262½</td>
+</tr>
+<tr>
+<td>Time for one turn of the drum</td>
+<td>18 seconds</td>
+<td>1/30 of a second</td>
+</tr>
+<tr>
+<td>Slant of a stripe</td>
+<td>about 32°</td>
+<td>about 6°</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="tracking-keeping-the-head-on-its-stripe">Tracking: keeping the head on its stripe</h2>
+<figure><img alt="The tape running at double speed: the head cuts across stripes and the signal breaks up" decoding="async" height="1080" loading="lazy" src="../assets/img/helical_scan_timing/stills/helical_scan_act4/01_between_stripes.png" width="1920"/><figcaption aria-hidden="true">The tape running at double speed: the head cuts across stripes and the signal breaks up</figcaption></figure>
+<p>Everything depends on the head staying on its stripe. In the animation the
+tape speeds up to double its proper speed. Now the stripes slide out from
+under the head as it climbs, and it cuts across them. Each time it crosses
+from one stripe to the next, the signal breaks up into noise.</p>
+<figure><img alt="Back in step: the head is on a stripe again" decoding="async" height="1080" loading="lazy" src="../assets/img/helical_scan_timing/stills/helical_scan_act4/02_back_in_step.png" width="1920"/><figcaption aria-hidden="true">Back in step: the head is on a stripe again</figcaption></figure>
+<p>A real machine guards against this. It watches the ticks along the tape's
+edge and trims the tape's speed until each tick arrives exactly when it
+should. That keeps the head on its stripe.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=113" rel="noopener">p. 113</a>]</sup></p>
+<p>But this guard is slow. It can catch a drift like the one shown here. Small,
+quick slips in speed get through,⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=145" rel="noopener">p. 145</a>]</sup> and they are what the
+rest of this post is about.</p>
+<h2 id="how-distance-along-a-stripe-becomes-timing">How distance along a stripe becomes timing</h2>
+<figure><img alt="One stripe laid out straight, with the signal plotted underneath" decoding="async" height="1080" loading="lazy" src="../assets/img/helical_scan_timing/stills/helical_scan_act5/01_laid_out_straight.png" width="1920"/><figcaption aria-hidden="true">One stripe laid out straight, with the signal plotted underneath</figcaption></figure>
+<p>Lay one stripe out straight, like a ruler. Each cell on the ruler is one line
+of the picture: the dark sliver is its sync pulse, the white block is the
+post. The head reads along the ruler at a steady speed, and underneath, the
+signal it reads is drawn against time.</p>
+<p>The triangles along the top of the plot mark a steady beat: the moments at
+which each line <em>should</em> begin. The faint trace shows where the signal should
+be. With nothing wrong, the bright trace lies exactly on the faint one.</p>
+<figure><img alt="The drum at half speed: each line takes twice as long" decoding="async" height="1080" loading="lazy" src="../assets/img/helical_scan_timing/stills/helical_scan_act5/03_slow_drum.png" width="1920"/><figcaption aria-hidden="true">The drum at half speed: each line takes twice as long</figcaption></figure>
+<p>Now slow the drum to half speed. The head takes twice as long to cross each
+line on the ruler, so each line takes twice as long to come out. Every line
+arrives late, and falls further behind the beat.</p>
+<figure><img alt="A stretched piece of tape: longer cells, longer lines" decoding="async" height="1080" loading="lazy" src="../assets/img/helical_scan_timing/stills/helical_scan_act5/05_stretched_tape.png" width="1920"/><figcaption aria-hidden="true">A stretched piece of tape: longer cells, longer lines</figcaption></figure>
+<p>Stretch the tape and the same thing happens for a different reason. The head
+is back at its proper speed, but the lines themselves are now longer, and a
+longer line takes longer to read.</p>
+<p>Either way the rule is the same. Playback turns distance back into time by
+moving a head along the tape. <strong>Anything that changes a speed or a length
+changes the timing.</strong></p>
+<figure><img alt="Small errors: each line starts a little off its beat" decoding="async" height="1080" loading="lazy" src="../assets/img/helical_scan_timing/stills/helical_scan_act5/08_time_base_error.png" width="1920"/><figcaption aria-hidden="true">Small errors: each line starts a little off its beat</figcaption></figure>
+<p>No machine holds its speeds perfectly, and tape stretches a little as it is
+pulled.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=145" rel="noopener">p. 145</a>]</sup> So in real life every line comes off the tape a
+little early or a little late, by an amount that is always changing. That is
+a <strong>time base error</strong>.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=78" rel="noopener">p. 78</a>]</sup>
+(The "time base" is the steady beat the lines are supposed to keep.)</p>
+<h2 id="the-televisions-response-to-timing-errors">The television's response to timing errors</h2>
+<figure><img alt="The television with perfect timing: the post is straight" decoding="async" height="1080" loading="lazy" src="../assets/img/helical_scan_timing/stills/helical_scan_act6/01_perfect_timing.png" width="1920"/><figcaption aria-hidden="true">The television with perfect timing: the post is straight</figcaption></figure>
+<p>Back to the television from part 1. There, the sync pulse told the dot when
+to go back and start a new line. That is true, but a real set does not obey
+each pulse on the spot. It keeps a steady beat of its own for sweeping the dot
+across the screen, and the sync pulses only steer that beat, slowly. It can
+follow a slow drift in the signal's timing. It cannot jump for one late
+line.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=78" rel="noopener">p. 78</a>]</sup></p>
+<figure><img alt="Late lines land to the right, early lines to the left" decoding="async" height="1080" loading="lazy" src="../assets/img/helical_scan_timing/stills/helical_scan_act6/03_bent.png" width="1920"/><figcaption aria-hidden="true">Late lines land to the right, early lines to the left</figcaption></figure>
+<p>So when a line arrives late, the dot is already part-way across the screen by
+the time that line's picture begins. The whole line is painted a little too
+far to the right. A line that arrives early is painted too far to the left.
+The chart beside the screen marks how late each row's line was, and you can
+see that it matches the picture row for row.</p>
+<p>Anything straight up and down, like the post, comes out bent.</p>
+<figure><img alt="At full speed the bend is a wobble" decoding="async" height="1080" loading="lazy" src="../assets/img/helical_scan_timing/stills/helical_scan_act6/04_a_wobble.png" width="1920"/><figcaption aria-hidden="true">At full speed the bend is a wobble</figcaption></figure>
+<p>Speed the toy back up and the errors keep changing from one picture to the
+next, so the bend moves. That is the wobble we started with.</p>
+<p>The cure is a machine called a <strong>time base corrector</strong>. It takes each line as
+it arrives, early or late, and sends it out again exactly on a steady
+beat.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=81" rel="noopener">p. 81</a>]</sup> How it does that is part 3.</p>
+<h2 id="helical-scan-recording-in-detail">Helical-scan recording in detail</h2>
+<p>The video stops at the idea: along a stripe, distance is time. This part
+adds real figures and the engineers' names. Most of the figures come from a
+book by the builders of broadcast recorders, so each is labeled with its
+machine. A broadcast machine's figure is not a home recorder's.</p>
+<h3 id="head-speed-and-recorded-wavelength">Head speed and recorded wavelength</h3>
+<p>The length of one mark on the tape (engineers call it the <strong>wavelength</strong>) is
+the speed of the head over the tape divided by the signal's
+frequency:⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=15" rel="noopener">p. 15</a>]</sup></p>
+<pre><code>wavelength = speed / frequency
+</code></pre>
+<p>The quadruplex recorder, the 2-inch broadcast machine of
+1956,⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=64" rel="noopener">p. 64</a>]</sup> writes at 1,500 inches per second and records up to
+15 MHz: its shortest mark is 100 millionths of an inch. Type C, the 1-inch
+broadcast format that followed:⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=66" rel="noopener">p. 66</a>]</sup> 1,000 inches per second,
+the same 15 MHz, 70 millionths. "Consumer video": 220 inches per second, up
+to 7 MHz, 30 millionths. An audio cassette: 1⅞ inches per second, 20 kHz, 94
+millionths.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=15" rel="noopener">p. 15</a>]</sup></p>
+<p>So a home recorder's marks are a third the size of a cassette's, from a head
+moving over a hundred times as fast. The tape itself can crawl: 15 inches
+per second on the quadruplex machine.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=64" rel="noopener">p. 64</a>]</sup></p>
+<h3 id="what-one-track-holds-on-real-formats">What one track holds on real formats</h3>
+<p>Engineers call a stripe a <strong>track</strong>. On the toy, and on VHS, one track holds
+one field,⁠<sup class="cite">[<a href="#src-4">4</a>, <a href="https://www.digiommel.fi/images/Video%20Signal%20Dropouts%20in%20Analog%20VCRs.pdf#page=9" rel="noopener">p. 9</a>]</sup> called <strong>field per scan</strong>.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=99" rel="noopener">p. 99</a>]</sup> The
+quadruplex machine's four heads swept straight across the tape, 240 turns a
+second,⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=64" rel="noopener">p. 64</a>]</sup> and a track held only 16 or 17
+lines.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=79" rel="noopener">p. 79</a>]</sup> One-inch Type C is field per
+scan.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=66" rel="noopener">p. 66</a>]</sup> Its track is over 16 inches
+long,⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=129" rel="noopener">p. 129</a>]</sup> at 2.34 degrees to the tape's
+edge.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=67" rel="noopener">p. 67</a>]</sup> A VHS track lies at about 6
+degrees.⁠<sup class="cite">[<a href="#src-4">4</a>, <a href="https://www.digiommel.fi/images/Video%20Signal%20Dropouts%20in%20Analog%20VCRs.pdf#page=10" rel="noopener">p. 10</a>]</sup></p>
+<p>Where one head hands over to the next, the timing can
+jump.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=105" rel="noopener">p. 105</a>]</sup> On a quadruplex machine that came every 16 or 17
+lines.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=79" rel="noopener">p. 79</a>]</sup> Helical machines are "relatively free of sharp time discontinuities
+in the active part of the picture."⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=81" rel="noopener">p. 81</a>]</sup> On a two-headed drum
+the tape is wrapped slightly more than halfway around, so the heads change
+while both touch it, "such that no dropout occurs".⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=99" rel="noopener">p. 99</a>]</sup> A maker
+of decoder chips, writing about home recorders, reports the opposite: at the
+change of heads "all video and synchronization is lost", and the top of the
+picture bends ("top curl").⁠<sup class="cite">[<a href="#src-5">5</a>, <a href="https://web.archive.org/web/20140308200950/http://www.analog.com/static/imported-files/application_notes/237557357AN_850.pdf#page=5" rel="noopener">p. 5</a>]</sup> The software decoder vhs-decode
+looks for the change at the bottom of each field.⁠<sup class="cite">[<a href="#src-6">6</a>]</sup></p>
+<h3 id="names-for-the-errors-time-base-error-and-jitter">Names for the errors: time base error and jitter</h3>
+<p>All of a tape's timing error together is called <strong>time base
+error</strong>.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=78" rel="noopener">p. 78</a>]</sup></p>
+<p><strong>Jitter</strong> is the part from line to line: each line starts a little early or
+late. A servicing textbook on home machines: "Dragging the video tape
+through a mechanical system causes timing errors in line syncs, called
+jitter".⁠<sup class="cite">[<a href="#src-1">1</a>, p. 53]</sup></p>
+<p><strong>Velocity error</strong> is the part inside a line. When the head's speed over the
+tape differs between recording and playback, a line comes out too long or
+too short.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=83" rel="noopener">p. 83</a>; <a href="#src-1">1</a>, p. 53]</sup> A machine can check its timing
+only at each sync pulse, so the error builds along the line and is greatest
+at the right-hand edge of the picture.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=79" rel="noopener">p. 79</a>]</sup> Jitter makes upright
+edges jagged on the left of the picture, velocity error on the
+right.⁠<sup class="cite">[<a href="#src-1">1</a>, p. 53]</sup></p>
+<p><strong>Skew</strong> is a jump where the heads change over. On quadruplex machines a
+tape guide out of place caused "a particularly objectionable time
+disturbance called skewing".⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=78" rel="noopener">p. 78</a>]</sup></p>
+<p>A repairer's note on home recorders puts the errors down to "changing tape
+tension, friction, and inherent imperfections in the servos" (the control
+loops).⁠<sup class="cite">[<a href="#src-7">7</a>]</sup></p>
+<h3 id="size-of-the-errors">Size of the errors</h3>
+<p>On early quadruplex machines, what the machine's own control loops left
+"was on the order of a few microseconds".⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=78" rel="noopener">p. 78</a>]</sup> A line lasts
+63.556 µs,⁠<sup class="cite">[<a href="#src-8">8</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=9" rel="noopener">p. 9</a>]</sup> so that is a few hundredths of a line. Checking
+every line's sync pulse, not one pulse a field, brought the slow part under
+1 µs.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=79" rel="noopener">p. 79</a>]</sup></p>
+<p>Helical machines, the family of the toy and of home recorders, were worse. A
+head reads a whole field in one pass, and the error "accumulated for an
+entire field", so a corrector needed "a correction range of tens of
+microseconds".⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=79" rel="noopener">pp. 79–81</a>]</sup> That all but kept them out of
+broadcasting until 1973.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=66" rel="noopener">p. 66</a>]</sup></p>
+<p>For home recorders the sources behind this page give no figure. A maker of
+broadcast decoders says only that VHS, S-VHS, Hi8 and U-matic "can exhibit a
+far greater degree of instability" than broadcast
+machines.⁠<sup class="cite">[<a href="#src-9">9</a>, <a href="https://web.archive.org/web/20060321214825/http://www.snellwilcox.com/knowledge_center/engineering_guides/compositedecoder_wp.pdf#page=2" rel="noopener">p. 2</a>]</sup></p>
+<h3 id="what-a-television-can-follow">What a television can follow</h3>
+<p>Real sets of the first videotape years kept time with a <strong>phase-locked
+oscillator</strong>: a steady beat that the sync pulses only steer. It shrugs off
+noise, but such sets "could follow a slowly changing phase, but not a
+rapidly varied one."⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=78" rel="noopener">p. 78</a>]</sup> So a television hides the slow part of
+a tape's error and shows the quick part.</p>
+<p>Color asks for far more: timing "orders of magnitude" steadier than a
+mechanism can hold.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=78" rel="noopener">p. 78</a>]</sup> On quadruplex machines an error under
+30 ns "was adequate for monochrome, but not for color", and one more
+corrector brought it to about 4 ns.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=79" rel="noopener">p. 79</a>]</sup> Home recorders get
+around this by handling the color separately
+(<a href="fitting-a-color-picture-onto-tape.html">appendix D</a>).⁠<sup class="cite">[<a href="#src-9">9</a>, <a href="https://web.archive.org/web/20060321214825/http://www.snellwilcox.com/knowledge_center/engineering_guides/compositedecoder_wp.pdf#page=2" rel="noopener">p. 2</a>]</sup> What comes out is "relatively
+stable chrominance encoded with relatively unstable luminance": steady color
+on an unsteady picture.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=90" rel="noopener">p. 90</a>]</sup></p>
+<p>Such a signal can be watched,⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=90" rel="noopener">p. 90</a>]</sup> but it cannot be mixed with
+other pictures in a studio,⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=79" rel="noopener">p. 79</a>]</sup> and a
+<a href="comb-filters.html">comb filter</a> cannot work on
+it.⁠<sup class="cite">[<a href="#src-10">10</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=36" rel="noopener">p. 36</a>]</sup> Putting every line back on the beat is the job of the
+time base corrector, in <a href="the-time-base-corrector.html">part 3</a>.</p>
+<h2 id="glossary">Glossary</h2>
+<p>The video uses plain words. If you read further you will meet these:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>In the video</th>
+<th>The engineers' word</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a mark on the tape</td>
+<td>one wavelength of the recorded signal</td>
+<td><span class="cite-named"><a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=15" rel="noopener">p. 15</a></span></td>
+</tr>
+<tr>
+<td>the drum</td>
+<td>the scanner, or head drum; on a quadruplex machine, the headwheel</td>
+<td><span class="cite-named"><a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=99" rel="noopener">p. 99</a>; <a href="#src-1">Beeching, <em>Video and Camcorder Servicing and Technology</em></a>, p. 53; <a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=78" rel="noopener">p. 78</a></span></td>
+</tr>
+<tr>
+<td>a stripe</td>
+<td>a video track</td>
+<td><span class="cite-named"><a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=99" rel="noopener">p. 99</a></span></td>
+</tr>
+<tr>
+<td>the slant of a stripe</td>
+<td>the track angle</td>
+<td><span class="cite-named"><a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=100" rel="noopener">p. 100</a></span></td>
+</tr>
+<tr>
+<td>the tape wrapped halfway around the drum</td>
+<td>half-wrap</td>
+<td><span class="cite-named"><a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=99" rel="noopener">p. 99</a></span></td>
+</tr>
+<tr>
+<td>one stripe, one field</td>
+<td>field per scan</td>
+<td><span class="cite-named"><a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=99" rel="noopener">p. 99</a></span></td>
+</tr>
+<tr>
+<td>the speed of the head over the tape</td>
+<td>writing speed, or head-to-tape speed</td>
+<td><span class="cite-named"><a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=99" rel="noopener">p. 99</a></span></td>
+</tr>
+<tr>
+<td>the heads taking turns</td>
+<td>head switching</td>
+<td><span class="cite-named"><a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=105" rel="noopener">p. 105</a>; <a href="#src-5">Analog Devices, AN-850</a>, <a href="https://web.archive.org/web/20140308200950/http://www.analog.com/static/imported-files/application_notes/237557357AN_850.pdf#page=5" rel="noopener">p. 5</a></span></td>
+</tr>
+<tr>
+<td>the ticks along the tape's edge</td>
+<td>the control track</td>
+<td><span class="cite-named"><a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=112" rel="noopener">pp. 112–113</a></span></td>
+</tr>
+<tr>
+<td>the guard that trims the tape's speed</td>
+<td>the capstan servo</td>
+<td><span class="cite-named"><a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=112" rel="noopener">pp. 112–113</a></span></td>
+</tr>
+<tr>
+<td>a line that starts early or late</td>
+<td>time base error; from one line to the next, jitter</td>
+<td><span class="cite-named"><a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=78" rel="noopener">p. 78</a>; <a href="#src-1">Beeching, <em>Video and Camcorder Servicing and Technology</em></a>, p. 53</span></td>
+</tr>
+<tr>
+<td>a line that comes out too long or too short</td>
+<td>velocity error</td>
+<td><span class="cite-named"><a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=83" rel="noopener">p. 83</a></span></td>
+</tr>
+<tr>
+<td>the television's own steady beat</td>
+<td>a phase-locked oscillator</td>
+<td><span class="cite-named"><a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=78" rel="noopener">p. 78</a></span></td>
+</tr>
+</tbody>
+</table></div>
+<p>The capstan is the turning shaft that pulls the tape along, and a servo is a
+control loop: it measures an error and acts to make it
+smaller.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=108" rel="noopener">p. 108</a>; <a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=113" rel="noopener">p. 113</a>]</sup></p>
+<h2 id="simplifications-in-the-video">Simplifications in the video</h2>
+<p>The animation is a faithful miniature, but a miniature all the same.</p>
+<ul>
+<li><strong>The demonstrated faults are huge.</strong> A drum at half speed, tape running at
+double speed and tape stretched to one and a half times its length. Real
+slips are tiny fractions of these: even a timing error of tens of
+microseconds, built up over one field, is a speed out by a few parts in a
+thousand.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=79" rel="noopener">pp. 79–81</a>; <a href="#src-8">8</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=13" rel="noopener">p. 13</a>]</sup> They are drawn large so
+that they can be seen.</li>
+<li><strong>The everyday wobble is nearer to life.</strong> The toy's lines are up to an
+eighth of a line early or late. An eighth of a real line is about
+8 µs,⁠<sup class="cite">[<a href="#src-8">8</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=9" rel="noopener">p. 9</a>]</sup> and the broadcast machines under
+<a href="#size-of-the-errors">Size of the errors</a> were out by a few
+microseconds to tens of microseconds. What the toy overstates is how much
+of that reaches the screen, because its television follows none of it.</li>
+<li><strong>Far fewer lines, far slower.</strong> 4½ lines on a stripe and a drum that turns
+once in 18 seconds, against 262½ lines and 30 turns a
+second.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=99" rel="noopener">p. 99</a>]</sup></li>
+<li><strong>Stripes are fat and steep.</strong> The toy's stripes slant at about 32 degrees.
+On a VHS tape the slant is about 6 degrees⁠<sup class="cite">[<a href="#src-4">4</a>, <a href="https://www.digiommel.fi/images/Video%20Signal%20Dropouts%20in%20Analog%20VCRs.pdf#page=10" rel="noopener">p. 10</a>]</sup> and the stripes
+are far finer: the heads most home recorders use can write a stripe under a
+thousandth of an inch wide.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=53" rel="noopener">p. 53</a>]</sup></li>
+<li><strong>How the signal is put on the tape is skipped.</strong> A real recorder does not
+write the picture voltage directly as marks. It first turns it into a form
+better suited to tape.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=14" rel="noopener">p. 14</a>]</sup> That changes nothing about the
+timing story, so it is left out.</li>
+<li><strong>Sound is skipped, and so is color.</strong> A real tape carries
+both.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=64" rel="noopener">p. 64</a>; <a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=90" rel="noopener">p. 90</a>]</sup></li>
+<li><strong>The writing demonstration is a sketch.</strong> In the act "Why the head spins" the fast
+signal is 12 times faster than the slow one. Real video changes hundreds of
+times faster than sound (7 million swings a second against 20
+thousand),⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=15" rel="noopener">p. 15</a>]</sup> and the reason small marks are lost is put very
+simply.</li>
+<li><strong>The control ticks do only one job.</strong> Real machines use them in more ways,
+and use more than one control loop to hold the drum and the tape in
+step.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=112" rel="noopener">pp. 112–113</a>]</sup></li>
+<li><strong>The fast tape is shown as lost signal only.</strong> In the act "Staying on the stripe"
+the drum is left alone, so the lines stay on time while the head wanders.
+On a real machine the two faults mix.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=88" rel="noopener">p. 88</a>]</sup></li>
+<li><strong>In the act "Distance becomes time" every line is the same,</strong> so that the faint
+"on time" trace can stand still while the live one slips against it. The
+ruler shows three lines at a time, not a whole stripe of four and a half,
+which is why its head is drawn in white rather than in the color of the
+head on the drum. The slow drum and the stretch are each sized to cost
+exactly three lines, so the ruler and the plot line up again afterward.</li>
+<li><strong>The television keeps a perfectly rigid beat.</strong> A real set's beat is
+steered slowly by the sync pulses, so it follows slow changes in timing and
+only the quick ones show.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=78" rel="noopener">p. 78</a>]</sup> The toy's beat never moves at
+all.</li>
+<li><strong>The wobble is tidy.</strong> The toy's small errors are two smooth swings, timed
+so that the bend holds still when slowed down and rolls slowly at full
+speed. Real errors are less regular.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=78" rel="noopener">p. 78</a>]</sup></li>
+</ul>
+<h2 id="reference-values">Reference values</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Value</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Speed of head over tape, home video recorder</td>
+<td>220 inches per second ("Consumer Video" in the book's Table 1)</td>
+<td><span class="cite-named"><a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=15" rel="noopener">p. 15</a></span></td>
+</tr>
+<tr>
+<td>Tape speed, audio cassette</td>
+<td>1⅞ inches per second</td>
+<td><span class="cite-named"><a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=15" rel="noopener">p. 15</a></span></td>
+</tr>
+<tr>
+<td>Fastest signal each must record</td>
+<td>video 7 million swings a second (7 MHz); cassette sound 20 thousand (20 kHz)</td>
+<td><span class="cite-named"><a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=15" rel="noopener">p. 15</a></span></td>
+</tr>
+<tr>
+<td>Why the head must move fast</td>
+<td>the shortest mark a head can make and read sets the speed needed</td>
+<td><span class="cite-named"><a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=14" rel="noopener">pp. 14–15</a>; <a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=21" rel="noopener">p. 21</a></span></td>
+</tr>
+<tr>
+<td>Length of one mark</td>
+<td>wavelength = speed / frequency</td>
+<td><span class="cite-named"><a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=15" rel="noopener">p. 15</a></span></td>
+</tr>
+<tr>
+<td>Shortest mark, home video recorder and audio cassette</td>
+<td>30 and 94 millionths of an inch</td>
+<td><span class="cite-named"><a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=15" rel="noopener">p. 15</a></span></td>
+</tr>
+<tr>
+<td>Quadruplex (broadcast, 2-inch tape): speed of head over tape</td>
+<td>1,500 inches per second in the book's table, 1,550 in its chapter on the machine; up to 15 MHz; shortest mark 100 millionths of an inch</td>
+<td><span class="cite-named"><a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=15" rel="noopener">p. 15</a>; <a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=64" rel="noopener">p. 64</a></span></td>
+</tr>
+<tr>
+<td>Quadruplex: heads, wheel and tape</td>
+<td>four heads; 240 turns a second (60 Hz systems); tape at 15 inches per second; first shown in 1956</td>
+<td><span class="cite-named"><a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=64" rel="noopener">p. 64</a></span></td>
+</tr>
+<tr>
+<td>Type C (broadcast, 1-inch tape): speed of head over tape</td>
+<td>1,000 inches per second; up to 15 MHz; shortest mark 70 millionths of an inch</td>
+<td><span class="cite-named"><a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=15" rel="noopener">p. 15</a>; <a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=66" rel="noopener">p. 66</a></span></td>
+</tr>
+<tr>
+<td>Tape wrapped on a slant around a drum; slanted stripes</td>
+<td>"the tracks are laid diagonally across the tape"</td>
+<td><span class="cite-named"><a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=64" rel="noopener">p. 64</a>; <a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=99" rel="noopener">p. 99</a></span></td>
+</tr>
+<tr>
+<td>Two heads, half-wrap, one field per stripe</td>
+<td>drum turns 30 times a second (525-line systems)</td>
+<td><span class="cite-named"><a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=99" rel="noopener">pp. 99–100</a></span></td>
+</tr>
+<tr>
+<td>Half-wrap in cassette machines</td>
+<td>"used almost universally in cassette-loaded systems"</td>
+<td><span class="cite-named"><a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=99" rel="noopener">p. 99</a></span></td>
+</tr>
+<tr>
+<td>Lines on one stripe</td>
+<td>262½ (field per scan)</td>
+<td><span class="cite-named"><a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=100" rel="noopener">p. 100</a></span></td>
+</tr>
+<tr>
+<td>On VHS, one stripe is one field</td>
+<td>"each video track or video field"</td>
+<td><span class="cite-named"><a href="#src-4">Backman, <em>Video Signal Dropouts in Analog VCRs</em></a>, <a href="https://www.digiommel.fi/images/Video%20Signal%20Dropouts%20in%20Analog%20VCRs.pdf#page=9" rel="noopener">p. 9</a></span></td>
+</tr>
+<tr>
+<td>Slant of a stripe on VHS</td>
+<td>about 6 degrees</td>
+<td><span class="cite-named"><a href="#src-4">Backman, <em>Video Signal Dropouts in Analog VCRs</em></a>, <a href="https://www.digiommel.fi/images/Video%20Signal%20Dropouts%20in%20Analog%20VCRs.pdf#page=10" rel="noopener">p. 10</a></span></td>
+</tr>
+<tr>
+<td>Lines on one quadruplex stripe</td>
+<td>16 or 17</td>
+<td><span class="cite-named"><a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=79" rel="noopener">p. 79</a></span></td>
+</tr>
+<tr>
+<td>A Type C stripe</td>
+<td>2.34 degrees to the tape's edge; over 16 inches long</td>
+<td><span class="cite-named"><a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=67" rel="noopener">p. 67</a>; <a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=129" rel="noopener">p. 129</a></span></td>
+</tr>
+<tr>
+<td>Where the heads change over</td>
+<td>the wrap is "slightly greater than 180° to provide some overlap"; errors in the heads' positions "will result in step-errors in video timing"</td>
+<td><span class="cite-named"><a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=99" rel="noopener">p. 99</a>; <a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=105" rel="noopener">p. 105</a></span></td>
+</tr>
+<tr>
+<td>The change of heads on a home recorder</td>
+<td>"When head switching occurs, all video and synchronization is lost."; looked for in the "headswitching area (bottom of field)"</td>
+<td><span class="cite-named"><a href="#src-5">Analog Devices, AN-850</a>, <a href="https://web.archive.org/web/20140308200950/http://www.analog.com/static/imported-files/application_notes/237557357AN_850.pdf#page=5" rel="noopener">p. 5</a>; <a href="#src-6">vhs-decode, <code>chroma.py</code></a></span></td>
+</tr>
+<tr>
+<td>Ticks along the tape's edge (the "control track")</td>
+<td>one cycle per turn of the drum; used to steer the tape's speed</td>
+<td><span class="cite-named"><a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=113" rel="noopener">p. 113</a>; <a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=116" rel="noopener">p. 116</a></span></td>
+</tr>
+<tr>
+<td>The tape-speed guard is slow</td>
+<td>it acts only on changes slower than a few tens of times a second</td>
+<td><span class="cite-named"><a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=145" rel="noopener">p. 145</a></span></td>
+</tr>
+<tr>
+<td>The part of the guard that reads the ticks</td>
+<td>follows changes up to about 5 a second on one-inch helical machines, 10 to 15 on quadruplex</td>
+<td><span class="cite-named"><a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=115" rel="noopener">p. 115</a></span></td>
+</tr>
+<tr>
+<td>Tape stretches when the pull on it changes</td>
+<td>"Tape is a flexible medium"</td>
+<td><span class="cite-named"><a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=145" rel="noopener">p. 145</a></span></td>
+</tr>
+<tr>
+<td>Jitter</td>
+<td>"timing errors in line syncs, called jitter"</td>
+<td><span class="cite-named"><a href="#src-1">Beeching, <em>Video and Camcorder Servicing and Technology</em></a>, p. 53</span></td>
+</tr>
+<tr>
+<td>Velocity error</td>
+<td>"the difference in the effective head-to-tape speed between record and playback"; greatest "at the right edge of the picture"</td>
+<td><span class="cite-named"><a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=83" rel="noopener">p. 83</a>; <a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=79" rel="noopener">p. 79</a></span></td>
+</tr>
+<tr>
+<td>Skew (quadruplex)</td>
+<td>"a particularly objectionable time disturbance called skewing"</td>
+<td><span class="cite-named"><a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=78" rel="noopener">p. 78</a></span></td>
+</tr>
+<tr>
+<td>Causes in a home recorder</td>
+<td>"changing tape tension, friction, and inherent imperfections in the servos"</td>
+<td><span class="cite-named"><a href="#src-7">Sencore Tech Tip 198</a></span></td>
+</tr>
+<tr>
+<td>Error left by the first quadruplex control loops</td>
+<td>"on the order of a few microseconds"; under 1 µs once every line's sync pulse was compared</td>
+<td><span class="cite-named"><a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=78" rel="noopener">pp. 78–79</a></span></td>
+</tr>
+<tr>
+<td>Error of helical machines</td>
+<td>builds up over a whole field; "a correction range of tens of microseconds"</td>
+<td><span class="cite-named"><a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=79" rel="noopener">pp. 79–81</a></span></td>
+</tr>
+<tr>
+<td>Home formats (VHS, S-VHS, Hi8, U-matic)</td>
+<td>"can exhibit a far greater degree of instability"; no figure</td>
+<td><span class="cite-named"><a href="#src-9">Snell &amp; Wilcox, <em>Ultimate Quality Composite Decoding</em></a>, <a href="https://web.archive.org/web/20060321214825/http://www.snellwilcox.com/knowledge_center/engineering_guides/compositedecoder_wp.pdf#page=2" rel="noopener">p. 2</a></span></td>
+</tr>
+<tr>
+<td>One line lasts; one field lasts</td>
+<td>63.556 µs; 16.6833 ms</td>
+<td><span class="cite-named"><a href="#src-8">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=9" rel="noopener">p. 9</a>; <a href="#src-8">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=13" rel="noopener">p. 13</a></span></td>
+</tr>
+<tr>
+<td>A television follows slow timing changes, not quick ones</td>
+<td>"They could follow a slowly changing phase, but not a rapidly varied one."</td>
+<td><span class="cite-named"><a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=78" rel="noopener">p. 78</a></span></td>
+</tr>
+<tr>
+<td>"Top curl"</td>
+<td>"lock in errors in the downstream HSYNC PLL" after the heads change</td>
+<td><span class="cite-named"><a href="#src-5">Analog Devices, AN-850</a>, <a href="https://web.archive.org/web/20140308200950/http://www.analog.com/static/imported-files/application_notes/237557357AN_850.pdf#page=5" rel="noopener">p. 5</a></span></td>
+</tr>
+<tr>
+<td>Color needs steadier timing (quadruplex)</td>
+<td>under 30 ns "was adequate for monochrome, but not for color"; about 4 ns with one more corrector</td>
+<td><span class="cite-named"><a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=79" rel="noopener">p. 79</a></span></td>
+</tr>
+<tr>
+<td>What a home recorder (a "color-under" machine) puts out</td>
+<td>"relatively stable chrominance encoded with relatively unstable luminance"; it can be watched "without the use of a timebase corrector"</td>
+<td><span class="cite-named"><a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=90" rel="noopener">p. 90</a>; <a href="#src-9">Snell &amp; Wilcox, <em>Ultimate Quality Composite Decoding</em></a>, <a href="https://web.archive.org/web/20060321214825/http://www.snellwilcox.com/knowledge_center/engineering_guides/compositedecoder_wp.pdf#page=2" rel="noopener">p. 2</a></span></td>
+</tr>
+<tr>
+<td>What cannot use an unsteady signal</td>
+<td>"Line and field based separation cannot be used on PAL or NTSC signals unless they are perfectly stable."</td>
+<td><span class="cite-named"><a href="#src-10">Watkinson, <em>The Engineer's Guide to Decoding &amp; Encoding</em></a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=36" rel="noopener">p. 36</a></span></td>
+</tr>
+<tr>
+<td>Helical recorders were hardly used on the air, because of their timing, until digital correctors arrived</td>
+<td>1973</td>
+<td><span class="cite-named"><a href="#src-3">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=66" rel="noopener">p. 66</a></span></td>
+</tr>
+<tr>
+<td>Lines per frame, line rate</td>
+<td>525; 15,734.26 lines per second</td>
+<td><span class="cite-named"><a href="#src-8">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a></span></td>
+</tr>
+</tbody>
+</table></div>
+<p>"An hour of video would use about twelve miles of tape" is arithmetic on the
+first row: 220 inches a second for 3,600 seconds is 792,000 inches, or 12.5
+miles.</p>
+<p>An eighth of a line is 63.556 µs divided by 8, or 7.9 µs. Tens of
+microseconds in one field of 16,683 µs is between about one and five parts
+in a thousand.</p>
+<p>The vhs-decode pages and the Sencore note were read on 22 December 2026.</p>
+<p>The project's reference index (see <code>docs/reference_index.md</code>) has the page
+text and the figures behind each of these.</p>
+<h2 id="rendering-the-video">Rendering the video</h2>
+<pre><code class="language-bash">./venv/bin/python viz/helical_scan.py --help
+./venv/bin/python viz/helical_scan.py --quality draft        # a quick look at the whole video
+./venv/bin/python viz/helical_scan.py --jobs 3               # the full 1080p video
+./venv/bin/python viz/helical_scan.py --act 5 --drum 0.7 --stretch 2 --quality medium   # other fault sizes
+./venv/bin/python viz/helical_scan.py --pace 1 --quality medium    # a brisker cut, to compare
+./venv/bin/python viz/helical_scan.py --act capstone --frames 4    # the machine alone, for looping
+</code></pre>
+<p><code>--tape</code>, <code>--drum</code>, <code>--stretch</code> and <code>--wobble</code> set how big each fault is.
+<code>--hz</code> sets how fast the toy runs and <code>--pace</code> how long each sentence stays
+up. The design and storyboard are in
+<a href="https://github.com/digitalmacgyver/analog-video-explained/blob/main/viz/helical_scan_project_plan.md" rel="noopener"><code>viz/helical_scan_project_plan.md</code></a>,
+and the narration is in <a href="https://github.com/digitalmacgyver/analog-video-explained/blob/main/blogs/helical_scan_timing/script.md" rel="noopener"><code>script.md</code></a>.</p>
+
+      </div>
+      <section class="sources-block" aria-labelledby="sources">
+        <h2 id="sources">Sources</h2>
+        <p class="sources-note">Page numbers are those of the copies in this project's reference library, counted from the first page of the file. Where a linked copy numbers its pages differently, the link opens the right page. Every source the series uses is on the <a href="../reference/sources.html">sources page</a>.</p>
+<ol class="sources">
+<li id="src-1"><span class="source-cite">Beeching, Steve. <em>Video and Camcorder Servicing and Technology.</em> Fifth edition. Newnes, 2001. Chapter 3, pp. 52-53.</span> <a class="source-link" href="https://shop.elsevier.com/books/video-and-camcorder-servicing-and-technology/beeching/978-0-08-052051-3" rel="noopener">Read it at the publisher</a> (paid access). <span class="source-pages">Cited here: p. 53. Page numbers are the book&#x27;s own.</span></li>
+<li id="src-2"><span class="source-cite">vhs-decode project. <em>Wiki: File &amp; Data Formats.</em></span> <a class="source-link" href="https://github.com/oyvindln/vhs-decode/wiki/File-&amp;-Data-Formats" rel="noopener">Read it at the project&#x27;s own pages</a>.</li>
+<li id="src-3"><span class="source-cite">Ginsburg, Charles P., ed. <em>Videotape Recording.</em> Ampex Corporation, February 1986.</span> <a class="source-link" href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf" rel="noopener">Read it at World Radio History</a>. <span class="source-pages">Cited here: pp. 14, 14–15, 15, 21, 53, 64, 66, 67, 78, 78–79, 79, 79–81, 81, 83, 88, 90, 99, 99–100, 100, 105, 108, 112–113, 113, 115, 116, 129, 145. The printed page number is ours less 5.</span></li>
+<li id="src-4"><span class="source-cite">Backman, Leo E. <em>Video Signal Dropouts in Analog VCRs: Dropout origins, concealment and compensator comparison.</em> DigiOmmel &amp; Co., undated (the file is dated 2016).</span> <a class="source-link" href="https://www.digiommel.fi/images/Video%20Signal%20Dropouts%20in%20Analog%20VCRs.pdf" rel="noopener">Read it at the publisher</a>. <span class="source-pages">Cited here: pp. 9, 10.</span></li>
+<li id="src-5"><span class="source-cite">Kearney, Frank. <em>AN-850: Adaptive Digital Line Length Tracking (ADLLT).</em> Analog Devices application note, revision 0, July 2006.</span> <a class="source-link" href="https://web.archive.org/web/20140308200950/http://www.analog.com/static/imported-files/application_notes/237557357AN_850.pdf" rel="noopener">Read it at the Internet Archive</a>. <span class="source-pages">Cited here: p. 5.</span></li>
+<li id="src-6"><span class="source-cite">vhs-decode project. <em>vhsdecode/chroma.py</em> (source code), commit 15e480a.</span> <a class="source-link" href="https://github.com/oyvindln/vhs-decode/blob/15e480ac00941d135f283fbfa1b98dd420097a74/vhsdecode/chroma.py" rel="noopener">Read it at the project&#x27;s own pages</a>.</li>
+<li id="src-7"><span class="source-cite">Sencore. <em>Tech Tip #198: Troubleshooting VCR Chroma Circuits Using the VC93.</em> Form 4802, undated.</span> <a class="source-link" href="https://archive.org/download/tech-tip-index-6-93/TT198p%20-%20Troubleshooting%20VCR%20Chroma%20Circuits%20Using%20The%20VC93.pdf" rel="noopener">Read it at the Internet Archive</a>.</li>
+<li id="src-8"><span class="source-cite">Society of Motion Picture and Television Engineers. <em>SMPTE 170M-2004: Television: Composite Analog Video Signal: NTSC for Studio Applications.</em> 2004 (now listed as SMPTE ST 170:2004).</span> <a class="source-link" href="https://doi.org/10.5594/SMPTE.ST170.2004" rel="noopener">Read it at the publisher</a>. <span class="source-pages">Cited here: pp. 8, 9, 13.</span></li>
+<li id="src-9"><span class="source-cite">Schiller, Richard. <em>The Use of Ultimate Quality Composite Decoding: The Snell &amp; Wilcox IQDAMDA and IQDAMDD.</em> Snell &amp; Wilcox white paper, reference 0150/06/02, about 2002.</span> <a class="source-link" href="https://web.archive.org/web/20060321214825/http://www.snellwilcox.com/knowledge_center/engineering_guides/compositedecoder_wp.pdf" rel="noopener">Read it at the Internet Archive</a>. <span class="source-pages">Cited here: p. 2.</span></li>
+<li id="src-10"><span class="source-cite">Watkinson, John. <em>The Engineer's Guide to Decoding &amp; Encoding.</em> Snell &amp; Wilcox, 1994.</span> <a class="source-link" href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf" rel="noopener">Read it at the Internet Archive</a>. <span class="source-pages">Cited here: p. 36. The printed page number is ours less 3.</span></li>
+</ol>
+      </section>
+      <nav class="onward" aria-labelledby="see-also">
+        <h2 id="see-also">See also</h2>
+        <ul>
+<li><span class="onward-why">Next</span> <a href="the-time-base-corrector.html">The time base corrector (TBC)</a><span class="onward-what">A device that makes every line wait, then sends them on at a steady beat. What it can and cannot repair, and how it patches a gap.</span></li>
+<li><span class="onward-why">Before this</span> <a href="how-a-television-draws-a-picture.html">How a television draws a picture</a><span class="onward-what">One wire and one moving dot. How a changing voltage becomes lines, two interlaced passes and a picture.</span></li>
+<li><span class="onward-why">All pages</span> <a href="../index.html">Analog video from the ground up</a></li>
+        </ul>
+      </nav>
+    </article>
+  </main>
+</div>
+<footer class="site-foot">
+  <p><a href="../index.html">Analog video from the ground up</a>. Every figure is cited: see the <a href="../reference/sources.html">sources</a>. The plain words and the engineers' words are in the <a href="../reference/glossary.html">glossary</a>.</p>
+<p>The animations are made with <a href="https://www.manim.community/" rel="noopener">Manim</a>. Code, plans and article sources: <a href="https://github.com/digitalmacgyver/analog-video-explained" rel="noopener">github.com/digitalmacgyver/analog-video-explained</a>.</p><p>The articles, the videos and the code are free to reuse under the MIT License. Quoted passages, the test chart and the scene from the film &#34;Twister&#34; belong to their owners. <a href="https://github.com/digitalmacgyver/analog-video-explained/blob/main/LICENSE" rel="noopener">The license in full</a>.</p>  <p class="quiet">This site sets no cookies and loads nothing from other sites.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading the measures | Analog video from the ground up</title>
+<meta name="description" content="Decibels, megahertz and TV lines, IRE, nanoseconds, degrees of hue and ringing, each with what it looks like in a picture.">
+<link rel="canonical" href="https://digitalmacgyver.github.io/analog-video-explained/evaluation/reading-the-measures.html">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" href="../assets/fonts/NotoSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="shelf-evaluation">
+<a class="skip" href="#main">Skip to the article</a>
+<header class="site-head">
+  <a class="site-name" href="../index.html">
+    <svg class="mark" viewBox="0 0 64 24" width="48" height="18" aria-hidden="true"><path d="M1 13h6v8h5v-8h4l1-3 1 6 1-6 1 6 1-6 1 3h3l26-11v11h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <span>Analog video from the ground up</span>
+  </a>
+  <nav class="site-nav" aria-label="Sections">
+<a href="../index.html#explainers">Explainers</a>
+<a href="../index.html#measuring-vcrs-tbcs-and-video-processors" aria-current="true">Measurements</a>
+<a href="../index.html#reference">Reference</a>
+  </nav>
+</header>
+<div class="frame has-rail">
+  <nav class="rail" aria-label="On this page, and the rest of the site">
+    <p class="rail-title">On this page</p>
+    <div class="rail-scroll">
+    <ol class="rail-toc">
+<li><a href="#decibels-how-much-of-the-detail-is-left">Decibels: how much of the detail is left</a></li>
+<li><a href="#megahertz-and-tv-lines-how-fine-the-detail-is">Megahertz and TV lines: how fine the detail is</a></li>
+<li><a href="#ire-how-bright">IRE: how bright</a></li>
+<li><a href="#percent-of-a-full-color-how-much-false-color">Percent of a full color: how much false color</a></li>
+<li><a href="#nanoseconds-where-the-color-sits">Nanoseconds: where the color sits</a></li>
+<li><a href="#percent-and-degrees-how-strong-a-color-and-which">Percent and degrees: how strong a color, and which</a></li>
+<li><a href="#ringing-ripples-beside-an-edge">Ringing: ripples beside an edge</a></li>
+<li><a href="#the-fifteen-figures-and-their-bands">The fifteen figures and their bands</a></li>
+<li><a href="#sources">Sources</a></li>    </ol>
+    </div>
+    <div class="site-links">
+      <p class="site-links-step">
+<a class="step-prior" href="the-test.html" title="The test: one chart, one generator, 34 captures"><span aria-hidden="true">&larr;</span> Prior page</a><a class="step-next" href="composite-decoding.html" title="Composite in: three ways to split color from brightness, measured">Next page <span aria-hidden="true">&rarr;</span></a>      </p>
+      <p class="site-links-top"><a class="site-links-home" href="../index.html">Analog video from the ground up</a></p>
+      <ul class="site-links-sections">
+<li><a href="../index.html#explainers">Explainers</a></li>
+<li><a href="../index.html#measuring-vcrs-tbcs-and-video-processors" aria-current="true">Measurements</a></li>
+<li><a href="../index.html#reference">Reference</a></li>
+      </ul>
+    </div>
+
+  </nav>
+  <main id="main">
+    <article>
+      <header class="title">
+<p class="kicker">Measurements on a test chart</p>        <h1>Reading the measures</h1>
+<p class="standfirst">Decibels, megahertz and TV lines, IRE, nanoseconds, degrees of hue and ringing, each with what it looks like in a picture.</p>      </header>
+<aside class="notice" role="note"><strong>This is a test on a perfect signal.</strong> Every figure here was measured on a clean, stable test chart from a signal generator. It shows the ceiling of each device: how faithfully it passes brightness, color and fine detail when nothing is wrong with what it is given. <strong>It does not test time base correction.</strong> No tape was played, so there was no jitter, no dropout and no weak sync to put right. A device can lead these tables and cope badly with a poor tape, and the reverse. The comparisons on real tapes show what some of the same devices do with one.</aside>      <details class="contents">
+        <summary>On this page, and the rest of the site</summary>
+        <ol>
+<li><a href="#decibels-how-much-of-the-detail-is-left">Decibels: how much of the detail is left</a></li>
+<li><a href="#megahertz-and-tv-lines-how-fine-the-detail-is">Megahertz and TV lines: how fine the detail is</a></li>
+<li><a href="#ire-how-bright">IRE: how bright</a></li>
+<li><a href="#percent-of-a-full-color-how-much-false-color">Percent of a full color: how much false color</a></li>
+<li><a href="#nanoseconds-where-the-color-sits">Nanoseconds: where the color sits</a></li>
+<li><a href="#percent-and-degrees-how-strong-a-color-and-which">Percent and degrees: how strong a color, and which</a></li>
+<li><a href="#ringing-ripples-beside-an-edge">Ringing: ripples beside an edge</a></li>
+<li><a href="#the-fifteen-figures-and-their-bands">The fifteen figures and their bands</a></li>
+<li><a href="#sources">Sources</a></li>        </ol>
+    <div class="site-links">
+      <p class="site-links-step">
+<a class="step-prior" href="the-test.html" title="The test: one chart, one generator, 34 captures"><span aria-hidden="true">&larr;</span> Prior page</a><a class="step-next" href="composite-decoding.html" title="Composite in: three ways to split color from brightness, measured">Next page <span aria-hidden="true">&rarr;</span></a>      </p>
+      <p class="site-links-top"><a class="site-links-home" href="../index.html">Analog video from the ground up</a></p>
+      <ul class="site-links-sections">
+<li><a href="../index.html#explainers">Explainers</a></li>
+<li><a href="../index.html#measuring-vcrs-tbcs-and-video-processors" aria-current="true">Measurements</a></li>
+<li><a href="../index.html#reference">Reference</a></li>
+      </ul>
+    </div>
+
+      </details>
+      <div class="prose">
+
+
+<p>The tables of these measurements give fifteen figures for every recording, in half a
+dozen units. This page takes the units one at a time and shows what each
+looks like in a picture.</p>
+<p>The pictures on this page are drawn, not recorded. The measuring software
+took the perfect chart and put a known amount of one fault on it, so that a
+figure in a table can be matched to something seen.⁠<sup class="cite">[<a href="#src-1">1</a>]</sup> No
+device made any of them.</p>
+<h2 id="decibels-how-much-of-the-detail-is-left">Decibels: how much of the detail is left</h2>
+<p>A decibel figure (dB) compares the size of something with the size it should
+be. At 0 dB the two are equal. A negative figure means smaller, and each
+step down of 6 dB halves it. The rule is
+<code>dB = 20 × log10(size ÷ reference)</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decibels</th>
+<th>What is left</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 dB</td>
+<td>all of it</td>
+</tr>
+<tr>
+<td>−1 dB</td>
+<td>89%</td>
+</tr>
+<tr>
+<td>−3 dB</td>
+<td>71%</td>
+</tr>
+<tr>
+<td>−6 dB</td>
+<td>50%, half</td>
+</tr>
+<tr>
+<td>−12 dB</td>
+<td>25%, a quarter</td>
+</tr>
+<tr>
+<td>−20 dB</td>
+<td>10%, a tenth</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="crops examples"><div class="crop-row" style="--n:6"><div class="crop"><img src="../assets/img/evaluation/explain/db_0.png" width="136" height="152" alt="The chart&#x27;s 300 TV line burst, at full contrast and reduced: 0 dB: the chart (drawn from the ideal chart, not recorded)" loading="lazy"><div class="crop-under">0 dB: the chart</div></div><div class="crop"><img src="../assets/img/evaluation/explain/db_1.png" width="136" height="152" alt="The chart&#x27;s 300 TV line burst, at full contrast and reduced: −1 dB: 89% of the contrast (drawn from the ideal chart, not recorded)" loading="lazy"><div class="crop-under">−1 dB: 89% of the contrast</div></div><div class="crop"><img src="../assets/img/evaluation/explain/db_2.png" width="136" height="152" alt="The chart&#x27;s 300 TV line burst, at full contrast and reduced: −3 dB: 71% of the contrast (drawn from the ideal chart, not recorded)" loading="lazy"><div class="crop-under">−3 dB: 71% of the contrast</div></div><div class="crop"><img src="../assets/img/evaluation/explain/db_3.png" width="136" height="152" alt="The chart&#x27;s 300 TV line burst, at full contrast and reduced: −6 dB: 50% of the contrast (drawn from the ideal chart, not recorded)" loading="lazy"><div class="crop-under">−6 dB: 50% of the contrast</div></div><div class="crop"><img src="../assets/img/evaluation/explain/db_4.png" width="136" height="152" alt="The chart&#x27;s 300 TV line burst, at full contrast and reduced: −12 dB: 25% of the contrast (drawn from the ideal chart, not recorded)" loading="lazy"><div class="crop-under">−12 dB: 25% of the contrast</div></div><div class="crop"><img src="../assets/img/evaluation/explain/db_5.png" width="136" height="152" alt="The chart&#x27;s 300 TV line burst, at full contrast and reduced: −20 dB: 10% of the contrast (drawn from the ideal chart, not recorded)" loading="lazy"><div class="crop-under">−20 dB: 10% of the contrast</div></div></div><figcaption>Fine stripes from the chart, at full contrast and with their contrast cut by the number of decibels under each. At −6 dB the stripes are half as strong. They are all still there; the picture looks soft, not blank.</figcaption></figure>
+<p>In these tables the reference is each recording's own span from black to
+white, measured on large flat areas. A recording that is a little dim still
+reads 0 dB wherever it has kept all of its detail.⁠<sup class="cite">[<a href="#src-1">1</a>]</sup></p>
+<p>Four of the fifteen figures are in decibels or are found with them:</p>
+<ul>
+<li><strong>Luma −6 dB point.</strong> The frequency at which upright detail has fallen to
+half strength. Higher is better.</li>
+<li><strong>Luma at 4.2 MHz.</strong> How much is left at the finest detail an NTSC
+broadcast carries.⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=11" rel="noopener">p. 11</a>]</sup></li>
+<li><strong>Diagonal luma.</strong> How much slanted detail is left near the frequency of
+the color ripple, which is where a comb filter does its work.</li>
+<li><strong>Chroma −3 dB point.</strong> The frequency at which color detail has fallen to
+71% of its strength. Higher is better.</li>
+</ul>
+<p>A figure above 0 dB means the device has made fine detail stronger than it
+was. That is sharpening, and it is a change to the picture like any other.</p>
+<h2 id="megahertz-and-tv-lines-how-fine-the-detail-is">Megahertz and TV lines: how fine the detail is</h2>
+<p>Fine detail along a line of the picture is a signal that goes up and down
+quickly. How quickly is given in megahertz (MHz): millions of cycles a
+second, where one cycle is one light stripe and one dark stripe.</p>
+<p>TV lines count the same stripes another way: how many stripes, light and
+dark counted separately, fit across a width equal to the picture's height.
+For these recordings one megahertz is 79 TV lines.⁠<sup class="cite">[<a href="#src-1">1</a>]</sup> A
+broadcast engineering textbook's table gives 320 TV lines for a 4 MHz
+system, which is the same rule to within rounding.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Broadcasting-Systems-Maintenance-Ennes.pdf#page=64" rel="noopener">p. 64</a>]</sup></p>
+<figure class="crops examples"><div class="crop-row" style="--n:5"><div class="crop"><img src="../assets/img/evaluation/explain/mhz_0.png" width="208" height="40" alt="Slices of the chart&#x27;s frequency wedge: 2.5 MHz = 198 TV lines (drawn from the ideal chart, not recorded)" loading="lazy"><div class="crop-under">2.5 MHz = 198 TV lines</div></div><div class="crop"><img src="../assets/img/evaluation/explain/mhz_1.png" width="208" height="40" alt="Slices of the chart&#x27;s frequency wedge: 3.2 MHz = 254 TV lines (drawn from the ideal chart, not recorded)" loading="lazy"><div class="crop-under">3.2 MHz = 254 TV lines</div></div><div class="crop"><img src="../assets/img/evaluation/explain/mhz_2.png" width="208" height="40" alt="Slices of the chart&#x27;s frequency wedge: 3.58 MHz = 284 TV lines (drawn from the ideal chart, not recorded)" loading="lazy"><div class="crop-under">3.58 MHz = 284 TV lines</div></div><div class="crop"><img src="../assets/img/evaluation/explain/mhz_3.png" width="208" height="40" alt="Slices of the chart&#x27;s frequency wedge: 4.2 MHz = 333 TV lines (drawn from the ideal chart, not recorded)" loading="lazy"><div class="crop-under">4.2 MHz = 333 TV lines</div></div><div class="crop"><img src="../assets/img/evaluation/explain/mhz_4.png" width="208" height="40" alt="Slices of the chart&#x27;s frequency wedge: 5.2 MHz = 412 TV lines (drawn from the ideal chart, not recorded)" loading="lazy"><div class="crop-under">5.2 MHz = 412 TV lines</div></div></div><figcaption>Slices of the chart's frequency wedge. The stripes get finer as the frequency rises.</figcaption></figure>
+<p>Three landmarks come up on every page about the chart.</p>
+<ul>
+<li><strong>3.58 MHz (284 TV lines)</strong> is the color ripple, which engineers call the
+<strong>color subcarrier</strong>.⁠<sup class="cite">[<a href="#src-4">4</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=7" rel="noopener">p. 7</a>]</sup> Brightness detail near it is the
+hardest to tell from color.</li>
+<li><strong>4.2 MHz (333 TV lines)</strong> is the limit of an NTSC
+broadcast.⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=11" rel="noopener">p. 11</a>]</sup></li>
+<li><strong>5.4 MHz (426 TV lines)</strong> is as far up the chart's wedge as the software
+measures. A figure printed as "beyond 5.4 MHz" means the detail was still
+above the mark at the top of the pattern.</li>
+</ul>
+<p>Detail from top to bottom of the picture cannot be given in megahertz, since
+it is not along a line. It is given in TV lines directly. The figure
+"vertical 300 TVL" is how much of the contrast of the chart's 300 TV line
+stripes is left, with 100% meaning all of it.</p>
+<h2 id="ire-how-bright">IRE: how bright</h2>
+<p>An IRE unit is a hundred-and-fortieth of the height of an analog video
+signal, from the bottom of its sync pulses to white.⁠<sup class="cite">[<a href="#src-5">5</a>, <a href="https://download.tek.com/document/25W_7247_1_rfs.pdf#page=10" rel="noopener">p. 10</a>]</sup> On that
+scale the level between lines is 0 IRE, white is 100 IRE, the sync pulses
+reach −40 IRE, and black sits a little above zero at 7.5 IRE.⁠<sup class="cite">[<a href="#src-4">4</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a>]</sup>
+That raised black is called <strong>setup</strong>. The whole 140 IRE is one
+volt.⁠<sup class="cite">[<a href="#src-4">4</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=19" rel="noopener">p. 19</a>]</sup>
+<a href="../explainers/how-a-television-draws-a-picture.html">Part 1 of the explainers</a> draws these
+levels.</p>
+<p>A digital recording has no sync pulses and no setup. The digital standard
+gives black one fixed number and white another.⁠<sup class="cite">[<a href="#src-6">6</a>, <a href="https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.601-7-201103-I!!PDF-E.pdf#page=10" rel="noopener">p. 10</a>]</sup> The tables here
+call that span 100 IRE, with black at 0 IRE.⁠<sup class="cite">[<a href="#src-1">1</a>]</sup> So a device that
+turns analog into digital has to take the setup out. If it leaves it in,
+black comes out lighter than it should, and the table shows a black level
+close to +7.5 IRE.</p>
+<figure class="crops examples"><div class="crop-row" style="--n:4"><div class="crop"><img src="../assets/img/evaluation/explain/levels_0.png" width="278" height="86" alt="The chart&#x27;s white, gray and black reference cells: the chart: gain 0%, black at 0 IRE (drawn from the ideal chart, not recorded)" loading="lazy"><div class="crop-under">the chart: gain 0%, black at 0 IRE</div></div><div class="crop"><img src="../assets/img/evaluation/explain/levels_1.png" width="278" height="86" alt="The chart&#x27;s white, gray and black reference cells: gain −5%: white reaches 95 IRE (drawn from the ideal chart, not recorded)" loading="lazy"><div class="crop-under">gain −5%: white reaches 95 IRE</div></div><div class="crop"><img src="../assets/img/evaluation/explain/levels_2.png" width="278" height="86" alt="The chart&#x27;s white, gray and black reference cells: gain +7%, clipped at white: the inner white square is gone (drawn from the ideal chart, not recorded)" loading="lazy"><div class="crop-under">gain +7%, clipped at white: the inner white square is gone</div></div><div class="crop"><img src="../assets/img/evaluation/explain/levels_3.png" width="278" height="86" alt="The chart&#x27;s white, gray and black reference cells: black at +7.5 IRE (setup left in) (drawn from the ideal chart, not recorded)" loading="lazy"><div class="crop-under">black at +7.5 IRE (setup left in)</div></div></div><figcaption>The chart's white, gray and black cells. From left: as they should be; too little gain, so white is slightly gray; too much gain, with white clipped, so the lighter square inside the white cell has gone; setup left in, so black is dark gray.</figcaption></figure>
+<ul>
+<li><strong>Luma gain</strong> is the error in the span from black to white, in percent.</li>
+<li><strong>Black level</strong> is where black sits, in IRE away from where it belongs.</li>
+<li><strong>Clipping</strong> says whether anything was pushed past the ends of the scale.
+Whatever is pushed past a clip is gone.</li>
+</ul>
+<p><a href="levels-and-clipping.html">Levels: setup, gain and clipping</a> is about these three.</p>
+<h2 id="percent-of-a-full-color-how-much-false-color">Percent of a full color: how much false color</h2>
+<p>The chart's fine stripes are black and white. Any color found on them was
+made by the device, out of brightness detail it took for color. Engineers
+call that <strong>cross-color</strong>, and these pages call it false color.</p>
+<p>False color swings either side of gray, so it has no single height. The
+software reports its typical size (the root mean square, or RMS) as a share
+of the strongest color the signal can carry, which is
+100%.⁠<sup class="cite">[<a href="#src-1">1</a>]</sup></p>
+<figure class="crops examples"><div class="crop-row" style="--n:4"><div class="crop"><img src="../assets/img/evaluation/explain/rms_0.png" width="168" height="152" alt="The chart&#x27;s 400 TV line diagonal burst, with false color added: the chart: no color (drawn from the ideal chart, not recorded)" loading="lazy"><div class="crop-under">the chart: no color</div></div><div class="crop"><img src="../assets/img/evaluation/explain/rms_1.png" width="168" height="152" alt="The chart&#x27;s 400 TV line diagonal burst, with false color added: false color 2% RMS (drawn from the ideal chart, not recorded)" loading="lazy"><div class="crop-under">false color 2% RMS</div></div><div class="crop"><img src="../assets/img/evaluation/explain/rms_2.png" width="168" height="152" alt="The chart&#x27;s 400 TV line diagonal burst, with false color added: false color 10% RMS (drawn from the ideal chart, not recorded)" loading="lazy"><div class="crop-under">false color 10% RMS</div></div><div class="crop"><img src="../assets/img/evaluation/explain/rms_3.png" width="168" height="152" alt="The chart&#x27;s 400 TV line diagonal burst, with false color added: false color 50% RMS (drawn from the ideal chart, not recorded)" loading="lazy"><div class="crop-under">false color 50% RMS</div></div></div><figcaption>Slanted black and white stripes from the chart, clean and with false color of three sizes added. The two figures for false color in the tables are this share, on still slanted stripes and on the moving zone plate.</figcaption></figure>
+<h2 id="nanoseconds-where-the-color-sits">Nanoseconds: where the color sits</h2>
+<p>A place along a line of the picture is a moment in time. One sample of these
+recordings lasts 74 ns, and there are 720 pixels to a line.⁠<sup class="cite">[<a href="#src-6">6</a>, <a href="https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.601-7-201103-I!!PDF-E.pdf#page=9" rel="noopener">p. 9</a>]</sup></p>
+<p><strong>Y/C delay</strong> is how far the color sits from the brightness it belongs to. A
+positive figure means the color is late, which on the screen is to the
+right. At +74 ns the color is one sample to the right of its outline.</p>
+<figure class="crops examples"><div class="crop-row" style="--n:4"><div class="crop"><img src="../assets/img/evaluation/explain/ns_0.png" width="164" height="96" alt="The chart&#x27;s 1 MHz red and cyan burst, with its color delayed: the chart: color on its brightness (drawn from the ideal chart, not recorded)" loading="lazy"><div class="crop-under">the chart: color on its brightness</div></div><div class="crop"><img src="../assets/img/evaluation/explain/ns_1.png" width="164" height="96" alt="The chart&#x27;s 1 MHz red and cyan burst, with its color delayed: color 75 ns late (1 px right) (drawn from the ideal chart, not recorded)" loading="lazy"><div class="crop-under">color 75 ns late (1 px right)</div></div><div class="crop"><img src="../assets/img/evaluation/explain/ns_2.png" width="164" height="96" alt="The chart&#x27;s 1 MHz red and cyan burst, with its color delayed: color 150 ns late (2 px right) (drawn from the ideal chart, not recorded)" loading="lazy"><div class="crop-under">color 150 ns late (2 px right)</div></div><div class="crop"><img src="../assets/img/evaluation/explain/ns_3.png" width="164" height="96" alt="The chart&#x27;s 1 MHz red and cyan burst, with its color delayed: color 300 ns late (4 px right) (drawn from the ideal chart, not recorded)" loading="lazy"><div class="crop-under">color 300 ns late (4 px right)</div></div></div><figcaption>A burst of red and cyan stripes from the chart, with the color in place and moved to the right by three amounts. The labels are the report's own, and they round the length of one sample up by a nanosecond.</figcaption></figure>
+<h2 id="percent-and-degrees-how-strong-a-color-and-which">Percent and degrees: how strong a color, and which</h2>
+<p>A color in a video signal is two numbers, and together they make an arrow
+that points away from gray. The arrow's length is how strong the color is.
+Its direction is which color it is.
+<a href="../explainers/color-on-one-wire.html#timing-errors-become-color-errors">Timing errors become color errors</a> shows where
+the direction comes from.</p>
+<ul>
+<li><strong>Chroma gain</strong> is the error in length, in percent. Every color is paler,
+or stronger, by that much.</li>
+<li><strong>Hue</strong> is the error in direction, in degrees. Every color is turned the
+same way round the circle of colors.</li>
+<li><strong>Color error</strong> is what is still wrong once those two are put right: how
+far a color landed from where it belongs, as a share of a full color.</li>
+<li><strong>Chroma −3 dB point</strong> is the finest color detail that still comes through
+at 71% strength, read from the chart's three bursts of color stripes.</li>
+</ul>
+<figure class="crops examples"><div class="crop-row" style="--n:5"><div class="crop"><img src="../assets/img/evaluation/explain/color_0.png" width="232" height="74" alt="The chart&#x27;s color bars: the chart (drawn from the ideal chart, not recorded)" loading="lazy"><div class="crop-under">the chart</div></div><div class="crop"><img src="../assets/img/evaluation/explain/color_1.png" width="232" height="74" alt="The chart&#x27;s color bars: hue +5° (drawn from the ideal chart, not recorded)" loading="lazy"><div class="crop-under">hue +5°</div></div><div class="crop"><img src="../assets/img/evaluation/explain/color_2.png" width="232" height="74" alt="The chart&#x27;s color bars: hue +15° (drawn from the ideal chart, not recorded)" loading="lazy"><div class="crop-under">hue +15°</div></div><div class="crop"><img src="../assets/img/evaluation/explain/color_3.png" width="232" height="74" alt="The chart&#x27;s color bars: chroma gain −10% (drawn from the ideal chart, not recorded)" loading="lazy"><div class="crop-under">chroma gain −10%</div></div><div class="crop"><img src="../assets/img/evaluation/explain/color_4.png" width="232" height="74" alt="The chart&#x27;s color bars: chroma gain −30% (drawn from the ideal chart, not recorded)" loading="lazy"><div class="crop-under">chroma gain −30%</div></div></div><figcaption>The chart's color patches: as they should be, with two errors of hue, and with two losses of color strength.</figcaption></figure>
+<p>A wrong gain or a wrong hue can be put right afterward, as long as nothing
+was clipped on the way.</p>
+<h2 id="ringing-ripples-beside-an-edge">Ringing: ripples beside an edge</h2>
+<p>A filter with steep sides, or a sharpening circuit, leaves ripples beside a
+sudden change. Beside a thin white line the level dips below the background,
+comes back, and settles. That is ringing. It is given as a percentage of the
+height of the line that caused it.⁠<sup class="cite">[<a href="#src-1">1</a>]</sup></p>
+<figure class="crops examples"><div class="crop-row" style="--n:4"><div class="crop"><img src="../assets/img/evaluation/explain/ringing_0.png" width="200" height="184" alt="The chart&#x27;s 2T pulse on gray, with ringing added either side: the chart: no ringing (drawn from the ideal chart, not recorded)" loading="lazy"><div class="crop-under">the chart: no ringing</div></div><div class="crop"><img src="../assets/img/evaluation/explain/ringing_1.png" width="200" height="184" alt="The chart&#x27;s 2T pulse on gray, with ringing added either side: ringing 2% (drawn from the ideal chart, not recorded)" loading="lazy"><div class="crop-under">ringing 2%</div></div><div class="crop"><img src="../assets/img/evaluation/explain/ringing_2.png" width="200" height="184" alt="The chart&#x27;s 2T pulse on gray, with ringing added either side: ringing 5% (drawn from the ideal chart, not recorded)" loading="lazy"><div class="crop-under">ringing 5%</div></div><div class="crop"><img src="../assets/img/evaluation/explain/ringing_3.png" width="200" height="184" alt="The chart&#x27;s 2T pulse on gray, with ringing added either side: ringing 10% (drawn from the ideal chart, not recorded)" loading="lazy"><div class="crop-under">ringing 10%</div></div></div><figcaption>One of the chart's thin lines, clean and with ringing of three sizes either side. The thin line is the chart's 2T pulse, which is 250 ns wide at half its height.</figcaption></figure>
+<p>The chart's makers give that width for the NTSC chart.⁠<sup class="cite">[<a href="#src-7">7</a>, p. 1]</sup> A line
+that is only wider than it should be is not ringing. Its skirts stay on the
+line's own side of the background.</p>
+<h2 id="the-fifteen-figures-and-their-bands">The fifteen figures and their bands</h2>
+<p>Each figure in the tables is marked "good", "warning" or outside both.</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Figure</th><th scope="col">What it is</th><th scope="col">Good</th><th scope="col">Warning</th><th scope="col">Where the band comes from</th></tr></thead>
+<tbody>
+<tr><th scope="row">luma −6 dB point</th><td>Frequency where luma detail has fallen to half amplitude</td><td>at least 4.2 MHz</td><td>at least 3.0 MHz</td><td>proposal (4.2 MHz is the NTSC broadcast luma bandwidth)</td></tr>
+<tr><th scope="row">luma at 4.2 MHz</th><td>Response at the NTSC broadcast limit</td><td>within 1 dB</td><td>within 3 dB</td><td>proposal</td></tr>
+<tr><th scope="row">luma gain</th><td>Brightness scale error</td><td>within 2%</td><td>within 5%</td><td>proposal</td></tr>
+<tr><th scope="row">black level</th><td>Black level error</td><td>within 1 IRE</td><td>within 2.5 IRE</td><td>SMPTE 170M setup tolerance; FCC 7.5 +/- 2.5 IRE</td></tr>
+<tr><th scope="row">clipping</th><td>Whether white, black or color is clipped or compressed</td><td>none</td><td>at risk or compressed</td><td>[a verdict in words, not a number]</td></tr>
+<tr><th scope="row">cross-color, still</th><td>False color on still diagonal detail, as a share of a 100% color</td><td>under 2%</td><td>under 10%</td><td>proposal</td></tr>
+<tr><th scope="row">cross-color, moving</th><td>The same on the moving zone plate</td><td>under 2%</td><td>under 10%</td><td>proposal [the same band as on still detail]</td></tr>
+<tr><th scope="row">diagonal luma</th><td>Luma detail kept on diagonals near the subcarrier</td><td>loss under 1 dB</td><td>under 3 dB</td><td>proposal</td></tr>
+<tr><th scope="row">color gain</th><td>Saturation error</td><td>within 5%</td><td>within 10%</td><td>proposal (NTSC 1953 allows 20%)</td></tr>
+<tr><th scope="row">hue</th><td>Hue error</td><td>within 2°</td><td>within 5°</td><td>proposal (FCC limit 10 degrees)</td></tr>
+<tr><th scope="row">color error</th><td>Largest color error left after gain and hue are corrected</td><td>under 2.5%</td><td>under 5%</td><td>proposal</td></tr>
+<tr><th scope="row">chroma −3 dB point</th><td>Chroma bandwidth, from 0.5 / 1.0 / 1.5 MHz color bursts</td><td>at least 1.0 MHz</td><td>at least 0.5 MHz</td><td>proposal; NTSC chroma is nominally 1.3 MHz (I) / 0.5 MHz (Q)</td></tr>
+<tr><th scope="row">Y/C delay</th><td>Chroma position against luma; positive is chroma late</td><td>within 40 ns</td><td>within 75 ns</td><td>unverified; needs a primary source</td></tr>
+<tr><th scope="row">2T ringing</th><td>Ringing beside a sharp line</td><td>under 2%</td><td>under 5%</td><td>Tektronix graticule marks</td></tr>
+<tr><th scope="row">vertical 300 TVL</th><td>Amplitude of the 300 TV-line vertical burst</td><td>at least 90%</td><td>at least 70%</td><td>proposal</td></tr>
+</tbody></table></div>
+<p class="table-note">The last column is in the words of the measuring project. Words in square brackets are this site's.</p>
+<p><strong>These bands are the report's working thresholds. They are not industry
+standards.</strong> The band for black level follows the setup tolerance in the
+broadcast standards, and the band for ringing follows marks on a Tektronix
+measuring screen. Most of the others are the measuring project's own
+proposals, chosen to be sensible, and the band for Y/C delay is marked by its
+authors as unverified.⁠<sup class="cite">[<a href="#src-1">1</a>]</sup> A figure just inside a band and a
+figure just outside it are nearly the same picture.</p>
+<p><a href="all-results.html">All results</a> explains the ranking that is built from
+these figures, and why small differences in it mean nothing.</p>
+
+      </div>
+      <section class="sources-block" aria-labelledby="sources">
+        <h2 id="sources">Sources</h2>
+        <p class="sources-note">Page numbers are those of the copies in this project's reference library, counted from the first page of the file. Where a linked copy numbers its pages differently, the link opens the right page. Every source the series uses is on the <a href="../reference/sources.html">sources page</a>.</p>
+<ol class="sources">
+<li id="src-1"><span class="source-cite">video-compare project. <em>Tools for comparing video captures against a test chart, and without a reference</em> (source code and documentation).</span> <a class="source-link" href="https://github.com/digitalmacgyver/video-compare" rel="noopener">Read it at the project&#x27;s own pages</a>.</li>
+<li id="src-2"><span class="source-cite">Watkinson, John. <em>The Engineer's Guide to Decoding &amp; Encoding.</em> Snell &amp; Wilcox, 1994.</span> <a class="source-link" href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf" rel="noopener">Read it at the Internet Archive</a>. <span class="source-pages">Cited here: p. 11. The printed page number is ours less 3.</span></li>
+<li id="src-3"><span class="source-cite">Ennes, Harold E. <em>Television Broadcasting: Systems Maintenance.</em> Second edition. Howard W. Sams &amp; Co., 1978.</span> <a class="source-link" href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Broadcasting-Systems-Maintenance-Ennes.pdf" rel="noopener">Read it at World Radio History</a>. <span class="source-pages">Cited here: p. 64. The printed page number is ours plus 1.</span></li>
+<li id="src-4"><span class="source-cite">Society of Motion Picture and Television Engineers. <em>SMPTE 170M-2004: Television: Composite Analog Video Signal: NTSC for Studio Applications.</em> 2004 (now listed as SMPTE ST 170:2004).</span> <a class="source-link" href="https://doi.org/10.5594/SMPTE.ST170.2004" rel="noopener">Read it at the publisher</a>. <span class="source-pages">Cited here: pp. 7, 8, 19.</span></li>
+<li id="src-5"><span class="source-cite">Tektronix. <em>NTSC Video Measurements</em> (primer). Literature number 25W-7247-1, August 2003.</span> <a class="source-link" href="https://download.tek.com/document/25W_7247_1_rfs.pdf" rel="noopener">Read it at the maker</a>. <span class="source-pages">Cited here: p. 10. The booklet prints page numbers by section (&quot;2-2&quot;); ours count from the first page of the file.</span></li>
+<li id="src-6"><span class="source-cite">International Telecommunication Union. <em>Recommendation ITU-R BT.601-7: Studio encoding parameters of digital television for standard 4:3 and wide-screen 16:9 aspect ratios.</em> March 2011.</span> <a class="source-link" href="https://www.itu.int/rec/R-REC-BT.601-7-201103-I/en" rel="noopener">Read it at the standards body</a>. <span class="source-pages">Cited here: pp. 9, 10. The printed page number is ours less 2.</span></li>
+<li id="src-7"><span class="source-cite">Snell &amp; Wilcox. <em>The Snell &amp; Wilcox Test Chart #2</em> (a page of the company's website describing the chart area by area). Undated; this wording was online by 2005.</span> <a class="source-link" href="https://web.archive.org/web/20060411195406/http://www.snellwilcox.com/community/knowledge_center/engineering_guides/testchart.php" rel="noopener">Read it at the Internet Archive</a>. <span class="source-pages">Cited here: p. 1. Page numbers are those of our four-page print of the page.</span></li>
+</ol>
+      </section>
+      <nav class="onward" aria-labelledby="see-also">
+        <h2 id="see-also">See also</h2>
+        <ul>
+<li><span class="onward-why">Next</span> <a href="composite-decoding.html">Composite in: three ways to split color from brightness, measured</a><span class="onward-what">A notch filter, a line comb and a frame comb each leave a signature on the test chart. Which device shows which, and what it costs.</span></li>
+<li><span class="onward-why">Before this</span> <a href="the-test.html">The test: one chart, one generator, 34 captures</a><span class="onward-what">What was sent into each device, how the recordings were measured against a perfect copy of the chart, and how the figures are graded.</span></li>
+<li><span class="onward-why">All pages</span> <a href="../index.html">Analog video from the ground up</a></li>
+        </ul>
+      </nav>
+    </article>
+  </main>
+</div>
+<footer class="site-foot">
+  <p><a href="../index.html">Analog video from the ground up</a>. Every figure is cited: see the <a href="../reference/sources.html">sources</a>. The plain words and the engineers' words are in the <a href="../reference/glossary.html">glossary</a>.</p>
+<p>The animations are made with <a href="https://www.manim.community/" rel="noopener">Manim</a>. Code, plans and article sources: <a href="https://github.com/digitalmacgyver/analog-video-explained" rel="noopener">github.com/digitalmacgyver/analog-video-explained</a>.</p><p>The articles, the videos and the code are free to reuse under the MIT License. Quoted passages, the test chart and the scene from the film &#34;Twister&#34; belong to their owners. <a href="https://github.com/digitalmacgyver/analog-video-explained/blob/main/LICENSE" rel="noopener">The license in full</a>.</p>  <p class="quiet">This site sets no cookies and loads nothing from other sites.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

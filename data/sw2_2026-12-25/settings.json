@@ -1,0 +1,9423 @@
+{
+ "report": {
+  "made": "2026-12-25",
+  "captures": 60,
+  "frame": 60,
+  "code": "https://github.com/digitalmacgyver/video-compare"
+ },
+ "captures": {
+  "svideo_iqdec05": {
+   "device": "Snell-IQ",
+   "input": "S-Video",
+   "marks": [],
+   "settings": [],
+   "played_back": false,
+   "site": "snell-iq/svideo",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "−0.1 dB",
+     "value": -0.1,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+1.6%",
+     "value": 1.6,
+     "band": "good"
+    },
+    "black": {
+     "text": "−0.1 IRE",
+     "value": -0.1,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.2%",
+     "value": 0.2,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "0.2%",
+     "value": 0.2,
+     "band": "good"
+    },
+    "diag_luma": {
+     "text": "−0.1 dB",
+     "value": -0.1,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "+1.3%",
+     "value": 1.3,
+     "band": "good"
+    },
+    "hue": {
+     "text": "+0.2°",
+     "value": 0.2,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "0.8%",
+     "value": 0.8,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": ">1.5 MHz",
+     "value": 1.491,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+5 ns",
+     "value": 5.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.0%",
+     "value": 0.0,
+     "band": "good"
+    },
+    "v300": {
+     "text": "100%",
+     "value": 100.0,
+     "band": "good"
+    }
+   }
+  },
+  "svideo_machhd-pedOn-ctiOn-nrOn-syncOn": {
+   "device": "Snell-MachHD",
+   "input": "S-Video",
+   "marks": [
+    "pedOn",
+    "ctiOn",
+    "nrOn",
+    "syncOn"
+   ],
+   "settings": [
+    [
+     "Analog pedestal in",
+     "On"
+    ],
+    [
+     "Analog CTI",
+     "On"
+    ],
+    [
+     "Analog NR",
+     "On"
+    ],
+    [
+     "Sync Mode",
+     "On"
+    ]
+   ],
+   "played_back": false,
+   "site": null,
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "−0.3 dB",
+     "value": -0.3,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "−1.0%",
+     "value": -1.0,
+     "band": "good"
+    },
+    "black": {
+     "text": "−0.3 IRE",
+     "value": -0.3,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.1%",
+     "value": 0.1,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "0.1%",
+     "value": 0.1,
+     "band": "good"
+    },
+    "diag_luma": {
+     "text": "−0.2 dB",
+     "value": -0.2,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "+1.9%",
+     "value": 1.9,
+     "band": "good"
+    },
+    "hue": {
+     "text": "+0.1°",
+     "value": 0.1,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "0.9%",
+     "value": 0.9,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": ">1.5 MHz",
+     "value": 1.491,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+5 ns",
+     "value": 5.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.5%",
+     "value": 0.5,
+     "band": "good"
+    },
+    "v300": {
+     "text": "100%",
+     "value": 100.0,
+     "band": "good"
+    }
+   }
+  },
+  "svideo_machhd-pedOn-combOff-accOff-ctiOff-nrOff": {
+   "device": "Snell-MachHD",
+   "input": "S-Video",
+   "marks": [
+    "pedOn",
+    "combOff",
+    "accOff",
+    "ctiOff",
+    "nrOff"
+   ],
+   "settings": [
+    [
+     "Analog pedestal in",
+     "On"
+    ],
+    [
+     "Comb filter",
+     "Off"
+    ],
+    [
+     "Analog ACC",
+     "Off"
+    ],
+    [
+     "Analog CTI",
+     "Off"
+    ],
+    [
+     "Analog NR",
+     "Off"
+    ]
+   ],
+   "played_back": false,
+   "site": null,
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "−0.5 dB",
+     "value": -0.5,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+1.9%",
+     "value": 1.9,
+     "band": "good"
+    },
+    "black": {
+     "text": "−0.2 IRE",
+     "value": -0.2,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.2%",
+     "value": 0.2,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "0.2%",
+     "value": 0.2,
+     "band": "good"
+    },
+    "diag_luma": {
+     "text": "−0.4 dB",
+     "value": -0.4,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "−0.8%",
+     "value": -0.8,
+     "band": "good"
+    },
+    "hue": {
+     "text": "+0.1°",
+     "value": 0.1,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "0.8%",
+     "value": 0.8,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.45 MHz",
+     "value": 1.45,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+2 ns",
+     "value": 2.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.1%",
+     "value": 0.1,
+     "band": "good"
+    },
+    "v300": {
+     "text": "99%",
+     "value": 99.0,
+     "band": "good"
+    }
+   }
+  },
+  "cvbs_machhd-pedOn-combOn-accOff-ctiOff-nrOn": {
+   "device": "Snell-MachHD",
+   "input": "composite",
+   "marks": [
+    "pedOn",
+    "combOn",
+    "accOff",
+    "ctiOff",
+    "nrOn"
+   ],
+   "settings": [
+    [
+     "Analog pedestal in",
+     "On"
+    ],
+    [
+     "Comb filter",
+     "On"
+    ],
+    [
+     "Analog ACC",
+     "Off"
+    ],
+    [
+     "Analog CTI",
+     "Off"
+    ],
+    [
+     "Analog NR",
+     "On"
+    ]
+   ],
+   "played_back": false,
+   "site": null,
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "−0.5 dB",
+     "value": -0.5,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+1.2%",
+     "value": 1.2,
+     "band": "good"
+    },
+    "black": {
+     "text": "−0.1 IRE",
+     "value": -0.1,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.4%",
+     "value": 0.4,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "27%",
+     "value": 27.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−0.4 dB",
+     "value": -0.4,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "−1.7%",
+     "value": -1.7,
+     "band": "good"
+    },
+    "hue": {
+     "text": "0.0°",
+     "value": 0.0,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "0.8%",
+     "value": 0.8,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.45 MHz",
+     "value": 1.45,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+3 ns",
+     "value": 3.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.1%",
+     "value": 0.1,
+     "band": "good"
+    },
+    "v300": {
+     "text": "99%",
+     "value": 99.0,
+     "band": "good"
+    }
+   }
+  },
+  "cvbs_machhd-pedOn-combOn-accOn-ctiOff-nrOff": {
+   "device": "Snell-MachHD",
+   "input": "composite",
+   "marks": [
+    "pedOn",
+    "combOn",
+    "accOn",
+    "ctiOff",
+    "nrOff"
+   ],
+   "settings": [
+    [
+     "Analog pedestal in",
+     "On"
+    ],
+    [
+     "Comb filter",
+     "On"
+    ],
+    [
+     "Analog ACC",
+     "On"
+    ],
+    [
+     "Analog CTI",
+     "Off"
+    ],
+    [
+     "Analog NR",
+     "Off"
+    ]
+   ],
+   "played_back": false,
+   "site": "snell-machhd/composite",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "−0.5 dB",
+     "value": -0.5,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+1.1%",
+     "value": 1.1,
+     "band": "good"
+    },
+    "black": {
+     "text": "−0.1 IRE",
+     "value": -0.1,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.3%",
+     "value": 0.3,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "27%",
+     "value": 27.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−0.4 dB",
+     "value": -0.4,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "+1.8%",
+     "value": 1.8,
+     "band": "good"
+    },
+    "hue": {
+     "text": "−0.1°",
+     "value": -0.1,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "0.8%",
+     "value": 0.8,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.45 MHz",
+     "value": 1.45,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+3 ns",
+     "value": 3.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.1%",
+     "value": 0.1,
+     "band": "good"
+    },
+    "v300": {
+     "text": "99%",
+     "value": 99.0,
+     "band": "good"
+    }
+   }
+  },
+  "cvbs_machhd-pedOn-combOn-accOff-ctiOn-nrOff": {
+   "device": "Snell-MachHD",
+   "input": "composite",
+   "marks": [
+    "pedOn",
+    "combOn",
+    "accOff",
+    "ctiOn",
+    "nrOff"
+   ],
+   "settings": [
+    [
+     "Analog pedestal in",
+     "On"
+    ],
+    [
+     "Comb filter",
+     "On"
+    ],
+    [
+     "Analog ACC",
+     "Off"
+    ],
+    [
+     "Analog CTI",
+     "On"
+    ],
+    [
+     "Analog NR",
+     "Off"
+    ]
+   ],
+   "played_back": false,
+   "site": null,
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "−0.5 dB",
+     "value": -0.5,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+1.2%",
+     "value": 1.2,
+     "band": "good"
+    },
+    "black": {
+     "text": "−0.1 IRE",
+     "value": -0.1,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.4%",
+     "value": 0.4,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "28%",
+     "value": 28.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−0.4 dB",
+     "value": -0.4,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "−1.7%",
+     "value": -1.7,
+     "band": "good"
+    },
+    "hue": {
+     "text": "0.0°",
+     "value": 0.0,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "0.9%",
+     "value": 0.9,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": ">1.5 MHz",
+     "value": 1.491,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+3 ns",
+     "value": 3.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.1%",
+     "value": 0.1,
+     "band": "good"
+    },
+    "v300": {
+     "text": "99%",
+     "value": 99.0,
+     "band": "good"
+    }
+   }
+  },
+  "svideo_machhd-pedOn-combOn-accOn-ctiOff-nrOff": {
+   "device": "Snell-MachHD",
+   "input": "S-Video",
+   "marks": [
+    "pedOn",
+    "combOn",
+    "accOn",
+    "ctiOff",
+    "nrOff"
+   ],
+   "settings": [
+    [
+     "Analog pedestal in",
+     "On"
+    ],
+    [
+     "Comb filter",
+     "On"
+    ],
+    [
+     "Analog ACC",
+     "On"
+    ],
+    [
+     "Analog CTI",
+     "Off"
+    ],
+    [
+     "Analog NR",
+     "Off"
+    ]
+   ],
+   "played_back": false,
+   "site": "snell-machhd/svideo",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "−0.5 dB",
+     "value": -0.5,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+1.9%",
+     "value": 1.9,
+     "band": "good"
+    },
+    "black": {
+     "text": "−0.2 IRE",
+     "value": -0.2,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.2%",
+     "value": 0.2,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "0.1%",
+     "value": 0.1,
+     "band": "good"
+    },
+    "diag_luma": {
+     "text": "−0.4 dB",
+     "value": -0.4,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "+2.0%",
+     "value": 2.0,
+     "band": "good"
+    },
+    "hue": {
+     "text": "0.0°",
+     "value": 0.0,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "0.9%",
+     "value": 0.9,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.45 MHz",
+     "value": 1.45,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+1 ns",
+     "value": 1.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.1%",
+     "value": 0.1,
+     "band": "good"
+    },
+    "v300": {
+     "text": "99%",
+     "value": 99.0,
+     "band": "good"
+    }
+   }
+  },
+  "cvbs_machhd-pedOn-combOn-accOff-ctiOff-nrOff": {
+   "device": "Snell-MachHD",
+   "input": "composite",
+   "marks": [
+    "pedOn",
+    "combOn",
+    "accOff",
+    "ctiOff",
+    "nrOff"
+   ],
+   "settings": [
+    [
+     "Analog pedestal in",
+     "On"
+    ],
+    [
+     "Comb filter",
+     "On"
+    ],
+    [
+     "Analog ACC",
+     "Off"
+    ],
+    [
+     "Analog CTI",
+     "Off"
+    ],
+    [
+     "Analog NR",
+     "Off"
+    ]
+   ],
+   "played_back": false,
+   "site": null,
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "−0.5 dB",
+     "value": -0.5,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+1.2%",
+     "value": 1.2,
+     "band": "good"
+    },
+    "black": {
+     "text": "−0.1 IRE",
+     "value": -0.1,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.3%",
+     "value": 0.3,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "27%",
+     "value": 27.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−0.4 dB",
+     "value": -0.4,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "−1.6%",
+     "value": -1.6,
+     "band": "good"
+    },
+    "hue": {
+     "text": "−0.2°",
+     "value": -0.2,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "0.9%",
+     "value": 0.9,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.45 MHz",
+     "value": 1.45,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+3 ns",
+     "value": 3.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.1%",
+     "value": 0.1,
+     "band": "good"
+    },
+    "v300": {
+     "text": "99%",
+     "value": 99.0,
+     "band": "good"
+    }
+   }
+  },
+  "cvbs_machhd-pedOn-ctiOn-nrOn-syncOn": {
+   "device": "Snell-MachHD",
+   "input": "composite",
+   "marks": [
+    "pedOn",
+    "ctiOn",
+    "nrOn",
+    "syncOn"
+   ],
+   "settings": [
+    [
+     "Analog pedestal in",
+     "On"
+    ],
+    [
+     "Analog CTI",
+     "On"
+    ],
+    [
+     "Analog NR",
+     "On"
+    ],
+    [
+     "Sync Mode",
+     "On"
+    ]
+   ],
+   "played_back": false,
+   "site": null,
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "−0.2 dB",
+     "value": -0.2,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "−1.7%",
+     "value": -1.7,
+     "band": "good"
+    },
+    "black": {
+     "text": "−0.2 IRE",
+     "value": -0.2,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.4%",
+     "value": 0.4,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "28%",
+     "value": 28.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−0.1 dB",
+     "value": -0.1,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "+1.8%",
+     "value": 1.8,
+     "band": "good"
+    },
+    "hue": {
+     "text": "0.0°",
+     "value": 0.0,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "0.9%",
+     "value": 0.9,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": ">1.5 MHz",
+     "value": 1.491,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+7 ns",
+     "value": 7.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.4%",
+     "value": 0.4,
+     "band": "good"
+    },
+    "v300": {
+     "text": "100%",
+     "value": 100.0,
+     "band": "good"
+    }
+   }
+  },
+  "cvbs_x75a3d-frameCombOn-fieldCombOn-lineCombOn-tbcOff": {
+   "device": "Leitch-X75-A3d",
+   "input": "composite",
+   "marks": [
+    "frameCombOn",
+    "fieldCombOn",
+    "lineCombOn",
+    "tbcOff"
+   ],
+   "settings": [
+    [
+     "Frame Comb",
+     "On"
+    ],
+    [
+     "Field Comb",
+     "On"
+    ],
+    [
+     "Line Comb",
+     "On"
+    ],
+    [
+     "TBC Mode",
+     "Off"
+    ]
+   ],
+   "played_back": false,
+   "site": "leitch-x75-a3d-2/composite",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "0.0 dB",
+     "value": 0.0,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+1.7%",
+     "value": 1.7,
+     "band": "good"
+    },
+    "black": {
+     "text": "−0.2 IRE",
+     "value": -0.2,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.2%",
+     "value": 0.2,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "38%",
+     "value": 38.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "0.0 dB",
+     "value": 0.0,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "+2.0%",
+     "value": 2.0,
+     "band": "good"
+    },
+    "hue": {
+     "text": "−0.3°",
+     "value": -0.3,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "0.8%",
+     "value": 0.8,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.41 MHz",
+     "value": 1.41,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+5 ns",
+     "value": 5.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.3%",
+     "value": 0.3,
+     "band": "good"
+    },
+    "v300": {
+     "text": "100%",
+     "value": 100.0,
+     "band": "good"
+    }
+   }
+  },
+  "svideo_decklink-pedOn": {
+   "device": "BlackMagicDecklinkStudio4k",
+   "input": "S-Video",
+   "marks": [
+    "pedOn"
+   ],
+   "settings": [
+    [
+     "Pedestal",
+     "On"
+    ]
+   ],
+   "played_back": false,
+   "site": "blackmagicdecklinkstudio4k/svideo",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "−0.3 dB",
+     "value": -0.3,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+1.1%",
+     "value": 1.1,
+     "band": "good"
+    },
+    "black": {
+     "text": "0.0 IRE",
+     "value": 0.0,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "white compressed",
+     "value": 1.0,
+     "band": "warn"
+    },
+    "cc_still": {
+     "text": "0.4%",
+     "value": 0.4,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "0.3%",
+     "value": 0.3,
+     "band": "good"
+    },
+    "diag_luma": {
+     "text": "−0.3 dB",
+     "value": -0.3,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "+1.9%",
+     "value": 1.9,
+     "band": "good"
+    },
+    "hue": {
+     "text": "0.0°",
+     "value": 0.0,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.0%",
+     "value": 1.0,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": ">1.5 MHz",
+     "value": 1.491,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+2 ns",
+     "value": 2.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.1%",
+     "value": 0.1,
+     "band": "good"
+    },
+    "v300": {
+     "text": "99%",
+     "value": 99.0,
+     "band": "good"
+    }
+   }
+  },
+  "cvbs_x75a3d-frameCombOn-fieldCombOff-lineCombOn-tbcOff": {
+   "device": "Leitch-X75-A3d",
+   "input": "composite",
+   "marks": [
+    "frameCombOn",
+    "fieldCombOff",
+    "lineCombOn",
+    "tbcOff"
+   ],
+   "settings": [
+    [
+     "Frame Comb",
+     "On"
+    ],
+    [
+     "Field Comb",
+     "Off"
+    ],
+    [
+     "Line Comb",
+     "On"
+    ],
+    [
+     "TBC Mode",
+     "Off"
+    ]
+   ],
+   "played_back": false,
+   "site": null,
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "0.0 dB",
+     "value": 0.0,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+1.7%",
+     "value": 1.7,
+     "band": "good"
+    },
+    "black": {
+     "text": "−0.2 IRE",
+     "value": -0.2,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.3%",
+     "value": 0.3,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "44%",
+     "value": 44.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "0.0 dB",
+     "value": 0.0,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "+2.0%",
+     "value": 2.0,
+     "band": "good"
+    },
+    "hue": {
+     "text": "−0.3°",
+     "value": -0.3,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "0.8%",
+     "value": 0.8,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.41 MHz",
+     "value": 1.41,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+5 ns",
+     "value": 5.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.3%",
+     "value": 0.3,
+     "band": "good"
+    },
+    "v300": {
+     "text": "100%",
+     "value": 100.0,
+     "band": "good"
+    }
+   }
+  },
+  "svideo_x75a3d-tbcOff": {
+   "device": "Leitch-X75-A3d",
+   "input": "S-Video",
+   "marks": [
+    "tbcOff"
+   ],
+   "settings": [
+    [
+     "TBC Mode",
+     "Off"
+    ]
+   ],
+   "played_back": false,
+   "site": "leitch-x75-a3d-3/svideo",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "0.0 dB",
+     "value": 0.0,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+4.4%",
+     "value": 4.4,
+     "band": "warn"
+    },
+    "black": {
+     "text": "0.0 IRE",
+     "value": 0.0,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.4%",
+     "value": 0.4,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "0.3%",
+     "value": 0.3,
+     "band": "good"
+    },
+    "diag_luma": {
+     "text": "0.0 dB",
+     "value": 0.0,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "+8.3%",
+     "value": 8.3,
+     "band": "warn"
+    },
+    "hue": {
+     "text": "−0.5°",
+     "value": -0.5,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.0%",
+     "value": 1.0,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": ">1.5 MHz",
+     "value": 1.491,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "0 ns",
+     "value": 0.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.3%",
+     "value": 0.3,
+     "band": "good"
+    },
+    "v300": {
+     "text": "100%",
+     "value": 100.0,
+     "band": "good"
+    }
+   }
+  },
+  "cvbs_x75a3d-frameCombOn-fieldCombOff-lineCombOff-tbcOff": {
+   "device": "Leitch-X75-A3d",
+   "input": "composite",
+   "marks": [
+    "frameCombOn",
+    "fieldCombOff",
+    "lineCombOff",
+    "tbcOff"
+   ],
+   "settings": [
+    [
+     "Frame Comb",
+     "On"
+    ],
+    [
+     "Field Comb",
+     "Off"
+    ],
+    [
+     "Line Comb",
+     "Off"
+    ],
+    [
+     "TBC Mode",
+     "Off"
+    ]
+   ],
+   "played_back": false,
+   "site": null,
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "0.0 dB",
+     "value": 0.0,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+1.7%",
+     "value": 1.7,
+     "band": "good"
+    },
+    "black": {
+     "text": "−0.2 IRE",
+     "value": -0.2,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.3%",
+     "value": 0.3,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "47%",
+     "value": 47.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "0.0 dB",
+     "value": 0.0,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "+2.0%",
+     "value": 2.0,
+     "band": "good"
+    },
+    "hue": {
+     "text": "−0.3°",
+     "value": -0.3,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "0.8%",
+     "value": 0.8,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.41 MHz",
+     "value": 1.41,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+5 ns",
+     "value": 5.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.3%",
+     "value": 0.3,
+     "band": "good"
+    },
+    "v300": {
+     "text": "100%",
+     "value": 100.0,
+     "band": "good"
+    }
+   }
+  },
+  "cvbs_x75a3d-frameCombOn-fieldCombOn-lineCombOff-tbcOff": {
+   "device": "Leitch-X75-A3d",
+   "input": "composite",
+   "marks": [
+    "frameCombOn",
+    "fieldCombOn",
+    "lineCombOff",
+    "tbcOff"
+   ],
+   "settings": [
+    [
+     "Frame Comb",
+     "On"
+    ],
+    [
+     "Field Comb",
+     "On"
+    ],
+    [
+     "Line Comb",
+     "Off"
+    ],
+    [
+     "TBC Mode",
+     "Off"
+    ]
+   ],
+   "played_back": false,
+   "site": null,
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "0.0 dB",
+     "value": 0.0,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+1.7%",
+     "value": 1.7,
+     "band": "good"
+    },
+    "black": {
+     "text": "−0.2 IRE",
+     "value": -0.2,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.3%",
+     "value": 0.3,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "49%",
+     "value": 49.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "0.0 dB",
+     "value": 0.0,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "+2.0%",
+     "value": 2.0,
+     "band": "good"
+    },
+    "hue": {
+     "text": "−0.3°",
+     "value": -0.3,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "0.8%",
+     "value": 0.8,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.41 MHz",
+     "value": 1.41,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+5 ns",
+     "value": 5.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.3%",
+     "value": 0.3,
+     "band": "good"
+    },
+    "v300": {
+     "text": "100%",
+     "value": 100.0,
+     "band": "good"
+    }
+   }
+  },
+  "cvbs_machhd-pedOn_take2": {
+   "device": "Snell-MachHD",
+   "input": "composite",
+   "marks": [
+    "pedOn"
+   ],
+   "settings": [
+    [
+     "Analog pedestal in",
+     "On"
+    ]
+   ],
+   "played_back": false,
+   "site": null,
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "−0.2 dB",
+     "value": -0.2,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "−1.6%",
+     "value": -1.6,
+     "band": "good"
+    },
+    "black": {
+     "text": "−0.2 IRE",
+     "value": -0.2,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.4%",
+     "value": 0.4,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "26%",
+     "value": 26.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−0.1 dB",
+     "value": -0.1,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "+1.9%",
+     "value": 1.9,
+     "band": "good"
+    },
+    "hue": {
+     "text": "−0.1°",
+     "value": -0.1,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.1%",
+     "value": 1.1,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": ">1.5 MHz",
+     "value": 1.491,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+7 ns",
+     "value": 7.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.5%",
+     "value": 0.5,
+     "band": "good"
+    },
+    "v300": {
+     "text": "100%",
+     "value": 100.0,
+     "band": "good"
+    }
+   }
+  },
+  "svideo_x50-combOff-tbcOff": {
+   "device": "Leitch-X50",
+   "input": "S-Video",
+   "marks": [
+    "combOff",
+    "tbcOff"
+   ],
+   "settings": [
+    [
+     "3D Comb Decoding",
+     "Off"
+    ],
+    [
+     "Analog TBC",
+     "Off"
+    ]
+   ],
+   "played_back": false,
+   "site": null,
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "+0.4 dB",
+     "value": 0.4,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+0.4%",
+     "value": 0.4,
+     "band": "good"
+    },
+    "black": {
+     "text": "−0.4 IRE",
+     "value": -0.4,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.1%",
+     "value": 0.1,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "0.1%",
+     "value": 0.1,
+     "band": "good"
+    },
+    "diag_luma": {
+     "text": "+0.2 dB",
+     "value": 0.2,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "+1.8%",
+     "value": 1.8,
+     "band": "good"
+    },
+    "hue": {
+     "text": "+0.3°",
+     "value": 0.3,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.2%",
+     "value": 1.2,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.36 MHz",
+     "value": 1.36,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+10 ns",
+     "value": 10.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.8%",
+     "value": 0.8,
+     "band": "good"
+    },
+    "v300": {
+     "text": "100%",
+     "value": 100.0,
+     "band": "good"
+    }
+   }
+  },
+  "svideo_x50-combOn-tbcOff": {
+   "device": "Leitch-X50",
+   "input": "S-Video",
+   "marks": [
+    "combOn",
+    "tbcOff"
+   ],
+   "settings": [
+    [
+     "3D Comb Decoding",
+     "On"
+    ],
+    [
+     "Analog TBC",
+     "Off"
+    ]
+   ],
+   "played_back": false,
+   "site": "leitch-x50-1/svideo",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "+0.4 dB",
+     "value": 0.4,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+0.5%",
+     "value": 0.5,
+     "band": "good"
+    },
+    "black": {
+     "text": "−0.3 IRE",
+     "value": -0.3,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.1%",
+     "value": 0.1,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "0.2%",
+     "value": 0.2,
+     "band": "good"
+    },
+    "diag_luma": {
+     "text": "+0.2 dB",
+     "value": 0.2,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "+1.8%",
+     "value": 1.8,
+     "band": "good"
+    },
+    "hue": {
+     "text": "+0.3°",
+     "value": 0.3,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.2%",
+     "value": 1.2,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.36 MHz",
+     "value": 1.36,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+10 ns",
+     "value": 10.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.8%",
+     "value": 0.8,
+     "band": "good"
+    },
+    "v300": {
+     "text": "100%",
+     "value": 100.0,
+     "band": "good"
+    }
+   }
+  },
+  "cvbs_iqdec05": {
+   "device": "Snell-IQ",
+   "input": "composite",
+   "marks": [],
+   "settings": [],
+   "played_back": false,
+   "site": "snell-iq/composite",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "−0.1 dB",
+     "value": -0.1,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+0.9%",
+     "value": 0.9,
+     "band": "good"
+    },
+    "black": {
+     "text": "−0.1 IRE",
+     "value": -0.1,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "99%",
+     "value": 99.0,
+     "band": "out"
+    },
+    "cc_moving": {
+     "text": "53%",
+     "value": 53.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−65 dB",
+     "value": -65.0,
+     "band": "out"
+    },
+    "c_gain": {
+     "text": "+0.4%",
+     "value": 0.4,
+     "band": "good"
+    },
+    "hue": {
+     "text": "+0.3°",
+     "value": 0.3,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "0.7%",
+     "value": 0.7,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": ">1.5 MHz",
+     "value": 1.491,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+7 ns",
+     "value": 7.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.0%",
+     "value": 0.0,
+     "band": "good"
+    },
+    "v300": {
+     "text": "100%",
+     "value": 100.0,
+     "band": "good"
+    }
+   }
+  },
+  "svideo_machhd-pedOff-combOff-accOff-ctiOff-nrOff": {
+   "device": "Snell-MachHD",
+   "input": "S-Video",
+   "marks": [
+    "pedOff",
+    "combOff",
+    "accOff",
+    "ctiOff",
+    "nrOff"
+   ],
+   "settings": [
+    [
+     "Analog pedestal in",
+     "Off"
+    ],
+    [
+     "Comb filter",
+     "Off"
+    ],
+    [
+     "Analog ACC",
+     "Off"
+    ],
+    [
+     "Analog CTI",
+     "Off"
+    ],
+    [
+     "Analog NR",
+     "Off"
+    ]
+   ],
+   "played_back": false,
+   "site": null,
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "−0.5 dB",
+     "value": -0.5,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "−5.6%",
+     "value": -5.6,
+     "band": "out"
+    },
+    "black": {
+     "text": "+7.5 IRE",
+     "value": 7.5,
+     "band": "out"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.2%",
+     "value": 0.2,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "0.1%",
+     "value": 0.1,
+     "band": "good"
+    },
+    "diag_luma": {
+     "text": "−0.4 dB",
+     "value": -0.4,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "−8.3%",
+     "value": -8.3,
+     "band": "warn"
+    },
+    "hue": {
+     "text": "−0.1°",
+     "value": -0.1,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "0.8%",
+     "value": 0.8,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.45 MHz",
+     "value": 1.45,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+1 ns",
+     "value": 1.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.1%",
+     "value": 0.1,
+     "band": "good"
+    },
+    "v300": {
+     "text": "99%",
+     "value": 99.0,
+     "band": "good"
+    }
+   }
+  },
+  "cvbs_x75a3d-frameCombOff-fieldCombOn-lineCombOff-tbcOff": {
+   "device": "Leitch-X75-A3d",
+   "input": "composite",
+   "marks": [
+    "frameCombOff",
+    "fieldCombOn",
+    "lineCombOff",
+    "tbcOff"
+   ],
+   "settings": [
+    [
+     "Frame Comb",
+     "Off"
+    ],
+    [
+     "Field Comb",
+     "On"
+    ],
+    [
+     "Line Comb",
+     "Off"
+    ],
+    [
+     "TBC Mode",
+     "Off"
+    ]
+   ],
+   "played_back": false,
+   "site": null,
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "0.0 dB",
+     "value": 0.0,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+1.7%",
+     "value": 1.7,
+     "band": "good"
+    },
+    "black": {
+     "text": "−0.2 IRE",
+     "value": -0.2,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "79%",
+     "value": 79.0,
+     "band": "out"
+    },
+    "cc_moving": {
+     "text": "34%",
+     "value": 34.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−4.3 dB",
+     "value": -4.3,
+     "band": "out"
+    },
+    "c_gain": {
+     "text": "+2.1%",
+     "value": 2.1,
+     "band": "good"
+    },
+    "hue": {
+     "text": "−0.2°",
+     "value": -0.2,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "0.8%",
+     "value": 0.8,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.41 MHz",
+     "value": 1.41,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+5 ns",
+     "value": 5.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.3%",
+     "value": 0.3,
+     "band": "good"
+    },
+    "v300": {
+     "text": "100%",
+     "value": 100.0,
+     "band": "good"
+    }
+   }
+  },
+  "cvbs_x50-combOn-tbcOff": {
+   "device": "Leitch-X50",
+   "input": "composite",
+   "marks": [
+    "combOn",
+    "tbcOff"
+   ],
+   "settings": [
+    [
+     "3D Comb Decoding",
+     "On"
+    ],
+    [
+     "Analog TBC",
+     "Off"
+    ]
+   ],
+   "played_back": false,
+   "site": "leitch-x50-1/composite",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "+0.4 dB",
+     "value": 0.4,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+0.5%",
+     "value": 0.5,
+     "band": "good"
+    },
+    "black": {
+     "text": "−0.3 IRE",
+     "value": -0.3,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.0%",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "23%",
+     "value": 23.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "+0.2 dB",
+     "value": 0.2,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "+1.7%",
+     "value": 1.7,
+     "band": "good"
+    },
+    "hue": {
+     "text": "+0.4°",
+     "value": 0.4,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.3%",
+     "value": 1.3,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.35 MHz",
+     "value": 1.35,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+15 ns",
+     "value": 15.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.9%",
+     "value": 0.9,
+     "band": "good"
+    },
+    "v300": {
+     "text": "100%",
+     "value": 100.0,
+     "band": "good"
+    }
+   }
+  },
+  "cvbs_x50-combOn-tbcOn": {
+   "device": "Leitch-X50",
+   "input": "composite",
+   "marks": [
+    "combOn",
+    "tbcOn"
+   ],
+   "settings": [
+    [
+     "3D Comb Decoding",
+     "On"
+    ],
+    [
+     "Analog TBC",
+     "On"
+    ]
+   ],
+   "played_back": false,
+   "site": "leitch-x50-2/composite",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "+0.4 dB",
+     "value": 0.4,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+0.5%",
+     "value": 0.5,
+     "band": "good"
+    },
+    "black": {
+     "text": "−0.3 IRE",
+     "value": -0.3,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.1%",
+     "value": 0.1,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "24%",
+     "value": 24.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "+0.2 dB",
+     "value": 0.2,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "+1.6%",
+     "value": 1.6,
+     "band": "good"
+    },
+    "hue": {
+     "text": "+0.4°",
+     "value": 0.4,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.4%",
+     "value": 1.4,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.35 MHz",
+     "value": 1.35,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+15 ns",
+     "value": 15.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.9%",
+     "value": 0.9,
+     "band": "good"
+    },
+    "v300": {
+     "text": "100%",
+     "value": 100.0,
+     "band": "good"
+    }
+   }
+  },
+  "svideo_x50-combOff-tbcOn": {
+   "device": "Leitch-X50",
+   "input": "S-Video",
+   "marks": [
+    "combOff",
+    "tbcOn"
+   ],
+   "settings": [
+    [
+     "3D Comb Decoding",
+     "Off"
+    ],
+    [
+     "Analog TBC",
+     "On"
+    ]
+   ],
+   "played_back": false,
+   "site": null,
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "+0.4 dB",
+     "value": 0.4,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+0.4%",
+     "value": 0.4,
+     "band": "good"
+    },
+    "black": {
+     "text": "−0.4 IRE",
+     "value": -0.4,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.4%",
+     "value": 0.4,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "0.3%",
+     "value": 0.3,
+     "band": "good"
+    },
+    "diag_luma": {
+     "text": "+0.2 dB",
+     "value": 0.2,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "+1.7%",
+     "value": 1.7,
+     "band": "good"
+    },
+    "hue": {
+     "text": "+0.4°",
+     "value": 0.4,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.3%",
+     "value": 1.3,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.36 MHz",
+     "value": 1.36,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+10 ns",
+     "value": 10.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.8%",
+     "value": 0.8,
+     "band": "good"
+    },
+    "v300": {
+     "text": "100%",
+     "value": 100.0,
+     "band": "good"
+    }
+   }
+  },
+  "svideo_x50-combOn-tbcOn": {
+   "device": "Leitch-X50",
+   "input": "S-Video",
+   "marks": [
+    "combOn",
+    "tbcOn"
+   ],
+   "settings": [
+    [
+     "3D Comb Decoding",
+     "On"
+    ],
+    [
+     "Analog TBC",
+     "On"
+    ]
+   ],
+   "played_back": false,
+   "site": "leitch-x50-2/svideo",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "+0.4 dB",
+     "value": 0.4,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+0.5%",
+     "value": 0.5,
+     "band": "good"
+    },
+    "black": {
+     "text": "−0.4 IRE",
+     "value": -0.4,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.3%",
+     "value": 0.3,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "0.4%",
+     "value": 0.4,
+     "band": "good"
+    },
+    "diag_luma": {
+     "text": "+0.2 dB",
+     "value": 0.2,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "+1.8%",
+     "value": 1.8,
+     "band": "good"
+    },
+    "hue": {
+     "text": "+0.4°",
+     "value": 0.4,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.3%",
+     "value": 1.3,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.36 MHz",
+     "value": 1.36,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+10 ns",
+     "value": 10.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.8%",
+     "value": 0.8,
+     "band": "good"
+    },
+    "v300": {
+     "text": "100%",
+     "value": 100.0,
+     "band": "good"
+    }
+   }
+  },
+  "cvbs_x75a3d-frameCombOff-fieldCombOn-lineCombOn-tbcOff": {
+   "device": "Leitch-X75-A3d",
+   "input": "composite",
+   "marks": [
+    "frameCombOff",
+    "fieldCombOn",
+    "lineCombOn",
+    "tbcOff"
+   ],
+   "settings": [
+    [
+     "Frame Comb",
+     "Off"
+    ],
+    [
+     "Field Comb",
+     "On"
+    ],
+    [
+     "Line Comb",
+     "On"
+    ],
+    [
+     "TBC Mode",
+     "Off"
+    ]
+   ],
+   "played_back": false,
+   "site": null,
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "0.0 dB",
+     "value": 0.0,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+1.7%",
+     "value": 1.7,
+     "band": "good"
+    },
+    "black": {
+     "text": "−0.2 IRE",
+     "value": -0.2,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "81%",
+     "value": 81.0,
+     "band": "out"
+    },
+    "cc_moving": {
+     "text": "47%",
+     "value": 47.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−9.7 dB",
+     "value": -9.7,
+     "band": "out"
+    },
+    "c_gain": {
+     "text": "+2.0%",
+     "value": 2.0,
+     "band": "good"
+    },
+    "hue": {
+     "text": "−0.3°",
+     "value": -0.3,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "0.8%",
+     "value": 0.8,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.41 MHz",
+     "value": 1.41,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+5 ns",
+     "value": 5.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.3%",
+     "value": 0.3,
+     "band": "good"
+    },
+    "v300": {
+     "text": "100%",
+     "value": 100.0,
+     "band": "good"
+    }
+   }
+  },
+  "svideo_aja": {
+   "device": "AJA-FS1",
+   "input": "S-Video",
+   "marks": [],
+   "settings": [],
+   "played_back": false,
+   "site": "aja-fs1/svideo",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "−0.1 dB",
+     "value": -0.1,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "0.0%",
+     "value": 0.0,
+     "band": "good"
+    },
+    "black": {
+     "text": "0.0 IRE",
+     "value": 0.0,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.2%",
+     "value": 0.2,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "0.1%",
+     "value": 0.1,
+     "band": "good"
+    },
+    "diag_luma": {
+     "text": "−0.2 dB",
+     "value": -0.2,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "−4.2%",
+     "value": -4.2,
+     "band": "good"
+    },
+    "hue": {
+     "text": "−1.6°",
+     "value": -1.6,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.2%",
+     "value": 1.2,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "0.61 MHz",
+     "value": 0.61,
+     "band": "warn"
+    },
+    "yc_delay": {
+     "text": "+10 ns",
+     "value": 10.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.2%",
+     "value": 0.2,
+     "band": "good"
+    },
+    "v300": {
+     "text": "98%",
+     "value": 98.0,
+     "band": "good"
+    }
+   }
+  },
+  "cvbs_x75a3d-frameCombOff-fieldCombOff-lineCombOn-tbcOff": {
+   "device": "Leitch-X75-A3d",
+   "input": "composite",
+   "marks": [
+    "frameCombOff",
+    "fieldCombOff",
+    "lineCombOn",
+    "tbcOff"
+   ],
+   "settings": [
+    [
+     "Frame Comb",
+     "Off"
+    ],
+    [
+     "Field Comb",
+     "Off"
+    ],
+    [
+     "Line Comb",
+     "On"
+    ],
+    [
+     "TBC Mode",
+     "Off"
+    ]
+   ],
+   "played_back": false,
+   "site": null,
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "0.0 dB",
+     "value": 0.0,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+1.8%",
+     "value": 1.8,
+     "band": "good"
+    },
+    "black": {
+     "text": "−0.2 IRE",
+     "value": -0.2,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "93%",
+     "value": 93.0,
+     "band": "out"
+    },
+    "cc_moving": {
+     "text": "41%",
+     "value": 41.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−26 dB",
+     "value": -26.0,
+     "band": "out"
+    },
+    "c_gain": {
+     "text": "+2.1%",
+     "value": 2.1,
+     "band": "good"
+    },
+    "hue": {
+     "text": "−0.3°",
+     "value": -0.3,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "0.8%",
+     "value": 0.8,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.40 MHz",
+     "value": 1.4,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+5 ns",
+     "value": 5.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.3%",
+     "value": 0.3,
+     "band": "good"
+    },
+    "v300": {
+     "text": "100%",
+     "value": 100.0,
+     "band": "good"
+    }
+   }
+  },
+  "cvbs_machhd-pedOn-combOff-accOff-ctiOff-nrOff": {
+   "device": "Snell-MachHD",
+   "input": "composite",
+   "marks": [
+    "pedOn",
+    "combOff",
+    "accOff",
+    "ctiOff",
+    "nrOff"
+   ],
+   "settings": [
+    [
+     "Analog pedestal in",
+     "On"
+    ],
+    [
+     "Comb filter",
+     "Off"
+    ],
+    [
+     "Analog ACC",
+     "Off"
+    ],
+    [
+     "Analog CTI",
+     "Off"
+    ],
+    [
+     "Analog NR",
+     "Off"
+    ]
+   ],
+   "played_back": false,
+   "site": null,
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "−0.7 dB",
+     "value": -0.7,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+1.2%",
+     "value": 1.2,
+     "band": "good"
+    },
+    "black": {
+     "text": "−0.1 IRE",
+     "value": -0.1,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "92%",
+     "value": 92.0,
+     "band": "out"
+    },
+    "cc_moving": {
+     "text": "28%",
+     "value": 28.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−24 dB",
+     "value": -24.0,
+     "band": "out"
+    },
+    "c_gain": {
+     "text": "−1.8%",
+     "value": -1.8,
+     "band": "good"
+    },
+    "hue": {
+     "text": "−0.2°",
+     "value": -0.2,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "0.8%",
+     "value": 0.8,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "0.54 MHz",
+     "value": 0.54,
+     "band": "warn"
+    },
+    "yc_delay": {
+     "text": "+10 ns",
+     "value": 10.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.1%",
+     "value": 0.1,
+     "band": "good"
+    },
+    "v300": {
+     "text": "100%",
+     "value": 100.0,
+     "band": "good"
+    }
+   }
+  },
+  "cvbs_decklink-pedOn": {
+   "device": "BlackMagicDecklinkStudio4k",
+   "input": "composite",
+   "marks": [
+    "pedOn"
+   ],
+   "settings": [
+    [
+     "Pedestal",
+     "On"
+    ]
+   ],
+   "played_back": false,
+   "site": "blackmagicdecklinkstudio4k/composite",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "−0.4 dB",
+     "value": -0.4,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+1.1%",
+     "value": 1.1,
+     "band": "good"
+    },
+    "black": {
+     "text": "−0.2 IRE",
+     "value": -0.2,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "91%",
+     "value": 91.0,
+     "band": "out"
+    },
+    "cc_moving": {
+     "text": "27%",
+     "value": 27.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−24 dB",
+     "value": -24.0,
+     "band": "out"
+    },
+    "c_gain": {
+     "text": "+1.8%",
+     "value": 1.8,
+     "band": "good"
+    },
+    "hue": {
+     "text": "−0.1°",
+     "value": -0.1,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.0%",
+     "value": 1.0,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "0.56 MHz",
+     "value": 0.56,
+     "band": "warn"
+    },
+    "yc_delay": {
+     "text": "+18 ns",
+     "value": 18.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.2%",
+     "value": 0.2,
+     "band": "good"
+    },
+    "v300": {
+     "text": "100%",
+     "value": 100.0,
+     "band": "good"
+    }
+   }
+  },
+  "svideo_machmsc": {
+   "device": "Snell-MachMSc",
+   "input": "S-Video",
+   "marks": [],
+   "settings": [],
+   "played_back": false,
+   "site": "snell-machmsc/svideo",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "−0.5 dB",
+     "value": -0.5,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+1.7%",
+     "value": 1.7,
+     "band": "good"
+    },
+    "black": {
+     "text": "+0.3 IRE",
+     "value": 0.3,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "1.0%",
+     "value": 1.0,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "1.0%",
+     "value": 1.0,
+     "band": "good"
+    },
+    "diag_luma": {
+     "text": "−0.5 dB",
+     "value": -0.5,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "−1.6%",
+     "value": -1.6,
+     "band": "good"
+    },
+    "hue": {
+     "text": "−0.3°",
+     "value": -0.3,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.1%",
+     "value": 1.1,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "0.99 MHz",
+     "value": 0.99,
+     "band": "warn"
+    },
+    "yc_delay": {
+     "text": "−4 ns",
+     "value": -4.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.3%",
+     "value": 0.3,
+     "band": "good"
+    },
+    "v300": {
+     "text": "99%",
+     "value": 99.0,
+     "band": "good"
+    }
+   }
+  },
+  "cvbs_dps470-syncmodeSyn-tbcNormal": {
+   "device": "DPS-470",
+   "input": "composite",
+   "marks": [
+    "syncmodeSyn",
+    "tbcNormal"
+   ],
+   "settings": [
+    [
+     "Sync Mode",
+     "Synchronizer"
+    ],
+    [
+     "TBC Mode",
+     "Normal"
+    ]
+   ],
+   "played_back": false,
+   "site": "dps-470-1/composite",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "0.0 dB",
+     "value": 0.0,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "−0.5%",
+     "value": -0.5,
+     "band": "good"
+    },
+    "black": {
+     "text": "0.0 IRE",
+     "value": 0.0,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "93%",
+     "value": 93.0,
+     "band": "out"
+    },
+    "cc_moving": {
+     "text": "39%",
+     "value": 39.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−24 dB",
+     "value": -24.0,
+     "band": "out"
+    },
+    "c_gain": {
+     "text": "−5.1%",
+     "value": -5.1,
+     "band": "warn"
+    },
+    "hue": {
+     "text": "+0.5°",
+     "value": 0.5,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "0.9%",
+     "value": 0.9,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.18 MHz",
+     "value": 1.18,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "−7 ns",
+     "value": -7.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.2%",
+     "value": 0.2,
+     "band": "good"
+    },
+    "v300": {
+     "text": "99%",
+     "value": 99.0,
+     "band": "good"
+    }
+   }
+  },
+  "svideo_se900": {
+   "device": "DataVideo-SE-900",
+   "input": "S-Video",
+   "marks": [],
+   "settings": [],
+   "played_back": false,
+   "site": "datavideo-se-900/svideo",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "−0.8 dB",
+     "value": -0.8,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "−0.5%",
+     "value": -0.5,
+     "band": "good"
+    },
+    "black": {
+     "text": "−0.9 IRE",
+     "value": -0.9,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.5%",
+     "value": 0.5,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "0.4%",
+     "value": 0.4,
+     "band": "good"
+    },
+    "diag_luma": {
+     "text": "−0.5 dB",
+     "value": -0.5,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "+1.2%",
+     "value": 1.2,
+     "band": "good"
+    },
+    "hue": {
+     "text": "−1.3°",
+     "value": -1.3,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "2.3%",
+     "value": 2.3,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "0.62 MHz",
+     "value": 0.62,
+     "band": "warn"
+    },
+    "yc_delay": {
+     "text": "+5 ns",
+     "value": 5.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.1%",
+     "value": 0.1,
+     "band": "good"
+    },
+    "v300": {
+     "text": "100%",
+     "value": 100.0,
+     "band": "good"
+    }
+   }
+  },
+  "svideo_machhd-pedOff-syncOff": {
+   "device": "Snell-MachHD",
+   "input": "S-Video",
+   "marks": [
+    "pedOff",
+    "syncOff"
+   ],
+   "settings": [
+    [
+     "Analog pedestal in",
+     "Off"
+    ],
+    [
+     "Sync Mode",
+     "Off"
+    ]
+   ],
+   "played_back": false,
+   "site": null,
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "−0.6 dB",
+     "value": -0.6,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "−14.2%",
+     "value": -14.2,
+     "band": "out"
+    },
+    "black": {
+     "text": "+6.0 IRE",
+     "value": 6.0,
+     "band": "out"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.3%",
+     "value": 0.3,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "0.2%",
+     "value": 0.2,
+     "band": "good"
+    },
+    "diag_luma": {
+     "text": "−9.2 dB",
+     "value": -9.2,
+     "band": "out"
+    },
+    "c_gain": {
+     "text": "−5.9%",
+     "value": -5.9,
+     "band": "warn"
+    },
+    "hue": {
+     "text": "+0.1°",
+     "value": 0.1,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.4%",
+     "value": 1.4,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": ">1.5 MHz",
+     "value": 1.491,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+2 ns",
+     "value": 2.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.1%",
+     "value": 0.1,
+     "band": "good"
+    },
+    "v300": {
+     "text": "39%",
+     "value": 39.0,
+     "band": "out"
+    }
+   }
+  },
+  "cvbs_machmsc": {
+   "device": "Snell-MachMSc",
+   "input": "composite",
+   "marks": [],
+   "settings": [],
+   "played_back": false,
+   "site": "snell-machmsc/composite",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "−0.4 dB",
+     "value": -0.4,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+1.0%",
+     "value": 1.0,
+     "band": "good"
+    },
+    "black": {
+     "text": "+0.4 IRE",
+     "value": 0.4,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "98%",
+     "value": 98.0,
+     "band": "out"
+    },
+    "cc_moving": {
+     "text": "41%",
+     "value": 41.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−50 dB",
+     "value": -50.0,
+     "band": "out"
+    },
+    "c_gain": {
+     "text": "−1.1%",
+     "value": -1.1,
+     "band": "good"
+    },
+    "hue": {
+     "text": "−0.1°",
+     "value": -0.1,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.1%",
+     "value": 1.1,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "0.98 MHz",
+     "value": 0.98,
+     "band": "warn"
+    },
+    "yc_delay": {
+     "text": "+1 ns",
+     "value": 1.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.2%",
+     "value": 0.2,
+     "band": "good"
+    },
+    "v300": {
+     "text": "99%",
+     "value": 99.0,
+     "band": "good"
+    }
+   }
+  },
+  "cvbs_aja": {
+   "device": "AJA-FS1",
+   "input": "composite",
+   "marks": [],
+   "settings": [],
+   "played_back": false,
+   "site": "aja-fs1/composite",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "−0.1 dB",
+     "value": -0.1,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "−0.1%",
+     "value": -0.1,
+     "band": "good"
+    },
+    "black": {
+     "text": "0.0 IRE",
+     "value": 0.0,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "83%",
+     "value": 83.0,
+     "band": "out"
+    },
+    "cc_moving": {
+     "text": "35%",
+     "value": 35.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−24 dB",
+     "value": -24.0,
+     "band": "out"
+    },
+    "c_gain": {
+     "text": "−4.6%",
+     "value": -4.6,
+     "band": "good"
+    },
+    "hue": {
+     "text": "−1.6°",
+     "value": -1.6,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.1%",
+     "value": 1.1,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.41 MHz",
+     "value": 1.41,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+11 ns",
+     "value": 11.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.0%",
+     "value": 0.0,
+     "band": "good"
+    },
+    "v300": {
+     "text": "97%",
+     "value": 97.0,
+     "band": "good"
+    }
+   }
+  },
+  "cvbs_x75a3d-frameCombOff-fieldCombOff-lineCombOff-tbcOff": {
+   "device": "Leitch-X75-A3d",
+   "input": "composite",
+   "marks": [
+    "frameCombOff",
+    "fieldCombOff",
+    "lineCombOff",
+    "tbcOff"
+   ],
+   "settings": [
+    [
+     "Frame Comb",
+     "Off"
+    ],
+    [
+     "Field Comb",
+     "Off"
+    ],
+    [
+     "Line Comb",
+     "Off"
+    ],
+    [
+     "TBC Mode",
+     "Off"
+    ]
+   ],
+   "played_back": false,
+   "site": null,
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "−2.0 dB",
+     "value": -2.0,
+     "band": "warn"
+    },
+    "luma_gain": {
+     "text": "+1.4%",
+     "value": 1.4,
+     "band": "good"
+    },
+    "black": {
+     "text": "0.0 IRE",
+     "value": 0.0,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "85%",
+     "value": 85.0,
+     "band": "out"
+    },
+    "cc_moving": {
+     "text": "44%",
+     "value": 44.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−12 dB",
+     "value": -12.0,
+     "band": "out"
+    },
+    "c_gain": {
+     "text": "+2.0%",
+     "value": 2.0,
+     "band": "good"
+    },
+    "hue": {
+     "text": "−0.3°",
+     "value": -0.3,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "0.9%",
+     "value": 0.9,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.22 MHz",
+     "value": 1.22,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+5 ns",
+     "value": 5.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "1.4%",
+     "value": 1.4,
+     "band": "good"
+    },
+    "v300": {
+     "text": "100%",
+     "value": 100.0,
+     "band": "good"
+    }
+   }
+  },
+  "svideo_fora": {
+   "device": "FORA-FA-9100",
+   "input": "S-Video",
+   "marks": [],
+   "settings": [],
+   "played_back": false,
+   "site": "fora-fa-9100/svideo",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "−0.5 dB",
+     "value": -0.5,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "−5.5%",
+     "value": -5.5,
+     "band": "out"
+    },
+    "black": {
+     "text": "+7.2 IRE",
+     "value": 7.2,
+     "band": "out"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.2%",
+     "value": 0.2,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "0.2%",
+     "value": 0.2,
+     "band": "good"
+    },
+    "diag_luma": {
+     "text": "−0.3 dB",
+     "value": -0.3,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "−2.9%",
+     "value": -2.9,
+     "band": "good"
+    },
+    "hue": {
+     "text": "−2.7°",
+     "value": -2.7,
+     "band": "warn"
+    },
+    "c_err": {
+     "text": "1.9%",
+     "value": 1.9,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.04 MHz",
+     "value": 1.04,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "−3 ns",
+     "value": -3.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.4%",
+     "value": 0.4,
+     "band": "good"
+    },
+    "v300": {
+     "text": "100%",
+     "value": 100.0,
+     "band": "good"
+    }
+   }
+  },
+  "cvbs_machhd-pedOff-syncOff": {
+   "device": "Snell-MachHD",
+   "input": "composite",
+   "marks": [
+    "pedOff",
+    "syncOff"
+   ],
+   "settings": [
+    [
+     "Analog pedestal in",
+     "Off"
+    ],
+    [
+     "Sync Mode",
+     "Off"
+    ]
+   ],
+   "played_back": false,
+   "site": null,
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "−0.6 dB",
+     "value": -0.6,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "−14.8%",
+     "value": -14.8,
+     "band": "out"
+    },
+    "black": {
+     "text": "+6.1 IRE",
+     "value": 6.1,
+     "band": "out"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.5%",
+     "value": 0.5,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "27%",
+     "value": 27.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−9.2 dB",
+     "value": -9.2,
+     "band": "out"
+    },
+    "c_gain": {
+     "text": "−6.0%",
+     "value": -6.0,
+     "band": "warn"
+    },
+    "hue": {
+     "text": "0.0°",
+     "value": 0.0,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.4%",
+     "value": 1.4,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": ">1.5 MHz",
+     "value": 1.491,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+4 ns",
+     "value": 4.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.0%",
+     "value": 0.0,
+     "band": "good"
+    },
+    "v300": {
+     "text": "39%",
+     "value": 39.0,
+     "band": "out"
+    }
+   }
+  },
+  "cvbs_x50-combOff-tbcOff": {
+   "device": "Leitch-X50",
+   "input": "composite",
+   "marks": [
+    "combOff",
+    "tbcOff"
+   ],
+   "settings": [
+    [
+     "3D Comb Decoding",
+     "Off"
+    ],
+    [
+     "Analog TBC",
+     "Off"
+    ]
+   ],
+   "played_back": false,
+   "site": null,
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "+0.2 dB",
+     "value": 0.2,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+0.5%",
+     "value": 0.5,
+     "band": "good"
+    },
+    "black": {
+     "text": "−0.3 IRE",
+     "value": -0.3,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "75%",
+     "value": 75.0,
+     "band": "out"
+    },
+    "cc_moving": {
+     "text": "24%",
+     "value": 24.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−24 dB",
+     "value": -24.0,
+     "band": "out"
+    },
+    "c_gain": {
+     "text": "+1.6%",
+     "value": 1.6,
+     "band": "good"
+    },
+    "hue": {
+     "text": "+0.4°",
+     "value": 0.4,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.2%",
+     "value": 1.2,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "0.55 MHz",
+     "value": 0.55,
+     "band": "warn"
+    },
+    "yc_delay": {
+     "text": "+28 ns",
+     "value": 28.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.9%",
+     "value": 0.9,
+     "band": "good"
+    },
+    "v300": {
+     "text": "101%",
+     "value": 101.0,
+     "band": "good"
+    }
+   }
+  },
+  "cvbs_x75pqm-tbcOff": {
+   "device": "Leitch-X75",
+   "input": "composite",
+   "marks": [
+    "tbcOff"
+   ],
+   "settings": [
+    [
+     "TBC Mode",
+     "Off"
+    ]
+   ],
+   "played_back": false,
+   "site": "leitch-x75-1/composite",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "−0.5 dB",
+     "value": -0.5,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "−0.3%",
+     "value": -0.3,
+     "band": "good"
+    },
+    "black": {
+     "text": "+0.2 IRE",
+     "value": 0.2,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "93%",
+     "value": 93.0,
+     "band": "out"
+    },
+    "cc_moving": {
+     "text": "41%",
+     "value": 41.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−24 dB",
+     "value": -24.0,
+     "band": "out"
+    },
+    "c_gain": {
+     "text": "−5.8%",
+     "value": -5.8,
+     "band": "warn"
+    },
+    "hue": {
+     "text": "−0.4°",
+     "value": -0.4,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.4%",
+     "value": 1.4,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.03 MHz",
+     "value": 1.03,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+4 ns",
+     "value": 4.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.0%",
+     "value": 0.0,
+     "band": "good"
+    },
+    "v300": {
+     "text": "96%",
+     "value": 96.0,
+     "band": "good"
+    }
+   }
+  },
+  "svideo_dps470-syncmodeTbc-tbcNormal": {
+   "device": "DPS-470",
+   "input": "S-Video",
+   "marks": [
+    "syncmodeTbc",
+    "tbcNormal"
+   ],
+   "settings": [
+    [
+     "Sync Mode",
+     "TBC"
+    ],
+    [
+     "TBC Mode",
+     "Normal"
+    ]
+   ],
+   "played_back": false,
+   "site": null,
+   "figures": {
+    "luma_m6db": {
+     "text": "4.96 MHz",
+     "value": 4.96,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "−2.3 dB",
+     "value": -2.3,
+     "band": "warn"
+    },
+    "luma_gain": {
+     "text": "+0.5%",
+     "value": 0.5,
+     "band": "good"
+    },
+    "black": {
+     "text": "+0.2 IRE",
+     "value": 0.2,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.1%",
+     "value": 0.1,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "0.0%",
+     "value": 0.0,
+     "band": "good"
+    },
+    "diag_luma": {
+     "text": "−12 dB",
+     "value": -12.0,
+     "band": "out"
+    },
+    "c_gain": {
+     "text": "−0.9%",
+     "value": -0.9,
+     "band": "good"
+    },
+    "hue": {
+     "text": "+0.1°",
+     "value": 0.1,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.5%",
+     "value": 1.5,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "0.81 MHz",
+     "value": 0.81,
+     "band": "warn"
+    },
+    "yc_delay": {
+     "text": "+55 ns",
+     "value": 55.0,
+     "band": "warn"
+    },
+    "ring": {
+     "text": "0.7%",
+     "value": 0.7,
+     "band": "good"
+    },
+    "v300": {
+     "text": "96%",
+     "value": 96.0,
+     "band": "good"
+    }
+   }
+  },
+  "svideo_dps470-syncmodeSyn-tbcNormal": {
+   "device": "DPS-470",
+   "input": "S-Video",
+   "marks": [
+    "syncmodeSyn",
+    "tbcNormal"
+   ],
+   "settings": [
+    [
+     "Sync Mode",
+     "Synchronizer"
+    ],
+    [
+     "TBC Mode",
+     "Normal"
+    ]
+   ],
+   "played_back": false,
+   "site": "dps-470-1/svideo",
+   "figures": {
+    "luma_m6db": {
+     "text": "4.97 MHz",
+     "value": 4.97,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "−2.3 dB",
+     "value": -2.3,
+     "band": "warn"
+    },
+    "luma_gain": {
+     "text": "+0.5%",
+     "value": 0.5,
+     "band": "good"
+    },
+    "black": {
+     "text": "+0.2 IRE",
+     "value": 0.2,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.1%",
+     "value": 0.1,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "0.0%",
+     "value": 0.0,
+     "band": "good"
+    },
+    "diag_luma": {
+     "text": "−12 dB",
+     "value": -12.0,
+     "band": "out"
+    },
+    "c_gain": {
+     "text": "−0.9%",
+     "value": -0.9,
+     "band": "good"
+    },
+    "hue": {
+     "text": "+0.1°",
+     "value": 0.1,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.5%",
+     "value": 1.5,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "0.81 MHz",
+     "value": 0.81,
+     "band": "warn"
+    },
+    "yc_delay": {
+     "text": "+56 ns",
+     "value": 56.0,
+     "band": "warn"
+    },
+    "ring": {
+     "text": "0.8%",
+     "value": 0.8,
+     "band": "good"
+    },
+    "v300": {
+     "text": "96%",
+     "value": 96.0,
+     "band": "good"
+    }
+   }
+  },
+  "cvbs_x50-combOff-tbcOn": {
+   "device": "Leitch-X50",
+   "input": "composite",
+   "marks": [
+    "combOff",
+    "tbcOn"
+   ],
+   "settings": [
+    [
+     "3D Comb Decoding",
+     "Off"
+    ],
+    [
+     "Analog TBC",
+     "On"
+    ]
+   ],
+   "played_back": false,
+   "site": null,
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "+0.2 dB",
+     "value": 0.2,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+0.5%",
+     "value": 0.5,
+     "band": "good"
+    },
+    "black": {
+     "text": "−0.3 IRE",
+     "value": -0.3,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "75%",
+     "value": 75.0,
+     "band": "out"
+    },
+    "cc_moving": {
+     "text": "24%",
+     "value": 24.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−24 dB",
+     "value": -24.0,
+     "band": "out"
+    },
+    "c_gain": {
+     "text": "+1.6%",
+     "value": 1.6,
+     "band": "good"
+    },
+    "hue": {
+     "text": "+0.4°",
+     "value": 0.4,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.4%",
+     "value": 1.4,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "0.55 MHz",
+     "value": 0.55,
+     "band": "warn"
+    },
+    "yc_delay": {
+     "text": "+28 ns",
+     "value": 28.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.9%",
+     "value": 0.9,
+     "band": "good"
+    },
+    "v300": {
+     "text": "101%",
+     "value": 101.0,
+     "band": "good"
+    }
+   }
+  },
+  "svideo_dps470-syncmodeTbc-tbcExtreme": {
+   "device": "DPS-470",
+   "input": "S-Video",
+   "marks": [
+    "syncmodeTbc",
+    "tbcExtreme"
+   ],
+   "settings": [
+    [
+     "Sync Mode",
+     "TBC"
+    ],
+    [
+     "TBC Mode",
+     "Extreme"
+    ]
+   ],
+   "played_back": false,
+   "site": "dps-470-2/svideo",
+   "figures": {
+    "luma_m6db": {
+     "text": "4.97 MHz",
+     "value": 4.97,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "−2.3 dB",
+     "value": -2.3,
+     "band": "warn"
+    },
+    "luma_gain": {
+     "text": "+0.6%",
+     "value": 0.6,
+     "band": "good"
+    },
+    "black": {
+     "text": "+0.2 IRE",
+     "value": 0.2,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.0%",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "0.0%",
+     "value": 0.0,
+     "band": "good"
+    },
+    "diag_luma": {
+     "text": "−12 dB",
+     "value": -12.0,
+     "band": "out"
+    },
+    "c_gain": {
+     "text": "−0.9%",
+     "value": -0.9,
+     "band": "good"
+    },
+    "hue": {
+     "text": "+0.1°",
+     "value": 0.1,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.5%",
+     "value": 1.5,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "0.81 MHz",
+     "value": 0.81,
+     "band": "warn"
+    },
+    "yc_delay": {
+     "text": "+56 ns",
+     "value": 56.0,
+     "band": "warn"
+    },
+    "ring": {
+     "text": "0.6%",
+     "value": 0.6,
+     "band": "good"
+    },
+    "v300": {
+     "text": "96%",
+     "value": 96.0,
+     "band": "good"
+    }
+   }
+  },
+  "svideo_x75a3d-tbcOn": {
+   "device": "Leitch-X75-A3d",
+   "input": "S-Video",
+   "marks": [
+    "tbcOn"
+   ],
+   "settings": [
+    [
+     "TBC Mode",
+     "On"
+    ]
+   ],
+   "played_back": false,
+   "site": "leitch-x75-a3d-4/svideo",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "−0.5 dB",
+     "value": -0.5,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+1.0%",
+     "value": 1.0,
+     "band": "good"
+    },
+    "black": {
+     "text": "−1.0 IRE",
+     "value": -1.0,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "chroma clipped",
+     "value": 2.0,
+     "band": "out"
+    },
+    "cc_still": {
+     "text": "0.3%",
+     "value": 0.3,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "0.2%",
+     "value": 0.2,
+     "band": "good"
+    },
+    "diag_luma": {
+     "text": "−0.5 dB",
+     "value": -0.5,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "−2.8%",
+     "value": -2.8,
+     "band": "good"
+    },
+    "hue": {
+     "text": "−0.9°",
+     "value": -0.9,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.8%",
+     "value": 1.8,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "0.61 MHz",
+     "value": 0.61,
+     "band": "warn"
+    },
+    "yc_delay": {
+     "text": "−67 ns",
+     "value": -67.0,
+     "band": "warn"
+    },
+    "ring": {
+     "text": "0.1%",
+     "value": 0.1,
+     "band": "good"
+    },
+    "v300": {
+     "text": "99%",
+     "value": 99.0,
+     "band": "good"
+    }
+   }
+  },
+  "svideo_es35v_ypbpr_decklink": {
+   "device": "Panasonic-ES35V",
+   "input": "S-Video",
+   "marks": [],
+   "settings": [],
+   "played_back": false,
+   "site": "panasonic-es35v/svideo",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "−0.1 dB",
+     "value": -0.1,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "−6.6%",
+     "value": -6.6,
+     "band": "out"
+    },
+    "black": {
+     "text": "+8.4 IRE",
+     "value": 8.4,
+     "band": "out"
+    },
+    "clipping": {
+     "text": "white compressed",
+     "value": 1.0,
+     "band": "warn"
+    },
+    "cc_still": {
+     "text": "0.8%",
+     "value": 0.8,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "0.8%",
+     "value": 0.8,
+     "band": "good"
+    },
+    "diag_luma": {
+     "text": "+0.1 dB",
+     "value": 0.1,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "−2.3%",
+     "value": -2.3,
+     "band": "good"
+    },
+    "hue": {
+     "text": "−0.7°",
+     "value": -0.7,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "0.9%",
+     "value": 0.9,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.17 MHz",
+     "value": 1.17,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+78 ns",
+     "value": 78.0,
+     "band": "out"
+    },
+    "ring": {
+     "text": "1.9%",
+     "value": 1.9,
+     "band": "good"
+    },
+    "v300": {
+     "text": "100%",
+     "value": 100.0,
+     "band": "good"
+    }
+   }
+  },
+  "cvbs_machhd-pedOff-combOff-accOff-ctiOff-nrOff": {
+   "device": "Snell-MachHD",
+   "input": "composite",
+   "marks": [
+    "pedOff",
+    "combOff",
+    "accOff",
+    "ctiOff",
+    "nrOff"
+   ],
+   "settings": [
+    [
+     "Analog pedestal in",
+     "Off"
+    ],
+    [
+     "Comb filter",
+     "Off"
+    ],
+    [
+     "Analog ACC",
+     "Off"
+    ],
+    [
+     "Analog CTI",
+     "Off"
+    ],
+    [
+     "Analog NR",
+     "Off"
+    ]
+   ],
+   "played_back": false,
+   "site": null,
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "−0.7 dB",
+     "value": -0.7,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "−6.3%",
+     "value": -6.3,
+     "band": "out"
+    },
+    "black": {
+     "text": "+7.5 IRE",
+     "value": 7.5,
+     "band": "out"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "92%",
+     "value": 92.0,
+     "band": "out"
+    },
+    "cc_moving": {
+     "text": "28%",
+     "value": 28.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−24 dB",
+     "value": -24.0,
+     "band": "out"
+    },
+    "c_gain": {
+     "text": "−9.2%",
+     "value": -9.2,
+     "band": "warn"
+    },
+    "hue": {
+     "text": "−0.2°",
+     "value": -0.2,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.0%",
+     "value": 1.0,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "0.54 MHz",
+     "value": 0.54,
+     "band": "warn"
+    },
+    "yc_delay": {
+     "text": "+10 ns",
+     "value": 10.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.1%",
+     "value": 0.1,
+     "band": "good"
+    },
+    "v300": {
+     "text": "100%",
+     "value": 100.0,
+     "band": "good"
+    }
+   }
+  },
+  "cvbs_se900": {
+   "device": "DataVideo-SE-900",
+   "input": "composite",
+   "marks": [],
+   "settings": [],
+   "played_back": false,
+   "site": "datavideo-se-900/composite",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "−0.9 dB",
+     "value": -0.9,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "+1.3%",
+     "value": 1.3,
+     "band": "good"
+    },
+    "black": {
+     "text": "−1.1 IRE",
+     "value": -1.1,
+     "band": "warn"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "94%",
+     "value": 94.0,
+     "band": "out"
+    },
+    "cc_moving": {
+     "text": "32%",
+     "value": 32.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−49 dB",
+     "value": -49.0,
+     "band": "out"
+    },
+    "c_gain": {
+     "text": "+2.1%",
+     "value": 2.1,
+     "band": "good"
+    },
+    "hue": {
+     "text": "−0.4°",
+     "value": -0.4,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "2.1%",
+     "value": 2.1,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "0.62 MHz",
+     "value": 0.62,
+     "band": "warn"
+    },
+    "yc_delay": {
+     "text": "+7 ns",
+     "value": 7.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.0%",
+     "value": 0.0,
+     "band": "good"
+    },
+    "v300": {
+     "text": "99%",
+     "value": 99.0,
+     "band": "good"
+    }
+   }
+  },
+  "cvbs_es35v_ypbpr_decklink": {
+   "device": "Panasonic-ES35V",
+   "input": "composite",
+   "marks": [],
+   "settings": [],
+   "played_back": false,
+   "site": "panasonic-es35v/composite",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "−0.3 dB",
+     "value": -0.3,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "−3.6%",
+     "value": -3.6,
+     "band": "warn"
+    },
+    "black": {
+     "text": "+8.0 IRE",
+     "value": 8.0,
+     "band": "out"
+    },
+    "clipping": {
+     "text": "white clipped",
+     "value": 2.0,
+     "band": "out"
+    },
+    "cc_still": {
+     "text": "0.9%",
+     "value": 0.9,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "38%",
+     "value": 38.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−0.1 dB",
+     "value": -0.1,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "−2.6%",
+     "value": -2.6,
+     "band": "good"
+    },
+    "hue": {
+     "text": "+0.1°",
+     "value": 0.1,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "0.8%",
+     "value": 0.8,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.19 MHz",
+     "value": 1.19,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+83 ns",
+     "value": 83.0,
+     "band": "out"
+    },
+    "ring": {
+     "text": "1.6%",
+     "value": 1.6,
+     "band": "good"
+    },
+    "v300": {
+     "text": "98%",
+     "value": 98.0,
+     "band": "good"
+    }
+   }
+  },
+  "svideo_x75pqm-tbcOn": {
+   "device": "Leitch-X75",
+   "input": "S-Video",
+   "marks": [
+    "tbcOn"
+   ],
+   "settings": [
+    [
+     "TBC Mode",
+     "On"
+    ]
+   ],
+   "played_back": false,
+   "site": "leitch-x75-2/svideo",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "−0.8 dB",
+     "value": -0.8,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "−0.6%",
+     "value": -0.6,
+     "band": "good"
+    },
+    "black": {
+     "text": "+1.2 IRE",
+     "value": 1.2,
+     "band": "warn"
+    },
+    "clipping": {
+     "text": "chroma clipped",
+     "value": 2.0,
+     "band": "out"
+    },
+    "cc_still": {
+     "text": "0.4%",
+     "value": 0.4,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "24%",
+     "value": 24.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−0.8 dB",
+     "value": -0.8,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "+3.4%",
+     "value": 3.4,
+     "band": "good"
+    },
+    "hue": {
+     "text": "−0.5°",
+     "value": -0.5,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.4%",
+     "value": 1.4,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "0.61 MHz",
+     "value": 0.61,
+     "band": "warn"
+    },
+    "yc_delay": {
+     "text": "−69 ns",
+     "value": -69.0,
+     "band": "warn"
+    },
+    "ring": {
+     "text": "0.0%",
+     "value": 0.0,
+     "band": "good"
+    },
+    "v300": {
+     "text": "98%",
+     "value": 98.0,
+     "band": "good"
+    }
+   }
+  },
+  "svideo_x75pqm-tbcOff": {
+   "device": "Leitch-X75",
+   "input": "S-Video",
+   "marks": [
+    "tbcOff"
+   ],
+   "settings": [
+    [
+     "TBC Mode",
+     "Off"
+    ]
+   ],
+   "played_back": false,
+   "site": "leitch-x75-1/svideo",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "−0.8 dB",
+     "value": -0.8,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "−0.7%",
+     "value": -0.7,
+     "band": "good"
+    },
+    "black": {
+     "text": "+1.1 IRE",
+     "value": 1.1,
+     "band": "warn"
+    },
+    "clipping": {
+     "text": "chroma clipped",
+     "value": 2.0,
+     "band": "out"
+    },
+    "cc_still": {
+     "text": "0.4%",
+     "value": 0.4,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "24%",
+     "value": 24.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−0.8 dB",
+     "value": -0.8,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "+3.4%",
+     "value": 3.4,
+     "band": "good"
+    },
+    "hue": {
+     "text": "−0.6°",
+     "value": -0.6,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.4%",
+     "value": 1.4,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "0.61 MHz",
+     "value": 0.61,
+     "band": "warn"
+    },
+    "yc_delay": {
+     "text": "−70 ns",
+     "value": -70.0,
+     "band": "warn"
+    },
+    "ring": {
+     "text": "0.0%",
+     "value": 0.0,
+     "band": "good"
+    },
+    "v300": {
+     "text": "98%",
+     "value": 98.0,
+     "band": "good"
+    }
+   }
+  },
+  "redpitaya_cvbs_machhd-ctiOn-nrOn-syncOn": {
+   "device": "Snell-MachHD",
+   "input": "composite",
+   "marks": [
+    "ctiOn",
+    "nrOn",
+    "syncOn"
+   ],
+   "settings": [
+    [
+     "Analog CTI",
+     "On"
+    ],
+    [
+     "Analog NR",
+     "On"
+    ],
+    [
+     "Sync Mode",
+     "On"
+    ]
+   ],
+   "played_back": true,
+   "site": null,
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "−2.0 dB",
+     "value": -2.0,
+     "band": "warn"
+    },
+    "luma_gain": {
+     "text": "−1.3%",
+     "value": -1.3,
+     "band": "good"
+    },
+    "black": {
+     "text": "+9.1 IRE",
+     "value": 9.1,
+     "band": "out"
+    },
+    "clipping": {
+     "text": "white clipped",
+     "value": 2.0,
+     "band": "out"
+    },
+    "cc_still": {
+     "text": "0.6%",
+     "value": 0.6,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "28%",
+     "value": 28.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−1.6 dB",
+     "value": -1.6,
+     "band": "warn"
+    },
+    "c_gain": {
+     "text": "−7.0%",
+     "value": -7.0,
+     "band": "warn"
+    },
+    "hue": {
+     "text": "−1.2°",
+     "value": -1.2,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "2.9%",
+     "value": 2.9,
+     "band": "warn"
+    },
+    "c_m3db": {
+     "text": ">1.5 MHz",
+     "value": 1.491,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "−3 ns",
+     "value": -3.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.1%",
+     "value": 0.1,
+     "band": "good"
+    },
+    "v300": {
+     "text": "95%",
+     "value": 95.0,
+     "band": "good"
+    }
+   }
+  },
+  "cvbs_x75pqm-tbcOn": {
+   "device": "Leitch-X75",
+   "input": "composite",
+   "marks": [
+    "tbcOn"
+   ],
+   "settings": [
+    [
+     "TBC Mode",
+     "On"
+    ]
+   ],
+   "played_back": false,
+   "site": "leitch-x75-2/composite",
+   "figures": {
+    "luma_m6db": {
+     "text": "1.80 MHz",
+     "value": 1.8,
+     "band": "out"
+    },
+    "luma_4p2": {
+     "text": "−21.0 dB",
+     "value": -21.0,
+     "band": "out"
+    },
+    "luma_gain": {
+     "text": "−0.3%",
+     "value": -0.3,
+     "band": "good"
+    },
+    "black": {
+     "text": "+0.2 IRE",
+     "value": 0.2,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "100%",
+     "value": 100.0,
+     "band": "out"
+    },
+    "cc_moving": {
+     "text": "63%",
+     "value": 63.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−66 dB",
+     "value": -66.0,
+     "band": "out"
+    },
+    "c_gain": {
+     "text": "−5.8%",
+     "value": -5.8,
+     "band": "warn"
+    },
+    "hue": {
+     "text": "−0.5°",
+     "value": -0.5,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.4%",
+     "value": 1.4,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.11 MHz",
+     "value": 1.11,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "+4 ns",
+     "value": 4.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "0.0%",
+     "value": 0.0,
+     "band": "good"
+    },
+    "v300": {
+     "text": "96%",
+     "value": 96.0,
+     "band": "good"
+    }
+   }
+  },
+  "cvbs_fora": {
+   "device": "FORA-FA-9100",
+   "input": "composite",
+   "marks": [],
+   "settings": [],
+   "played_back": false,
+   "site": "fora-fa-9100/composite",
+   "figures": {
+    "luma_m6db": {
+     "text": ">5.4 MHz",
+     "value": 5.371,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "−0.6 dB",
+     "value": -0.6,
+     "band": "good"
+    },
+    "luma_gain": {
+     "text": "−8.4%",
+     "value": -8.4,
+     "band": "out"
+    },
+    "black": {
+     "text": "+7.3 IRE",
+     "value": 7.3,
+     "band": "out"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "0.3%",
+     "value": 0.3,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "33%",
+     "value": 33.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−0.6 dB",
+     "value": -0.6,
+     "band": "good"
+    },
+    "c_gain": {
+     "text": "−11.3%",
+     "value": -11.3,
+     "band": "out"
+    },
+    "hue": {
+     "text": "−3.3°",
+     "value": -3.3,
+     "band": "warn"
+    },
+    "c_err": {
+     "text": "2.2%",
+     "value": 2.2,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "0.78 MHz",
+     "value": 0.78,
+     "band": "warn"
+    },
+    "yc_delay": {
+     "text": "−50 ns",
+     "value": -50.0,
+     "band": "warn"
+    },
+    "ring": {
+     "text": "0.0%",
+     "value": 0.0,
+     "band": "good"
+    },
+    "v300": {
+     "text": "98%",
+     "value": 98.0,
+     "band": "good"
+    }
+   }
+  },
+  "cvbs_dps470-syncmodeTbc-tbcExtreme": {
+   "device": "DPS-470",
+   "input": "composite",
+   "marks": [
+    "syncmodeTbc",
+    "tbcExtreme"
+   ],
+   "settings": [
+    [
+     "Sync Mode",
+     "TBC"
+    ],
+    [
+     "TBC Mode",
+     "Extreme"
+    ]
+   ],
+   "played_back": false,
+   "site": "dps-470-2/composite",
+   "figures": {
+    "luma_m6db": {
+     "text": "3.11 MHz",
+     "value": 3.11,
+     "band": "warn"
+    },
+    "luma_4p2": {
+     "text": "−4.1 dB",
+     "value": -4.1,
+     "band": "out"
+    },
+    "luma_gain": {
+     "text": "−0.5%",
+     "value": -0.5,
+     "band": "good"
+    },
+    "black": {
+     "text": "0.0 IRE",
+     "value": 0.0,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "96%",
+     "value": 96.0,
+     "band": "out"
+    },
+    "cc_moving": {
+     "text": "37%",
+     "value": 37.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−49 dB",
+     "value": -49.0,
+     "band": "out"
+    },
+    "c_gain": {
+     "text": "−6.3%",
+     "value": -6.3,
+     "band": "warn"
+    },
+    "hue": {
+     "text": "−0.3°",
+     "value": -0.3,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.8%",
+     "value": 1.8,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "0.67 MHz",
+     "value": 0.67,
+     "band": "warn"
+    },
+    "yc_delay": {
+     "text": "−15 ns",
+     "value": -15.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "5.4%",
+     "value": 5.4,
+     "band": "out"
+    },
+    "v300": {
+     "text": "96%",
+     "value": 96.0,
+     "band": "good"
+    }
+   }
+  },
+  "cvbs_dps470-syncmodeTbc-tbcNormal": {
+   "device": "DPS-470",
+   "input": "composite",
+   "marks": [
+    "syncmodeTbc",
+    "tbcNormal"
+   ],
+   "settings": [
+    [
+     "Sync Mode",
+     "TBC"
+    ],
+    [
+     "TBC Mode",
+     "Normal"
+    ]
+   ],
+   "played_back": false,
+   "site": null,
+   "figures": {
+    "luma_m6db": {
+     "text": "3.11 MHz",
+     "value": 3.11,
+     "band": "warn"
+    },
+    "luma_4p2": {
+     "text": "−4.1 dB",
+     "value": -4.1,
+     "band": "out"
+    },
+    "luma_gain": {
+     "text": "−0.4%",
+     "value": -0.4,
+     "band": "good"
+    },
+    "black": {
+     "text": "−0.1 IRE",
+     "value": -0.1,
+     "band": "good"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "96%",
+     "value": 96.0,
+     "band": "out"
+    },
+    "cc_moving": {
+     "text": "37%",
+     "value": 37.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−48 dB",
+     "value": -48.0,
+     "band": "out"
+    },
+    "c_gain": {
+     "text": "−6.3%",
+     "value": -6.3,
+     "band": "warn"
+    },
+    "hue": {
+     "text": "−0.3°",
+     "value": -0.3,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.8%",
+     "value": 1.8,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "0.67 MHz",
+     "value": 0.67,
+     "band": "warn"
+    },
+    "yc_delay": {
+     "text": "−15 ns",
+     "value": -15.0,
+     "band": "good"
+    },
+    "ring": {
+     "text": "5.2%",
+     "value": 5.2,
+     "band": "out"
+    },
+    "v300": {
+     "text": "96%",
+     "value": 96.0,
+     "band": "good"
+    }
+   }
+  },
+  "cvbs_x75a3d-frameCombOff-fieldCombOff-lineCombOff-tbcOn": {
+   "device": "Leitch-X75-A3d",
+   "input": "composite",
+   "marks": [
+    "frameCombOff",
+    "fieldCombOff",
+    "lineCombOff",
+    "tbcOn"
+   ],
+   "settings": [
+    [
+     "Frame Comb",
+     "Off"
+    ],
+    [
+     "Field Comb",
+     "Off"
+    ],
+    [
+     "Line Comb",
+     "Off"
+    ],
+    [
+     "TBC Mode",
+     "On"
+    ]
+   ],
+   "played_back": false,
+   "site": "leitch-x75-a3d-1/composite",
+   "figures": {
+    "luma_m6db": {
+     "text": "2.29 MHz",
+     "value": 2.29,
+     "band": "out"
+    },
+    "luma_4p2": {
+     "text": "−11.9 dB",
+     "value": -11.9,
+     "band": "out"
+    },
+    "luma_gain": {
+     "text": "+1.4%",
+     "value": 1.4,
+     "band": "good"
+    },
+    "black": {
+     "text": "−1.2 IRE",
+     "value": -1.2,
+     "band": "warn"
+    },
+    "clipping": {
+     "text": "none",
+     "value": 0.0,
+     "band": "good"
+    },
+    "cc_still": {
+     "text": "95%",
+     "value": 95.0,
+     "band": "out"
+    },
+    "cc_moving": {
+     "text": "35%",
+     "value": 35.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−51 dB",
+     "value": -51.0,
+     "band": "out"
+    },
+    "c_gain": {
+     "text": "−3.0%",
+     "value": -3.0,
+     "band": "good"
+    },
+    "hue": {
+     "text": "−0.9°",
+     "value": -0.9,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "1.6%",
+     "value": 1.6,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "0.61 MHz",
+     "value": 0.61,
+     "band": "warn"
+    },
+    "yc_delay": {
+     "text": "−62 ns",
+     "value": -62.0,
+     "band": "warn"
+    },
+    "ring": {
+     "text": "0.0%",
+     "value": 0.0,
+     "band": "good"
+    },
+    "v300": {
+     "text": "97%",
+     "value": 97.0,
+     "band": "good"
+    }
+   }
+  },
+  "svideo_stc100_ypbpr_decklink": {
+   "device": "DataVideo-StandardsConverter",
+   "input": "S-Video",
+   "marks": [],
+   "settings": [],
+   "played_back": false,
+   "site": "datavideo-standardsconverter/svideo",
+   "figures": {
+    "luma_m6db": {
+     "text": "5.27 MHz",
+     "value": 5.27,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "−2.0 dB",
+     "value": -2.0,
+     "band": "warn"
+    },
+    "luma_gain": {
+     "text": "−1.7%",
+     "value": -1.7,
+     "band": "good"
+    },
+    "black": {
+     "text": "+6.9 IRE",
+     "value": 6.9,
+     "band": "out"
+    },
+    "clipping": {
+     "text": "white clipped, chroma clipped",
+     "value": 4.0,
+     "band": "out"
+    },
+    "cc_still": {
+     "text": "0.6%",
+     "value": 0.6,
+     "band": "good"
+    },
+    "cc_moving": {
+     "text": "0.6%",
+     "value": 0.6,
+     "band": "good"
+    },
+    "diag_luma": {
+     "text": "−1.3 dB",
+     "value": -1.3,
+     "band": "warn"
+    },
+    "c_gain": {
+     "text": "+30.5%",
+     "value": 30.5,
+     "band": "out"
+    },
+    "hue": {
+     "text": "−1.9°",
+     "value": -1.9,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "2.1%",
+     "value": 2.1,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.03 MHz",
+     "value": 1.03,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "−173 ns",
+     "value": -173.0,
+     "band": "out"
+    },
+    "ring": {
+     "text": "0.7%",
+     "value": 0.7,
+     "band": "good"
+    },
+    "v300": {
+     "text": "96%",
+     "value": 96.0,
+     "band": "good"
+    }
+   }
+  },
+  "cvbs_stc100_ypbpr_decklink": {
+   "device": "DataVideo-StandardsConverter",
+   "input": "composite",
+   "marks": [],
+   "settings": [],
+   "played_back": false,
+   "site": "datavideo-standardsconverter/composite",
+   "figures": {
+    "luma_m6db": {
+     "text": "5.29 MHz",
+     "value": 5.29,
+     "band": "good"
+    },
+    "luma_4p2": {
+     "text": "−1.9 dB",
+     "value": -1.9,
+     "band": "warn"
+    },
+    "luma_gain": {
+     "text": "−1.1%",
+     "value": -1.1,
+     "band": "good"
+    },
+    "black": {
+     "text": "+7.2 IRE",
+     "value": 7.2,
+     "band": "out"
+    },
+    "clipping": {
+     "text": "white clipped, chroma clipped",
+     "value": 4.0,
+     "band": "out"
+    },
+    "cc_still": {
+     "text": "82%",
+     "value": 82.0,
+     "band": "out"
+    },
+    "cc_moving": {
+     "text": "35%",
+     "value": 35.0,
+     "band": "out"
+    },
+    "diag_luma": {
+     "text": "−43 dB",
+     "value": -43.0,
+     "band": "out"
+    },
+    "c_gain": {
+     "text": "+31.6%",
+     "value": 31.6,
+     "band": "out"
+    },
+    "hue": {
+     "text": "−1.0°",
+     "value": -1.0,
+     "band": "good"
+    },
+    "c_err": {
+     "text": "2.1%",
+     "value": 2.1,
+     "band": "good"
+    },
+    "c_m3db": {
+     "text": "1.03 MHz",
+     "value": 1.03,
+     "band": "good"
+    },
+    "yc_delay": {
+     "text": "−177 ns",
+     "value": -177.0,
+     "band": "out"
+    },
+    "ring": {
+     "text": "0.7%",
+     "value": 0.7,
+     "band": "good"
+    },
+    "v300": {
+     "text": "96%",
+     "value": 96.0,
+     "band": "good"
+    }
+   }
+  }
+ },
+ "left_out": 6,
+ "pairs": [
+  {
+   "first": "cvbs_dps470-syncmodeSyn-tbcNormal",
+   "second": "cvbs_dps470-syncmodeTbc-tbcNormal",
+   "changes": {
+    "luma_m6db": {
+     "change": -2.254,
+     "from": ">5.4 MHz (>426 TVL)",
+     "to": "3.11 MHz (247 TVL)",
+     "text": "at least −2.25 MHz"
+    },
+    "luma_4p2": {
+     "change": -4.044,
+     "from": "0.0 dB",
+     "to": "−4.1 dB",
+     "text": "−4.04 dB"
+    },
+    "luma_gain": {
+     "change": 0.06956,
+     "from": "−0.5%",
+     "to": "−0.4%",
+     "text": "+0.07%"
+    },
+    "black": {
+     "change": -0.1049,
+     "from": "0.0 IRE",
+     "to": "−0.1 IRE",
+     "text": "−0.10 IRE"
+    },
+    "clipping": {
+     "change": null,
+     "from": "none",
+     "to": "none",
+     "text": "same"
+    },
+    "cc_still": {
+     "change": 2.562,
+     "from": "93%",
+     "to": "96%",
+     "text": "+2.56%"
+    },
+    "cc_moving": {
+     "change": -1.73,
+     "from": "39%",
+     "to": "37%",
+     "text": "−1.73%"
+    },
+    "diag_luma": {
+     "change": -24.26,
+     "from": "−24 dB",
+     "to": "−48 dB",
+     "text": "−24.26 dB"
+    },
+    "c_gain": {
+     "change": -1.253,
+     "from": "−5.1%",
+     "to": "−6.3%",
+     "text": "−1.25%"
+    },
+    "hue": {
+     "change": -0.7767,
+     "from": "+0.5°",
+     "to": "−0.3°",
+     "text": "−0.78°"
+    },
+    "c_err": {
+     "change": 0.9054,
+     "from": "0.9%",
+     "to": "1.8%",
+     "text": "+0.91%"
+    },
+    "c_m3db": {
+     "change": -0.5093,
+     "from": "1.18 MHz",
+     "to": "0.67 MHz",
+     "text": "−0.51 MHz"
+    },
+    "yc_delay": {
+     "change": -7.989,
+     "from": "−7 ns",
+     "to": "−15 ns",
+     "text": "−8.0 ns"
+    },
+    "ring": {
+     "change": 5.015,
+     "from": "0.2%",
+     "to": "5.2%",
+     "text": "+5.02%"
+    },
+    "v300": {
+     "change": -3.176,
+     "from": "99%",
+     "to": "96%",
+     "text": "−3.18%"
+    }
+   },
+   "device": "DPS-470",
+   "control": "Sync Mode",
+   "from": "Synchronizer",
+   "to": "TBC"
+  },
+  {
+   "first": "cvbs_dps470-syncmodeTbc-tbcNormal",
+   "second": "cvbs_dps470-syncmodeTbc-tbcExtreme",
+   "changes": {
+    "luma_m6db": {
+     "change": -0.0006442,
+     "from": "3.11 MHz (247 TVL)",
+     "to": "3.11 MHz (247 TVL)",
+     "text": "0.00 MHz"
+    },
+    "luma_4p2": {
+     "change": 0.00308,
+     "from": "−4.1 dB",
+     "to": "−4.1 dB",
+     "text": "0.00 dB"
+    },
+    "luma_gain": {
+     "change": -0.007579,
+     "from": "−0.4%",
+     "to": "−0.5%",
+     "text": "−0.01%"
+    },
+    "black": {
+     "change": 0.008552,
+     "from": "−0.1 IRE",
+     "to": "0.0 IRE",
+     "text": "+0.01 IRE"
+    },
+    "clipping": {
+     "change": null,
+     "from": "none",
+     "to": "none",
+     "text": "same"
+    },
+    "cc_still": {
+     "change": 0.008559,
+     "from": "96%",
+     "to": "96%",
+     "text": "+0.01%"
+    },
+    "cc_moving": {
+     "change": -0.3088,
+     "from": "37%",
+     "to": "37%",
+     "text": "−0.31%"
+    },
+    "diag_luma": {
+     "change": -0.348,
+     "from": "−48 dB",
+     "to": "−49 dB",
+     "text": "−0.35 dB"
+    },
+    "c_gain": {
+     "change": -0.002118,
+     "from": "−6.3%",
+     "to": "−6.3%",
+     "text": "0.00%"
+    },
+    "hue": {
+     "change": -0.01085,
+     "from": "−0.3°",
+     "to": "−0.3°",
+     "text": "−0.01°"
+    },
+    "c_err": {
+     "change": 0.03637,
+     "from": "1.8%",
+     "to": "1.8%",
+     "text": "+0.04%"
+    },
+    "c_m3db": {
+     "change": 0.0001392,
+     "from": "0.67 MHz",
+     "to": "0.67 MHz",
+     "text": "0.00 MHz"
+    },
+    "yc_delay": {
+     "change": 0.01162,
+     "from": "−15 ns",
+     "to": "−15 ns",
+     "text": "0.0 ns"
+    },
+    "ring": {
+     "change": 0.125,
+     "from": "5.2%",
+     "to": "5.4%",
+     "text": "+0.12%"
+    },
+    "v300": {
+     "change": 0.003912,
+     "from": "96%",
+     "to": "96%",
+     "text": "0.00%"
+    }
+   },
+   "device": "DPS-470",
+   "control": "TBC Mode",
+   "from": "Normal",
+   "to": "Extreme"
+  },
+  {
+   "first": "svideo_dps470-syncmodeSyn-tbcNormal",
+   "second": "svideo_dps470-syncmodeTbc-tbcNormal",
+   "changes": {
+    "luma_m6db": {
+     "change": -0.003235,
+     "from": "4.97 MHz (394 TVL)",
+     "to": "4.96 MHz (394 TVL)",
+     "text": "0.00 MHz"
+    },
+    "luma_4p2": {
+     "change": 0.01194,
+     "from": "−2.3 dB",
+     "to": "−2.3 dB",
+     "text": "+0.01 dB"
+    },
+    "luma_gain": {
+     "change": 0.02228,
+     "from": "+0.5%",
+     "to": "+0.5%",
+     "text": "+0.02%"
+    },
+    "black": {
+     "change": 0.01396,
+     "from": "+0.2 IRE",
+     "to": "+0.2 IRE",
+     "text": "+0.01 IRE"
+    },
+    "clipping": {
+     "change": null,
+     "from": "none",
+     "to": "none",
+     "text": "same"
+    },
+    "cc_still": {
+     "change": -0.03975,
+     "from": "0.1%",
+     "to": "0.1%",
+     "text": "−0.04%"
+    },
+    "cc_moving": {
+     "change": -0.008211,
+     "from": "0.0%",
+     "to": "0.0%",
+     "text": "−0.01%"
+    },
+    "diag_luma": {
+     "change": 0.02354,
+     "from": "−12 dB",
+     "to": "−12 dB",
+     "text": "+0.02 dB"
+    },
+    "c_gain": {
+     "change": 0.01296,
+     "from": "−0.9%",
+     "to": "−0.9%",
+     "text": "+0.01%"
+    },
+    "hue": {
+     "change": 0.004129,
+     "from": "+0.1°",
+     "to": "+0.1°",
+     "text": "0.00°"
+    },
+    "c_err": {
+     "change": -0.006255,
+     "from": "1.5%",
+     "to": "1.5%",
+     "text": "−0.01%"
+    },
+    "c_m3db": {
+     "change": -0.0002061,
+     "from": "0.81 MHz",
+     "to": "0.81 MHz",
+     "text": "0.00 MHz"
+    },
+    "yc_delay": {
+     "change": -0.2363,
+     "from": "+56 ns",
+     "to": "+55 ns",
+     "text": "−0.2 ns"
+    },
+    "ring": {
+     "change": -0.1,
+     "from": "0.8%",
+     "to": "0.7%",
+     "text": "−0.10%"
+    },
+    "v300": {
+     "change": 0.01275,
+     "from": "96%",
+     "to": "96%",
+     "text": "+0.01%"
+    }
+   },
+   "device": "DPS-470",
+   "control": "Sync Mode",
+   "from": "Synchronizer",
+   "to": "TBC"
+  },
+  {
+   "first": "svideo_dps470-syncmodeTbc-tbcNormal",
+   "second": "svideo_dps470-syncmodeTbc-tbcExtreme",
+   "changes": {
+    "luma_m6db": {
+     "change": 0.00278,
+     "from": "4.96 MHz (394 TVL)",
+     "to": "4.97 MHz (394 TVL)",
+     "text": "0.00 MHz"
+    },
+    "luma_4p2": {
+     "change": -0.0006339,
+     "from": "−2.3 dB",
+     "to": "−2.3 dB",
+     "text": "0.00 dB"
+    },
+    "luma_gain": {
+     "change": 0.04566,
+     "from": "+0.5%",
+     "to": "+0.6%",
+     "text": "+0.05%"
+    },
+    "black": {
+     "change": -0.02163,
+     "from": "+0.2 IRE",
+     "to": "+0.2 IRE",
+     "text": "−0.02 IRE"
+    },
+    "clipping": {
+     "change": null,
+     "from": "none",
+     "to": "none",
+     "text": "same"
+    },
+    "cc_still": {
+     "change": -0.007472,
+     "from": "0.1%",
+     "to": "0.0%",
+     "text": "−0.01%"
+    },
+    "cc_moving": {
+     "change": 0.001699,
+     "from": "0.0%",
+     "to": "0.0%",
+     "text": "0.00%"
+    },
+    "diag_luma": {
+     "change": -0.05781,
+     "from": "−12 dB",
+     "to": "−12 dB",
+     "text": "−0.06 dB"
+    },
+    "c_gain": {
+     "change": -0.006344,
+     "from": "−0.9%",
+     "to": "−0.9%",
+     "text": "−0.01%"
+    },
+    "hue": {
+     "change": -0.05205,
+     "from": "+0.1°",
+     "to": "+0.1°",
+     "text": "−0.05°"
+    },
+    "c_err": {
+     "change": -0.0007826,
+     "from": "1.5%",
+     "to": "1.5%",
+     "text": "0.00%"
+    },
+    "c_m3db": {
+     "change": 0.0002986,
+     "from": "0.81 MHz",
+     "to": "0.81 MHz",
+     "text": "0.00 MHz"
+    },
+    "yc_delay": {
+     "change": 0.1211,
+     "from": "+55 ns",
+     "to": "+56 ns",
+     "text": "+0.1 ns"
+    },
+    "ring": {
+     "change": -0.08,
+     "from": "0.7%",
+     "to": "0.6%",
+     "text": "−0.08%"
+    },
+    "v300": {
+     "change": -0.08901,
+     "from": "96%",
+     "to": "96%",
+     "text": "−0.09%"
+    }
+   },
+   "device": "DPS-470",
+   "control": "TBC Mode",
+   "from": "Normal",
+   "to": "Extreme"
+  },
+  {
+   "first": "cvbs_machhd-pedOn-combOn-accOff-ctiOff-nrOff",
+   "second": "cvbs_machhd-pedOn-combOn-accOn-ctiOff-nrOff",
+   "changes": {
+    "luma_m6db": {
+     "change": null,
+     "from": ">5.4 MHz (>426 TVL)",
+     "to": ">5.4 MHz (>426 TVL)",
+     "text": "both beyond"
+    },
+    "luma_4p2": {
+     "change": 0.01467,
+     "from": "−0.5 dB",
+     "to": "−0.5 dB",
+     "text": "+0.01 dB"
+    },
+    "luma_gain": {
+     "change": -0.04665,
+     "from": "+1.2%",
+     "to": "+1.1%",
+     "text": "−0.05%"
+    },
+    "black": {
+     "change": 0.0004094,
+     "from": "−0.1 IRE",
+     "to": "−0.1 IRE",
+     "text": "0.00 IRE"
+    },
+    "clipping": {
+     "change": null,
+     "from": "none",
+     "to": "none",
+     "text": "same"
+    },
+    "cc_still": {
+     "change": 0.02079,
+     "from": "0.3%",
+     "to": "0.3%",
+     "text": "+0.02%"
+    },
+    "cc_moving": {
+     "change": 0.01241,
+     "from": "27%",
+     "to": "27%",
+     "text": "+0.01%"
+    },
+    "diag_luma": {
+     "change": 0.0003115,
+     "from": "−0.4 dB",
+     "to": "−0.4 dB",
+     "text": "0.00 dB"
+    },
+    "c_gain": {
+     "change": 3.385,
+     "from": "−1.6%",
+     "to": "+1.8%",
+     "text": "+3.39%"
+    },
+    "hue": {
+     "change": 0.06954,
+     "from": "−0.2°",
+     "to": "−0.1°",
+     "text": "+0.07°"
+    },
+    "c_err": {
+     "change": -0.07589,
+     "from": "0.9%",
+     "to": "0.8%",
+     "text": "−0.08%"
+    },
+    "c_m3db": {
+     "change": 0.0005913,
+     "from": "1.45 MHz",
+     "to": "1.45 MHz",
+     "text": "0.00 MHz"
+    },
+    "yc_delay": {
+     "change": 0.03896,
+     "from": "+3 ns",
+     "to": "+3 ns",
+     "text": "0.0 ns"
+    },
+    "ring": {
+     "change": 0.01,
+     "from": "0.1%",
+     "to": "0.1%",
+     "text": "+0.01%"
+    },
+    "v300": {
+     "change": 0.00716,
+     "from": "99%",
+     "to": "99%",
+     "text": "+0.01%"
+    }
+   },
+   "device": "Snell-MachHD",
+   "control": "Analog ACC",
+   "from": "Off",
+   "to": "On"
+  },
+  {
+   "first": "cvbs_machhd-pedOn-combOff-accOff-ctiOff-nrOff",
+   "second": "cvbs_machhd-pedOn-combOn-accOff-ctiOff-nrOff",
+   "changes": {
+    "luma_m6db": {
+     "change": null,
+     "from": ">5.4 MHz (>426 TVL)",
+     "to": ">5.4 MHz (>426 TVL)",
+     "text": "both beyond"
+    },
+    "luma_4p2": {
+     "change": 0.1671,
+     "from": "−0.7 dB",
+     "to": "−0.5 dB",
+     "text": "+0.17 dB"
+    },
+    "luma_gain": {
+     "change": -0.05055,
+     "from": "+1.2%",
+     "to": "+1.2%",
+     "text": "−0.05%"
+    },
+    "black": {
+     "change": 0.007063,
+     "from": "−0.1 IRE",
+     "to": "−0.1 IRE",
+     "text": "+0.01 IRE"
+    },
+    "clipping": {
+     "change": null,
+     "from": "none",
+     "to": "none",
+     "text": "same"
+    },
+    "cc_still": {
+     "change": -91.39,
+     "from": "92%",
+     "to": "0.3%",
+     "text": "−91.39%"
+    },
+    "cc_moving": {
+     "change": -0.532,
+     "from": "28%",
+     "to": "27%",
+     "text": "−0.53%"
+    },
+    "diag_luma": {
+     "change": 23.91,
+     "from": "−24 dB",
+     "to": "−0.4 dB",
+     "text": "+23.91 dB"
+    },
+    "c_gain": {
+     "change": 0.1493,
+     "from": "−1.8%",
+     "to": "−1.6%",
+     "text": "+0.15%"
+    },
+    "hue": {
+     "change": 0.07185,
+     "from": "−0.2°",
+     "to": "−0.2°",
+     "text": "+0.07°"
+    },
+    "c_err": {
+     "change": 0.07895,
+     "from": "0.8%",
+     "to": "0.9%",
+     "text": "+0.08%"
+    },
+    "c_m3db": {
+     "change": 0.9047,
+     "from": "0.54 MHz",
+     "to": "1.45 MHz",
+     "text": "+0.90 MHz"
+    },
+    "yc_delay": {
+     "change": -7.387,
+     "from": "+10 ns",
+     "to": "+3 ns",
+     "text": "−7.4 ns"
+    },
+    "ring": {
+     "change": 0.005,
+     "from": "0.1%",
+     "to": "0.1%",
+     "text": "+0.01%"
+    },
+    "v300": {
+     "change": -0.8934,
+     "from": "100%",
+     "to": "99%",
+     "text": "−0.89%"
+    }
+   },
+   "device": "Snell-MachHD",
+   "control": "Comb filter",
+   "from": "Off",
+   "to": "On"
+  },
+  {
+   "first": "cvbs_machhd-pedOn-combOn-accOff-ctiOff-nrOff",
+   "second": "cvbs_machhd-pedOn-combOn-accOff-ctiOn-nrOff",
+   "changes": {
+    "luma_m6db": {
+     "change": null,
+     "from": ">5.4 MHz (>426 TVL)",
+     "to": ">5.4 MHz (>426 TVL)",
+     "text": "both beyond"
+    },
+    "luma_4p2": {
+     "change": 0.002082,
+     "from": "−0.5 dB",
+     "to": "−0.5 dB",
+     "text": "0.00 dB"
+    },
+    "luma_gain": {
+     "change": -0.0003952,
+     "from": "+1.2%",
+     "to": "+1.2%",
+     "text": "0.00%"
+    },
+    "black": {
+     "change": -0.001578,
+     "from": "−0.1 IRE",
+     "to": "−0.1 IRE",
+     "text": "0.00 IRE"
+    },
+    "clipping": {
+     "change": null,
+     "from": "none",
+     "to": "none",
+     "text": "same"
+    },
+    "cc_still": {
+     "change": 0.04222,
+     "from": "0.3%",
+     "to": "0.4%",
+     "text": "+0.04%"
+    },
+    "cc_moving": {
+     "change": 0.5938,
+     "from": "27%",
+     "to": "28%",
+     "text": "+0.59%"
+    },
+    "diag_luma": {
+     "change": -0.007363,
+     "from": "−0.4 dB",
+     "to": "−0.4 dB",
+     "text": "−0.01 dB"
+    },
+    "c_gain": {
+     "change": -0.06782,
+     "from": "−1.6%",
+     "to": "−1.7%",
+     "text": "−0.07%"
+    },
+    "hue": {
+     "change": 0.1196,
+     "from": "−0.2°",
+     "to": "0.0°",
+     "text": "+0.12°"
+    },
+    "c_err": {
+     "change": 0.007797,
+     "from": "0.9%",
+     "to": "0.9%",
+     "text": "+0.01%"
+    },
+    "c_m3db": {
+     "change": 0.04682,
+     "from": "1.45 MHz",
+     "to": ">1.5 MHz",
+     "text": "at least +0.05 MHz"
+    },
+    "yc_delay": {
+     "change": -0.2036,
+     "from": "+3 ns",
+     "to": "+3 ns",
+     "text": "−0.2 ns"
+    },
+    "ring": {
+     "change": 0.005,
+     "from": "0.1%",
+     "to": "0.1%",
+     "text": "0.00%"
+    },
+    "v300": {
+     "change": 0.01823,
+     "from": "99%",
+     "to": "99%",
+     "text": "+0.02%"
+    }
+   },
+   "device": "Snell-MachHD",
+   "control": "Analog CTI",
+   "from": "Off",
+   "to": "On"
+  },
+  {
+   "first": "cvbs_machhd-pedOn-combOn-accOff-ctiOff-nrOff",
+   "second": "cvbs_machhd-pedOn-combOn-accOff-ctiOff-nrOn",
+   "changes": {
+    "luma_m6db": {
+     "change": null,
+     "from": ">5.4 MHz (>426 TVL)",
+     "to": ">5.4 MHz (>426 TVL)",
+     "text": "both beyond"
+    },
+    "luma_4p2": {
+     "change": 0.005877,
+     "from": "−0.5 dB",
+     "to": "−0.5 dB",
+     "text": "+0.01 dB"
+    },
+    "luma_gain": {
+     "change": 0.04467,
+     "from": "+1.2%",
+     "to": "+1.2%",
+     "text": "+0.04%"
+    },
+    "black": {
+     "change": -0.009933,
+     "from": "−0.1 IRE",
+     "to": "−0.1 IRE",
+     "text": "−0.01 IRE"
+    },
+    "clipping": {
+     "change": null,
+     "from": "none",
+     "to": "none",
+     "text": "same"
+    },
+    "cc_still": {
+     "change": 0.05573,
+     "from": "0.3%",
+     "to": "0.4%",
+     "text": "+0.06%"
+    },
+    "cc_moving": {
+     "change": -0.2603,
+     "from": "27%",
+     "to": "27%",
+     "text": "−0.26%"
+    },
+    "diag_luma": {
+     "change": -0.007817,
+     "from": "−0.4 dB",
+     "to": "−0.4 dB",
+     "text": "−0.01 dB"
+    },
+    "c_gain": {
+     "change": -0.03726,
+     "from": "−1.6%",
+     "to": "−1.7%",
+     "text": "−0.04%"
+    },
+    "hue": {
+     "change": 0.133,
+     "from": "−0.2°",
+     "to": "0.0°",
+     "text": "+0.13°"
+    },
+    "c_err": {
+     "change": -0.06234,
+     "from": "0.9%",
+     "to": "0.8%",
+     "text": "−0.06%"
+    },
+    "c_m3db": {
+     "change": 0.00248,
+     "from": "1.45 MHz",
+     "to": "1.45 MHz",
+     "text": "0.00 MHz"
+    },
+    "yc_delay": {
+     "change": 0.09333,
+     "from": "+3 ns",
+     "to": "+3 ns",
+     "text": "+0.1 ns"
+    },
+    "ring": {
+     "change": 0.015,
+     "from": "0.1%",
+     "to": "0.1%",
+     "text": "+0.01%"
+    },
+    "v300": {
+     "change": -0.02286,
+     "from": "99%",
+     "to": "99%",
+     "text": "−0.02%"
+    }
+   },
+   "device": "Snell-MachHD",
+   "control": "Analog NR",
+   "from": "Off",
+   "to": "On"
+  },
+  {
+   "first": "cvbs_machhd-pedOff-combOff-accOff-ctiOff-nrOff",
+   "second": "cvbs_machhd-pedOn-combOff-accOff-ctiOff-nrOff",
+   "changes": {
+    "luma_m6db": {
+     "change": null,
+     "from": ">5.4 MHz (>426 TVL)",
+     "to": ">5.4 MHz (>426 TVL)",
+     "text": "both beyond"
+    },
+    "luma_4p2": {
+     "change": 0.004069,
+     "from": "−0.7 dB",
+     "to": "−0.7 dB",
+     "text": "0.00 dB"
+    },
+    "luma_gain": {
+     "change": 7.52,
+     "from": "−6.3%",
+     "to": "+1.2%",
+     "text": "+7.52%"
+    },
+    "black": {
+     "change": -7.581,
+     "from": "+7.5 IRE",
+     "to": "−0.1 IRE",
+     "text": "−7.58 IRE"
+    },
+    "clipping": {
+     "change": null,
+     "from": "none",
+     "to": "none",
+     "text": "same"
+    },
+    "cc_still": {
+     "change": -0.06256,
+     "from": "92%",
+     "to": "92%",
+     "text": "−0.06%"
+    },
+    "cc_moving": {
+     "change": -0.0395,
+     "from": "28%",
+     "to": "28%",
+     "text": "−0.04%"
+    },
+    "diag_luma": {
+     "change": 0.08474,
+     "from": "−24 dB",
+     "to": "−24 dB",
+     "text": "+0.08 dB"
+    },
+    "c_gain": {
+     "change": 7.435,
+     "from": "−9.2%",
+     "to": "−1.8%",
+     "text": "+7.44%"
+    },
+    "hue": {
+     "change": -0.02411,
+     "from": "−0.2°",
+     "to": "−0.2°",
+     "text": "−0.02°"
+    },
+    "c_err": {
+     "change": -0.2111,
+     "from": "1.0%",
+     "to": "0.8%",
+     "text": "−0.21%"
+    },
+    "c_m3db": {
+     "change": -5.521e-05,
+     "from": "0.54 MHz",
+     "to": "0.54 MHz",
+     "text": "0.00 MHz"
+    },
+    "yc_delay": {
+     "change": -0.02779,
+     "from": "+10 ns",
+     "to": "+10 ns",
+     "text": "0.0 ns"
+    },
+    "ring": {
+     "change": -0.025,
+     "from": "0.1%",
+     "to": "0.1%",
+     "text": "−0.02%"
+    },
+    "v300": {
+     "change": 0.04607,
+     "from": "100%",
+     "to": "100%",
+     "text": "+0.05%"
+    }
+   },
+   "device": "Snell-MachHD",
+   "control": "Analog pedestal in",
+   "from": "Off",
+   "to": "On"
+  },
+  {
+   "first": "svideo_machhd-pedOff-combOff-accOff-ctiOff-nrOff",
+   "second": "svideo_machhd-pedOn-combOff-accOff-ctiOff-nrOff",
+   "changes": {
+    "luma_m6db": {
+     "change": null,
+     "from": ">5.4 MHz (>426 TVL)",
+     "to": ">5.4 MHz (>426 TVL)",
+     "text": "both beyond"
+    },
+    "luma_4p2": {
+     "change": 0.01397,
+     "from": "−0.5 dB",
+     "to": "−0.5 dB",
+     "text": "+0.01 dB"
+    },
+    "luma_gain": {
+     "change": 7.588,
+     "from": "−5.6%",
+     "to": "+1.9%",
+     "text": "+7.59%"
+    },
+    "black": {
+     "change": -7.652,
+     "from": "+7.5 IRE",
+     "to": "−0.2 IRE",
+     "text": "−7.65 IRE"
+    },
+    "clipping": {
+     "change": null,
+     "from": "none",
+     "to": "none",
+     "text": "same"
+    },
+    "cc_still": {
+     "change": 0.01059,
+     "from": "0.2%",
+     "to": "0.2%",
+     "text": "+0.01%"
+    },
+    "cc_moving": {
+     "change": 0.02929,
+     "from": "0.1%",
+     "to": "0.2%",
+     "text": "+0.03%"
+    },
+    "diag_luma": {
+     "change": 0.004308,
+     "from": "−0.4 dB",
+     "to": "−0.4 dB",
+     "text": "0.00 dB"
+    },
+    "c_gain": {
+     "change": 7.439,
+     "from": "−8.3%",
+     "to": "−0.8%",
+     "text": "+7.44%"
+    },
+    "hue": {
+     "change": 0.1378,
+     "from": "−0.1°",
+     "to": "+0.1°",
+     "text": "+0.14°"
+    },
+    "c_err": {
+     "change": -0.01916,
+     "from": "0.8%",
+     "to": "0.8%",
+     "text": "−0.02%"
+    },
+    "c_m3db": {
+     "change": 0.003956,
+     "from": "1.45 MHz",
+     "to": "1.45 MHz",
+     "text": "0.00 MHz"
+    },
+    "yc_delay": {
+     "change": 0.1012,
+     "from": "+1 ns",
+     "to": "+2 ns",
+     "text": "+0.1 ns"
+    },
+    "ring": {
+     "change": 0.005,
+     "from": "0.1%",
+     "to": "0.1%",
+     "text": "+0.01%"
+    },
+    "v300": {
+     "change": 0.03442,
+     "from": "99%",
+     "to": "99%",
+     "text": "+0.03%"
+    }
+   },
+   "device": "Snell-MachHD",
+   "control": "Analog pedestal in",
+   "from": "Off",
+   "to": "On"
+  },
+  {
+   "first": "cvbs_x50-combOff-tbcOff",
+   "second": "cvbs_x50-combOn-tbcOff",
+   "changes": {
+    "luma_m6db": {
+     "change": null,
+     "from": ">5.4 MHz (>426 TVL)",
+     "to": ">5.4 MHz (>426 TVL)",
+     "text": "both beyond"
+    },
+    "luma_4p2": {
+     "change": 0.172,
+     "from": "+0.2 dB",
+     "to": "+0.4 dB",
+     "text": "+0.17 dB"
+    },
+    "luma_gain": {
+     "change": 0.04749,
+     "from": "+0.5%",
+     "to": "+0.5%",
+     "text": "+0.05%"
+    },
+    "black": {
+     "change": -0.02865,
+     "from": "−0.3 IRE",
+     "to": "−0.3 IRE",
+     "text": "−0.03 IRE"
+    },
+    "clipping": {
+     "change": null,
+     "from": "none",
+     "to": "none",
+     "text": "same"
+    },
+    "cc_still": {
+     "change": -75.02,
+     "from": "75%",
+     "to": "0.0%",
+     "text": "−75.02%"
+    },
+    "cc_moving": {
+     "change": -0.9278,
+     "from": "24%",
+     "to": "23%",
+     "text": "−0.93%"
+    },
+    "diag_luma": {
+     "change": 24.08,
+     "from": "−24 dB",
+     "to": "+0.2 dB",
+     "text": "+24.08 dB"
+    },
+    "c_gain": {
+     "change": 0.09477,
+     "from": "+1.6%",
+     "to": "+1.7%",
+     "text": "+0.09%"
+    },
+    "hue": {
+     "change": 0.04016,
+     "from": "+0.4°",
+     "to": "+0.4°",
+     "text": "+0.04°"
+    },
+    "c_err": {
+     "change": 0.03844,
+     "from": "1.2%",
+     "to": "1.3%",
+     "text": "+0.04%"
+    },
+    "c_m3db": {
+     "change": 0.7992,
+     "from": "0.55 MHz",
+     "to": "1.35 MHz",
+     "text": "+0.80 MHz"
+    },
+    "yc_delay": {
+     "change": -12.84,
+     "from": "+28 ns",
+     "to": "+15 ns",
+     "text": "−12.8 ns"
+    },
+    "ring": {
+     "change": -0.005,
+     "from": "0.9%",
+     "to": "0.9%",
+     "text": "−0.01%"
+    },
+    "v300": {
+     "change": -0.9937,
+     "from": "101%",
+     "to": "100%",
+     "text": "−0.99%"
+    }
+   },
+   "device": "Leitch-X50",
+   "control": "3D Comb Decoding",
+   "from": "Off",
+   "to": "On"
+  },
+  {
+   "first": "cvbs_x50-combOff-tbcOn",
+   "second": "cvbs_x50-combOn-tbcOn",
+   "changes": {
+    "luma_m6db": {
+     "change": null,
+     "from": ">5.4 MHz (>426 TVL)",
+     "to": ">5.4 MHz (>426 TVL)",
+     "text": "both beyond"
+    },
+    "luma_4p2": {
+     "change": 0.1732,
+     "from": "+0.2 dB",
+     "to": "+0.4 dB",
+     "text": "+0.17 dB"
+    },
+    "luma_gain": {
+     "change": -0.01171,
+     "from": "+0.5%",
+     "to": "+0.5%",
+     "text": "−0.01%"
+    },
+    "black": {
+     "change": -0.01063,
+     "from": "−0.3 IRE",
+     "to": "−0.3 IRE",
+     "text": "−0.01 IRE"
+    },
+    "clipping": {
+     "change": null,
+     "from": "none",
+     "to": "none",
+     "text": "same"
+    },
+    "cc_still": {
+     "change": -74.93,
+     "from": "75%",
+     "to": "0.1%",
+     "text": "−74.93%"
+    },
+    "cc_moving": {
+     "change": 0.4418,
+     "from": "24%",
+     "to": "24%",
+     "text": "+0.44%"
+    },
+    "diag_luma": {
+     "change": 24.14,
+     "from": "−24 dB",
+     "to": "+0.2 dB",
+     "text": "+24.14 dB"
+    },
+    "c_gain": {
+     "change": 0.01866,
+     "from": "+1.6%",
+     "to": "+1.6%",
+     "text": "+0.02%"
+    },
+    "hue": {
+     "change": 0.0623,
+     "from": "+0.4°",
+     "to": "+0.4°",
+     "text": "+0.06°"
+    },
+    "c_err": {
+     "change": 0.02411,
+     "from": "1.4%",
+     "to": "1.4%",
+     "text": "+0.02%"
+    },
+    "c_m3db": {
+     "change": 0.7983,
+     "from": "0.55 MHz",
+     "to": "1.35 MHz",
+     "text": "+0.80 MHz"
+    },
+    "yc_delay": {
+     "change": -12.66,
+     "from": "+28 ns",
+     "to": "+15 ns",
+     "text": "−12.7 ns"
+    },
+    "ring": {
+     "change": -0.02,
+     "from": "0.9%",
+     "to": "0.9%",
+     "text": "−0.02%"
+    },
+    "v300": {
+     "change": -1.013,
+     "from": "101%",
+     "to": "100%",
+     "text": "−1.01%"
+    }
+   },
+   "device": "Leitch-X50",
+   "control": "3D Comb Decoding",
+   "from": "Off",
+   "to": "On"
+  },
+  {
+   "first": "cvbs_x50-combOff-tbcOff",
+   "second": "cvbs_x50-combOff-tbcOn",
+   "changes": {
+    "luma_m6db": {
+     "change": null,
+     "from": ">5.4 MHz (>426 TVL)",
+     "to": ">5.4 MHz (>426 TVL)",
+     "text": "both beyond"
+    },
+    "luma_4p2": {
+     "change": 0.001365,
+     "from": "+0.2 dB",
+     "to": "+0.2 dB",
+     "text": "0.00 dB"
+    },
+    "luma_gain": {
+     "change": 0.008002,
+     "from": "+0.5%",
+     "to": "+0.5%",
+     "text": "+0.01%"
+    },
+    "black": {
+     "change": -0.01362,
+     "from": "−0.3 IRE",
+     "to": "−0.3 IRE",
+     "text": "−0.01 IRE"
+    },
+    "clipping": {
+     "change": null,
+     "from": "none",
+     "to": "none",
+     "text": "same"
+    },
+    "cc_still": {
+     "change": -0.006672,
+     "from": "75%",
+     "to": "75%",
+     "text": "−0.01%"
+    },
+    "cc_moving": {
+     "change": -0.7743,
+     "from": "24%",
+     "to": "24%",
+     "text": "−0.77%"
+    },
+    "diag_luma": {
+     "change": -0.05909,
+     "from": "−24 dB",
+     "to": "−24 dB",
+     "text": "−0.06 dB"
+    },
+    "c_gain": {
+     "change": 0.009387,
+     "from": "+1.6%",
+     "to": "+1.6%",
+     "text": "+0.01%"
+    },
+    "hue": {
+     "change": -0.003325,
+     "from": "+0.4°",
+     "to": "+0.4°",
+     "text": "0.00°"
+    },
+    "c_err": {
+     "change": 0.1116,
+     "from": "1.2%",
+     "to": "1.4%",
+     "text": "+0.11%"
+    },
+    "c_m3db": {
+     "change": 0.000386,
+     "from": "0.55 MHz",
+     "to": "0.55 MHz",
+     "text": "0.00 MHz"
+    },
+    "yc_delay": {
+     "change": -0.1482,
+     "from": "+28 ns",
+     "to": "+28 ns",
+     "text": "−0.1 ns"
+    },
+    "ring": {
+     "change": 0.0,
+     "from": "0.9%",
+     "to": "0.9%",
+     "text": "0.00%"
+    },
+    "v300": {
+     "change": 0.01857,
+     "from": "101%",
+     "to": "101%",
+     "text": "+0.02%"
+    }
+   },
+   "device": "Leitch-X50",
+   "control": "Analog TBC",
+   "from": "Off",
+   "to": "On"
+  },
+  {
+   "first": "cvbs_x50-combOn-tbcOff",
+   "second": "cvbs_x50-combOn-tbcOn",
+   "changes": {
+    "luma_m6db": {
+     "change": null,
+     "from": ">5.4 MHz (>426 TVL)",
+     "to": ">5.4 MHz (>426 TVL)",
+     "text": "both beyond"
+    },
+    "luma_4p2": {
+     "change": 0.002506,
+     "from": "+0.4 dB",
+     "to": "+0.4 dB",
+     "text": "0.00 dB"
+    },
+    "luma_gain": {
+     "change": -0.05119,
+     "from": "+0.5%",
+     "to": "+0.5%",
+     "text": "−0.05%"
+    },
+    "black": {
+     "change": 0.004393,
+     "from": "−0.3 IRE",
+     "to": "−0.3 IRE",
+     "text": "0.00 IRE"
+    },
+    "clipping": {
+     "change": null,
+     "from": "none",
+     "to": "none",
+     "text": "same"
+    },
+    "cc_still": {
+     "change": 0.08253,
+     "from": "0.0%",
+     "to": "0.1%",
+     "text": "+0.08%"
+    },
+    "cc_moving": {
+     "change": 0.5954,
+     "from": "23%",
+     "to": "24%",
+     "text": "+0.60%"
+    },
+    "diag_luma": {
+     "change": 0.0005273,
+     "from": "+0.2 dB",
+     "to": "+0.2 dB",
+     "text": "0.00 dB"
+    },
+    "c_gain": {
+     "change": -0.06673,
+     "from": "+1.7%",
+     "to": "+1.6%",
+     "text": "−0.07%"
+    },
+    "hue": {
+     "change": 0.01881,
+     "from": "+0.4°",
+     "to": "+0.4°",
+     "text": "+0.02°"
+    },
+    "c_err": {
+     "change": 0.09729,
+     "from": "1.3%",
+     "to": "1.4%",
+     "text": "+0.10%"
+    },
+    "c_m3db": {
+     "change": -0.0005286,
+     "from": "1.35 MHz",
+     "to": "1.35 MHz",
+     "text": "0.00 MHz"
+    },
+    "yc_delay": {
+     "change": 0.02694,
+     "from": "+15 ns",
+     "to": "+15 ns",
+     "text": "0.0 ns"
+    },
+    "ring": {
+     "change": -0.015,
+     "from": "0.9%",
+     "to": "0.9%",
+     "text": "−0.02%"
+    },
+    "v300": {
+     "change": -0.001194,
+     "from": "100%",
+     "to": "100%",
+     "text": "0.00%"
+    }
+   },
+   "device": "Leitch-X50",
+   "control": "Analog TBC",
+   "from": "Off",
+   "to": "On"
+  },
+  {
+   "first": "svideo_x50-combOff-tbcOff",
+   "second": "svideo_x50-combOn-tbcOff",
+   "changes": {
+    "luma_m6db": {
+     "change": null,
+     "from": ">5.4 MHz (>426 TVL)",
+     "to": ">5.4 MHz (>426 TVL)",
+     "text": "both beyond"
+    },
+    "luma_4p2": {
+     "change": 0.0007594,
+     "from": "+0.4 dB",
+     "to": "+0.4 dB",
+     "text": "0.00 dB"
+    },
+    "luma_gain": {
+     "change": 0.05008,
+     "from": "+0.4%",
+     "to": "+0.5%",
+     "text": "+0.05%"
+    },
+    "black": {
+     "change": 0.01297,
+     "from": "−0.4 IRE",
+     "to": "−0.3 IRE",
+     "text": "+0.01 IRE"
+    },
+    "clipping": {
+     "change": null,
+     "from": "none",
+     "to": "none",
+     "text": "same"
+    },
+    "cc_still": {
+     "change": 0.06515,
+     "from": "0.1%",
+     "to": "0.1%",
+     "text": "+0.07%"
+    },
+    "cc_moving": {
+     "change": 0.08716,
+     "from": "0.1%",
+     "to": "0.2%",
+     "text": "+0.09%"
+    },
+    "diag_luma": {
+     "change": 0.001638,
+     "from": "+0.2 dB",
+     "to": "+0.2 dB",
+     "text": "0.00 dB"
+    },
+    "c_gain": {
+     "change": 0.00786,
+     "from": "+1.8%",
+     "to": "+1.8%",
+     "text": "+0.01%"
+    },
+    "hue": {
+     "change": -0.001263,
+     "from": "+0.3°",
+     "to": "+0.3°",
+     "text": "0.00°"
+    },
+    "c_err": {
+     "change": -0.04449,
+     "from": "1.2%",
+     "to": "1.2%",
+     "text": "−0.04%"
+    },
+    "c_m3db": {
+     "change": 0.0005231,
+     "from": "1.36 MHz",
+     "to": "1.36 MHz",
+     "text": "0.00 MHz"
+    },
+    "yc_delay": {
+     "change": -0.008311,
+     "from": "+10 ns",
+     "to": "+10 ns",
+     "text": "0.0 ns"
+    },
+    "ring": {
+     "change": 0.015,
+     "from": "0.8%",
+     "to": "0.8%",
+     "text": "+0.02%"
+    },
+    "v300": {
+     "change": 0.03705,
+     "from": "100%",
+     "to": "100%",
+     "text": "+0.04%"
+    }
+   },
+   "device": "Leitch-X50",
+   "control": "3D Comb Decoding",
+   "from": "Off",
+   "to": "On"
+  },
+  {
+   "first": "svideo_x50-combOff-tbcOn",
+   "second": "svideo_x50-combOn-tbcOn",
+   "changes": {
+    "luma_m6db": {
+     "change": null,
+     "from": ">5.4 MHz (>426 TVL)",
+     "to": ">5.4 MHz (>426 TVL)",
+     "text": "both beyond"
+    },
+    "luma_4p2": {
+     "change": -0.0006074,
+     "from": "+0.4 dB",
+     "to": "+0.4 dB",
+     "text": "0.00 dB"
+    },
+    "luma_gain": {
+     "change": 0.06902,
+     "from": "+0.4%",
+     "to": "+0.5%",
+     "text": "+0.07%"
+    },
+    "black": {
+     "change": -0.00286,
+     "from": "−0.4 IRE",
+     "to": "−0.4 IRE",
+     "text": "0.00 IRE"
+    },
+    "clipping": {
+     "change": null,
+     "from": "none",
+     "to": "none",
+     "text": "same"
+    },
+    "cc_still": {
+     "change": -0.007087,
+     "from": "0.4%",
+     "to": "0.3%",
+     "text": "−0.01%"
+    },
+    "cc_moving": {
+     "change": 0.05462,
+     "from": "0.3%",
+     "to": "0.4%",
+     "text": "+0.05%"
+    },
+    "diag_luma": {
+     "change": -0.004347,
+     "from": "+0.2 dB",
+     "to": "+0.2 dB",
+     "text": "0.00 dB"
+    },
+    "c_gain": {
+     "change": 0.05766,
+     "from": "+1.7%",
+     "to": "+1.8%",
+     "text": "+0.06%"
+    },
+    "hue": {
+     "change": -0.02407,
+     "from": "+0.4°",
+     "to": "+0.4°",
+     "text": "−0.02°"
+    },
+    "c_err": {
+     "change": -0.02394,
+     "from": "1.3%",
+     "to": "1.3%",
+     "text": "−0.02%"
+    },
+    "c_m3db": {
+     "change": -0.0008576,
+     "from": "1.36 MHz",
+     "to": "1.36 MHz",
+     "text": "0.00 MHz"
+    },
+    "yc_delay": {
+     "change": -0.09867,
+     "from": "+10 ns",
+     "to": "+10 ns",
+     "text": "−0.1 ns"
+    },
+    "ring": {
+     "change": -0.025,
+     "from": "0.8%",
+     "to": "0.8%",
+     "text": "−0.03%"
+    },
+    "v300": {
+     "change": -0.01655,
+     "from": "100%",
+     "to": "100%",
+     "text": "−0.02%"
+    }
+   },
+   "device": "Leitch-X50",
+   "control": "3D Comb Decoding",
+   "from": "Off",
+   "to": "On"
+  },
+  {
+   "first": "svideo_x50-combOff-tbcOff",
+   "second": "svideo_x50-combOff-tbcOn",
+   "changes": {
+    "luma_m6db": {
+     "change": null,
+     "from": ">5.4 MHz (>426 TVL)",
+     "to": ">5.4 MHz (>426 TVL)",
+     "text": "both beyond"
+    },
+    "luma_4p2": {
+     "change": -0.000715,
+     "from": "+0.4 dB",
+     "to": "+0.4 dB",
+     "text": "0.00 dB"
+    },
+    "luma_gain": {
+     "change": -0.04199,
+     "from": "+0.4%",
+     "to": "+0.4%",
+     "text": "−0.04%"
+    },
+    "black": {
+     "change": -0.03448,
+     "from": "−0.4 IRE",
+     "to": "−0.4 IRE",
+     "text": "−0.03 IRE"
+    },
+    "clipping": {
+     "change": null,
+     "from": "none",
+     "to": "none",
+     "text": "same"
+    },
+    "cc_still": {
+     "change": 0.2744,
+     "from": "0.1%",
+     "to": "0.4%",
+     "text": "+0.27%"
+    },
+    "cc_moving": {
+     "change": 0.2073,
+     "from": "0.1%",
+     "to": "0.3%",
+     "text": "+0.21%"
+    },
+    "diag_luma": {
+     "change": 0.002981,
+     "from": "+0.2 dB",
+     "to": "+0.2 dB",
+     "text": "0.00 dB"
+    },
+    "c_gain": {
+     "change": -0.06826,
+     "from": "+1.8%",
+     "to": "+1.7%",
+     "text": "−0.07%"
+    },
+    "hue": {
+     "change": 0.03382,
+     "from": "+0.3°",
+     "to": "+0.4°",
+     "text": "+0.03°"
+    },
+    "c_err": {
+     "change": 0.0783,
+     "from": "1.2%",
+     "to": "1.3%",
+     "text": "+0.08%"
+    },
+    "c_m3db": {
+     "change": 0.001077,
+     "from": "1.36 MHz",
+     "to": "1.36 MHz",
+     "text": "0.00 MHz"
+    },
+    "yc_delay": {
+     "change": 0.06183,
+     "from": "+10 ns",
+     "to": "+10 ns",
+     "text": "+0.1 ns"
+    },
+    "ring": {
+     "change": 0.0,
+     "from": "0.8%",
+     "to": "0.8%",
+     "text": "0.00%"
+    },
+    "v300": {
+     "change": 0.01581,
+     "from": "100%",
+     "to": "100%",
+     "text": "+0.02%"
+    }
+   },
+   "device": "Leitch-X50",
+   "control": "Analog TBC",
+   "from": "Off",
+   "to": "On"
+  },
+  {
+   "first": "svideo_x50-combOn-tbcOff",
+   "second": "svideo_x50-combOn-tbcOn",
+   "changes": {
+    "luma_m6db": {
+     "change": null,
+     "from": ">5.4 MHz (>426 TVL)",
+     "to": ">5.4 MHz (>426 TVL)",
+     "text": "both beyond"
+    },
+    "luma_4p2": {
+     "change": -0.002082,
+     "from": "+0.4 dB",
+     "to": "+0.4 dB",
+     "text": "0.00 dB"
+    },
+    "luma_gain": {
+     "change": -0.02305,
+     "from": "+0.5%",
+     "to": "+0.5%",
+     "text": "−0.02%"
+    },
+    "black": {
+     "change": -0.05031,
+     "from": "−0.3 IRE",
+     "to": "−0.4 IRE",
+     "text": "−0.05 IRE"
+    },
+    "clipping": {
+     "change": null,
+     "from": "none",
+     "to": "none",
+     "text": "same"
+    },
+    "cc_still": {
+     "change": 0.2022,
+     "from": "0.1%",
+     "to": "0.3%",
+     "text": "+0.20%"
+    },
+    "cc_moving": {
+     "change": 0.1748,
+     "from": "0.2%",
+     "to": "0.4%",
+     "text": "+0.17%"
+    },
+    "diag_luma": {
+     "change": -0.003004,
+     "from": "+0.2 dB",
+     "to": "+0.2 dB",
+     "text": "0.00 dB"
+    },
+    "c_gain": {
+     "change": -0.01846,
+     "from": "+1.8%",
+     "to": "+1.8%",
+     "text": "−0.02%"
+    },
+    "hue": {
+     "change": 0.01101,
+     "from": "+0.3°",
+     "to": "+0.4°",
+     "text": "+0.01°"
+    },
+    "c_err": {
+     "change": 0.09886,
+     "from": "1.2%",
+     "to": "1.3%",
+     "text": "+0.10%"
+    },
+    "c_m3db": {
+     "change": -0.0003039,
+     "from": "1.36 MHz",
+     "to": "1.36 MHz",
+     "text": "0.00 MHz"
+    },
+    "yc_delay": {
+     "change": -0.02853,
+     "from": "+10 ns",
+     "to": "+10 ns",
+     "text": "0.0 ns"
+    },
+    "ring": {
+     "change": -0.04,
+     "from": "0.8%",
+     "to": "0.8%",
+     "text": "−0.04%"
+    },
+    "v300": {
+     "change": -0.03778,
+     "from": "100%",
+     "to": "100%",
+     "text": "−0.04%"
+    }
+   },
+   "device": "Leitch-X50",
+   "control": "Analog TBC",
+   "from": "Off",
+   "to": "On"
+  },
+  {
+   "first": "cvbs_x75a3d-frameCombOff-fieldCombOff-lineCombOff-tbcOff",
+   "second": "cvbs_x75a3d-frameCombOff-fieldCombOn-lineCombOff-tbcOff",
+   "changes": {
+    "luma_m6db": {
+     "change": null,
+     "from": ">5.4 MHz (>426 TVL)",
+     "to": ">5.4 MHz (>426 TVL)",
+     "text": "both beyond"
+    },
+    "luma_4p2": {
+     "change": 2.034,
+     "from": "−2.0 dB",
+     "to": "0.0 dB",
+     "text": "+2.03 dB"
+    },
+    "luma_gain": {
+     "change": 0.3755,
+     "from": "+1.4%",
+     "to": "+1.7%",
+     "text": "+0.38%"
+    },
+    "black": {
+     "change": -0.1666,
+     "from": "0.0 IRE",
+     "to": "−0.2 IRE",
+     "text": "−0.17 IRE"
+    },
+    "clipping": {
+     "change": null,
+     "from": "none",
+     "to": "none",
+     "text": "same"
+    },
+    "cc_still": {
+     "change": -6.249,
+     "from": "85%",
+     "to": "79%",
+     "text": "−6.25%"
+    },
+    "cc_moving": {
+     "change": -10.56,
+     "from": "44%",
+     "to": "34%",
+     "text": "−10.56%"
+    },
+    "diag_luma": {
+     "change": 7.873,
+     "from": "−12 dB",
+     "to": "−4.3 dB",
+     "text": "+7.87 dB"
+    },
+    "c_gain": {
+     "change": 0.05579,
+     "from": "+2.0%",
+     "to": "+2.1%",
+     "text": "+0.06%"
+    },
+    "hue": {
+     "change": 0.0732,
+     "from": "−0.3°",
+     "to": "−0.2°",
+     "text": "+0.07°"
+    },
+    "c_err": {
+     "change": -0.08349,
+     "from": "0.9%",
+     "to": "0.8%",
+     "text": "−0.08%"
+    },
+    "c_m3db": {
+     "change": 0.1876,
+     "from": "1.22 MHz",
+     "to": "1.41 MHz",
+     "text": "+0.19 MHz"
+    },
+    "yc_delay": {
+     "change": -0.2013,
+     "from": "+5 ns",
+     "to": "+5 ns",
+     "text": "−0.2 ns"
+    },
+    "ring": {
+     "change": -1.115,
+     "from": "1.4%",
+     "to": "0.3%",
+     "text": "−1.11%"
+    },
+    "v300": {
+     "change": -0.2189,
+     "from": "100%",
+     "to": "100%",
+     "text": "−0.22%"
+    }
+   },
+   "device": "Leitch-X75-A3d",
+   "control": "Field Comb",
+   "from": "Off",
+   "to": "On"
+  },
+  {
+   "first": "cvbs_x75a3d-frameCombOff-fieldCombOff-lineCombOn-tbcOff",
+   "second": "cvbs_x75a3d-frameCombOff-fieldCombOn-lineCombOn-tbcOff",
+   "changes": {
+    "luma_m6db": {
+     "change": null,
+     "from": ">5.4 MHz (>426 TVL)",
+     "to": ">5.4 MHz (>426 TVL)",
+     "text": "both beyond"
+    },
+    "luma_4p2": {
+     "change": 0.02023,
+     "from": "0.0 dB",
+     "to": "0.0 dB",
+     "text": "+0.02 dB"
+    },
+    "luma_gain": {
+     "change": -0.07021,
+     "from": "+1.8%",
+     "to": "+1.7%",
+     "text": "−0.07%"
+    },
+    "black": {
+     "change": 0.04258,
+     "from": "−0.2 IRE",
+     "to": "−0.2 IRE",
+     "text": "+0.04 IRE"
+    },
+    "clipping": {
+     "change": null,
+     "from": "none",
+     "to": "none",
+     "text": "same"
+    },
+    "cc_still": {
+     "change": -11.68,
+     "from": "93%",
+     "to": "81%",
+     "text": "−11.68%"
+    },
+    "cc_moving": {
+     "change": 5.32,
+     "from": "41%",
+     "to": "47%",
+     "text": "+5.32%"
+    },
+    "diag_luma": {
+     "change": 16.66,
+     "from": "−26 dB",
+     "to": "−9.7 dB",
+     "text": "+16.66 dB"
+    },
+    "c_gain": {
+     "change": -0.06919,
+     "from": "+2.1%",
+     "to": "+2.0%",
+     "text": "−0.07%"
+    },
+    "hue": {
+     "change": -0.02562,
+     "from": "−0.3°",
+     "to": "−0.3°",
+     "text": "−0.03°"
+    },
+    "c_err": {
+     "change": 0.02338,
+     "from": "0.8%",
+     "to": "0.8%",
+     "text": "+0.02%"
+    },
+    "c_m3db": {
+     "change": 0.004126,
+     "from": "1.40 MHz",
+     "to": "1.41 MHz",
+     "text": "0.00 MHz"
+    },
+    "yc_delay": {
+     "change": -0.1208,
+     "from": "+5 ns",
+     "to": "+5 ns",
+     "text": "−0.1 ns"
+    },
+    "ring": {
+     "change": 0.01,
+     "from": "0.3%",
+     "to": "0.3%",
+     "text": "+0.01%"
+    },
+    "v300": {
+     "change": -0.1095,
+     "from": "100%",
+     "to": "100%",
+     "text": "−0.11%"
+    }
+   },
+   "device": "Leitch-X75-A3d",
+   "control": "Field Comb",
+   "from": "Off",
+   "to": "On"
+  },
+  {
+   "first": "cvbs_x75a3d-frameCombOn-fieldCombOff-lineCombOff-tbcOff",
+   "second": "cvbs_x75a3d-frameCombOn-fieldCombOn-lineCombOff-tbcOff",
+   "changes": {
+    "luma_m6db": {
+     "change": null,
+     "from": ">5.4 MHz (>426 TVL)",
+     "to": ">5.4 MHz (>426 TVL)",
+     "text": "both beyond"
+    },
+    "luma_4p2": {
+     "change": -0.002166,
+     "from": "0.0 dB",
+     "to": "0.0 dB",
+     "text": "0.00 dB"
+    },
+    "luma_gain": {
+     "change": -0.002103,
+     "from": "+1.7%",
+     "to": "+1.7%",
+     "text": "0.00%"
+    },
+    "black": {
+     "change": 0.005507,
+     "from": "−0.2 IRE",
+     "to": "−0.2 IRE",
+     "text": "+0.01 IRE"
+    },
+    "clipping": {
+     "change": null,
+     "from": "none",
+     "to": "none",
+     "text": "same"
+    },
+    "cc_still": {
+     "change": -0.02018,
+     "from": "0.3%",
+     "to": "0.3%",
+     "text": "−0.02%"
+    },
+    "cc_moving": {
+     "change": 2.219,
+     "from": "47%",
+     "to": "49%",
+     "text": "+2.22%"
+    },
+    "diag_luma": {
+     "change": -0.001215,
+     "from": "0.0 dB",
+     "to": "0.0 dB",
+     "text": "0.00 dB"
+    },
+    "c_gain": {
+     "change": 0.004265,
+     "from": "+2.0%",
+     "to": "+2.0%",
+     "text": "0.00%"
+    },
+    "hue": {
+     "change": -0.006687,
+     "from": "−0.3°",
+     "to": "−0.3°",
+     "text": "−0.01°"
+    },
+    "c_err": {
+     "change": -0.001354,
+     "from": "0.8%",
+     "to": "0.8%",
+     "text": "0.00%"
+    },
+    "c_m3db": {
+     "change": -0.0003416,
+     "from": "1.41 MHz",
+     "to": "1.41 MHz",
+     "text": "0.00 MHz"
+    },
+    "yc_delay": {
+     "change": -0.1143,
+     "from": "+5 ns",
+     "to": "+5 ns",
+     "text": "−0.1 ns"
+    },
+    "ring": {
+     "change": -0.02,
+     "from": "0.3%",
+     "to": "0.3%",
+     "text": "−0.02%"
+    },
+    "v300": {
+     "change": -0.008701,
+     "from": "100%",
+     "to": "100%",
+     "text": "−0.01%"
+    }
+   },
+   "device": "Leitch-X75-A3d",
+   "control": "Field Comb",
+   "from": "Off",
+   "to": "On"
+  },
+  {
+   "first": "cvbs_x75a3d-frameCombOn-fieldCombOff-lineCombOn-tbcOff",
+   "second": "cvbs_x75a3d-frameCombOn-fieldCombOn-lineCombOn-tbcOff",
+   "changes": {
+    "luma_m6db": {
+     "change": null,
+     "from": ">5.4 MHz (>426 TVL)",
+     "to": ">5.4 MHz (>426 TVL)",
+     "text": "both beyond"
+    },
+    "luma_4p2": {
+     "change": -0.0003341,
+     "from": "0.0 dB",
+     "to": "0.0 dB",
+     "text": "0.00 dB"
+    },
+    "luma_gain": {
+     "change": -0.01089,
+     "from": "+1.7%",
+     "to": "+1.7%",
+     "text": "−0.01%"
+    },
+    "black": {
+     "change": 0.003203,
+     "from": "−0.2 IRE",
+     "to": "−0.2 IRE",
+     "text": "0.00 IRE"
+    },
+    "clipping": {
+     "change": null,
+     "from": "none",
+     "to": "none",
+     "text": "same"
+    },
+    "cc_still": {
+     "change": -0.04017,
+     "from": "0.3%",
+     "to": "0.2%",
+     "text": "−0.04%"
+    },
+    "cc_moving": {
+     "change": -5.608,
+     "from": "44%",
+     "to": "38%",
+     "text": "−5.61%"
+    },
+    "diag_luma": {
+     "change": 9.948e-05,
+     "from": "0.0 dB",
+     "to": "0.0 dB",
+     "text": "0.00 dB"
+    },
+    "c_gain": {
+     "change": -0.0246,
+     "from": "+2.0%",
+     "to": "+2.0%",
+     "text": "−0.02%"
+    },
+    "hue": {
+     "change": 0.002337,
+     "from": "−0.3°",
+     "to": "−0.3°",
+     "text": "0.00°"
+    },
+    "c_err": {
+     "change": -0.0001994,
+     "from": "0.8%",
+     "to": "0.8%",
+     "text": "0.00%"
+    },
+    "c_m3db": {
+     "change": 2.696e-05,
+     "from": "1.41 MHz",
+     "to": "1.41 MHz",
+     "text": "0.00 MHz"
+    },
+    "yc_delay": {
+     "change": -0.1201,
+     "from": "+5 ns",
+     "to": "+5 ns",
+     "text": "−0.1 ns"
+    },
+    "ring": {
+     "change": 0.0,
+     "from": "0.3%",
+     "to": "0.3%",
+     "text": "0.00%"
+    },
+    "v300": {
+     "change": -0.007044,
+     "from": "100%",
+     "to": "100%",
+     "text": "−0.01%"
+    }
+   },
+   "device": "Leitch-X75-A3d",
+   "control": "Field Comb",
+   "from": "Off",
+   "to": "On"
+  },
+  {
+   "first": "cvbs_x75a3d-frameCombOff-fieldCombOff-lineCombOff-tbcOff",
+   "second": "cvbs_x75a3d-frameCombOn-fieldCombOff-lineCombOff-tbcOff",
+   "changes": {
+    "luma_m6db": {
+     "change": null,
+     "from": ">5.4 MHz (>426 TVL)",
+     "to": ">5.4 MHz (>426 TVL)",
+     "text": "both beyond"
+    },
+    "luma_4p2": {
+     "change": 2.021,
+     "from": "−2.0 dB",
+     "to": "0.0 dB",
+     "text": "+2.02 dB"
+    },
+    "luma_gain": {
+     "change": 0.3582,
+     "from": "+1.4%",
+     "to": "+1.7%",
+     "text": "+0.36%"
+    },
+    "black": {
+     "change": -0.1608,
+     "from": "0.0 IRE",
+     "to": "−0.2 IRE",
+     "text": "−0.16 IRE"
+    },
+    "clipping": {
+     "change": null,
+     "from": "none",
+     "to": "none",
+     "text": "same"
+    },
+    "cc_still": {
+     "change": -84.85,
+     "from": "85%",
+     "to": "0.3%",
+     "text": "−84.85%"
+    },
+    "cc_moving": {
+     "change": 2.818,
+     "from": "44%",
+     "to": "47%",
+     "text": "+2.82%"
+    },
+    "diag_luma": {
+     "change": 12.15,
+     "from": "−12 dB",
+     "to": "0.0 dB",
+     "text": "+12.15 dB"
+    },
+    "c_gain": {
+     "change": 0.03088,
+     "from": "+2.0%",
+     "to": "+2.0%",
+     "text": "+0.03%"
+    },
+    "hue": {
+     "change": 0.06086,
+     "from": "−0.3°",
+     "to": "−0.3°",
+     "text": "+0.06°"
+    },
+    "c_err": {
+     "change": -0.06542,
+     "from": "0.9%",
+     "to": "0.8%",
+     "text": "−0.07%"
+    },
+    "c_m3db": {
+     "change": 0.188,
+     "from": "1.22 MHz",
+     "to": "1.41 MHz",
+     "text": "+0.19 MHz"
+    },
+    "yc_delay": {
+     "change": -0.05311,
+     "from": "+5 ns",
+     "to": "+5 ns",
+     "text": "−0.1 ns"
+    },
+    "ring": {
+     "change": -1.115,
+     "from": "1.4%",
+     "to": "0.3%",
+     "text": "−1.11%"
+    },
+    "v300": {
+     "change": -0.6561,
+     "from": "100%",
+     "to": "100%",
+     "text": "−0.66%"
+    }
+   },
+   "device": "Leitch-X75-A3d",
+   "control": "Frame Comb",
+   "from": "Off",
+   "to": "On"
+  },
+  {
+   "first": "cvbs_x75a3d-frameCombOff-fieldCombOff-lineCombOn-tbcOff",
+   "second": "cvbs_x75a3d-frameCombOn-fieldCombOff-lineCombOn-tbcOff",
+   "changes": {
+    "luma_m6db": {
+     "change": null,
+     "from": ">5.4 MHz (>426 TVL)",
+     "to": ">5.4 MHz (>426 TVL)",
+     "text": "both beyond"
+    },
+    "luma_4p2": {
+     "change": 0.009529,
+     "from": "0.0 dB",
+     "to": "0.0 dB",
+     "text": "+0.01 dB"
+    },
+    "luma_gain": {
+     "change": -0.05487,
+     "from": "+1.8%",
+     "to": "+1.7%",
+     "text": "−0.05%"
+    },
+    "black": {
+     "change": 0.04093,
+     "from": "−0.2 IRE",
+     "to": "−0.2 IRE",
+     "text": "+0.04 IRE"
+    },
+    "clipping": {
+     "change": null,
+     "from": "none",
+     "to": "none",
+     "text": "same"
+    },
+    "cc_still": {
+     "change": -92.88,
+     "from": "93%",
+     "to": "0.3%",
+     "text": "−92.88%"
+    },
+    "cc_moving": {
+     "change": 2.241,
+     "from": "41%",
+     "to": "44%",
+     "text": "+2.24%"
+    },
+    "diag_luma": {
+     "change": 26.35,
+     "from": "−26 dB",
+     "to": "0.0 dB",
+     "text": "+26.35 dB"
+    },
+    "c_gain": {
+     "change": -0.0441,
+     "from": "+2.1%",
+     "to": "+2.0%",
+     "text": "−0.04%"
+    },
+    "hue": {
+     "change": -0.001186,
+     "from": "−0.3°",
+     "to": "−0.3°",
+     "text": "0.00°"
+    },
+    "c_err": {
+     "change": 0.002588,
+     "from": "0.8%",
+     "to": "0.8%",
+     "text": "0.00%"
+    },
+    "c_m3db": {
+     "change": 0.008663,
+     "from": "1.40 MHz",
+     "to": "1.41 MHz",
+     "text": "+0.01 MHz"
+    },
+    "yc_delay": {
+     "change": 0.02212,
+     "from": "+5 ns",
+     "to": "+5 ns",
+     "text": "0.0 ns"
+    },
+    "ring": {
+     "change": 0.0,
+     "from": "0.3%",
+     "to": "0.3%",
+     "text": "0.00%"
+    },
+    "v300": {
+     "change": -0.5959,
+     "from": "100%",
+     "to": "100%",
+     "text": "−0.60%"
+    }
+   },
+   "device": "Leitch-X75-A3d",
+   "control": "Frame Comb",
+   "from": "Off",
+   "to": "On"
+  },
+  {
+   "first": "cvbs_x75a3d-frameCombOff-fieldCombOn-lineCombOff-tbcOff",
+   "second": "cvbs_x75a3d-frameCombOn-fieldCombOn-lineCombOff-tbcOff",
+   "changes": {
+    "luma_m6db": {
+     "change": null,
+     "from": ">5.4 MHz (>426 TVL)",
+     "to": ">5.4 MHz (>426 TVL)",
+     "text": "both beyond"
+    },
+    "luma_4p2": {
+     "change": -0.0153,
+     "from": "0.0 dB",
+     "to": "0.0 dB",
+     "text": "−0.02 dB"
+    },
+    "luma_gain": {
+     "change": -0.01935,
+     "from": "+1.7%",
+     "to": "+1.7%",
+     "text": "−0.02%"
+    },
+    "black": {
+     "change": 0.01123,
+     "from": "−0.2 IRE",
+     "to": "−0.2 IRE",
+     "text": "+0.01 IRE"
+    },
+    "clipping": {
+     "change": null,
+     "from": "none",
+     "to": "none",
+     "text": "same"
+    },
+    "cc_still": {
+     "change": -78.62,
+     "from": "79%",
+     "to": "0.3%",
+     "text": "−78.62%"
+    },
+    "cc_moving": {
+     "change": 15.6,
+     "from": "34%",
+     "to": "49%",
+     "text": "+15.60%"
+    },
+    "diag_luma": {
+     "change": 4.273,
+     "from": "−4.3 dB",
+     "to": "0.0 dB",
+     "text": "+4.27 dB"
+    },
+    "c_gain": {
+     "change": -0.02065,
+     "from": "+2.1%",
+     "to": "+2.0%",
+     "text": "−0.02%"
+    },
+    "hue": {
+     "change": -0.01903,
+     "from": "−0.2°",
+     "to": "−0.3°",
+     "text": "−0.02°"
+    },
+    "c_err": {
+     "change": 0.01671,
+     "from": "0.8%",
+     "to": "0.8%",
+     "text": "+0.02%"
+    },
+    "c_m3db": {
+     "change": 5.324e-05,
+     "from": "1.41 MHz",
+     "to": "1.41 MHz",
+     "text": "0.00 MHz"
+    },
+    "yc_delay": {
+     "change": 0.03391,
+     "from": "+5 ns",
+     "to": "+5 ns",
+     "text": "0.0 ns"
+    },
+    "ring": {
+     "change": -0.02,
+     "from": "0.3%",
+     "to": "0.3%",
+     "text": "−0.02%"
+    },
+    "v300": {
+     "change": -0.4458,
+     "from": "100%",
+     "to": "100%",
+     "text": "−0.45%"
+    }
+   },
+   "device": "Leitch-X75-A3d",
+   "control": "Frame Comb",
+   "from": "Off",
+   "to": "On"
+  },
+  {
+   "first": "cvbs_x75a3d-frameCombOff-fieldCombOn-lineCombOn-tbcOff",
+   "second": "cvbs_x75a3d-frameCombOn-fieldCombOn-lineCombOn-tbcOff",
+   "changes": {
+    "luma_m6db": {
+     "change": null,
+     "from": ">5.4 MHz (>426 TVL)",
+     "to": ">5.4 MHz (>426 TVL)",
+     "text": "both beyond"
+    },
+    "luma_4p2": {
+     "change": -0.01103,
+     "from": "0.0 dB",
+     "to": "0.0 dB",
+     "text": "−0.01 dB"
+    },
+    "luma_gain": {
+     "change": 0.004449,
+     "from": "+1.7%",
+     "to": "+1.7%",
+     "text": "0.00%"
+    },
+    "black": {
+     "change": 0.001553,
+     "from": "−0.2 IRE",
+     "to": "−0.2 IRE",
+     "text": "0.00 IRE"
+    },
+    "clipping": {
+     "change": null,
+     "from": "none",
+     "to": "none",
+     "text": "same"
+    },
+    "cc_still": {
+     "change": -81.24,
+     "from": "81%",
+     "to": "0.2%",
+     "text": "−81.24%"
+    },
+    "cc_moving": {
+     "change": -8.687,
+     "from": "47%",
+     "to": "38%",
+     "text": "−8.69%"
+    },
+    "diag_luma": {
+     "change": 9.696,
+     "from": "−9.7 dB",
+     "to": "0.0 dB",
+     "text": "+9.70 dB"
+    },
+    "c_gain": {
+     "change": 0.0004907,
+     "from": "+2.0%",
+     "to": "+2.0%",
+     "text": "0.00%"
+    },
+    "hue": {
+     "change": 0.02677,
+     "from": "−0.3°",
+     "to": "−0.3°",
+     "text": "+0.03°"
+    },
+    "c_err": {
+     "change": -0.02099,
+     "from": "0.8%",
+     "to": "0.8%",
+     "text": "−0.02%"
+    },
+    "c_m3db": {
+     "change": 0.004564,
+     "from": "1.41 MHz",
+     "to": "1.41 MHz",
+     "text": "0.00 MHz"
+    },
+    "yc_delay": {
+     "change": 0.02289,
+     "from": "+5 ns",
+     "to": "+5 ns",
+     "text": "0.0 ns"
+    },
+    "ring": {
+     "change": -0.01,
+     "from": "0.3%",
+     "to": "0.3%",
+     "text": "−0.01%"
+    },
+    "v300": {
+     "change": -0.4934,
+     "from": "100%",
+     "to": "100%",
+     "text": "−0.49%"
+    }
+   },
+   "device": "Leitch-X75-A3d",
+   "control": "Frame Comb",
+   "from": "Off",
+   "to": "On"
+  },
+  {
+   "first": "cvbs_x75a3d-frameCombOff-fieldCombOff-lineCombOff-tbcOff",
+   "second": "cvbs_x75a3d-frameCombOff-fieldCombOff-lineCombOn-tbcOff",
+   "changes": {
+    "luma_m6db": {
+     "change": null,
+     "from": ">5.4 MHz (>426 TVL)",
+     "to": ">5.4 MHz (>426 TVL)",
+     "text": "both beyond"
+    },
+    "luma_4p2": {
+     "change": 2.01,
+     "from": "−2.0 dB",
+     "to": "0.0 dB",
+     "text": "+2.01 dB"
+    },
+    "luma_gain": {
+     "change": 0.4061,
+     "from": "+1.4%",
+     "to": "+1.8%",
+     "text": "+0.41%"
+    },
+    "black": {
+     "change": -0.1907,
+     "from": "0.0 IRE",
+     "to": "−0.2 IRE",
+     "text": "−0.19 IRE"
+    },
+    "clipping": {
+     "change": null,
+     "from": "none",
+     "to": "none",
+     "text": "same"
+    },
+    "cc_still": {
+     "change": 7.992,
+     "from": "85%",
+     "to": "93%",
+     "text": "+7.99%"
+    },
+    "cc_moving": {
+     "change": -2.857,
+     "from": "44%",
+     "to": "41%",
+     "text": "−2.86%"
+    },
+    "diag_luma": {
+     "change": -14.21,
+     "from": "−12 dB",
+     "to": "−26 dB",
+     "text": "−14.21 dB"
+    },
+    "c_gain": {
+     "change": 0.07525,
+     "from": "+2.0%",
+     "to": "+2.1%",
+     "text": "+0.08%"
+    },
+    "hue": {
+     "change": 0.06163,
+     "from": "−0.3°",
+     "to": "−0.3°",
+     "text": "+0.06°"
+    },
+    "c_err": {
+     "change": -0.0717,
+     "from": "0.9%",
+     "to": "0.8%",
+     "text": "−0.07%"
+    },
+    "c_m3db": {
+     "change": 0.1789,
+     "from": "1.22 MHz",
+     "to": "1.40 MHz",
+     "text": "+0.18 MHz"
+    },
+    "yc_delay": {
+     "change": -0.07968,
+     "from": "+5 ns",
+     "to": "+5 ns",
+     "text": "−0.1 ns"
+    },
+    "ring": {
+     "change": -1.135,
+     "from": "1.4%",
+     "to": "0.3%",
+     "text": "−1.13%"
+    },
+    "v300": {
+     "change": -0.0642,
+     "from": "100%",
+     "to": "100%",
+     "text": "−0.06%"
+    }
+   },
+   "device": "Leitch-X75-A3d",
+   "control": "Line Comb",
+   "from": "Off",
+   "to": "On"
+  },
+  {
+   "first": "cvbs_x75a3d-frameCombOff-fieldCombOn-lineCombOff-tbcOff",
+   "second": "cvbs_x75a3d-frameCombOff-fieldCombOn-lineCombOn-tbcOff",
+   "changes": {
+    "luma_m6db": {
+     "change": null,
+     "from": ">5.4 MHz (>426 TVL)",
+     "to": ">5.4 MHz (>426 TVL)",
+     "text": "both beyond"
+    },
+    "luma_4p2": {
+     "change": -0.00352,
+     "from": "0.0 dB",
+     "to": "0.0 dB",
+     "text": "0.00 dB"
+    },
+    "luma_gain": {
+     "change": -0.03958,
+     "from": "+1.7%",
+     "to": "+1.7%",
+     "text": "−0.04%"
+    },
+    "black": {
+     "change": 0.01843,
+     "from": "−0.2 IRE",
+     "to": "−0.2 IRE",
+     "text": "+0.02 IRE"
+    },
+    "clipping": {
+     "change": null,
+     "from": "none",
+     "to": "none",
+     "text": "same"
+    },
+    "cc_still": {
+     "change": 2.56,
+     "from": "79%",
+     "to": "81%",
+     "text": "+2.56%"
+    },
+    "cc_moving": {
+     "change": 13.03,
+     "from": "34%",
+     "to": "47%",
+     "text": "+13.03%"
+    },
+    "diag_luma": {
+     "change": -5.421,
+     "from": "−4.3 dB",
+     "to": "−9.7 dB",
+     "text": "−5.42 dB"
+    },
+    "c_gain": {
+     "change": -0.04973,
+     "from": "+2.1%",
+     "to": "+2.0%",
+     "text": "−0.05%"
+    },
+    "hue": {
+     "change": -0.0372,
+     "from": "−0.2°",
+     "to": "−0.3°",
+     "text": "−0.04°"
+    },
+    "c_err": {
+     "change": 0.03517,
+     "from": "0.8%",
+     "to": "0.8%",
+     "text": "+0.04%"
+    },
+    "c_m3db": {
+     "change": -0.004535,
+     "from": "1.41 MHz",
+     "to": "1.41 MHz",
+     "text": "0.00 MHz"
+    },
+    "yc_delay": {
+     "change": 0.0008063,
+     "from": "+5 ns",
+     "to": "+5 ns",
+     "text": "0.0 ns"
+    },
+    "ring": {
+     "change": -0.01,
+     "from": "0.3%",
+     "to": "0.3%",
+     "text": "−0.01%"
+    },
+    "v300": {
+     "change": 0.04524,
+     "from": "100%",
+     "to": "100%",
+     "text": "+0.05%"
+    }
+   },
+   "device": "Leitch-X75-A3d",
+   "control": "Line Comb",
+   "from": "Off",
+   "to": "On"
+  },
+  {
+   "first": "cvbs_x75a3d-frameCombOn-fieldCombOff-lineCombOff-tbcOff",
+   "second": "cvbs_x75a3d-frameCombOn-fieldCombOff-lineCombOn-tbcOff",
+   "changes": {
+    "luma_m6db": {
+     "change": null,
+     "from": ">5.4 MHz (>426 TVL)",
+     "to": ">5.4 MHz (>426 TVL)",
+     "text": "both beyond"
+    },
+    "luma_4p2": {
+     "change": -0.001084,
+     "from": "0.0 dB",
+     "to": "0.0 dB",
+     "text": "0.00 dB"
+    },
+    "luma_gain": {
+     "change": -0.006993,
+     "from": "+1.7%",
+     "to": "+1.7%",
+     "text": "−0.01%"
+    },
+    "black": {
+     "change": 0.01106,
+     "from": "−0.2 IRE",
+     "to": "−0.2 IRE",
+     "text": "+0.01 IRE"
+    },
+    "clipping": {
+     "change": null,
+     "from": "none",
+     "to": "none",
+     "text": "same"
+    },
+    "cc_still": {
+     "change": -0.03628,
+     "from": "0.3%",
+     "to": "0.3%",
+     "text": "−0.04%"
+    },
+    "cc_moving": {
+     "change": -3.434,
+     "from": "47%",
+     "to": "44%",
+     "text": "−3.43%"
+    },
+    "diag_luma": {
+     "change": -8.13e-05,
+     "from": "0.0 dB",
+     "to": "0.0 dB",
+     "text": "0.00 dB"
+    },
+    "c_gain": {
+     "change": 0.0002732,
+     "from": "+2.0%",
+     "to": "+2.0%",
+     "text": "0.00%"
+    },
+    "hue": {
+     "change": -0.0004183,
+     "from": "−0.3°",
+     "to": "−0.3°",
+     "text": "0.00°"
+    },
+    "c_err": {
+     "change": -0.003693,
+     "from": "0.8%",
+     "to": "0.8%",
+     "text": "0.00%"
+    },
+    "c_m3db": {
+     "change": -0.0003926,
+     "from": "1.41 MHz",
+     "to": "1.41 MHz",
+     "text": "0.00 MHz"
+    },
+    "yc_delay": {
+     "change": -0.00445,
+     "from": "+5 ns",
+     "to": "+5 ns",
+     "text": "0.0 ns"
+    },
+    "ring": {
+     "change": -0.02,
+     "from": "0.3%",
+     "to": "0.3%",
+     "text": "−0.02%"
+    },
+    "v300": {
+     "change": -0.00403,
+     "from": "100%",
+     "to": "100%",
+     "text": "0.00%"
+    }
+   },
+   "device": "Leitch-X75-A3d",
+   "control": "Line Comb",
+   "from": "Off",
+   "to": "On"
+  },
+  {
+   "first": "cvbs_x75a3d-frameCombOn-fieldCombOn-lineCombOff-tbcOff",
+   "second": "cvbs_x75a3d-frameCombOn-fieldCombOn-lineCombOn-tbcOff",
+   "changes": {
+    "luma_m6db": {
+     "change": null,
+     "from": ">5.4 MHz (>426 TVL)",
+     "to": ">5.4 MHz (>426 TVL)",
+     "text": "both beyond"
+    },
+    "luma_4p2": {
+     "change": 0.0007485,
+     "from": "0.0 dB",
+     "to": "0.0 dB",
+     "text": "0.00 dB"
+    },
+    "luma_gain": {
+     "change": -0.01578,
+     "from": "+1.7%",
+     "to": "+1.7%",
+     "text": "−0.02%"
+    },
+    "black": {
+     "change": 0.008753,
+     "from": "−0.2 IRE",
+     "to": "−0.2 IRE",
+     "text": "+0.01 IRE"
+    },
+    "clipping": {
+     "change": null,
+     "from": "none",
+     "to": "none",
+     "text": "same"
+    },
+    "cc_still": {
+     "change": -0.05627,
+     "from": "0.3%",
+     "to": "0.2%",
+     "text": "−0.06%"
+    },
+    "cc_moving": {
+     "change": -11.26,
+     "from": "49%",
+     "to": "38%",
+     "text": "−11.26%"
+    },
+    "diag_luma": {
+     "change": 0.001233,
+     "from": "0.0 dB",
+     "to": "0.0 dB",
+     "text": "0.00 dB"
+    },
+    "c_gain": {
+     "change": -0.02859,
+     "from": "+2.0%",
+     "to": "+2.0%",
+     "text": "−0.03%"
+    },
+    "hue": {
+     "change": 0.008606,
+     "from": "−0.3°",
+     "to": "−0.3°",
+     "text": "+0.01°"
+    },
+    "c_err": {
+     "change": -0.002538,
+     "from": "0.8%",
+     "to": "0.8%",
+     "text": "0.00%"
+    },
+    "c_m3db": {
+     "change": -2.41e-05,
+     "from": "1.41 MHz",
+     "to": "1.41 MHz",
+     "text": "0.00 MHz"
+    },
+    "yc_delay": {
+     "change": -0.01021,
+     "from": "+5 ns",
+     "to": "+5 ns",
+     "text": "0.0 ns"
+    },
+    "ring": {
+     "change": 0.0,
+     "from": "0.3%",
+     "to": "0.3%",
+     "text": "0.00%"
+    },
+    "v300": {
+     "change": -0.002373,
+     "from": "100%",
+     "to": "100%",
+     "text": "0.00%"
+    }
+   },
+   "device": "Leitch-X75-A3d",
+   "control": "Line Comb",
+   "from": "Off",
+   "to": "On"
+  },
+  {
+   "first": "cvbs_x75a3d-frameCombOff-fieldCombOff-lineCombOff-tbcOff",
+   "second": "cvbs_x75a3d-frameCombOff-fieldCombOff-lineCombOff-tbcOn",
+   "changes": {
+    "luma_m6db": {
+     "change": -3.081,
+     "from": ">5.4 MHz (>426 TVL)",
+     "to": "2.29 MHz (181 TVL)",
+     "text": "at least −3.08 MHz"
+    },
+    "luma_4p2": {
+     "change": -9.925,
+     "from": "−2.0 dB",
+     "to": "−11.9 dB",
+     "text": "−9.92 dB"
+    },
+    "luma_gain": {
+     "change": -0.007354,
+     "from": "+1.4%",
+     "to": "+1.4%",
+     "text": "−0.01%"
+    },
+    "black": {
+     "change": -1.104,
+     "from": "0.0 IRE",
+     "to": "−1.2 IRE",
+     "text": "−1.10 IRE"
+    },
+    "clipping": {
+     "change": null,
+     "from": "none",
+     "to": "none",
+     "text": "same"
+    },
+    "cc_still": {
+     "change": 9.838,
+     "from": "85%",
+     "to": "95%",
+     "text": "+9.84%"
+    },
+    "cc_moving": {
+     "change": -9.536,
+     "from": "44%",
+     "to": "35%",
+     "text": "−9.54%"
+    },
+    "diag_luma": {
+     "change": -39.25,
+     "from": "−12 dB",
+     "to": "−51 dB",
+     "text": "−39.25 dB"
+    },
+    "c_gain": {
+     "change": -4.998,
+     "from": "+2.0%",
+     "to": "−3.0%",
+     "text": "−5.00%"
+    },
+    "hue": {
+     "change": -0.6048,
+     "from": "−0.3°",
+     "to": "−0.9°",
+     "text": "−0.60°"
+    },
+    "c_err": {
+     "change": 0.6996,
+     "from": "0.9%",
+     "to": "1.6%",
+     "text": "+0.70%"
+    },
+    "c_m3db": {
+     "change": -0.6169,
+     "from": "1.22 MHz",
+     "to": "0.61 MHz",
+     "text": "−0.62 MHz"
+    },
+    "yc_delay": {
+     "change": -67.36,
+     "from": "+5 ns",
+     "to": "−62 ns",
+     "text": "−67.4 ns"
+    },
+    "ring": {
+     "change": -1.41,
+     "from": "1.4%",
+     "to": "0.0%",
+     "text": "−1.41%"
+    },
+    "v300": {
+     "change": -3.253,
+     "from": "100%",
+     "to": "97%",
+     "text": "−3.25%"
+    }
+   },
+   "device": "Leitch-X75-A3d",
+   "control": "TBC Mode",
+   "from": "Off",
+   "to": "On"
+  },
+  {
+   "first": "svideo_x75a3d-tbcOff",
+   "second": "svideo_x75a3d-tbcOn",
+   "changes": {
+    "luma_m6db": {
+     "change": null,
+     "from": ">5.4 MHz (>426 TVL)",
+     "to": ">5.4 MHz (>426 TVL)",
+     "text": "both beyond"
+    },
+    "luma_4p2": {
+     "change": -0.4804,
+     "from": "0.0 dB",
+     "to": "−0.5 dB",
+     "text": "−0.48 dB"
+    },
+    "luma_gain": {
+     "change": -3.365,
+     "from": "+4.4%",
+     "to": "+1.0%",
+     "text": "−3.36%"
+    },
+    "black": {
+     "change": -0.9767,
+     "from": "0.0 IRE",
+     "to": "−1.0 IRE",
+     "text": "−0.98 IRE"
+    },
+    "clipping": {
+     "change": null,
+     "from": "none",
+     "to": "chroma clipped",
+     "text": "none → chroma clipped"
+    },
+    "cc_still": {
+     "change": -0.05426,
+     "from": "0.4%",
+     "to": "0.3%",
+     "text": "−0.05%"
+    },
+    "cc_moving": {
+     "change": -0.09517,
+     "from": "0.3%",
+     "to": "0.2%",
+     "text": "−0.10%"
+    },
+    "diag_luma": {
+     "change": -0.4434,
+     "from": "0.0 dB",
+     "to": "−0.5 dB",
+     "text": "−0.44 dB"
+    },
+    "c_gain": {
+     "change": -11.09,
+     "from": "+8.3%",
+     "to": "−2.8%",
+     "text": "−11.09%"
+    },
+    "hue": {
+     "change": -0.4072,
+     "from": "−0.5°",
+     "to": "−0.9°",
+     "text": "−0.41°"
+    },
+    "c_err": {
+     "change": 0.7887,
+     "from": "1.0%",
+     "to": "1.8%",
+     "text": "+0.79%"
+    },
+    "c_m3db": {
+     "change": -0.8846,
+     "from": ">1.5 MHz",
+     "to": "0.61 MHz",
+     "text": "at least −0.88 MHz"
+    },
+    "yc_delay": {
+     "change": -67.58,
+     "from": "0 ns",
+     "to": "−67 ns",
+     "text": "−67.6 ns"
+    },
+    "ring": {
+     "change": -0.23,
+     "from": "0.3%",
+     "to": "0.1%",
+     "text": "−0.23%"
+    },
+    "v300": {
+     "change": -0.7081,
+     "from": "100%",
+     "to": "99%",
+     "text": "−0.71%"
+    }
+   },
+   "device": "Leitch-X75-A3d",
+   "control": "TBC Mode",
+   "from": "Off",
+   "to": "On"
+  },
+  {
+   "first": "cvbs_x75pqm-tbcOff",
+   "second": "cvbs_x75pqm-tbcOn",
+   "changes": {
+    "luma_m6db": {
+     "change": -3.563,
+     "from": ">5.4 MHz (>426 TVL)",
+     "to": "1.80 MHz (143 TVL)",
+     "text": "at least −3.56 MHz"
+    },
+    "luma_4p2": {
+     "change": -20.56,
+     "from": "−0.5 dB",
+     "to": "−21.0 dB",
+     "text": "−20.56 dB"
+    },
+    "luma_gain": {
+     "change": 0.02852,
+     "from": "−0.3%",
+     "to": "−0.3%",
+     "text": "+0.03%"
+    },
+    "black": {
+     "change": -0.006571,
+     "from": "+0.2 IRE",
+     "to": "+0.2 IRE",
+     "text": "−0.01 IRE"
+    },
+    "clipping": {
+     "change": null,
+     "from": "none",
+     "to": "none",
+     "text": "same"
+    },
+    "cc_still": {
+     "change": 6.579,
+     "from": "93%",
+     "to": "100%",
+     "text": "+6.58%"
+    },
+    "cc_moving": {
+     "change": 21.31,
+     "from": "41%",
+     "to": "63%",
+     "text": "+21.31%"
+    },
+    "diag_luma": {
+     "change": -41.91,
+     "from": "−24 dB",
+     "to": "−66 dB",
+     "text": "−41.91 dB"
+    },
+    "c_gain": {
+     "change": 0.05449,
+     "from": "−5.8%",
+     "to": "−5.8%",
+     "text": "+0.05%"
+    },
+    "hue": {
+     "change": -0.05712,
+     "from": "−0.4°",
+     "to": "−0.5°",
+     "text": "−0.06°"
+    },
+    "c_err": {
+     "change": 0.0101,
+     "from": "1.4%",
+     "to": "1.4%",
+     "text": "+0.01%"
+    },
+    "c_m3db": {
+     "change": 0.07926,
+     "from": "1.03 MHz",
+     "to": "1.11 MHz",
+     "text": "+0.08 MHz"
+    },
+    "yc_delay": {
+     "change": -0.2908,
+     "from": "+4 ns",
+     "to": "+4 ns",
+     "text": "−0.3 ns"
+    },
+    "ring": {
+     "change": -0.035,
+     "from": "0.0%",
+     "to": "0.0%",
+     "text": "−0.04%"
+    },
+    "v300": {
+     "change": -0.2787,
+     "from": "96%",
+     "to": "96%",
+     "text": "−0.28%"
+    }
+   },
+   "device": "Leitch-X75",
+   "control": "TBC Mode",
+   "from": "Off",
+   "to": "On"
+  },
+  {
+   "first": "svideo_x75pqm-tbcOff",
+   "second": "svideo_x75pqm-tbcOn",
+   "changes": {
+    "luma_m6db": {
+     "change": null,
+     "from": ">5.4 MHz (>426 TVL)",
+     "to": ">5.4 MHz (>426 TVL)",
+     "text": "both beyond"
+    },
+    "luma_4p2": {
+     "change": -0.009852,
+     "from": "−0.8 dB",
+     "to": "−0.8 dB",
+     "text": "−0.01 dB"
+    },
+    "luma_gain": {
+     "change": 0.04264,
+     "from": "−0.7%",
+     "to": "−0.6%",
+     "text": "+0.04%"
+    },
+    "black": {
+     "change": 0.02825,
+     "from": "+1.1 IRE",
+     "to": "+1.2 IRE",
+     "text": "+0.03 IRE"
+    },
+    "clipping": {
+     "change": null,
+     "from": "chroma clipped",
+     "to": "chroma clipped",
+     "text": "same"
+    },
+    "cc_still": {
+     "change": -0.004735,
+     "from": "0.4%",
+     "to": "0.4%",
+     "text": "0.00%"
+    },
+    "cc_moving": {
+     "change": 0.1061,
+     "from": "24%",
+     "to": "24%",
+     "text": "+0.11%"
+    },
+    "diag_luma": {
+     "change": 0.004203,
+     "from": "−0.8 dB",
+     "to": "−0.8 dB",
+     "text": "0.00 dB"
+    },
+    "c_gain": {
+     "change": 0.04555,
+     "from": "+3.4%",
+     "to": "+3.4%",
+     "text": "+0.05%"
+    },
+    "hue": {
+     "change": 0.1001,
+     "from": "−0.6°",
+     "to": "−0.5°",
+     "text": "+0.10°"
+    },
+    "c_err": {
+     "change": 0.02076,
+     "from": "1.4%",
+     "to": "1.4%",
+     "text": "+0.02%"
+    },
+    "c_m3db": {
+     "change": 0.0003279,
+     "from": "0.61 MHz",
+     "to": "0.61 MHz",
+     "text": "0.00 MHz"
+    },
+    "yc_delay": {
+     "change": 0.5089,
+     "from": "−70 ns",
+     "to": "−69 ns",
+     "text": "+0.5 ns"
+    },
+    "ring": {
+     "change": -0.015,
+     "from": "0.0%",
+     "to": "0.0%",
+     "text": "−0.01%"
+    },
+    "v300": {
+     "change": 0.02515,
+     "from": "98%",
+     "to": "98%",
+     "text": "+0.03%"
+    }
+   },
+   "device": "Leitch-X75",
+   "control": "TBC Mode",
+   "from": "Off",
+   "to": "On"
+  }
+ ],
+ "idle": {
+  "luma_m6db": null,
+  "luma_4p2": 0.0007594,
+  "luma_gain": 0.06902,
+  "black": 0.01297,
+  "clipping": null,
+  "cc_still": 0.06515,
+  "cc_moving": 0.08716,
+  "diag_luma": 0.004347,
+  "c_gain": 0.05766,
+  "hue": 0.02407,
+  "c_err": 0.04449,
+  "c_m3db": 0.0008576,
+  "yc_delay": 0.09867,
+  "ring": 0.025,
+  "v300": 0.03705
+ },
+ "frames": {
+  "captures": 5,
+  "each": 7,
+  "largest": {
+   "luma_m6db": null,
+   "luma_4p2": 0.01104,
+   "luma_gain": 0.0617,
+   "black": 0.02382,
+   "clipping": null,
+   "cc_still": 0.1175,
+   "cc_moving": 9.239,
+   "diag_luma": 0.007037,
+   "c_gain": 0.1238,
+   "hue": 0.151,
+   "c_err": 0.1798,
+   "c_m3db": 0.0008043,
+   "yc_delay": 0.123,
+   "ring": 0.03,
+   "v300": 0.09246
+  }
+ },
+ "noise": {
+  "luma_m6db": null,
+  "luma_4p2": 0.01104,
+  "luma_gain": 0.06902,
+  "black": 0.02382,
+  "clipping": null,
+  "cc_still": 0.1175,
+  "cc_moving": 9.239,
+  "diag_luma": 0.007037,
+  "c_gain": 0.1238,
+  "hue": 0.151,
+  "c_err": 0.1798,
+  "c_m3db": 0.0008576,
+  "yc_delay": 0.123,
+  "ring": 0.03,
+  "v300": 0.09246
+ },
+ "source": [
+  {
+   "first": "cvbs_machhd-pedOn-ctiOn-nrOn-syncOn",
+   "second": "redpitaya_cvbs_machhd-ctiOn-nrOn-syncOn",
+   "changes": {
+    "luma_m6db": {
+     "change": null,
+     "from": ">5.4 MHz (>426 TVL)",
+     "to": ">5.4 MHz (>426 TVL)",
+     "text": "both beyond"
+    },
+    "luma_4p2": {
+     "change": -1.838,
+     "from": "−0.2 dB",
+     "to": "−2.0 dB",
+     "text": "−1.84 dB"
+    },
+    "luma_gain": {
+     "change": 0.4027,
+     "from": "−1.7%",
+     "to": "−1.3%",
+     "text": "+0.40%"
+    },
+    "black": {
+     "change": 9.344,
+     "from": "−0.2 IRE",
+     "to": "+9.1 IRE",
+     "text": "+9.34 IRE"
+    },
+    "clipping": {
+     "change": null,
+     "from": "none",
+     "to": "white clipped",
+     "text": "none → white clipped"
+    },
+    "cc_still": {
+     "change": 0.1437,
+     "from": "0.4%",
+     "to": "0.6%",
+     "text": "+0.14%"
+    },
+    "cc_moving": {
+     "change": 0.221,
+     "from": "28%",
+     "to": "28%",
+     "text": "+0.22%"
+    },
+    "diag_luma": {
+     "change": -1.489,
+     "from": "−0.1 dB",
+     "to": "−1.6 dB",
+     "text": "−1.49 dB"
+    },
+    "c_gain": {
+     "change": -8.762,
+     "from": "+1.8%",
+     "to": "−7.0%",
+     "text": "−8.76%"
+    },
+    "hue": {
+     "change": -1.163,
+     "from": "0.0°",
+     "to": "−1.2°",
+     "text": "−1.16°"
+    },
+    "c_err": {
+     "change": 1.953,
+     "from": "0.9%",
+     "to": "2.9%",
+     "text": "+1.95%"
+    },
+    "c_m3db": {
+     "change": null,
+     "from": ">1.5 MHz",
+     "to": ">1.5 MHz",
+     "text": "both beyond"
+    },
+    "yc_delay": {
+     "change": -10.16,
+     "from": "+7 ns",
+     "to": "−3 ns",
+     "text": "−10.2 ns"
+    },
+    "ring": {
+     "change": -0.355,
+     "from": "0.4%",
+     "to": "0.1%",
+     "text": "−0.35%"
+    },
+    "v300": {
+     "change": -5.188,
+     "from": "100%",
+     "to": "95%",
+     "text": "−5.19%"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Color and brightness on one wire | Analog video from the ground up</title>
+<meta name="description" content="How color rides on the analog black-and-white signal as a small, fast ripple, and why pulling the two apart again is hard.">
+<link rel="canonical" href="https://digitalmacgyver.github.io/analog-video-explained/explainers/color-on-one-wire.html">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" href="../assets/fonts/NotoSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="shelf-explainers">
+<a class="skip" href="#main">Skip to the article</a>
+<header class="site-head">
+  <a class="site-name" href="../index.html">
+    <svg class="mark" viewBox="0 0 64 24" width="48" height="18" aria-hidden="true"><path d="M1 13h6v8h5v-8h4l1-3 1 6 1-6 1 6 1-6 1 3h3l26-11v11h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <span>Analog video from the ground up</span>
+  </a>
+  <nav class="site-nav" aria-label="Sections">
+<a href="../index.html#explainers" aria-current="true">Explainers</a>
+<a href="../index.html#measuring-vcrs-tbcs-and-video-processors">Measurements</a>
+<a href="../index.html#reference">Reference</a>
+  </nav>
+</header>
+<div class="frame has-rail">
+  <nav class="rail" aria-label="On this page, and the rest of the site">
+    <p class="rail-title">On this page</p>
+    <div class="rail-scroll">
+    <ol class="rail-toc">
+<li><a href="#video">The video</a></li><li><a href="#the-constraint-color-in-a-black-and-white-channel">The constraint: color in a black-and-white channel</a></li>
+<li><a href="#the-color-subcarrier-a-ripple-added-to-the-brightness">The color subcarrier: a ripple added to the brightness</a></li>
+<li><a href="#ripple-size-the-strength-of-the-color-saturation">Ripple size: the strength of the color (saturation)</a></li>
+<li><a href="#ripple-timing-which-color-hue-and-the-colorburst">Ripple timing: which color (hue), and the colorburst</a></li>
+<li><a href="#decoding-separating-color-from-brightness">Decoding: separating color from brightness</a></li>
+<li><a href="#timing-errors-become-color-errors">Timing errors become color errors</a></li>
+<li><a href="#the-ntsc-color-signal-in-detail">The NTSC color signal in detail</a></li>
+<li><a href="#glossary">Glossary</a></li>
+<li><a href="#simplifications-in-the-video">Simplifications in the video</a></li>
+<li><a href="#reference-values">Reference values</a></li>
+<li><a href="#rendering-the-video">Rendering the video</a></li>
+<li><a href="#sources">Sources</a></li>    </ol>
+    </div>
+    <div class="site-links">
+      <p class="site-links-step">
+<a class="step-prior" href="kinds-of-time-base-corrector.html" title="Appendix A: Kinds of time base corrector (TBC)"><span aria-hidden="true">&larr;</span> Prior video</a><a class="step-next" href="comb-filters.html" title="Appendix B2: Color and brightness: comb filters">Next video <span aria-hidden="true">&rarr;</span></a>      </p>
+      <p class="site-links-top"><a class="site-links-home" href="../index.html">Analog video from the ground up</a></p>
+      <ul class="site-links-sections">
+<li><a href="../index.html#explainers" aria-current="true">Explainers</a></li>
+<li><a href="../index.html#measuring-vcrs-tbcs-and-video-processors">Measurements</a></li>
+<li><a href="../index.html#reference">Reference</a></li>
+      </ul>
+    </div>
+
+  </nav>
+  <main id="main">
+    <article>
+      <header class="title">
+<p class="kicker">Appendix B1</p>        <h1>Color and brightness on one wire</h1>
+<p class="standfirst">How color rides on the analog black-and-white signal as a small, fast ripple, and why pulling the two apart again is hard.</p>      </header>
+      <details class="contents">
+        <summary>On this page, and the rest of the site</summary>
+        <ol>
+<li><a href="#video">The video</a></li><li><a href="#the-constraint-color-in-a-black-and-white-channel">The constraint: color in a black-and-white channel</a></li>
+<li><a href="#the-color-subcarrier-a-ripple-added-to-the-brightness">The color subcarrier: a ripple added to the brightness</a></li>
+<li><a href="#ripple-size-the-strength-of-the-color-saturation">Ripple size: the strength of the color (saturation)</a></li>
+<li><a href="#ripple-timing-which-color-hue-and-the-colorburst">Ripple timing: which color (hue), and the colorburst</a></li>
+<li><a href="#decoding-separating-color-from-brightness">Decoding: separating color from brightness</a></li>
+<li><a href="#timing-errors-become-color-errors">Timing errors become color errors</a></li>
+<li><a href="#the-ntsc-color-signal-in-detail">The NTSC color signal in detail</a></li>
+<li><a href="#glossary">Glossary</a></li>
+<li><a href="#simplifications-in-the-video">Simplifications in the video</a></li>
+<li><a href="#reference-values">Reference values</a></li>
+<li><a href="#rendering-the-video">Rendering the video</a></li>
+<li><a href="#sources">Sources</a></li>        </ol>
+    <div class="site-links">
+      <p class="site-links-step">
+<a class="step-prior" href="kinds-of-time-base-corrector.html" title="Appendix A: Kinds of time base corrector (TBC)"><span aria-hidden="true">&larr;</span> Prior video</a><a class="step-next" href="comb-filters.html" title="Appendix B2: Color and brightness: comb filters">Next video <span aria-hidden="true">&rarr;</span></a>      </p>
+      <p class="site-links-top"><a class="site-links-home" href="../index.html">Analog video from the ground up</a></p>
+      <ul class="site-links-sections">
+<li><a href="../index.html#explainers" aria-current="true">Explainers</a></li>
+<li><a href="../index.html#measuring-vcrs-tbcs-and-video-processors">Measurements</a></li>
+<li><a href="../index.html#reference">Reference</a></li>
+      </ul>
+    </div>
+
+      </details>
+      <figure class="video" id="video">
+        <video controls preload="none" playsinline width="1920" height="1080" poster="../media/ntsc_color.jpg">
+          <source src="../media/ntsc_color.mp4" type="video/mp4">
+        </video>
+        <div class="acts" role="group" aria-label="Jump to a part of the video">
+<button type="button" data-t="0.0"><span class="act-time">0:00</span> Opening</button>
+<button type="button" data-t="26.55"><span class="act-time">0:26</span> A ripple on top</button>
+<button type="button" data-t="65.92"><span class="act-time">1:05</span> How big</button>
+<button type="button" data-t="95.28"><span class="act-time">1:35</span> When</button>
+<button type="button" data-t="152.38"><span class="act-time">2:32</span> Getting it back out</button>
+<button type="button" data-t="242.22"><span class="act-time">4:02</span> Timing is color</button>
+        </div>
+        <figcaption>5 min 00 s, silent, with captions on screen.</figcaption>
+      </figure>
+      <div class="prose">
+
+
+<p><a href="how-a-television-draws-a-picture.html">Part 1</a> built a television signal out of
+one number: at each moment, how bright the dot on the screen should be. Part
+2 put that signal on a tape, and <a href="the-time-base-corrector.html">part 3</a> is about straightening out its timing
+on the way back. None of them says a word about color, although a short
+"colorburst" has sat at the start of every line since part 1 without being
+explained.</p>
+<p>The video at the top of this page explains it. No electronics
+background is needed. By the end you will know how a color picture rides on
+the old black-and-white signal, what the colorburst is for, and why getting
+the color back out again is harder than putting it in. That last problem is
+taken further in <a href="comb-filters.html">appendix B2</a> (comb filters) and <a href="s-video.html">appendix B3</a> (S-Video).</p>
+<p>The page then goes a step further than the video.
+<a href="#the-ntsc-color-signal-in-detail">The NTSC color signal in detail</a> gives the ripple's real frequency and says how
+it was chosen, measures the colorburst, shows how one ripple carries two
+color signals at once, and says why televisions had a hue control.
+<a href="../reference/ntsc-numbers.html">NTSC in numbers</a> keeps the figures on one page.</p>
+<p>The toy is the one from part 1: a single line of picture drawn slowly, half a
+line each second. The color signal is drawn much coarser than the real one so
+that it can be seen. What was changed is listed under
+<a href="#simplifications-in-the-video">Simplifications in the video</a>.</p>
+<h2 id="the-constraint-color-in-a-black-and-white-channel">The constraint: color in a black-and-white channel</h2>
+<figure><img alt="Color bars on the toy screen, in black and white" decoding="async" height="1080" loading="lazy" src="../assets/img/ntsc_color/stills/ntsc_color_hook/01_how_bright.png" width="1920"/><figcaption aria-hidden="true">Color bars on the toy screen, in black and white</figcaption></figure>
+<p>A black-and-white television signal carries one number at a time. A color
+picture needs three: how much red, how much green and how much
+blue.⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://www.worldradiohistory.com/ARCHIVE-RCA/RCA-Engineer/1977-06-07.pdf#page=72" rel="noopener">p. 72</a>]</sup> Color
+television in the United States was approved in December 1953.⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://www.worldradiohistory.com/ARCHIVE-RCA/RCA-Engineer/1977-06-07.pdf#page=67" rel="noopener">p. 67</a>]</sup>
+Black-and-white sets were already in use, so the new signal had to travel
+down the same single wire, fit in the same broadcast channel, and still make
+a proper picture on a set that knew nothing about
+color.⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=5" rel="noopener">p. 5</a>; <a href="#src-1">1</a>, <a href="https://www.worldradiohistory.com/ARCHIVE-RCA/RCA-Engineer/1977-06-07.pdf#page=72" rel="noopener">p. 72</a>]</sup></p>
+<figure><img alt="The same bars in color" decoding="async" height="1080" loading="lazy" src="../assets/img/ntsc_color/stills/ntsc_color_hook/02_color_on_the_same_wire.png" width="1920"/><figcaption aria-hidden="true">The same bars in color</figcaption></figure>
+<h2 id="the-color-subcarrier-a-ripple-added-to-the-brightness">The color subcarrier: a ripple added to the brightness</h2>
+<figure><img alt="One line of color bars as a brightness signal: a staircase" decoding="async" height="1080" loading="lazy" src="../assets/img/ntsc_color/stills/ntsc_color_act1/01_brightness.png" width="1920"/><figcaption aria-hidden="true">One line of color bars as a brightness signal: a staircase</figcaption></figure>
+<p>Here is one line of a picture of colored bars, as part 1 would have sent it.
+The signal steps down from bar to bar because each bar is a little darker
+than the one before. The row under the plot is what a television paints from
+it. With brightness alone, both televisions paint gray bars.</p>
+<p>The engineers left that signal exactly as it was. They added the color as a
+small, fast ripple riding on top of it.⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://www.worldradiohistory.com/ARCHIVE-RCA/RCA-Engineer/1977-06-07.pdf#page=73" rel="noopener">p. 73</a>; <a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=5" rel="noopener">p. 5</a>]</sup></p>
+<figure><img alt="The same line with a ripple on each bar; the color row is now in color" decoding="async" height="1080" loading="lazy" src="../assets/img/ntsc_color/stills/ntsc_color_act1/02_a_ripple_on_top.png" width="1920"/><figcaption aria-hidden="true">The same line with a ripple on each bar; the color row is now in color</figcaption></figure>
+<p>The thin white line inside the ripple is the brightness signal, still there
+and still the same staircase. A color television reads the ripple and paints
+the bars in color. A black-and-white set was never built to look for a ripple,
+so it paints the brightness and carries on as before. That is how the old sets
+went on working.⁠<sup class="cite">[<a href="#src-4">4</a>, <a href="https://download.tek.com/document/25W_7247_1_rfs.pdf#page=44" rel="noopener">p. 44</a>]</sup></p>
+<p>The real ripple is far finer than the one drawn here. There are 227½ ripples
+to every line of the picture, about three and a half million a
+second.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=7" rel="noopener">pp. 7–8</a>]</sup> The
+toy has 36½ to a line.</p>
+<h2 id="ripple-size-the-strength-of-the-color-saturation">Ripple size: the strength of the color (saturation)</h2>
+<figure><img alt="A line that goes from gray to strong red: the ripple grows across it" decoding="async" height="1080" loading="lazy" src="../assets/img/ntsc_color/stills/ntsc_color_act2/02_pale_to_strong.png" width="1920"/><figcaption aria-hidden="true">A line that goes from gray to strong red: the ripple grows across it</figcaption></figure>
+<p>Two things about a ripple can be changed without touching the brightness
+under it. The first is its size.</p>
+<p>This line starts gray and ends a strong red. The brightness is the same all
+the way across, so the black-and-white row is one flat gray. Only the ripple
+changes: none at all at the left, small in the middle, big at the right. No
+ripple means no color. The bigger the ripple, the stronger the
+color.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=5" rel="noopener">p. 5</a>; <a href="#src-2">2</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=9" rel="noopener">p. 9</a>]</sup></p>
+<h2 id="ripple-timing-which-color-hue-and-the-colorburst">Ripple timing: which color (hue), and the colorburst</h2>
+<p>The second thing is the ripple's timing: when its crests come.</p>
+<p>Timing has to be measured against something. That is what the colorburst is
+for. Every line begins, just after the sync pulse, with a short burst of bare
+ripple, the same every time.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a>]</sup></p>
+<figure><img alt="The burst at the start of the line, framed" decoding="async" height="1080" loading="lazy" src="../assets/img/ntsc_color/stills/ntsc_color_act3/02_the_burst.png" width="1920"/><figcaption aria-hidden="true">The burst at the start of the line, framed</figcaption></figure>
+<p>The television keeps a steady ripple of its own going, and uses each burst to
+keep it exactly in step. For the rest of the line it compares the ripple that
+arrives with its own.⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=10" rel="noopener">p. 10</a>]</sup></p>
+<figure><img alt="Close-up: the arriving ripple against the television's own, under a band of color" decoding="async" height="1080" loading="lazy" src="../assets/img/ntsc_color/stills/ntsc_color_act3/05_where_the_crest_falls.png" width="1920"/><figcaption aria-hidden="true">Close-up: the arriving ripple against the television's own, under a band of color</figcaption></figure>
+<p>The lower panel is a close-up of that comparison. The gray curve is the
+television's own ripple. The amber curve is the ripple arriving at this
+moment. The band of color runs from one crest of the television's ripple to
+the next, and the little pointer marks where the crest of the arriving ripple
+falls. Where it falls is the color. A crest that arrives just after the
+television's own means yellow. A little later is red, later still magenta,
+then blue, cyan and green, and a whole cycle late is back where it
+started.⁠<sup class="cite">[<a href="#src-5">5</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Broadcasting-Systems-Maintenance-Ennes.pdf#page=151" rel="noopener">p. 151</a>; <a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=18" rel="noopener">p. 18</a>]</sup></p>
+<p>On this line the ripple arrives steadily later from left to right, so the row
+runs through every color in turn while the ripple stays the same size.</p>
+<figure><img alt="The color bars again, with the pointer on red" decoding="async" height="1080" loading="lazy" src="../assets/img/ntsc_color/stills/ntsc_color_act3/06_the_bars_again.png" width="1920"/><figcaption aria-hidden="true">The color bars again, with the pointer on red</figcaption></figure>
+<p>The color bars use both at once. Each bar's ripple has its own size and its
+own timing.</p>
+<h2 id="decoding-separating-color-from-brightness">Decoding: separating color from brightness</h2>
+<p>Putting the two together was the easy half. The television is handed one
+signal, brightness and ripple added together, and has to work out which part
+was which.</p>
+<figure><img alt="The picture sent, and its signal" decoding="async" height="1080" loading="lazy" src="../assets/img/ntsc_color/stills/ntsc_color_act4/01_the_picture_sent.png" width="1920"/><figcaption aria-hidden="true">The picture sent, and its signal</figcaption></figure>
+<p>This picture is chosen to make that hard. On the left are fine black-and-white
+stripes with no color in them. On the right a green patch sits against a
+magenta one.</p>
+<p>The simplest way to split the signal is by speed. Whatever changes slowly is
+taken as brightness. The fast ripple is taken as color.⁠<sup class="cite">[<a href="#src-6">6</a>, <a href="https://web.archive.org/web/20060321214825/http://www.snellwilcox.com/knowledge_center/engineering_guides/compositedecoder_wp.pdf#page=4" rel="noopener">p. 4</a>]</sup></p>
+<figure><img alt="The signal, what is taken as brightness, and what is taken as color" decoding="async" height="1080" loading="lazy" src="../assets/img/ntsc_color/stills/ntsc_color_act4/03_the_simple_way.png" width="1920"/><figcaption aria-hidden="true">The signal, what is taken as brightness, and what is taken as color</figcaption></figure>
+<p>On the green and magenta patches this works: the ripple comes out in the
+bottom plot and a flat brightness in the middle one. But look at the stripes.
+Fine stripes change fast too, nearly as fast as the ripple. The simple method
+cannot tell them from ripple, so most of each stripe ends up in the bottom
+plot, as color.</p>
+<figure><img alt="The picture painted: the stripes have turned into bands of false color" decoding="async" height="1080" loading="lazy" src="../assets/img/ntsc_color/stills/ntsc_color_act4/04_false_color.png" width="1920"/><figcaption aria-hidden="true">The picture painted: the stripes have turned into bands of false color</figcaption></figure>
+<p>The television then paints color that was never sent, and the stripes
+themselves are smeared. This is the shimmer of colors you may have seen on a
+striped shirt or a tweed jacket on an old television.⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=35" rel="noopener">p. 35</a>]</sup></p>
+<p>The second failure is at the line where green meets magenta. The ripple
+changes suddenly there, and for a moment a piece of it is left behind in the
+brightness. The screen shows it as a dot, brighter or darker than it should
+be.⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=34" rel="noopener">p. 34</a>; <a href="#src-5">5</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Broadcasting-Systems-Maintenance-Ennes.pdf#page=167" rel="noopener">p. 167</a>]</sup></p>
+<figure><img alt="At speed: the large copy of the painted picture" decoding="async" height="1080" loading="lazy" src="../assets/img/ntsc_color/stills/ntsc_color_act4/06_at_speed.png" width="1920"/><figcaption aria-hidden="true">At speed: the large copy of the painted picture</figcaption></figure>
+<p>Run faster, the false color shimmers and the dots flicker, because the ripple
+turns upside down from one line to the next and from one picture to the
+next.⁠<sup class="cite">[<a href="#src-7">7</a>, <a href="https://archive.org/download/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf#page=22" rel="noopener">p. 24</a>]</sup>
+That flip was designed in. It makes whatever ripple a black-and-white set
+does show cancel out to the eye.⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=26" rel="noopener">p. 26</a>]</sup> It is also the opening that better
+televisions use to separate the two.</p>
+<p>There are three ways of dealing with the problem.</p>
+<figure><img alt="The three ways out" decoding="async" height="1080" loading="lazy" src="../assets/img/ntsc_color/stills/ntsc_color_act4/09_two_wires.png" width="1920"/><figcaption aria-hidden="true">The three ways out</figcaption></figure>
+<ul>
+<li><strong>Smooth away everything fast.</strong> A simple filter keeps the ripple out of the
+brightness, and the fine detail of the picture goes with it. Early sets did
+this, and their pictures were soft.⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=35" rel="noopener">p. 35</a>]</sup></li>
+<li><strong>Compare each line with the next.</strong> The picture hardly changes from one
+line to the next, but the ripple has turned over. Add two lines and the
+ripple cancels; subtract them and the picture cancels. This is a comb
+filter, the subject of appendix B2.⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=37" rel="noopener">pp. 37–38</a>]</sup></li>
+<li><strong>Never mix them.</strong> Keep brightness on one wire and color on another all
+the way from the player to the television. This is S-Video, the subject of
+<a href="s-video.html">appendix B3</a>.⁠<sup class="cite">[<a href="#src-6">6</a>, <a href="https://web.archive.org/web/20060321214825/http://www.snellwilcox.com/knowledge_center/engineering_guides/compositedecoder_wp.pdf#page=2" rel="noopener">p. 2</a>]</sup></li>
+</ul>
+<h2 id="timing-errors-become-color-errors">Timing errors become color errors</h2>
+<p>One consequence ties this appendix back to the main story.</p>
+<figure><img alt="The ripple arriving a tenth of a cycle late: the row has turned pink" decoding="async" height="1080" loading="lazy" src="../assets/img/ntsc_color/stills/ntsc_color_act5/02_late.png" width="1920"/><figcaption aria-hidden="true">The ripple arriving a tenth of a cycle late: the row has turned pink</figcaption></figure>
+<p>Which color a television paints depends on when the ripple's crests arrive.
+So an error in timing is an error in color. Here the picture is one flat
+orange. Its ripple is made to arrive a tenth of a cycle late, and then a
+tenth of a cycle early. Nothing else about the signal changes, and you would
+be hard put to see the difference in the plot. But the row goes from orange
+to pink, and then to yellow.</p>
+<figure><img alt="The ripple arriving a tenth of a cycle early: the row has turned yellow" decoding="async" height="1080" loading="lazy" src="../assets/img/ntsc_color/stills/ntsc_color_act5/04_early.png" width="1920"/><figcaption aria-hidden="true">The ripple arriving a tenth of a cycle early: the row has turned yellow</figcaption></figure>
+<p>In the real signal one ripple lasts 279 billionths of a
+second.⁠<sup class="cite">[<a href="#src-7">7</a>, <a href="https://archive.org/download/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf#page=28" rel="noopener">p. 30</a>]</sup> A color is
+visibly wrong when the timing is off by about a thirty-sixth of that: roughly
+eight billionths of a second.⁠<sup class="cite">[<a href="#src-5">5</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Broadcasting-Systems-Maintenance-Ennes.pdf#page=150" rel="noopener">p. 150</a>]</sup></p>
+<p><a href="why-videotape-wobbles.html">Part 2</a> showed a tape machine whose
+timing wanders. No spinning drum can be held anywhere near that steady: the
+steadiness color needs is, in the words of the engineers who built the
+machines, "orders of magnitude greater than an electromechanical servo can
+deliver".⁠<sup class="cite">[<a href="#src-8">8</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=78" rel="noopener">p. 78</a>]</sup> So color on tape needed tricks of its own, on top of the time base
+corrector of part 3.</p>
+<h2 id="the-ntsc-color-signal-in-detail">The NTSC color signal in detail</h2>
+<p>The video shows how the color rides on the brightness. This part gives the
+real sizes and the engineers' names.</p>
+<h3 id="subcarrier-frequency">Subcarrier frequency</h3>
+<p>The ripple (engineers call it the <strong>color subcarrier</strong>) runs at
+3.579545 MHz: about 3.58 million cycles a second. The standard gives it as
+an exact fraction, 63/88 of 5 MHz, held within 10 Hz.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=7" rel="noopener">p. 7</a>]</sup></p>
+<p>The line rate is then defined from it, as 2/455 of the ripple's frequency.
+That puts exactly 227½ ripples in every line.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a>]</sup> The half was
+the point: the ripple was to be "an odd multiple of one-half horizontal line
+frequency".⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://www.worldradiohistory.com/ARCHIVE-RCA/RCA-Engineer/1977-06-07.pdf#page=76" rel="noopener">p. 76</a>]</sup> <a href="comb-filters.html">Appendix B2</a> shows
+what the half makes possible.</p>
+<p>Why so high, near 3.6 MHz? A fast ripple makes "a fine interference pattern
+having low visibility". And the color still had room to spread about 0.5 MHz
+to either side of it, clear of the sound, which a broadcast channel carries
+at 4.5 MHz.⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://www.worldradiohistory.com/ARCHIVE-RCA/RCA-Engineer/1977-06-07.pdf#page=77" rel="noopener">p. 77</a>]</sup> Fitting the ripple in moved the line rate a
+little, from black-and-white television's 15,750 lines a
+second.⁠<sup class="cite">[<a href="#src-9">9</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=11" rel="noopener">pp. 11–12</a>; <a href="#src-1">1</a>, <a href="https://www.worldradiohistory.com/ARCHIVE-RCA/RCA-Engineer/1977-06-07.pdf#page=77" rel="noopener">p. 77</a>]</sup>
+<a href="how-a-television-draws-a-picture.html">Part 1</a> and
+<a href="sending-the-picture-through-the-air.html">appendix C</a> tell that story.</p>
+<h3 id="the-colorburst">The colorburst</h3>
+<p>The burst is 9 cycles of the ripple, give or take one.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=9" rel="noopener">p. 9</a>]</sup> From
+trough to crest it is as tall as the sync pulse is deep: 40 IRE, on the
+scale where white is 100.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a>; <a href="#src-9">9</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=11" rel="noopener">p. 11</a>]</sup> It starts 19 cycles
+after the leading edge of the sync pulse, which is 5.3 µs (millionths of a
+second), and lasts 2.5 µs.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=9" rel="noopener">pp. 9–10</a>; <a href="#src-10">10</a>, p. 73; <a href="#src-7">7</a>, <a href="https://archive.org/download/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf#page=28" rel="noopener">p. 30</a>]</sup>
+Every line has one except the nine lines of vertical
+sync.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=9" rel="noopener">p. 9</a>]</sup></p>
+<p>Why send it at all? The ripple in the picture cannot be its own reference.
+Wherever the picture is gray, the ripple shrinks to
+nothing.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=5" rel="noopener">p. 5</a>]</sup> In one textbook's words, "it is necessary to send a
+reference subcarrier separately."⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=10" rel="noopener">p. 10</a>]</sup> A television's oscillator
+locks to each burst and "continues to run for the rest of the
+line".⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=10" rel="noopener">p. 10</a>]</sup></p>
+<h3 id="two-color-signals-on-one-subcarrier">Two color signals on one subcarrier</h3>
+<p>A color takes three numbers, and brightness is one. For the other two the
+engineers chose blue minus brightness and red minus brightness, written B−Y
+and R−Y and called <strong>color-difference
+signals</strong>.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=4" rel="noopener">p. 4</a>; <a href="#src-2">2</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=8" rel="noopener">p. 8</a>]</sup> Green is
+not sent: a television works it out from the other three.⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://www.worldradiohistory.com/ARCHIVE-RCA/RCA-Engineer/1977-06-07.pdf#page=76" rel="noopener">p. 76</a>]</sup></p>
+<p>To put both on one ripple, take two ripples of the same frequency, a quarter
+of a cycle apart. Make one as big as B−Y and the other as big as R−Y, and
+add them. Engineers call this <strong>quadrature modulation</strong>.⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=10" rel="noopener">p. 10</a>]</sup>
+The sum is a single ripple whose size and timing depend on both. A map gives
+the idea: a place can be given as so far east and so far north, or as a
+distance and a heading. B−Y and R−Y are the first way, size and timing the
+second.⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=9" rel="noopener">p. 9</a>]</sup> A television gets the two back because, when one of
+the two ripples "reaches its peak, the other is passing through
+zero."⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=10" rel="noopener">p. 10</a>]</sup></p>
+<p>The eye sees less detail in color than in brightness, so the color is sent
+with less.⁠<sup class="cite">[<a href="#src-4">4</a>, <a href="https://download.tek.com/document/25W_7247_1_rfs.pdf#page=44" rel="noopener">pp. 44–45</a>]</sup> The standard smooths both color signals to
+about 1.3 MHz, where broadcast brightness runs to 4.2 MHz.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=5" rel="noopener">p. 5</a>]</sup>
+The 1953 standard turned the pair by 33 degrees to make two signals called
+<strong>I</strong> and <strong>Q</strong>, and held Q, which runs from green to purple, to about
+0.5 MHz.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=17" rel="noopener">p. 17</a>; <a href="#src-11">11</a>, <a href="https://pub.smpte.org/doc/eg27/20041108-pub/eg0027-2004_stable2010.pdf#page=4" rel="noopener">p. 4</a>; <a href="#src-1">1</a>, <a href="https://www.worldradiohistory.com/ARCHIVE-RCA/RCA-Engineer/1977-06-07.pdf#page=73" rel="noopener">p. 73</a>]</sup> Many sets ignored the
+difference, and the rule was later dropped.⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=12" rel="noopener">p. 12</a>]</sup></p>
+<h3 id="brightness-as-a-weighted-sum-of-red-green-and-blue">Brightness as a weighted sum of red, green and blue</h3>
+<pre><code>Y = 0.299 R + 0.587 G + 0.114 B
+</code></pre>
+<p>Y is the brightness, and R, G and B are the red, green and blue signals. The
+weights are exact.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=4" rel="noopener">p. 4</a>]</sup> They are unequal because the eye is:
+green gives about 59% of the brightness of white, red about 30% and blue
+about 11%. That is why color bars make a staircase of unequal
+steps.⁠<sup class="cite">[<a href="#src-4">4</a>, <a href="https://download.tek.com/document/25W_7247_1_rfs.pdf#page=44" rel="noopener">p. 44</a>]</sup> Yellow is red and green together, so it has 0.886 of
+white's brightness. Blue alone has 0.114.</p>
+<h3 id="signal-limits-with-color-added">Signal limits with color added</h3>
+<p>With color added, the signal swings past white and past black. On a strong
+yellow the crests rise above white,
+and on a strong red or blue the troughs fall below
+black.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=17" rel="noopener">p. 17</a>]</sup> At full size the ripple would have swung the signal
+from about −66 IRE to +173 IRE, more than the transmitters and sets of the
+day could take. So both color signals are scaled down before they go onto
+the ripple: B−Y to 0.492 of its size and R−Y to
+0.877.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=16" rel="noopener">p. 16</a>]</sup> The strongest color bars then reach 130.8 IRE at the
+top and −23.3 IRE at the bottom.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=17" rel="noopener">p. 17</a>]</sup></p>
+<h3 id="hue-errors-and-the-hue-control">Hue errors and the hue control</h3>
+<p>Televisions had a hue control because which color is painted (engineers
+call it the <strong>hue</strong>) depends on very fine timing. Engineers measure the ripple's timing in degrees, 360 to a
+cycle, and one degree is 0.776 ns (billionths of a second).⁠<sup class="cite">[<a href="#src-7">7</a>, <a href="https://archive.org/download/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf#page=28" rel="noopener">p. 30</a>]</sup> An
+error of 10 degrees is enough to notice.⁠<sup class="cite">[<a href="#src-5">5</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Broadcasting-Systems-Maintenance-Ennes.pdf#page=150" rel="noopener">p. 150</a>]</sup> In a studio a foot of
+cable is about 2 degrees, so cables carrying color were cut to the same
+length.⁠<sup class="cite">[<a href="#src-5">5</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Broadcasting-Systems-Maintenance-Ennes.pdf#page=221" rel="noopener">p. 221</a>]</sup></p>
+<p>Over the air it was harder. A reflected copy of the signal adds to the
+direct one and shifts the hue, differently for each
+station.⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=12" rel="noopener">p. 12</a>; <a href="#src-5">5</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Broadcasting-Systems-Maintenance-Ennes.pdf#page=151" rel="noopener">p. 151</a>]</sup> The hue control let the viewer put
+it right: it shifts the television's own ripple against the burst, which
+turns every color in the picture by the same
+amount.⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=46" rel="noopener">p. 46</a>; <a href="#src-1">1</a>, <a href="https://www.worldradiohistory.com/ARCHIVE-RCA/RCA-Engineer/1977-06-07.pdf#page=76" rel="noopener">p. 76</a>; <a href="#src-5">5</a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Broadcasting-Systems-Maintenance-Ennes.pdf#page=153" rel="noopener">p. 153</a>]</sup></p>
+<p>But where the ripple's timing changes with the brightness it rides on
+(<strong>differential phase</strong>), "there is no correct setting for the hue
+control".⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=12" rel="noopener">p. 12</a>]</sup> The later European system, PAL, was designed to
+need no hue control.⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=7" rel="noopener">p. 7</a>; <a href="#src-2">2</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=12" rel="noopener">p. 12</a>]</sup></p>
+<h2 id="glossary">Glossary</h2>
+<p>The video uses plain words. If you read further you will meet these:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>In the video</th>
+<th>The engineers' word</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>brightness</td>
+<td>luminance, or luma; written Y</td>
+</tr>
+<tr>
+<td>the ripple</td>
+<td>the color subcarrier</td>
+</tr>
+<tr>
+<td>the color part of the signal</td>
+<td>chrominance, or chroma; written C</td>
+</tr>
+<tr>
+<td>how big the ripple is</td>
+<td>amplitude; the ripple's amplitude carries the color's saturation</td>
+</tr>
+<tr>
+<td>when its crests come</td>
+<td>phase; the ripple's phase carries the color's hue</td>
+</tr>
+<tr>
+<td>the burst of bare ripple</td>
+<td>the colorburst, or burst</td>
+</tr>
+<tr>
+<td>the whole signal on one wire</td>
+<td>composite video, or CVBS</td>
+</tr>
+<tr>
+<td>pulling the two apart</td>
+<td>Y/C separation</td>
+</tr>
+<tr>
+<td>color that was never sent</td>
+<td>cross-color</td>
+</tr>
+<tr>
+<td>ripple left in the brightness</td>
+<td>cross-luminance; when it moves, dot crawl</td>
+</tr>
+<tr>
+<td>the simple way</td>
+<td>a notch filter or low-pass filter</td>
+</tr>
+</tbody>
+</table></div>
+<p>Inside the ripple the color travels as two numbers at once, one a quarter of
+a cycle behind the other. Engineers call that quadrature modulation and draw
+it on a dial called a vectorscope.⁠<sup class="cite">[<a href="#src-2">2</a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=8" rel="noopener">pp. 8–10</a>; <a href="#src-4">4</a>, <a href="https://download.tek.com/document/25W_7247_1_rfs.pdf#page=17" rel="noopener">p. 17</a>]</sup> Size
+and timing, as used here, are the same information read off that dial.
+<a href="#two-color-signals-on-one-subcarrier">Two color signals on one subcarrier</a>
+has more.</p>
+<h2 id="simplifications-in-the-video">Simplifications in the video</h2>
+<ul>
+<li><strong>The ripple is fat.</strong> The toy has 36½ ripples to a line, where the real
+signal has 227½. Everything that follows from the ripple's size is fat too:
+real false color and real dots are much finer.</li>
+<li><strong>The burst is short.</strong> The toy's burst is 2 ripples long. The real one is
+9. It is the same height.</li>
+<li><strong>The black-and-white television is too good.</strong> A real one does show the
+ripple, as a faint pattern of fine dots, where colors are strong. The
+ripple was designed so that those dots cancel from line to line and are
+hard to see. Drawn at the toy's scale they would be bold stripes, so the
+toy's black-and-white row paints the brightness alone.</li>
+<li><strong>The color television in the first three acts is perfect.</strong> It is handed
+the answer. Only the act "Getting it back out" makes a television work it out from
+the signal.</li>
+<li><strong>The simple method is the simplest that works.</strong> It takes the average over
+exactly one ripple as the brightness, and whatever is left as the color.
+Real simple receivers used filters with other shapes, and they also kept
+less of the color's detail than of the brightness's. The two failures are
+the same.</li>
+<li><strong>The close-up stands still.</strong> Both ripples are racing by. The panel draws
+them as the television sees them, against its own ripple.</li>
+<li><strong>The timing error is tidy.</strong> In the act "Timing is color" the picture's ripple
+slides slowly late and early while the burst stays put. A real tape's error
+is neither slow nor tidy. And the slip in the brightness that would go with
+it is too small to draw.</li>
+<li><strong>Every line of the picture is the same.</strong> Real pictures change from line
+to line, which matters a great deal to the comb filter of appendix B2.</li>
+<li><strong>The opening's screen runs at about a picture a second,</strong> so that the dot
+can be seen painting it. A real set paints about thirty.</li>
+<li><strong>The colors are the ones a camera sends.</strong> How a camera and a screen deal
+with brightness in between (gamma) is left out.</li>
+</ul>
+<h2 id="reference-values">Reference values</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Value</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Color added so that black-and-white sets ignore it</td>
+<td>"is added in such a way that it is ignored by a black-and-white receiver"</td>
+<td><span class="cite-named"><a href="#src-1">Pritchard, "U.S. color television fundamentals"</a>, <a href="https://www.worldradiohistory.com/ARCHIVE-RCA/RCA-Engineer/1977-06-07.pdf#page=73" rel="noopener">p. 73</a></span></td>
+</tr>
+<tr>
+<td>Approval and start of service</td>
+<td>approved 17 December 1953; service from 23 January 1954</td>
+<td><span class="cite-named"><a href="#src-1">Pritchard, "U.S. color television fundamentals"</a>, <a href="https://www.worldradiohistory.com/ARCHIVE-RCA/RCA-Engineer/1977-06-07.pdf#page=67" rel="noopener">p. 67</a></span></td>
+</tr>
+<tr>
+<td>The ripple's frequency</td>
+<td>3.579545 MHz, which is 63/88 of 5 MHz, held within 10 Hz</td>
+<td><span class="cite-named"><a href="#src-3">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=7" rel="noopener">p. 7</a></span></td>
+</tr>
+<tr>
+<td>Lines a second</td>
+<td>15,734.26, which is 2/455 of the ripple's frequency</td>
+<td><span class="cite-named"><a href="#src-3">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a>; <a href="#src-1">Pritchard, "U.S. color television fundamentals"</a>, <a href="https://www.worldradiohistory.com/ARCHIVE-RCA/RCA-Engineer/1977-06-07.pdf#page=77" rel="noopener">p. 77</a></span></td>
+</tr>
+<tr>
+<td>Lines a second before color</td>
+<td>"the nominal value of 15,750 cycles per second"</td>
+<td><span class="cite-named"><a href="#src-9">AT&amp;T, <em>Television Signal Analysis</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=12" rel="noopener">p. 12</a></span></td>
+</tr>
+<tr>
+<td>Ripples to a line</td>
+<td>227½</td>
+<td><span class="cite-named"><a href="#src-3">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a></span></td>
+</tr>
+<tr>
+<td>Why the odd half</td>
+<td>the ripple "reverses every line", which makes it less visible on black-and-white sets</td>
+<td><span class="cite-named"><a href="#src-7">Grass Valley Group, <em>NTSC Studio Timing</em></a>, <a href="https://archive.org/download/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf#page=22" rel="noopener">p. 24</a></span></td>
+</tr>
+<tr>
+<td>The half was chosen</td>
+<td>"an odd multiple of one-half horizontal line frequency"</td>
+<td><span class="cite-named"><a href="#src-1">Pritchard, "U.S. color television fundamentals"</a>, <a href="https://www.worldradiohistory.com/ARCHIVE-RCA/RCA-Engineer/1977-06-07.pdf#page=76" rel="noopener">p. 76</a></span></td>
+</tr>
+<tr>
+<td>Why near 3.6 MHz</td>
+<td>"a fine interference pattern having low visibility"; "about 0.5 MHz" of room for the color on each side, short of the sound at 4.5 MHz</td>
+<td><span class="cite-named"><a href="#src-1">Pritchard, "U.S. color television fundamentals"</a>, <a href="https://www.worldradiohistory.com/ARCHIVE-RCA/RCA-Engineer/1977-06-07.pdf#page=77" rel="noopener">p. 77</a></span></td>
+</tr>
+<tr>
+<td>Brightness from red, green and blue</td>
+<td>0.299 red + 0.587 green + 0.114 blue; the three weights "are precise values"</td>
+<td><span class="cite-named"><a href="#src-3">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=4" rel="noopener">p. 4</a></span></td>
+</tr>
+<tr>
+<td>What the eye makes of each</td>
+<td>green "about 59%" of the brightness of white, red "about 30%", blue "only about 11%"</td>
+<td><span class="cite-named"><a href="#src-4">Tektronix, <em>NTSC Video Measurements</em></a>, <a href="https://download.tek.com/document/25W_7247_1_rfs.pdf#page=44" rel="noopener">p. 44</a></span></td>
+</tr>
+<tr>
+<td>The two color signals</td>
+<td>B−Y and R−Y, the "color-difference signals"</td>
+<td><span class="cite-named"><a href="#src-3">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=4" rel="noopener">p. 4</a></span></td>
+</tr>
+<tr>
+<td>Two signals on one ripple</td>
+<td>two modulators "supplied with the same carriers except that one has been phase shifted by 90 degrees"</td>
+<td><span class="cite-named"><a href="#src-2">Watkinson, <em>The Engineer's Guide to Decoding &amp; Encoding</em></a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=10" rel="noopener">p. 10</a></span></td>
+</tr>
+<tr>
+<td>How the ripple is made from a color</td>
+<td>the formula on p. 7; before it, B−Y is scaled to 0.492 of its size and R−Y to 0.877</td>
+<td><span class="cite-named"><a href="#src-3">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=7" rel="noopener">p. 7</a>; <a href="#src-3">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=16" rel="noopener">p. 16</a></span></td>
+</tr>
+<tr>
+<td>The ripple at full size</td>
+<td>a signal swinging from about −66 IRE to +173 IRE, which "would not have been compatible with transmitters and receivers existing at the time"</td>
+<td><span class="cite-named"><a href="#src-3">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=16" rel="noopener">p. 16</a></span></td>
+</tr>
+<tr>
+<td>How far the ripple swings</td>
+<td>on full-strength color bars, up to 130.8 IRE and down to −23.3 IRE</td>
+<td><span class="cite-named"><a href="#src-3">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=17" rel="noopener">p. 17</a></span></td>
+</tr>
+<tr>
+<td>The color bars: brightness, ripple size and timing of each</td>
+<td>Table 3; for example red is 28.2 IRE of brightness with a ripple of 87.7 IRE from trough to crest</td>
+<td><span class="cite-named"><a href="#src-3">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=18" rel="noopener">p. 18</a></span></td>
+</tr>
+<tr>
+<td>Size is strength, timing is which color</td>
+<td>"the chroma amplitude which is proportional to the saturation, and the angle is the phase"</td>
+<td><span class="cite-named"><a href="#src-2">Watkinson, <em>The Engineer's Guide to Decoding &amp; Encoding</em></a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=9" rel="noopener">p. 9</a></span></td>
+</tr>
+<tr>
+<td>Which color comes when</td>
+<td>after the burst: yellow 12.9°, red 76.6°, magenta 119.2°, blue 192.9°, cyan 256.6°, green 299.2°</td>
+<td><span class="cite-named"><a href="#src-5">Ennes, <em>Television Broadcasting: Systems Maintenance</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Broadcasting-Systems-Maintenance-Ennes.pdf#page=151" rel="noopener">p. 151</a></span></td>
+</tr>
+<tr>
+<td>The colorburst</td>
+<td>9 ripples, give or take one, and 40 IRE from trough to crest, on every line but the nine of vertical sync</td>
+<td><span class="cite-named"><a href="#src-3">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">pp. 8–9</a></span></td>
+</tr>
+<tr>
+<td>The burst in older books</td>
+<td>"eight or nine cycles" in a review of 1977, and the same in a handbook of 1963</td>
+<td><span class="cite-named"><a href="#src-1">Pritchard, "U.S. color television fundamentals"</a>, <a href="https://www.worldradiohistory.com/ARCHIVE-RCA/RCA-Engineer/1977-06-07.pdf#page=73" rel="noopener">p. 73</a>; <a href="#src-9">AT&amp;T, <em>Television Signal Analysis</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=11" rel="noopener">p. 11</a></span></td>
+</tr>
+<tr>
+<td>Where the burst starts</td>
+<td>19 ripples after the leading edge of the sync pulse, which is 5.3 µs</td>
+<td><span class="cite-named"><a href="#src-3">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=9" rel="noopener">pp. 9–10</a>; <a href="#src-10">Tektronix, <em>Television Measurements: NTSC Systems</em></a>, p. 73</span></td>
+</tr>
+<tr>
+<td>How long the burst lasts</td>
+<td>2.5 µs</td>
+<td><span class="cite-named"><a href="#src-7">Grass Valley Group, <em>NTSC Studio Timing</em></a>, <a href="https://archive.org/download/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf#page=28" rel="noopener">p. 30</a></span></td>
+</tr>
+<tr>
+<td>The burst is as tall as sync is deep</td>
+<td>"The peak-to-peak amplitude of the color burst should be the same as the amplitude of the horizontal sync pulse"</td>
+<td><span class="cite-named"><a href="#src-9">AT&amp;T, <em>Television Signal Analysis</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf#page=11" rel="noopener">p. 11</a></span></td>
+</tr>
+<tr>
+<td>What the burst is for</td>
+<td>"it is necessary to send a reference subcarrier separately. This is the purpose of the burst"; the receiver "synchronises to the burst"</td>
+<td><span class="cite-named"><a href="#src-2">Watkinson, <em>The Engineer's Guide to Decoding &amp; Encoding</em></a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=10" rel="noopener">p. 10</a></span></td>
+</tr>
+<tr>
+<td>No ripple on gray</td>
+<td>the two color signals on the ripple "reduce to zero when the G B R input signals are of equal amplitude"</td>
+<td><span class="cite-named"><a href="#src-3">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=5" rel="noopener">p. 5</a></span></td>
+</tr>
+<tr>
+<td>Detail kept in the color</td>
+<td>both color signals "less than 2 db down at 1.3 MHz"; brightness for broadcast "typically 4.2 MHz"</td>
+<td><span class="cite-named"><a href="#src-3">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=5" rel="noopener">p. 5</a></span></td>
+</tr>
+<tr>
+<td>I and Q</td>
+<td>the pair turned by 33°; in 1953 Q was held to "0.5 MHz less than 6 dB down". One review gives "about 0.6 MHz" for Q, and "about 1.5 MHz" for I where the standard has 1.3 MHz</td>
+<td><span class="cite-named"><a href="#src-3">SMPTE 170M-2004</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=17" rel="noopener">p. 17</a>; <a href="#src-11">SMPTE EG 27-2004</a>, <a href="https://pub.smpte.org/doc/eg27/20041108-pub/eg0027-2004_stable2010.pdf#page=4" rel="noopener">p. 4</a>; <a href="#src-1">Pritchard, "U.S. color television fundamentals"</a>, <a href="https://www.worldradiohistory.com/ARCHIVE-RCA/RCA-Engineer/1977-06-07.pdf#page=73" rel="noopener">p. 73</a></span></td>
+</tr>
+<tr>
+<td>Sets that ignored the difference</td>
+<td>"many set manufacturers ignored the extra bandwidth"</td>
+<td><span class="cite-named"><a href="#src-2">Watkinson, <em>The Engineer's Guide to Decoding &amp; Encoding</em></a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=12" rel="noopener">p. 12</a></span></td>
+</tr>
+<tr>
+<td>Perfect separation is impossible</td>
+<td>"Ideal separation is impossible and there is always some crosstalk."</td>
+<td><span class="cite-named"><a href="#src-2">Watkinson, <em>The Engineer's Guide to Decoding &amp; Encoding</em></a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=34" rel="noopener">p. 34</a></span></td>
+</tr>
+<tr>
+<td>The simple way, and its soft picture</td>
+<td>a filter that "removed chroma from the composite signal as well as removing high frequency luminance. The resulting picture was quite soft"</td>
+<td><span class="cite-named"><a href="#src-2">Watkinson, <em>The Engineer's Guide to Decoding &amp; Encoding</em></a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=35" rel="noopener">p. 35</a></span></td>
+</tr>
+<tr>
+<td>Fine detail read as color</td>
+<td>"Herringbone suits and zebras at the right distance from the camera"</td>
+<td><span class="cite-named"><a href="#src-2">Watkinson, <em>The Engineer's Guide to Decoding &amp; Encoding</em></a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=35" rel="noopener">p. 35</a></span></td>
+</tr>
+<tr>
+<td>The two faults' names</td>
+<td>"cross-color" and "cross-luma"</td>
+<td><span class="cite-named"><a href="#src-6">Snell &amp; Wilcox, <em>Ultimate Quality Composite Decoding</em></a>, <a href="https://web.archive.org/web/20060321214825/http://www.snellwilcox.com/knowledge_center/engineering_guides/compositedecoder_wp.pdf#page=4" rel="noopener">p. 4</a></span></td>
+</tr>
+<tr>
+<td>Dots where colors meet</td>
+<td>"The dots are quite apparent at color-bar transitions"</td>
+<td><span class="cite-named"><a href="#src-5">Ennes, <em>Television Broadcasting: Systems Maintenance</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Broadcasting-Systems-Maintenance-Ennes.pdf#page=167" rel="noopener">p. 167</a></span></td>
+</tr>
+<tr>
+<td>Comparing lines</td>
+<td>"The delays needed are of one line period"</td>
+<td><span class="cite-named"><a href="#src-2">Watkinson, <em>The Engineer's Guide to Decoding &amp; Encoding</em></a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=38" rel="noopener">p. 38</a></span></td>
+</tr>
+<tr>
+<td>Brightness and color on two wires</td>
+<td>"2-wire (Y/C)" systems; "an S-VHS connector or equivalent Y/C feed"</td>
+<td><span class="cite-named"><a href="#src-4">Tektronix, <em>NTSC Video Measurements</em></a>, <a href="https://download.tek.com/document/25W_7247_1_rfs.pdf#page=40" rel="noopener">p. 40</a>; <a href="#src-6">Snell &amp; Wilcox, <em>Ultimate Quality Composite Decoding</em></a>, <a href="https://web.archive.org/web/20060321214825/http://www.snellwilcox.com/knowledge_center/engineering_guides/compositedecoder_wp.pdf#page=2" rel="noopener">p. 2</a></span></td>
+</tr>
+<tr>
+<td>One ripple lasts</td>
+<td>279.37 billionths of a second; one degree of it is 0.776</td>
+<td><span class="cite-named"><a href="#src-7">Grass Valley Group, <em>NTSC Studio Timing</em></a>, <a href="https://archive.org/download/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf#page=28" rel="noopener">p. 30</a></span></td>
+</tr>
+<tr>
+<td>How much timing error shows</td>
+<td>"Hue error becomes noticeable at ±10°"; "a signal time-base accuracy of a few nanoseconds"</td>
+<td><span class="cite-named"><a href="#src-5">Ennes, <em>Television Broadcasting: Systems Maintenance</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Broadcasting-Systems-Maintenance-Ennes.pdf#page=150" rel="noopener">p. 150</a></span></td>
+</tr>
+<tr>
+<td>A foot of cable</td>
+<td>"about 2° of phase shift per foot of cable at 3.58 MHz"</td>
+<td><span class="cite-named"><a href="#src-5">Ennes, <em>Television Broadcasting: Systems Maintenance</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Broadcasting-Systems-Maintenance-Ennes.pdf#page=221" rel="noopener">p. 221</a></span></td>
+</tr>
+<tr>
+<td>Why sets had a hue control</td>
+<td>"receivers needed a hue control to compensate"; reflections "can require the viewer to readjust his receiver with every station change"</td>
+<td><span class="cite-named"><a href="#src-2">Watkinson, <em>The Engineer's Guide to Decoding &amp; Encoding</em></a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=7" rel="noopener">p. 7</a>; <a href="#src-5">Ennes, <em>Television Broadcasting: Systems Maintenance</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Broadcasting-Systems-Maintenance-Ennes.pdf#page=151" rel="noopener">p. 151</a></span></td>
+</tr>
+<tr>
+<td>What the hue control does</td>
+<td>"The hue control changes the phase of the local oscillator with respect to burst."</td>
+<td><span class="cite-named"><a href="#src-2">Watkinson, <em>The Engineer's Guide to Decoding &amp; Encoding</em></a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=46" rel="noopener">p. 46</a></span></td>
+</tr>
+<tr>
+<td>How far it turns</td>
+<td>"a range of at least ±70°"</td>
+<td><span class="cite-named"><a href="#src-5">Ennes, <em>Television Broadcasting: Systems Maintenance</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Broadcasting-Systems-Maintenance-Ennes.pdf#page=153" rel="noopener">p. 153</a></span></td>
+</tr>
+<tr>
+<td>What it cannot cure</td>
+<td>"there is no correct setting for the hue control; it depends on the brightness"</td>
+<td><span class="cite-named"><a href="#src-2">Watkinson, <em>The Engineer's Guide to Decoding &amp; Encoding</em></a>, <a href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf#page=12" rel="noopener">p. 12</a></span></td>
+</tr>
+<tr>
+<td>Tape cannot hold it</td>
+<td>"The stability required of the color subcarrier is orders of magnitude greater than an electromechanical servo can deliver."</td>
+<td><span class="cite-named"><a href="#src-8">Ampex, <em>Videotape Recording</em></a>, <a href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf#page=78" rel="noopener">p. 78</a></span></td>
+</tr>
+</tbody>
+</table></div>
+<p>"Roughly eight billionths of a second" is arithmetic on two of those rows: ten
+degrees at 0.776 billionths of a second a degree is 7.76. Ten degrees is a
+thirty-sixth of a cycle. The toy's slip of a tenth of a cycle is 36 degrees,
+made large so that the change of color cannot be missed.</p>
+<p>Two more figures can be checked by arithmetic. Yellow's 0.886 of white's
+brightness is 0.299 + 0.587. And 19 ripples of 279.37 billionths of a second
+each come to 5.3 µs, the figure printed on the timing drawing in Tektronix's
+booklet.⁠<sup class="cite">[<a href="#src-10">10</a>, p. 73]</sup></p>
+<p>The model in the animation is tested against the standard's own table of
+color bars, to four decimal places (<code>tests/test_color.py</code>).</p>
+<p>S-Video itself is sourced in <a href="s-video.html">appendix B3</a>.</p>
+<h2 id="rendering-the-video">Rendering the video</h2>
+<pre><code class="language-bash">./venv/bin/python viz/ntsc_color.py --help
+./venv/bin/python viz/ntsc_color.py --quality draft          # a quick look at the whole video
+./venv/bin/python viz/ntsc_color.py --act 4 --stills-only --quality medium   # one act's stills, in seconds
+./venv/bin/python viz/ntsc_color.py --act 5 --slip 0.2       # a bigger timing error
+./venv/bin/python viz/ntsc_color.py --ripples 60.5 --act 1   # a finer ripple
+./venv/bin/python viz/ntsc_color.py --jobs 2                 # the full 1080p60 video
+./venv/bin/python blogs/ntsc_color/build_script.py           # rebuild script.md after a render
+</code></pre>
+<p>The narration script, timed to the video, is <a href="https://github.com/digitalmacgyver/analog-video-explained/blob/main/blogs/ntsc_color/script.md" rel="noopener"><code>script.md</code></a>. The
+design, the storyboard and the build plan are in
+<code>viz/ntsc_color_project_plan.md</code>.</p>
+
+      </div>
+      <section class="sources-block" aria-labelledby="sources">
+        <h2 id="sources">Sources</h2>
+        <p class="sources-note">Page numbers are those of the copies in this project's reference library, counted from the first page of the file. Where a linked copy numbers its pages differently, the link opens the right page. Every source the series uses is on the <a href="../reference/sources.html">sources page</a>.</p>
+<ol class="sources">
+<li id="src-1"><span class="source-cite">Pritchard, D. H. &quot;U.S. color television fundamentals: a review.&quot; <em>RCA Engineer</em>, vol. 23, no. 1, June/July 1977, pp. 64-75.</span> <a class="source-link" href="https://www.worldradiohistory.com/ARCHIVE-RCA/RCA-Engineer/1977-06-07.pdf#page=66" rel="noopener">Read it at World Radio History</a>. <span class="source-pages">Cited here: pp. 67, 72, 73, 76, 77. The file is the whole issue; the article begins on its page 66. The printed page number is ours less 2.</span></li>
+<li id="src-2"><span class="source-cite">Watkinson, John. <em>The Engineer's Guide to Decoding &amp; Encoding.</em> Snell &amp; Wilcox, 1994.</span> <a class="source-link" href="https://web.archive.org/web/20060321214641/http://www.snellwilcox.com/knowledge_center/engineering_guides/edecod.pdf" rel="noopener">Read it at the Internet Archive</a>. <span class="source-pages">Cited here: pp. 5, 7, 8, 8–10, 9, 10, 12, 26, 34, 35, 37–38, 38, 46. The printed page number is ours less 3.</span></li>
+<li id="src-3"><span class="source-cite">Society of Motion Picture and Television Engineers. <em>SMPTE 170M-2004: Television: Composite Analog Video Signal: NTSC for Studio Applications.</em> 2004 (now listed as SMPTE ST 170:2004).</span> <a class="source-link" href="https://doi.org/10.5594/SMPTE.ST170.2004" rel="noopener">Read it at the publisher</a>. <span class="source-pages">Cited here: pp. 4, 5, 7, 7–8, 8, 8–9, 9, 9–10, 16, 17, 18.</span></li>
+<li id="src-4"><span class="source-cite">Tektronix. <em>NTSC Video Measurements</em> (primer). Literature number 25W-7247-1, August 2003.</span> <a class="source-link" href="https://download.tek.com/document/25W_7247_1_rfs.pdf" rel="noopener">Read it at the maker</a>. <span class="source-pages">Cited here: pp. 17, 40, 44, 44–45. The booklet prints page numbers by section (&quot;2-2&quot;); ours count from the first page of the file.</span></li>
+<li id="src-5"><span class="source-cite">Ennes, Harold E. <em>Television Broadcasting: Systems Maintenance.</em> Second edition. Howard W. Sams &amp; Co., 1978.</span> <a class="source-link" href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Broadcasting-Systems-Maintenance-Ennes.pdf" rel="noopener">Read it at World Radio History</a>. <span class="source-pages">Cited here: pp. 150, 151, 153, 167, 221. The printed page number is ours plus 1.</span></li>
+<li id="src-6"><span class="source-cite">Schiller, Richard. <em>The Use of Ultimate Quality Composite Decoding: The Snell &amp; Wilcox IQDAMDA and IQDAMDD.</em> Snell &amp; Wilcox white paper, reference 0150/06/02, about 2002.</span> <a class="source-link" href="https://web.archive.org/web/20060321214825/http://www.snellwilcox.com/knowledge_center/engineering_guides/compositedecoder_wp.pdf" rel="noopener">Read it at the Internet Archive</a>. <span class="source-pages">Cited here: pp. 2, 4.</span></li>
+<li id="src-7"><span class="source-cite">Grass Valley Group. <em>NTSC Studio Timing: Principles and Applications.</em> Issue 3, 1988.</span> <a class="source-link" href="https://archive.org/details/JL10335" rel="noopener">Read it at the Internet Archive</a>. <span class="source-pages">Cited here: pp. 24, 30. The printed page number is ours less 6.</span></li>
+<li id="src-8"><span class="source-cite">Ginsburg, Charles P., ed. <em>Videotape Recording.</em> Ampex Corporation, February 1986.</span> <a class="source-link" href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Ampex-Videotape-Recording-1986.pdf" rel="noopener">Read it at World Radio History</a>. <span class="source-pages">Cited here: p. 78. The printed page number is ours less 5.</span></li>
+<li id="src-9"><span class="source-cite">Network Transmission Committee of the Video Transmission Engineering Advisory Committee. <em>Television Signal Analysis.</em> Second edition. American Telephone and Telegraph Company, Long Lines Department, April 1963.</span> <a class="source-link" href="https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Signal-Analysis-2nd-Edition-ATandT-1963.pdf" rel="noopener">Read it at World Radio History</a>. <span class="source-pages">Cited here: pp. 11, 11–12, 12. The printed page number is ours less 4.</span></li>
+<li id="src-10"><span class="source-cite">Tektronix. <em>Television Measurements: NTSC Systems.</em> Literature number 25W-7049-3, August 1998.</span> <a class="source-link" href="https://web.archive.org/web/20110716204711/http://www.tek.com/Measurement/App_Notes/25_7049/eng/?wt=480" rel="noopener">Read it at the Internet Archive</a>. <span class="source-pages">Cited here: p. 73. The printed page number is ours less 1. The linked copy is the 1999 printing, in seven sections with the same text.</span></li>
+<li id="src-11"><span class="source-cite">Society of Motion Picture and Television Engineers. <em>SMPTE EG 27-2004: Supplemental Information for SMPTE 170M and Background on the Development of NTSC Color Standards.</em> 2004.</span> <a class="source-link" href="https://doi.org/10.5594/SMPTE.EG27.2004" rel="noopener">Read it at the publisher</a>. <span class="source-pages">Cited here: p. 4.</span></li>
+</ol>
+      </section>
+      <nav class="onward" aria-labelledby="see-also">
+        <h2 id="see-also">See also</h2>
+        <ul>
+<li><span class="onward-why">Next</span> <a href="comb-filters.html">Color and brightness: comb filters</a><span class="onward-what">A comb filter tells color from fine detail by comparing each line with its neighbors, with the picture before, or with whichever suits each spot.</span></li>
+<li><span class="onward-why">Before this</span> <a href="kinds-of-time-base-corrector.html">Kinds of time base corrector (TBC)</a><span class="onward-what">TBCs sorted by how much they can store: from those that hold a fraction of one line to software that corrects a whole recording afterward.</span></li>
+<li><span class="onward-why">All pages</span> <a href="../index.html">Analog video from the ground up</a></li>
+        </ul>
+      </nav>
+    </article>
+  </main>
+</div>
+<footer class="site-foot">
+  <p><a href="../index.html">Analog video from the ground up</a>. Every figure is cited: see the <a href="../reference/sources.html">sources</a>. The plain words and the engineers' words are in the <a href="../reference/glossary.html">glossary</a>.</p>
+<p>The animations are made with <a href="https://www.manim.community/" rel="noopener">Manim</a>. Code, plans and article sources: <a href="https://github.com/digitalmacgyver/analog-video-explained" rel="noopener">github.com/digitalmacgyver/analog-video-explained</a>.</p><p>The articles, the videos and the code are free to reuse under the MIT License. Quoted passages, the test chart and the scene from the film &#34;Twister&#34; belong to their owners. <a href="https://github.com/digitalmacgyver/analog-video-explained/blob/main/LICENSE" rel="noopener">The license in full</a>.</p>  <p class="quiet">This site sets no cookies and loads nothing from other sites.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Levels: setup, gain and clipping | Analog video from the ground up</title>
+<meta name="description" content="Black set too high, color run too hot, white clipped off. Which of these can be put right afterward, and which cannot.">
+<link rel="canonical" href="https://digitalmacgyver.github.io/analog-video-explained/evaluation/levels-and-clipping.html">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" href="../assets/fonts/NotoSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="shelf-evaluation">
+<a class="skip" href="#main">Skip to the article</a>
+<header class="site-head">
+  <a class="site-name" href="../index.html">
+    <svg class="mark" viewBox="0 0 64 24" width="48" height="18" aria-hidden="true"><path d="M1 13h6v8h5v-8h4l1-3 1 6 1-6 1 6 1-6 1 3h3l26-11v11h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <span>Analog video from the ground up</span>
+  </a>
+  <nav class="site-nav" aria-label="Sections">
+<a href="../index.html#explainers">Explainers</a>
+<a href="../index.html#measuring-vcrs-tbcs-and-video-processors" aria-current="true">Measurements</a>
+<a href="../index.html#reference">Reference</a>
+  </nav>
+</header>
+<div class="frame has-rail">
+  <nav class="rail" aria-label="On this page, and the rest of the site">
+    <p class="rail-title">On this page</p>
+    <div class="rail-scroll">
+    <ol class="rail-toc">
+<li><a href="#black-level-and-setup">Black level and setup</a></li>
+<li><a href="#black-level-errors-setup-left-in-by-three-devices">Black level errors: setup left in by three devices</a></li>
+<li><a href="#gain-the-span-from-black-to-white">Gain: the span from black to white</a></li>
+<li><a href="#clipping-the-fault-that-cannot-be-mended">Clipping: the fault that cannot be mended</a></li>
+<li><a href="#color-gain-clipping-and-hue">Color: gain, clipping and hue</a></li>
+<li><a href="#which-faults-can-be-corrected-afterward">Which faults can be corrected afterward</a></li>
+<li><a href="#limitations">Limitations</a></li>
+<li><a href="#sources">Sources</a></li>    </ol>
+    </div>
+    <div class="site-links">
+      <p class="site-links-step">
+<a class="step-prior" href="what-tbc-on-changes.html" title="What &#34;TBC on&#34; does to a clean signal"><span aria-hidden="true">&larr;</span> Prior page</a><a class="step-next" href="s-video-and-the-capture-card.html" title="S-Video in, and the capture card alone">Next page <span aria-hidden="true">&rarr;</span></a>      </p>
+      <p class="site-links-top"><a class="site-links-home" href="../index.html">Analog video from the ground up</a></p>
+      <ul class="site-links-sections">
+<li><a href="../index.html#explainers">Explainers</a></li>
+<li><a href="../index.html#measuring-vcrs-tbcs-and-video-processors" aria-current="true">Measurements</a></li>
+<li><a href="../index.html#reference">Reference</a></li>
+      </ul>
+    </div>
+
+  </nav>
+  <main id="main">
+    <article>
+      <header class="title">
+<p class="kicker">Measurements on a test chart</p>        <h1>Levels: setup, gain and clipping</h1>
+<p class="standfirst">Black set too high, color run too hot, white clipped off. Which of these can be put right afterward, and which cannot.</p>      </header>
+<aside class="notice" role="note"><strong>This is a test on a perfect signal.</strong> Every figure here was measured on a clean, stable test chart from a signal generator. It shows the ceiling of each device: how faithfully it passes brightness, color and fine detail when nothing is wrong with what it is given. <strong>It does not test time base correction.</strong> No tape was played, so there was no jitter, no dropout and no weak sync to put right. A device can lead these tables and cope badly with a poor tape, and the reverse. The comparisons on real tapes show what some of the same devices do with one.</aside>      <details class="contents">
+        <summary>On this page, and the rest of the site</summary>
+        <ol>
+<li><a href="#black-level-and-setup">Black level and setup</a></li>
+<li><a href="#black-level-errors-setup-left-in-by-three-devices">Black level errors: setup left in by three devices</a></li>
+<li><a href="#gain-the-span-from-black-to-white">Gain: the span from black to white</a></li>
+<li><a href="#clipping-the-fault-that-cannot-be-mended">Clipping: the fault that cannot be mended</a></li>
+<li><a href="#color-gain-clipping-and-hue">Color: gain, clipping and hue</a></li>
+<li><a href="#which-faults-can-be-corrected-afterward">Which faults can be corrected afterward</a></li>
+<li><a href="#limitations">Limitations</a></li>
+<li><a href="#sources">Sources</a></li>        </ol>
+    <div class="site-links">
+      <p class="site-links-step">
+<a class="step-prior" href="what-tbc-on-changes.html" title="What &#34;TBC on&#34; does to a clean signal"><span aria-hidden="true">&larr;</span> Prior page</a><a class="step-next" href="s-video-and-the-capture-card.html" title="S-Video in, and the capture card alone">Next page <span aria-hidden="true">&rarr;</span></a>      </p>
+      <p class="site-links-top"><a class="site-links-home" href="../index.html">Analog video from the ground up</a></p>
+      <ul class="site-links-sections">
+<li><a href="../index.html#explainers">Explainers</a></li>
+<li><a href="../index.html#measuring-vcrs-tbcs-and-video-processors" aria-current="true">Measurements</a></li>
+<li><a href="../index.html#reference">Reference</a></li>
+      </ul>
+    </div>
+
+      </details>
+      <div class="prose">
+
+
+<p>Most of the measurements are about fine detail and false color. This page is about
+something plainer: how dark black is, how bright white is, and how strong the
+colors are. Faults of level are common in the table. Most of them can
+be put right after the recording is made. One kind cannot, and this page is
+mostly about telling the two apart.</p>
+<p><a href="reading-the-measures.html">Reading the measures</a> explains the units used here.</p>
+<h2 id="black-level-and-setup">Black level and setup</h2>
+<p>The test chart leaves its generator as an NTSC signal, and in NTSC black does
+not sit at the bottom of the picture's range. It is raised a little, to
+7.5 IRE. The raised step is called <strong>setup</strong>, and the generator's manual
+gives it as a figure of its output.⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://download.tek.com/manual/070893802.pdf#page=47" rel="noopener">p. 47</a>; <a href="#src-2">2</a>, <a href="https://pub.smpte.org/doc/st170/20041130-pub/st0170-2004_stable2010.pdf#page=8" rel="noopener">p. 8</a>]</sup></p>
+<p>A digital recording has no setup. The digital standard gives black one fixed
+level and white another.⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.601-7-201103-I!!PDF-E.pdf#page=10" rel="noopener">p. 10</a>]</sup> So every device in this test has a
+small job to do on the way from analog to digital: take the setup out, so
+that the signal's black lands on digital black.</p>
+<h2 id="black-level-errors-setup-left-in-by-three-devices">Black level errors: setup left in by three devices</h2>
+<p>On both inputs, the <span aria-describedby="tip-for-a-fa-9100" class="dev" data-tip="for-a-fa-9100">For.A FA-9100</span>, the <span aria-describedby="tip-panasonic-es35v" class="dev" data-tip="panasonic-es35v">Panasonic ES35V</span> and the <span aria-describedby="tip-datavideo-stc-100" class="dev" data-tip="datavideo-stc-100">DataVideo
+STC-100</span> put black
++6.9 IRE to +8.4 IRE
+above where it belongs. That is the size of the setup, and the report says
+so in a note on each of the six recordings. The first reads:
+"black sits at +7.2 IRE: NTSC setup (7.5 IRE) was not removed".</p>
+<figure class="crops crops-levels"><div class="crop-row"><div class="crop"><img src="../assets/img/evaluation/crops/snell-iq_svideo_levels.png" width="417" height="129" alt="The white, gray and black cells as recorded through the Snell &amp; Wilcox IQDEC05, S-Video input" loading="lazy"><div class="crop-under"><span class="crop-name"><span class="dev" data-tip="snell-wilcox-iqdec05" aria-describedby="tip-snell-wilcox-iqdec05" tabindex="0">Snell &amp; Wilcox IQDEC05</span></span> <span class="crop-input">S-Video in</span><span class="crop-fig">black level: −0.1 IRE</span></div></div><div class="crop"><img src="../assets/img/evaluation/crops/fora-fa-9100_svideo_levels.png" width="417" height="129" alt="The white, gray and black cells as recorded through the For.A FA-9100, S-Video input" loading="lazy"><div class="crop-under"><span class="crop-name"><span class="dev" data-tip="for-a-fa-9100" aria-describedby="tip-for-a-fa-9100" tabindex="0">For.A FA-9100</span></span> <span class="crop-input">S-Video in</span><span class="crop-fig">black level: +7.2 IRE</span></div></div><div class="crop"><img src="../assets/img/evaluation/crops/panasonic-es35v_composite_levels.png" width="417" height="129" alt="The white, gray and black cells as recorded through the Panasonic ES35V, composite input" loading="lazy"><div class="crop-under"><span class="crop-name"><span class="dev" data-tip="panasonic-es35v" aria-describedby="tip-panasonic-es35v" tabindex="0">Panasonic ES35V</span></span> <span class="crop-input">composite in</span><span class="crop-fig">black level: +8.0 IRE</span></div></div><div class="crop"><img src="../assets/img/evaluation/crops/datavideo-standardsconverter_svideo_levels.png" width="417" height="129" alt="The white, gray and black cells as recorded through the DataVideo STC-100, S-Video input" loading="lazy"><div class="crop-under"><span class="crop-name"><span class="dev" data-tip="datavideo-stc-100" aria-describedby="tip-datavideo-stc-100" tabindex="0">DataVideo STC-100</span></span> <span class="crop-input">S-Video in</span><span class="crop-fig">black level: +6.9 IRE</span></div></div></div><figcaption>The chart's white, gray and black cells through four devices. In the first, black is black. In the other three it is dark gray: the setup has been left in. Look also at the white cell, which has a brighter square in its middle. In the last two the square has gone, because white has been clipped.</figcaption></figure>
+<p>On a screen this looks like a picture with a veil over it. Shadows are gray
+and the whole picture seems washed out. Nothing has been lost, though. Every
+level is still there, a fixed step higher than it should be, and lowering
+black by that step afterward puts it back.</p>
+<p>Two of the three, the <span aria-describedby="tip-panasonic-es35v" class="dev" data-tip="panasonic-es35v">Panasonic ES35V</span> and the <span aria-describedby="tip-datavideo-stc-100" class="dev" data-tip="datavideo-stc-100">DataVideo STC-100</span>,
+reached the capture card through its analog component inputs, so their
+recordings also include whatever those inputs do to levels.</p>
+<p>A setting alone can do this. The <span aria-describedby="tip-snell-wilcox-mach-hd" class="dev" data-tip="snell-wilcox-mach-hd">Snell &amp; Wilcox MACH HD</span> was recorded with its
+"pedestal" setting on, and its black measures
+−0.2 IRE to −0.1 IRE, which is as good
+as correct. With the setting off, the same device leaves black
++7.5 IRE
+too high, as <a href="effect-of-each-setting.html">The effect of each setting, one at a time</a>
+shows.</p>
+<h2 id="gain-the-span-from-black-to-white">Gain: the span from black to white</h2>
+<p>Luma gain is the error in the distance from black to white. Two of the same
+three devices are short here too.</p>
+<div class="table-wrap results"><table class="sortable">
+<thead><tr><th scope="col" data-sort="num">#</th><th scope="col" data-sort="text">Device</th><th scope="col" data-sort="text">Input</th><th scope="col" data-sort="num" title="The average of a capture's place in each of the fifteen figures. Lower is better.">Rank</th><th scope="col" data-sort="num" title="luma gain. Luma gain error: negative is darker than nominal. Luma gain error: good within 2 %, warn within 5 % (proposal)">gain</th><th scope="col" data-sort="num" title="black level. Black level error in IRE. Black level error: good within 1 IRE, warn within 2.5 IRE (SMPTE 170M setup tolerance; FCC 7.5 +/- 2.5 IRE)">black</th><th scope="col" data-sort="num" title="clipping. Whether white, black or color is clipped or compressed in this capture.">clipping</th><th scope="col" data-sort="num" title="color gain. Chroma gain (saturation) error. Chroma gain error: good within 5 %, warn within 10 % (proposal (NTSC 1953 allows 20%))">C gain</th><th scope="col" data-sort="num" title="hue. Hue error in degrees. Hue error: good within 2 deg, warn within 5 deg (proposal (FCC limit 10 degrees))">hue</th></tr></thead>
+<tbody>
+<tr><td class="num" data-v="1">1</td><th scope="row"><span class="dev" data-tip="snell-wilcox-iqdec05" aria-describedby="tip-snell-wilcox-iqdec05" tabindex="0">Snell &amp; Wilcox IQDEC05</span></th><td data-v="s-video">S-Video</td><td class="num" data-v="5.5333">5.5</td><td class="num band-good" data-v="1.6">+1.6%</td><td class="num band-good" data-v="-0.1">−0.1 IRE</td><td class="words band-good" data-v="0.0">none</td><td class="num band-good" data-v="1.3">+1.3%</td><td class="num band-good" data-v="0.2">+0.2°</td></tr>
+<tr><td class="num" data-v="6">6</td><th scope="row"><span class="dev" data-tip="harris-x75-a3d-3" aria-describedby="tip-harris-x75-a3d-3" tabindex="0">Harris X75-A3D (3)</span></th><td data-v="s-video">S-Video</td><td class="num" data-v="9.6667">9.7</td><td class="num band-warn" data-v="4.4" title="in the warning band">+4.4%<span class="vh"> (in the warning band)</span></td><td class="num band-good" data-v="0.0">0.0 IRE</td><td class="words band-good" data-v="0.0">none</td><td class="num band-warn" data-v="8.3" title="in the warning band">+8.3%<span class="vh"> (in the warning band)</span></td><td class="num band-good" data-v="-0.5">−0.5°</td></tr>
+<tr><td class="num" data-v="20">20</td><th scope="row"><span class="dev" data-tip="for-a-fa-9100" aria-describedby="tip-for-a-fa-9100" tabindex="0">For.A FA-9100</span></th><td data-v="s-video">S-Video</td><td class="num" data-v="15.8667">15.9</td><td class="num band-out" data-v="-5.5" title="outside both bands">−5.5%<span class="vh"> (outside both bands)</span></td><td class="num band-out" data-v="7.2" title="outside both bands">+7.2 IRE<span class="vh"> (outside both bands)</span></td><td class="words band-good" data-v="0.0">none</td><td class="num band-good" data-v="-2.9">−2.9%</td><td class="num band-warn" data-v="-2.7" title="in the warning band">−2.7°<span class="vh"> (in the warning band)</span></td></tr>
+<tr><td class="num" data-v="23">23</td><th scope="row"><span class="dev" data-tip="panasonic-es35v" aria-describedby="tip-panasonic-es35v" tabindex="0">Panasonic ES35V</span></th><td data-v="s-video">S-Video</td><td class="num" data-v="18.0">18.0</td><td class="num band-out" data-v="-6.6" title="outside both bands">−6.6%<span class="vh"> (outside both bands)</span></td><td class="num band-out" data-v="8.4" title="outside both bands">+8.4 IRE<span class="vh"> (outside both bands)</span></td><td class="words band-warn" data-v="1.0" title="in the warning band">white compressed<span class="vh"> (in the warning band)</span></td><td class="num band-good" data-v="-2.3">−2.3%</td><td class="num band-good" data-v="-0.7">−0.7°</td></tr>
+<tr><td class="num" data-v="26">26</td><th scope="row"><span class="dev" data-tip="panasonic-es35v" aria-describedby="tip-panasonic-es35v" tabindex="0">Panasonic ES35V</span></th><td data-v="composite">composite</td><td class="num" data-v="18.9333">18.9</td><td class="num band-warn" data-v="-3.6" title="in the warning band">−3.6%<span class="vh"> (in the warning band)</span></td><td class="num band-out" data-v="8.0" title="outside both bands">+8.0 IRE<span class="vh"> (outside both bands)</span></td><td class="words band-out" data-v="2.0" title="outside both bands">white clipped<span class="vh"> (outside both bands)</span></td><td class="num band-good" data-v="-2.6">−2.6%</td><td class="num band-good" data-v="0.1">+0.1°</td></tr>
+<tr><td class="num" data-v="30">30</td><th scope="row"><span class="dev" data-tip="for-a-fa-9100" aria-describedby="tip-for-a-fa-9100" tabindex="0">For.A FA-9100</span></th><td data-v="composite">composite</td><td class="num" data-v="21.4667">21.5</td><td class="num band-out" data-v="-8.4" title="outside both bands">−8.4%<span class="vh"> (outside both bands)</span></td><td class="num band-out" data-v="7.3" title="outside both bands">+7.3 IRE<span class="vh"> (outside both bands)</span></td><td class="words band-good" data-v="0.0">none</td><td class="num band-out" data-v="-11.3" title="outside both bands">−11.3%<span class="vh"> (outside both bands)</span></td><td class="num band-warn" data-v="-3.3" title="in the warning band">−3.3°<span class="vh"> (in the warning band)</span></td></tr>
+<tr><td class="num" data-v="33">33</td><th scope="row"><span class="dev" data-tip="datavideo-stc-100" aria-describedby="tip-datavideo-stc-100" tabindex="0">DataVideo STC-100</span></th><td data-v="s-video">S-Video</td><td class="num" data-v="27.3333">27.3</td><td class="num band-good" data-v="-1.7">−1.7%</td><td class="num band-out" data-v="6.9" title="outside both bands">+6.9 IRE<span class="vh"> (outside both bands)</span></td><td class="words band-out" data-v="4.0" title="outside both bands">white clipped, chroma clipped<span class="vh"> (outside both bands)</span></td><td class="num band-out" data-v="30.5" title="outside both bands">+30.5%<span class="vh"> (outside both bands)</span></td><td class="num band-good" data-v="-1.9">−1.9°</td></tr>
+<tr><td class="num" data-v="34">34</td><th scope="row"><span class="dev" data-tip="datavideo-stc-100" aria-describedby="tip-datavideo-stc-100" tabindex="0">DataVideo STC-100</span></th><td data-v="composite">composite</td><td class="num" data-v="28.2">28.2</td><td class="num band-good" data-v="-1.1">−1.1%</td><td class="num band-out" data-v="7.2" title="outside both bands">+7.2 IRE<span class="vh"> (outside both bands)</span></td><td class="words band-out" data-v="4.0" title="outside both bands">white clipped, chroma clipped<span class="vh"> (outside both bands)</span></td><td class="num band-out" data-v="31.6" title="outside both bands">+31.6%<span class="vh"> (outside both bands)</span></td><td class="num band-good" data-v="-1.0">−1.0°</td></tr>
+</tbody></table></div>
+<p>The <span aria-describedby="tip-snell-wilcox-iqdec05" class="dev" data-tip="snell-wilcox-iqdec05">Snell &amp; Wilcox IQDEC05</span> on S-Video is in the table for comparison. It is the recording
+with the best rank of the thirty-four.</p>
+<p>A gain error on its own is like a black error: every level is still there,
+scaled. It can be scaled back. The <span aria-describedby="tip-harris-x75-a3d-3" class="dev" data-tip="harris-x75-a3d-3">Harris X75-A3D (3)</span> shows the other
+direction, a little too much gain, and the report's note on it is a warning
+about what was not tested: "white is not clipped on the chart, but source levels above 104.4% would be: 95.8% of the recordable range (unity gain passes 109.0%)".
+The chart never goes above white. A videotape often does.</p>
+<h2 id="clipping-the-fault-that-cannot-be-mended">Clipping: the fault that cannot be mended</h2>
+<p>A recording has a top and a bottom. If a device pushes white up against the
+top, every level above a certain point comes out as the same number. That is
+<strong>clipping</strong>. Once two different levels have become one number, nothing done
+afterward can tell them apart again.</p>
+<p>The report's notes say where it happened.</p>
+<ul>
+<li><strong><span aria-describedby="tip-panasonic-es35v" class="dev" data-tip="panasonic-es35v">Panasonic ES35V</span>, composite input:</strong>
+"white is clipped at code 940: source levels above 95.4% are lost (4.6% of the range)".</li>
+<li><strong><span aria-describedby="tip-datavideo-stc-100" class="dev" data-tip="datavideo-stc-100">DataVideo STC-100</span>, composite input:</strong>
+"white is clipped at code 940: source levels above 93.8% are lost (6.2% of the range)".
+On S-Video its note differs only in the figures:
+"white is clipped at code 940: source levels above 94.7% are lost (5.3% of the range)".</li>
+</ul>
+<p>Two more recordings are marked "white compressed", which is a gentler
+version of the same thing: the <span aria-describedby="tip-panasonic-es35v" class="dev" data-tip="panasonic-es35v">Panasonic ES35V</span> on S-Video, and the
+<span aria-describedby="tip-blackmagic-design-decklink-studio-4k" class="dev" data-tip="blackmagic-design-decklink-studio-4k">Blackmagic Design DeckLink Studio 4K</span> alone on S-Video. The note on the card
+reads
+"white is compressed near code 940: detail above 98.9% is reduced".</p>
+<p>The chart has a check for this built in. Its white cell holds a small
+square at a slightly different level of white from its
+surround.⁠<sup class="cite">[<a href="#src-4">4</a>, p. 3]</sup> While white is whole, the square can be seen. When
+white is clipped, the square and its surround come out the same, and it
+vanishes. The pictures above show both.</p>
+<p>A device that leaves the setup in has moved the whole picture up by that
+step, so the top of the picture has that much less room. Of the three
+devices with black left high, two clip or compress white and the third, the
+<span aria-describedby="tip-for-a-fa-9100" class="dev" data-tip="for-a-fa-9100">For.A FA-9100</span>, does not.</p>
+<p>The two that do are also the two recorded through the capture card's analog
+component inputs. The card's own S-Video input compresses white a little
+with no device in front of it, as the note above shows, and its component
+inputs were not measured on their own. That clipping may be the
+device's, the card's, or partly each.</p>
+<h2 id="color-gain-clipping-and-hue">Color: gain, clipping and hue</h2>
+<p>Color has its own gain, and in one device's recordings it is far too high.
+The <span aria-describedby="tip-datavideo-stc-100" class="dev" data-tip="datavideo-stc-100">DataVideo STC-100</span>'s colors are
++30.5% to +31.6%
+too strong, and the strongest of them are clipped:
+"chroma is clipped at code 960: color above 77% saturation is lost (seen on MAG_100, RED_100)".
+Its color also sits well to the left of the brightness it belongs to. The
+report gives −173 ns on S-Video
+and −177 ns on composite,
+where a minus sign means the color comes early. One sample of these
+recordings is 74 ns.</p>
+<figure class="crops crops-chroma_bursts"><div class="crop-row"><div class="crop"><img src="../assets/img/evaluation/crops/snell-iq_svideo_chroma_bursts.png" width="752" height="108" alt="The color bursts at 0.5, 1.0 and 1.5 mhz, from left to right as recorded through the Snell &amp; Wilcox IQDEC05, S-Video input" loading="lazy"><div class="crop-under"><span class="crop-name"><span class="dev" data-tip="snell-wilcox-iqdec05" aria-describedby="tip-snell-wilcox-iqdec05" tabindex="0">Snell &amp; Wilcox IQDEC05</span></span> <span class="crop-input">S-Video in</span><span class="crop-fig">color gain: +1.3%</span></div></div><div class="crop"><img src="../assets/img/evaluation/crops/datavideo-standardsconverter_svideo_chroma_bursts.png" width="752" height="108" alt="The color bursts at 0.5, 1.0 and 1.5 mhz, from left to right as recorded through the DataVideo STC-100, S-Video input" loading="lazy"><div class="crop-under"><span class="crop-name"><span class="dev" data-tip="datavideo-stc-100" aria-describedby="tip-datavideo-stc-100" tabindex="0">DataVideo STC-100</span></span> <span class="crop-input">S-Video in</span><span class="crop-fig">color gain: +30.5%</span></div></div></div><figcaption>The chart's three bursts of color stripes through the <span class="dev" data-tip="snell-wilcox-iqdec05" aria-describedby="tip-snell-wilcox-iqdec05">Snell &amp; Wilcox IQDEC05</span> and through the <span class="dev" data-tip="datavideo-stc-100" aria-describedby="tip-datavideo-stc-100">DataVideo STC-100</span>, both on S-Video input.</figcaption></figure>
+<p>Three other recordings have clipped color with no error of gain to explain
+it: the <span aria-describedby="tip-harris-x75-a3d-4" class="dev" data-tip="harris-x75-a3d-4">Harris X75-A3D (4)</span> on S-Video, and both S-Video recordings of the
+<span aria-describedby="tip-leitch-x75-pqm" class="dev" data-tip="leitch-x75-pqm">Leitch X75-PQM</span>.
+<a href="what-tbc-on-changes.html">What &quot;TBC on&quot; does to a clean signal</a> looks at those.</p>
+<p>The <span aria-describedby="tip-for-a-fa-9100" class="dev" data-tip="for-a-fa-9100">For.A FA-9100</span> is the only device whose hue is outside the report's good
+band, at −2.7° on S-Video and
+−3.3° on composite. On composite its colors are
+also −11.3% weak. Neither is clipped, so both
+can be put right.</p>
+<h2 id="which-faults-can-be-corrected-afterward">Which faults can be corrected afterward</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Fault</th>
+<th>Where it was measured</th>
+<th>Can it be corrected later?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Black too high (setup left in)</td>
+<td><span aria-describedby="tip-for-a-fa-9100" class="dev" data-tip="for-a-fa-9100">For.A FA-9100</span>, <span aria-describedby="tip-panasonic-es35v" class="dev" data-tip="panasonic-es35v">Panasonic ES35V</span>, <span aria-describedby="tip-datavideo-stc-100" class="dev" data-tip="datavideo-stc-100">DataVideo STC-100</span></td>
+<td>Yes. Lower black by the same step.</td>
+</tr>
+<tr>
+<td>Gain a little low or high</td>
+<td><span aria-describedby="tip-for-a-fa-9100" class="dev" data-tip="for-a-fa-9100">For.A FA-9100</span>, <span aria-describedby="tip-panasonic-es35v" class="dev" data-tip="panasonic-es35v">Panasonic ES35V</span>, <span aria-describedby="tip-harris-x75-a3d-3" class="dev" data-tip="harris-x75-a3d-3">Harris X75-A3D (3)</span></td>
+<td>Yes. Scale it back.</td>
+</tr>
+<tr>
+<td>Color too strong or too weak, hue turned</td>
+<td><span aria-describedby="tip-datavideo-stc-100" class="dev" data-tip="datavideo-stc-100">DataVideo STC-100</span>, <span aria-describedby="tip-for-a-fa-9100" class="dev" data-tip="for-a-fa-9100">For.A FA-9100</span></td>
+<td>Yes, where the color was not also clipped.</td>
+</tr>
+<tr>
+<td>White clipped or compressed</td>
+<td><span aria-describedby="tip-panasonic-es35v" class="dev" data-tip="panasonic-es35v">Panasonic ES35V</span>, <span aria-describedby="tip-datavideo-stc-100" class="dev" data-tip="datavideo-stc-100">DataVideo STC-100</span>, <span aria-describedby="tip-blackmagic-design-decklink-studio-4k" class="dev" data-tip="blackmagic-design-decklink-studio-4k">Blackmagic Design DeckLink Studio 4K</span> alone on S-Video</td>
+<td>No, where it was clipped: what was above the clip is gone. Where white was only compressed, the detail near white has been reduced, not removed.</td>
+</tr>
+<tr>
+<td>Color clipped</td>
+<td><span aria-describedby="tip-datavideo-stc-100" class="dev" data-tip="datavideo-stc-100">DataVideo STC-100</span>, <span aria-describedby="tip-harris-x75-a3d-4" class="dev" data-tip="harris-x75-a3d-4">Harris X75-A3D (4)</span>, <span aria-describedby="tip-leitch-x75-pqm-1" class="dev" data-tip="leitch-x75-pqm-1">Leitch X75-PQM (1)</span> and (2) on S-Video</td>
+<td>No.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The measuring project puts the rule in one line: gain and hue "can be
+corrected afterward, as long as nothing was clipped".⁠<sup class="cite">[<a href="#src-5">5</a>]</sup></p>
+<p>So a level fault is a different kind of fault from a hole in the detail or
+false color in the picture. Those are made by how a device decodes, and they
+are in the recording for good. A wrong level that has not clipped is a wrong
+setting of a knob, and a later knob can undo it.</p>
+<h2 id="limitations">Limitations</h2>
+<p>This page cannot tell you:</p>
+<ul>
+<li><strong>Whether a setting would cure it.</strong> One unit of each device was recorded,
+at the settings named in its file name, and for several devices no setting
+is named.</li>
+<li><strong>Which level a device always gives.</strong> A level on this page belongs to a
+recording at its settings, and a setting can move it, as the pedestal does on
+the <span aria-describedby="tip-snell-wilcox-mach-hd" class="dev" data-tip="snell-wilcox-mach-hd">Snell &amp; Wilcox MACH HD</span>.</li>
+<li><strong>What happens above white.</strong> The chart stays between black and white. Real
+tapes often go past white, and how much room a device leaves up there is seen on real tapes, in
+<a href="tape-clipping.html">Black and white clipping on a home tape</a>.</li>
+<li><strong>Whether two devices' faults are all their own.</strong> The <span aria-describedby="tip-panasonic-es35v" class="dev" data-tip="panasonic-es35v">Panasonic ES35V</span>
+and the <span aria-describedby="tip-datavideo-stc-100" class="dev" data-tip="datavideo-stc-100">DataVideo STC-100</span> were recorded through the capture
+card's analog component inputs, not as a digital signal. Their levels,
+their clipping and the strength and place of their color include whatever
+those inputs do, and no recording here separates the two.</li>
+</ul>
+
+<div class="tips" hidden><div id="tip-snell-wilcox-iqdec05"><p class="tip-head">Snell &amp; Wilcox IQDEC05</p><p class="tip-none">No settings are recorded in the file name.</p><p class="tip-note">Recorded from its SDI output.</p></div><div id="tip-for-a-fa-9100"><p class="tip-head">For.A FA-9100</p><p class="tip-none">No settings are recorded in the file name.</p><p class="tip-note">Recorded from its SDI output.</p></div><div id="tip-panasonic-es35v"><p class="tip-head">Panasonic ES35V</p><p class="tip-none">No settings are recorded in the file name.</p><p class="tip-note">Recorded from its analog component output, through the capture card's analog inputs.</p></div><div id="tip-datavideo-stc-100"><p class="tip-head">DataVideo STC-100</p><p class="tip-none">No settings are recorded in the file name.</p><p class="tip-note">Recorded from its analog component output, through the capture card's analog inputs.</p></div><div id="tip-harris-x75-a3d-3"><p class="tip-head">Harris X75-A3D (3)</p><p class="tip-in">S-Video input</p><p class="tip-set">TBC Mode: <b>Off</b></p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="device-settings.html#harris-x75-a3d">What each setting does</a></p></div><div id="tip-snell-wilcox-mach-hd"><p class="tip-head">Snell &amp; Wilcox MACH HD</p><p class="tip-set">Analog pedestal in: <b>On</b></p><p class="tip-set">Comb filter: <b>On</b></p><p class="tip-set">Analog ACC: <b>On</b></p><p class="tip-set">Analog CTI: <b>Off</b></p><p class="tip-set">Analog NR: <b>Off</b></p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="device-settings.html#snell--wilcox-mach-hd">What each setting does</a></p></div><div id="tip-blackmagic-design-decklink-studio-4k"><p class="tip-head">Blackmagic Design DeckLink Studio 4K</p><p class="tip-set">Pedestal: <b>On</b></p><p class="tip-note">No processor: in the two captures named for the card alone, the generator fed the card's own analog inputs.</p><p class="tip-more"><a href="device-settings.html#blackmagic-design-decklink-studio-4k">What each setting does</a></p></div><div id="tip-harris-x75-a3d-4"><p class="tip-head">Harris X75-A3D (4)</p><p class="tip-in">S-Video input</p><p class="tip-set">TBC Mode: <b>On</b></p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="device-settings.html#harris-x75-a3d">What each setting does</a></p></div><div id="tip-leitch-x75-pqm"><p class="tip-head">Leitch X75-PQM</p><p class="tip-group">(1) TBC Mode: Off</p><p class="tip-group">(2) TBC Mode: On</p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="device-settings.html#leitch-x75-pqm">What each setting does</a></p></div><div id="tip-leitch-x75-pqm-1"><p class="tip-head">Leitch X75-PQM (1)</p><p class="tip-set">TBC Mode: <b>Off</b></p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="device-settings.html#leitch-x75-pqm">What each setting does</a></p></div></div>
+      </div>
+      <section class="sources-block" aria-labelledby="sources">
+        <h2 id="sources">Sources</h2>
+        <p class="sources-note">Page numbers are those of the copies in this project's reference library, counted from the first page of the file. Where a linked copy numbers its pages differently, the link opens the right page. Every source the series uses is on the <a href="../reference/sources.html">sources page</a>.</p>
+<ol class="sources">
+<li id="src-1"><span class="source-cite">Snell &amp; Wilcox. <em>TPG20/21 Test Pattern Generator: Operator's Manual.</em> Version 2, issue 4, July 1997. Issued by Tektronix as <em>TPG 20/21 Test Pattern Generator: User Manual</em>, part number 070-8938-02, revised February 1998.</span> <a class="source-link" href="https://download.tek.com/manual/070893802.pdf" rel="noopener">Read it at the maker</a>. <span class="source-pages">Cited here: p. 47.</span></li>
+<li id="src-2"><span class="source-cite">Society of Motion Picture and Television Engineers. <em>SMPTE 170M-2004: Television: Composite Analog Video Signal: NTSC for Studio Applications.</em> 2004 (now listed as SMPTE ST 170:2004).</span> <a class="source-link" href="https://doi.org/10.5594/SMPTE.ST170.2004" rel="noopener">Read it at the publisher</a>. <span class="source-pages">Cited here: p. 8.</span></li>
+<li id="src-3"><span class="source-cite">International Telecommunication Union. <em>Recommendation ITU-R BT.601-7: Studio encoding parameters of digital television for standard 4:3 and wide-screen 16:9 aspect ratios.</em> March 2011.</span> <a class="source-link" href="https://www.itu.int/rec/R-REC-BT.601-7-201103-I/en" rel="noopener">Read it at the standards body</a>. <span class="source-pages">Cited here: p. 10. The printed page number is ours less 2.</span></li>
+<li id="src-4"><span class="source-cite">Snell &amp; Wilcox. <em>The Snell &amp; Wilcox Test Chart #2</em> (a page of the company's website describing the chart area by area). Undated; this wording was online by 2005.</span> <a class="source-link" href="https://web.archive.org/web/20060411195406/http://www.snellwilcox.com/community/knowledge_center/engineering_guides/testchart.php" rel="noopener">Read it at the Internet Archive</a>. <span class="source-pages">Cited here: p. 3. Page numbers are those of our four-page print of the page.</span></li>
+<li id="src-5"><span class="source-cite">video-compare project. <em>Tools for comparing video captures against a test chart, and without a reference</em> (source code and documentation).</span> <a class="source-link" href="https://github.com/digitalmacgyver/video-compare" rel="noopener">Read it at the project&#x27;s own pages</a>.</li>
+</ol>
+      </section>
+      <nav class="onward" aria-labelledby="see-also">
+        <h2 id="see-also">See also</h2>
+        <ul>
+<li><span class="onward-why">Next</span> <a href="s-video-and-the-capture-card.html">S-Video in, and the capture card alone</a><span class="onward-what">With brightness and color on separate wires most devices do well, and a capture card on its own is a baseline worth knowing.</span></li>
+<li><span class="onward-why">Before this</span> <a href="what-tbc-on-changes.html">What &#34;TBC on&#34; does to a clean signal</a><span class="onward-what">On one device, switching the corrector on changes nothing but the picture&#39;s position. On another it costs half the fine detail.</span></li>
+<li><span class="onward-why">All pages</span> <a href="../index.html">Analog video from the ground up</a></li>
+        </ul>
+      </nav>
+    </article>
+  </main>
+</div>
+<footer class="site-foot">
+  <p><a href="../index.html">Analog video from the ground up</a>. Every figure is cited: see the <a href="../reference/sources.html">sources</a>. The plain words and the engineers' words are in the <a href="../reference/glossary.html">glossary</a>.</p>
+<p>The animations are made with <a href="https://www.manim.community/" rel="noopener">Manim</a>. Code, plans and article sources: <a href="https://github.com/digitalmacgyver/analog-video-explained" rel="noopener">github.com/digitalmacgyver/analog-video-explained</a>.</p><p>The articles, the videos and the code are free to reuse under the MIT License. Quoted passages, the test chart and the scene from the film &#34;Twister&#34; belong to their owners. <a href="https://github.com/digitalmacgyver/analog-video-explained/blob/main/LICENSE" rel="noopener">The license in full</a>.</p>  <p class="quiet">This site sets no cookies and loads nothing from other sites.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

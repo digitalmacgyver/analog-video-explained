@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Device settings in each capture | Analog video from the ground up</title>
+<meta name="description" content="The settings each recording was made with, and what each control does in the words of its device&#39;s manual.">
+<link rel="canonical" href="https://digitalmacgyver.github.io/analog-video-explained/evaluation/device-settings.html">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" href="../assets/fonts/NotoSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="shelf-evaluation">
+<a class="skip" href="#main">Skip to the article</a>
+<header class="site-head">
+  <a class="site-name" href="../index.html">
+    <svg class="mark" viewBox="0 0 64 24" width="48" height="18" aria-hidden="true"><path d="M1 13h6v8h5v-8h4l1-3 1 6 1-6 1 6 1-6 1 3h3l26-11v11h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <span>Analog video from the ground up</span>
+  </a>
+  <nav class="site-nav" aria-label="Sections">
+<a href="../index.html#explainers">Explainers</a>
+<a href="../index.html#measuring-vcrs-tbcs-and-video-processors" aria-current="true">Measurements</a>
+<a href="../index.html#reference">Reference</a>
+  </nav>
+</header>
+<div class="frame has-rail">
+  <nav class="rail" aria-label="On this page, and the rest of the site">
+    <p class="rail-title">On this page</p>
+    <div class="rail-scroll">
+    <ol class="rail-toc">
+<li><a href="#where-the-settings-and-the-descriptions-come-from">Where the settings and the descriptions come from</a></li>
+<li><a href="#settings-recorded-in-the-file-names">Settings recorded in the file names</a></li>
+<li><a href="#blackmagic-design-decklink-studio-4k">Blackmagic Design DeckLink Studio 4K</a></li>
+<li><a href="#dps-470">DPS 470</a></li>
+<li><a href="#harris-x50">Harris X50</a></li>
+<li><a href="#harris-x75-a3d">Harris X75-A3D</a></li>
+<li><a href="#leitch-x75-pqm">Leitch X75-PQM</a></li>
+<li><a href="#snell--wilcox-mach-hd">Snell &amp; Wilcox MACH HD</a></li>
+<li><a href="#devices-with-no-setting-recorded">Devices with no setting recorded</a></li>
+<li><a href="#sources">Sources</a></li>    </ol>
+    </div>
+    <div class="site-links">
+      <p class="site-links-step">
+<a class="step-prior" href="all-results.html" title="All results"><span aria-hidden="true">&larr;</span> Prior page</a>      </p>
+      <p class="site-links-top"><a class="site-links-home" href="../index.html">Analog video from the ground up</a></p>
+      <ul class="site-links-sections">
+<li><a href="../index.html#explainers">Explainers</a></li>
+<li><a href="../index.html#measuring-vcrs-tbcs-and-video-processors" aria-current="true">Measurements</a></li>
+<li><a href="../index.html#reference">Reference</a></li>
+      </ul>
+    </div>
+
+  </nav>
+  <main id="main">
+    <article>
+      <header class="title">
+<p class="kicker">Measurements on a test chart</p>        <h1>Device settings in each capture</h1>
+<p class="standfirst">The settings each recording was made with, and what each control does in the words of its device&#39;s manual.</p>      </header>
+<aside class="notice" role="note"><strong>This is a test on a perfect signal.</strong> Every figure here was measured on a clean, stable test chart from a signal generator. It shows the ceiling of each device: how faithfully it passes brightness, color and fine detail when nothing is wrong with what it is given. <strong>It does not test time base correction.</strong> No tape was played, so there was no jitter, no dropout and no weak sync to put right. A device can lead these tables and cope badly with a poor tape, and the reverse. The comparisons on real tapes show what some of the same devices do with one.</aside>      <details class="contents">
+        <summary>On this page, and the rest of the site</summary>
+        <ol>
+<li><a href="#where-the-settings-and-the-descriptions-come-from">Where the settings and the descriptions come from</a></li>
+<li><a href="#settings-recorded-in-the-file-names">Settings recorded in the file names</a></li>
+<li><a href="#blackmagic-design-decklink-studio-4k">Blackmagic Design DeckLink Studio 4K</a></li>
+<li><a href="#dps-470">DPS 470</a></li>
+<li><a href="#harris-x50">Harris X50</a></li>
+<li><a href="#harris-x75-a3d">Harris X75-A3D</a></li>
+<li><a href="#leitch-x75-pqm">Leitch X75-PQM</a></li>
+<li><a href="#snell--wilcox-mach-hd">Snell &amp; Wilcox MACH HD</a></li>
+<li><a href="#devices-with-no-setting-recorded">Devices with no setting recorded</a></li>
+<li><a href="#sources">Sources</a></li>        </ol>
+    <div class="site-links">
+      <p class="site-links-step">
+<a class="step-prior" href="all-results.html" title="All results"><span aria-hidden="true">&larr;</span> Prior page</a>      </p>
+      <p class="site-links-top"><a class="site-links-home" href="../index.html">Analog video from the ground up</a></p>
+      <ul class="site-links-sections">
+<li><a href="../index.html#explainers">Explainers</a></li>
+<li><a href="../index.html#measuring-vcrs-tbcs-and-video-processors" aria-current="true">Measurements</a></li>
+<li><a href="../index.html#reference">Reference</a></li>
+      </ul>
+    </div>
+
+      </details>
+      <div class="prose">
+
+
+<p>Each recording of the test chart is named for the device it passed through, and its
+file name records how some of that device's controls were set. This page
+lists those settings for every recording. For each control it then says
+what the control does, in the words of the device's own manual where a
+manual could be found.</p>
+<p>It is a reference page. The findings are on the other pages about the chart, and
+<a href="all-results.html">All results</a> has every figure.</p>
+<h2 id="where-the-settings-and-the-descriptions-come-from">Where the settings and the descriptions come from</h2>
+<p>Two kinds of statement are on this page, and they come from different
+places.</p>
+<ul>
+<li><strong>How a control was set</strong> comes from the recording's file name, written
+by the owner of the devices when the recording was made. A file name
+holds short marks such as <code>ctiOff</code>. The tables give each mark as written,
+and spelled out.</li>
+<li><strong>What a control does</strong> comes from the device's manual, or from its
+maker's own list of its settings, quoted and cited to the page. Where the
+maker's name for a control is not the word in the file name, the entry
+gives both. Where no manual was found on a site these pages link to, the
+entry says so and describes nothing.</li>
+</ul>
+<p>Nothing on this page was measured. A manual says what a control is meant to
+do. What a setting did to the test chart is on the other pages, and
+<a href="what-tbc-on-changes.html">What &quot;TBC on&quot; does to a clean signal</a> compares the
+devices that were recorded at more than one group of settings.</p>
+<p>The manuals were chosen by model, and a unit may run another version of its
+software than its manual describes.</p>
+<h2 id="settings-recorded-in-the-file-names">Settings recorded in the file names</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Capture</th><th scope="col">Input</th><th scope="col">In the file name</th><th scope="col">Settings</th></tr></thead>
+<tbody>
+<tr><th scope="row"><span class="dev" data-tip="blackmagic-design-decklink-studio-4k" aria-describedby="tip-blackmagic-design-decklink-studio-4k">Blackmagic Design DeckLink Studio 4K</span> alone</th><td>S-Video and composite</td><td><code>pedestalOn</code></td><td>Pedestal: On</td></tr>
+<tr><th scope="row"><span class="dev" data-tip="dps-470-1" aria-describedby="tip-dps-470-1">DPS 470 (1)</span></th><td>S-Video and composite</td><td><code>syncmodeSyn</code> <code>tbcNormal</code></td><td>Sync Mode: Synchronizer; TBC Mode: Normal</td></tr>
+<tr><th scope="row"><span class="dev" data-tip="dps-470-2" aria-describedby="tip-dps-470-2">DPS 470 (2)</span></th><td>S-Video and composite</td><td><code>syncmodeTbc</code> <code>tbcExtreme</code></td><td>Sync Mode: TBC; TBC Mode: Extreme</td></tr>
+<tr><th scope="row"><span class="dev" data-tip="harris-x50-1" aria-describedby="tip-harris-x50-1">Harris X50 (1)</span></th><td>S-Video and composite</td><td><code>combOn</code> <code>tbcOff</code></td><td>3D Comb Decoding: On; Analog TBC: Off</td></tr>
+<tr><th scope="row"><span class="dev" data-tip="harris-x50-2" aria-describedby="tip-harris-x50-2">Harris X50 (2)</span></th><td>S-Video and composite</td><td><code>combOn</code> <code>tbcOn</code></td><td>3D Comb Decoding: On; Analog TBC: On</td></tr>
+<tr><th scope="row"><span class="dev" data-tip="harris-x75-a3d-1" aria-describedby="tip-harris-x75-a3d-1">Harris X75-A3D (1)</span></th><td>composite</td><td><code>frameCombOff</code> <code>fieldCombOff</code> <code>lineCombOff</code> <code>tbcOn</code></td><td>Frame Comb: Off; Field Comb: Off; Line Comb: Off; TBC Mode: On</td></tr>
+<tr><th scope="row"><span class="dev" data-tip="harris-x75-a3d-2" aria-describedby="tip-harris-x75-a3d-2">Harris X75-A3D (2)</span></th><td>composite</td><td><code>frameCombOn</code> <code>fieldCombOn</code> <code>lineCombOn</code> <code>tbcOff</code></td><td>Frame Comb: On; Field Comb: On; Line Comb: On; TBC Mode: Off</td></tr>
+<tr><th scope="row"><span class="dev" data-tip="harris-x75-a3d-3" aria-describedby="tip-harris-x75-a3d-3">Harris X75-A3D (3)</span></th><td>S-Video</td><td><code>tbcOff</code></td><td>TBC Mode: Off</td></tr>
+<tr><th scope="row"><span class="dev" data-tip="harris-x75-a3d-4" aria-describedby="tip-harris-x75-a3d-4">Harris X75-A3D (4)</span></th><td>S-Video</td><td><code>tbcOn</code></td><td>TBC Mode: On</td></tr>
+<tr><th scope="row"><span class="dev" data-tip="leitch-x75-pqm-1" aria-describedby="tip-leitch-x75-pqm-1">Leitch X75-PQM (1)</span></th><td>S-Video and composite</td><td><code>tbcOff</code></td><td>TBC Mode: Off</td></tr>
+<tr><th scope="row"><span class="dev" data-tip="leitch-x75-pqm-2" aria-describedby="tip-leitch-x75-pqm-2">Leitch X75-PQM (2)</span></th><td>S-Video and composite</td><td><code>tbcOn</code></td><td>TBC Mode: On</td></tr>
+<tr><th scope="row"><span class="dev" data-tip="snell-wilcox-mach-hd" aria-describedby="tip-snell-wilcox-mach-hd">Snell &amp; Wilcox MACH HD</span></th><td>S-Video and composite</td><td><code>pedOn</code> <code>combOn</code> <code>accOn</code> <code>ctiOff</code> <code>nrOff</code></td><td>Analog pedestal in: On; Comb filter: On; Analog ACC: On; Analog CTI: Off; Analog NR: Off</td></tr>
+</tbody></table></div>
+<p>A unit that was recorded with more than one group of settings has a number
+after its name, one for each group. A device that is not in this table has
+no setting in its file names, and
+<a href="#devices-with-no-setting-recorded">Devices with no setting recorded</a> lists
+them.</p>
+<h2 id="blackmagic-design-decklink-studio-4k">Blackmagic Design DeckLink Studio 4K</h2>
+<p>This is the capture card. It recorded every capture of the chart. In the two
+captures named "alone" it was also the only device, and the generator fed
+its analog inputs directly. Those two file names record one setting.</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Capture</th><th scope="col">Input</th><th scope="col">In the file name</th><th scope="col">Settings</th></tr></thead>
+<tbody>
+<tr><th scope="row"><span class="dev" data-tip="blackmagic-design-decklink-studio-4k" aria-describedby="tip-blackmagic-design-decklink-studio-4k">Blackmagic Design DeckLink Studio 4K</span> alone</th><td>S-Video and composite</td><td><code>pedestalOn</code></td><td>Pedestal: On</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Pedestal: On.</strong> "Pedestal" is the owner's word, and it is another word
+for setup, the small step between blanking and black that
+<a href="levels-and-clipping.html#black-level-and-setup">Black level and setup</a>
+describes. The owner describes the setting. With it on, the card expects
+an analog signal that has setup, and takes black to be at the raised
+level. With it off, the card takes black to be at blanking level. The
+setting acts on an analog input only, and changes nothing when the card
+records SDI. The card's manual has no control called "Pedestal". It has
+one called "NTSC IRE", with two choices, "0.0 (Japan)" and "7.5 (USA)".
+Its text reads: "Select the 7.5 IRE setup for the NTSC composite video
+used in the USA and other countries. Select the 0 IRE setup if you're
+working in Japan or countries that don't use the 7.5 IRE setup. PAL and
+high definition formats do not use this
+setting."⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://documents.blackmagicdesign.com/UserManuals/DesktopVideo/20190321-57b337/DesktopVideoManual.pdf#page=20" rel="noopener">p. 20</a>]</sup> "Pedestal on" is the 7.5 choice.</li>
+</ul>
+<p>The manual lists the setting among the card's analog output levels, and
+says nothing about what it does to a signal coming in.⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://documents.blackmagicdesign.com/UserManuals/DesktopVideo/20190321-57b337/DesktopVideoManual.pdf#page=20" rel="noopener">p. 20</a>]</sup>
+That it acts on the card's analog inputs is the owner's statement. The
+manual also describes the setting for "an NTSC composite video format"
+only, with no mention of S-Video or of component.⁠<sup class="cite">[<a href="#src-1">1</a>, <a href="https://documents.blackmagicdesign.com/UserManuals/DesktopVideo/20190321-57b337/DesktopVideoManual.pdf#page=20" rel="noopener">p. 20</a>]</sup></p>
+<p>Only the two captures named "alone" record this setting. The owner adds
+that where a file name says nothing of it, the setting was on, which is the
+card's default for an NTSC source. Two other devices were recorded through
+the card's analog component inputs, the <span aria-describedby="tip-panasonic-es35v" class="dev" data-tip="panasonic-es35v">Panasonic ES35V</span> and the <span aria-describedby="tip-datavideo-stc-100" class="dev" data-tip="datavideo-stc-100">DataVideo
+STC-100</span>, and their file names do not record it.</p>
+<p>The manual covers the maker's whole range of cards, and no edition that was
+found names this one.</p>
+<h2 id="dps-470">DPS 470</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Capture</th><th scope="col">Input</th><th scope="col">In the file name</th><th scope="col">Settings</th></tr></thead>
+<tbody>
+<tr><th scope="row"><span class="dev" data-tip="dps-470-1" aria-describedby="tip-dps-470-1">DPS 470 (1)</span></th><td>S-Video and composite</td><td><code>syncmodeSyn</code> <code>tbcNormal</code></td><td>Sync Mode: Synchronizer; TBC Mode: Normal</td></tr>
+<tr><th scope="row"><span class="dev" data-tip="dps-470-2" aria-describedby="tip-dps-470-2">DPS 470 (2)</span></th><td>S-Video and composite</td><td><code>syncmodeTbc</code> <code>tbcExtreme</code></td><td>Sync Mode: TBC; TBC Mode: Extreme</td></tr>
+</tbody></table></div>
+<p>The names used here are the manual's. Its Video Configuration menu has an
+item called "Sync Mode" and one called "TBC Mode", and the marks in the
+file names are read as those two.⁠<sup class="cite">[<a href="#src-2">2</a>, pp. 27–28; <a href="#src-2">2</a>, p. 32]</sup></p>
+<ul>
+<li><strong>Sync Mode: Synchronizer.</strong> The file name has "Syn". The manual gives
+the menu three choices, and this is the first: "Synchronizer: for this
+mode the input must be a stable, RS-170A signal (used for most satellite
+and camera feeds)."⁠<sup class="cite">[<a href="#src-2">2</a>, pp. 27–28]</sup> RS-170A is an older name
+for the NTSC signal as a studio makes it. The maker's brochure gives the
+frequency response in "Synchronizer Mode" in two parts,
+"+/- 0.5 dB (0 - 4.5MHz)"⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://web.archive.org/web/20000925230315/http://www.dps.com:80/pdfs/dps_studio_products/dps-470/DPS-470_4c_Lit.pdf#page=2" rel="noopener">p. 2</a>]</sup> and
+"-1 dB (4.5 - 5.5 MHz)".⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://web.archive.org/web/20000925230315/http://www.dps.com:80/pdfs/dps_studio_products/dps-470/DPS-470_4c_Lit.pdf#page=2" rel="noopener">p. 2</a>]</sup></li>
+<li><strong>Sync Mode: TBC.</strong> "TBC: used for heterodyned signals (i.e., from a
+VTR)."⁠<sup class="cite">[<a href="#src-2">2</a>, p. 28]</sup> A VTR is a videotape recorder, and
+heterodyning is what a recorder such as VHS does to the color to fit it
+onto tape, which
+<a href="../explainers/fitting-a-color-picture-onto-tape.html">Fitting a color picture onto tape</a> explains.
+The brochure gives the frequency response in "TBC Mode" as
+"-3 dB (0 - 4.2 MHz NTSC notch at 3.58 MHz)".⁠<sup class="cite">[<a href="#src-3">3</a>, <a href="https://web.archive.org/web/20000925230315/http://www.dps.com:80/pdfs/dps_studio_products/dps-470/DPS-470_4c_Lit.pdf#page=2" rel="noopener">p. 2</a>]</sup></li>
+<li><strong>TBC Mode: Normal.</strong> Of the menu item the manual says: "Enables
+adjustment to the VCR circuit time constant."⁠<sup class="cite">[<a href="#src-2">2</a>, p. 32]</sup> It
+has two choices, and this is the first: "Normal (Default): used for
+high-end broadcast VCRs."⁠<sup class="cite">[<a href="#src-2">2</a>, p. 32]</sup></li>
+<li><strong>TBC Mode: Extreme.</strong> The manual's second choice is not called Extreme.
+It reads: "Head Switch used for home type or extreme head switch
+VCRs."⁠<sup class="cite">[<a href="#src-2">2</a>, p. 32]</sup> By the owner's account the menu on the
+unit's front panel has the word "Extreme", and the owner takes it to be
+the choice the manual calls Head Switch.</li>
+</ul>
+<p>The manual's list of specifications repeats the brochure's three figures
+for frequency response.⁠<sup class="cite">[<a href="#src-2">2</a>, p. 42]</sup></p>
+<p>The Sync Mode menu has a third choice, which leaves the decision to the unit: "Auto-Switch:
+will sense the incoming composite video signal and select Synchronizer or
+TBC setting automatically."⁠<sup class="cite">[<a href="#src-2">2</a>, p. 28]</sup> The file names record a
+mode for each capture, so for these captures the mode is taken to have been
+set by hand.</p>
+<p>The responses quoted above are the maker's specifications, not
+measurements.
+<a href="what-tbc-on-changes.html#dps-470-softer-and-it-rings">DPS 470: softer, and it rings</a>
+has what was measured with each group of settings.</p>
+<p>A later unit's manual says more about a setting of the same name. Leitch's
+manual for the DPS-575 calls the <span aria-describedby="tip-dps-470" class="dev" data-tip="dps-470">DPS 470</span> "the predecessor to the
+DPS-575",⁠<sup class="cite">[<a href="#src-4">4</a>, <a href="https://archive.org/download/dps-575-operations-manual/DPS-575%20Operations%20Manual.pdf#page=102" rel="noopener">p. 102</a>]</sup> and of its own Sync Mode it says:
+"In Sync mode, the internal TBC is not active, and the TBC LED on the front
+of the unit is off. The Composite Input must be a stable, RS-170A signal
+(such as a satellite or live camera
+feed)."⁠<sup class="cite">[<a href="#src-4">4</a>, <a href="https://archive.org/download/dps-575-operations-manual/DPS-575%20Operations%20Manual.pdf#page=85" rel="noopener">p. 85</a>]</sup> And: "In TBC mode, generally used for
+heterodyned signals from sources such as a VTR, the unit time base corrects
+the Composite Input signal."⁠<sup class="cite">[<a href="#src-4">4</a>, <a href="https://archive.org/download/dps-575-operations-manual/DPS-575%20Operations%20Manual.pdf#page=85" rel="noopener">p. 85</a>]</sup> That is a
+different unit.</p>
+<h2 id="harris-x50">Harris X50</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Capture</th><th scope="col">Input</th><th scope="col">In the file name</th><th scope="col">Settings</th></tr></thead>
+<tbody>
+<tr><th scope="row"><span class="dev" data-tip="harris-x50-1" aria-describedby="tip-harris-x50-1">Harris X50 (1)</span></th><td>S-Video and composite</td><td><code>combOn</code> <code>tbcOff</code></td><td>3D Comb Decoding: On; Analog TBC: Off</td></tr>
+<tr><th scope="row"><span class="dev" data-tip="harris-x50-2" aria-describedby="tip-harris-x50-2">Harris X50 (2)</span></th><td>S-Video and composite</td><td><code>combOn</code> <code>tbcOn</code></td><td>3D Comb Decoding: On; Analog TBC: On</td></tr>
+</tbody></table></div>
+<p>The <span aria-describedby="tip-harris-x50" class="dev" data-tip="harris-x50">Harris X50</span>'s manual says where its settings are listed: "Complete lists of basic and advanced control
+parameters are available in the Harris Infrastructure and Networking
+Documentation and Product Resources DVD."⁠<sup class="cite">[<a href="#src-5">5</a>, <a href="https://web.archive.org/web/20180712180849/http://www.imaginecommunications.com:80/sites/default/files/documentation/selenio_x50_up_cross_downconverter_manual_edition_e_20140304.pdf#page=38" rel="noopener">p. 38</a>]</sup> The
+entries below quote the list of advanced controls on that disc. For each
+setting the list has one line on what it does, its choices, and the choice
+the unit is delivered with.</p>
+<ul>
+<li><strong>3D Comb Decoding: On.</strong> The file names have "comb on", which the owner
+confirms is this setting. The list says of it: "Enables 3D comb filtering for
+composite video inputs".⁠<sup class="cite">[<a href="#src-6">6</a>, p. 25]</sup> Its choices are
+"Off" and "On", and "On" is the one the unit is delivered with. The
+manual counts the decoder among the unit's features, as a "12-bit
+adaptive 3D comb filter color decoder".⁠<sup class="cite">[<a href="#src-5">5</a>, <a href="https://web.archive.org/web/20180712180849/http://www.imaginecommunications.com:80/sites/default/files/documentation/selenio_x50_up_cross_downconverter_manual_edition_e_20140304.pdf#page=15" rel="noopener">p. 15</a>]</sup> Neither
+document says how the unit decodes a composite signal with the setting
+off.</li>
+<li><strong>3D Comb Decoding: Off.</strong> The same setting, turned
+off.⁠<sup class="cite">[<a href="#src-6">6</a>, p. 25]</sup></li>
+<li><strong>Analog TBC: Off.</strong> The list says of this setting: "Enables time base
+correction for analog video inputs".⁠<sup class="cite">[<a href="#src-6">6</a>, p. 26]</sup> Its
+choices are "Off" and "On", and "Off" is the one the unit is delivered
+with.</li>
+<li><strong>Analog TBC: On.</strong> The same setting, turned
+on.⁠<sup class="cite">[<a href="#src-6">6</a>, p. 26]</sup> That one line of the list is all that
+was found about it. The text of the manual never mentions a time base
+corrector.</li>
+</ul>
+<p>The list's words are "composite video inputs" for the comb and "analog
+video inputs" for the corrector. Each of the two groups of settings was
+recorded on both inputs, composite and S-Video.
+<a href="what-tbc-on-changes.html#harris-x50-no-change-but-the-pictures-place">Harris X50: no change but the picture's place</a>
+has what was measured with the corrector off and on.</p>
+<h2 id="harris-x75-a3d">Harris X75-A3D</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Capture</th><th scope="col">Input</th><th scope="col">In the file name</th><th scope="col">Settings</th></tr></thead>
+<tbody>
+<tr><th scope="row"><span class="dev" data-tip="harris-x75-a3d-1" aria-describedby="tip-harris-x75-a3d-1">Harris X75-A3D (1)</span></th><td>composite</td><td><code>frameCombOff</code> <code>fieldCombOff</code> <code>lineCombOff</code> <code>tbcOn</code></td><td>Frame Comb: Off; Field Comb: Off; Line Comb: Off; TBC Mode: On</td></tr>
+<tr><th scope="row"><span class="dev" data-tip="harris-x75-a3d-2" aria-describedby="tip-harris-x75-a3d-2">Harris X75-A3D (2)</span></th><td>composite</td><td><code>frameCombOn</code> <code>fieldCombOn</code> <code>lineCombOn</code> <code>tbcOff</code></td><td>Frame Comb: On; Field Comb: On; Line Comb: On; TBC Mode: Off</td></tr>
+<tr><th scope="row"><span class="dev" data-tip="harris-x75-a3d-3" aria-describedby="tip-harris-x75-a3d-3">Harris X75-A3D (3)</span></th><td>S-Video</td><td><code>tbcOff</code></td><td>TBC Mode: Off</td></tr>
+<tr><th scope="row"><span class="dev" data-tip="harris-x75-a3d-4" aria-describedby="tip-harris-x75-a3d-4">Harris X75-A3D (4)</span></th><td>S-Video</td><td><code>tbcOn</code></td><td>TBC Mode: On</td></tr>
+</tbody></table></div>
+<p>This unit is an X75 fitted with the analog input module its maker calls the
+X75OPT-A3D. The manual describes the module in a few lines: "The composite
+input is processed through a high-performance industry-leading 3D adaptive
+comb filter. The TBC mode is always used when the S-video input is
+selected."⁠<sup class="cite">[<a href="#src-7">7</a>, <a href="https://web.archive.org/web/20061231225750/http://www.leitch.com:80/custserv/doclib.nsf/55f584d47a8fd27585256bf300554e9f/4c99ad29a3164a5785256ff000545731/%24FILE/X75Manual-EditionE.pdf#page=82" rel="noopener">p. 82</a>]</sup> For the menu, the manual sends the
+reader to a separate list of every setting.⁠<sup class="cite">[<a href="#src-7">7</a>, <a href="https://web.archive.org/web/20061231225750/http://www.leitch.com:80/custserv/doclib.nsf/55f584d47a8fd27585256bf300554e9f/4c99ad29a3164a5785256ff000545731/%24FILE/X75Manual-EditionE.pdf#page=167" rel="noopener">p. 167</a>]</sup> The
+entries below quote that list, as it is on the maker's disc of documents.
+For each setting the list has one line on what it does, its choices, and
+the choice the unit is delivered with.</p>
+<ul>
+<li><strong>Frame Comb: On.</strong> "Controls the activation of frame
+combing."⁠<sup class="cite">[<a href="#src-8">8</a>, p. 116]</sup> The choices are "On" and "Off",
+and "On" is the one the unit is delivered with.</li>
+<li><strong>Frame Comb: Off.</strong> The same setting, turned
+off.⁠<sup class="cite">[<a href="#src-8">8</a>, p. 116]</sup></li>
+<li><strong>Field Comb: On.</strong> "Controls the activation of field
+combing."⁠<sup class="cite">[<a href="#src-8">8</a>, p. 117]</sup> The choices are "On" and "Off",
+and "On" is the one the unit is delivered with.</li>
+<li><strong>Field Comb: Off.</strong> The same setting, turned
+off.⁠<sup class="cite">[<a href="#src-8">8</a>, p. 117]</sup></li>
+<li><strong>Line Comb: On.</strong> "Controls the activation of line
+combing."⁠<sup class="cite">[<a href="#src-8">8</a>, p. 117]</sup> The choices are "On" and "Off",
+and "On" is the one the unit is delivered with.</li>
+<li><strong>Line Comb: Off.</strong> The same setting, turned
+off.⁠<sup class="cite">[<a href="#src-8">8</a>, p. 117]</sup></li>
+<li><strong>TBC Mode: On.</strong> "Specifies whether or not the analog input signal is to
+be time base corrected by the unit's TBC
+circuitry."⁠<sup class="cite">[<a href="#src-8">8</a>, p. 119]</sup> The choices are "Auto", "On"
+and "Off", and "Auto" is the one the unit is delivered with. The file
+names have "TBC on" and "TBC off", which the owner confirms are the second
+and third of those. The manual says what the corrector is for where it
+describes the unit's TBC light. When the light is on: "The internal time base corrector
+is operating and correcting the input signal, usually for heterodyned
+signals from sources such as a VTR."⁠<sup class="cite">[<a href="#src-7">7</a>, <a href="https://web.archive.org/web/20061231225750/http://www.leitch.com:80/custserv/doclib.nsf/55f584d47a8fd27585256bf300554e9f/4c99ad29a3164a5785256ff000545731/%24FILE/X75Manual-EditionE.pdf#page=147" rel="noopener">p. 147</a>]</sup></li>
+<li><strong>TBC Mode: Off.</strong> The same setting, turned
+off.⁠<sup class="cite">[<a href="#src-8">8</a>, p. 119]</sup> Of the TBC light when it is off, the
+manual says: "The internal time base corrector is not active (the unit
+may be in Sync mode)."⁠<sup class="cite">[<a href="#src-7">7</a>, <a href="https://web.archive.org/web/20061231225750/http://www.leitch.com:80/custserv/doclib.nsf/55f584d47a8fd27585256bf300554e9f/4c99ad29a3164a5785256ff000545731/%24FILE/X75Manual-EditionE.pdf#page=147" rel="noopener">p. 147</a>]</sup></li>
+</ul>
+<p>The file names give the three comb settings for the two captures on
+composite: all off in one, all on in the other. The same menu has a fourth
+setting beside them, "Notch Filter", which the list describes as "Controls
+the activation of notch combing" and gives as delivered
+"Off".⁠<sup class="cite">[<a href="#src-8">8</a>, p. 117]</sup> How it was set is not in a file name.</p>
+<p>The manual's specifications treat the two modes differently. For the
+composite input, under "Quantization", they give "12 bits (NTSC, PAL-B,
+PAL-M)" in "Normal mode, non-TBC" and "8 bits (all standards)" in "TBC
+mode".⁠<sup class="cite">[<a href="#src-7">7</a>, <a href="https://web.archive.org/web/20061231225750/http://www.leitch.com:80/custserv/doclib.nsf/55f584d47a8fd27585256bf300554e9f/4c99ad29a3164a5785256ff000545731/%24FILE/X75Manual-EditionE.pdf#page=363" rel="noopener">p. 363</a>]</sup> Quantization is how finely the unit
+measures the signal when it turns it into numbers, and more bits is a finer
+measure.
+<a href="what-tbc-on-changes.html#harris-x75-a3d-the-combs-go-and-half-the-detail-with-them">Harris X75-A3D: the combs go, and half the detail with them</a>
+has what was measured on composite.</p>
+<p>On S-Video the manual says two things that do not agree. The module's
+description, quoted above, says TBC mode is always used on that input. The
+specifications give the same input a "Normal mode, non-TBC mode S-Video" as
+well as a "TBC mode".⁠<sup class="cite">[<a href="#src-7">7</a>, <a href="https://web.archive.org/web/20061231225750/http://www.leitch.com:80/custserv/doclib.nsf/55f584d47a8fd27585256bf300554e9f/4c99ad29a3164a5785256ff000545731/%24FILE/X75Manual-EditionE.pdf#page=364" rel="noopener">p. 364</a>]</sup> Two of this unit's captures
+were made on S-Video, one with TBC Mode off and one with it on, and they
+differ in their levels and in the detail of their color.
+<a href="what-tbc-on-changes.html#s-video-input-the-same-devices">S-Video input: the same devices</a>
+has the figures.</p>
+<p>The manual quoted is of July 2006 and the list of December 2009.</p>
+<h2 id="leitch-x75-pqm">Leitch X75-PQM</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Capture</th><th scope="col">Input</th><th scope="col">In the file name</th><th scope="col">Settings</th></tr></thead>
+<tbody>
+<tr><th scope="row"><span class="dev" data-tip="leitch-x75-pqm-1" aria-describedby="tip-leitch-x75-pqm-1">Leitch X75-PQM (1)</span></th><td>S-Video and composite</td><td><code>tbcOff</code></td><td>TBC Mode: Off</td></tr>
+<tr><th scope="row"><span class="dev" data-tip="leitch-x75-pqm-2" aria-describedby="tip-leitch-x75-pqm-2">Leitch X75-PQM (2)</span></th><td>S-Video and composite</td><td><code>tbcOn</code></td><td>TBC Mode: On</td></tr>
+</tbody></table></div>
+<p>This unit is an X75 fitted with its maker's other analog input module, the
+X75OPT-PQM. The same manual and the same list of settings cover it. The
+manual describes the module so: "This module is an economical alternative
+to the X75OPT-A3D option. Composite input is processed through a
+3D-adaptive comb filter. The TBC mode is always used when the S-video input
+is selected."⁠<sup class="cite">[<a href="#src-7">7</a>, <a href="https://web.archive.org/web/20061231225750/http://www.leitch.com:80/custserv/doclib.nsf/55f584d47a8fd27585256bf300554e9f/4c99ad29a3164a5785256ff000545731/%24FILE/X75Manual-EditionE.pdf#page=84" rel="noopener">p. 84</a>]</sup></p>
+<ul>
+<li><strong>TBC Mode: Off.</strong> "Specifies whether or not the analog input signal is
+to be time base corrected by the unit's TBC
+circuitry."⁠<sup class="cite">[<a href="#src-8">8</a>, p. 140]</sup> The choices are "Auto", "On"
+and "Off", and "Auto" is the one the unit is delivered with. The file
+names have "TBC off" and "TBC on", which the owner confirms are the third
+and second of those.</li>
+<li><strong>TBC Mode: On.</strong> The same setting, turned
+on.⁠<sup class="cite">[<a href="#src-8">8</a>, p. 140]</sup> The manual's description of the TBC
+light and its table of specifications cover both modules, and
+<a href="#harris-x75-a3d">Harris X75-A3D</a> quotes them.</li>
+</ul>
+<p>The list gives this module's decoder settings of its own. Among them are
+"3D Comb Decoder" and "Chroma Decoder", and the choices of the second are
+"2D Adaptive" and "Notch".⁠<sup class="cite">[<a href="#src-8">8</a>, p. 139]</sup></p>
+<p>Each of the two groups of settings was recorded on both inputs.
+<a href="what-tbc-on-changes.html#leitch-x75-pqm-a-hole-at-the-color-ripples-frequency">Leitch X75-PQM: a hole at the color ripple's frequency</a>
+has what was measured on composite, and
+<a href="what-tbc-on-changes.html#s-video-input-the-same-devices">S-Video input: the same devices</a>
+what was measured on S-Video.</p>
+<h2 id="snell--wilcox-mach-hd">Snell &amp; Wilcox MACH HD</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Capture</th><th scope="col">Input</th><th scope="col">In the file name</th><th scope="col">Settings</th></tr></thead>
+<tbody>
+<tr><th scope="row"><span class="dev" data-tip="snell-wilcox-mach-hd" aria-describedby="tip-snell-wilcox-mach-hd">Snell &amp; Wilcox MACH HD</span></th><td>S-Video and composite</td><td><code>pedOn</code> <code>combOn</code> <code>accOn</code> <code>ctiOff</code> <code>nrOff</code></td><td>Analog pedestal in: On; Comb filter: On; Analog ACC: On; Analog CTI: Off; Analog NR: Off</td></tr>
+</tbody></table></div>
+<p>The marks in the file names are controls of the unit. The names used here are
+the manual's. All but the last act on its analog input. The manual quoted is
+the one for Version 4 of the unit, and the manual for Version 3 describes
+those five controls in the same words.</p>
+<ul>
+<li><strong>Analog pedestal in: On.</strong> "Selecting this option allows the composite
+source (NTSC only) to be treated as if a pedestal is
+present."⁠<sup class="cite">[<a href="#src-9">9</a>, <a href="https://web.archive.org/web/20250905155150/https://wwwapps.grassvalley.com/docs/Manuals/sam/conversion_restoration/Mach-HD_V4_Operation.pdf#page=33" rel="noopener">p. 33</a>]</sup> Pedestal is another word for setup, the
+raised black that
+<a href="levels-and-clipping.html#black-level-and-setup">Black level and setup</a>
+describes.</li>
+<li><strong>Analog pedestal in: Off.</strong> The same setting, turned
+off.⁠<sup class="cite">[<a href="#src-9">9</a>, <a href="https://web.archive.org/web/20250905155150/https://wwwapps.grassvalley.com/docs/Manuals/sam/conversion_restoration/Mach-HD_V4_Operation.pdf#page=33" rel="noopener">p. 33</a>]</sup></li>
+<li><strong>Comb filter: On.</strong> "The comb filter employs a 5-line adaptive 2Dcomb
+filter that separates chrominance and luminance when decoding a composite
+video signal. It adapts to the video standard and signal quality
+automatically. This control improves the decoder performance and should
+only be switched off if the operator needs to see the source through only
+a low pass filter."⁠<sup class="cite">[<a href="#src-9">9</a>, <a href="https://web.archive.org/web/20250905155150/https://wwwapps.grassvalley.com/docs/Manuals/sam/conversion_restoration/Mach-HD_V4_Operation.pdf#page=33" rel="noopener">p. 33</a>]</sup></li>
+<li><strong>Comb filter: Off.</strong> The same setting, turned
+off.⁠<sup class="cite">[<a href="#src-9">9</a>, <a href="https://web.archive.org/web/20250905155150/https://wwwapps.grassvalley.com/docs/Manuals/sam/conversion_restoration/Mach-HD_V4_Operation.pdf#page=33" rel="noopener">p. 33</a>]</sup></li>
+<li><strong>Analog ACC: On.</strong> "The automatic color gain control (ACC) function
+examines the input burst amplitude and adjusts chrominance gain to
+compensate for chroma level attenuation. Check this control when chroma
+levels are low compared to luminance. This may occur when using YC
+installations or composite from RF links."⁠<sup class="cite">[<a href="#src-9">9</a>, <a href="https://web.archive.org/web/20250905155150/https://wwwapps.grassvalley.com/docs/Manuals/sam/conversion_restoration/Mach-HD_V4_Operation.pdf#page=33" rel="noopener">p. 33</a>]</sup></li>
+<li><strong>Analog ACC: Off.</strong> The same setting, turned
+off.⁠<sup class="cite">[<a href="#src-9">9</a>, <a href="https://web.archive.org/web/20250905155150/https://wwwapps.grassvalley.com/docs/Manuals/sam/conversion_restoration/Mach-HD_V4_Operation.pdf#page=33" rel="noopener">p. 33</a>]</sup></li>
+<li><strong>Analog CTI: On.</strong> "The chroma transient improvement (CTI) control
+examines the input video data. It detects transitions of chroma and
+enhances chroma edges in order to artificially restore lost color
+bandwidth. Use this function when the input video has chroma bandwidth
+limitations."⁠<sup class="cite">[<a href="#src-9">9</a>, <a href="https://web.archive.org/web/20250905155150/https://wwwapps.grassvalley.com/docs/Manuals/sam/conversion_restoration/Mach-HD_V4_Operation.pdf#page=34" rel="noopener">p. 34</a>]</sup></li>
+<li><strong>Analog CTI: Off.</strong> The same setting, turned
+off.⁠<sup class="cite">[<a href="#src-9">9</a>, <a href="https://web.archive.org/web/20250905155150/https://wwwapps.grassvalley.com/docs/Manuals/sam/conversion_restoration/Mach-HD_V4_Operation.pdf#page=34" rel="noopener">p. 34</a>]</sup></li>
+<li><strong>Analog NR: On.</strong> "The noise reduction is based on the assumption that
+high frequency signals with low amplitude are probably noise and their
+removal improves picture quality. Improvements can be seen on most
+material so this function is on by default."⁠<sup class="cite">[<a href="#src-9">9</a>, <a href="https://web.archive.org/web/20250905155150/https://wwwapps.grassvalley.com/docs/Manuals/sam/conversion_restoration/Mach-HD_V4_Operation.pdf#page=34" rel="noopener">p. 34</a>]</sup></li>
+<li><strong>Analog NR: Off.</strong> The same setting, turned off.⁠<sup class="cite">[<a href="#src-9">9</a>, <a href="https://web.archive.org/web/20250905155150/https://wwwapps.grassvalley.com/docs/Manuals/sam/conversion_restoration/Mach-HD_V4_Operation.pdf#page=34" rel="noopener">p. 34</a>]</sup> So
+for these recordings this control was moved from the setting the unit is
+delivered with.</li>
+<li><strong>Sync Mode: On.</strong> "When Sync Mode is On, the scaling filters are disabled
+giving transparent operation while using the unit as a synchronizer. This
+control is only effective if the input and output formats are
+identical."⁠<sup class="cite">[<a href="#src-9">9</a>, <a href="https://web.archive.org/web/20250905155150/https://wwwapps.grassvalley.com/docs/Manuals/sam/conversion_restoration/Mach-HD_V4_Operation.pdf#page=37" rel="noopener">p. 37</a>]</sup></li>
+<li><strong>Sync Mode: Off.</strong> The same setting, turned off, which leaves the scaling
+filters in the path of the picture.⁠<sup class="cite">[<a href="#src-9">9</a>, <a href="https://web.archive.org/web/20250905155150/https://wwwapps.grassvalley.com/docs/Manuals/sam/conversion_restoration/Mach-HD_V4_Operation.pdf#page=37" rel="noopener">p. 37</a>]</sup></li>
+</ul>
+<p>The manual describes its comb filter in two ways. The entry above calls it
+a "5-line adaptive 2Dcomb filter". The list of specifications in the same
+manual gives the analog video input a "3D adaptive comb
+filter".⁠<sup class="cite">[<a href="#src-9">9</a>, <a href="https://web.archive.org/web/20250905155150/https://wwwapps.grassvalley.com/docs/Manuals/sam/conversion_restoration/Mach-HD_V4_Operation.pdf#page=12" rel="noopener">p. 12</a>]</sup> <a href="composite-decoding.html#the-frame-comb-clean-while-nothing-moves">The frame comb: clean while nothing moves</a>
+has what was measured.</p>
+<h2 id="devices-with-no-setting-recorded">Devices with no setting recorded</h2>
+<p>The file names of these devices' recordings hold no mark of a setting.</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Device</th><th scope="col">How its output was recorded</th></tr></thead>
+<tbody>
+<tr><th scope="row"><span class="dev" data-tip="aja-fs1" aria-describedby="tip-aja-fs1">AJA FS1</span></th><td>Recorded from its SDI output.</td></tr>
+<tr><th scope="row"><span class="dev" data-tip="datavideo-se-900" aria-describedby="tip-datavideo-se-900">DataVideo SE-900</span></th><td>Recorded from its SDI output.</td></tr>
+<tr><th scope="row"><span class="dev" data-tip="datavideo-stc-100" aria-describedby="tip-datavideo-stc-100">DataVideo STC-100</span></th><td>Recorded from its analog component output, through the capture card's analog inputs.</td></tr>
+<tr><th scope="row"><span class="dev" data-tip="for-a-fa-9100" aria-describedby="tip-for-a-fa-9100">For.A FA-9100</span></th><td>Recorded from its SDI output.</td></tr>
+<tr><th scope="row"><span class="dev" data-tip="panasonic-es35v" aria-describedby="tip-panasonic-es35v">Panasonic ES35V</span></th><td>Recorded from its analog component output, through the capture card's analog inputs.</td></tr>
+<tr><th scope="row"><span class="dev" data-tip="snell-wilcox-iqdec05" aria-describedby="tip-snell-wilcox-iqdec05">Snell &amp; Wilcox IQDEC05</span></th><td>Recorded from its SDI output.</td></tr>
+<tr><th scope="row"><span class="dev" data-tip="snell-wilcox-mach-i-m-sc" aria-describedby="tip-snell-wilcox-mach-i-m-sc">Snell &amp; Wilcox MACH I M.Sc</span></th><td>Recorded from its SDI output.</td></tr>
+</tbody></table></div>
+
+<div class="tips" hidden><div id="tip-blackmagic-design-decklink-studio-4k"><p class="tip-head">Blackmagic Design DeckLink Studio 4K</p><p class="tip-set">Pedestal: <b>On</b></p><p class="tip-note">No processor: in the two captures named for the card alone, the generator fed the card's own analog inputs.</p><p class="tip-more"><a href="#blackmagic-design-decklink-studio-4k">What each setting does</a></p></div><div id="tip-dps-470-1"><p class="tip-head">DPS 470 (1)</p><p class="tip-set">Sync Mode: <b>Synchronizer</b></p><p class="tip-set">TBC Mode: <b>Normal</b></p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="#dps-470">What each setting does</a></p></div><div id="tip-dps-470-2"><p class="tip-head">DPS 470 (2)</p><p class="tip-set">Sync Mode: <b>TBC</b></p><p class="tip-set">TBC Mode: <b>Extreme</b></p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="#dps-470">What each setting does</a></p></div><div id="tip-harris-x50-1"><p class="tip-head">Harris X50 (1)</p><p class="tip-set">3D Comb Decoding: <b>On</b></p><p class="tip-set">Analog TBC: <b>Off</b></p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="#harris-x50">What each setting does</a></p></div><div id="tip-harris-x50-2"><p class="tip-head">Harris X50 (2)</p><p class="tip-set">3D Comb Decoding: <b>On</b></p><p class="tip-set">Analog TBC: <b>On</b></p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="#harris-x50">What each setting does</a></p></div><div id="tip-harris-x75-a3d-1"><p class="tip-head">Harris X75-A3D (1)</p><p class="tip-in">Composite input</p><p class="tip-set">Frame Comb: <b>Off</b></p><p class="tip-set">Field Comb: <b>Off</b></p><p class="tip-set">Line Comb: <b>Off</b></p><p class="tip-set">TBC Mode: <b>On</b></p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="#harris-x75-a3d">What each setting does</a></p></div><div id="tip-harris-x75-a3d-2"><p class="tip-head">Harris X75-A3D (2)</p><p class="tip-in">Composite input</p><p class="tip-set">Frame Comb: <b>On</b></p><p class="tip-set">Field Comb: <b>On</b></p><p class="tip-set">Line Comb: <b>On</b></p><p class="tip-set">TBC Mode: <b>Off</b></p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="#harris-x75-a3d">What each setting does</a></p></div><div id="tip-harris-x75-a3d-3"><p class="tip-head">Harris X75-A3D (3)</p><p class="tip-in">S-Video input</p><p class="tip-set">TBC Mode: <b>Off</b></p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="#harris-x75-a3d">What each setting does</a></p></div><div id="tip-harris-x75-a3d-4"><p class="tip-head">Harris X75-A3D (4)</p><p class="tip-in">S-Video input</p><p class="tip-set">TBC Mode: <b>On</b></p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="#harris-x75-a3d">What each setting does</a></p></div><div id="tip-leitch-x75-pqm-1"><p class="tip-head">Leitch X75-PQM (1)</p><p class="tip-set">TBC Mode: <b>Off</b></p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="#leitch-x75-pqm">What each setting does</a></p></div><div id="tip-leitch-x75-pqm-2"><p class="tip-head">Leitch X75-PQM (2)</p><p class="tip-set">TBC Mode: <b>On</b></p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="#leitch-x75-pqm">What each setting does</a></p></div><div id="tip-snell-wilcox-mach-hd"><p class="tip-head">Snell &amp; Wilcox MACH HD</p><p class="tip-set">Analog pedestal in: <b>On</b></p><p class="tip-set">Comb filter: <b>On</b></p><p class="tip-set">Analog ACC: <b>On</b></p><p class="tip-set">Analog CTI: <b>Off</b></p><p class="tip-set">Analog NR: <b>Off</b></p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="#snell--wilcox-mach-hd">What each setting does</a></p></div><div id="tip-aja-fs1"><p class="tip-head">AJA FS1</p><p class="tip-none">No settings are recorded in the file name.</p><p class="tip-note">Recorded from its SDI output.</p></div><div id="tip-datavideo-se-900"><p class="tip-head">DataVideo SE-900</p><p class="tip-none">No settings are recorded in the file name.</p><p class="tip-note">Recorded from its SDI output.</p></div><div id="tip-datavideo-stc-100"><p class="tip-head">DataVideo STC-100</p><p class="tip-none">No settings are recorded in the file name.</p><p class="tip-note">Recorded from its analog component output, through the capture card's analog inputs.</p></div><div id="tip-for-a-fa-9100"><p class="tip-head">For.A FA-9100</p><p class="tip-none">No settings are recorded in the file name.</p><p class="tip-note">Recorded from its SDI output.</p></div><div id="tip-panasonic-es35v"><p class="tip-head">Panasonic ES35V</p><p class="tip-none">No settings are recorded in the file name.</p><p class="tip-note">Recorded from its analog component output, through the capture card's analog inputs.</p></div><div id="tip-snell-wilcox-iqdec05"><p class="tip-head">Snell &amp; Wilcox IQDEC05</p><p class="tip-none">No settings are recorded in the file name.</p><p class="tip-note">Recorded from its SDI output.</p></div><div id="tip-snell-wilcox-mach-i-m-sc"><p class="tip-head">Snell &amp; Wilcox MACH I M.Sc</p><p class="tip-none">No settings are recorded in the file name.</p><p class="tip-note">Recorded from its SDI output.</p></div><div id="tip-dps-470"><p class="tip-head">DPS 470</p><p class="tip-group">(1) Sync Mode: Synchronizer; TBC Mode: Normal</p><p class="tip-group">(2) Sync Mode: TBC; TBC Mode: Extreme</p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="#dps-470">What each setting does</a></p></div><div id="tip-harris-x50"><p class="tip-head">Harris X50</p><p class="tip-group">(1) 3D Comb Decoding: On; Analog TBC: Off</p><p class="tip-group">(2) 3D Comb Decoding: On; Analog TBC: On</p><p class="tip-note">Recorded from its SDI output.</p><p class="tip-more"><a href="#harris-x50">What each setting does</a></p></div></div>
+      </div>
+      <section class="sources-block" aria-labelledby="sources">
+        <h2 id="sources">Sources</h2>
+        <p class="sources-note">Page numbers are those of the copies in this project's reference library, counted from the first page of the file. Where a linked copy numbers its pages differently, the link opens the right page. Every source the series uses is on the <a href="../reference/sources.html">sources page</a>.</p>
+<ol class="sources">
+<li id="src-1"><span class="source-cite">Blackmagic Design. <em>Installation and Operation Manual: Desktop Video (DeckLink, UltraStudio, Intensity).</em> January 2019.</span> <a class="source-link" href="https://documents.blackmagicdesign.com/UserManuals/DesktopVideo/20190321-57b337/DesktopVideoManual.pdf" rel="noopener">Read it at the maker</a>. <span class="source-pages">Cited here: p. 20. One manual covers the whole range of cards. No edition that was found names the DeckLink Studio 4K.</span></li>
+<li id="src-2"><span class="source-cite">Digital Processing Systems Inc. <em>DPS-470 Digital Component AV Synchronizer: Operator's Manual.</em> Rev. 1.41 (DPS part number 707-470), copyright 1998; this printing is dated April 2000.</span> <span class="source-nolink">Not linked: No copy was found on a site these pages link to. The maker&#x27;s list of its user guides, as the Internet Archive holds it, names the file, and the file itself was never captured. The copy read is the one that came with the unit&#x27;s owner&#x27;s papers.</span> <span class="source-pages">Cited here: pp. 27–28, 28, 32, 42. The printed page number is ours less 9.</span></li>
+<li id="src-3"><span class="source-cite">Digital Processing Systems Inc. <em>DPS-470 Serial Digital Component AV Synchronizer.</em> Product brochure, two pages, undated (the file was made in January 2000).</span> <a class="source-link" href="https://web.archive.org/web/20000925230315/http://www.dps.com:80/pdfs/dps_studio_products/dps-470/DPS-470_4c_Lit.pdf" rel="noopener">Read it at the Internet Archive</a>. <span class="source-pages">Cited here: p. 2.</span></li>
+<li id="src-4"><span class="source-cite">Leitch Technology Corporation. <em>DPS-575 Digital Processing Synchronizer: Installation and Operation Manual.</em> 707-575, Edition C, 2002.</span> <a class="source-link" href="https://archive.org/details/dps-575-operations-manual" rel="noopener">Read it at the Internet Archive</a>. <span class="source-pages">Cited here: pp. 85, 102. The printed page number is ours less 28.</span></li>
+<li id="src-5"><span class="source-cite">Harris Corporation. <em>X50 Broadcast-Quality Up/Cross/Downconverter: Installation and Operation Manual.</em> 175-100159-00, Edition E, January 2013. The copy read was issued by Imagine Communications in 2014.</span> <a class="source-link" href="https://web.archive.org/web/20180712180849/http://www.imaginecommunications.com:80/sites/default/files/documentation/selenio_x50_up_cross_downconverter_manual_edition_e_20140304.pdf" rel="noopener">Read it at the Internet Archive</a>. <span class="source-pages">Cited here: pp. 15, 38. The printed page number is ours less 13.</span></li>
+<li id="src-6"><span class="source-cite">Harris. <em>X50 Advanced Controls Parameter List.</em> 175-100175-00, Edition A, made in November 2009. A file on the maker's disc <em>Harris Documentation and Product Resources</em>, Edition O, 15 August 2013, at Software_Applications/CCS_Navigator_5_1_0_Trial/ProductDocs/Manuals/x50/X50_Advanced_Param_List.pdf.</span> <a class="source-link" href="https://archive.org/details/harris-broadcast-documentation-software-dvd-2013" rel="noopener">Read it at the Internet Archive</a>. <span class="source-pages">Cited here: pp. 25, 26. The file has 136 pages with no printed numbers. The same disc has Edition D of the list, of September 2012, as a web page with no pages to cite. Its entries for the two settings quoted here have the same words.</span></li>
+<li id="src-7"><span class="source-cite">Leitch Technology International Inc. <em>X75HD/X75SD Multiple Path Converters and Frame Synchronizers: Installation and Operation Manual.</em> 175-000243-00, Edition E, July 2006.</span> <a class="source-link" href="https://web.archive.org/web/20061231225750/http://www.leitch.com:80/custserv/doclib.nsf/55f584d47a8fd27585256bf300554e9f/4c99ad29a3164a5785256ff000545731/%24FILE/X75Manual-EditionE.pdf" rel="noopener">Read it at the Internet Archive</a>. <span class="source-pages">Cited here: pp. 82, 84, 147, 167, 363, 364. The printed page number is ours less 20. The cover carries both names, Leitch and Harris.</span></li>
+<li id="src-8"><span class="source-cite">Harris. <em>X85/X75 parameter list</em> (the file is headed &quot;Up/Down/Cross Converter, Frame Synchronizer&quot;). 175-100113-00, Edition C, made in December 2009. A file on the maker's disc <em>Harris Documentation and Product Resources</em>, Edition O, 15 August 2013, at X50_X75_X85_Documentation/X75_and_X85/x85_X75_Param_List_Ed_C_175-100113-00.pdf.</span> <a class="source-link" href="https://archive.org/details/harris-broadcast-documentation-software-dvd-2013" rel="noopener">Read it at the Internet Archive</a>. <span class="source-pages">Cited here: pp. 116, 117, 119, 139, 140. The file has 623 pages with no printed numbers. Its number and edition are in its file name, not on its pages.</span></li>
+<li id="src-9"><span class="source-cite">Snell Limited. <em>User Instruction Manual: Mach HD (Version 4). HD &amp; SD Motion Compensated Standards Converter with Synchronizer, Up, Down, and Cross Conversion.</em> Issue 1 Rev 1, 2011.</span> <a class="source-link" href="https://web.archive.org/web/20250905155150/https://wwwapps.grassvalley.com/docs/Manuals/sam/conversion_restoration/Mach-HD_V4_Operation.pdf" rel="noopener">Read it at the Internet Archive</a>. <span class="source-pages">Cited here: pp. 12, 33, 34, 37. The printed page number is ours less 1.</span></li>
+</ol>
+      </section>
+      <nav class="onward" aria-labelledby="see-also">
+        <h2 id="see-also">See also</h2>
+        <ul>
+<li><span class="onward-why">Before this</span> <a href="all-results.html">All results</a><span class="onward-what">The full table for all 34 captures, the settings behind each, where the picture sat, how the bands were set, and what none of this shows.</span></li>
+<li><span class="onward-why">All pages</span> <a href="../index.html">Analog video from the ground up</a></li>
+        </ul>
+      </nav>
+    </article>
+  </main>
+</div>
+<footer class="site-foot">
+  <p><a href="../index.html">Analog video from the ground up</a>. Every figure is cited: see the <a href="../reference/sources.html">sources</a>. The plain words and the engineers' words are in the <a href="../reference/glossary.html">glossary</a>.</p>
+<p>The animations are made with <a href="https://www.manim.community/" rel="noopener">Manim</a>. Code, plans and article sources: <a href="https://github.com/digitalmacgyver/analog-video-explained" rel="noopener">github.com/digitalmacgyver/analog-video-explained</a>.</p><p>The articles, the videos and the code are free to reuse under the MIT License. Quoted passages, the test chart and the scene from the film &#34;Twister&#34; belong to their owners. <a href="https://github.com/digitalmacgyver/analog-video-explained/blob/main/LICENSE" rel="noopener">The license in full</a>.</p>  <p class="quiet">This site sets no cookies and loads nothing from other sites.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
