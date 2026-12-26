@@ -102,83 +102,74 @@ shelves:
 
   - id: evaluation
     title: Measuring VCRs, TBCs and video processors
-    intro: "Part 1: thirteen devices given a perfect signal, to find the ceiling of each."
+    intro: "Thirteen devices given a perfect signal, to find the ceiling of each."
     pages:
       - id: eval
         title: Overview of the measurements
         slug: evaluation/index
         source: blogs/evaluation/index.md
-        summary: How the tests are done, in two parts. Part 1 finds each device's ceiling on a perfect signal. Part 2 plays real tapes on several decks and through a set of processors, to be compared by eye.
+        summary: The two ways these pages look at VCRs, time base correctors and video processors. A test chart finds each device's ceiling on a perfect signal, and real tapes show the recordings side by side, to be compared by eye.
       - id: eval-test
-        label: Part 1
         title: "The test: one chart, one generator, 34 captures"
         slug: evaluation/the-test
         source: blogs/evaluation/the_test.md
         summary: What was sent into each device, how the recordings were measured against a perfect copy of the chart, and how the figures are graded.
-        series: eval-part-1
+        series: test-chart
       - id: eval-measures
-        label: Part 1
         title: Reading the measures
         slug: evaluation/reading-the-measures
         source: blogs/evaluation/reading_the_measures.md
         summary: Decibels, megahertz and TV lines, IRE, nanoseconds, degrees of hue and ringing, each with what it looks like in a picture.
-        series: eval-part-1
+        series: test-chart
       - id: eval-composite
-        label: Part 1
         title: "Composite in: three ways to split color from brightness, measured"
         slug: evaluation/composite-decoding
         source: blogs/evaluation/composite_decoding.md
         summary: A notch filter, a line comb and a frame comb each leave a signature on the test chart. Which device shows which, and what it costs.
-        series: eval-part-1
+        series: test-chart
         related: [comb]
       - id: eval-tbc-on
-        label: Part 1
         title: What "TBC on" does to a clean signal
         slug: evaluation/what-tbc-on-changes
         source: blogs/evaluation/what_tbc_on_changes.md
         summary: On one device, switching the corrector on changes nothing but the picture's position. On another it costs half the fine detail.
-        series: eval-part-1
+        series: test-chart
         related: [tbc]
       - id: eval-levels
-        label: Part 1
         title: "Levels: setup, gain and clipping"
         slug: evaluation/levels-and-clipping
         source: blogs/evaluation/levels_and_clipping.md
         summary: Black set too high, color run too hot, white clipped off. Which of these can be put right afterward, and which cannot.
-        series: eval-part-1
+        series: test-chart
       - id: eval-svideo
-        label: Part 1
         title: S-Video in, and the capture card alone
         slug: evaluation/s-video-and-the-capture-card
         source: blogs/evaluation/s_video_and_the_capture_card.md
         summary: With brightness and color on separate wires most devices do well, and a capture card on its own is a baseline worth knowing.
-        series: eval-part-1
+        series: test-chart
         related: [s-video]
       - id: eval-one-setting
-        label: Part 1
         title: The effect of each setting, one at a time
         slug: evaluation/effect-of-each-setting
         source: blogs/evaluation/one_setting.md
         summary: What a comb filter, a TBC, a pedestal and other settings each change on the test chart when nothing else is changed, and how small a difference is too small to mean anything.
-        series: eval-part-1
+        series: test-chart
         related: [comb, tbc]
       - id: eval-results
-        label: Part 1
         title: All results
         slug: evaluation/all-results
         source: blogs/evaluation/all_results.md
         summary: The full table for all 34 captures, the settings behind each, where the picture sat, how the bands were set, and what none of this shows.
-        series: eval-part-1
+        series: test-chart
       - id: eval-settings
-        label: Part 1
         title: Device settings in each capture
         slug: evaluation/device-settings
         source: blogs/evaluation/device_settings.md
         summary: The settings each recording was made with, and what each control does in the words of its device's manual.
-        series: eval-part-1
+        series: test-chart
 
-  - id: evaluation-part-2
-    title: "Part 2: real tapes"
+  - id: real-tapes
+    title: Comparisons on real tapes
     intro: One scene of a home tape, the poor source, and one of a commercial tape, the good one, through decks and processors, compared by eye.
     pages:
       - id: tape-edge
@@ -186,14 +177,14 @@ shelves:
         slug: evaluation/tape-left-edge
         source: blogs/tape_comparison/left_edge.md
         summary: One scene of a VHS home recording, played on three decks and recorded through a set of processors. Put any two recordings side by side and judge the steadiness of the picture's left edge by eye.
-        series: tape-part-2
+        series: home-tape
         related: [videotape, tbc]
       - id: tape-clipping
         title: Black and white clipping on a home tape
         slug: evaluation/tape-clipping
         source: blogs/tape_comparison/clipping.md
         summary: How much of the same scene each path cut off at black and at white, which no later work can bring back, and what one deck's own corrector does to it. Counted on the recordings as they were captured.
-        series: tape-part-2
+        series: home-tape
         related: [eval-levels, tape-commercial-clipping]
       - id: tape-commercial-vcrs
         title: A commercial tape, deck by deck
@@ -216,11 +207,6 @@ shelves:
         summary: How much of the same scene is cut off at black and at white in each recording of the commercial tape, and where each recording's picture sits between the two. Counted on the recordings as they were captured.
         series: tape-commercial
         related: [eval-levels, tape-clipping]
-      - id: eval-two-methods
-        title: "Two ways to measure: a chart, and real footage with no reference"
-        slug: evaluation/two-ways-to-measure
-        summary: What a test chart can tell you and a real tape cannot, and the reverse.
-        status: planned
 
   - id: reference
     title: Reference

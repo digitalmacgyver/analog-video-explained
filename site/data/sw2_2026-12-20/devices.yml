@@ -118,6 +118,7 @@ marks:
     nrOn: {control: "Analog NR", state: "On"}
     nrOff: {control: "Analog NR", state: "Off"}
     syncOn: {control: "Sync Mode", state: "On"}        # section 5.2.4.15
+    syncOff: {control: "Sync Mode", state: "Off"}
 
 # How a device's output reached the capture card, by the last part of the
 # recording's file name.

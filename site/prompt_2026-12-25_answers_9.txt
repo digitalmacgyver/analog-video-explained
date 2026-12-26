@@ -1,0 +1,18 @@
+The owner's message of 2026-12-25 answering five questions, verbatim. The questions were: (1) whether the
+Snell & Wilcox MACH HD's pedestal setting differed between two takes of the test chart; (2) whether its Sync
+Mode was off in the two recordings that name no setting; (3) whether "sdivdeio" is S-Video; (4) whether "How
+the rest were set is not recorded" may go; (5) whether the planned page "Two ways to measure" is still wanted.
+
+1. For the ones where it looks like the analogPedestalIn option was set to Disabled, let's presume it was and rename the files accordingly.
+
+For the other luminance distortion, what gain setting, assuming a linear gain, would produce the luma gain seen?
+
+2. Yes, for those two let's update with setting information indicating sync mode was off.
+
+3. Yes for 3 those two files are typos of svideo.
+
+4. Yes, drop that, in generel we are interested in conveying what we do know, and much less so what we don't know.
+
+5. DO you recall how the plan for that section came up? I'm a bit mystified by what the meaning was. It seems like an uneeded thing given we have already prior to that been discussing in the measurements two ways of evluationg things: one via test chart interpretation (e.g. getting the limits of the luma/chroma bandwidth and accuracy of luma/chroma propogation), and via our two real world samples (e.g. human eye judgement on real samples, and human eye judgement on left edges slowed and widened ot make differences easier to see.
+
+Also, I noticed on the main report index page something weird happens with the formatting of the reports in the measurements section, it starts with part 1 and then describes the "contents" of part one in bullets, and then goes on to part 2 and describes that in "pages". The two regions seem to have different heading styles as well (different fonts, colors, etc.) Unify those, and try to avoid reusing "Part 1" and "Part 2" nomenclature as it may be confused with the video explainers part 1 and part 2.

@@ -35,7 +35,7 @@ def tiny(tmp_path):
         (root / "site" / folder).symlink_to(ROOT / "site" / folder)
     files = {
         "blogs/home.md": "# Test site\n\nWelcome.\n\n## Explainers\n\n{{shelf explainers}}\n\n"
-                         "## Measuring VCRs, TBCs and video processors\n\n{{shelf eval-part-1}}\n\n## Reference\n\nNone yet.\n",
+                         "## Measuring VCRs, TBCs and video processors\n\n{{shelf evaluation}}\n\n## Reference\n\nNone yet.\n",
         "blogs/comb_filters/article.md": "# Comb filters\n\nSee [color](../ntsc_color/article.md#a-ripple) "
                                          "and {{page eval-composite}}. A fact [@gvg p.24].\n\n## One\n\n## Two\n",
         "blogs/ntsc_color/article.md": "# Color on one wire\n\n## A ripple\n\ntext\n",

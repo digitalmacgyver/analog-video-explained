@@ -199,6 +199,14 @@ corrector keeps lines in.
   about how they differ.
 - **A short form for a menu** may differ from the full name
   ("Measurements"), as long as it could not be taken for another section.
+- **Numbers belong to one series.** The video explainers are Parts 1 to 3.
+  The measurements were called Part 1 and Part 2 as well, and a reader sent
+  to "Part 2" could not tell which was meant. They now go by what they use:
+  "Measurements on a test chart" and "Comparisons on real tapes".
+- **Things of one kind are listed in one way.** The overview showed the
+  first group of its pages as bullets and the second as the site's list of
+  pages, so they looked like different kinds of thing. Both are the site's
+  list now.
 
 ## 8. A count that can change is looked up or left out (2026-12-25)
 
@@ -210,10 +218,29 @@ corrector keeps lines in.
   tests fail the day it goes stale ("34 captures", "thirteen devices").
   Otherwise the sentence is written without a number.
 - **A statement about what is planned is checked whenever a page is
-  added.** "Part 2, planned, plays real tapes" outlived the day Part 2
-  was written.
+  added.** "Part 2, planned, plays real tapes" outlived the day those
+  pages were written.
+
+## 9. Say what is known (2026-12-25)
+
+A page is there to tell a reader what was found. A sentence whose only news
+is that something is not known, was not recorded or was not measured gives
+nothing to use, and a page full of them reads as if nothing were certain.
+
+- **Leave out a gap that changes nothing.** "How the rest were set is not
+  recorded", "How many times the tape had been played before is not known"
+  and "The manual does not say what Edit does to the picture" are gone.
+- **Say what is known instead.** "On the AG-1980 no effect can be told"
+  became "On the AG-1980 the change is no larger than between two takes".
+- **Keep a limit that stops a wrong conclusion**, and word it as a fact: the
+  chart does not test time base correction; the capture card's share is in
+  two devices' figures; an explanation nobody measured is called a possible
+  cause.
+
+**The question to ask:** would a reader decide or conclude something
+different without this sentence? If not, it goes.
 
 `tests/test_site_pages.py` holds the pages to the phrases entries 2 and 3
 were written against, to the letters and shared words of entry 5, to the
-names of entries 6 and 7, and each video to the title and label of its
+names of entries 6 and 7, to the phrases entry 9 took out, and each video to the title and label of its
 page.

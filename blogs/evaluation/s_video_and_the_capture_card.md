@@ -1,6 +1,6 @@
 # S-Video in, and the capture card alone
 
-*Analog video from the ground up. Measuring VCRs, TBCs and video processors, part 1.*
+*Analog video from the ground up. Measurements on a test chart.*
 
 [Appendix B3 of the explainers](../s_video/article.md) made a claim: keep
 brightness and color on separate wires, and a television no longer has to
@@ -45,8 +45,7 @@ the chroma −3 dB point, and on S-Video it runs from
 
 The report grades the lower of these figures as warnings. Narrow color is
 not a fault of the kind false color is: nothing is put into the picture
-that was not there. Whether a device's figure is its makers' choice, these
-measurements cannot say.
+that was not there.
 [Color bandwidth: why color stays less sharp than brightness](../s_video/article.md#color-bandwidth-why-color-stays-less-sharp-than-brightness)
 explains why color has less detail than brightness to begin with.
 
@@ -67,8 +66,7 @@ filter should have anything to do.
   {{span cc_moving rows=svideo not=leitch-x75-1/svideo,leitch-x75-2/svideo}}.
 
 The report's own summary of each recording says as much. Its note on the
-Leitch X75-PQM reads "{{m leitch-x75-1/svideo note "S-Video input"}}". Why either
-device does this, the measurements do not say.
+Leitch X75-PQM reads "{{m leitch-x75-1/svideo note "S-Video input"}}".
 
 ### Levels
 
@@ -115,8 +113,9 @@ processor adds little that these measurements can show.
 
 That is a statement about clean signals and nothing more. The reason to put
 a processor in front of a capture card is usually a tape whose timing
-wobbles, and no tape was played here. Whether the card alone can hold such a
-picture steady is a question for Part 2.
+wobbles, and no tape was played here. Recordings of a real
+tape made that way, with the deck's own corrector off, are on
+{{page tape-commercial-vcrs "A commercial tape, deck by deck"}}.
 
 ## Small differences and the ranking
 
@@ -147,6 +146,7 @@ This page cannot tell you:
   a generator. A videocassette recorder's S-Video output has been
   through the tape first, where the color was stored in a narrower form.
   [Appendix D](../color_under/article.md) explains that.
-- **Anything about unsteady signals.** As on every page of Part 1.
+- **Anything about unsteady signals.** The generator's signal
+  was steady.
 - **Other units or other settings.** One unit of each device was measured,
   at the settings in {{page eval-results "All results"}}.

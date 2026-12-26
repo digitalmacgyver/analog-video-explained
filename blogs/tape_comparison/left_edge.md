@@ -1,9 +1,10 @@
 # The left edge of a home tape, path by path
 
-*Analog video from the ground up. Measuring VCRs, TBCs and video processors, part 2.*
+*Analog video from the ground up. Comparisons on real tapes.*
 
-Part 1 gave each device a perfect signal. A perfect signal has no timing
-errors, so Part 1 could not test the thing a time base corrector is for.
+{{page eval-test "The test chart"}} gives each device a perfect signal. A perfect
+signal has no timing errors, so it cannot test the thing a time base corrector
+is for.
 This page uses a videotape. One scene of one VHS home recording was played
 on {{tape-count decks words}} decks and recorded through a set of
 processors, alone and in chains. {{tape-count used}} of those recordings
@@ -165,7 +166,8 @@ for what a name leaves out, and the box says which lines those are.
   in more than one thing.
 - **TBC Mode, on the Leitch X75-PQM and the Harris X75-A3D, and Analog TBC,
   on the Harris X50.** Each is the unit's own time base corrector, on or
-  off. Part 1's page of settings quotes the makers' documents on them:
+  off. {{page eval-settings "Device settings in each capture"}}
+  quotes the makers' documents on them:
   [Leitch X75-PQM](../evaluation/device_settings.md#leitch-x75-pqm),
   [Harris X75-A3D](../evaluation/device_settings.md#harris-x75-a3d),
   [Harris X50](../evaluation/device_settings.md#harris-x50).
@@ -184,8 +186,7 @@ for what a name leaves out, and the box says which lines those are.
   account the unit was then at Sync Mode TBC and TBC Mode Normal, as it was
   wherever a name gives no mode, and the box of each such recording says
   so.
-  [DPS 470](../evaluation/device_settings.md#dps-470) on Part 1's page has
-  more from the manual.
+  [DPS 470](../evaluation/device_settings.md#dps-470) has more from the manual.
 - **Sync Mode, Comb filter and Analog ACC, on the Snell & Wilcox MACH HD.**
   Of the first the unit's manual says: "When Sync Mode is On, the scaling
   filters are disabled giving transparent operation while using the unit as
@@ -193,7 +194,7 @@ for what a name leaves out, and the box says which lines those are.
   formats are identical."[@snell-mach-hd p.37] By the owner's account they
   were identical in every recording here.
   [Snell & Wilcox MACH HD](../evaluation/device_settings.md#snell--wilcox-mach-hd)
-  on Part 1's page has the other two.
+  has the other two.
 - **TBC, on the DataVideo SE-900, and Setup, on the DataVideo STC-100.**
   These are shown as the file names have them. No document of the maker's
   was read for either.
@@ -201,7 +202,7 @@ for what a name leaves out, and the box says which lines those are.
   Blackmagic Design DeckLink Studio 4K. By the owner's account its Pedestal
   setting was on wherever a name does not say, and
   [Blackmagic Design DeckLink Studio 4K](../evaluation/device_settings.md#blackmagic-design-decklink-studio-4k)
-  on Part 1's page says what that setting is.
+  says what that setting is.
 
 ### Recordings left out
 
@@ -256,8 +257,7 @@ after preparation than before. Both are in every clip on this page.
 ## Limits of a small, compressed clip
 
 Compressing video this hard carries a risk: some of what you see in a clip
-may come from the compression and not from the recording. What the
-compression did to these clips was not measured. So judge nothing fine
+may come from the compression and not from the recording. So judge nothing fine
 here: not noise, not texture, not color.
 
 The clips were already a long way from the recordings before they were

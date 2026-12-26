@@ -1,6 +1,6 @@
 # Black and white clipping on a commercial tape
 
-*Analog video from the ground up. Measuring VCRs, TBCs and video processors, part 2.*
+*Analog video from the ground up. Comparisons on real tapes.*
 
 A device that takes in analog video has to fit it into a fixed range of
 numbers. Whatever is darker than the bottom of that range, or brighter than
@@ -88,9 +88,7 @@ the brightest one percent of the picture lies over a level of
 {{tape-span vcrs bright tbc=on}}%. A picture that stops well short of the
 top of the range has nothing to pile up there. So the recordings with the
 corrector off show no clipping at white because their picture never reached
-white, and they say nothing of what would happen if it did. The recordings
-show that the level changes with the corrector. They do not show why.
-The page on the home tape describes
+white, and they say nothing of what would happen if it did. The page on the home tape describes
 [a possible cause](clipping.md#possible-cause-replaced-sync-pulses-and-automatic-gain-control).
 
 **The dark end follows the level too.** The recordings of the JVC HR-S9600U
@@ -168,9 +166,7 @@ level runs from {{tape-span processors middle}}% of the range.
   recording that came through an analog input of the capture card, the
   ends of the range are the card's, and a pile says that what fed the card
   went beyond them. In a recording that came by SDI, the pile is on the
-  highest code the processor sent. Where in the processor the picture was
-  stopped, and whether another setting of its levels would have kept it
-  whole, the count does not say. The capture card has one setting
+  highest code the processor sent. The capture card has one setting
   that moves where black lands on its analog inputs, and
   [Settings named in the recordings](commercial_decks.md#settings-named-in-the-recordings)
   says how it was set.
@@ -209,8 +205,7 @@ This page cannot tell you:
   was.
 - **Whether the loss can be seen.** The count is of samples, not of
   visible damage.
-- **Where in the picture the stuck samples are.** No picture of them has
-  been made.
+
 - **Which level is right.** There is no known-correct copy of this scene.
   Nothing here shows which recording's brightness is closest to what is on
   the tape.

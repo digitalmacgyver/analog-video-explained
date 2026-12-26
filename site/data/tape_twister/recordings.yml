@@ -83,7 +83,7 @@ sets:
     left: ds555tbc0-dnroff-direct
     right: ds555tbc0-leitch-x75-pqm-sdi
 
-# The makers and models of Part 1's devices are taken from that evaluation's
+# The makers and models of the devices the chart was measured on are taken from that evaluation's
 # devices.yml, by the labels below.
 models_from: sw2_2026-12-20
 

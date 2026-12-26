@@ -6,80 +6,42 @@ The [explainers](../home.md#explainers) end with a device that takes in a
 wobbling picture from a videotape and hands on a steady one: the time base
 corrector. Real devices that do this also decode color, filter the picture
 and set its levels, and each of those can help or harm. These pages measure
-what a set of them does, in two parts.
+what a set of them does, in two ways: with a test chart, where every figure
+can be measured against a perfect copy, and with real tapes, where the
+recordings are put side by side to be compared by eye.
+
+## Measurements on a test chart
+
+One test chart from a generator was sent through {{how-many devices}} devices, as
+composite and again as S-Video, and {{how-many captures}} recordings were measured
+against a perfect copy of the chart. Does a device pass brightness and color
+faithfully? Does it keep fine detail? Does it add faults of its own, such as
+false color?
 
 > [!IMPORTANT]
-> **Part 1 tests these devices on an ideal input.** The signal is a clean,
-> stable test chart from a generator. It
+> **The chart is an ideal input.** The signal is clean and stable, so it
 > shows the ceiling of each device: how faithfully it passes brightness,
 > color and fine detail when nothing is wrong with what it is given. It does
 > not test time base correction at all, because no tape was played. A device
 > can do well here and cope badly with a poor tape, and the reverse.
 
-## The two parts of the evaluation
-
-**Part 1: on a perfect signal.** Does a device pass brightness and color
-faithfully? Does it keep fine detail? Does it add faults of its own, such as
-false color? One test chart was sent through {{how-many devices}} devices,
-as composite and again as S-Video. {{how-many captures capital}} recordings
-were measured against a perfect copy of the chart.
-
-**Part 2: on real tapes.** How do devices like these cope with what a
-videotape recorder gives them, from a well mastered commercial tape to a
-home recording? That is the question a time base corrector exists to
-answer, and it needs different methods. Part 2 has one scene of a home
-tape and one of a commercial tape:
-
-- {{page tape-edge "The left edge of a home tape, path by path"}}. The
-  same scene through three decks and a set of processors, as clips of the
-  picture's left edge that can be put side by side and judged by eye.
-- {{page tape-clipping "Black and white clipping on a home tape"}}. How
-  much of that scene each path cut off at black and at white, which cannot
-  be put back later, and what one deck's own corrector does to it.
-- {{page tape-commercial-vcrs "A commercial tape, deck by deck"}}. One
-  scene of a VHS copy of a feature film, played on four decks with their
-  settings changed, as clips and freeze frames of the whole picture.
-- {{page tape-commercial-processors "A commercial tape, processor by processor"}}.
-  The same scene from one deck through each of a set of processors.
-- {{page tape-commercial-clipping "Black and white clipping on a commercial tape"}}.
-  How much of that scene is cut off at black and at white in each of those
-  recordings, and how bright each one's picture is.
-
-The home tape is the low quality, "wild" source of the two, and the
-commercial tape the high quality one.
-
-## Contents of Part 1
-
-Start with the first two if the units are new to you. The other pages can be
+Start with the first two pages if the units are new to you. The others can be
 read in any order.
 
-- {{page eval-test "The test: one chart, one generator, 34 captures"}}.
-  What was connected to what, how the chart is measured, and which devices
-  were in the room.
-- {{page eval-measures "Reading the measures"}}. What a decibel, an IRE, a
-  TV line and a nanosecond of color delay mean on a screen.
-- {{page eval-composite "Composite in: three ways to split color from brightness, measured"}}.
-  Where the devices differ most. A notch filter, a line comb and a frame
-  comb each leave a signature on the chart.
-- {{page eval-tbc-on "What \"TBC on\" does to a clean signal"}}. On one
-  device the setting changes nothing but the picture's place. On another it
-  costs half the fine detail.
-- {{page eval-levels "Levels: setup, gain and clipping"}}. Black that comes
-  out gray, and the faults that can be put right afterward against the ones
-  that cannot.
-- {{page eval-svideo "S-Video in, and the capture card alone"}}. Why
-  S-Video is easy, and what a processor adds to a capture card that the
-  card could not do alone.
-- {{page eval-one-setting "The effect of each setting, one at a time"}}.
-  Recordings that differ in one setting, and how small a difference is too
-  small to mean anything.
-- {{page eval-results "All results"}}. The whole table, the tolerance bands
-  and where they come from, and the limits of the test in full.
-- {{page eval-settings "Device settings in each capture"}}. The settings
-  behind every name, and what each control does in the words of its
-  device's manual.
+{{shelf evaluation}}
 
-## Summary of findings
+## Comparisons on real tapes
+
+How do devices like these cope with what a videotape recorder gives them?
+That is the question a time base corrector exists to answer. Two scenes were
+recorded over and over, through decks and processors: one from a home tape,
+the low quality, "wild" source, and one from a commercial tape, the high
+quality one. Clips of the recordings can be put side by side and judged by
+eye. The pages on clipping count how much of the picture each path cut off.
+
+{{shelf real-tapes}}
+
+## Summary of findings from the test chart
 
 1. **On S-Video most devices are faithful.** Four of the {{how-many svideo}} S-Video
    captures have every one of the report's fifteen figures in its "good"
@@ -106,14 +68,16 @@ read in any order.
    Switching it on takes the Harris X50's false color on still slanted detail
    from {{setting cvbs_x50-combOff-tbcOff cc_still}} to
    {{setting cvbs_x50-combOn-tbcOff cc_still}}.
-7. **A difference between two recordings may mean nothing.** One
-   device recorded twice at the same named settings differed by up to
-   {{changed svideo_machhd-ctiOn-nrOn-syncOn svideo_machhd-ctiOn-nrOn-syncOn_take2 luma_gain size}}
-   in brightness gain.
+7. **A level belongs to a recording, not to a device.** One device recorded
+   twice at the same named settings differed by
+   {{changed cvbs_machhd-pedOn cvbs_machhd-pedOn_take2 luma_gain size}}
+   in brightness gain, about what a small turn of its Contrast control
+   would make. {{page eval-one-setting "The effect of each setting, one at a time"}}
+   has the figures.
 
-## Limitations
+## Limitations of the test chart
 
-Part 1 is one frame of one chart, through one unit of each device at the
+This is one frame of one chart, through one unit of each device at the
 settings named, and the chart is a still picture apart from one moving
 pattern. It says nothing about jitter, dropouts, weak sync, noise or
 movement in real scenes. The ranking in the table averages each recording's
@@ -135,9 +99,3 @@ name, one for each group. Hold the pointer over a device's name, or tap it,
 and a small box lists the settings of that capture.
 {{page eval-settings "Device settings in each capture"}} says what each
 setting does.
-
-## Pages of Part 2
-
-{{shelf evaluation-part-2}}
-
-A page marked as planned is not written yet, and its name may change.

@@ -154,7 +154,7 @@ def test_a_chart_is_asked_for_from_an_article(tmp_path, ev):
     (tmp_path / "site" / "sources").mkdir(parents=True)
     (tmp_path / "site" / "site.yml").write_text(
         "title: T\nshelves:\n  - id: eval\n    title: E\n    pages:\n"
-        "      - {id: a, title: A, slug: evaluation/a, source: blogs/evaluation/a.md, series: eval-part-1}\n")
+        "      - {id: a, title: A, slug: evaluation/a, source: blogs/evaluation/a.md, series: test-chart}\n")
     (tmp_path / "blogs" / "evaluation").mkdir(parents=True)
     (tmp_path / "blogs" / "evaluation" / "a.md").write_text(
         "# A\n\n"

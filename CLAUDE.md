@@ -27,7 +27,7 @@ were written with; each plan says so at its top.
 
 The articles are also a website (`site/`, built by `tools/build_site.py`):
 the nine explainers, an evaluation of real video processors on a perfect
-test signal (Part 1), comparisons of recordings of real tapes (Part 2: one
+test chart, comparisons of recordings of real tapes (one
 scene of a home tape through many decks and processors, and one scene of a
 commercial tape on four decks and through a set of processors; the home
 tape is the series' "wild" source, by its owner's word of 2026-12-24), a
@@ -68,7 +68,7 @@ tests/                         pytest: model invariants, alignment, layout lint
 tools/docs_index/              scripts and agent brief that build the reference index
 blogs/<topic>/article.md       blog post;  script.md = narration script (written by build_script.py there)
 blogs/evaluation/, blogs/reference/   the website's other pages
-blogs/tape_comparison/         the comparisons of recordings of real tapes (Part 2)
+blogs/tape_comparison/         the comparisons of recordings of real tapes
 site/                          the website: site.yml (pages, order, what is open), sources/, templates/, static/, data/
 tools/sitegen/                 the website's build; tools/build_site.py, serve_site.py, check_links.py, publish_site.py run it
 viz/end_card.py                the card at the end of each video (its panels: avlib/endcard.py, on the grid in avlib/endcard_layout.py)
@@ -342,7 +342,7 @@ Always run from the repo root with the venv's interpreter.
   bursts and on upright detail the worst of five; a pair of captures that
   differ in a setting may differ in other things too. Word a cause as
   possible unless it was measured.
-- Every Part 1 page opens with the notice that the test is on a perfect
+- Every page about the test chart opens with the notice that it is a perfect
   signal and does not test time base correction. The build puts it there
   (`NOTICES` in `tools/sitegen/render.py`).
   Keep measured and inferred apart (the kind of decoder is inferred); never
@@ -466,6 +466,27 @@ Always run from the repo root with the venv's interpreter.
   list or a band of words leaves the card off (`shown_label`); the table
   of what is left out has no boxes, so it gives the path as the name has
   it. A changed label makes the home tape's clips again.
+- **"Part" is for the video explainers only** (the owner, 2026-12-25,
+  `site/prompt_2026-12-25_answers_9.txt`). The measurements are "Measurements
+  on a test chart" (shelf `evaluation`, notice `test-chart`) and "Comparisons
+  on real tapes" (shelf `real-tapes`, notices `home-tape` and
+  `tape-commercial`). A test fails if a page of either says Part 1 or Part 2
+  of itself. The overview and the home page list both with `{{shelf ...}}`.
+- **Say what is known, and leave out what is not** (the same message; style
+  guide 9), on every page of measurements: no sentence whose only news is
+  that something was not recorded. A limit that stops a wrong conclusion
+  stays. A test holds the pages to the phrases that were taken out.
+- **The pedestal and Sync Mode of nine MACH HD recordings of the chart were
+  read from the picture** (the same message) and are in the files' names
+  since then: a raised black is `pedOff`, a loss of detail from line to line
+  is `syncOff`. The report `sw2_report_all` has the names from before;
+  `eval_extract.names_now` ties them to the present ones. Two of its pairs
+  of repeats then differ in the pedestal by name, and in the gain by far more
+  than that makes: they are `level_too` in `settings.json`, in no table of
+  single settings. `{{gain NAME BESIDE}}` works out the one gain that takes
+  one recording's brightness to another's (the unit's Contrast control has
+  steps of 0.2 dB); it is worked out, so word it as what would make the
+  difference. The recording played back by the Red Pitaya was left as it is.
 - **Say nothing of settings that no name gives** (the owner, 2026-12-25,
   `site/prompt_2026-12-25_answers_4.txt`): a setting thought to matter is in
   the file name, and the rest is not worried about. So a tape page has no
@@ -484,8 +505,8 @@ Always run from the repo root with the venv's interpreter.
   owner's account the likely reason is that the signal left the deck by
   S-Video, so its marks were in it before the device made component of it.
   Take a connection from the name, then from the owner's rule, and never
-  from the picture. (`sdivdeio` in two names is read as S-Video for its
-  letters alone.)
+  from the picture. (`sdivdeio` in two names is a misspelling of S-Video,
+  as the owner confirmed on 2026-12-25.)
 - **An answer is applied only to what it was asked about.** The owner's
   answers come numbered against a list of questions, some about one tape
   and some about the other. Where an answer is stretched to a case it was
@@ -576,8 +597,9 @@ Always run from the repo root with the venv's interpreter.
   said on 2026-12-25 that it is a Blackmagic Mini Converter Analog to SDI.
 - **Each recording's name on those pages opens a box of its settings**
   (`TapePages.tip`: the deck, each device and each setting in the signal's
-  order). A Part 1 box belongs to a device and gives its settings in Part
-  1's captures, so the tape pages do not use those. What a setting stands
+  order). The box on a page about the
+  chart belongs to a device and gives its settings in the chart's captures, so
+  the tape pages do not use those. What a setting stands
   for, where the words do not tell, is the owner's and is in the matrix
   (`settings_say`; `note` on a device), and the page's section "Settings
   named in the recordings" quotes the makers' manuals.
@@ -770,7 +792,9 @@ Always run from the repo root with the venv's interpreter.
 - The same holds for the tests: run in parts side by side, they fail by the
   dozen on the shared cache with nothing wrong in the code. Give each part its
   own with the plugin `tools/qa/own_media.py` (its header has the command)
-  and its own `--basetemp`. Four parts take about 10 minutes.
+  and its own `--basetemp`. Four parts take about 15 minutes. A run that is
+  stopped half way can leave an empty `.svg` in `media/texts/`, and whatever
+  draws those words next fails with "no element found": delete the empty file.
 - Manim `Text.text` has its spaces removed; the glyph list does not. Match
   letters to glyphs with `Text.original_text` (see `style.baseline_y`).
 - `Scene.wait()` is a frozen frame unless a mobject has an updater with a

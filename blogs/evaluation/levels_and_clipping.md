@@ -1,8 +1,8 @@
 # Levels: setup, gain and clipping
 
-*Analog video from the ground up. Measuring VCRs, TBCs and video processors, part 1.*
+*Analog video from the ground up. Measurements on a test chart.*
 
-Most of Part 1 is about fine detail and false color. This page is about
+Most of the measurements are about fine detail and false color. This page is about
 something plainer: how dark black is, how bright white is, and how strong the
 colors are. Faults of level are common in the table. Most of them can
 be put right after the recording is made. One kind cannot, and this page is
@@ -38,19 +38,17 @@ and the whole picture seems washed out. Nothing has been lost, though. Every
 level is still there, a fixed step higher than it should be, and lowering
 black by that step afterward puts it back.
 
-Whether this is how these three devices always behave, or a setting left in
-the wrong position, the recordings do not say. Their file names record no
-settings. Two of the three, the Panasonic ES35V and the DataVideo STC-100,
+Two of the three, the Panasonic ES35V and the DataVideo STC-100,
 reached the capture card through its analog component inputs, so their
 recordings also include whatever those inputs do to levels.
 
-On one other device it is known to be a setting: the Snell & Wilcox MACH
-HD's recordings were made with its "pedestal" setting on, and its black
-measures
+A setting alone can do this. The Snell & Wilcox MACH HD was recorded with its
+"pedestal" setting on, and its black measures
 {{span black snell-machhd/svideo snell-machhd/composite}}, which is as good
 as correct. With the setting off, the same device leaves black
 {{setting-span black cvbs_machhd-pedOff-combOff-accOff-ctiOff-nrOff svideo_machhd-pedOff-combOff-accOff-ctiOff-nrOff}}
-too high.
+too high, as {{page eval-one-setting "The effect of each setting, one at a time"}}
+shows.
 
 ## Gain: the span from black to white
 
@@ -104,8 +102,8 @@ For.A FA-9100, does not.
 The two that do are also the two recorded through the capture card's analog
 component inputs. The card's own S-Video input compresses white a little
 with no device in front of it, as the note above shows, and its component
-inputs were not measured on their own. So these recordings cannot say how
-much of that clipping belongs to each device and how much to the card.
+inputs were not measured on their own. That clipping may be the
+device's, the card's, or partly each.
 
 ## Color: gain, clipping and hue
 
@@ -158,14 +156,13 @@ This page cannot tell you:
 - **Whether a setting would cure it.** One unit of each device was recorded,
   at the settings named in its file name, and for several devices no setting
   is named.
-- **Whether a device would give the same level again.** The Snell & Wilcox
-  MACH HD was recorded more than once with the same named settings, and black
-  was not at the same level each time.
-  {{page eval-one-setting "The effect of each setting, one at a time"}} has
-  the figures. A level on this page belongs to a recording.
+- **Which level a device always gives.** A level on this page belongs to a
+  recording. The Snell & Wilcox MACH HD gave several, and
+  {{page eval-one-setting "The effect of each setting, one at a time"}} works
+  out which settings account for them.
 - **What happens above white.** The chart stays between black and white. Real
-  tapes often go past white, and how much room a device leaves up there is a
-  question for Part 2.
+  tapes often go past white, and how much room a device leaves up there is seen on real tapes, in
+  {{page tape-clipping "Black and white clipping on a home tape"}}.
 - **Whether two devices' faults are all their own.** The Panasonic ES35V
   and the DataVideo STC-100 were recorded through the capture
   card's analog component inputs, not as a digital signal. Their levels,

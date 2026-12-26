@@ -27,7 +27,7 @@ written). `site/site.yml` is the record; this table is the summary.
 | | Appendix B3, S-Video | `blogs/s_video/article.md` | live |
 | | Appendix C, Sending the picture through the air | `blogs/rf_broadcast/article.md` | live |
 | | Appendix D, Fitting a color picture onto tape | `blogs/color_under/article.md` | live |
-| Measuring VCRs, TBCs and video processors, Part 1 | The evaluation's own front page ("Overview of the measurements") | `blogs/evaluation/index.md` | live |
+| Measuring VCRs, TBCs and video processors: measurements on a test chart | The evaluation's own front page ("Overview of the measurements") | `blogs/evaluation/index.md` | live |
 | | The test: one chart, one generator, 34 captures | `blogs/evaluation/the_test.md` | live |
 | | Reading the measures | `blogs/evaluation/reading_the_measures.md` | live |
 | | Composite in: three ways to split color from brightness, measured | `blogs/evaluation/composite_decoding.md` | live (the pattern page) |
@@ -37,12 +37,12 @@ written). `site/site.yml` is the record; this table is the summary.
 | | S-Video in, and the capture card alone | `blogs/evaluation/s_video_and_the_capture_card.md` | live |
 | | All results | `blogs/evaluation/all_results.md` | live |
 | | Device settings in each capture | `blogs/evaluation/device_settings.md` | live |
-| Part 2: real tapes | The left edge of a home tape, path by path | `blogs/tape_comparison/left_edge.md` | live |
+| The same: comparisons on real tapes | The left edge of a home tape, path by path | `blogs/tape_comparison/left_edge.md` | live |
 | | Black and white clipping on a home tape | `blogs/tape_comparison/clipping.md` | live |
 | | A commercial tape, deck by deck | `blogs/tape_comparison/commercial_decks.md` | live |
 | | A commercial tape, processor by processor | `blogs/tape_comparison/commercial_processors.md` | live |
 | | Black and white clipping on a commercial tape | `blogs/tape_comparison/commercial_clipping.md` | live |
-| | Two ways to measure: a chart, and real footage with no reference | | planned |
+
 | Reference | Glossary | `blogs/reference/glossary.md` | live |
 | | NTSC in numbers | `blogs/reference/ntsc_numbers.md` | live |
 | | Sources | `blogs/reference/sources.md` | live |
@@ -312,18 +312,23 @@ videos on the share.
 ## The practical discussion of time base correctors
 
 The explainers teach the theory. The evaluation then asks what real machines
-do, in parts that must not be confused with each other.
+do, in two ways that must not be confused with each other. (They were called
+Part 1 and Part 2 until 2026-12-25, when the author asked for names that
+cannot be taken for the explainers' parts; older entries below keep the old
+words.)
 
-**Part 1 (written now): how a processor performs in ideal circumstances.**
+**Measurements on a test chart: how a processor performs in ideal
+circumstances.**
 Thirteen devices were handed a clean, stable test chart from a signal
 generator. This finds each one's ceiling: does it pass brightness and color
 faithfully, does it keep fine detail, does it add false color, dot crawl or
 color noise? It says nothing about time base correction, because a perfect
-signal has no timing errors. Every Part 1 page opens with a notice saying so;
+signal has no timing errors. Every page about the chart opens with a notice saying so;
 the build puts it there (`NOTICES` in `tools/sitegen/render.py`), so it
 cannot be left off.
 
-**Part 2 (begun 2026-12-24): how a processor performs on real tapes.** Its
+**Comparisons on real tapes (begun 2026-12-24): how a processor performs on
+them.** Its
 first pages are one scene of a home tape through three decks and a set of
 processors, compared by eye at the left edge of the picture, with clipping
 figures for the four recordings that could be measured. Their notice says
@@ -332,14 +337,14 @@ quality source followed the same day: one scene of a commercially made VHS
 tape, on four decks and from one deck through a set of processors (below,
 "The comparison on a commercial tape"). The low quality "wild" source of
 the first plan is the home tape: its owner said so on 2026-12-24, so no
-third tape is planned. Still planned:
-- A page on method: what a chart can measure and real footage cannot, and
-  the reverse (measures that need no reference).
+third tape is planned. A page on method (a chart against measures that need no
+reference picture) was named as planned here from the first plan on; it was
+this project's idea and not the author's, and it was dropped on 2026-12-25
+because the two ways above already say it.
 
-Part 2 pages carry their own notice (`tape-part-2` in `NOTICES`; a new
-tape may need its own), and each planned page will link back to the Part 1
-page that shows the same device's ceiling.
-Nothing in Part 1 may be worded as a forecast of Part 2.
+The tape pages carry their own notices (`home-tape` and `tape-commercial` in
+`NOTICES`; a new tape may need its own). Nothing about the chart may be
+worded as a forecast of what a device does with a tape.
 
 ## What every explainer page has
 
@@ -510,13 +515,6 @@ Rulings made while building it, for the author to overturn:
 - Which recordings to show. The switches in `recordings.yml` are a first
   guess from the owner's review of January 2026.
 
-- Whether the pedestal setting differed between the takes of the MACH HD
-  on the chart (`sw2_tpg21_cvbs_machhd-ctiOn-nrOn-syncOn` and its `_take2`,
-  and the same two by S-Video). They differ in black level by about what
-  that setting makes, and in gain by about twice as much as it makes, and no name
-  gives the setting. The page says only that
-  two recordings with the same settings differ by so much.
-
 **The other agents' data came on 2026-12-25** (the author's message:
 `site/prompt_2026-12-25_answers_8.txt`), as asked in
 `CLIPPING_DATA_NEEDED.md` and `TEST_PATTERN_DATA_NEEDED.md`:
@@ -594,6 +592,28 @@ Answered on 2026-12-25, fourth round (verbatim in
   tables and the sentence about the processors' default settings are gone
   from the tape pages. Part 1's pages were not asked about and are as they
   were (`device_settings.md` has a line of this kind).
+
+Answered on 2026-12-25, ninth round (verbatim in
+`site/prompt_2026-12-25_answers_9.txt`):
+
+- **The pedestal and Sync Mode of the MACH HD's recordings.** Where black is
+  raised, the pedestal setting is taken as off; the two recordings that named
+  no setting had Sync Mode off. Nine files were renamed, each with a line in
+  `source-history.csv`. Two that were second takes became `pedOn`, because
+  their black is not raised. The playback by the Red Pitaya was left alone.
+- **The gain behind the other difference in brightness**, taking it as
+  linear: 0.895, or -0.96 dB, in the dim recordings with Sync Mode on; 0.909,
+  or -0.83 dB, in the two with it off; 0.972, or -0.25 dB, in the second
+  takes. The unit's Contrast control has steps of 0.2 dB. It also puts black
+  where it was measured, except with Sync Mode off, where black is 0.8 IRE
+  lower than the gain alone gives. On the page: "Levels, color, noise and
+  scaling: the Snell & Wilcox MACH HD".
+- **`sdivdeio`** is a misspelling of S-Video.
+- **Say what is known, much less what is not.** The sentences that only named
+  a gap are gone from every page of measurements (style guide 9).
+- **The planned page on two ways to measure** is dropped.
+- **The overview lists both groups of pages in one way**, and the
+  measurements are not called Part 1 and Part 2.
 
 Answered on 2026-12-25, third round (verbatim in
 `site/prompt_2026-12-25_answers_3.txt`):

@@ -60,8 +60,8 @@ def test_the_build_has_no_problems(built):
 
 # ---- the notice --------------------------------------------------------------------
 
-NOTICE_SAYS = {"eval-part-1": ("perfect signal", "does not test time base correction"),
-               "tape-part-2": ("one scene of one home tape", "not a verdict on a device"),
+NOTICE_SAYS = {"test-chart": ("perfect signal", "does not test time base correction"),
+               "home-tape": ("one scene of one home tape", "not a verdict on a device"),
                "tape-commercial": ("one scene of one commercial tape", "not a verdict on a device", "no known-correct picture")}
 
 
@@ -69,7 +69,7 @@ def test_the_pages_of_the_commercial_tape_carry_its_notice_and_not_the_home_tape
     for page in ("tape-commercial-vcrs", "tape-commercial-processors", "tape-commercial-clipping"):
         assert site.pages[page].series == "tape-commercial"
     for page in ("tape-edge", "tape-clipping"):
-        assert site.pages[page].series == "tape-part-2"
+        assert site.pages[page].series == "home-tape"
 
 
 def test_every_page_of_a_series_opens_with_its_notice_and_no_other_page_has_one(site, built):
@@ -97,7 +97,7 @@ def test_every_page_of_a_series_opens_with_its_notice_and_no_other_page_has_one(
 def test_no_measured_figure_is_typed_into_an_evaluation_page(site):
     ev = evaldata.Evaluation.load(ROOT)
     for page in site.pages.values():
-        if page.series != "eval-part-1" or page.status != "published":
+        if page.series != "test-chart" or page.status != "published":
             continue
         allowed = ev.constants + (ev.landmarks if page.id == "eval-measures" else [])
         typed = evaldata.typed_figures((ROOT / page.source).read_text(encoding="utf-8"), allowed)
@@ -344,7 +344,7 @@ def test_no_page_counts_the_recordings_as_they_were_before_one_was_left_out(site
         assert not stale.search(text), (path.name, stale.search(text).group(0))
     assert f"{len(ev.captures)} captures" in site.pages["eval-test"].title
     shelf = next(s for s in site.shelves if any(p.id == "eval-test" for p in s.pages))
-    assert f"{ev.how_many('devices')} devices" in shelf.intro
+    assert f"{ev.how_many('devices')} devices" in shelf.intro.lower()
 
 
 # ---- the style guide's later entries (2026-12-25) ---------------------------------------------------
@@ -376,6 +376,57 @@ def test_a_summary_claims_no_more_than_is_true_and_leans_on_no_word_its_page_int
     alone = {page.id: page.summary for page in explainers(site) if page.label.startswith("Appendix")}
     for name in ("color", "broadcast"):                               # each summary is read alone: it says "analog"
         assert "analog" in alone[name], name
+
+
+def test_the_measurements_are_not_called_part_1_and_part_2(site, built):
+    """The explainers are Parts 1 to 3, so the measurements go by what they use: a test chart, or real tapes
+    (the owner, 2026-12-25; style guide 7)."""
+    for shelf in site.shelves:
+        if shelf.id not in ("evaluation", "real-tapes"):
+            continue
+        assert not re.search(r"\bpart [12]\b", shelf.title + shelf.intro, re.I)
+        for page in shelf.pages:
+            assert not page.label and not re.search(r"\bpart [12]\b", page.title + page.summary, re.I), page.id
+            soup = BeautifulSoup(page_file(built[0], page).read_text(encoding="utf-8"), "html.parser")
+            for link in soup.select('main a[href*="explainers/"], nav, .onward'):
+                link.decompose()                                      # a link to an explainer may say its number
+            assert not re.search(r"\bpart [12]\b", soup.select_one("main").get_text(" "), re.I), page.id
+
+
+def test_the_overview_lists_both_kinds_of_page_in_one_way(site, built):
+    """It had a bulleted list for one and the site's list of pages for the other (the owner, 2026-12-25)."""
+    soup = BeautifulSoup(page_file(built[0], site.pages["eval"]).read_text(encoding="utf-8"), "html.parser")
+    lists = soup.select("main .shelf-list")
+    assert len(lists) == 2
+    linked = [a["href"].rpartition("/")[2] for one in lists for a in one.select(".shelf-title a")]
+    wanted = [page.url.rpartition("/")[2] for shelf in site.shelves if shelf.id in ("evaluation", "real-tapes")
+              for page in shelf.pages if page.id != "eval" and page.status == "published"]
+    assert linked == wanted
+    assert [one.find_previous("h2").get_text(" ", strip=True) for one in lists] == [
+        "Measurements on a test chart", "Comparisons on real tapes"]
+    assert not soup.select("main .planned")
+
+
+def test_the_home_page_lists_the_overview_above_the_two_groups_it_introduces(site, built):
+    soup = BeautifulSoup(page_file(built[0], site.pages["home"]).read_text(encoding="utf-8"), "html.parser")
+    over = {a.get_text(" ", strip=True): a.find_previous(["h2", "h3"]).get_text(" ", strip=True)
+            for a in soup.select("main .shelf-title a")}
+    groups = {"evaluation": "Measurements on a test chart", "real-tapes": "Comparisons on real tapes"}
+    for shelf in site.shelves:
+        for page in shelf.pages if shelf.id in groups else ():
+            assert over[page.title] == (shelf.title if page.id == "eval" else groups[shelf.id]), page.id
+
+
+def test_the_measurement_pages_say_what_is_known(site):
+    """Style guide 9: no sentence whose only news is a gap. These are the phrases that were taken out."""
+    gap = re.compile(r"(?:is|are|was|were) not (?:known|recorded)|(?:is|are) unknown|cannot be told|cannot say|"
+                     r"(?:recordings|measurements|count|manual|list) (?:do|does) not (?:say|show) (?:how|what|which|where|why|whether)|"
+                     r"(?:leaves|is) unexplained|the (?:measurements|recordings|count) (?:do|does) not say", re.I)
+    pages = [page for shelf in site.shelves if shelf.id in ("evaluation", "real-tapes") for page in shelf.pages]
+    assert len(pages) == 15
+    for page in pages:
+        text = " ".join((ROOT / page.source).read_text(encoding="utf-8").split())
+        assert not gap.search(text), (page.id, text[max(0, gap.search(text).start() - 80):gap.search(text).end() + 40])
 
 
 def test_titles_carry_the_abbreviation_people_search_for(site):

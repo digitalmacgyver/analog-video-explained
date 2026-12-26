@@ -1,6 +1,6 @@
 # What "TBC on" does to a clean signal
 
-*Analog video from the ground up. Measuring VCRs, TBCs and video processors, part 1.*
+*Analog video from the ground up. Measurements on a test chart.*
 
 Many video processors have a switch or a menu entry named "TBC". From
 [part 3 of the explainers](../time_base_correction/article.md) you would
@@ -46,7 +46,7 @@ sits. The report's note on the first capture reads
 "{{m leitch-x50-2/composite position}}". The same holds on S-Video input.
 
 This is what the theory leads you to expect: a store that hands on what it
-was given. Why the picture moves sideways, the measurements do not say.
+was given.
 
 ### Harris X75-A3D: the combs go, and half the detail with them
 
@@ -147,8 +147,8 @@ has to be separated, so there is less for a setting to change.
 
 {{crops chroma_bursts leitch-x75-a3d-3/svideo leitch-x75-a3d-4/svideo label=c_m3db scale=1 caption="The chart's three bursts of color stripes, at 0.5, 1.0 and 1.5 MHz, through the Harris X75-A3D on S-Video with its TBC off and then on. With it on, the two finer bursts fade toward gray."}}
 
-The Leitch X75-PQM's S-Video captures hold a result the report leaves
-unexplained. On the moving zone plate they show {{m leitch-x75-1/svideo cc_moving}} false color,
+The Leitch X75-PQM's S-Video captures stand apart in one
+result. On the moving zone plate they show {{m leitch-x75-1/svideo cc_moving}} false color,
 with the setting off or on. Every other S-Video capture measures
 {{span cc_moving rows=svideo not=leitch-x75-1/svideo,leitch-x75-2/svideo}}.
 Something in that unit's S-Video path
@@ -187,16 +187,15 @@ X75-A3D's false color with the setting on is a line comb's, not a notch filter's
 - **On a clean signal, check what the setting costs before leaving it on.**
   On the Harris X75-A3D, on composite, off and on are the difference between the
   top of the table and the bottom.
-- **This page cannot say whether the cost is worth paying.** On a tape whose
+- **Whether the cost is worth paying depends on the tape.** On a tape whose
   timing wobbles, a corrector may be what makes the picture watchable at
   all, and a soft, steady picture beats a sharp one that tears. That trade
-  can only be judged on real tapes, which is what Part 2 is for.
+  is judged on real tapes, as
+  {{page tape-edge "The left edge of a home tape, path by path"}} does.
 
 ## Settings of each recording
 
 {{settings}}
 
-The Leitch X75-PQM's captures are named only for their TBC setting, so
-whether that unit has a comb filter that was not switched on is unknown.
 More settings of the Harris X50, the Harris X75-A3D and the DPS 470 are on
 {{page eval-one-setting "The effect of each setting, one at a time"}}.

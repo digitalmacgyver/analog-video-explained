@@ -1,10 +1,10 @@
 # The test: one chart, one generator, 34 captures
 
-*Analog video from the ground up. Measuring VCRs, TBCs and video processors, part 1.*
+*Analog video from the ground up. Measurements on a test chart.*
 
 To learn what a device does to a picture, give it a picture you know
 exactly, and compare what comes out. This page describes the picture, the
-wiring and the measuring behind every figure in Part 1.
+wiring and the measuring behind every figure from the chart.
 
 ## The signal chain
 
@@ -39,18 +39,18 @@ They show what the card does unaided, and they are the baseline in
 
 ## The test chart
 
-{{overview caption="Snell & Wilcox Test Chart #2 in its NTSC version: one frame as recorded through one of the devices on S-Video input, shown small. The numbers are the parts of the chart that Part 1 measures."}}
+{{overview caption="Snell & Wilcox Test Chart #2 in its NTSC version: one frame as recorded through one of the devices on S-Video input, shown small. The numbers are the parts of the chart that are measured."}}
 
 The chart is Snell & Wilcox Test Chart #2, a standard pattern of the
 company's TPG20 and TPG21 generators. Its makers describe it as "a general
 purpose TV test chart" for "testing signal processors, mixers, decoders,
 encoders, standard converters and display devices".[@chart2 p.1] It packs
-many small tests into one picture. These are the ones Part 1 uses. What each
+many small tests into one picture. These are the ones used here. What each
 part is comes from its makers' description.[@chart2 pp.1-3] What is read
 from it is the measuring software's choice, and is not always the use its
 makers had in mind.[@video-compare]
 
-| No. | Part of the chart | What it is | What Part 1 reads from it |
+| No. | Part of the chart | What it is | What is read from it |
 |---|---|---|---|
 | 1 | Frequency wedge | Upright stripes, finer down the picture, from 1.5 MHz to 5.5 MHz | How much fine brightness detail comes through |
 | 2 | Slanted and upright bursts | Stripes at 300 and 400 TV lines, upright and on the slant | Fine detail on the slant, and false color made from it |

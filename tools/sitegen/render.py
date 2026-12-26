@@ -34,20 +34,20 @@ class RenderError(ValueError):
     """An article asks for something that does not exist, or breaks a rule."""
 
 
-# The notice that opens every page of a series. Part 1 of the evaluation is a
-# test on ideal inputs, and no page of it may be read without knowing that.
-# Part 2's first pages are one scene of one tape, which no page of them may
-# be read as more than.
+# The notice that opens every page of a series. The test chart is an ideal
+# input, and no page about it may be read without knowing that. Each tape's
+# pages are one scene of one tape, and may not be read as more.
 NOTICES = {
-    "eval-part-1": (
-        "<strong>This is a test on a perfect signal.</strong> Every figure in Part 1 was measured on a "
+    "test-chart": (
+        "<strong>This is a test on a perfect signal.</strong> Every figure here was measured on a "
         "clean, stable test chart from a signal generator. It shows the ceiling of each device: how "
         "faithfully it passes brightness, color and fine detail when nothing is wrong with what it is given. "
         "<strong>It does not test time base correction.</strong> No tape was played, so there was no "
         "jitter, no dropout and no weak sync to put right. A device can lead these tables and cope badly "
-        "with a poor tape, and the reverse. What some of the same devices do with a real tape is Part 2."
+        "with a poor tape, and the reverse. The comparisons on real tapes "
+        "show what some of the same devices do with one."
     ),
-    "tape-part-2": (
+    "home-tape": (
         "<strong>This is one scene of one home tape.</strong> Each recording here is the same few seconds of the "
         "same VHS tape, played on one deck and passed through one chain of devices at the settings its name "
         "gives. A difference between two recordings belongs to those two recordings, on this tape. "

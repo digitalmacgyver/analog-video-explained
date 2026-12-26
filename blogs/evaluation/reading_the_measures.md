@@ -1,8 +1,8 @@
 # Reading the measures
 
-*Analog video from the ground up. Measuring VCRs, TBCs and video processors, part 1.*
+*Analog video from the ground up. Measurements on a test chart.*
 
-The tables in Part 1 give fifteen figures for every recording, in half a
+The tables of these measurements give fifteen figures for every recording, in half a
 dozen units. This page takes the units one at a time and shows what each
 looks like in a picture.
 
@@ -61,7 +61,7 @@ system, which is the same rule to within rounding.[@ennes p.64]
 
 {{examples mhz caption="Slices of the chart's frequency wedge. The stripes get finer as the frequency rises."}}
 
-Three landmarks come up on every page of Part 1.
+Three landmarks come up on every page about the chart.
 
 - **3.58 MHz (284 TV lines)** is the color ripple, which engineers call the
   **color subcarrier**.[@smpte170m p.7] Brightness detail near it is the

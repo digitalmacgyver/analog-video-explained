@@ -198,6 +198,14 @@ def files_now(history: Path) -> dict[str, str]:
                 if row["original_path"].rpartition("/")[0].endswith(CAPTURES_WERE_IN.rstrip("/"))}
 
 
+def names_now(history: Path) -> dict[str, str]:
+    """The name each renamed recording has now, by every name it had under sources/. A report made before a
+    renaming has the old one."""
+    recording = lambda path: re.sub(r"_[a-z]+\d*\.[a-z0-9]+$", "", path.rpartition("/")[2])
+    with Path(history).open(newline="", encoding="utf-8") as lines:
+        return {recording(row["original_path"]): row["recording"] for row in csv.DictReader(lines) if row["action"] == "renamed"}
+
+
 def device_index(files: list[str], captures: list[dict], devices: dict, now: dict[str, str] | None = None) -> str:
     """The recordings by the file names the report has, each with its device's name (the maker and model
     devices.yml gives), the settings its file name records, spelled out, and the name the file has `now`.
@@ -241,17 +249,19 @@ def device_index(files: list[str], captures: list[dict], devices: dict, now: dic
     return "\n".join(lines) + "\n"
 
 
-def by_setting(report: Path, devices: dict, captures: list[dict], now: dict[str, str]) -> dict:
+def by_setting(report: Path, devices: dict, captures: list[dict], now: dict[str, str], called: dict[str, str]) -> dict:
     """Every capture of the report of all of them, and its comparisons, as the site's page on one setting at
     a time needs them: a capture by its name under sources/ without the chart's and the generator's, its
-    settings spelled out by devices.yml, and the page name (`site`) of each that the other pages show."""
+    settings spelled out by devices.yml, and the page name (`site`) of each that the other pages show. `called`
+    gives the present name of a recording that was renamed after the report was made: two that the report took
+    for repeats of each other may differ in a setting now."""
     if str(ROOT / "tools") not in sys.path:
         sys.path.insert(0, str(ROOT / "tools"))
     import source_names
     label_of = {source_names.PROCESSORS[word].split(" (")[0].split(",")[0]: word for word in source_names.PROCESSORS}
     label_of = {label_of[name]: label for label, stated in devices["models"].items()
                 if (name := f"{stated['maker']} {stated['model']}") in label_of}
-    short = lambda recording: re.sub(r"^sw2_(tpg21_)?", "", recording)
+    short = lambda recording: re.sub(r"^sw2_(tpg21_)?", "", called.get(recording, recording))
     site = {}
     for cap in captures:
         file = next(new for old, new in now.items() if re.sub(r"^tpgsw2_", "", Path(old).stem.lower()) == cap["capture"])
@@ -286,11 +296,16 @@ def by_setting(report: Path, devices: dict, captures: list[dict], now: dict[str,
         a, b = (dict(map(tuple, found[one[which]]["settings"])) for which in ("first", "second"))
         control = next(control for control in a if a[control] != b[control])
         pairs.append({**one, "device": found[one["first"]]["device"], "control": control, "from": a[control], "to": b[control]})
+    twice = [compared(pair) for pair in said["repeats"]["pairs"]]
+    same = [pair for pair in twice if found[pair["first"]]["settings"] == found[pair["second"]]["settings"]]
+    moved = lambda key: [abs(pair["changes"][key]["change"]) for pair in same if pair["changes"][key]["change"] is not None]
     frames = said["frames"]["captures"]
     return {"report": {"made": "2026-12-25", "captures": len(found), "frame": FRAME,
                        "code": "https://github.com/digitalmacgyver/video-compare"},
             "captures": found, "pairs": pairs,
-            "repeats": {"pairs": [compared(pair) for pair in said["repeats"]["pairs"]], "largest": said["repeats"]["largest"]},
+            "repeats": {"pairs": same, "largest": {key: max(moved(key), default=None) for key in said["repeats"]["largest"]}},
+            # apart in the pedestal by their names, and in the brightness gain by much more than that makes
+            "level_too": [pair for pair in twice if pair not in same],
             "idle": said["comb_with_nothing_to_do"]["largest"],
             "frames": {"captures": len(frames), "each": len(frames[0]["frames"]), "largest": said["frames"]["largest_range"]},
             "noise": said["noise"], "source": [compared(pair) for pair in said["source"]]}
@@ -426,15 +441,18 @@ def main(argv: list[str] | None = None) -> int:
         ours = json.loads((DATA / "captures.json").read_text(encoding="utf-8"))["captures"]
         devices = yaml.safe_load((DATA / "devices.yml").read_text(encoding="utf-8"))
         shown = [cap for cap in ours if cap["device"].partition(" (")[0] not in (devices.get("left_out") or {})]
-        out = by_setting(EVERY, devices, shown, files_now(HISTORY))
+        called = names_now(HISTORY)
+        out = by_setting(EVERY, devices, shown, files_now(HISTORY), called)
         text = json.dumps(out, indent=1, ensure_ascii=False)
         if "/wintmp" in text or "/home/" in text:
             raise SystemExit("a local path got into the figures")
         SETTINGS.mkdir(parents=True, exist_ok=True)
         (SETTINGS / "settings.json").write_text(text + "\n", encoding="utf-8")
         (SHARE / "by_setting").mkdir(parents=True, exist_ok=True)
+        before = {new: old for old, new in called.items() if (EVERY / f"{old}_{SETTING_CROPS[0]}.png").exists()}
         for name in out["captures"]:
             full = ("sw2_" if name.startswith("redpitaya_") else "sw2_tpg21_") + name
+            full = before.get(full, full)                  # the report's pictures have the names of its day
             for kind in SETTING_CROPS:
                 shutil.copyfile(EVERY / f"{full}_{kind}.png", SHARE / "by_setting" / f"{name}_{kind.replace('overview_', '')}.png")
         print(f"{len(out['captures'])} captures, {len(out['pairs'])} pairs one setting apart -> {SETTINGS / 'settings.json'}")

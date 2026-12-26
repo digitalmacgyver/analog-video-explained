@@ -1,4 +1,4 @@
-/* The comparison of two recordings side by side (the pages of Part 2 that compare recordings of a tape).
+/* The comparison of two recordings side by side (the pages that compare recordings of a tape).
 
    Each side is a small video of the same pictures. This keeps the two on the same picture: one set of
    controls plays, stops and steps both, and whichever recording a side is changed to takes up where the

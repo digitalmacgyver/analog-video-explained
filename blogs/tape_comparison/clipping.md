@@ -1,6 +1,6 @@
 # Black and white clipping on a home tape
 
-*Analog video from the ground up. Measuring VCRs, TBCs and video processors, part 2.*
+*Analog video from the ground up. Comparisons on real tapes.*
 
 A device that takes in analog video has to fit it into a fixed range of
 numbers. Whatever is darker than the bottom of that range, or brighter than
@@ -17,8 +17,8 @@ can be compared here.
 ## Purpose of the comparison: detail kept, not correct brightness
 
 The question on this page is not which recording has the correct
-brightness. For a home tape nobody knows what that is, and it matters less
-than it may seem. A picture that is too dark or too bright, but whole, can
+brightness. A home tape has no perfect copy to compare with, and correct
+brightness matters less than it may seem. A picture that is too dark or too bright, but whole, can
 be put right later by a colorist or a restorer. Every shade is still there,
 only in the wrong place. A shade that was cut off during the capture is
 gone, and no later work brings it back.
@@ -156,7 +156,7 @@ Most of the others are much closer to each other.
 **The loss can differ more than the level does.** In the charts, the
 recordings of the AG-1980 through the Snell & Wilcox MACH HD have about one
 hundredth of the picture stuck at black. In every other take of the same paths
-next to nothing is. The recordings do not show why.
+next to nothing is.
 
 So a difference between two paths that is no larger than these may be nothing
 more than a difference between two takes. The next section goes by that.
@@ -176,12 +176,12 @@ the largest difference between two takes of one path, and no path went the
 other way. On all of them more of the picture was stuck at black, and on none
 was more stuck at white.
 
-**On the AG-1980 no effect can be told.** On its
+**On the AG-1980 the change is no larger than between two takes.** On its
 {{tape-count pairs ag1980 words}} paths the change runs from
 {{tape-change ag1980 middle}} points. Two takes of one path can differ by more
 than that.
 
-**On the JVC SRMV50 none can be told either.** One path was recorded both
+**The same holds for the JVC SRMV50.** One path was recorded both
 ways, and the picture sits {{tape-change srmv50 middle rise}} points higher with
 the corrector on. But the two takes of that path with the corrector on differ by
 more. What they share is that nothing is stuck at black in either, where
@@ -233,8 +233,8 @@ the end of its range is lost, although neither device is faulty.
   corrector on or off moved the middle level far less than switching the
   AG-DS555's did.
 
-**What it leaves open.** Nobody measured the sync pulses of these signals,
-or the gain of the devices that took them in. In the pairs marked in the
+**It is an explanation and not a measurement.** No sync pulse was measured.
+In the pairs marked in the
 table the deck's noise reduction was changed as well. And on
 {{page tape-commercial-clipping "the commercial tape"}} the corrector of
 the same model of deck moved the picture up instead of down, so the
@@ -284,8 +284,7 @@ sends.
 the Snell & Wilcox MACH I M.Sc and the Leitch X75-PQM the signal went by
 composite. The picture then takes up far less of the range than it does from
 the MACH I M.Sc by SDI. Nothing is stuck, and the contrast has to be put back
-later. The recordings do not show whether the device that sent the signal or
-the one that took it in made the difference.
+later.
 
 ## Interpretation of the figures
 
@@ -317,8 +316,8 @@ above, and the report was made from those.
 
 This page cannot tell you:
 
-- **Whether the loss can be seen**, or where in the picture it is. No
-  picture of the stuck samples has been made.
+- **Whether the loss can be seen.** The count is of samples, not of visible
+  damage.
 - **What was lost early in a chain.** The count finds picture stuck at the
   end of the finished recording. If one device cut the picture and the next
   one changed its level, the cut may no longer show as a pile.

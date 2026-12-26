@@ -504,7 +504,7 @@ class Matrix:
             return f"{model['maker']} {model['model']}".strip()
         if stated.get("deck"):
             return self.deck_name(stated["deck"])
-        if stated.get("maker"):                              # a device that is in no recording of Part 1
+        if stated.get("maker"):                              # a device that is in no recording of the chart
             return f"{stated['maker']} {stated['model']}".strip()
         return str(stated["name"])
 

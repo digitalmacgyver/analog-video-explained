@@ -1,4 +1,4 @@
-"""The website's build: sources, citations, links, placeholders and the Part 1 notice.
+"""The website's build: sources, citations, links, placeholders and the notice on the chart's pages.
 
 Each test builds a tiny site in a temporary folder, so none of them needs the
 share or the real articles.
@@ -37,7 +37,7 @@ shelves:
         slug: explainers/color-on-one-wire
         source: blogs/ntsc_color/article.md
         summary: A ripple on the brightness.
-  - id: eval-part-1
+  - id: evaluation
     title: Measuring processors
     pages:
       - id: eval-composite
@@ -45,7 +45,7 @@ shelves:
         slug: evaluation/composite-decoding
         source: blogs/evaluation/composite.md
         summary: Three decoders.
-        series: eval-part-1
+        series: test-chart
       - id: eval-good-tape
         title: A well mastered tape
         slug: evaluation/a-well-mastered-tape
@@ -342,7 +342,7 @@ def test_a_placeholder_can_carry_its_own_words(tmp_path):
     assert soup.find("a").get_text() == "the measurements"
 
 
-# ---- the notice on Part 1 pages ----------------------------------------------------
+# ---- the notice on the pages about the chart ----------------------------------------------------
 
 def test_part_1_pages_carry_the_notice_and_others_do_not(tmp_path):
     out, _ = rendered(tmp_path, "# Composite in\n\nFirst paragraph.\n", page_id="eval-composite")

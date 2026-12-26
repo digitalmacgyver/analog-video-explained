@@ -28,7 +28,7 @@ from .sources import ACCESS, HOST_KINDS, Source, load_sources, refused
 ACT_NAMES = {"hook": "Opening", "capstone": "All together"}
 NAV = [("Explainers", "index.html#explainers"), ("Measurements", "index.html#measuring-vcrs-tbcs-and-video-processors"),
        ("Reference", "index.html#reference")]
-NAV_SHELF = {"Explainers": ("explainers",), "Measurements": ("evaluation", "evaluation-part-2", "eval-part-1"),
+NAV_SHELF = {"Explainers": ("explainers",), "Measurements": ("evaluation", "real-tapes"),
              "Reference": ("reference",)}
 
 
@@ -183,9 +183,13 @@ class Builder:
         shelf = next((s for s in self.site.shelves if s.id == (args[0] if args else "")), None)
         if shelf is None:
             raise render.RenderError(f"{ctx.page.id}: {{{{shelf}}}} names a shelf that is not in site.yml")
+        # "first" is the page that introduces a shelf, on its own; "rest" is the shelf without it.
+        parts = {(): shelf.pages, ("first",): shelf.pages[:1], ("rest",): shelf.pages[1:]}
+        if tuple(args[1:]) not in parts:
+            raise render.RenderError(f"{ctx.page.id}: {{{{shelf {shelf.id}}}}} takes first, rest or nothing more")
         pictures = any(p.video for p in shelf.pages)
         items = []
-        for p in shelf.pages:
+        for p in parts[tuple(args[1:])]:
             if p.status == "draft" or p.id == ctx.page.id:
                 continue
             label = f'<span class="shelf-label">{escape(p.label)}</span>' if p.label else ""
@@ -335,7 +339,8 @@ class Builder:
             return page.label
         if page.title == shelf.title:
             return ""
-        return f"{shelf.title}, {page.label}" if page.label else shelf.title
+        # The pages about the chart stand on one shelf with the overview of all the measurements.
+        return "Measurements on a test chart" if page.series == "test-chart" else shelf.title
 
     def _write(self, page: config.Page) -> None:
         # An evaluation page's own text names devices too: each gets the box of settings its tables give it.

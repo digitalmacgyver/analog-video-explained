@@ -1,14 +1,14 @@
 # Device settings in each capture
 
-*Analog video from the ground up. Measuring VCRs, TBCs and video processors, part 1.*
+*Analog video from the ground up. Measurements on a test chart.*
 
-Each recording in Part 1 is named for the device it passed through, and its
+Each recording of the test chart is named for the device it passed through, and its
 file name records how some of that device's controls were set. This page
 lists those settings for every recording. For each control it then says
 what the control does, in the words of the device's own manual where a
 manual could be found.
 
-It is a reference page. The findings are on the other pages of Part 1, and
+It is a reference page. The findings are on the other pages about the chart, and
 {{page eval-results "All results"}} has every figure.
 
 ## Where the settings and the descriptions come from
@@ -31,8 +31,8 @@ do. What a setting did to the test chart is on the other pages, and
 {{page eval-tbc-on "What \"TBC on\" does to a clean signal"}} compares the
 devices that were recorded at more than one group of settings.
 
-A file name records a few controls out of the many each device has. How the
-rest were set is not recorded.
+The manuals were chosen by model, and a unit may run another version of its
+software than its manual describes.
 
 ## Settings recorded in the file names
 
@@ -46,7 +46,7 @@ them.
 
 ## Blackmagic Design DeckLink Studio 4K
 
-This is the capture card. It recorded every capture in Part 1. In the two
+This is the capture card. It recorded every capture of the chart. In the two
 captures named "alone" it was also the only device, and the generator fed
 its analog inputs directly. Those two file names record one setting.
 
@@ -118,11 +118,7 @@ file names are read as those two.[@dps-470-manual pp.27-28; @dps-470-manual p.32
 The manual's list of specifications repeats the brochure's three figures
 for frequency response.[@dps-470-manual p.42]
 
-The manual leaves several things unsaid. It does not say what the time
-constant is, or what either TBC Mode does to the picture. It does not say
-whether TBC Mode has any effect while Sync Mode is at Synchronizer, which
-is how the first group of these captures was made. And the Sync Mode menu
-has a third choice, which leaves the decision to the unit: "Auto-Switch:
+The Sync Mode menu has a third choice, which leaves the decision to the unit: "Auto-Switch:
 will sense the incoming composite video signal and select Synchronizer or
 TBC setting automatically."[@dps-470-manual p.28] The file names record a
 mode for each capture, so for these captures the mode is taken to have been
@@ -142,15 +138,13 @@ of the unit is off. The Composite Input must be a stable, RS-170A signal
 feed)."[@leitch-dps-575-manual p.85] And: "In TBC mode, generally used for
 heterodyned signals from sources such as a VTR, the unit time base corrects
 the Composite Input signal."[@leitch-dps-575-manual p.85] That is a
-different unit. The DPS 470's own manual does not say this of its Sync
-Mode.
+different unit.
 
 ## Harris X50
 
 {{settings Leitch-X50}}
 
-The Harris X50's manual explains no menu setting. It says where the
-settings are listed: "Complete lists of basic and advanced control
+The Harris X50's manual says where its settings are listed: "Complete lists of basic and advanced control
 parameters are available in the Harris Infrastructure and Networking
 Documentation and Product Resources DVD."[@harris-x50-manual p.38] The
 entries below quote the list of advanced controls on that disc. For each
@@ -200,20 +194,17 @@ the choice the unit is delivered with.
   combing."[@harris-x75-param-list p.116] The choices are "On" and "Off",
   and "On" is the one the unit is delivered with.
 - **Frame Comb: Off.** The same setting, turned
-  off.[@harris-x75-param-list p.116] The list does not say what the unit
-  does in its place.
+  off.[@harris-x75-param-list p.116]
 - **Field Comb: On.** "Controls the activation of field
   combing."[@harris-x75-param-list p.117] The choices are "On" and "Off",
   and "On" is the one the unit is delivered with.
 - **Field Comb: Off.** The same setting, turned
-  off.[@harris-x75-param-list p.117] The list does not say what the unit
-  does in its place.
+  off.[@harris-x75-param-list p.117]
 - **Line Comb: On.** "Controls the activation of line
   combing."[@harris-x75-param-list p.117] The choices are "On" and "Off",
   and "On" is the one the unit is delivered with.
 - **Line Comb: Off.** The same setting, turned
-  off.[@harris-x75-param-list p.117] The list does not say what the unit
-  does in its place.
+  off.[@harris-x75-param-list p.117]
 - **TBC Mode: On.** "Specifies whether or not the analog input signal is to
   be time base corrected by the unit's TBC
   circuitry."[@harris-x75-param-list p.119] The choices are "Auto", "On"
@@ -252,8 +243,7 @@ differ in their levels and in the detail of their color.
 [S-Video input: the same devices](what_tbc_on_changes.md#s-video-input-the-same-devices)
 has the figures.
 
-The manual quoted is of July 2006 and the list of December 2009. Which
-version of its software this unit runs was not recorded.
+The manual quoted is of July 2006 and the list of December 2009.
 
 ## Leitch X75-PQM
 
@@ -279,8 +269,7 @@ is selected."[@leitch-x75-manual p.84]
 
 The list gives this module's decoder settings of its own. Among them are
 "3D Comb Decoder" and "Chroma Decoder", and the choices of the second are
-"2D Adaptive" and "Notch".[@harris-x75-param-list p.139] None of them is in
-a file name, so how they were set is not known.
+"2D Adaptive" and "Notch".[@harris-x75-param-list p.139]
 
 Each of the two groups of settings was recorded on both inputs.
 [Leitch X75-PQM: a hole at the color ripple's frequency](what_tbc_on_changes.md#leitch-x75-pqm-a-hole-at-the-color-ripples-frequency)
@@ -295,9 +284,7 @@ what was measured on S-Video.
 The marks in the file names are controls of the unit. The names used here are
 the manual's. All but the last act on its analog input. The manual quoted is
 the one for Version 4 of the unit, and the manual for Version 3 describes
-those five controls in the same words. Which version this unit is was not
-recorded, and by the owner's account nothing on its outside tells the two
-apart.
+those five controls in the same words.
 
 - **Analog pedestal in: On.** "Selecting this option allows the composite
   source (NTSC only) to be treated as if a pedestal is
@@ -340,32 +327,17 @@ apart.
   giving transparent operation while using the unit as a synchronizer. This
   control is only effective if the input and output formats are
   identical."[@snell-mach-hd p.37]
+- **Sync Mode: Off.** The same setting, turned off, which leaves the scaling
+  filters in the path of the picture.[@snell-mach-hd p.37]
 
 The manual describes its comb filter in two ways. The entry above calls it
 a "5-line adaptive 2Dcomb filter". The list of specifications in the same
 manual gives the analog video input a "3D adaptive comb
-filter".[@snell-mach-hd p.12] The manual does not say how the two fit
-together. [The frame comb: clean while nothing moves](composite_decoding.md#the-frame-comb-clean-while-nothing-moves)
+filter".[@snell-mach-hd p.12] [The frame comb: clean while nothing moves](composite_decoding.md#the-frame-comb-clean-while-nothing-moves)
 has what was measured.
-
 
 ## Devices with no setting recorded
 
-The file names of these devices' recordings hold no mark of a setting, so
-how their controls were set is not known.
+The file names of these devices' recordings hold no mark of a setting.
 
 {{devices none}}
-
-## Limitations
-
-This page cannot tell you:
-
-- **How any control that is not in a file name was set.** Each device has
-  many more controls than its file name mentions.
-- **What a setting did to the picture.** A manual describes what a control
-  is for. The measurements are on the other pages of Part 1.
-- **Whether a manual describes this very unit.** The manuals were chosen by
-  model. A unit's software version, and any options fitted to it, were not
-  recorded, and a manual's edition may be older or newer than the unit.
-- **Anything a manual does not say.** Where a manual is silent, this page
-  is silent too, and says so.

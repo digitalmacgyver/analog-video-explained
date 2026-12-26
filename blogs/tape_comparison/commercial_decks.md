@@ -1,8 +1,9 @@
 # A commercial tape, deck by deck
 
-*Analog video from the ground up. Measuring VCRs, TBCs and video processors, part 2.*
+*Analog video from the ground up. Comparisons on real tapes.*
 
-The first pages of Part 2 watch the left edge of a home recording. This
+{{page tape-edge "The left edge of a home tape"}} watches the edge of a home
+recording. This
 page and the next use another kind of tape: a VHS copy of a feature film,
 as it was sold. The recordings' owner chose it as a high quality,
 professionally produced source. A tape like that asks a different question
@@ -119,14 +120,12 @@ professionally made.
 {{tape-fact deck-names}}. Each has a time base corrector of its own that
 can be switched off, and a recording's name says which way it was set. Some
 names give another setting of the deck as well, and the table shows it. By
-the owner's account each recording is a separate playback of the tape. How
-many times the tape had been played before is not known.
+the owner's account each recording is a separate playback of the tape.
 
 **The path.** It is the same for every recording: the deck's S-Video output
 to the S-Video input of the capture card, a Blackmagic Design DeckLink
 Studio 4K, with nothing between them. The card's own conversion of an
-S-Video signal is therefore in every recording alike. Part 1 measured that
-conversion on a test chart, in
+S-Video signal is therefore in every recording alike. That conversion was measured on a test chart, in
 {{page eval-svideo "S-Video in, and the capture card alone"}}.
 
 {{tape-recordings}}
@@ -190,8 +189,7 @@ Nothing else about how a deck was set is recorded.
   names have two of them. Of Auto the manual says "It automatically adjusts
   the picture quality."[@jvc-hr-s9600u-manual p.28] Of Edit it says "EDIT:
   Select when you dub tapes."[@jvc-hr-s9600u-manual p.28] To dub a tape is
-  to copy it onto another. The manual does not say what Edit does to the
-  picture.
+  to copy it onto another.
 - **Digital R3, on the JVC HR-S9600U.** "Digital R3 picture system applies
   edge correction to the luminance signal to enhance
   detail."[@jvc-hr-s9600u-manual p.34] The luminance signal is the
@@ -209,7 +207,7 @@ Nothing else about how a deck was set is recorded.
   Blackmagic Design DeckLink Studio 4K. By the owner's account its Pedestal
   setting was on wherever a name does not say, and
   [Blackmagic Design DeckLink Studio 4K](../evaluation/device_settings.md#blackmagic-design-decklink-studio-4k)
-  on Part 1's page of settings says what that setting is.
+  says what that setting is.
 
 ## Preparation of the clips
 
@@ -244,8 +242,7 @@ of them {{tape-fact still-kilobytes}}.
 Compressing video carries a risk: some of what you see in a clip may come
 from the compression and not from the recording. Fine grain and faint
 texture are what it changes first, and they are among the things a
-comparison of decks is about. What the compression did to these clips was
-not measured.
+comparison of decks is about.
 
 So the two kinds of picture are for different things. A clip shows what
 moves: whether the picture holds still, and how its grain and its colors
@@ -262,8 +259,7 @@ This page cannot tell you:
 - **How any deck does on another tape.** This is one scene of one tape. A
   worn tape, or a recording from a home camera, may put the decks in a
   different order.
-- **What the tape itself holds.** Part 1 had a perfect copy of its test
-  chart to compare with. There is none of this scene. A picture that looks
+- **What the tape itself holds.** The test chart has a perfect copy to compare with, and this scene has none. A picture that looks
   sharper or cleaner is easier to watch, and nothing here shows that it is
   closer to what is on the tape.
 - **Why two recordings differ.** Each recording is a playback of its own,

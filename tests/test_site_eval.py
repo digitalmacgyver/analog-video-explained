@@ -199,7 +199,7 @@ def test_the_placeholders_render_inside_an_article(tmp_path, ev):
     (tmp_path / "site" / "sources").mkdir(parents=True)
     (tmp_path / "site" / "site.yml").write_text(
         "title: T\nshelves:\n  - id: eval\n    title: E\n    pages:\n"
-        "      - {id: a, title: A, slug: evaluation/a, source: blogs/evaluation/a.md, series: eval-part-1}\n")
+        "      - {id: a, title: A, slug: evaluation/a, source: blogs/evaluation/a.md, series: test-chart}\n")
     (tmp_path / "blogs" / "evaluation").mkdir(parents=True)
     (tmp_path / "blogs" / "evaluation" / "a.md").write_text(
         "# A\n\nIt fell to {{m leitch-x75-2/composite luma_m6db}}.\n\n{{results rows=svideo cols=hue}}\n")
@@ -287,7 +287,7 @@ def test_the_overview_numbers_each_part_and_names_it_in_words(tmp_path, ev):
     (tmp_path / "site" / "sources").mkdir(parents=True)
     (tmp_path / "site" / "site.yml").write_text(
         "title: T\nshelves:\n  - id: eval\n    title: E\n    pages:\n"
-        "      - {id: a, title: A, slug: evaluation/a, source: blogs/evaluation/a.md, series: eval-part-1}\n")
+        "      - {id: a, title: A, slug: evaluation/a, source: blogs/evaluation/a.md, series: test-chart}\n")
     (tmp_path / "blogs" / "evaluation").mkdir(parents=True)
     (tmp_path / "blogs" / "evaluation" / "a.md").write_text('# A\n\n{{overview caption="One frame."}}\n')
     site = config.load_site(tmp_path)
@@ -342,7 +342,7 @@ def test_the_examples_of_a_unit_are_a_row_of_labeled_pictures(tmp_path, ev):
     (tmp_path / "site" / "sources").mkdir(parents=True)
     (tmp_path / "site" / "site.yml").write_text(
         "title: T\nshelves:\n  - id: eval\n    title: E\n    pages:\n"
-        "      - {id: a, title: A, slug: evaluation/a, source: blogs/evaluation/a.md, series: eval-part-1}\n")
+        "      - {id: a, title: A, slug: evaluation/a, source: blogs/evaluation/a.md, series: test-chart}\n")
     (tmp_path / "blogs" / "evaluation").mkdir(parents=True)
     (tmp_path / "blogs" / "evaluation" / "a.md").write_text('# A\n\n{{examples db caption="Drawn, not recorded."}}\n')
     site = config.load_site(tmp_path)
@@ -408,7 +408,7 @@ def test_the_figures_are_offered_as_a_file_a_reader_can_take(tmp_path, ev):
     (tmp_path / "site" / "sources").mkdir(parents=True)
     (tmp_path / "site" / "site.yml").write_text(
         "title: T\nshelves:\n  - id: eval\n    title: E\n    pages:\n"
-        "      - {id: a, title: A, slug: evaluation/a, source: blogs/evaluation/a.md, series: eval-part-1}\n")
+        "      - {id: a, title: A, slug: evaluation/a, source: blogs/evaluation/a.md, series: test-chart}\n")
     (tmp_path / "blogs" / "evaluation").mkdir(parents=True)
     (tmp_path / "blogs" / "evaluation" / "a.md").write_text('# A\n\nTake {{data "the figures as a file"}}.\n')
     site = config.load_site(tmp_path)

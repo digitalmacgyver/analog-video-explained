@@ -72,7 +72,7 @@ CROPS = {
     "diagonals": "the diagonal bursts",
     "frame": "the whole chart",
 }
-# The parts of the chart that Part 1 measures, and where each is in the frame (fractions across and down).
+# The parts of the chart that are measured, and where each is in the frame (fractions across and down).
 # A number is put beside its part, on plain gray, not on top of it.
 PARTS = [
     ("Frequency wedge", [(0.715, 0.495)]),

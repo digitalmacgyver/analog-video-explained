@@ -1,9 +1,9 @@
 # The effect of each setting, one at a time
 
-*Analog video from the ground up. Measuring VCRs, TBCs and video processors, part 1.*
+*Analog video from the ground up. Measurements on a test chart.*
 
 Two recordings of the test chart can differ in several settings at once, and
-then nobody can say which setting made the difference. This page has only
+then the difference belongs to all of them together. This page has only
 recordings that differ in one. It also has some that differ in none, which
 show how large a difference has to be before it means anything.
 
@@ -13,14 +13,19 @@ control is for in the words of its device's manual.
 
 ## The recordings compared
 
-The chart was recorded {{setting-count captures}} times. The other pages of
-Part 1 show {{setting-count shown words}} of these recordings, and the
+The chart was recorded {{setting-count captures}} times. The other pages
+about the chart show {{setting-count shown words}} of these recordings, and the
 {{setting-count more words}} that this page adds were made with the same
 generator and measured in the same way. They are of four devices, recorded
 again and again with their settings changed. In
 {{setting-count pairs}} pairs of recordings the file names give the same
 device, the same input and the same settings, except for one. Those pairs
 are the subject of this page.
+
+The file names give the settings. On the Snell & Wilcox MACH HD, where a
+recording was not labeled with its pedestal setting or its Sync Mode, those
+two are read from the picture: a pedestal left in raises black, and the
+unit's scaling filters soften detail from line to line.
 
 ## The size of a difference that means something
 
@@ -38,32 +43,25 @@ changed. The table gives the most by which each figure differed in each.
   brightness and color come in on separate wires, and a comb filter has
   nothing to separate. Switching the Harris X50's on and off there gave two
   recordings as alike as two frames of one.
-- **Same settings twice.** The Snell & Wilcox MACH
-  HD was recorded twice at the same named settings,
-  {{setting-count repeats words}} times over. These are much further apart.
-  What differed between them is not known.
+- **Same settings twice.** The Snell & Wilcox MACH HD was recorded twice on
+  composite with the same settings in the name. Only the brightness gain is
+  far apart, by {{changed cvbs_machhd-pedOn cvbs_machhd-pedOn_take2 luma_gain size}}.
+  A small turn of
+  [its Contrast control](#levels-color-noise-and-scaling-the-snell--wilcox-mach-hd)
+  would make that difference.
 
-{{setting-crops levels cvbs_machhd-ctiOn-nrOn-syncOn cvbs_machhd-ctiOn-nrOn-syncOn_take2 label=black scale=0.9 caption="The chart's white, gray and black cells in two recordings of one device with the same named settings. In the first, black is gray and white is dull."}}
+{{setting-crops levels cvbs_machhd-pedOn cvbs_machhd-pedOn_take2 label=luma_gain scale=0.9 caption="The chart's white, gray and black cells in two recordings of one device with the same named settings. White is duller in the first."}}
 
-**Levels need the most care.** In two of the three pairs black moved by up to
-{{changed svideo_machhd-ctiOn-nrOn-syncOn svideo_machhd-ctiOn-nrOn-syncOn_take2 black size}},
-and in all three the distance from black to white changed by
-{{changed cvbs_machhd-pedOn cvbs_machhd-pedOn_take2 luma_gain size}} or more.
-False color on still detail, and hue, hardly moved.
-
-These pairs suggest how to read a difference between any two recordings of
-the chart:
+This is how to read a difference between any two recordings of the chart:
 
 1. **No larger than the first two columns:** it means nothing.
-2. **Larger than those, and no larger than the third:** the two recordings do
-   differ, but two recordings of one device at the same settings have
-   differed by as much. It is no evidence that one device, or one setting, is
-   better than another.
-3. **Larger than all three:** something in how the devices were working was
-   different.
+2. **Larger than those, and no larger than the third:** the two recordings
+   differ, by no more than two recordings of one device at the same settings
+   did. It is no evidence that one device, or one setting, is better.
+3. **Larger than all three:** the devices were working differently.
 
-The third column rests on three pairs through one device, so it is a guide
-and not a limit.
+The third column rests on one pair through one device, so it is a guide and
+not a limit.
 
 In the tables below, a change is given as the figure before and the figure
 after. "Same" means that the figure moved no more than it does between the
@@ -149,9 +147,10 @@ head switch VCRs".[@dps-470-manual p.32] There is no deck here. On S-Video
 neither setting moves a figure in the table by more than one in its last
 digit.
 
-## Pedestal, color gain, color edges and noise reduction
+## Levels, color, noise and scaling: the Snell & Wilcox MACH HD
 
-The Snell & Wilcox MACH HD has a setting for each of these.
+This unit was recorded with its pedestal, color gain (ACC), color edges (CTI)
+and noise reduction (NR) switched one at a time.
 
 {{one-setting machhd:ped machhd:acc machhd:cti machhd:nr in=composite cols=black,luma_gain,c_gain,c_m3db}}
 
@@ -170,6 +169,27 @@ The Snell & Wilcox MACH HD has a setting for each of these.
 - **Analog NR.** The noise reduction changes nothing here. The chart comes
   clean from its generator, so there is hardly any noise to reduce.
 
+Two more controls show in the recordings:
+
+- **Contrast.** This control scales the brightness up or down, "in 0.2dB
+  steps".[@snell-mach-hd p.32] The setting that would give the measured brightness can be worked
+  out, taking the control as one gain for the whole signal. With the pedestal off and Sync Mode on, the picture has
+  {{gain cvbs_machhd-pedOff-ctiOn-nrOn-syncOn cvbs_machhd-pedOff-combOff-accOff-ctiOff-nrOff}} of the brightness it has in the recording above with the
+  pedestal off. That is a gain of {{gain cvbs_machhd-pedOff-ctiOn-nrOn-syncOn cvbs_machhd-pedOff-combOff-accOff-ctiOff-nrOff db}}, and the nearest step
+  of the control is {{gain cvbs_machhd-pedOff-ctiOn-nrOn-syncOn cvbs_machhd-pedOff-combOff-accOff-ctiOff-nrOff step}}. The same gain should bring black from
+  {{setting cvbs_machhd-pedOff-combOff-accOff-ctiOff-nrOff black}} to {{gain cvbs_machhd-pedOff-ctiOn-nrOn-syncOn cvbs_machhd-pedOff-combOff-accOff-ctiOff-nrOff black}}, and black measures
+  {{setting cvbs_machhd-pedOff-ctiOn-nrOn-syncOn black}}. The two recordings with the same settings come
+  out at
+  {{gain cvbs_machhd-pedOn cvbs_machhd-pedOn-combOff-accOff-ctiOff-nrOff db}} and {{gain cvbs_machhd-pedOn_take2 cvbs_machhd-pedOn-combOff-accOff-ctiOff-nrOff db}}
+  in the same way.
+- **Sync Mode.** "When Sync Mode is On, the scaling filters are disabled
+  giving transparent operation".[@snell-mach-hd p.37] With it off, the
+  filters soften detail from line to line. On composite, stripes at 300 TV
+  lines down the picture keep {{setting cvbs_machhd-pedOff-syncOff v300}} of
+  their strength, against {{setting cvbs_machhd-pedOff-ctiOn-nrOn-syncOn v300}} with it on, and
+  slanted detail falls from {{setting cvbs_machhd-pedOff-ctiOn-nrOn-syncOn diag_luma}} to
+  {{setting cvbs_machhd-pedOff-syncOff diag_luma}}. S-Video shows the same.
+
 ## The signal played back from a recording
 
 One recording of the chart did not come from the generator directly. The
@@ -180,9 +200,9 @@ kept and used again without its generator.
 {{playback}}
 
 Against both direct recordings, the playback loses fine detail, turns the hue
-a little, puts the color a little earlier and clips white. What it does to
-black and to gain cannot be told, because the two direct recordings do not
-agree on those.
+a little, puts the color a little earlier and clips white. Part of the gap
+in brightness gain between the two direct recordings is the pedestal's, as the
+table above shows, and the rest is what a small turn of Contrast would make.
 
 ## Limitations
 
@@ -196,9 +216,6 @@ This page cannot tell you:
   that the setting made it.
 - **What a setting does on another device.** Two controls with one name can
   do different things, as the TBC settings above show.
-- **How closely a device repeats itself from one day to another.** The three
-  pairs with the same settings differ by more than chance, and what differed
-  between them is not known.
 
 {{setting-data "The figures for every recording on this page"}} are published
 with the site as one file.

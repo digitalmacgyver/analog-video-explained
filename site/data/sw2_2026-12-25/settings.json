@@ -91,15 +91,20 @@
     }
    }
   },
-  "svideo_machhd-ctiOn-nrOn-syncOn_take2": {
+  "svideo_machhd-pedOn-ctiOn-nrOn-syncOn": {
    "device": "Snell-MachHD",
    "input": "S-Video",
    "marks": [
+    "pedOn",
     "ctiOn",
     "nrOn",
     "syncOn"
    ],
    "settings": [
+    [
+     "Analog pedestal in",
+     "On"
+    ],
     [
      "Analog CTI",
      "On"
@@ -865,15 +870,20 @@
     }
    }
   },
-  "cvbs_machhd-ctiOn-nrOn-syncOn_take2": {
+  "cvbs_machhd-pedOn-ctiOn-nrOn-syncOn": {
    "device": "Snell-MachHD",
    "input": "composite",
    "marks": [
+    "pedOn",
     "ctiOn",
     "nrOn",
     "syncOn"
    ],
    "settings": [
+    [
+     "Analog pedestal in",
+     "On"
+    ],
     [
      "Analog CTI",
      "On"
@@ -1671,14 +1681,19 @@
     }
    }
   },
-  "svideo_machhd-ctiOn-syncOn": {
+  "svideo_machhd-pedOff-ctiOn-syncOn": {
    "device": "Snell-MachHD",
    "input": "S-Video",
    "marks": [
+    "pedOff",
     "ctiOn",
     "syncOn"
    ],
    "settings": [
+    [
+     "Analog pedestal in",
+     "Off"
+    ],
     [
      "Analog CTI",
      "On"
@@ -1860,15 +1875,20 @@
     }
    }
   },
-  "svideo_machhd-ctiOn-nrOn-syncOn": {
+  "svideo_machhd-pedOff-ctiOn-nrOn-syncOn": {
    "device": "Snell-MachHD",
    "input": "S-Video",
    "marks": [
+    "pedOff",
     "ctiOn",
     "nrOn",
     "syncOn"
    ],
    "settings": [
+    [
+     "Analog pedestal in",
+     "Off"
+    ],
     [
      "Analog CTI",
      "On"
@@ -2241,14 +2261,19 @@
     }
    }
   },
-  "svideo_machhd-ctiOff-syncOn": {
+  "svideo_machhd-pedOff-ctiOff-syncOn": {
    "device": "Snell-MachHD",
    "input": "S-Video",
    "marks": [
+    "pedOff",
     "ctiOff",
     "syncOn"
    ],
    "settings": [
+    [
+     "Analog pedestal in",
+     "Off"
+    ],
     [
      "Analog CTI",
      "Off"
@@ -3137,15 +3162,20 @@
     }
    }
   },
-  "cvbs_machhd-ctiOn-nrOn-syncOn": {
+  "cvbs_machhd-pedOff-ctiOn-nrOn-syncOn": {
    "device": "Snell-MachHD",
    "input": "composite",
    "marks": [
+    "pedOff",
     "ctiOn",
     "nrOn",
     "syncOn"
    ],
    "settings": [
+    [
+     "Analog pedestal in",
+     "Off"
+    ],
     [
      "Analog CTI",
      "On"
@@ -3239,15 +3269,20 @@
     }
    }
   },
-  "cvbs_machhd-ctiOn-nrOff-syncOn": {
+  "cvbs_machhd-pedOff-ctiOn-nrOff-syncOn": {
    "device": "Snell-MachHD",
    "input": "composite",
    "marks": [
+    "pedOff",
     "ctiOn",
     "nrOff",
     "syncOn"
    ],
    "settings": [
+    [
+     "Analog pedestal in",
+     "Off"
+    ],
     [
      "Analog CTI",
      "On"
@@ -3919,11 +3954,23 @@
     }
    }
   },
-  "svideo_machhd": {
+  "svideo_machhd-pedOff-syncOff": {
    "device": "Snell-MachHD",
    "input": "S-Video",
-   "marks": [],
-   "settings": [],
+   "marks": [
+    "pedOff",
+    "syncOff"
+   ],
+   "settings": [
+    [
+     "Analog pedestal in",
+     "Off"
+    ],
+    [
+     "Sync Mode",
+     "Off"
+    ]
+   ],
    "played_back": false,
    "site": null,
    "figures": {
@@ -4366,11 +4413,23 @@
     }
    }
   },
-  "cvbs_machhd": {
+  "cvbs_machhd-pedOff-syncOff": {
    "device": "Snell-MachHD",
    "input": "composite",
-   "marks": [],
-   "settings": [],
+   "marks": [
+    "pedOff",
+    "syncOff"
+   ],
+   "settings": [
+    [
+     "Analog pedestal in",
+     "Off"
+    ],
+    [
+     "Sync Mode",
+     "Off"
+    ]
+   ],
    "played_back": false,
    "site": null,
    "figures": {
@@ -7124,8 +7183,8 @@
    "to": "On"
   },
   {
-   "first": "cvbs_machhd-ctiOn-nrOff-syncOn",
-   "second": "cvbs_machhd-ctiOn-nrOn-syncOn",
+   "first": "cvbs_machhd-pedOff-ctiOn-nrOff-syncOn",
+   "second": "cvbs_machhd-pedOff-ctiOn-nrOn-syncOn",
    "changes": {
     "luma_m6db": {
      "change": null,
@@ -7424,8 +7483,8 @@
    "to": "On"
   },
   {
-   "first": "svideo_machhd-ctiOff-syncOn",
-   "second": "svideo_machhd-ctiOn-syncOn",
+   "first": "svideo_machhd-pedOff-ctiOff-syncOn",
+   "second": "svideo_machhd-pedOff-ctiOn-syncOn",
    "changes": {
     "luma_m6db": {
      "change": null,
@@ -10027,102 +10086,6 @@
  "repeats": {
   "pairs": [
    {
-    "first": "cvbs_machhd-ctiOn-nrOn-syncOn",
-    "second": "cvbs_machhd-ctiOn-nrOn-syncOn_take2",
-    "changes": {
-     "luma_m6db": {
-      "change": null,
-      "from": ">5.4 MHz (>426 TVL)",
-      "to": ">5.4 MHz (>426 TVL)",
-      "text": "both beyond"
-     },
-     "luma_4p2": {
-      "change": 0.2629,
-      "from": "−0.5 dB",
-      "to": "−0.2 dB",
-      "text": "+0.26 dB"
-     },
-     "luma_gain": {
-      "change": 14.45,
-      "from": "−16.1%",
-      "to": "−1.7%",
-      "text": "+14.45%"
-     },
-     "black": {
-      "change": -6.895,
-      "from": "+6.7 IRE",
-      "to": "−0.2 IRE",
-      "text": "−6.90 IRE"
-     },
-     "clipping": {
-      "change": null,
-      "from": "none",
-      "to": "none",
-      "text": "same"
-     },
-     "cc_still": {
-      "change": 0.0543,
-      "from": "0.4%",
-      "to": "0.4%",
-      "text": "+0.05%"
-     },
-     "cc_moving": {
-      "change": 0.6065,
-      "from": "27%",
-      "to": "28%",
-      "text": "+0.61%"
-     },
-     "diag_luma": {
-      "change": 0.2136,
-      "from": "−0.4 dB",
-      "to": "−0.1 dB",
-      "text": "+0.21 dB"
-     },
-     "c_gain": {
-      "change": 7.741,
-      "from": "−6.0%",
-      "to": "+1.8%",
-      "text": "+7.74%"
-     },
-     "hue": {
-      "change": 0.01786,
-      "from": "−0.1°",
-      "to": "0.0°",
-      "text": "+0.02°"
-     },
-     "c_err": {
-      "change": -0.1178,
-      "from": "1.1%",
-      "to": "0.9%",
-      "text": "−0.12%"
-     },
-     "c_m3db": {
-      "change": null,
-      "from": ">1.5 MHz",
-      "to": ">1.5 MHz",
-      "text": "both beyond"
-     },
-     "yc_delay": {
-      "change": 2.286,
-      "from": "+5 ns",
-      "to": "+7 ns",
-      "text": "+2.3 ns"
-     },
-     "ring": {
-      "change": 0.42,
-      "from": "0.0%",
-      "to": "0.4%",
-      "text": "+0.42%"
-     },
-     "v300": {
-      "change": 0.8106,
-      "from": "99%",
-      "to": "100%",
-      "text": "+0.81%"
-     }
-    }
-   },
-   {
     "first": "cvbs_machhd-pedOn",
     "second": "cvbs_machhd-pedOn_take2",
     "changes": {
@@ -10217,122 +10180,220 @@
       "text": "+0.52%"
      }
     }
-   },
-   {
-    "first": "svideo_machhd-ctiOn-nrOn-syncOn",
-    "second": "svideo_machhd-ctiOn-nrOn-syncOn_take2",
-    "changes": {
-     "luma_m6db": {
-      "change": null,
-      "from": ">5.4 MHz (>426 TVL)",
-      "to": ">5.4 MHz (>426 TVL)",
-      "text": "both beyond"
-     },
-     "luma_4p2": {
-      "change": 0.2323,
-      "from": "−0.5 dB",
-      "to": "−0.3 dB",
-      "text": "+0.23 dB"
-     },
-     "luma_gain": {
-      "change": 14.72,
-      "from": "−15.7%",
-      "to": "−1.0%",
-      "text": "+14.72%"
-     },
-     "black": {
-      "change": -7.0,
-      "from": "+6.7 IRE",
-      "to": "−0.3 IRE",
-      "text": "−7.00 IRE"
-     },
-     "clipping": {
-      "change": null,
-      "from": "none",
-      "to": "none",
-      "text": "same"
-     },
-     "cc_still": {
-      "change": -0.01195,
-      "from": "0.1%",
-      "to": "0.1%",
-      "text": "−0.01%"
-     },
-     "cc_moving": {
-      "change": -0.001097,
-      "from": "0.1%",
-      "to": "0.1%",
-      "text": "0.00%"
-     },
-     "diag_luma": {
-      "change": 0.2028,
-      "from": "−0.4 dB",
-      "to": "−0.2 dB",
-      "text": "+0.20 dB"
-     },
-     "c_gain": {
-      "change": 7.666,
-      "from": "−5.8%",
-      "to": "+1.9%",
-      "text": "+7.67%"
-     },
-     "hue": {
-      "change": 0.07503,
-      "from": "0.0°",
-      "to": "+0.1°",
-      "text": "+0.08°"
-     },
-     "c_err": {
-      "change": 0.001015,
-      "from": "0.9%",
-      "to": "0.9%",
-      "text": "0.00%"
-     },
-     "c_m3db": {
-      "change": null,
-      "from": ">1.5 MHz",
-      "to": ">1.5 MHz",
-      "text": "both beyond"
-     },
-     "yc_delay": {
-      "change": 2.026,
-      "from": "+3 ns",
-      "to": "+5 ns",
-      "text": "+2.0 ns"
-     },
-     "ring": {
-      "change": 0.35,
-      "from": "0.1%",
-      "to": "0.5%",
-      "text": "+0.35%"
-     },
-     "v300": {
-      "change": 0.6903,
-      "from": "99%",
-      "to": "100%",
-      "text": "+0.69%"
-     }
-    }
    }
   ],
   "largest": {
    "luma_m6db": null,
-   "luma_4p2": 0.2629,
-   "luma_gain": 14.72,
-   "black": 7.0,
+   "luma_4p2": 0.2329,
+   "luma_gain": 7.865,
+   "black": 0.1294,
    "clipping": null,
    "cc_still": 0.05934,
    "cc_moving": 1.731,
-   "diag_luma": 0.2136,
-   "c_gain": 7.741,
-   "hue": 0.07503,
+   "diag_luma": 0.2038,
+   "c_gain": 0.1642,
+   "hue": 0.0007569,
    "c_err": 0.2016,
    "c_m3db": null,
    "yc_delay": 2.315,
-   "ring": 0.42,
-   "v300": 0.8106
+   "ring": 0.41,
+   "v300": 0.5182
   }
  },
+ "level_too": [
+  {
+   "first": "cvbs_machhd-pedOff-ctiOn-nrOn-syncOn",
+   "second": "cvbs_machhd-pedOn-ctiOn-nrOn-syncOn",
+   "changes": {
+    "luma_m6db": {
+     "change": null,
+     "from": ">5.4 MHz (>426 TVL)",
+     "to": ">5.4 MHz (>426 TVL)",
+     "text": "both beyond"
+    },
+    "luma_4p2": {
+     "change": 0.2629,
+     "from": "−0.5 dB",
+     "to": "−0.2 dB",
+     "text": "+0.26 dB"
+    },
+    "luma_gain": {
+     "change": 14.45,
+     "from": "−16.1%",
+     "to": "−1.7%",
+     "text": "+14.45%"
+    },
+    "black": {
+     "change": -6.895,
+     "from": "+6.7 IRE",
+     "to": "−0.2 IRE",
+     "text": "−6.90 IRE"
+    },
+    "clipping": {
+     "change": null,
+     "from": "none",
+     "to": "none",
+     "text": "same"
+    },
+    "cc_still": {
+     "change": 0.0543,
+     "from": "0.4%",
+     "to": "0.4%",
+     "text": "+0.05%"
+    },
+    "cc_moving": {
+     "change": 0.6065,
+     "from": "27%",
+     "to": "28%",
+     "text": "+0.61%"
+    },
+    "diag_luma": {
+     "change": 0.2136,
+     "from": "−0.4 dB",
+     "to": "−0.1 dB",
+     "text": "+0.21 dB"
+    },
+    "c_gain": {
+     "change": 7.741,
+     "from": "−6.0%",
+     "to": "+1.8%",
+     "text": "+7.74%"
+    },
+    "hue": {
+     "change": 0.01786,
+     "from": "−0.1°",
+     "to": "0.0°",
+     "text": "+0.02°"
+    },
+    "c_err": {
+     "change": -0.1178,
+     "from": "1.1%",
+     "to": "0.9%",
+     "text": "−0.12%"
+    },
+    "c_m3db": {
+     "change": null,
+     "from": ">1.5 MHz",
+     "to": ">1.5 MHz",
+     "text": "both beyond"
+    },
+    "yc_delay": {
+     "change": 2.286,
+     "from": "+5 ns",
+     "to": "+7 ns",
+     "text": "+2.3 ns"
+    },
+    "ring": {
+     "change": 0.42,
+     "from": "0.0%",
+     "to": "0.4%",
+     "text": "+0.42%"
+    },
+    "v300": {
+     "change": 0.8106,
+     "from": "99%",
+     "to": "100%",
+     "text": "+0.81%"
+    }
+   }
+  },
+  {
+   "first": "svideo_machhd-pedOff-ctiOn-nrOn-syncOn",
+   "second": "svideo_machhd-pedOn-ctiOn-nrOn-syncOn",
+   "changes": {
+    "luma_m6db": {
+     "change": null,
+     "from": ">5.4 MHz (>426 TVL)",
+     "to": ">5.4 MHz (>426 TVL)",
+     "text": "both beyond"
+    },
+    "luma_4p2": {
+     "change": 0.2323,
+     "from": "−0.5 dB",
+     "to": "−0.3 dB",
+     "text": "+0.23 dB"
+    },
+    "luma_gain": {
+     "change": 14.72,
+     "from": "−15.7%",
+     "to": "−1.0%",
+     "text": "+14.72%"
+    },
+    "black": {
+     "change": -7.0,
+     "from": "+6.7 IRE",
+     "to": "−0.3 IRE",
+     "text": "−7.00 IRE"
+    },
+    "clipping": {
+     "change": null,
+     "from": "none",
+     "to": "none",
+     "text": "same"
+    },
+    "cc_still": {
+     "change": -0.01195,
+     "from": "0.1%",
+     "to": "0.1%",
+     "text": "−0.01%"
+    },
+    "cc_moving": {
+     "change": -0.001097,
+     "from": "0.1%",
+     "to": "0.1%",
+     "text": "0.00%"
+    },
+    "diag_luma": {
+     "change": 0.2028,
+     "from": "−0.4 dB",
+     "to": "−0.2 dB",
+     "text": "+0.20 dB"
+    },
+    "c_gain": {
+     "change": 7.666,
+     "from": "−5.8%",
+     "to": "+1.9%",
+     "text": "+7.67%"
+    },
+    "hue": {
+     "change": 0.07503,
+     "from": "0.0°",
+     "to": "+0.1°",
+     "text": "+0.08°"
+    },
+    "c_err": {
+     "change": 0.001015,
+     "from": "0.9%",
+     "to": "0.9%",
+     "text": "0.00%"
+    },
+    "c_m3db": {
+     "change": null,
+     "from": ">1.5 MHz",
+     "to": ">1.5 MHz",
+     "text": "both beyond"
+    },
+    "yc_delay": {
+     "change": 2.026,
+     "from": "+3 ns",
+     "to": "+5 ns",
+     "text": "+2.0 ns"
+    },
+    "ring": {
+     "change": 0.35,
+     "from": "0.1%",
+     "to": "0.5%",
+     "text": "+0.35%"
+    },
+    "v300": {
+     "change": 0.6903,
+     "from": "99%",
+     "to": "100%",
+     "text": "+0.69%"
+    }
+   }
+  }
+ ],
  "idle": {
   "luma_m6db": null,
   "luma_4p2": 0.0007594,
@@ -10390,7 +10451,7 @@
  },
  "source": [
   {
-   "first": "cvbs_machhd-ctiOn-nrOn-syncOn",
+   "first": "cvbs_machhd-pedOff-ctiOn-nrOn-syncOn",
    "second": "redpitaya_cvbs_machhd-ctiOn-nrOn-syncOn",
    "changes": {
     "luma_m6db": {
@@ -10486,7 +10547,7 @@
    }
   },
   {
-   "first": "cvbs_machhd-ctiOn-nrOn-syncOn_take2",
+   "first": "cvbs_machhd-pedOn-ctiOn-nrOn-syncOn",
    "second": "redpitaya_cvbs_machhd-ctiOn-nrOn-syncOn",
    "changes": {
     "luma_m6db": {

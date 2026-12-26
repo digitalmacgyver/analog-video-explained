@@ -1,6 +1,6 @@
 # Composite in: three ways to split color from brightness, measured
 
-*Analog video from the ground up. Measuring VCRs, TBCs and video processors, part 1.*
+*Analog video from the ground up. Measurements on a test chart.*
 
 A composite signal carries brightness and color on one wire, and whatever
 receives it has to take the two apart again.
@@ -81,8 +81,7 @@ false color. Where something moves, this picture and the one before are no
 longer alike, and the sum goes wrong. One textbook is blunt about it: "even
 the slightest image motion will result in cross effects and
 blur."[@watkinson p.36] A practical frame comb watches for movement and
-falls back on another method where it finds some.[@sw-decoder p.5] Whether
-these six do so was not measured. The figures are what was left in the
+falls back on another method where it finds some.[@sw-decoder p.5] The figures are what was left in the
 picture, whatever each device did about the movement.
 
 ## The line comb: clean on upright detail, wrong on slanted
@@ -169,8 +168,7 @@ and the slanted detail is not
 ({{span cc_still leitch-x75-a3d-1/composite dps-470-2/composite}}), which is
 the line comb's pattern. The report's automatic label for both is "2D (line)
 comb". What was measured is a dip in the brightness response together with a
-line comb's false color. Whether that is a comb followed by a filter, or
-something else, these measurements cannot say.
+line comb's false color.
 
 All three of the captures with a hole were made with a setting named "TBC"
 selected, and the same devices measure very differently at their other
@@ -213,13 +211,11 @@ This page cannot tell you:
 - **What another setting would have done.** Each device was measured as one
   unit, at the settings its capture is named for.
   {{page eval-one-setting "The effect of each setting, one at a time"}} has
-  three of these devices with their comb filters on and off. The Leitch X75-PQM's
-  captures record only whether its corrector was on, so whether that unit has a
-  better comb that was not switched on is unknown.
+  three of these devices with their comb filters on and off.
 - **How surely one capture was placed.** The notch is read from the Leitch
   X75-PQM's capture with its corrector on, and the report flags that capture:
   "{{m leitch-x75-2/composite note "chart position degraded"}}". Its figures
   were read from a chart found a little less surely than the others'.
 - **Anything about tape.** The signal came from a generator and was steady.
   A decoder's behavior on a signal that wobbles is a different question, and
-  it is the one Part 2 will ask.
+  the comparisons on real tapes are about that.

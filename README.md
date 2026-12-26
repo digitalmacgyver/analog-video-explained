@@ -49,7 +49,7 @@ page, and every source with a link. It is served by GitHub Pages at
 
 ```bash
 ./venv/bin/python tools/build_site.py --check   # build all of it to /wintmp/analog_video/blog/site and check it
-./venv/bin/python tools/build_site.py --todo    # what is still open (YouTube ids, planned pages)
+./venv/bin/python tools/build_site.py --todo    # what is still open (YouTube ids)
 ./venv/bin/python tools/serve_site.py           # look at it: http://127.0.0.1:8765/
 ./venv/bin/python tools/check_links.py          # fetch every outside link once; the record is site/link_check.json
 ./venv/bin/python tools/publish_site.py         # make the branch gh-pages from the built folder; it never pushes

@@ -1,11 +1,11 @@
 # All results
 
-*Analog video from the ground up. Measuring VCRs, TBCs and video processors, part 1.*
+*Analog video from the ground up. Measurements on a test chart.*
 
-This is the reference page for Part 1. It holds every figure for all
+This is the reference page for the measurements on the test chart. It holds every figure for all
 {{how-many captures}} recordings, the settings behind each name, where each picture
 sat in the frame, how the grades were set, and the limits of the test in
-full. The other pages of Part 1 each take one finding from these figures and
+full. The other pages about the chart each take one finding from these figures and
 explain it.
 
 ## Results tables
@@ -118,7 +118,7 @@ few are larger.
   with a picture that sits an odd number of lines high. Lines that were sent
   in one of the two interleaved fields are then recorded in the other.
 
-## Limitations of Part 1
+## Limitations of the test chart
 
 - **It does not test time base correction.** The source is a steady
   generator. People buy a time base corrector to rescue an unsteady signal
@@ -130,20 +130,18 @@ few are larger.
   everything is a still picture, which shows a frame comb at its best.
   Noise, noise reduction, movement in a scene and anything a device adapts
   to the picture are not assessed.
-- **It is one unit of each device, at the settings named.** Firmware,
-  calibration and age are not recorded. For the Leitch X75-PQM the file
-  names record only the TBC setting, so it is not known whether it had a
-  better comb setting that was not switched on.
+- **It is one unit of each device, at the settings named.** Another unit, or
+  the same one set otherwise, may give other figures.
 - **One device that was recorded is not here.** {{left-out}} The report
   worked out each Rank among all the recordings it measured, that one
   included, and the Ranks are shown as the report has them. A recording's
   place in the table is counted among the recordings shown.
-- **One result is unexplained.** The Leitch X75-PQM shows
+- **One result stands apart.** The Leitch X75-PQM shows
   {{m leitch-x75-1/svideo cc_moving}} false color on the moving pattern on
   S-Video input, where every other S-Video recording shows
   {{span cc_moving rows=svideo not=leitch-x75-1/svideo,leitch-x75-2/svideo}}.
   Something on its S-Video input mixes brightness into color when the
-  picture moves. What it is, the measurements do not say.
+  picture moves.
 - **Everything passed through one capture card.** Most devices were recorded
   through their digital outputs, and there the card adds nothing. The
   Panasonic ES35V and the DataVideo STC-100 were recorded through the

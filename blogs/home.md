@@ -18,24 +18,28 @@ order.
 The explainers say what a time base corrector, a comb filter and an S-Video
 connection are supposed to do. These pages measure what real machines do.
 
-Part 1 gives {{how-many devices}} devices a perfect signal from a test generator and
-measures what comes out. That finds the ceiling of each one: how faithfully
+{{shelf evaluation first}}
+
+### Measurements on a test chart
+
+These pages give {{how-many devices}} devices a perfect signal from a test generator and
+measure what comes out. That finds the ceiling of each one: how faithfully
 it passes brightness, color and fine detail when nothing is wrong with what
 it is given. It does not test time base correction, because a perfect signal
 has no timing errors to correct.
 
-{{shelf evaluation}}
+{{shelf evaluation rest}}
 
-Part 2 plays real tapes, and asks the question Part 1 cannot: does the
-picture hold steady? Its first pages put one scene of a home tape through
-three decks and a set of processors, and let you compare the recordings by
-eye. Two more pages put one scene of a commercial tape through four decks,
-and from one deck through a set of processors, as whole pictures, and
-another counts how much of each of those recordings is cut off at black and
-at white. The home tape is the poor source of the two and the commercial
-tape the good one.
+### Comparisons on real tapes
 
-{{shelf evaluation-part-2}}
+These pages play real tapes, and ask what a test chart cannot: does the
+picture hold steady? One scene of a home tape, the poor source, goes through
+three decks and a set of processors. One scene of a commercial tape, the good
+one, goes through four decks, and from one deck through a set of processors.
+You compare the recordings by eye, and two of the pages count how much of
+each is cut off at black and at white.
+
+{{shelf real-tapes}}
 
 ## Reference
 

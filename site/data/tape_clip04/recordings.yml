@@ -39,7 +39,7 @@ scene:
   left: srmv50tbc0-fora-04           # the two recordings the comparison opens on: one deck and processor, the deck's corrector off and on
   right: srmv50tbc1-fora-04
 
-# The makers and models of Part 1's devices are taken from that evaluation's
+# The makers and models of the devices the chart was measured on are taken from that evaluation's
 # devices.yml, by the labels below.
 models_from: sw2_2026-12-20
 
@@ -50,8 +50,8 @@ decks:
   srmv50: {maker: JVC, model: SRMV50}
 
 # What stands between the deck and the recording. `label` is a device of
-# Part 1 (devices.yml). `settings` gives the maker's own name for a setting
-# where Part 1 found one. A device with `open` has not been identified by its
+# the evaluation (devices.yml). `settings` gives the maker's own name for a setting
+# where that evaluation found one. A device with `open` has not been identified by its
 # owner: its `name` is what a page shows until it is, and `--todo` lists the
 # question.
 devices:
@@ -67,7 +67,7 @@ devices:
   # after what the name gives, and says they are the owner's rule.
   dps470:
     label: DPS-470
-    settings: {syncmode: Sync Mode, tbcmode: TBC Mode}    # the manual's names, as in Part 1
+    settings: {syncmode: Sync Mode, tbcmode: TBC Mode}    # the manual's names, as in devices.yml
     unsaid: {syncmode: tbc, tbcmode: normal}
     unsaid_not_if: {tbc: "off"}    # a name that says the unit's corrector was off is not given those modes
   se900: {label: DataVideo-SE-900}
@@ -132,7 +132,7 @@ nr_off: &nr_off "The deck's noise reduction is not in this recording's file name
 # The ES35V's output, where the name of the original capture gives the cable. The owner, 2026-12-25: "For
 # processors with component outputs (ES35V, Sony MPU), trust the filename designation if provided (composite,
 # sv, svideo, component); and presume component if not specified." In two of the names the word is garbled
-# (`svideo es35v sdivdeio direct`) and is read as svideo.
+# (`svideo es35v sdivdeio direct`): a misspelling of svideo, as the owner confirmed the same day.
 es35v_card: &es35v_card "The connection from the Panasonic ES35V to the capture card is from the name of the original capture, which gives S-Video, misspelled."
 
 # When each round of recordings was made, by the first word of its file names.
