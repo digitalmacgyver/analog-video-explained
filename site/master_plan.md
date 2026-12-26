@@ -35,12 +35,12 @@ written). `site/site.yml` is the record; this table is the summary.
 | | Levels: setup, gain and clipping | `blogs/evaluation/levels_and_clipping.md` | live |
 | | S-Video in, and the capture card alone | `blogs/evaluation/s_video_and_the_capture_card.md` | live |
 | | All results | `blogs/evaluation/all_results.md` | live |
-| | Device settings in each capture | `blogs/evaluation/device_settings.md` | written 2026-12-24, not yet pushed |
-| Part 2: real tapes | The left edge of a home tape, path by path | `blogs/tape_comparison/left_edge.md` | written 2026-12-24, not yet pushed |
-| | Black and white clipping on a home tape | `blogs/tape_comparison/clipping.md` | written 2026-12-24, not yet pushed |
-| | A commercial tape, deck by deck | `blogs/tape_comparison/commercial_decks.md` | written 2026-12-24, not yet pushed |
-| | A commercial tape, processor by processor | `blogs/tape_comparison/commercial_processors.md` | written 2026-12-24, not yet pushed |
-| | Black and white clipping on a commercial tape | `blogs/tape_comparison/commercial_clipping.md` | written 2026-12-25, not yet pushed |
+| | Device settings in each capture | `blogs/evaluation/device_settings.md` | live |
+| Part 2: real tapes | The left edge of a home tape, path by path | `blogs/tape_comparison/left_edge.md` | live |
+| | Black and white clipping on a home tape | `blogs/tape_comparison/clipping.md` | live |
+| | A commercial tape, deck by deck | `blogs/tape_comparison/commercial_decks.md` | live |
+| | A commercial tape, processor by processor | `blogs/tape_comparison/commercial_processors.md` | live |
+| | Black and white clipping on a commercial tape | `blogs/tape_comparison/commercial_clipping.md` | live |
 | | Two ways to measure: a chart, and real footage with no reference | | planned |
 | Reference | Glossary | `blogs/reference/glossary.md` | live |
 | | NTSC in numbers | `blogs/reference/ntsc_numbers.md` | live |
@@ -62,7 +62,7 @@ written pages follow `blogs/STYLE_GUIDE.md`. What is still open is listed
 by `tools/build_site.py --todo`: the nine YouTube ids and the Part 2 pages.
 
 **Devices by maker and model, and what their settings mean** (2026-12-24,
-at the author's request; not yet pushed). The site now has 22 pages. On the
+at the author's request). The site now has 22 pages. On the
 evaluation pages every device is named by the maker and model its owner
 gave, and a unit recorded with more than one group of settings has a number
 after its name. Each name carries a box with that capture's settings, shown
@@ -184,7 +184,7 @@ and not in place of one of them.
 
 **The comparison on a commercial tape** (the author's request of
 2026-12-24, verbatim in `site/prompt_2026-12-24_commercial_tape.txt`;
-written the same day, not yet pushed). The material is the owner's: 25
+written the same day). The material is the owner's: 25
 files in two folders, one scene of a retail VHS copy of the film "Twister",
 each already prepared (inverse telecine, square picture elements, Rec. 709,
 a crop to the action safe region: 576 by 436 at 23.976 pictures a second,
@@ -241,7 +241,7 @@ pushed.
 
 **The commercial tape's clipping and levels** (the author's message of
 2026-12-25, verbatim in `site/prompt_2026-12-25_clipping.txt`; written the
-same day, not yet pushed). The owner found the captures the viewing copies
+same day). The owner found the captures the viewing copies
 were made from and ran a report on each of the tape's two folders. A third
 page, *Black and white clipping on a commercial tape*, has a table and a
 chart for each set of recordings: the lowest and the highest code in each
