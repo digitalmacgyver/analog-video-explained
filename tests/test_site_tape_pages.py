@@ -437,6 +437,22 @@ def test_a_box_says_where_the_owner_has_put_a_file_name_right(pages):
     assert "file name does not say" in said and "owner" in said
 
 
+def test_the_recording_that_broke_off_is_noted_as_what_its_files_show(pages):
+    """The owner, 2026-12-25: worth noting that the JVC's signal was too unstable to be captured. The capture it
+    is said of ends with a picture missing as the tape starts to play, and it had no processor in its path."""
+    said = " ".join(p.get_text() for p in box_of(pages, "srmv50tbc1-04").select(".tip-note"))
+    assert "second" in said and "broke off" in said
+    text = " ".join((ROOT / "blogs/tape_comparison/left_edge.md").read_text(encoding="utf-8").split())
+    part = text.split("**A recording that broke off.**")[1].split("**")[0]
+    for words in ("JVC SRMV50", "straight into the capture card", "no processor", "before the scene", "By the owner's account",
+                  "too unstable", "second", "For.A FA-9100"):
+        assert words in part, words
+    # the comparison in the note is with the same deck through that processor, its corrector off and on
+    row = {row.id: row for row in pages.matrix.used}
+    assert row["srmv50tbc1-04"].path == ["card"] and row["srmv50tbc1-04"].deck_tbc == "on"
+    assert {row[i].deck_tbc for i in ("srmv50tbc0-fora-04", "srmv50tbc1-fora-04")} == {"off", "on"}
+
+
 def test_a_box_says_what_a_deck_setting_the_name_leaves_out_is(pages):
     """A name that says nothing of the deck's noise reduction gets no line for it, and no guess. Where the
     original capture's name has it, the box gives it and says where it is from."""

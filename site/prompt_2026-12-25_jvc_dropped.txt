@@ -1,0 +1,4 @@
+The author's message of 2026-12-25 about the recording "srmv50tbc1 04 DROPPED PART 1", sent after the original
+captures of the recordings with no clipping figures were found. Verbatim, typos included.
+
+Note: The DROPPED one may have no corresponding modernized video file, but it is worth noting that this particular deck (JVC; SRM50V) produced a signal so unstable that the processor in question failed to produce a stable enough stream of data to be captured.

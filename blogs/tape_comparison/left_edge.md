@@ -121,6 +121,15 @@ VCR units, used here as processors. Where one of them comes before another
 processor, it was a pass-through: S-Video in, and its component output on to
 the next device.
 
+**A recording that broke off.** The JVC SRMV50 was recorded straight into the
+capture card, with no processor in the path and the deck's own corrector on.
+That recording is in two parts. The first ends with a picture missing, just
+as the deck goes from its blue screen to the tape and before the scene
+begins. By the owner's account the deck's signal was too unstable to be
+captured, and the card ends a recording when it loses a picture. The clip
+here is from the second part. Through the For.A FA-9100 the same deck passes
+that moment without losing a picture, with its corrector off and with it on.
+
 **The last connection.** Every path ends at the capture card, and most file
 names do not say how the last device's output reached it. The owner's rule
 fills that in: by SDI, a digital connection, unless a name says

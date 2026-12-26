@@ -235,7 +235,7 @@ recordings:
   - {use: no,  id: one-more-file, pattern: "htsab [A-Z][A-Z][A-Z][0-9]*", why: "A capture of the tape that a video company made, by the owner's account. How it was made is not known, so it is not set beside the others."}
   - {use: yes, file: "htsab srmv50tbc0 fora 04"}
   # The owner, 2026-12-25: this name should have had `direct` in it.
-  - {use: yes, file: "htsab srmv50tbc1 04", as: {path: ["card"]}, note: "The file name does not say where the deck's output went. By the owner's account it went straight to the capture card's S-Video input."}
+  - {use: yes, file: "htsab srmv50tbc1 04", as: {path: ["card"]}, note: "The file name does not say where the deck's output went. By the owner's account it went straight to the capture card's S-Video input. The recording broke off as the tape began to play, and this is from its second part."}
   - {use: yes, file: "htsab srmv50tbc1 fora 04"}
   - {use: yes, file: "hstab ds555tbc0 Leitch-X50_tbcOff 04", start: 10}
   - {use: yes, file: "hstab ds555tbc0 Leitch-X50_tbcOn 04", start: 10}
