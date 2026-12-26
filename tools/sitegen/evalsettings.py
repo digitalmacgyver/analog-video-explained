@@ -4,17 +4,14 @@ The page `blogs/evaluation/one_setting.md` types no figure. It writes
 
     {{setting cvbs_x50-combOff-tbcOff cc_still}}     one figure of one capture, as the report prints it
     {{changed FIRST SECOND luma_4p2}}                how far a figure moved between two captures that are one setting
-                                                     apart, repeat each other, or differ in their source: "-9.92 dB"
+                                                     apart, or differ in their source: "-9.92 dB"
     {{changed FIRST SECOND luma_4p2 size}}           the same without its sign
     {{one-setting x50:comb machhd:comb in=composite cols=cc_still,black}}   a row for each pair that differs in that setting
-    {{gain NAME BESIDE}}                             the one gain that takes the brightness of BESIDE to that of NAME: "0.895";
-                                                     with db "\u22120.96 dB", with step the nearest 0.2 dB, and with black
-                                                     where that gain puts the black of BESIDE
     {{alike}}                                        how far each figure moves when nothing was changed
-    {{playback}}                                     the signal played back, against the two captures of it sent directly
+    {{playback}}                                     the signal played back, against the capture of it sent directly
     {{setting-span cc_moving in=composite}}          the lowest and highest of a figure over the captures of one input
     {{setting-crops burst_300TVL NAME NAME label=cc_still say=comb caption="..."}}   pictures side by side
-    {{setting-count pairs words}}                    captures, shown, more, pairs, repeats, frame-captures or frames
+    {{setting-count pairs words}}                    captures, shown, more, left-out, pairs, frame-captures or frames
 
 and the build fills each in from site/data/sw2_2026-12-25/settings.json, which `eval_extract.py --settings` copied
 from the report of every capture. A capture goes by its file's name under sources/, without the words for the chart
@@ -24,7 +21,6 @@ and the generator. A setting is named by its mark in that name without its state
 from __future__ import annotations
 
 import json
-import math
 import re
 from html import escape
 from pathlib import Path
@@ -45,7 +41,7 @@ class Settings:
     def __init__(self, data: dict, ev: Evaluation, folder: Path | None = None):
         self.data, self.ev, self.folder = data, ev, folder
         self.captures = data["captures"]
-        every = [*data["pairs"], *data["repeats"]["pairs"], *data["level_too"], *data["source"]]
+        every = [*data["pairs"], *data["source"]]
         self._changes = {(pair["first"], pair["second"]): pair["changes"] for pair in every}
 
     @classmethod
@@ -96,24 +92,6 @@ class Settings:
         text = self._changes[first, second][measure]["text"]
         return escape(text.lstrip("+\u2212") if args[3:] else text)
 
-    def _gain(self, args: list[str], ctx: Context) -> str:
-        """A linear gain, worked out from the distance from black to white in two recordings."""
-        if len(args) not in (2, 3) or args[2:] not in ([], ["db"], ["step"], ["black"]):
-            raise RenderError(f"{ctx.page.id}: {{{{gain}}}} needs two captures and then db, step, black or nothing")
-        one, beside = self.capture(args[0]), self.capture(args[1])
-        setting = lambda cap: dict(map(tuple, cap["settings"])).get("Analog pedestal in")
-        if (one["device"], one["input"], setting(one)) != (beside["device"], beside["input"], setting(beside)):
-            raise RenderError(f"{ctx.page.id}: {args[0]} and {args[1]} are not of one device, input and pedestal setting")
-        span = lambda cap: 100 + cap["figures"]["luma_gain"]["value"]
-        gain = span(one) / span(beside)
-        decibels = 20 * math.log10(gain)
-        signed = lambda value, places: f"{value:+.{places}f}".replace("-", "\u2212") if round(value, places) else f"{0:.{places}f}"
-        if args[2:] == ["black"]:
-            return signed(beside["figures"]["black"]["value"] * gain, 1) + " IRE"
-        if args[2:] == ["step"]:                           # the unit's Contrast has steps of 0.2 dB
-            return signed(round(decibels / 0.2) * 0.2, 1) + " dB"
-        return signed(decibels, 2) + " dB" if args[2:] else f"{gain:.3f}"
-
     def _one_setting(self, args: list[str], ctx: Context) -> str:
         named = dict(arg.split("=", 1) for arg in args if "=" in arg)
         cols = [self._measure(col) for col in named.get("cols", "").split(",") if col]
@@ -162,34 +140,26 @@ class Settings:
 
     def _alike(self, args: list[str], ctx: Context) -> str:
         spreads = [self.data["frames"]["largest"], self.data["idle"]]
-
-        def twice(col: str) -> str:
-            """In the report's own words, which it rounded from the full figure: the ones a sentence quotes."""
-            most = max(self.data["repeats"]["pairs"], key=lambda pair: abs(pair["changes"][col]["change"]))
-            return escape(most["changes"][col]["text"].lstrip("+\u2212"))
-
         body = [f'<tr><th scope="row">{escape(NAMES[col])}</th>'
-                + "".join(f'<td class="num">{self._spread(spread[col], col)}</td>' for spread in spreads)
-                + f'<td class="num">{twice(col)}</td></tr>'
+                + "".join(f'<td class="num">{self._spread(spread[col], col)}</td>' for spread in spreads) + "</tr>"
                 for col in self.ev.measure_ids if col in UNITS]
         return ('<div class="table-wrap"><table class="settings-pairs">\n<caption>The most by which each figure differed where no '
                 'setting that matters was changed</caption>\n<thead><tr><th scope="col">Figure</th>'
                 '<th scope="col" class="num">Frames of one recording</th>'
-                '<th scope="col" class="num">Idle comb off and on</th>'
-                '<th scope="col" class="num">Same settings twice</th></tr></thead>\n<tbody>\n'
+                '<th scope="col" class="num">Idle comb off and on</th></tr></thead>\n<tbody>\n'
                 + "\n".join(body) + "\n</tbody></table></div>")
 
     def _playback(self, args: list[str], ctx: Context) -> str:
         cols = [col for col in self.ev.measure_ids if col in UNITS]
-        names = [source["first"] for source in self.data["source"]] + [self.data["source"][0]["second"]]
-        pedestal = [dict(map(tuple, self.captures[name]["settings"]))["Analog pedestal in"].lower() for name in names[:2]]
+        (source,) = self.data["source"]
+        names = [source["first"], source["second"]]
         body = ["<tr>" + f'<th scope="row">{escape(NAMES[col])}</th>'
                 + "".join(f'<td class="num">{escape(self.captures[name]["figures"][col]["text"])}</td>' for name in names) + "</tr>"
                 for col in cols + ["clipping"]]
         return ('<div class="table-wrap"><table class="settings-pairs">\n<caption>The chart sent by its generator and played back from '
                 'a recording, through the Snell &amp; Wilcox MACH HD, composite input</caption>\n<thead><tr>'
-                '<th scope="col">Figure</th><th scope="col" class="num">Generator, pedestal ' + pedestal[0] + '</th>'
-                '<th scope="col" class="num">Generator, pedestal ' + pedestal[1] + '</th><th scope="col" class="num">Played back</th></tr></thead>\n<tbody>\n'
+                '<th scope="col">Figure</th><th scope="col" class="num">From the generator</th>'
+                '<th scope="col" class="num">Played back</th></tr></thead>\n<tbody>\n'
                 + "\n".join(body) + "\n</tbody></table></div>")
 
     def _span(self, args: list[str], ctx: Context) -> str:
@@ -235,7 +205,7 @@ class Settings:
     def _count(self, args: list[str], ctx: Context) -> str:
         shown = sum(1 for cap in self.captures.values() if cap["site"])
         counts = {"captures": len(self.captures), "shown": shown, "more": len(self.captures) - shown,
-                  "pairs": len(self.data["pairs"]), "repeats": len(self.data["repeats"]["pairs"]),
+                  "left-out": self.data["left_out"], "pairs": len(self.data["pairs"]),
                   "frame-captures": self.data["frames"]["captures"], "frames": self.data["frames"]["each"]}
         if not args or args[0] not in counts:
             raise RenderError(f"{ctx.page.id}: {{{{setting-count}}}} counts one of {', '.join(counts)}")
@@ -253,6 +223,6 @@ class Settings:
                 raise RenderError(f"{ctx.page.id}: {{{{setting}}}} needs a capture and a figure")
             return escape(self.capture(args[0])["figures"][self._measure(args[1])]["text"])
 
-        return {"setting": figure, "changed": self._changed, "gain": self._gain, "one-setting": self._one_setting, "alike": self._alike,
+        return {"setting": figure, "changed": self._changed, "one-setting": self._one_setting, "alike": self._alike,
                 "playback": self._playback, "setting-span": self._span, "setting-crops": self._crops,
                 "setting-count": self._count, "setting-data": self._data}

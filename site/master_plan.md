@@ -593,6 +593,19 @@ Answered on 2026-12-25, fourth round (verbatim in
   from the tape pages. Part 1's pages were not asked about and are as they
   were (`device_settings.md` has a line of this kind).
 
+Answered on 2026-12-26 (verbatim in `site/prompt_2026-12-26_answers_10.txt`):
+
+- **The dim recordings of the MACH HD are left out.** Six have 0.89 to 0.90 of
+  the unit's usual brightness gain, and the owner takes them for misconfigured
+  or trial runs. Five were in the row "Dim ones" of the report this answers;
+  the sixth, `sw2_tpg21_cvbs_machhd-pedOn`, was missing from that row and has
+  the same gain. The page on single settings has 60 recordings and 34 pairs
+  since then. What rested on the six is gone with them: the comparison of two
+  recordings with the same settings, the seventh finding of the overview, and
+  the entry on Contrast. The two recordings with Sync Mode off (0.909) stay.
+- **Next:** the author reviews the site page by page, and uploads the videos
+  to YouTube after that, among the last changes.
+
 Answered on 2026-12-25, ninth round (verbatim in
 `site/prompt_2026-12-25_answers_9.txt`):
 

@@ -68,12 +68,8 @@ eye. The pages on clipping count how much of the picture each path cut off.
    Switching it on takes the Harris X50's false color on still slanted detail
    from {{setting cvbs_x50-combOff-tbcOff cc_still}} to
    {{setting cvbs_x50-combOn-tbcOff cc_still}}.
-7. **A level belongs to a recording, not to a device.** One device recorded
-   twice at the same named settings differed by
-   {{changed cvbs_machhd-pedOn cvbs_machhd-pedOn_take2 luma_gain size}}
-   in brightness gain, about what a small turn of its Contrast control
-   would make. {{page eval-one-setting "The effect of each setting, one at a time"}}
-   has the figures.
+   {{page eval-one-setting "The effect of each setting, one at a time"}} has
+   this and the other settings that were tried singly.
 
 ## Limitations of the test chart
 

@@ -15,6 +15,7 @@ import re
 from pathlib import Path
 
 import pytest
+import yaml
 from bs4 import BeautifulSoup
 
 from sitegen import config, evaldata, evalsettings, render
@@ -59,8 +60,7 @@ def cells(row) -> list[str]:
 def test_the_copy_holds_every_capture_and_nothing_local(data, ev):
     text = FILE.read_text(encoding="utf-8")
     assert not render.LOCAL_PATH.search(text) and "/wintmp" not in text and ".avi" not in text
-    assert len(data["captures"]) == 66 and len(data["pairs"]) == 36
-    assert len(data["repeats"]["pairs"]) == 1 and len(data["level_too"]) == 2
+    assert len(data["captures"]) == 60 and len(data["pairs"]) == 34
     assert all(set(cap["figures"]) == set(ev.measure_ids) for cap in data["captures"].values())
     assert not any("AT61" in cap["device"] for cap in data["captures"].values())
 
@@ -84,17 +84,12 @@ def test_each_pair_differs_in_the_one_setting_it_names(data):
         assert (a[pair["control"]], b[pair["control"]]) == (pair["from"], pair["to"])
 
 
-def test_two_recordings_of_one_path_give_the_same_settings(data):
-    for pair in data["repeats"]["pairs"]:
-        first, second = (data["captures"][pair[which]] for which in ("first", "second"))
-        assert first["settings"] == second["settings"] and first["device"] == second["device"]
-
-
 def test_the_names_are_those_the_files_have_now(data):
     """The owner's answers of 2026-12-25: a pedestal that looks disabled was, and Sync Mode was off in the two
     recordings that named no setting. The report was made before the files were renamed."""
     mach = {name: dict(map(tuple, cap["settings"])) for name, cap in caps(data, device="Snell-MachHD", played_back=False).items()}
     assert all("Analog pedestal in" in settings for settings in mach.values())
+    assert len(mach) == 14
     for name, settings in mach.items():
         raised = data["captures"][name]["figures"]["black"]["value"] > 3
         assert settings["Analog pedestal in"] == ("Off" if raised else "On"), name
@@ -102,13 +97,27 @@ def test_the_names_are_those_the_files_have_now(data):
         "cvbs_machhd-pedOff-syncOff", "svideo_machhd-pedOff-syncOff"]
 
 
-def test_a_pair_whose_level_moved_as_well_is_not_in_the_table_of_single_settings(data):
-    """Its names differ in the pedestal alone, but the brightness gain differs by far more than that makes."""
-    for one in data["level_too"]:
-        assert (one["first"], one["second"]) not in {(p["first"], p["second"]) for p in data["pairs"]}
-        first, second = (dict(map(tuple, data["captures"][one[which]]["settings"])) for which in ("first", "second"))
-        assert {c for c in first if first[c] != second[c]} == {"Analog pedestal in"} and set(first) == set(second)
-        assert one["changes"]["luma_gain"]["change"] > 14
+def test_the_dim_recordings_are_left_out_of_everything(data):
+    """The owner, 2026-12-26: "Let's exclude Dim ones, those were probably misconfigured or experimental runs".
+    Six recordings of the MACH HD had the same low gain, 0.89 to 0.90 of the unit's usual one."""
+    devices = yaml.safe_load((ROOT / "site/data/sw2_2026-12-20/devices.yml").read_text(encoding="utf-8"))
+    names = devices["left_out_recordings"]["names"]
+    assert len(names) == len(set(names)) == 6 == data["left_out"]
+    text = FILE.read_text(encoding="utf-8") + (ROOT / "blogs/evaluation/one_setting.md").read_text(encoding="utf-8")
+    assert not [name for name in names if f'"{name}"' in text or f"{name} " in text or f"{name}}}" in text]
+    gain = lambda name: 100 + data["captures"][name]["figures"]["luma_gain"]["value"]
+    for name, cap in caps(data, device="Snell-MachHD", played_back=False).items():
+        settings = dict(map(tuple, cap["settings"]))
+        usual = f"{name.split('_')[0]}_machhd-ped{settings['Analog pedestal in']}-combOff-accOff-ctiOff-nrOff"
+        assert gain(name) / gain(usual) > (0.9 if settings.get("Sync Mode") == "Off" else 0.97), name
+    for key in ("pairs", "source"):
+        assert all(pair[which] in data["captures"] for pair in data[key] for which in ("first", "second"))
+
+
+def test_the_measuring_spread_is_worked_out_without_them(data):
+    assert data["frames"]["captures"] == 5 and data["frames"]["each"] == 7
+    for measure, most in data["frames"]["largest"].items():
+        assert most is None or data["noise"][measure] == max(most, data["idle"][measure]), measure
 
 
 # ---- what a page asks for ---------------------------------------------------------------------
@@ -152,20 +161,17 @@ def test_a_change_within_one_recordings_own_spread_is_the_same(st, data):
                 assert " \u2192 " in words
 
 
-def test_the_table_of_repeats_gives_each_figures_three_spreads(st, ctx, data):
+def test_the_table_of_spreads_gives_each_figure_two(st, ctx, data):
     table = soup_of(st.shortcodes()["alike"]([], ctx))
     rows = {cells(row)[0]: cells(row)[1:] for row in table.select("tbody tr")}
-    assert rows["luma gain"] == ["0.06%", "0.07%", "7.86%"] and rows["black level"][:2] == ["0.02 IRE", "0.01 IRE"]
+    assert rows["luma gain"] == ["0.06%", "0.07%"] and rows["black level"] == ["0.02 IRE", "0.01 IRE"]
     assert "luma \u22126 dB point" not in rows and "clipping" not in rows              # these have no number to compare
-    one = data["repeats"]["pairs"][0]
-    said = st.shortcodes()["changed"]([one["first"], one["second"], "luma_gain", "size"], ctx)
-    assert said == rows["luma gain"][2]                               # a sentence and the table round one figure alike
 
 
 def test_counts_are_looked_up(st, ctx, data):
     count = lambda *args: st.shortcodes()["setting-count"](list(args), ctx)
-    assert count("captures") == "66" and count("pairs") == "36" and count("repeats", "words") == "one"
-    assert count("frame-captures", "words") == "eight" and count("frames", "words") == "seven"
+    assert count("captures") == "60" and count("pairs") == "34" and count("left-out", "words") == "six"
+    assert count("frame-captures", "words") == "five" and count("frames", "words") == "seven"
 
 
 def test_pictures_of_two_settings_stand_side_by_side(st, ctx):
@@ -186,40 +192,6 @@ def pair(data):
 
 def caps(data, **want) -> dict:
     return {name: cap for name, cap in data["captures"].items() if all(cap[key] == value for key, value in want.items())}
-
-
-def test_what_is_said_of_two_recordings_with_the_same_settings_holds(data):
-    """The brightness gain differs by far more than one recording's frames do; black, false color, hue hardly."""
-    (one,) = data["repeats"]["pairs"]
-    assert (one["first"], one["second"]) == ("cvbs_machhd-pedOn", "cvbs_machhd-pedOn_take2")
-    assert one["changes"]["luma_gain"]["change"] > 100 * data["noise"]["luma_gain"]
-    for measure in ("cc_still", "hue"):
-        assert abs(one["changes"][measure]["change"]) <= data["noise"][measure], measure
-    assert abs(one["changes"]["black"]["change"]) < 0.15
-
-
-def test_a_gain_is_worked_out_from_two_recordings(st, ctx):
-    gain = lambda *args: st.shortcodes()["gain"](list(args), ctx)
-    dim, plain = "cvbs_machhd-pedOff-ctiOn-nrOn-syncOn", "cvbs_machhd-pedOff-combOff-accOff-ctiOff-nrOff"
-    assert gain(dim, plain) == "0.895" and gain(dim, plain, "db") == "\u22120.96 dB" and gain(dim, plain, "step") == "\u22121.0 dB"
-    assert gain(dim, plain, "black") == "+6.7 IRE"                     # the raised black, times the gain
-    assert gain(plain, plain, "db") == "0.00 dB"
-    with pytest.raises(render.RenderError, match="pedestal"):
-        gain(dim, "cvbs_machhd-pedOn-combOff-accOff-ctiOff-nrOff")     # the pedestal changes the gain by itself
-    with pytest.raises(render.RenderError):
-        gain(dim)
-
-
-def test_what_is_said_of_contrast_holds(data):
-    """One gain accounts for the dimmer white and the lower black in every recording with Sync Mode on; and the
-    two recordings with the same settings fit two steps of the control."""
-    number = lambda name, measure: data["captures"][name]["figures"][measure]["value"]
-    plain = {(c, p): f"{c}_machhd-ped{p}-combOff-accOff-ctiOff-nrOff" for c in ("cvbs", "svideo") for p in ("On", "Off")}
-    for name in data["captures"]:
-        if re.match(r"(cvbs|svideo)_machhd-pedOff.*syncOn", name):
-            base = plain[name.split("_")[0], "Off"]
-            gain = (100 + number(name, "luma_gain")) / (100 + number(base, "luma_gain"))
-            assert abs(gain - 0.894) < 0.003 and abs(gain * number(base, "black") - number(name, "black")) < 0.06, name
 
 
 def test_what_is_said_of_sync_mode_holds(data):
@@ -288,13 +260,17 @@ def test_a_name_on_this_page_opens_a_box_that_claims_no_settings(ev, ctx):
     assert box.startswith("Snell & Wilcox MACH HD") and "beside each" in box and "Off" not in box and "What each setting does" in box
 
 
-def test_what_is_said_of_the_signal_played_back_holds(data):
-    """Against both direct recordings, one with the pedestal off and one with it on, it loses detail and turns hue."""
-    first, second = (source["changes"] for source in data["source"])
-    for measure in ("luma_4p2", "diag_luma", "v300", "hue", "yc_delay"):
-        assert first[measure]["change"] < 0 and second[measure]["change"] < 0, measure
-    names = {source["first"] for source in data["source"]}
-    assert names == {"cvbs_machhd-pedOff-ctiOn-nrOn-syncOn", "cvbs_machhd-pedOn-ctiOn-nrOn-syncOn"}
+def test_what_is_said_of_the_signal_played_back_holds(data, st, ctx):
+    """Against the direct recording it loses detail, turns the hue, weakens the color, raises black and clips white."""
+    (source,) = data["source"]
+    assert source["first"] == "cvbs_machhd-pedOn-ctiOn-nrOn-syncOn"
+    for measure in ("luma_4p2", "diag_luma", "v300", "hue", "yc_delay", "c_gain"):
+        assert source["changes"][measure]["change"] < 0, measure
+    direct, played = (data["captures"][source[which]]["figures"] for which in ("first", "second"))
+    assert played["black"]["value"] > 7.5 and abs(direct["black"]["value"]) < 0.5
+    assert (direct["clipping"]["text"], played["clipping"]["text"]) == ("none", "white clipped")
+    heads = [th.get_text(" ", strip=True) for th in soup_of(st.shortcodes()["playback"]([], ctx)).select("thead th")]
+    assert heads == ["Figure", "From the generator", "Played back"]
 
 
 def test_what_is_said_of_the_recordings_that_were_added_holds(data):
@@ -302,12 +278,6 @@ def test_what_is_said_of_the_recordings_that_were_added_holds(data):
     assert {cap["device"] for cap in more} == {"Snell-MachHD", "Leitch-X75-A3d", "Leitch-X50", "DPS-470"}      # four devices
     composite = [cap["figures"]["cc_still"]["value"] for cap in data["captures"].values() if cap["site"] and cap["input"] == "composite"]
     assert sum(value > 70 for value in composite) > len(composite) / 2                          # "most of the devices"
-
-
-def test_the_front_page_names_the_recordings_with_the_same_settings(data):
-    text = (ROOT / "blogs" / "evaluation" / "index.md").read_text(encoding="utf-8")
-    first, second, measure = re.search(r"differed by\s+\{\{changed (\S+) (\S+) (\S+) size\}\}", text).groups()
-    assert [(p["first"], p["second"]) for p in data["repeats"]["pairs"]] == [(first, second)] and measure == "luma_gain"
 
 
 def test_what_is_said_of_the_dps_470_on_s_video_holds(data):

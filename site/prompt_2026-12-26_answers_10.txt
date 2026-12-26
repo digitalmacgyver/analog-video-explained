@@ -1,0 +1,8 @@
+The author's message of 2026-12-26, verbatim. It answers the table of gains in the report on the ninth round
+(rows: "Dim ones, Sync Mode on" 0.895; "The two with Sync Mode off" 0.909; "The two second takes" 0.972).
+
+1. Let's exclude Dim ones, those were probably misconfigured or experimental runs to learn how the pedestalInput setting work.
+
+Lets update with that and push.
+
+We'll do some more detailed page by page reviews before uploading the videos to youtube, so that will be among the last changes we make.

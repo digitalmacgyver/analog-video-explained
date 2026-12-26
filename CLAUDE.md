@@ -384,7 +384,8 @@ Always run from the repo root with the venv's interpreter.
   (`web_sources/leitch_harris_manuals/harris_broadcast_documentation_dvd_2013/`,
   4.3 GB; it holds manuals for many other Leitch, DPS and Harris units).
 - **What one setting changes** is its own page (`one_setting.md`), from
-  the owner's report on all 66 recordings of the chart (`sw2_report_all`).
+  the owner's report on all 66 recordings of the chart (`sw2_report_all`),
+  less the six dim ones the owner set aside.
   `tools/sitegen/eval_extract.py --settings` copies the figures to
   `site/data/sw2_2026-12-25/settings.json` and the crops to
   `/wintmp/analog_video/blog/evaluation/by_setting/`. It refuses a figure
@@ -397,7 +398,7 @@ Always run from the repo root with the venv's interpreter.
   change no larger than between frames of one recording. A device's name
   there has a box with no settings, because its recordings differ in them
   (`settings_vary_on` in `devices.yml`).
-- **The extra 32 recordings are on that page only.** The other pages' tables,
+- **The recordings that page adds are on that page only.** The other pages' tables,
   counts and Rank stay with the 34 captures of the earlier report: Rank
   depends on what is in the set.
 - The glossary is gathered at build time from each explainer's
@@ -480,13 +481,15 @@ Always run from the repo root with the venv's interpreter.
   read from the picture** (the same message) and are in the files' names
   since then: a raised black is `pedOff`, a loss of detail from line to line
   is `syncOff`. The report `sw2_report_all` has the names from before;
-  `eval_extract.names_now` ties them to the present ones. Two of its pairs
-  of repeats then differ in the pedestal by name, and in the gain by far more
-  than that makes: they are `level_too` in `settings.json`, in no table of
-  single settings. `{{gain NAME BESIDE}}` works out the one gain that takes
-  one recording's brightness to another's (the unit's Contrast control has
-  steps of 0.2 dB); it is worked out, so word it as what would make the
-  difference. The recording played back by the Red Pitaya was left as it is.
+  `eval_extract.names_now` ties them to the present ones. The recording
+  played back by the Red Pitaya was left as it is.
+- **Six dim recordings of the MACH HD are left out** (the owner, 2026-12-26,
+  `site/prompt_2026-12-26_answers_10.txt`: "probably misconfigured or
+  experimental runs"). They are named under `left_out_recordings` in
+  `devices.yml`; `eval_extract.py --settings` keeps them out of every table,
+  count, picture and the published data, and works the measuring spread out
+  again without them. No two recordings of the chart with the same settings
+  are left, so nothing on the site says how closely a device repeats itself.
 - **Say nothing of settings that no name gives** (the owner, 2026-12-25,
   `site/prompt_2026-12-25_answers_4.txt`): a setting thought to matter is in
   the file name, and the rest is not worried about. So a tape page has no
@@ -589,7 +592,8 @@ Always run from the repo root with the venv's interpreter.
 - The built folder is published whole, so the build takes out of
   `media/tape/` and `media/tape-whole/` every clip that no page shows: a
   recording switched off in the matrix, or a page made a draft, leaves the
-  site at the next build.
+  site at the next build. The same is done for every picture under
+  `assets/img/`.
 - What the pages say of the preparation and of compression is only what
   the owner's briefing measured or what can be checked on the page. A word
   in a file name that is not known to be a device or a setting is shown

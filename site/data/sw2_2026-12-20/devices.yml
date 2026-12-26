@@ -43,6 +43,20 @@ models:
 left_out:
   Hotronic-AT61: its owner found that the unit was not working properly    # the owner, 2026-12-24
 
+# Single recordings the owner sets aside, by their names under sources/ without the chart's and the generator's. They
+# are in no table, count, picture or published data file. All six of these have 0.89 to 0.90 of the brightness gain the
+# unit has in its other recordings. The owner, 2026-12-26: "Let's exclude Dim ones, those were probably misconfigured
+# or experimental runs to learn how the pedestalInput setting work." Take a name out to bring its recording back.
+left_out_recordings:
+  reason: dimmer than the others by one amount; probably misconfigured or trial runs
+  names:
+    - cvbs_machhd-pedOff-ctiOn-nrOff-syncOn
+    - cvbs_machhd-pedOff-ctiOn-nrOn-syncOn
+    - cvbs_machhd-pedOn
+    - svideo_machhd-pedOff-ctiOff-syncOn
+    - svideo_machhd-pedOff-ctiOn-syncOn
+    - svideo_machhd-pedOff-ctiOn-nrOn-syncOn
+
 # Equipment the owner lists that is not a device under test.
 other_equipment:
   - {maker: Snell & Wilcox, model: TPG21, role: the pattern generator that made the chart}

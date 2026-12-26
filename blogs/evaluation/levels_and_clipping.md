@@ -157,9 +157,8 @@ This page cannot tell you:
   at the settings named in its file name, and for several devices no setting
   is named.
 - **Which level a device always gives.** A level on this page belongs to a
-  recording. The Snell & Wilcox MACH HD gave several, and
-  {{page eval-one-setting "The effect of each setting, one at a time"}} works
-  out which settings account for them.
+  recording at its settings, and a setting can move it, as the pedestal does on
+  the Snell & Wilcox MACH HD.
 - **What happens above white.** The chart stays between black and white. Real
   tapes often go past white, and how much room a device leaves up there is seen on real tapes, in
   {{page tape-clipping "Black and white clipping on a home tape"}}.

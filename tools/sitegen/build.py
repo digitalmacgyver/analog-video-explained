@@ -133,6 +133,7 @@ class Builder:
         self.report = Report()
         self.cited_by: dict[str, list[config.Page]] = {}
         self.clips: list[tuple[Path, str]] = []        # videos to rewrap: (file, where it goes)
+        self.pictures: set[Path] = set()               # every picture a page shows, where the build puts it
         self.posters: list[tuple[Path, str]] = []      # stills to turn into poster frames
         self.loops: list[tuple[Path, float, float, str, str]] = []   # short loops to cut: (video, start, seconds, clip, still)
         self.env = Environment(loader=FileSystemLoader(self.root / "site" / "templates"), undefined=StrictUndefined,
@@ -372,6 +373,7 @@ class Builder:
         self.report.pages.append(page.url)
         for src, where in done.assets:
             self.report.copied += _copy(src, self.out / where)
+            self.pictures.add((self.out / where).resolve())
         for text, where in done.files:
             (self.out / where).parent.mkdir(parents=True, exist_ok=True)
             (self.out / where).write_text(text, encoding="utf-8")
@@ -452,6 +454,11 @@ class Builder:
         shown = {(self.out / where).resolve() for _, where in (self.tape.media if self.tape is not None else [])}
         for folder in (tapepages.WHERE, tapepages.WHOLE):
             sweep(self.out / folder, shown)
+        # Nor may a picture that no page shows any more: of a recording left out since, or under an old name.
+        pictures = self.pictures | {(self.out / where).resolve() for _, where in self.posters} \
+            | {(self.out / where).resolve() for *_, clip, still in self.loops for where in (clip, still)}
+        for folder in sorted((self.out / "assets" / "img").rglob("*")):
+            sweep(folder, pictures)
         report.todos = list(dict.fromkeys(report.todos))
         return report
 

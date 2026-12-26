@@ -253,8 +253,8 @@ def by_setting(report: Path, devices: dict, captures: list[dict], now: dict[str,
     """Every capture of the report of all of them, and its comparisons, as the site's page on one setting at
     a time needs them: a capture by its name under sources/ without the chart's and the generator's, its
     settings spelled out by devices.yml, and the page name (`site`) of each that the other pages show. `called`
-    gives the present name of a recording that was renamed after the report was made: two that the report took
-    for repeats of each other may differ in a setting now."""
+    gives the present name of a recording that was renamed after the report was made. The recordings that
+    devices.yml leaves out are in nothing that comes back but the count of them."""
     if str(ROOT / "tools") not in sys.path:
         sys.path.insert(0, str(ROOT / "tools"))
     import source_names
@@ -262,13 +262,18 @@ def by_setting(report: Path, devices: dict, captures: list[dict], now: dict[str,
     label_of = {label_of[name]: label for label, stated in devices["models"].items()
                 if (name := f"{stated['maker']} {stated['model']}") in label_of}
     short = lambda recording: re.sub(r"^sw2_(tpg21_)?", "", called.get(recording, recording))
+    dropped = set((devices.get("left_out_recordings") or {}).get("names", []))
+    kept = lambda pair: not dropped & {short(pair["first"]), short(pair["second"])}
     site = {}
     for cap in captures:
         file = next(new for old, new in now.items() if re.sub(r"^tpgsw2_", "", Path(old).stem.lower()) == cap["capture"])
         site[short(re.sub(r"_orig\.[a-z]+$", "", file))] = cap
-    found = {}
+    found, seen = {}, set()
     for cap in json.loads((report / "glance.json").read_text(encoding="utf-8"))["captures"]:
         name = short(cap["recording"])
+        if name in dropped:
+            seen.add(name)
+            continue
         cable, path = re.fullmatch(r"(?:redpitaya_)?(cvbs|svideo)_([^_]+)(?:_.*)?", name).groups()
         word, *marks = path.split("-")
         label = label_of[word]
@@ -284,6 +289,8 @@ def by_setting(report: Path, devices: dict, captures: list[dict], now: dict[str,
         found[name] = {"device": label, "input": {"cvbs": "composite", "svideo": "S-Video"}[cable], "marks": marks,
                        "settings": [[known[mark]["control"], known[mark]["state"]] for mark in marks],
                        "played_back": name.startswith("redpitaya_"), "site": same["id"] if same else None, "figures": figures}
+    if dropped - seen:
+        raise SystemExit(f"devices.yml leaves out {', '.join(sorted(dropped - seen))}, which the report does not have")
     said = json.loads((report / "comparisons.json").read_text(encoding="utf-8"))
     changes = lambda pair: {key: {part: value[part] for part in ("change", "from", "to", "text")} for key, value in pair["changes"].items()}
 
@@ -291,24 +298,23 @@ def by_setting(report: Path, devices: dict, captures: list[dict], now: dict[str,
         return {"first": short(pair["first"]), "second": short(pair["second"]), "changes": changes(pair)}
 
     pairs = []
-    for pair in said["settings"]:
+    for pair in filter(kept, said["settings"]):
         one = compared(pair)
         a, b = (dict(map(tuple, found[one[which]]["settings"])) for which in ("first", "second"))
         control = next(control for control in a if a[control] != b[control])
         pairs.append({**one, "device": found[one["first"]]["device"], "control": control, "from": a[control], "to": b[control]})
-    twice = [compared(pair) for pair in said["repeats"]["pairs"]]
-    same = [pair for pair in twice if found[pair["first"]]["settings"] == found[pair["second"]]["settings"]]
-    moved = lambda key: [abs(pair["changes"][key]["change"]) for pair in same if pair["changes"][key]["change"] is not None]
-    frames = said["frames"]["captures"]
+    frames = [cap for cap in said["frames"]["captures"] if short(cap["recording"]) not in dropped]
+    idle = said["comb_with_nothing_to_do"]["largest"]
+    # How finely the measuring tells two pictures apart: by the frames of one recording, or an idle comb switched.
+    # A figure past the end of the chart has no number and is passed over, as the report does.
+    most = lambda *values: max((value for value in values if value is not None), default=None)
+    largest = {key: most(*(cap["range"][key] for cap in frames)) for key in idle}
     return {"report": {"made": "2026-12-25", "captures": len(found), "frame": FRAME,
                        "code": "https://github.com/digitalmacgyver/video-compare"},
-            "captures": found, "pairs": pairs,
-            "repeats": {"pairs": same, "largest": {key: max(moved(key), default=None) for key in said["repeats"]["largest"]}},
-            # apart in the pedestal by their names, and in the brightness gain by much more than that makes
-            "level_too": [pair for pair in twice if pair not in same],
-            "idle": said["comb_with_nothing_to_do"]["largest"],
-            "frames": {"captures": len(frames), "each": len(frames[0]["frames"]), "largest": said["frames"]["largest_range"]},
-            "noise": said["noise"], "source": [compared(pair) for pair in said["source"]]}
+            "captures": found, "left_out": len(dropped), "pairs": pairs, "idle": idle,
+            "frames": {"captures": len(frames), "each": len(frames[0]["frames"]), "largest": largest},
+            "noise": {key: most(largest[key], idle[key]) for key in idle},
+            "source": [compared(pair) for pair in filter(kept, said["source"])]}
 
 
 def briefing_table(path: Path) -> str:

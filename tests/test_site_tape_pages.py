@@ -247,6 +247,23 @@ def test_a_clip_no_page_shows_is_taken_out_of_the_built_folder(tmp_path, pages):
     assert (folder / f"{shown}.mp4").exists()               # one that a page shows is left alone
 
 
+def test_a_picture_no_page_shows_is_taken_out_too(tmp_path):
+    """Pictures of recordings that were left out, or whose names changed, stayed in the folder (2026-12-26)."""
+    from sitegen import build
+
+    out = tmp_path / "site"
+    left = [out / "assets/img/evaluation/by_setting/left-out_levels.png", out / "assets/img/comb_filters/stills/a_hook/old.png"]
+    for path in left:
+        path.parent.mkdir(parents=True)
+        path.write_bytes(b"left from an earlier build")
+    build.build(ROOT, out, media=False)
+    assert not any(path.exists() for path in left)
+    images = {path.relative_to(out).as_posix() for path in (out / "assets/img").rglob("*") if path.is_file()}
+    pages_text = " ".join(path.read_text(encoding="utf-8") for path in out.rglob("*.html"))
+    assert len(images) > 100 and all(name.rpartition("/")[2] in pages_text for name in images)
+    assert (out / "assets/icon.svg").exists()
+
+
 def test_with_no_page_showing_a_clip_none_is_left_in_the_built_folder(tmp_path):
     """If the two pages are withdrawn (made drafts), no page shows a clip, and every clip has to go."""
     from sitegen import build

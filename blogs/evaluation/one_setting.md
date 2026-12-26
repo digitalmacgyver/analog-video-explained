@@ -3,9 +3,9 @@
 *Analog video from the ground up. Measurements on a test chart.*
 
 Two recordings of the test chart can differ in several settings at once, and
-then the difference belongs to all of them together. This page has only
-recordings that differ in one. It also has some that differ in none, which
-show how large a difference has to be before it means anything.
+then the difference belongs to all of them together. This page has pairs of
+recordings that differ in one. It first works out how large a difference has to
+be before it means anything.
 
 {{page eval-measures "Reading the measures"}} explains the units used here,
 and {{page eval-settings "Device settings in each capture"}} says what each
@@ -13,7 +13,7 @@ control is for in the words of its device's manual.
 
 ## The recordings compared
 
-The chart was recorded {{setting-count captures}} times. The other pages
+This page compares {{setting-count captures}} recordings of the chart. The other pages
 about the chart show {{setting-count shown words}} of these recordings, and the
 {{setting-count more words}} that this page adds were made with the same
 generator and measured in the same way. They are of four devices, recorded
@@ -27,9 +27,13 @@ recording was not labeled with its pedestal setting or its Sync Mode, those
 two are read from the picture: a pedestal left in raises black, and the
 unit's scaling filters soften detail from line to line.
 
+{{setting-count left-out words capital}} more recordings of that unit are left out. All of them are about a tenth
+dimmer than the unit's usual picture, and their owner takes them for trial runs
+or a wrong setting.
+
 ## The size of a difference that means something
 
-Three kinds of comparison were made in which no setting that matters was
+Two kinds of comparison were made in which no setting that matters was
 changed. The table gives the most by which each figure differed in each.
 
 {{alike}}
@@ -43,25 +47,11 @@ changed. The table gives the most by which each figure differed in each.
   brightness and color come in on separate wires, and a comb filter has
   nothing to separate. Switching the Harris X50's on and off there gave two
   recordings as alike as two frames of one.
-- **Same settings twice.** The Snell & Wilcox MACH HD was recorded twice on
-  composite with the same settings in the name. Only the brightness gain is
-  far apart, by {{changed cvbs_machhd-pedOn cvbs_machhd-pedOn_take2 luma_gain size}}.
-  A small turn of
-  [its Contrast control](#levels-color-noise-and-scaling-the-snell--wilcox-mach-hd)
-  would make that difference.
 
-{{setting-crops levels cvbs_machhd-pedOn cvbs_machhd-pedOn_take2 label=luma_gain scale=0.9 caption="The chart's white, gray and black cells in two recordings of one device with the same named settings. White is duller in the first."}}
-
-This is how to read a difference between any two recordings of the chart:
-
-1. **No larger than the first two columns:** it means nothing.
-2. **Larger than those, and no larger than the third:** the two recordings
-   differ, by no more than two recordings of one device at the same settings
-   did. It is no evidence that one device, or one setting, is better.
-3. **Larger than all three:** the devices were working differently.
-
-The third column rests on one pair through one device, so it is a guide and
-not a limit.
+A difference between two recordings of the chart that is no larger than these
+means nothing. The table says how finely the measuring can tell two pictures
+apart. It does not say how closely a device repeats itself from one recording
+to the next, so a change only a little larger than these is weak evidence.
 
 In the tables below, a change is given as the figure before and the figure
 after. "Same" means that the figure moved no more than it does between the
@@ -168,27 +158,14 @@ and noise reduction (NR) switched one at a time.
 - **Analog CTI.** It lets slightly finer color detail through.
 - **Analog NR.** The noise reduction changes nothing here. The chart comes
   clean from its generator, so there is hardly any noise to reduce.
-
-Two more controls show in the recordings:
-
-- **Contrast.** This control scales the brightness up or down, "in 0.2dB
-  steps".[@snell-mach-hd p.32] The setting that would give the measured brightness can be worked
-  out, taking the control as one gain for the whole signal. With the pedestal off and Sync Mode on, the picture has
-  {{gain cvbs_machhd-pedOff-ctiOn-nrOn-syncOn cvbs_machhd-pedOff-combOff-accOff-ctiOff-nrOff}} of the brightness it has in the recording above with the
-  pedestal off. That is a gain of {{gain cvbs_machhd-pedOff-ctiOn-nrOn-syncOn cvbs_machhd-pedOff-combOff-accOff-ctiOff-nrOff db}}, and the nearest step
-  of the control is {{gain cvbs_machhd-pedOff-ctiOn-nrOn-syncOn cvbs_machhd-pedOff-combOff-accOff-ctiOff-nrOff step}}. The same gain should bring black from
-  {{setting cvbs_machhd-pedOff-combOff-accOff-ctiOff-nrOff black}} to {{gain cvbs_machhd-pedOff-ctiOn-nrOn-syncOn cvbs_machhd-pedOff-combOff-accOff-ctiOff-nrOff black}}, and black measures
-  {{setting cvbs_machhd-pedOff-ctiOn-nrOn-syncOn black}}. The two recordings with the same settings come
-  out at
-  {{gain cvbs_machhd-pedOn cvbs_machhd-pedOn-combOff-accOff-ctiOff-nrOff db}} and {{gain cvbs_machhd-pedOn_take2 cvbs_machhd-pedOn-combOff-accOff-ctiOff-nrOff db}}
-  in the same way.
 - **Sync Mode.** "When Sync Mode is On, the scaling filters are disabled
   giving transparent operation".[@snell-mach-hd p.37] With it off, the
   filters soften detail from line to line. On composite, stripes at 300 TV
   lines down the picture keep {{setting cvbs_machhd-pedOff-syncOff v300}} of
-  their strength, against {{setting cvbs_machhd-pedOff-ctiOn-nrOn-syncOn v300}} with it on, and
-  slanted detail falls from {{setting cvbs_machhd-pedOff-ctiOn-nrOn-syncOn diag_luma}} to
-  {{setting cvbs_machhd-pedOff-syncOff diag_luma}}. S-Video shows the same.
+  their strength, against {{setting cvbs_machhd-pedOn-ctiOn-nrOn-syncOn v300}} in the recording named for Sync
+  Mode on. Slanted detail stands at {{setting cvbs_machhd-pedOff-syncOff diag_luma}}, against
+  {{setting cvbs_machhd-pedOn-ctiOn-nrOn-syncOn diag_luma}}. S-Video shows the same. These recordings
+  differ in other settings too, so they are not in the table.
 
 ## The signal played back from a recording
 
@@ -199,10 +176,9 @@ kept and used again without its generator.
 
 {{playback}}
 
-Against both direct recordings, the playback loses fine detail, turns the hue
-a little, puts the color a little earlier and clips white. Part of the gap
-in brightness gain between the two direct recordings is the pedestal's, as the
-table above shows, and the rest is what a small turn of Contrast would make.
+Against the direct recording, the playback loses fine detail, weakens the
+color, turns the hue a little, puts the color a little earlier and clips
+white. Its black is raised, as it is with the unit's pedestal setting off.
 
 ## Limitations
 
