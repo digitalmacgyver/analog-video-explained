@@ -296,7 +296,7 @@ def render_whole(clip: Path, first: int, count: int, rate: Fraction, video: Path
 
 def source_of(matrix: tape.Matrix, row: tape.Row) -> Path:
     if row.pattern:
-        found = sorted(Path(matrix.scene["folder"]).glob(row.pattern))
+        found = matrix.found(row)
         if len(found) != 1:
             raise FileNotFoundError(f"{row.id}: the pattern finds {len(found)} files")
         return found[0]

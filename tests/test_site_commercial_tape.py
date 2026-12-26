@@ -12,14 +12,19 @@ One matrix holds both sets of recordings, since one recording is in both.
 
 from __future__ import annotations
 
+import copy
 from pathlib import Path
 
 import pytest
 
+import source_names
 from sitegen import tape
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = Path("site") / "data" / "tape_twister"
+# The words of the new names (tools/source_names.py) for the matrices' decks and devices, where they differ.
+NEW_WORD = {"jvc": "s9600", "mitsu": "hd2000", "card": "decklink", "fs1": "aja", "fa9100": "fora", "leitch": "x75pqm",
+            "sw": "machmsc", "lg": "rc199h", "sonyframestore": "mpuf100"}
 SCENE = {"names": "marked", "prefix": "twister_", "suffix": "_VIEW_ACTION_SAFE_IVTC.mov"}
 
 
@@ -105,11 +110,13 @@ def matrix() -> tape.Matrix:
     return tape.Matrix.load(ROOT, DATA)
 
 
-def test_the_matrix_reads_every_file_in_the_two_folders(matrix):
+def test_the_matrix_reads_every_file_that_was_in_the_two_folders(matrix):
+    """The files are under sources/ now; the record of the move says what was in each folder."""
+    if not matrix.moves:
+        pytest.skip("the record of where the recordings were moved is not on this machine")
     for name, folder in matrix.scene["folders"].items():
-        if not Path(folder).is_dir():
-            pytest.skip("the recordings are not on this machine")
-        there = {path.name[:-len(SCENE["suffix"])] for path in Path(folder).glob("*" + SCENE["suffix"])}
+        there = {Path(old).name[:-len(SCENE["suffix"])] for old in matrix.moves
+                 if Path(old).parent == Path(folder) and old.endswith(SCENE["suffix"])}
         rows = {row.file for row in matrix.rows if row.folder == name}
         assert rows == there, name
 
@@ -175,11 +182,34 @@ def test_the_owners_answers_about_the_commercial_tapes_processors(matrix):
 
 
 def test_where_a_recordings_file_is(matrix):
-    row = matrix.row("ds555tbc0-aja-sdi")
-    assert matrix.file_of(row) == Path(matrix.scene["folders"]["processors"]) / (row.file + SCENE["suffix"])
+    """With no record of a move, it is where its row says."""
+    raw = copy.deepcopy(matrix.raw)
+    del raw["scene"]["moved"]
+    still = tape.Matrix(raw, matrix.models)
+    row = still.row("ds555tbc0-aja-sdi")
+    assert still.file_of(row) == Path(still.scene["folders"]["processors"]) / (row.file + SCENE["suffix"])
+    if matrix.moves:
+        assert matrix.file_of(matrix.row(row.id)).name == "twister_ds555-tbcOff_svideo_aja_view-24p-safe.mov"
+
+
+def test_every_recording_is_found_under_its_new_name_and_the_two_names_say_the_same(matrix):
+    """The new name was made from the old one, so the deck and the devices read from each must agree."""
     home = tape.Matrix.load(ROOT)
-    first = next(row for row in home.rows if row.file)
-    assert home.file_of(first) == Path(home.scene["folder"]) / (first.file + tape.SUFFIX)
+    if not (matrix.moves and home.moves):
+        pytest.skip("the record of where the recordings were moved is not on this machine")
+    for content, one in (("twister", matrix), ("clip04", home)):
+        for row in one.rows:
+            place = one.file_of(row) if row.file else one.found(row)[0]
+            name = source_names.parse(place.name)
+            assert place.is_file() and place.parent.name == "view" and name.content == content, row.id
+            if not row.file:
+                continue
+            assert name.source == NEW_WORD.get(row.deck, row.deck), row.id
+            assert f"tbc{row.deck_tbc.title()}" in name.settings, row.id
+            path, links = [step.key for step in row.whole if step.kind == "device"], [s.key for s in row.whole if s.kind == "link"]
+            if path[-1] == "card" and links[-1:] == ["sdi"]:
+                path.pop()                       # reached by digital video, so the new name ends before it
+            assert [leg.device for leg in name.legs] == [NEW_WORD.get(key, key) for key in path], row.id
 
 
 # ---- the clips: the whole picture at its own speed ---------------------------------------------

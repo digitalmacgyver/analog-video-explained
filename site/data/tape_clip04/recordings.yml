@@ -15,10 +15,15 @@
 #
 # Nothing here is a measurement, and nothing is added from general knowledge.
 
-# Where the recordings are, and the stretch of each that is shown. Every file
-# name ends in `_VIEW_NOIVTC.mov`, left off below.
+# Where the recordings were when these rows were written, and the stretch of
+# each that is shown. Every file name ends in `_VIEW_NOIVTC.mov`, left off
+# below. On 2026-12-25 the owner had the files renamed and gathered under
+# sources/: `moved` is the record of that, which gives the place of each file
+# now. The rows keep the names the recordings were made under, because the
+# rules read those.
 scene:
   folder: /wintmp/analog_video/clip04_short_full_hstab/trimmed/eval
+  moved: /wintmp/analog_video/sources/source-history.csv
   seconds: 11                # the recordings of December 2025 are this long; no clip is shown past it
   # The stretch of the scene that the clips show, in seconds from its start. In it the camera passes over
   # floor, chairs and a walker's feet, and no face is in the left columns. Before 5.9 s one is; from 7.6 s

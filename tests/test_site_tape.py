@@ -172,13 +172,48 @@ def test_the_words_of_a_name_found_by_a_pattern_are_read_from_the_folder(tmp_pat
     assert tape.Matrix(raw, matrix.models).private_words() == []
 
 
-WRITTEN = ["site/data/tape_clip04/recordings.yml", "site/data/tape_clip04/media.json",
+def _moved(tmp_path, matrix, rows):
+    """The matrix with an empty folder of recordings, and a record that says where they went."""
+    raw = copy.deepcopy(matrix.raw)
+    raw["scene"]["folder"], raw["scene"]["moved"] = str(tmp_path / "old"), str(tmp_path / "history.csv")
+    lines = ["action,original_path,new_path"] + [f"{act},{tmp_path}/old/{old}{tape.SUFFIX},{tmp_path}/new/{new}" for act, old, new in rows]
+    (tmp_path / "history.csv").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return tape.Matrix(raw, matrix.models)
+
+
+def test_a_recording_that_was_moved_is_found_by_the_record_of_the_moves(tmp_path, matrix):
+    """The owner's recordings were renamed on 2026-12-25. The rules still read the names they were made under."""
+    row = matrix.row("ag1980tbc1-direct-04-01")
+    after = _moved(tmp_path, matrix, [("moved", row.file, "one.mov"), ("deleted duplicate", "htsab ag1980tbc0 aja 04", "two.mov")])
+    assert after.file_of(after.row(row.id)) == tmp_path / "new" / "one.mov"
+    assert after.file_of(after.row("ag1980tbc0-aja-04")) == tmp_path / "new" / "two.mov"      # the copy that was kept
+    assert after.file_of(after.row("ag1980tbc1-fora-04")) == tmp_path / "old" / ("htsab ag1980tbc1 fora 04" + tape.SUFFIX)
+
+
+def test_the_words_of_the_private_name_are_still_known_once_the_file_is_renamed(tmp_path, matrix):
+    after = _moved(tmp_path, matrix, [("moved", "htsab QRS2031_5550001 Somebodys 60th At Lakeside 1991 June 1996 04", "plain.mov")])
+    assert after.private_words() == ["QRS2031", "5550001", "Somebodys", "60th", "Lakeside"]
+    private = next(row for row in after.rows if row.pattern)
+    assert after.found(private) == [tmp_path / "new" / "plain.mov"]
+
+
+def test_a_publish_stops_when_the_private_name_cannot_be_read(tmp_path, matrix):
+    """With no name to read, the check for its words would find nothing and pass."""
+    raw = copy.deepcopy(matrix.raw)
+    raw["scene"]["folder"], raw["scene"]["moved"] = str(tmp_path / "gone"), str(tmp_path / "gone.csv")
+    assert tape.Matrix(raw, matrix.models).unreadable() == ["one-more-file"]
+    after = _moved(tmp_path, matrix, [("moved", "htsab QRS2031_5550001 Somebodys 60th At Lakeside 1991 June 1996 04", "plain.mov")])
+    assert after.unreadable() == []
+    assert tape.Matrix.load(ROOT, Path("site/data/tape_twister")).unreadable() == []        # no private name there
+
+
+WRITTEN = ["tools/source_names.py", "tests/test_source_names.py", "site/data/tape_clip04/recordings.yml", "site/data/tape_clip04/media.json",
            "site/data/tape_clip04/clipping.json", "blogs/tape_comparison/left_edge.md",
            "blogs/tape_comparison/clipping.md", "tests/test_site_tape.py", "tests/test_site_tape_media.py",
            "tests/test_site_tape_pages.py", "tools/sitegen/tape.py", "tools/sitegen/tape_media.py",
            "tools/sitegen/tapepages.py", "tools/tape_media.py", "site/master_plan.md", "CLAUDE.md", "README.md",
            "tests/test_site_home_clipping.py", "site/prompt_2026-12-25_home_clipping.txt",
-           "site/prompt_2026-12-25_answers_4.txt"]
+           "site/prompt_2026-12-25_answers_4.txt", "site/prompt_2026-12-25_file_names.txt"]
 
 
 def test_nothing_written_here_holds_a_word_of_the_tapes_title(matrix):

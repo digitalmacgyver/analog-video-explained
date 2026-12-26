@@ -49,6 +49,8 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     problems = build.check_output(args.site, author_names(args.repo) + build.private_names(args.repo), media=True)
+    problems += [f"the file name of the recording {row} must appear in no page, and it cannot be read to look for it"
+                 for row in build.private_unread(args.repo)]
     for problem in problems:
         print("PROBLEM:", problem)
     if problems:

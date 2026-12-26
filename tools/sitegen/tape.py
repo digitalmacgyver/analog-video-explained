@@ -23,6 +23,9 @@ Nothing here touches a video file: `tape_media.py` does that.
 from __future__ import annotations
 
 import copy
+import csv
+import fnmatch
+import functools
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -382,9 +385,34 @@ class Matrix:
         return one
 
     def file_of(self, row: Row) -> Path:
-        """Where a recording's file is: in the scene's folder, or in the one of its folders the row names."""
+        """Where a recording's file is: in the scene's folder, or in the one of its folders the row names, or
+        where it has been moved to since."""
         folder = self.scene["folders"][row.folder] if row.folder else self.scene["folder"]
-        return Path(str(folder)) / (row.file + str(self.scene.get("suffix", SUFFIX)))
+        return self._now(Path(str(folder)) / (row.file + str(self.scene.get("suffix", SUFFIX))))
+
+    @functools.cached_property
+    def moves(self) -> dict[str, str]:
+        """Where each file that was moved is now, by the path it had. The record is the owner's
+        (`moved` under `scene`): the rows keep the names the recordings were made under, which the rules read."""
+        record = Path(str(self.scene.get("moved") or ""))
+        if not record.is_file():
+            return {}
+        with record.open(encoding="utf-8", newline="") as lines:
+            return {line["original_path"]: line["new_path"] for line in csv.DictReader(lines)}
+
+    def _now(self, path: Path) -> Path:
+        return Path(self.moves.get(str(path), path))
+
+    def _named_like(self, row: Row) -> list[Path]:
+        """The files a pattern finds, by the names they had when the matrix was written."""
+        folder = Path(str(self.scene.get("folder") or ""))
+        here = [path for path in folder.glob(row.pattern)] if folder.is_dir() else []
+        gone = [path for path in map(Path, self.moves) if path.parent == folder and fnmatch.fnmatchcase(path.name, row.pattern)]
+        return sorted({*here, *gone})
+
+    def found(self, row: Row) -> list[Path]:
+        """Where the files are that a row's pattern finds."""
+        return [self._now(path) for path in self._named_like(row)]
 
     def check(self) -> None:
         seen: set[str] = set()
@@ -430,17 +458,22 @@ class Matrix:
                 if name not in self.settings and name not in (stated.get("settings") or {}):
                     raise MatrixError(f"device {key!r} has a rule for {name!r}, which the matrix does not spell out")
 
+    def unreadable(self) -> list[str]:
+        """The rows whose file name must not be written down and cannot be read either, so that no check can
+        look for its words."""
+        return [row.id for row in self.rows if row.pattern and not self._named_like(row)]
+
     def private_words(self) -> list[str]:
         """The words of each file name that is found by a pattern because it must not be written down.
 
-        They are read from the recordings' folder, so that a check can look for them in a page without any
-        file here holding them; there are none where the folder is not. Months and years are left out."""
-        folder = Path(str(self.scene.get("folder") or ""))
+        They are read from the recordings' folder, or from the record of what was moved out of it, so that a
+        check can look for them in a page without any file here holding them; there are none where neither is.
+        Months and years are left out."""
         words: list[str] = []
         for row in self.rows:
-            if not row.pattern or not folder.is_dir():
+            if not row.pattern:
                 continue
-            for path in sorted(folder.glob(row.pattern)):
+            for path in self._named_like(row):
                 name = path.name[:-len(SUFFIX)] if path.name.endswith(SUFFIX) else path.stem
                 rest = name.split(" ", 1)[1] if " " in name else name            # without "hstab"
                 words += [word for word in re.findall(r"[A-Za-z0-9]{4,}", rest)

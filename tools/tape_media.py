@@ -70,6 +70,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.scan:
         rows = tape_media.scan(ROOT, data)
         print("\n".join(rows) if rows else "The matrix has a row for every file in the folder.")
+        if matrix.moves:
+            print("This looks only in the folders the matrix names. The recordings are under "
+                  f"{Path(matrix.scene['moved']).parent} now, and a new one there is not found this way.")
         return 0
     if args.sheet and tape_media.kind_of(matrix) != "edge":
         print("--sheet is for the home tape", file=sys.stderr)

@@ -1,0 +1,51 @@
+The author's request of 2026-12-25 to rename the recordings and gather them in one place, verbatim, typos
+included. (It opened with "yes", the answer to a question about a push.) The folder is /wintmp/analog_video.
+
+----
+
+I have another task for us which I think will help the project.
+
+We have numerous files with conflicting filename conventions, inconsistent application of the convetions, duplicate copies of the same file, etc.
+
+Let's simplify our file mananagement:
+
+a. Come up with a naming standrd for our files, it should contain enough information for humans to undeerstand, but can be abbrevviated, for instance "fora" is a suitable indicator of "For.A FA-9100"
+
+This standard shouls accomodate at least this information:
+
+clip content: for this pass we are only interested in 3 types of content:
+Snell & Wilcox Test Pattern #2
+Home video / wild source clip04
+Twister clip for high quality VHS evaluation.
+
+Playback device:
+What vcr or test patter generator originated the device
+
+ADA/ADC Processor(s) the path of processors through which the signal passes before being digitized. In the past we've used "direct" to signify the Blackmagic DeckLink Studio 4k analog inputs, but we shouldn't treat this specially any longer - but crucially we are only interestred in processors whose input is an analog signal. When the input is digial (for instance when an processor sends SDI output to the Blackmagic Decklink, we are not interested in that fact as once the signal is digitized and does not go through a subsequent analog stage we consider it frozen in that digital form).
+
+Analog connection type for analog legs: composite, s-video, component.
+
+The settings of interest for each VCR or processor.
+
+The purpose / nature of this version of the video file. We have these versions:
+i. Original capture (typically identifiable by being a 10 bit 422 720x486 59.97 interlaced fps avi or mov, anamorphic pixels)
+ii. Trimmed capture (an clip of an original capture)
+iii. View copies (modernized versions of original or trimmed capture, typically identifiable by being a mov and having VIEW in the filename and being progressive frames, rec709 colorspace, square pixels, being either 24 fps (for IVTC sources) or 29.97 or ~59 FPS progressive
+iv. Trimmed view copies (a cliop of a view copy)
+
+Design a naming standard for the above.
+
+Note: there are various files related to the file types above which are outside the scope of this operation and should nnot be altered, e.g.: clips made for website demos, normalized clips, slowed/widened cliops, cropped clips, red pitaya RF captures, etc., etc. we ignore those for the time being - however optionally we may wish to make a single mapping index CSV or JSON fiel which describes which of the i-iv type files thhis derived one is related to.
+
+Also ignore any videos not of content: Test pattern 2, Home video file source clip 04, and twister clip.
+
+Next phase:
+Then consolidate all our videos under /wintmp/analog-videos:
+
+i. Create a new directory called sources/
+ii. Under sources make three subdirecotires: orig/, trimmed/, view/
+iii. For each unique video in the set of videos above under /wintmp/analog_videos, move it to orig, trimmed, or view and rename it to the naming convention you decided on.
+iv. For each duplicate or copy video which is byte itenditcal to a unique video in our set of videos, delete it.
+v. For each video which is not in scope above, ignore it.
+
+As you do this, create a log file in a machine readable form under /wintmp/analog-videos/sources/ called source-history with an appropriate extension, and indicate for the in scope files which original filesystem full file paths corresponded to the newly created file under /wintmp/analog-videos/sources and what action was taken (e.g. move and rename, or deleted duplicate)

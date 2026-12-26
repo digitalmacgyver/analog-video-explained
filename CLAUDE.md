@@ -51,8 +51,9 @@ engineer would want but a newcomer does not need.
 | The evaluation's pictures (crops of each capture) | `/wintmp/analog_video/blog/evaluation/` |
 | The tape comparisons' clips and freeze frames | `/wintmp/analog_video/blog/tape_comparison/` (`edge/` the home tape, `whole/` the commercial tape) |
 | The copies for YouTube: each video with its end card, its title and description | `/wintmp/analog_video/blog/youtube/<video>/` |
-| The recordings of the home tape (read-only; the owner's) | `/wintmp/analog_video/clip04_short_full_hstab/trimmed/eval/` |
-| The recordings of the commercial tape (read-only; the owner's) | `/wintmp/analog_video/twister_compare/` |
+| Every capture and viewing copy of the test chart, the home tape and the commercial tape (read-only; the owner's) | `/wintmp/analog_video/sources/` (`orig/`, `trimmed/`, `view/`; how they are named: `NAMING.md` there) |
+| Where each of those files was before 2026-12-25, and under what name | `/wintmp/analog_video/sources/source-history.csv` |
+| The owner's reports on the recordings of the two tapes (read-only) | `/wintmp/analog_video/clip04_leitch_machhd_bakeoff_20261220/`, `/wintmp/analog_video/twister_compare/` |
 | Manim working cache | `./media/` (gitignored, safe to delete) |
 
 Repo layout:
@@ -71,6 +72,7 @@ site/                          the website: site.yml (pages, order, what is open
 tools/sitegen/                 the website's build; tools/build_site.py, serve_site.py, check_links.py, publish_site.py run it
 viz/end_card.py                the card at the end of each video (its panels: avlib/endcard.py, on the grid in avlib/endcard_layout.py)
 tools/youtube_meta.py          each video's YouTube title, description, chapters and end screen notes (tools/sitegen/youtube.py)
+tools/source_names.py          the naming standard of the files under sources/: its words, a reader and a check (tests/test_source_names.py)
 tools/tape_media.py            makes a tape comparison's clips and freeze frames from its matrix site/data/tape_<name>/recordings.yml (--tape NAME)
 docs/reference_index.md        how the reference index is organised and rebuilt
 ```
@@ -141,6 +143,7 @@ Always run from the repo root with the venv's interpreter.
 ./venv/bin/python tools/tape_media.py               # make the clip and freeze frame of each used recording that has none (about 10 minutes for all; --force, --only ID, --scan, --clipping)
 ./venv/bin/python tools/tape_media.py --tape twister   # the same for the commercial tape (whole pictures; about 10 minutes for all; --list, --scan, --only ID and --force work on it too)
 ./venv/bin/python tools/tape_media.py --tape twister --clipping   # copy the clipping and levels out of the owner's reports on the original captures (seconds)
+./venv/bin/python tools/source_names.py             # check that every file under sources/ follows the naming standard (--read NAME says one in words; --guide prints sources/NAMING.md)
 ./venv/bin/python tools/docs_index/extract_pages.py # (re)extract reference pages
 ./venv/bin/python tools/docs_index/build_index.py   # regenerate INDEX.md, topics/ and all_facts.json from every entry
 ```
@@ -402,6 +405,24 @@ Always run from the repo root with the venv's interpreter.
   settings are spelled out in the same file, and a device whose model the
   owner has not confirmed has `open:` and is shown under the word its file
   name uses. Never guess a model: ask.
+- **The files were renamed and gathered under `sources/` on 2026-12-25**
+  (the owner's request, `site/prompt_2026-12-25_file_names.txt`). A name
+  follows the signal: content, player, then a cable and a device for each
+  analog leg, then the version
+  (`clip04_ag1980-tbcOn_svideo_fora_orig.avi`). It ends at the last device
+  that was given an analog signal, and the capture card is named only where
+  an analog cable went into it. `tools/source_names.py` holds the words and
+  refuses any other; its guide is `sources/NAMING.md`, so after adding a
+  device or a setting write that again (`--guide`). **The matrices keep the
+  names the recordings were made under**, because the rules read those and
+  the clips' addresses come from them: `moved` under `scene` names
+  `source-history.csv`, and `Matrix.file_of` and `Matrix.found` look up
+  where a file is now. A recording that has only a new name cannot be put in
+  a matrix yet (`--scan` looks in the old folders). `derived-index.csv`
+  beside the record ties the clips that stayed where they were to the file
+  each was made from. Both are private: they hold the home tape's title.
+  `publish_site.py` refuses to run when neither the record nor the old
+  folder can be read, because the check for that title would find nothing.
 - **What a name leaves out is the owner's rule or nothing** (the owner's
   answers of 2026-12-24, `site/prompt_2026-12-24_answers_2.txt`). The last
   processor reached the capture card by SDI unless a name says component

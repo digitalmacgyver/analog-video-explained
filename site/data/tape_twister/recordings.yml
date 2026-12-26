@@ -35,9 +35,12 @@ scene:
   suffix: "_VIEW_ACTION_SAFE_IVTC.mov"
   kind: whole                # the clips are the whole picture at its own speed (the home tape's are its left edge)
   rate: "24000/1001"         # pictures a second in the recordings, after the owner's preparation
+  # Where the recordings were when these rows were written; the owner's reports are still there. The files
+  # themselves were renamed and gathered under sources/ on 2026-12-25, and `moved` is the record of that.
   folders:
     vcrs: "/wintmp/analog_video/twister_compare/VCR Comparisons"
     processors: "/wintmp/analog_video/twister_compare/Processor Comparisons"
+  moved: /wintmp/analog_video/sources/source-history.csv
   seconds: 24.7              # no clip is shown past this; the recordings are 594 or 595 pictures long
   reference: ds555tbc0-dnroff-direct   # every other recording is matched to this one, picture for picture
   search_frames: 12          # how far either side of its expected start a recording is looked for

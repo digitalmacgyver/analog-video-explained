@@ -464,6 +464,14 @@ def private_names(root: Path) -> list[str]:
     return tapepages.Tapes.load(Path(root)).private_words()
 
 
+def private_unread(root: Path) -> list[str]:
+    """The recordings whose names `private_names` should give and cannot, because neither their folder nor the
+    record of where they were moved is here."""
+    if not (Path(root) / tape.DATA / "recordings.yml").is_file():
+        return []
+    return [row for one in tapepages.Tapes.load(Path(root)).comparisons for row in one.matrix.unreadable()]
+
+
 def build(root: Path, out: Path, media: bool = True) -> Report:
     return Builder(root, out, media).run()
 
