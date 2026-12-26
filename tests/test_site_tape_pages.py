@@ -413,7 +413,7 @@ def test_a_box_says_which_of_its_lines_are_the_owners_rule_and_not_the_name(page
 def test_the_table_of_what_is_left_out_gives_each_path_as_its_name_has_it(pages, ctx):
     """That table has no boxes, so it shows nothing that a name does not say."""
     text = soup_of(pages.shortcodes()["tape-left-out"]([], ctx)).get_text(" ")
-    assert "bmasdi" in text and "SDI \u2192" not in text and "\u2192 SDI" not in text
+    assert "AJA FS1" in text and "bmasdi" not in text and "SDI \u2192" not in text and "\u2192 SDI" not in text
 
 
 def test_the_page_does_not_say_that_only_names_are_shown_now_that_a_box_has_the_owners_rules():

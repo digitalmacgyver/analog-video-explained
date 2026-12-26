@@ -143,9 +143,8 @@ How it is put together:
   being the author's: deck and its corrector, noise reduction, `direct` as
   the capture card on S-Video, the ES35V as a pass-through that hands on
   component. Devices of Part 1 take their maker and model from Part 1's
-  list. Two words in the names are not identified (`sonyframestore`,
-  `bmasdi`) and are shown as the names have them until the owner says; the
-  owner named the others on 2026-12-24 (above).
+  list. The owner named the others on 2026-12-24 (above) and the last,
+  `bmasdi`, on 2026-12-25.
 - **The clips** (`tools/tape_media.py`): recordings are matched to one
   reference by picture content, since they start a picture or two apart,
   and the four of December 2026 are taken from ten seconds in and no
@@ -516,7 +515,7 @@ Waiting on other agents, asked on 2026-12-25 (`CLIPPING_DATA_NEEDED.md` and
 - **One clipping table for each tape**, keyed by the new names. It would
   put the four recordings of the later round in the clipping page's main
   charts, and let these go: the three readers of reports in `tapepages.py`,
-  `table_behind`, `windows`, and the lists `clip04_original_captures*.csv`.
+  `windows`, and the lists `clip04_original_captures*.csv`.
 - **One report on all the captures of the chart**, with a table of data.
   It would let a page show what one setting changes, give the difference
   between two captures of one path, and let the reading of figures out of a
@@ -525,6 +524,19 @@ Waiting on other agents, asked on 2026-12-25 (`CLIPPING_DATA_NEEDED.md` and
   and `parse_name`, `parse_marked`, most of `as:` and the lookup by
   `source-history.csv` can go. The ids stay, because the clips' addresses
   are made of them.
+
+Answered on 2026-12-25, seventh round (verbatim in
+`site/prompt_2026-12-25_answers_7.txt`):
+
+- **`bmasdi`** is a Blackmagic Mini Converter Analog to SDI, which sent its
+  SDI to the capture card. Its recording, on the AG-1980 with the corrector
+  on, is shown. It lost more, at black and white together, than any other
+  recording of that deck with its corrector on, and ends on codes 64 and 940
+  though it came by SDI, so the clipping page says that SDI does not give back what the device
+  before it cut. The capture with the corrector off holds none of the scene:
+  about six seconds of the deck's blue screen ("REW", "CH 03"), then black to
+  its end, and its viewing copy is the same. So it is in no matrix (looked at
+  on the owner's word, 2026-12-25). No other capture of that path was found.
 
 Answered on 2026-12-25, sixth round (verbatim in
 `site/prompt_2026-12-25_answers_6.txt`):
@@ -582,8 +594,8 @@ Answered on 2026-12-25, third round (verbatim in
   **`trimmed01`** is `trimmed`.
 - **`tbc` on the JVC and the Mitsubishi** is the one control each deck has
   for its corrector and its noise reduction together.
-- **`bmasdi`**: the owner is not sure what it was. Its one recording stays
-  switched off and the question is closed.
+- **`bmasdi`**: the owner was not sure what it was, and named it later that
+  day (the seventh round, above).
 - **`htsab srmv50tbc1 04`** should have had `direct` in its name: its row
   has `as:` and a note that its box shows.
 - **`dpstbc1`** is the DPS 470 at Sync Mode TBC and TBC Mode Normal, and

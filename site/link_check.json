@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "summary": {
   "ok": 118
  },
@@ -22,6 +22,7 @@
    "url": "https://archive.org/details/dps-575-operations-manual",
    "pages": [
     "evaluation/device-settings.html",
+    "evaluation/tape-clipping.html",
     "reference/sources.html"
    ],
    "status": 200,
@@ -105,12 +106,13 @@
    ],
    "status": 200,
    "result": "ok",
-   "moved_to": "https://dn760003.eu.archive.org/0/items/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf"
+   "moved_to": "https://dn720002.ca.archive.org/0/items/JL10335/NTSC%20Studio%20Timing%20Principles%20and%20Applications%20-%20Grass%20Valley%20Group%20%281988%29.pdf"
   },
   {
    "url": "https://archive.org/download/dps-575-operations-manual/DPS-575%20Operations%20Manual.pdf",
    "pages": [
-    "evaluation/device-settings.html"
+    "evaluation/device-settings.html",
+    "evaluation/tape-clipping.html"
    ],
    "status": 200,
    "result": "ok",
@@ -126,7 +128,7 @@
    ],
    "status": 200,
    "result": "ok",
-   "moved_to": "https://ia601909.us.archive.org/5/items/tech-tip-index-6-93/TT189p%20-%20Comparison%20Of%20VCR%20Formats.pdf"
+   "moved_to": "https://dn720900.ca.archive.org/0/items/tech-tip-index-6-93/TT189p%20-%20Comparison%20Of%20VCR%20Formats.pdf"
   },
   {
    "url": "https://archive.org/download/tech-tip-index-6-93/TT198p%20-%20Troubleshooting%20VCR%20Chroma%20Circuits%20Using%20The%20VC93.pdf",
@@ -204,6 +206,7 @@
    "url": "https://download.tek.com/document/25W_7247_1_rfs.pdf",
    "pages": [
     "evaluation/reading-the-measures.html",
+    "evaluation/tape-clipping.html",
     "explainers/color-on-one-wire.html",
     "explainers/how-a-television-draws-a-picture.html",
     "explainers/kinds-of-time-base-corrector.html",
@@ -247,6 +250,7 @@
    "url": "https://github.com/digitalmacgyver/analog-video-explained",
    "pages": [
     "evaluation/all-results.html",
+    "evaluation/commercial-tape-clipping.html",
     "evaluation/commercial-tape-decks.html",
     "evaluation/commercial-tape-processors.html",
     "evaluation/composite-decoding.html",
@@ -280,6 +284,7 @@
    "url": "https://github.com/digitalmacgyver/analog-video-explained/blob/main/LICENSE",
    "pages": [
     "evaluation/all-results.html",
+    "evaluation/commercial-tape-clipping.html",
     "evaluation/commercial-tape-decks.html",
     "evaluation/commercial-tape-processors.html",
     "evaluation/composite-decoding.html",
@@ -424,6 +429,7 @@
   {
    "url": "https://github.com/digitalmacgyver/vhs_capture_pipeline_eval",
    "pages": [
+    "evaluation/commercial-tape-clipping.html",
     "evaluation/tape-clipping.html",
     "evaluation/tape-left-edge.html",
     "reference/sources.html"
@@ -1100,6 +1106,7 @@
    "pages": [
     "evaluation/levels-and-clipping.html",
     "evaluation/reading-the-measures.html",
+    "evaluation/tape-clipping.html",
     "evaluation/the-test.html",
     "reference/ntsc-numbers.html"
    ],
@@ -1119,6 +1126,7 @@
    "pages": [
     "evaluation/levels-and-clipping.html",
     "evaluation/reading-the-measures.html",
+    "evaluation/tape-clipping.html",
     "evaluation/the-test.html",
     "reference/ntsc-numbers.html",
     "reference/sources.html"
@@ -1130,6 +1138,7 @@
    "url": "https://www.manim.community/",
    "pages": [
     "evaluation/all-results.html",
+    "evaluation/commercial-tape-clipping.html",
     "evaluation/commercial-tape-decks.html",
     "evaluation/commercial-tape-processors.html",
     "evaluation/composite-decoding.html",
@@ -1207,6 +1216,7 @@
    "url": "https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Broadcasting-Systems-Maintenance-Ennes.pdf",
    "pages": [
     "evaluation/reading-the-measures.html",
+    "evaluation/tape-clipping.html",
     "explainers/color-on-one-wire.html",
     "explainers/fitting-a-color-picture-onto-tape.html",
     "explainers/how-a-television-draws-a-picture.html",

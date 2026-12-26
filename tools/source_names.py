@@ -70,7 +70,7 @@ PROCESSORS = {
     "mpuf100": "Sony Frame Memory Unit MPU-F100A",
     "at61": "Hotronic AT61",
     "ds555": "Panasonic AG-DS555, a VCR passing another deck's signal through",
-    "bmasdi": "not known: the old name has \"bmasdi\"",
+    "bmasdi": "Blackmagic Design Mini Converter Analog to SDI (\"BM ASDI\" in an old name)",
     "dsr45a": "Sony DSR-45A (DVCAM player, tried as a corrector with the signal passing through; \"sonydv\" in the old names)",
 }
 

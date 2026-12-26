@@ -160,7 +160,6 @@ def clipping_from_table(matrix: tape.Matrix, table: Path | None = None) -> dict:
     spec = matrix.raw["clipping"]["captures"]
     low, high = int(spec["range"]["black"]), int(spec["range"]["white"])
     into = {"SDI": "sdi", "component": "component", "S-Video": "S-Video"}
-    behind = spec.get("table_behind") or {}              # recordings the table is known to be wrong on, and what it says
     percent = lambda code: round((int(code) - low) / (high - low) * 100, 2)
     with Path(table or spec["table"]).open(newline="", encoding="utf-8") as lines:
         found = {line["eval_file"].removesuffix(tape.SUFFIX): line for line in csv.DictReader(lines)}
@@ -172,13 +171,10 @@ def clipping_from_table(matrix: tape.Matrix, table: Path | None = None) -> dict:
     def figures(row: tape.Row, line: dict) -> dict:
         said = [("deck", line["deck"], matrix.decks[row.deck]["model"]), ("deck's TBC", line["deck_tbc"], row.deck_tbc),
                 ("connection to the capture card", into.get(line["into_capture_card"]),
-                 behind.get(row.id) or {"direct": "S-Video", "svideo": "S-Video"}.get(reach_word(row), reach_word(row))),
+                 {"direct": "S-Video", "svideo": "S-Video"}.get(reach_word(row), reach_word(row))),
                 ("whole scene", line["full_scene"], "yes"),
                 ("number of frames", line["frames_measured"], str(spec["frames"]))]
         for what, theirs, ours in said:
-            if row.id in behind and what.startswith("connection") and theirs != ours:
-                raise tape.MatrixError(f"{row.file!r}: the table no longer has {ours!r} for the {what} but {theirs!r}. "
-                                       "If that is right, take the recording out of `table_behind` in the matrix")
             if theirs != ours:
                 raise tape.MatrixError(f"{row.file!r}: the table has {theirs!r} for the {what}, and not {ours!r}")
         pile = lambda end: ({"code": int(line[f"stuck_at_{end}_code"]), "share": float(line[f"stuck_at_{end}_pct"])}

@@ -519,8 +519,7 @@ Always run from the repo root with the venv's interpreter.
   never put in one table: `captures` in `clipping.json` (the owner's table
   of the original captures of the earlier round, `clip04_brightness_all.csv`,
   read by `tapepages.clipping_from_table`, which refuses a row whose deck,
-  corrector or connection is not the matrix's, but for those named under
-  `table_behind` until the table is put right) and `windows` (the four of
+  corrector or connection is not the matrix's) and `windows` (the four of
   the later round). Since 2026-12-25 every recording the site shows is in
   one or the other. In that table the column `scene_first_decoded_frame` is
   six frames early in every row: a recount that starts at that frame plus
@@ -552,8 +551,8 @@ Always run from the repo root with the venv's interpreter.
 - What the pages say of the preparation and of compression is only what
   the owner's briefing measured or what can be checked on the page. A word
   in a file name that is not known to be a device or a setting is shown
-  as the name has it and listed as open. `bmasdi` was one: its owner is
-  not sure what it was, so its one recording is switched off for good.
+  as the name has it and listed as open. `bmasdi` was one, until its owner
+  said on 2026-12-25 that it is a Blackmagic Mini Converter Analog to SDI.
 - **Each recording's name on those pages opens a box of its settings**
   (`TapePages.tip`: the deck, each device and each setting in the signal's
   order). A Part 1 box belongs to a device and gives its settings in Part

@@ -401,6 +401,29 @@
     }
    },
    {
+    "recording": "ag1980tbc1-bmasdi-04",
+    "black": {
+     "code": 64,
+     "share": 2.814
+    },
+    "white": {
+     "code": 940,
+     "share": 1.473
+    },
+    "lowest": 64,
+    "highest": 940,
+    "below": 0.0,
+    "above": 0.0,
+    "nr": "",
+    "levels": {
+     "dark": 0.0,
+     "low": 3.08,
+     "middle": 34.47,
+     "high": 87.9,
+     "bright": 100.0
+    }
+   },
+   {
     "recording": "ag1980tbc1-direct-04-01",
     "black": {
      "code": 64,

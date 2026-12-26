@@ -1,0 +1,8 @@
+The owner's message of 2026-12-25 on the recording marked "bmasdi", verbatim.
+
+We can include clip04_ag1980-tbcOn_svideo_bmasdi: This processor path was: Panasonic AG-1980 VCR with it's internal TBC mode set to on, to a Blackmagic Mini Converter Analog to SDI device, and from theere the SDI signal to the Blackmagic Media Express Decklink studio 4k
+
+Later, asked whether the capture of the same path with the corrector off should be added as well
+(clip04_ag1980-tbcOff_svideo_bmasdi):
+
+Yes, check if that holds a whole scene and could be incoroporated now that we know the meaning of bmasdi (also rename it according to our standard if this is not the standard name)

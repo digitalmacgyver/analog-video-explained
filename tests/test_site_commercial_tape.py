@@ -389,7 +389,7 @@ def test_the_viewer_of_each_page_offers_that_pages_recordings_and_no_other(tapes
 
 def test_the_home_tapes_viewer_is_as_it_was(tapes, site):
     soup = soup_of(tapes.shortcodes()["tape-compare"]([], on(site, "tape-edge")))
-    assert len(options(soup)) == len(tapes.of("tape-edge").matrix.used) == 58
+    assert len(options(soup)) == len(tapes.of("tape-edge").matrix.used) == 59
     assert soup.select_one("button[data-still]") and not soup.select("button[data-moment]")
     assert soup.select_one(".compare-panel video")["aria-label"].startswith("The left edge of the picture")
     assert soup.select_one(".compare-panel video source")["src"].split("/")[-2:][0] == "tape"
@@ -529,7 +529,7 @@ def test_counts_and_facts_of_the_commercial_tape_are_looked_up(tapes, site):
     assert float(codes["tape-fact"](["shown-seconds"], on(site, VCRS))) == pytest.approx(tapes.of(VCRS).made["seconds"], abs=0.06)
     with pytest.raises(render.RenderError):
         codes["tape-fact"](["columns"], on(site, VCRS))               # a fact of the edge clips only
-    assert codes["tape-count"](["used"], on(site, "tape-edge")) == "58"
+    assert codes["tape-count"](["used"], on(site, "tape-edge")) == "59"
 
 
 def test_the_copy_of_a_recording_is_said_to_be_left_out_on_the_page_of_its_folder(tapes, site):

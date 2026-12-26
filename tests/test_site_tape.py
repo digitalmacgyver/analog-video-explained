@@ -214,7 +214,7 @@ WRITTEN = ["tools/source_names.py", "tests/test_source_names.py", "site/data/tap
            "tools/sitegen/tapepages.py", "tools/tape_media.py", "site/master_plan.md", "CLAUDE.md", "README.md",
            "tests/test_site_home_clipping.py", "site/prompt_2026-12-25_home_clipping.txt",
            "site/prompt_2026-12-25_answers_4.txt", "site/prompt_2026-12-25_answers_5.txt",
-           "site/prompt_2026-12-25_answers_6.txt",
+           "site/prompt_2026-12-25_answers_6.txt", "site/prompt_2026-12-25_answers_7.txt",
            "site/prompt_2026-12-25_file_names.txt"]
 
 
@@ -393,10 +393,16 @@ def test_nothing_is_left_open_about_the_home_tape(matrix):
     assert matrix.open_items() == []
 
 
+def test_the_unit_marked_bmasdi_is_the_blackmagic_mini_converter(matrix):
+    """The owner, 2026-12-25: from the AG-1980 with its corrector on, to a Blackmagic Mini Converter Analog to
+    SDI, and from there by SDI to the capture card. The recording is shown."""
+    row = matrix.row("ag1980tbc1-bmasdi-04")
+    assert row.use and row.deck == "ag1980" and row.deck_tbc == "on"
+    assert matrix.device_name("bmasdi") == "Blackmagic Design Mini Converter Analog to SDI"
+    assert [step.key for step in row.whole] == ["bmasdi", "sdi", "card"]
+
+
 def test_the_owners_answers_of_the_third_round_about_the_home_tape(matrix):
-    """2026-12-25: `bmasdi` is set aside, and the two readings this site had made are the owner's own."""
-    row = next(r for r in matrix.rows if any(step.key == "bmasdi" for step in r.steps))
-    assert not row.use and "not sure" in row.why
-    assert "to be confirmed" not in matrix.device_name("bmasdi") and "bmasdi" in matrix.device_name("bmasdi")
+    """2026-12-25: the two readings this site had made are the owner's own."""
     for key in ("es35v", "stc100"):
         assert "component output" in matrix.device_note(key) and "owner" in matrix.device_note(key)

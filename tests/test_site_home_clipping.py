@@ -25,6 +25,7 @@ from sitegen import config, render, tape, tapepages
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = "tape-clipping"
 DIRECT, AJA = "ds555tbc1-direct-04", "ds555tbc1-aja-04"
+MINI = "ag1980tbc1-bmasdi-04"        # by SDI, from a converter that made the deck's analog signal digital
 
 
 # ---- a table like the owner's, small enough to read ---------------------------------------------
@@ -99,18 +100,14 @@ def test_a_row_that_does_not_fit_its_recording_is_refused(tmp_path, matrix, chan
         tapepages.clipping_from_table(matrix, table(tmp_path, [line("htsab ds555tbc1 aja 04", **change)]))
 
 
-def test_a_connection_the_table_is_behind_on_is_named_in_the_matrix_until_the_table_is_put_right(tmp_path, matrix):
-    """The table still has component into the card for two recordings the owner has since put right. The matrix
-    names them, so that nothing else passes; and once the table agrees, the entry has to go."""
-    behind = matrix.raw["clipping"]["captures"]["table_behind"]
-    assert behind == {"ag1980tbc0-es35v-04": "component", "ag1980tbc1-es35v-04": "component"}
+def test_no_recording_is_let_off_the_check_of_its_connection(tmp_path, matrix):
+    """The table was put right on 2026-12-25: S-Video out of the ES35V. Component there is refused again."""
+    assert "table_behind" not in matrix.raw["clipping"]["captures"]
     file = "htsab ag1980tbc1 es35v 04"
-    got = tapepages.clipping_from_table(matrix, table(tmp_path, [line(file, deck="AG-1980", into="component")]))
+    got = tapepages.clipping_from_table(matrix, table(tmp_path, [line(file, deck="AG-1980", into="S-Video")]))
     assert [c["recording"] for c in got["clips"]] == ["ag1980tbc1-es35v-04"]
-    with pytest.raises(tape.MatrixError, match="table_behind"):
-        tapepages.clipping_from_table(matrix, table(tmp_path, [line(file, deck="AG-1980", into="S-Video")]))
     with pytest.raises(tape.MatrixError, match="capture card"):
-        tapepages.clipping_from_table(matrix, table(tmp_path, [line(file, deck="AG-1980", into="SDI")]))
+        tapepages.clipping_from_table(matrix, table(tmp_path, [line(file, deck="AG-1980", into="component")]))
 
 
 def test_figures_whose_report_is_gone_stay_as_they_were_copied(tmp_path, matrix):
@@ -353,7 +350,8 @@ def test_what_the_page_says_of_the_ag1980_holds(clips, rows, figures):
     """Its corrector moves the level by a few points, up on some paths and down on others; only through the
     ES35V is more stuck at black with it on. At both settings nothing is stuck in the recording through the
     MACH I M.Sc and the X75-PQM with its corrector on, whose picture takes up little more than half of the
-    range and less than any other's; the FA-9100's comes next, and the STC-100's lost most."""
+    range and less than any other's; the FA-9100's comes next. The STC-100's lost most with the corrector off,
+    and with it on only the Mini Converter's lost more."""
     moved = [middle(clips[b]) - middle(clips[a]) for a, b in pairs(clips, rows, "ag1980")]
     assert min(moved) < -2 and max(moved) > 3 and max(map(abs, moved)) < 5
     more = [a for a, b in pairs(clips, rows, "ag1980") if end(clips[b], "black") > end(clips[a], "black")]
@@ -367,7 +365,8 @@ def test_what_the_page_says_of_the_ag1980_holds(clips, rows, figures):
         assert all(50 < taken(mine[name]) < 60 for name in both)
         after = order[len(both)]
         assert rows[after].path == ["fa9100"] and 94 < taken(mine[after]) < 100      # "a picture of nearly full size"
-        assert rows[order[-1]].path[0].startswith("stc100")
+        last = [name for name in order if name != MINI][-1]
+        assert rows[last].path[0].startswith("stc100") and order[-1] == (last if tbc == "off" else MINI)
 
 
 def test_what_the_page_says_of_the_jvc_holds(clips, rows):
@@ -415,9 +414,10 @@ def test_what_the_page_says_of_the_paths_that_lost_least_holds(clips, rows, matr
 
 def test_what_the_page_says_of_the_connection_to_the_card_holds(clips, rows, figures):
     """Through the card's analog inputs no recording holds anything below code 64, or more than about one
-    sample in a thousand above 940. By SDI most hold codes beyond both, and none ends on exactly those two.
-    On the AG-1980, at each setting of its corrector, the recordings that came through an analog input are
-    the ones that lost most."""
+    sample in a thousand above 940. By SDI most hold codes beyond both, and one ends on exactly those two with
+    a pile on each: the one through the Mini Converter. On the AG-1980 with its corrector off, the recordings
+    that came through an analog input are the ones that lost most, the STC-100's first. With it on the Mini
+    Converter's lost the most of all, and those that came through an analog input come next."""
     low, high = figures["range"]["black"], figures["range"]["white"]
     analog = {name for name in clips if reach(rows[name]) in ("component", "svideo", "direct")}
     assert {"ag1980tbc0-sonyframestore-04", "ag1980tbc0-es35v-04", "ag1980tbc1-es35v-04", "srmv50tbc1-04"} < analog
@@ -426,12 +426,21 @@ def test_what_the_page_says_of_the_connection_to_the_card_holds(clips, rows, fig
         assert clips[name]["below"] == 0 and clips[name]["above"] <= 0.11
     digital = set(clips) - analog
     beyond = [name for name in digital if clips[name]["lowest"] < low and clips[name]["highest"] > high]
-    assert len(beyond) > 0.75 * len(digital)
-    assert not [name for name in digital if (clips[name]["lowest"], clips[name]["highest"]) == (low, high)]
-    for tbc, count in (("off", 3), ("on", 4)):
+    assert len(beyond) > 0.7 * len(digital)                    # "most"
+    assert [name for name in digital if (clips[name]["lowest"], clips[name]["highest"]) == (low, high)] == [MINI]
+    assert clips[MINI]["black"]["code"] == low and clips[MINI]["white"]["code"] == high
+    for tbc, count, first in (("off", 3, []), ("on", 4, [MINI])):
         mine = of(clips, rows, "ag1980", tbc)
-        most = sorted(mine, key=lambda name: -lost(mine[name]))[:len(analog & set(mine))]
-        assert set(most) == analog & set(mine) and len(most) == count
+        most = sorted(mine, key=lambda name: -lost(mine[name]))[:len(first) + count]
+        assert most[:len(first)] == first and set(most[len(first):]) == analog & set(mine)
+        assert rows[most[len(first)]].path[0].startswith("stc100")
+
+
+def test_the_page_says_that_sdi_does_not_give_back_what_a_converter_cut():
+    page = " ".join((ROOT / "blogs/tape_comparison/clipping.md").read_text().split())
+    assert "Blackmagic Design Mini Converter Analog to SDI" in page and "{{tape-span of=ag1980tbc1-bmasdi-04 black}}" in page
+    assert "the recordings that lost most are the ones that reached the card that way" not in page
+    assert "most likely" in page[page.index("One recording that came by SDI"):][:900]      # inferred, and worded so
 
 
 SDI_BELOW = ["ds555tbc1-aja-04", "ds555tbc1-dvtbc1-04", "ds555tbc1-sw-04", "ds555tbc1-leitchtbc0-04-01", "ds555tbc1-leitchtbc1-04-01",

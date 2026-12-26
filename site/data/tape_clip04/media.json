@@ -193,6 +193,22 @@
    "start": 356,
    "still_bytes": 146462
   },
+  "ag1980tbc1-bmasdi-04": {
+   "band": "862b8a8983c88220",
+   "bytes": 267474,
+   "label": "Panasonic AG-1980, TBC on \u2192 Blackmagic Design Mini Converter Analog to SDI \u2192 SDI \u2192 Blackmagic Design DeckLink Studio 4K",
+   "like": 0.99,
+   "made": {
+    "band": "862b8a8983c88220",
+    "crf": 26,
+    "frames": 99,
+    "start": 357,
+    "still": 93
+   },
+   "sha256": "fa45732f61f7dcf9",
+   "start": 357,
+   "still_bytes": 152292
+  },
   "ag1980tbc1-direct-04-01": {
    "band": "d9bb35c28b2ebb4c",
    "bytes": 257770,

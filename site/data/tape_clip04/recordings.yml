@@ -88,9 +88,9 @@ devices:
     note: A combined DVD and VCR unit, used here as a processor. The signal passed from its S-Video input to its component output.
   # The owner, 2026-12-24: "Sonyframestore is a Sony; Frame Memory Unit MPU-F100A".
   sonyframestore: {maker: Sony, model: Frame Memory Unit MPU-F100A}
-  # The owner, 2026-12-25: not sure which device this was, so its one recording is set aside.
-  bmasdi:
-    name: 'the unit marked "bmasdi"'
+  # The owner, 2026-12-25: "to a Blackmagic Mini Converter Analog to SDI device, and from theere the SDI signal
+  # to the Blackmagic Media Express Decklink studio 4k". The maker's name is written as it is for the card.
+  bmasdi: {maker: Blackmagic Design, model: Mini Converter Analog to SDI}
 
 # How a setting in a file name is written out. `{value}` stands for its value.
 settings:
@@ -118,7 +118,7 @@ settings_say:
 # the ES35V's and the STC-100's component output went to the card's component inputs; the recording that
 # names a deck and nothing after it went straight to the card (its row has `as:`); each recording was a
 # playback of its own; what the owner's script did (the page's "Preparation of the clips"); and `bmasdi`,
-# which the owner is not sure of and sets aside; and, later that day, the Sony MPU-F100A: analog outputs only,
+# a Blackmagic Mini Converter Analog to SDI; and, later that day, the Sony MPU-F100A: analog outputs only,
 # so its component output went to the card's component inputs (`COMPONENT_OUT` in tools/sitegen/tape.py).
 # In the fifth round, the same day: a connection that a name gives is taken as it stands (`es35v_card` below);
 # and the cable from the For.A to the AJA is not known, so the two recordings with both are off for now.
@@ -158,9 +158,6 @@ clipping:
     seconds: 11.0
     area: {rows: [20, 459], columns: [40, 679]}
     range: {black: 64, white: 940}
-    # What the table has for the connection to the card where the owner has since put it right. Take a line
-    # out when the table has S-Video (asked for in sources/CLIPPING_DATA_NEEDED.md); the copy is refused until then.
-    table_behind: {ag1980tbc0-es35v-04: component, ag1980tbc1-es35v-04: component}
   reports: /wintmp/analog_video/clip04_leitch_machhd_bakeoff_20261220/trimmed/hstab_eval
   windows:
     - {id: "10-25", seconds: [10, 25], report: bakeoff_clip04_10-25s}
@@ -195,7 +192,7 @@ recordings:
   - {use: yes, file: "htsab ag1980tbc0 sw composite leitchtbc1 04"}
   - {use: yes, file: "htsab ag1980tbc1 aja 04.01"}
   - {use: no,  file: "htsab ag1980tbc1 aja 04.02", why: "A repeat take: an earlier take of the same deck and path is shown. The owner's review of January 2026 says to ignore this one."}
-  - {use: no,  file: "htsab ag1980tbc1 bmasdi 04", why: "The owner is not sure which device the name means, and has set this recording aside. The device was returned."}
+  - {use: yes, file: "htsab ag1980tbc1 bmasdi 04"}
   - {use: yes, file: "htsab ag1980tbc1 direct 04.01"}
   - {use: no,  file: "htsab ag1980tbc1 direct 04.02", why: "A repeat take: an earlier take of the same deck and path is shown. The owner's review of January 2026 says to ignore this one."}
   - {use: yes, file: "htsab ag1980tbc1 dpstbc1 04.01"}

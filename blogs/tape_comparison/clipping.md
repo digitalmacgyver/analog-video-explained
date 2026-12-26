@@ -106,9 +106,14 @@ with its TBC Mode on. Its picture takes up little more than half of the range.
 The recording through the For.A FA-9100 lost least after that path, with a
 picture of nearly full size.
 
-**The most was lost through the capture card's analog inputs.** At both
-settings the recordings that lost most are the ones that reached the card
-that way, and the one through the DataVideo STC-100 lost the most of all.
+**The most was lost through the capture card's analog inputs, and through
+one converter.** With the corrector off, the recordings that lost most are
+the ones that reached the card through its analog inputs, and the one through
+the DataVideo STC-100 lost the most of all. With the corrector on, those
+recordings lost more than the rest again, but for one that came by SDI: the
+recording through the Blackmagic Design Mini Converter Analog to SDI lost
+more than any of them. [Headroom of each connection](#headroom-of-each-connection-analog-input-and-sdi)
+has more on it.
 
 ## Results: JVC SRMV50
 
@@ -243,6 +248,17 @@ where their enhancements were not on:
 of the picture below black and
 {{tape-span of=ds555tbc1-dvtbc1-04,ds555tbc1nr1-dpsnormal-04,ds555tbc1nr1-dpsextreme-04,ds555tbc1-sw-04,ds555tbc1-leitchtbc0-04-01,ds555tbc1-leitchtbc1-04-01,ds555tbc1-lg-leitchtbc1-04 black}}%
 stuck.
+
+**One recording that came by SDI has no headroom either.** The Blackmagic
+Design Mini Converter Analog to SDI made the signal of the AG-1980 digital and
+sent it to the card by SDI. That recording ends on code
+{{tape-fact range-black}} and on code {{tape-fact range-white}}, as the ones
+through the card's analog inputs do, with
+{{tape-span of=ag1980tbc1-bmasdi-04 black}}% of the picture stuck on the first
+and {{tape-span of=ag1980tbc1-bmasdi-04 white}}% on the second. The card kept
+codes beyond both ends when other devices sent them by SDI, so here they were
+most likely cut in the converter. SDI can only carry what the device before it
+sends.
 
 **An analog link inside a path moves the level too.** Some paths have an
 analog cable between two processors:
