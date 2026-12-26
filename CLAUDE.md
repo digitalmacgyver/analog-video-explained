@@ -53,7 +53,8 @@ engineer would want but a newcomer does not need.
 | The copies for YouTube: each video with its end card, its title and description | `/wintmp/analog_video/blog/youtube/<video>/` |
 | Every capture and viewing copy of the test chart, the home tape and the commercial tape (read-only; the owner's) | `/wintmp/analog_video/sources/` (`orig/`, `trimmed/`, `view/`; how they are named: `NAMING.md` there) |
 | Where each of those files was before 2026-12-25, and under what name | `/wintmp/analog_video/sources/source-history.csv` |
-| The owner's reports on the recordings of the two tapes (read-only) | `/wintmp/analog_video/clip04_leitch_machhd_bakeoff_20261220/`, `/wintmp/analog_video/twister_compare/` |
+| The owner's reports (read-only): on the two tapes, on the test chart | `/wintmp/analog_video/blog/tape_comparison/clip04_brightness_all*`, `/wintmp/analog_video/twister_compare/`; `/wintmp/analog_video/tp_compare/` (`sw2_report_2026-12-20/report-02.html` is the one the site is built from) |
+| What other agents are told and asked for: the new names, a clipping table for each tape, one report on the chart | `/wintmp/analog_video/sources/VIDEO_NAME_UPDATES.md`, `CLIPPING_DATA_NEEDED.md`, `TEST_PATTERN_DATA_NEEDED.md` |
 | Manim working cache | `./media/` (gitignored, safe to delete) |
 
 Repo layout:
@@ -143,7 +144,7 @@ Always run from the repo root with the venv's interpreter.
 ./venv/bin/python tools/tape_media.py               # make the clip and freeze frame of each used recording that has none (about 10 minutes for all; --force, --only ID, --scan, --clipping)
 ./venv/bin/python tools/tape_media.py --tape twister   # the same for the commercial tape (whole pictures; about 10 minutes for all; --list, --scan, --only ID and --force work on it too)
 ./venv/bin/python tools/tape_media.py --tape twister --clipping   # copy the clipping and levels out of the owner's reports on the original captures (seconds)
-./venv/bin/python tools/source_names.py             # check that every file under sources/ follows the naming standard (--read NAME says one in words; --guide prints sources/NAMING.md)
+./venv/bin/python tools/source_names.py             # check that every file under sources/ follows the naming standard (--read NAME says one in words; --guide prints sources/NAMING.md; --rename OLD NEW --why TEXT gives a recording another name)
 ./venv/bin/python tools/docs_index/extract_pages.py # (re)extract reference pages
 ./venv/bin/python tools/docs_index/build_index.py   # regenerate INDEX.md, topics/ and all_facts.json from every entry
 ```
@@ -413,7 +414,10 @@ Always run from the repo root with the venv's interpreter.
   that was given an analog signal, and the capture card is named only where
   an analog cable went into it. `tools/source_names.py` holds the words and
   refuses any other; its guide is `sources/NAMING.md`, so after adding a
-  device or a setting write that again (`--guide`). **The matrices keep the
+  device or a setting write that again (`--guide`). Repeats of one path at
+  the same settings are takes (`take2`; the first has no number). To change
+  a name use `--rename`: it renames every version and keeps both records
+  right. **The matrices keep the
   names the recordings were made under**, because the rules read those and
   the clips' addresses come from them: `moved` under `scene` names
   `source-history.csv`, and `Matrix.file_of` and `Matrix.found` look up
@@ -429,7 +433,12 @@ Always run from the repo root with the venv's interpreter.
   (`reach_of` in `tools/sitegen/tape.py`). The Panasonic ES35V, the
   DataVideo STC-100 and the Sony MPU-F100A have no SDI output: where a name
   is silent their component output went to the capture card's component
-  inputs (`COMPONENT_OUT`; the owner confirmed it on 2026-12-25). Nothing is
+  inputs (`COMPONENT_OUT`; the owner confirmed it on 2026-12-25). **A
+  connection that a name does give is taken as it stands**, the name of the
+  original capture included (the owner, 2026-12-25,
+  `site/prompt_2026-12-25_answers_5.txt`): four recordings have S-Video out
+  of the ES35V that way, by `as: {path: ...}` and a note. A test holds each
+  row's cables and devices to the new file name. Nothing is
   assumed of a deck used as a processor. A DPS 470
   with no mode named was at Sync Mode TBC and TBC Mode Normal, and a
   Leitch X75-PQM with no TBC named had it off (`unsaid:` on the device in
@@ -450,6 +459,14 @@ Always run from the repo root with the venv's interpreter.
   AG-DS555's noise reduction (`nr0`, `dnr0` and `nd0` all mean off) is filled
   in from them on 15 rows of the home tape's matrix (`as: {nr: "off"}` and
   the shared note `*nr_off`, which the recording's box shows).
+- **Which of the card's analog inputs a capture came in by can be seen in
+  its color.** Between 2.2 and 3.1 MHz the power of Cb and Cr along the
+  lines falls by 13 dB or more in all eight captures whose name has
+  component into the card (two units, both tapes and the chart), and by less
+  than 9 dB in the six checked that came in by S-Video. That is how `sdivdeio` in two
+  names was checked. The home tape's recordings through the Sony MPU-F100A
+  and the STC-100 look like S-Video too, though no name gives a connection:
+  they stay component by the owner's rule until the owner says otherwise.
 - **An answer is applied only to what it was asked about.** The owner's
   answers come numbered against a list of questions, some about one tape
   and some about the other. Where an answer is stretched to a case it was
@@ -500,7 +517,8 @@ Always run from the repo root with the venv's interpreter.
   never put in one table: `captures` in `clipping.json` (the owner's table
   of the original captures of the earlier round, `clip04_brightness_all.csv`,
   read by `tapepages.clipping_from_table`, which refuses a row whose deck,
-  corrector or connection is not the matrix's) and `windows` (the four of
+  corrector or connection is not the matrix's, but for those named under
+  `table_behind` until the table is put right) and `windows` (the four of
   the later round). Since 2026-12-25 every recording the site shows is in
   one or the other. In that table the column `scene_first_decoded_frame` is
   six frames early in every row: a recount that starts at that frame plus

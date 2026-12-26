@@ -4,6 +4,9 @@
     ./venv/bin/python tools/source_names.py                    check every file in the folder against the standard
     ./venv/bin/python tools/source_names.py --read NAME [...]  say in words what a name means
     ./venv/bin/python tools/source_names.py --guide            print the guide (sources/NAMING.md is this text)
+    ./venv/bin/python tools/source_names.py --rename OLD NEW --why TEXT
+                                                               give a recording another name: every version of it, and
+                                                               its rows in the two records (OLD and NEW end before the version)
 
 A name follows the signal, from the tape or the generator to the last device that was given an analog signal:
 
@@ -18,12 +21,15 @@ given is kept from the old name, and its line says so.
 from __future__ import annotations
 
 import argparse
+import csv
 import re
 import sys
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from pathlib import Path
 
 HOME = Path("/wintmp/analog_video/sources")
+HISTORY, DERIVED = "source-history.csv", "derived-index.csv"      # the two records in the folder
 
 CONTENT = {
     "clip04": "the home video, the \"wild\" source",
@@ -65,7 +71,7 @@ PROCESSORS = {
     "at61": "Hotronic AT61",
     "ds555": "Panasonic AG-DS555, a VCR passing another deck's signal through",
     "bmasdi": "not known: the old name has \"bmasdi\"",
-    "sonydv": "not known: the old name has \"sonydv\"",
+    "dsr45a": "Sony DSR-45A (DVCAM player, tried as a corrector with the signal passing through; \"sonydv\" in the old names)",
 }
 
 
@@ -88,11 +94,10 @@ SETTINGS: dict[str, dict[str, str]] = {
                "tbcNormal": "TBC Mode: Normal", "tbcExtreme": "TBC Mode: Extreme"},
     "machhd": {**_switch("ped", "analog pedestal in"), **_switch("comb", "comb filter"), **_switch("acc", "analog ACC"),
                **_switch("cti", "analog CTI"), **_switch("nr", "analog noise reduction"), **_switch("sync", "Sync Mode"),
-               **_switch("hvenh", "horizontal and vertical enhancement"),
-               "snellhd2": "not explained: kept from the old name", "SnellGroup": "not explained: kept from the old name",
-               "Rack": "not explained: kept from the old name"},
+               **_switch("hvenh", "horizontal and vertical enhancement")},
     "machmsc": _ENHANCED,
-    "x75pqm": {**_TBC, **_ENHANCED, "3dY": "not explained: kept from the old name"},
+    "x75pqm": {**_TBC, **_ENHANCED, "3dY": "3D comb filter on, for brightness only (Y)",
+               "3dC": "3D comb filter on, for color only (C)", "3dYC": "3D comb filter on, for both brightness and color (YC)"},
     "x75a3d": {**_switch("frameComb", "frame comb"), **_switch("fieldComb", "field comb"),
                **_switch("lineComb", "line comb"), **_TBC},
     "x50": {**_switch("comb", "3D comb decoding"), **_TBC},
@@ -176,7 +181,7 @@ class Name:
 
 def _control(setting: str) -> str:
     """The control a setting belongs to: `tbcOn` and `tbcOff` are one, `syncmodeTbc` and `tbcNormal` are two."""
-    return re.split(r"(?=[A-Z0-9])", setting, maxsplit=1)[0] if re.match(r"[a-z]", setting) else setting
+    return re.match(r"\d*[a-z]+", setting)[0]
 
 
 def _device(word: str, known: dict[str, str], kind: str) -> tuple[str, tuple[str, ...]]:
@@ -269,6 +274,60 @@ def problems(folder: Path) -> list[str]:
     return out
 
 
+def _record(path: Path) -> tuple[list[str], list[dict[str, str]]]:
+    with path.open(newline="", encoding="utf-8") as f:
+        read = csv.DictReader(f)
+        return list(read.fieldnames or []), list(read)
+
+
+def rename(folder: Path, old: str, new: str, why: str = "") -> list[tuple[Path, Path]]:
+    """Give a recording another name: each version of it in the folder, and its rows in the two records.
+
+    `old` and `new` are names up to the version. The history then gives the place of each file now for every path
+    it ever had, the one it is leaving included. Nothing is changed if any part of it cannot be done."""
+    folder = Path(folder)
+    if re.fullmatch(rf"({'|'.join(VERSIONS)})\d*", new.split("_")[-1].split("-")[0]):
+        raise BadName(f"{new!r} ends with a version: give the name up to it")
+    moves: dict[Path, Path] = {}
+    for place in sorted(set(FOLDERS.values())):
+        for path in sorted((folder / place).glob(f"{old}_*")):
+            version = path.name[len(old) + 1:]
+            if "_" in version:                                       # `..._take2_orig.avi` is another recording
+                continue
+            name = parse(f"{new}_{version}")
+            moves[path] = folder / name.folder / str(name)
+    if not moves:
+        raise BadName(f"no file in {folder} belongs to {old!r}")
+    taken = [to.name for to in moves.values() if to.exists()]
+    if taken:
+        raise BadName(f"there is already a file {taken[0]!r}: is this a repeat capture (take2)?")
+    now = {str(a): str(b) for a, b in moves.items()}
+    heads, rows = _record(folder / HISTORY)
+    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    steps = [{**row, "done_at": stamp, "action": "renamed", "original_path": row["new_path"], "new_path": now[row["new_path"]],
+              "recording": new, "note": why}
+             for row in rows if row["action"] == "moved" and row["new_path"] in now]
+    for row in rows:
+        if row["new_path"] in now:
+            row["new_path"], row["recording"] = now[row["new_path"]], new
+    derived_heads, derived = _record(folder / DERIVED)
+    for row in derived:
+        row["made_from"] = now.get(row["made_from"], row["made_from"])
+    ready = []
+    for name, fields, written in ((HISTORY, heads, rows + steps), (DERIVED, derived_heads, derived)):
+        beside = folder / f"{name}.new"
+        with beside.open("w", newline="", encoding="utf-8") as f:
+            out = csv.DictWriter(f, fields)
+            out.writeheader()
+            out.writerows(written)
+        ready.append((beside, folder / name))
+    for a, b in moves.items():
+        a.rename(b)
+    for beside, record in ready:
+        beside.replace(record)
+    return list(moves.items())
+
+
 def guide() -> str:
     """The standard, as the text of sources/NAMING.md."""
     def table(words: dict[str, str], *heads: str) -> list[str]:
@@ -285,10 +344,15 @@ def guide() -> str:
         "- **The name stops at the last analog input.** Once a device has made the signal digital and sends it on by SDI, "
         "nothing after it is named. The capture card is named, as `decklink`, only where an analog cable went into it.",
         "- A setting is named only where it was noted when the recording was made.",
-        "- `take2`, `take3` number recordings that are otherwise named alike, in the order they were made. "
-        "The first has no number. `part2` is a piece of a recording that broke off.",
+        "- `take2`, `take3` number the repeats of one path and its settings (below). "
+        "`part2` is a piece of a recording that broke off.",
         "- Everything before the version is the recording, so all versions of one recording sort together.",
         "- Where two files would otherwise have the same name, the later one is `trim2`, `view2` or `viewtrim2`.", "",
+        "## Repeat captures", "",
+        "Two captures of the same content, player, path and settings are takes of one another. They show how much one "
+        "path differs from run to run, so they are numbered, in the order they were made. The first has no number:", "",
+        "- `sw2_tpg21_cvbs_machhd-pedOn_orig.avi`", "- `sw2_tpg21_cvbs_machhd-pedOn_take2_orig.avi`", "",
+        "To gather the takes of a path, take the name up to its version and leave out `_take<N>`.", "",
         "## Examples", ""]
     for name, say in EXAMPLES.items():
         out += [f"- `{name}`", f"  {say}"]
@@ -303,7 +367,8 @@ def guide() -> str:
         out += [f"**`{device}`**: " + "; ".join(f"`{w}` {say}" for w, say in words.items()) + ".", ""]
     out += ["## The records in this folder", "",
             "- `source-history.csv`: where each file was before it was moved here and under what name, what was done "
-            "(`moved`, or `deleted duplicate` for a byte-identical copy of the file at `new_path`), and how its name was arrived at.",
+            "(`moved`, or `deleted duplicate` for a byte-identical copy of the file at `new_path`, `renamed` for a name it had here for a "
+            "while), and how its name was arrived at. `new_path` is always the place of the file now.",
             "- `derived-index.csv`: clips made from these files that stayed where they were (normalized, annotated, slowed, "
             "enlarged, or made for the website), and the file each was made from.", ""]
     return "\n".join(out).rstrip() + "\n"
@@ -313,7 +378,9 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--read", nargs="+", metavar="NAME", help="say in words what each name means")
     ap.add_argument("--guide", action="store_true", help="print the guide")
-    ap.add_argument("--folder", type=Path, default=HOME, help=f"the folder to check (default {HOME})")
+    ap.add_argument("--rename", nargs=2, metavar=("OLD", "NEW"), help="give a recording another name (both up to the version)")
+    ap.add_argument("--why", default="", help="with --rename: the reason, kept in the history")
+    ap.add_argument("--folder", type=Path, default=HOME, help=f"the folder to check, or to rename in (default {HOME})")
     args = ap.parse_args(argv)
     if args.guide:
         print(guide(), end="")
@@ -329,6 +396,14 @@ def main(argv: list[str] | None = None) -> int:
     if not args.folder.is_dir():
         print(f"{args.folder} is not a folder", file=sys.stderr)
         return 1
+    if args.rename:
+        try:
+            for a, b in rename(args.folder, *args.rename, why=args.why):
+                print(f"{a.name}\n  is now {b.name}")
+        except BadName as problem:
+            print(problem, file=sys.stderr)
+            return 1
+        return 0
     found = problems(args.folder)
     print("\n".join(found) if found else f"Every file in {args.folder} follows the standard.")
     return 1 if found else 0

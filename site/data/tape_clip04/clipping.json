@@ -252,29 +252,6 @@
     }
    },
    {
-    "recording": "ag1980tbc0-fora-aja-04",
-    "black": {
-     "code": 4,
-     "share": 0.24
-    },
-    "white": {
-     "code": 1019,
-     "share": 0.006
-    },
-    "lowest": 4,
-    "highest": 1019,
-    "below": 1.314,
-    "above": 0.337,
-    "nr": "",
-    "levels": {
-     "dark": -1.37,
-     "low": 6.62,
-     "middle": 34.25,
-     "high": 82.31,
-     "bright": 95.43
-    }
-   },
-   {
     "recording": "ag1980tbc0-fora-component-leitch-tbc1-04",
     "black": {
      "code": 4,
@@ -576,26 +553,6 @@
      "middle": 37.9,
      "high": 85.16,
      "bright": 98.06
-    }
-   },
-   {
-    "recording": "ag1980tbc1-fora-aja-04",
-    "black": null,
-    "white": {
-     "code": 1019,
-     "share": 0.069
-    },
-    "lowest": 18,
-    "highest": 1019,
-    "below": 0.1,
-    "above": 0.87,
-    "nr": "",
-    "levels": {
-     "dark": 2.85,
-     "low": 10.84,
-     "middle": 38.81,
-     "high": 86.42,
-     "bright": 99.43
     }
    },
    {

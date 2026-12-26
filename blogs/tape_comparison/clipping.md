@@ -103,8 +103,8 @@ the one through the For.A FA-9100 lost least.
 corrector off and with it on, nothing is stuck in the recording that went
 through the Snell & Wilcox MACH I M.Sc and on by composite to the Leitch X75-PQM
 with its TBC Mode on. Its picture takes up little more than half of the range.
-The recordings through the For.A FA-9100, alone and with the AJA FS1 after
-it, lost least after that path, with a picture of nearly full size.
+The recording through the For.A FA-9100 lost least after that path, with a
+picture of nearly full size.
 
 **The most was lost through the capture card's analog inputs.** At both
 settings the recordings that lost most are the ones that reached the card

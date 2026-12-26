@@ -399,7 +399,11 @@ def test_a_box_says_which_of_its_lines_are_the_owners_rule_and_not_the_name(page
     assert "SDI" in notes and "does not say how" in notes
     named = box_of(pages, "ds555tbc1nr1-es35v-component-direct-04")      # a name that says it all
     assert "does not say how" not in " ".join(p.get_text() for p in named.select(".tip-note"))
-    unit = box_of(pages, "ag1980tbc1-es35v-04")
+    named = box_of(pages, "ag1980tbc1-es35v-04")                         # the original capture's name gives S-Video
+    assert [p.get_text() for p in named.select(".tip-in")] == ["S-Video to", "S-Video to"]
+    said = " ".join(p.get_text() for p in named.select(".tip-note"))
+    assert "does not say how" not in said and "component inputs" not in said and "misspelled" in said
+    unit = box_of(pages, "ag1980tbc1-dvstc100setup0-04")
     assert [p.get_text() for p in unit.select(".tip-in")] == ["S-Video to", "component to"]
     said = " ".join(p.get_text() for p in unit.select(".tip-note"))
     assert "no SDI output" in said and "By the owner's account" in said         # the owner's, 2026-12-25
@@ -425,7 +429,7 @@ def test_the_page_does_not_say_that_only_names_are_shown_now_that_a_box_has_the_
 def test_the_lists_and_the_table_say_how_each_recording_reached_the_card(pages, ctx):
     viewer = soup_of(pages.shortcodes()["tape-compare"]([], ctx))
     options = [o.get_text() for o in viewer.select('select[data-side="left"] option')]
-    assert "AJA FS1 \u2192 SDI" in options and "Panasonic ES35V \u2192 component" in options
+    assert "AJA FS1 \u2192 SDI" in options and "Panasonic ES35V \u2192 S-Video" in options
     assert not any(text.endswith("SDI \u2192 Blackmagic Design DeckLink Studio 4K") for text in options)   # a list leaves the card off
     assert not any(text.endswith("component \u2192 Blackmagic Design DeckLink Studio 4K") for text in options)
     table = soup_of(pages.shortcodes()["tape-recordings"]([], new_ctx()))

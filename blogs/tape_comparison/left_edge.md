@@ -113,13 +113,13 @@ separate playback of the tape.
 
 **The paths.** Unless a name says otherwise, the deck's S-Video output went
 to the S-Video input of the first device after it. Where a path names
-"component" or "composite" between two devices, that is the connection
-between them. A path that is only the Blackmagic Design DeckLink Studio 4K
-has no processor in it: the deck was connected to the capture card's
+"component", "composite" or "S-Video" between two devices, that is the
+connection between them. A path that is only the Blackmagic Design DeckLink
+Studio 4K has no processor in it: the deck was connected to the capture card's
 S-Video input. The Panasonic ES35V and the LG RC199H are combined DVD and
 VCR units, used here as processors. Where one of them comes before another
 processor, it was a pass-through: S-Video in, and its component output on to
-the next device.
+the next device, unless the path names another connection.
 
 **A recording that broke off.** The JVC SRMV50 was recorded straight into the
 capture card, with no processor in the path and the deck's own corrector on.
@@ -132,13 +132,14 @@ that moment without losing a picture, with its corrector off and with it on.
 
 **The last connection.** Every path ends at the capture card, and most file
 names do not say how the last device's output reached it. The owner's rule
-fills that in: by SDI, a digital connection, unless a name says
-"component". The Panasonic ES35V, the DataVideo STC-100 and the Sony Frame
-Memory Unit MPU-F100A have no SDI output. By the owner's account, where one
-of them is the last device named its component output went to the capture
-card's component inputs, and the card made the signal digital itself. A box
-of settings says where the owner's rule, and not the file name, gives the
-connection.
+fills that in: by SDI, a digital connection, unless a name says otherwise.
+The Panasonic ES35V, the DataVideo STC-100 and the Sony Frame Memory Unit
+MPU-F100A have no SDI output. Where one of them is the last device named,
+its output went to the capture card's analog inputs, and the card made the
+signal digital itself. The connection is the one in the file name or in the
+name of the original capture. Where neither gives one, the owner's rule is
+component. A box of settings says where the owner's rule, and not a name,
+gives the connection.
 
 **Two rounds.** Most of the recordings were made in
 {{tape-fact earlier-round}}. {{tape-count later words capital}} were made

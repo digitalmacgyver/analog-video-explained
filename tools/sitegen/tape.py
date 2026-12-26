@@ -51,7 +51,7 @@ class Parsed:
     deck: str
     deck_tbc: str          # "on", "off", or "" where the name does not say
     deck_nr: str
-    path: list[str]        # "device key=value flag", or a connection: "component", "composite", "sdi"
+    path: list[str]        # "device key=value flag", or a connection: "component", "composite", "svideo", "sdi"
     take: str
     deck_more: dict[str, str] = field(default_factory=dict)     # the deck's other settings, by their marks
     marks: list[str] = field(default_factory=list)              # words that are kept and not read
@@ -63,8 +63,8 @@ MONTHS = {"january", "february", "march", "april", "june", "july", "august", "se
 DECK = re.compile(r"^(ag1980|ds555|srmv50)(?:tbc([01]))?(?:d?nr([01]))?$", re.I)
 TAKE = re.compile(r"^\d\d(?:\.\d\d)?$")
 ON_OFF = {"0": "off", "1": "on", "on": "on", "off": "off"}
-CONNECTIONS = ("component", "composite", "sdi")
-LINK_WORDS = {"sdi": "SDI"}        # how a connection is written on a page, where not as in the name
+CONNECTIONS = ("component", "composite", "svideo", "sdi")
+LINK_WORDS = {"sdi": "SDI", "svideo": "S-Video"}        # how a connection is written on a page, where not as in the name
 # Units used as a processor in pass-through: S-Video in, and the component output on to the next processor
 # unless the name gives another connection (the owner's rule for each, 2026-12-24).
 PASS_ON_COMPONENT = ("es35v", "lg")

@@ -213,7 +213,8 @@ WRITTEN = ["tools/source_names.py", "tests/test_source_names.py", "site/data/tap
            "tests/test_site_tape_pages.py", "tools/sitegen/tape.py", "tools/sitegen/tape_media.py",
            "tools/sitegen/tapepages.py", "tools/tape_media.py", "site/master_plan.md", "CLAUDE.md", "README.md",
            "tests/test_site_home_clipping.py", "site/prompt_2026-12-25_home_clipping.txt",
-           "site/prompt_2026-12-25_answers_4.txt", "site/prompt_2026-12-25_file_names.txt"]
+           "site/prompt_2026-12-25_answers_4.txt", "site/prompt_2026-12-25_answers_5.txt",
+           "site/prompt_2026-12-25_file_names.txt"]
 
 
 def test_nothing_written_here_holds_a_word_of_the_tapes_title(matrix):
@@ -271,7 +272,8 @@ def test_the_decks_noise_reduction_is_filled_in_where_the_original_captures_name
     assert len(filled) == 15
     for row in filled:
         got = tape.parse_name(row.file)
-        assert got.deck_nr == "" and (row.deck, row.deck_tbc, row.path) == (got.deck, got.deck_tbc, got.path)
+        assert got.deck_nr == "" and (row.deck, row.deck_tbc) == (got.deck, got.deck_tbc)
+        assert row.path == got.path or "svideo" in row.path          # the original's name gives the cable too
         assert "original capture" in row.note
 
 
@@ -302,13 +304,13 @@ def test_a_label_names_the_deck_its_settings_and_each_processor_by_maker_and_mod
 
 def test_a_recordings_words_can_end_with_how_the_card_was_reached(matrix):
     arrow = "\u2192"
-    row = matrix.row("ag1980tbc0-fora-aja-04")
-    assert matrix.path_label(row) == f"For.A FA-9100 {arrow} AJA FS1"                     # as the name has it
-    assert matrix.shown_label(row) == f"For.A FA-9100 {arrow} AJA FS1 {arrow} SDI"         # for a list, a band
-    assert matrix.whole_label(row) == f"For.A FA-9100 {arrow} AJA FS1 {arrow} SDI {arrow} Blackmagic Design DeckLink Studio 4K"
-    assert row.path == ["fa9100", "fs1"] and row.reach == ["sdi", "card"]
-    assert [step.key for step in row.whole] == ["fa9100", "fs1", "sdi", "card"]
-    assert matrix.shown_label(matrix.row("ag1980tbc1-es35v-04")) == f"Panasonic ES35V {arrow} component"
+    row = matrix.row("ag1980tbc1-fora-04")
+    assert matrix.path_label(row) == "For.A FA-9100"                                       # as the name has it
+    assert matrix.shown_label(row) == f"For.A FA-9100 {arrow} SDI"                         # for a list, a band
+    assert matrix.whole_label(row) == f"For.A FA-9100 {arrow} SDI {arrow} Blackmagic Design DeckLink Studio 4K"
+    assert row.path == ["fa9100"] and row.reach == ["sdi", "card"]
+    assert [step.key for step in row.whole] == ["fa9100", "sdi", "card"]
+    assert matrix.shown_label(matrix.row("ag1980tbc1-es35v-04")) == f"Panasonic ES35V {arrow} S-Video"
     assert matrix.whole_label(matrix.row("ds555tbc0-es35v-component-04")) == \
         f"Panasonic ES35V {arrow} component {arrow} Blackmagic Design DeckLink Studio 4K"
     direct = matrix.row("ag1980tbc1-direct-04-01")
@@ -319,6 +321,25 @@ def test_a_recordings_words_can_end_with_how_the_card_was_reached(matrix):
     assert matrix.shown_label(bare) == matrix.shown_label(direct)
     assert matrix.label(matrix.row("ag1980tbc1-aja-04-01")) == \
         f"Panasonic AG-1980, TBC on {arrow} AJA FS1 {arrow} SDI {arrow} Blackmagic Design DeckLink Studio 4K"
+
+
+def test_a_connection_that_an_originals_name_gives_is_taken_as_it_stands(matrix):
+    """The owner, 2026-12-25: for a unit with a component output, trust the connection a name gives, and take
+    component where it gives none. The names of four original captures have S-Video out of the ES35V."""
+    es35v = [row for row in matrix.used if row.path[0] == "es35v"]
+    by_svideo = {row.id for row in es35v if row.path[1:2] == ["svideo"]}
+    assert by_svideo == {"ag1980tbc0-es35v-04", "ag1980tbc1-es35v-04", "ds555tbc0-es35v-swfinetune-a-04-02",
+                         "ds555tbc1nr1-es35v-sw-finetune-a-04-01"}
+    assert all("original capture" in matrix.row(name).note and "S-Video" in matrix.row(name).note for name in by_svideo)
+    assert all(row.whole[1].key == "component" for row in es35v if row.id not in by_svideo)
+    assert matrix.whole_label(matrix.row("ds555tbc1nr1-es35v-sw-finetune-a-04-01")).startswith(
+        "Panasonic ES35V \u2192 S-Video \u2192 Snell & Wilcox MACH I M.Sc, Enhancements Enabled \u2192 SDI")
+
+
+def test_recordings_with_a_cable_nobody_knows_are_set_aside(matrix):
+    """The owner, 2026-12-25, of the cable from the For.A to the AJA: "Unknown, temporarily exclude these"."""
+    aside = [matrix.row(name) for name in ("ag1980tbc0-fora-aja-04", "ag1980tbc1-fora-aja-04")]
+    assert all(not row.use and "not known" in row.why and "for now" in row.why for row in aside)
 
 
 def test_what_a_name_does_not_say_of_a_setting_is_the_owners_rule_where_there_is_one(matrix):

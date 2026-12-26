@@ -76,7 +76,7 @@ devices:
     note: It has no SDI output. By the owner's account its component output went to the capture card's component inputs, where the card made it digital.
   es35v:
     label: Panasonic-ES35V
-    note: A combined DVD and VCR unit, used here as a processor. The signal passed from its S-Video input to its component output. It has no SDI output. By the owner's account, where it is the last device, its component output went to the capture card's component inputs, where the card made it digital.
+    note: A combined DVD and VCR unit, used here as a processor. The signal went in by S-Video. It has no SDI output, so it came out by an analog one. By the owner's rule that was its component output, unless a name gives another.
   fa9100: {label: FORA-FA-9100}
   ds555: {deck: ds555}         # a deck used as a processor, after another deck
   # The owner, 2026-12-24: `leitch` is the Leitch X75-PQM, `sw` the Snell & Wilcox MACH I M.Sc, `lg` the LG RC199H.
@@ -120,12 +120,22 @@ settings_say:
 # playback of its own; what the owner's script did (the page's "Preparation of the clips"); and `bmasdi`,
 # which the owner is not sure of and sets aside; and, later that day, the Sony MPU-F100A: analog outputs only,
 # so its component output went to the card's component inputs (`COMPONENT_OUT` in tools/sitegen/tape.py).
+# In the fifth round, the same day: a connection that a name gives is taken as it stands (`es35v_card` below);
+# and the cable from the For.A to the AJA is not known, so the two recordings with both are off for now.
 open: []
 
 # The deck's noise reduction, where the prepared copy's name leaves it out and the original capture's name has
 # it as `nr0`, `dnr0` or `nd0`. By the owner's word of 2026-12-25 all three mean it was off. Rows that say so
 # carry this note, which a recording's box shows.
 nr_off: &nr_off "The deck's noise reduction is not in this recording's file name. The name of the original capture has it as off."
+
+# The ES35V's output, where the name of the original capture gives the cable. The owner, 2026-12-25: "For
+# processors with component outputs (ES35V, Sony MPU), trust the filename designation if provided (composite,
+# sv, svideo, component); and presume component if not specified." In two of the names the word is garbled
+# (`svideo es35v sdivdeio direct`). That it stands for svideo was checked on the captures themselves: in every
+# capture whose name has component into the card, fine color detail ends steeply between 2 and 3 MHz, and in
+# these two it slopes away gently, as in the captures made through the card's S-Video input (CLAUDE.md).
+es35v_card: &es35v_card "The connection from the Panasonic ES35V to the capture card is from the name of the original capture, which gives S-Video, misspelled."
 
 # When each round of recordings was made, by the first word of its file names.
 rounds: {htsab: December 2025, hstab: December 2026}
@@ -150,6 +160,9 @@ clipping:
     seconds: 11.0
     area: {rows: [20, 459], columns: [40, 679]}
     range: {black: 64, white: 940}
+    # What the table has for the connection to the card where the owner has since put it right. Take a line
+    # out when the table has S-Video (asked for in sources/CLIPPING_DATA_NEEDED.md); the copy is refused until then.
+    table_behind: {ag1980tbc0-es35v-04: component, ag1980tbc1-es35v-04: component}
   reports: /wintmp/analog_video/clip04_leitch_machhd_bakeoff_20261220/trimmed/hstab_eval
   windows:
     - {id: "10-25", seconds: [10, 25], report: bakeoff_clip04_10-25s}
@@ -171,10 +184,10 @@ recordings:
   - {use: yes, file: "htsab ag1980tbc0 dpstbc1 04.04"}
   - {use: yes, file: "htsab ag1980tbc0 dvstc100setup0 04"}
   - {use: yes, file: "htsab ag1980tbc0 dvtbc1 04"}
-  - {use: yes, file: "htsab ag1980tbc0 es35v 04"}
+  - {use: yes, file: "htsab ag1980tbc0 es35v 04", as: {path: ["es35v", "svideo", "card"]}, note: *es35v_card}
   - {use: yes, file: "htsab ag1980tbc0 fora 04.01"}
   - {use: no,  file: "htsab ag1980tbc0 fora 04.02", why: "A repeat take: an earlier take of the same deck and path is shown. The owner's review of January 2026 says to ignore this one."}
-  - {use: yes, file: "htsab ag1980tbc0 fora aja 04"}
+  - {use: no,  file: "htsab ag1980tbc0 fora aja 04", why: "Which cable joined the For.A FA-9100 to the AJA FS1 is not known, so the owner has set this recording aside for now."}
   - {use: yes, file: "htsab ag1980tbc0 fora component leitch tbc1 04"}
   - {use: no,  file: "htsab ag1980tbc0 leitchtbc1 04", why: "Only 5.4 seconds long."}
   - {use: yes, file: "htsab ag1980tbc0 machhd 04"}
@@ -192,9 +205,9 @@ recordings:
   - {use: yes, file: "htsab ag1980tbc1 ds555tbc1 direct 04"}
   - {use: yes, file: "htsab ag1980tbc1 dvstc100setup0 04"}
   - {use: yes, file: "htsab ag1980tbc1 dvtbc1 04"}
-  - {use: yes, file: "htsab ag1980tbc1 es35v 04"}
+  - {use: yes, file: "htsab ag1980tbc1 es35v 04", as: {path: ["es35v", "svideo", "card"]}, note: *es35v_card}
   - {use: yes, file: "htsab ag1980tbc1 fora 04"}
-  - {use: yes, file: "htsab ag1980tbc1 fora aja 04"}
+  - {use: no,  file: "htsab ag1980tbc1 fora aja 04", why: "Which cable joined the For.A FA-9100 to the AJA FS1 is not known, so the owner has set this recording aside for now."}
   - {use: yes, file: "htsab ag1980tbc1 leitchtbc0 04"}
   - {use: yes, file: "htsab ag1980tbc1 leitchtbc1 04.01"}
   - {use: no,  file: "htsab ag1980tbc1 leitchtbc1 04.02", why: "A repeat take: an earlier take of the same deck and path is shown. The owner's review of January 2026 says to ignore this one."}
@@ -206,7 +219,7 @@ recordings:
   - {use: yes, file: "htsab ds555tbc0 dvtbc1 04"}
   - {use: yes, file: "htsab ds555tbc0 ES35 leitchtbc0TUNED 04", as: {nr: "off"}, note: *nr_off}
   - {use: yes, file: "htsab ds555tbc0 ES35 leitchtbc1TUNED 04", as: {nr: "off"}, note: *nr_off}
-  - {use: yes, file: "htsab ds555tbc0 ES35V  swFINETUNE_A 04.02", as: {nr: "off"}, note: *nr_off}
+  - {use: yes, file: "htsab ds555tbc0 ES35V  swFINETUNE_A 04.02", as: {nr: "off", path: ["es35v", "svideo", "sw enhanced"]}, note: "This file name gives neither the deck's noise reduction nor the connection from the Panasonic ES35V to the next device. The name of the original capture has them as off and as S-Video."}
   - {use: yes, file: "htsab ds555tbc0 ES35V component 04", as: {nr: "off"}, note: *nr_off}
   - {use: yes, file: "htsab ds555tbc0 leitchtbc1 04.01"}
   - {use: no,  file: "htsab ds555tbc0 leitchtbc1 04.02", why: "A repeat take: an earlier take of the same deck and path is shown. The owner's review of January 2026 says to ignore this one."}
@@ -232,7 +245,7 @@ recordings:
   - {use: yes, file: "htsab ds555tbc1nr1 dpsextreme 04"}
   - {use: yes, file: "htsab ds555tbc1nr1 dpsnormal 04"}
   - {use: yes, file: "htsab ds555tbc1nr1 es35v component direct 04"}
-  - {use: yes, file: "htsab ds555tbc1nr1 ES35V sw FINETUNE_A 04.01"}
+  - {use: yes, file: "htsab ds555tbc1nr1 ES35V sw FINETUNE_A 04.01", as: {path: ["es35v", "svideo", "sw enhanced"]}, note: "This file name does not give the connection from the Panasonic ES35V to the next device. The name of the original capture has it as S-Video."}
   - {use: yes, file: "htsab ds555tbc1nr1 swFINETUNE_A 04"}
   # One more file is in the folder. Its name holds the tape's title, so it is found by the shape of its name
   # (three capitals and a figure after the first word) and nothing of the name is written here.

@@ -533,6 +533,38 @@ def test_the_index_of_recordings_gives_each_file_its_device(ev):
         eval_extract.device_index(["tpgSw2_composite_Nothing_sdi.avi"], ev.captures, ev.devices)
 
 
+def test_the_index_of_recordings_gives_the_name_each_file_has_now(tmp_path, ev):
+    """The report and its figures go by the names the captures were made under. The record of the move says
+    what each file is called now."""
+    from sitegen import eval_extract
+    old, new = "tpgSw2_svideo_Snell-IQ_sdi.avi", "sw2_tpg21_svideo_iqdec05_orig.avi"
+    history = tmp_path / "history.csv"
+    history.write_text(f"original_path,new_path\n/a/tp_compare/processor_compare/{old},/s/orig/{new}\n"
+                       f"/a/tp_compare/all_patterns/{old},/s/orig/another.avi\n")
+    assert eval_extract.files_now(history) == {old: new}
+    text = eval_extract.device_index([old], ev.captures + ev.set_aside, ev.devices, {old: new})
+    row = next(line for line in text.splitlines() if old in line)
+    assert row.endswith(f"| `{new}` |") and "File now" in text
+
+
+def test_every_capture_of_the_report_is_found_under_the_name_it_has_now(ev):
+    """The two names were given at different times, by the same person: input and corrector must agree."""
+    import source_names
+    from sitegen import eval_extract
+    if not eval_extract.HISTORY.is_file():
+        pytest.skip("the record of the move is not on this machine")
+    now = eval_extract.files_now(eval_extract.HISTORY)
+    captures = ev.captures + ev.set_aside
+    by_stem = {name.rpartition(".")[0].lower().removeprefix("tpgsw2_"): new for name, new in now.items()}
+    assert set(by_stem) == {cap["capture"] for cap in captures}
+    for cap in captures:
+        name = source_names.parse(by_stem[cap["capture"]])
+        assert name.content == "sw2" and name.legs[0].link == {"composite": "cvbs", "S-Video": "svideo"}[cap["input"]], cap["id"]
+        for state in ("On", "Off"):
+            if f"tbc{state.lower()}" in cap["capture"]:
+                assert f"tbc{state}" in name.legs[0].settings, cap["id"]
+
+
 def test_the_index_of_recordings_keeps_a_recording_that_the_pages_leave_out_and_says_so(ev):
     from sitegen import eval_extract
     name = "tpgSw2_composite_Hotronic-AT61_normalOn_fieldOn_frameOn_machhdcomposite2sdi.mov"
@@ -544,7 +576,8 @@ def test_the_index_of_recordings_keeps_a_recording_that_the_pages_leave_out_and_
 def test_the_index_in_the_repo_lists_all_35_recordings_and_is_up_to_date(ev):
     from sitegen import eval_extract
     text = (DATA / "device_index.md").read_text(encoding="utf-8")
-    files = re.findall(r"^\| `([^`]+)` \|", text, flags=re.M)
-    assert len(files) == 35 == len(set(files))
-    assert eval_extract.device_index(files, ev.captures + ev.set_aside, ev.devices) == text   # devices.yml changed? run --index
+    now = dict(re.findall(r"^\| `([^`]+)` \|.*\| `([^`]+)` \|$", text, flags=re.M))
+    files = list(now)
+    assert len(files) == 35 == len(set(now.values()))
+    assert eval_extract.device_index(files, ev.captures + ev.set_aside, ev.devices, now) == text   # devices.yml changed? run --index
     assert "/wintmp" not in text and "/home/" not in text

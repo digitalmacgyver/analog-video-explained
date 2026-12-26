@@ -93,7 +93,11 @@ def main(argv: list[str] | None = None) -> int:
                     print(f"  {c['recording']:44}  black {pile(c['black']):24}  white {pile(c['white']):24}  "
                           f"levels {c['levels']['dark']:.0f} {c['levels']['middle']:.0f} {c['levels']['bright']:.0f}")
         else:                                               # a report for each stretch of the scene
-            figures = tapepages.clipping_from_reports(Path(spec["reports"]), matrix)
+            if Path(spec["reports"]).is_dir():
+                figures = tapepages.clipping_from_reports(Path(spec["reports"]), matrix)
+            else:                                           # not on the share since 2026-12-25
+                figures = tapepages.clipping_kept(json.loads(target.read_text(encoding="utf-8")) if target.is_file() else {})
+                print(f"{spec['reports']} is not there: the figures of the later round stay as they were copied")
             if spec.get("captures"):                        # and one table of the captures of the earlier round
                 figures["captures"] = tapepages.clipping_from_table(matrix)
                 counted = figures["captures"]

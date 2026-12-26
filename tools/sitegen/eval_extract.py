@@ -5,8 +5,8 @@ Run once per report (it needs the share):
     ./venv/bin/python tools/sitegen/eval_extract.py
 
 It reads the report made by the video-compare tools
-(/wintmp/analog_video/tp_compare/processor_compare/sw2_report_2026-12-20/):
-the at-a-glance table of report.html, the scoreboard, and each capture's
+(/wintmp/analog_video/tp_compare/sw2_report_2026-12-20/report-02.html):
+its at-a-glance table, the scoreboard, and each capture's
 measurement file. It writes
 
     site/data/sw2_2026-12-20/captures.json      every figure the articles use (no local paths)
@@ -19,13 +19,15 @@ With --index it writes only
     site/data/sw2_2026-12-20/device_index.md    each recording's file name with its device's maker and model
                                                 and the settings its name records, spelled out
 
-from the folder of recordings and devices.yml; run it after changing a maker or model there.
+from the record of the recordings (sources/source-history.csv) and devices.yml; run it after changing a
+maker or model there, or renaming a recording.
 
 Figures in the articles are looked up in captures.json by name; none is typed.
 """
 
 from __future__ import annotations
 
+import csv
 import argparse
 import json
 import re
@@ -36,9 +38,14 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup
 
-REPORT = Path("/wintmp/analog_video/tp_compare/processor_compare/sw2_report_2026-12-20")
-CAPTURES = REPORT.parent
-BRIEFING = CAPTURES / "VIDEO_COMPARE_SUMMARY.md"
+# Two reports of one day were put into this folder on 2026-12-25. `report-02.html` is the one of the 35
+# captures (it was `processor_compare/sw2_report_2026-12-20/report.html`); `report.html` is of another set.
+REPORT = Path("/wintmp/analog_video/tp_compare/sw2_report_2026-12-20")
+PAGE = REPORT / "report-02.html"
+BRIEFING = REPORT.parent / "VIDEO_COMPARE_SUMMARY.md"      # not there since that day; its two tables are in DATA
+# The captures were in a folder of this name when the report was made. The record of the move has their names now.
+CAPTURES_WERE_IN = "/tp_compare/processor_compare/"
+HISTORY = Path("/wintmp/analog_video/sources/source-history.csv")
 SHARE = Path("/wintmp/analog_video/blog/evaluation")
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "site" / "data" / "sw2_2026-12-20"
@@ -169,9 +176,17 @@ def details(path: Path) -> dict:
     return out
 
 
-def device_index(files: list[str], captures: list[dict], devices: dict) -> str:
-    """The recordings by file name, each with its device's name (the maker and model devices.yml gives)
-    and the settings its file name records, spelled out. A file that is no capture of the report is an error."""
+def files_now(history: Path) -> dict[str, str]:
+    """The name each capture of the report had when the report was made, and the one it has now."""
+    with Path(history).open(newline="", encoding="utf-8") as lines:
+        return {row["original_path"].rpartition("/")[2]: row["new_path"].rpartition("/")[2] for row in csv.DictReader(lines)
+                if row["original_path"].rpartition("/")[0].endswith(CAPTURES_WERE_IN.rstrip("/"))}
+
+
+def device_index(files: list[str], captures: list[dict], devices: dict, now: dict[str, str] | None = None) -> str:
+    """The recordings by the file names the report has, each with its device's name (the maker and model
+    devices.yml gives), the settings its file name records, spelled out, and the name the file has `now`.
+    A file that is no capture of the report is an error."""
     if str(ROOT / "tools") not in sys.path:         # run as a script, this file's folder is not a package
         sys.path.insert(0, str(ROOT / "tools"))
     from sitegen.evaldata import Evaluation
@@ -193,13 +208,14 @@ def device_index(files: list[str], captures: list[dict], devices: dict) -> str:
             note = f"Left out of the pages: {left_out[cap['device'].partition(' (')[0]]}".rstrip(".") + "."
         rows.append((shown.lower(), cap["input"].lower(),
                      f"| `{name}` | {cap['input']} | {shown} | {stated['maker']} | {stated['model'] or '?'} "
-                     f"| {ev.settings(cap['id'])} | {note} |"))
+                     f"| {ev.settings(cap['id'])} | {note} |" + (f" `{now[name]}` |" if now else "")))
     lines = ["# Which recording is which device", "",
-             "Written by `tools/sitegen/eval_extract.py --index` from the folder of recordings and `devices.yml`.",
+             "Written by `tools/sitegen/eval_extract.py --index` from the record of the recordings and `devices.yml`.",
              "Do not edit it: change `devices.yml` and run that again. A device is named by its maker and model, as",
              "the owner of the devices stated them; the label in each file name is the part after the input. The",
              "settings are the marks in the file name, spelled out.", "",
-             "| Recording | Input | Name on the pages | Maker | Model | Settings | Note |", "|---|---|---|---|---|---|---|"]
+             "| Recording | Input | Name on the pages | Maker | Model | Settings | Note |" + (" File now |" if now else ""),
+             "|---|---|---|---|---|---|---|" + ("---|" if now else "")]
     lines += [row for _, _, row in sorted(rows)]
     lines += ["", "## Equipment that is not a device under test", "", "| Maker | Model | What it is |", "|---|---|---|"]
     lines += [f"| {e['maker']} | {e['model']} | {e['role']} |" for e in devices.get("other_equipment", [])]
@@ -335,13 +351,14 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     if args.index:
         import yaml
-        files = sorted(p.name for p in CAPTURES.iterdir() if p.suffix.lower() in (".avi", ".mov"))
+        now = files_now(HISTORY)
+        files = sorted(now)
         captures = json.loads((DATA / "captures.json").read_text(encoding="utf-8"))["captures"]
         devices = yaml.safe_load((DATA / "devices.yml").read_text(encoding="utf-8"))
-        (DATA / "device_index.md").write_text(device_index(files, captures, devices), encoding="utf-8")
+        (DATA / "device_index.md").write_text(device_index(files, captures, devices, now), encoding="utf-8")
         print(f"{len(files)} recordings -> {DATA / 'device_index.md'}")
         return 0
-    measures, captures = glance_table(REPORT / "report.html")
+    measures, captures = glance_table(PAGE)
     board = scoreboard(REPORT / "scoreboard.html")
     for cap in captures:
         cap.update(board[cap["id"]])
@@ -365,14 +382,17 @@ def main(argv: list[str] | None = None) -> int:
             raise SystemExit(f"a local path ({private}) got into the figures")
     DATA.mkdir(parents=True, exist_ok=True)
     (DATA / "captures.json").write_text(text + "\n", encoding="utf-8")
-    (DATA / "briefing_table.md").write_text(briefing_table(BRIEFING), encoding="utf-8")
-    (DATA / "briefing_bands.md").write_text(briefing_bands(BRIEFING), encoding="utf-8")
+    if BRIEFING.is_file():
+        (DATA / "briefing_table.md").write_text(briefing_table(BRIEFING), encoding="utf-8")
+        (DATA / "briefing_bands.md").write_text(briefing_bands(BRIEFING), encoding="utf-8")
+    else:
+        print(f"{BRIEFING} is not there: its two tables stay as they were copied")
     print(f"{len(captures)} captures, {len(measures)} measures -> {DATA / 'captures.json'}")
     if not args.no_pictures:
         print(f"{copy_pictures(captures, REPORT, SHARE)} crops and {len(captures)} frames -> {SHARE}")
         print(f"{zone_crops(captures, SHARE)} zone plates cut from the frames")
         print(f"the overview of the chart -> {overview(SHARE)}")
-        explained = explain_pictures((REPORT / "report.html").read_text(encoding="utf-8"), SHARE)
+        explained = explain_pictures(PAGE.read_text(encoding="utf-8"), SHARE)
         (DATA / "explain.json").write_text(json.dumps(explained, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         print(f"{sum(len(e['pictures']) for e in explained)} pictured examples of {len(explained)} units -> {SHARE / 'explain'}")
     return 0

@@ -99,6 +99,29 @@ def test_a_row_that_does_not_fit_its_recording_is_refused(tmp_path, matrix, chan
         tapepages.clipping_from_table(matrix, table(tmp_path, [line("htsab ds555tbc1 aja 04", **change)]))
 
 
+def test_a_connection_the_table_is_behind_on_is_named_in_the_matrix_until_the_table_is_put_right(tmp_path, matrix):
+    """The table still has component into the card for two recordings the owner has since put right. The matrix
+    names them, so that nothing else passes; and once the table agrees, the entry has to go."""
+    behind = matrix.raw["clipping"]["captures"]["table_behind"]
+    assert behind == {"ag1980tbc0-es35v-04": "component", "ag1980tbc1-es35v-04": "component"}
+    file = "htsab ag1980tbc1 es35v 04"
+    got = tapepages.clipping_from_table(matrix, table(tmp_path, [line(file, deck="AG-1980", into="component")]))
+    assert [c["recording"] for c in got["clips"]] == ["ag1980tbc1-es35v-04"]
+    with pytest.raises(tape.MatrixError, match="table_behind"):
+        tapepages.clipping_from_table(matrix, table(tmp_path, [line(file, deck="AG-1980", into="S-Video")]))
+    with pytest.raises(tape.MatrixError, match="capture card"):
+        tapepages.clipping_from_table(matrix, table(tmp_path, [line(file, deck="AG-1980", into="SDI")]))
+
+
+def test_figures_whose_report_is_gone_stay_as_they_were_copied(tmp_path, matrix):
+    """The folder with the report on the later round is not on the share since 2026-12-25. Its figures are in the repo."""
+    kept = {"windows": [{"id": "10-25"}], "samples": 1, "codes": {}, "area": {}, "captures": {"clips": ["old"]}}
+    got = tapepages.clipping_kept(kept)
+    assert got == {"windows": [{"id": "10-25"}], "samples": 1, "codes": {}, "area": {}}      # the table is copied anew
+    with pytest.raises(tape.MatrixError, match="nothing to keep"):
+        tapepages.clipping_kept({})
+
+
 def test_a_file_the_matrix_does_not_have_is_refused(tmp_path, matrix):
     with pytest.raises(tape.MatrixError, match="no recording"):
         tapepages.clipping_from_table(matrix, table(tmp_path, [line("htsab ds555tbc1 aja 09")]))
@@ -237,7 +260,7 @@ def test_the_table_of_pairs_has_each_path_recorded_with_the_decks_corrector_both
     assert len(body) == sum(map(len, both.values()))
     count = pages.shortcodes()["tape-count"]
     assert count(["pairs", "ds555"], ctx) == str(len(both["ds555"])) == "10"
-    assert count(["pairs", "ag1980", "words"], ctx) == "eight" and len(both["srmv50"]) == 1
+    assert count(["pairs", "ag1980", "words"], ctx) == "seven" and len(both["srmv50"]) == 1
     off, on = next(pair for pair in both["ds555"] if "dvtbc1" in pair[0])
     cells = next(cells for cells in ([c.get_text(" ", strip=True) for c in tr.find_all(["th", "td"])] for tr in body)
                  if cells[0] == "Panasonic AG-DS555" and cells[1].startswith("DataVideo SE-900"))
@@ -330,7 +353,7 @@ def test_what_the_page_says_of_the_ag1980_holds(clips, rows, figures):
     """Its corrector moves the level by a few points, up on some paths and down on others; only through the
     ES35V is more stuck at black with it on. At both settings nothing is stuck in the recording through the
     MACH I M.Sc and the X75-PQM with its corrector on, whose picture takes up little more than half of the
-    range and less than any other's; the FA-9100's come next, and the STC-100's lost most."""
+    range and less than any other's; the FA-9100's comes next, and the STC-100's lost most."""
     moved = [middle(clips[b]) - middle(clips[a]) for a, b in pairs(clips, rows, "ag1980")]
     assert min(moved) < -2 and max(moved) > 3 and max(map(abs, moved)) < 5
     more = [a for a, b in pairs(clips, rows, "ag1980") if end(clips[b], "black") > end(clips[a], "black")]
@@ -342,9 +365,8 @@ def test_what_the_page_says_of_the_ag1980_holds(clips, rows, figures):
         assert order[:len(both)] == both and lost(mine[order[0]]) == 0 and "tbc=on" in rows[order[0]].path[-1]
         assert set(sorted(mine, key=lambda name: taken(mine[name]))[:len(both)]) == set(both)
         assert all(50 < taken(mine[name]) < 60 for name in both)
-        after = order[len(both):len(both) + 2]
-        assert {tuple(rows[name].path) for name in after} == {("fa9100",), ("fa9100", "fs1")}
-        assert all(94 < taken(mine[name]) < 100 for name in after)          # "a picture of nearly full size"
+        after = order[len(both)]
+        assert rows[after].path == ["fa9100"] and 94 < taken(mine[after]) < 100      # "a picture of nearly full size"
         assert rows[order[-1]].path[0].startswith("stc100")
 
 
@@ -397,7 +419,7 @@ def test_what_the_page_says_of_the_connection_to_the_card_holds(clips, rows, fig
     On the AG-1980, at each setting of its corrector, the recordings that came through an analog input are
     the ones that lost most."""
     low, high = figures["range"]["black"], figures["range"]["white"]
-    analog = {name for name in clips if reach(rows[name]) in ("component", "direct")}
+    analog = {name for name in clips if reach(rows[name]) in ("component", "svideo", "direct")}
     assert {"ag1980tbc0-sonyframestore-04", "ag1980tbc0-es35v-04", "ag1980tbc1-es35v-04", "srmv50tbc1-04"} < analog
     for name in analog:
         assert clips[name]["lowest"] == low and high <= clips[name]["highest"] <= high + 3

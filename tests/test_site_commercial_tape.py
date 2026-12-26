@@ -193,7 +193,8 @@ def test_where_a_recordings_file_is(matrix):
 
 
 def test_every_recording_is_found_under_its_new_name_and_the_two_names_say_the_same(matrix):
-    """The new name was made from the old one, so the deck and the devices read from each must agree."""
+    """The new name was made from the old one, so the deck, the devices and the cables read from each must agree."""
+    cable = {"component": "ypbpr", "composite": "cvbs", "svideo": "svideo"}
     home = tape.Matrix.load(ROOT)
     if not (matrix.moves and home.moves):
         pytest.skip("the record of where the recordings were moved is not on this machine")
@@ -206,10 +207,17 @@ def test_every_recording_is_found_under_its_new_name_and_the_two_names_say_the_s
                 continue
             assert name.source == NEW_WORD.get(row.deck, row.deck), row.id
             assert f"tbc{row.deck_tbc.title()}" in name.settings, row.id
-            path, links = [step.key for step in row.whole if step.kind == "device"], [s.key for s in row.whole if s.kind == "link"]
-            if path[-1] == "card" and links[-1:] == ["sdi"]:
-                path.pop()                       # reached by digital video, so the new name ends before it
-            assert [leg.device for leg in name.legs] == [NEW_WORD.get(key, key) for key in path], row.id
+            legs, link = [], "svideo"            # every deck's output here is S-Video, and so is a cable nobody named
+            for step in row.whole:
+                if step.kind == "link":
+                    link = step.key
+                else:
+                    legs.append((link, NEW_WORD.get(step.key, step.key)))
+                    link = "svideo" if step.key == "ds555" else "not said"
+            if legs[-1] == ("sdi", "decklink"):
+                legs.pop()                       # reached by digital video, so the new name ends before it
+            said = [(cable.get(link, link), device) for link, device in legs]
+            assert [(leg.link, leg.device) for leg in name.legs] == said or not row.use and "unk" in str(name), (row.id, said)
 
 
 # ---- the clips: the whole picture at its own speed ---------------------------------------------
@@ -381,7 +389,7 @@ def test_the_viewer_of_each_page_offers_that_pages_recordings_and_no_other(tapes
 
 def test_the_home_tapes_viewer_is_as_it_was(tapes, site):
     soup = soup_of(tapes.shortcodes()["tape-compare"]([], on(site, "tape-edge")))
-    assert len(options(soup)) == len(tapes.of("tape-edge").matrix.used) == 60
+    assert len(options(soup)) == len(tapes.of("tape-edge").matrix.used) == 58
     assert soup.select_one("button[data-still]") and not soup.select("button[data-moment]")
     assert soup.select_one(".compare-panel video")["aria-label"].startswith("The left edge of the picture")
     assert soup.select_one(".compare-panel video source")["src"].split("/")[-2:][0] == "tape"
@@ -521,7 +529,7 @@ def test_counts_and_facts_of_the_commercial_tape_are_looked_up(tapes, site):
     assert float(codes["tape-fact"](["shown-seconds"], on(site, VCRS))) == pytest.approx(tapes.of(VCRS).made["seconds"], abs=0.06)
     with pytest.raises(render.RenderError):
         codes["tape-fact"](["columns"], on(site, VCRS))               # a fact of the edge clips only
-    assert codes["tape-count"](["used"], on(site, "tape-edge")) == "60"
+    assert codes["tape-count"](["used"], on(site, "tape-edge")) == "58"
 
 
 def test_the_copy_of_a_recording_is_said_to_be_left_out_on_the_page_of_its_folder(tapes, site):

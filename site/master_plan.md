@@ -510,6 +510,46 @@ Rulings made while building it, for the author to overturn:
 - Which recordings to show. The switches in `recordings.yml` are a first
   guess from the owner's review of January 2026.
 
+- Whether the Sony MPU-F100A and the DataVideo STC-100 went into the capture
+  card by S-Video in the home tape's recordings. No name gives the
+  connection, and the owner's rule is component. The recordings' color
+  detail is like that of recordings made through the S-Video input.
+
+Waiting on other agents, asked on 2026-12-25 (`CLIPPING_DATA_NEEDED.md` and
+`TEST_PATTERN_DATA_NEEDED.md` in `/wintmp/analog_video/sources/`):
+
+- **One clipping table for each tape**, keyed by the new names. It would
+  put the four recordings of the later round in the clipping page's main
+  charts, and let these go: the three readers of reports in `tapepages.py`,
+  `table_behind`, `windows`, and the lists `clip04_original_captures*.csv`.
+- **One report on all the captures of the chart**, with a table of data.
+  It would let a page show what one setting changes, give the difference
+  between two captures of one path, and let the reading of figures out of a
+  web page go.
+- When both are here, the two matrices can be written with the new names,
+  and `parse_name`, `parse_marked`, most of `as:` and the lookup by
+  `source-history.csv` can go. The ids stay, because the clips' addresses
+  are made of them.
+
+Answered on 2026-12-25, fifth round (verbatim in
+`site/prompt_2026-12-25_answers_5.txt`):
+
+- **`snellhd2`, `snellhdSnellGroup` and `snellldRack`** are the Snell &
+  Wilcox MACH HD. The four captures are takes of two paths now.
+- **`3dY`** on the X75-PQM: its 3D comb filter on, for brightness only.
+- **`sonydv`** is a Sony DSR-45A, S-Video in and component out. Its one
+  capture is 0.4 seconds long and is on no page.
+- **The cable from the For.A FA-9100 to the AJA FS1** is not known, so the
+  two recordings with both are switched off for now.
+- **A connection that a name gives is trusted**, and component is taken
+  where it gives none. So the ES35V sent S-Video to the MACH I M.Sc in two
+  recordings and to the capture card in two more, where the site had
+  component.
+- The emptied folders were cleared away the same evening, and the reports
+  on the chart gathered in `tp_compare/` (not by this project). The report
+  on the home tape's later round is not on the share any more; its figures
+  are in `clipping.json`.
+
 Answered on 2026-12-25, fourth round (verbatim in
 `site/prompt_2026-12-25_answers_4.txt`):
 

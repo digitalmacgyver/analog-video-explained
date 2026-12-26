@@ -1,0 +1,31 @@
+The author's fifth round of answers, 2026-12-25. Verbatim, typos included. The numbers answer the
+questions put the same day, after the recordings were renamed and gathered under sources/:
+  1. What do `snellhd2`, `snellhdSnellGroup` and `snellldRack` mean in four captures of the test chart?
+  2. What is `3dY` on the X75-PQM?
+  3. What device is `sonydv` (`ds555tbc0 sonydv 04`)?
+  4. Which cable ran from the For.A to the AJA (`ag1980tbc0 fora aja 04`, `ag1980tbc1 fora aja 04`)?
+  5. Did the ES35V feed the MACH I M.Sc by S-Video? Two originals' names say so (`ds555tbc0nd0 sv ES35V sv
+     sw FINETUNE_A 04.02`, `ds555tbc1nd1 sv ES35V sv sw FINETUNE_A 04.01`); the site said component.
+(The folder is /wintmp/analog_video/sources, with an s.)
+
+1. snellhd2, snellhdSnellGroup and snelllhRack are all Snell; MACH HD converters. These should be renamed accordingly.
+
+our naming convention should have a way of indicating multiple captures of otherwise identical settings (perhaps to do A/B testing on how much variance a single pipeline introduces, etc.) if it doesn't already.
+
+These should all be renamed to the Snell; MACH HD naming standard with naming convention for duplicate paths if appropriate (e.g. _01, _02, ...
+
+2. 3dY indicates a setting in the X75-PQM. For the X75-PQM there was a mode the 3d comb filter (when enabled) could be set in, either Y (e.g. Luma) only, C (e.g. chroma only) or YC (both luma and chroma).
+
+3. sonydv was a passthrough attempt with svideo in and component out through A Sony; DSR-45A dvcam player as a passthrough TBC attempt.
+
+4. Unknown, temporarily exlcude these from our reports.
+
+5. For processors with component outputs (ES35V, Sony MPU), trust the filename designation if provided (composite, sv, svideo, component); and presume component if not specified.
+
+Sum up the file name standard and file directory renaming changes in a prompt I can send to other agents in /wintmp/analog_video/source/VIDEO_NAME_UPDATES.md
+
+Create a request, if any woudl be beneficial, for the agent who produces our brightness clipping reports in /wintmp/analog_video/source/CLIPPING_DATA_NEEDED.md
+
+Create a request, if any would be beneficial, for an agent who produces our processor comparison on test patterns in /wintmp/analog_video/source/TEST_PATTERN_DATA_NEEDED.md
+
+In light of all these file renames and such, if it would assist us in removing intermediate mappings for old file locaions which must be maintained today for various code or reporting reasons, or to enhance or complete our reports we make here.

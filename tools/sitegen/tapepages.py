@@ -88,6 +88,14 @@ def clipping_from_reports(folder: Path, matrix: tape.Matrix) -> dict:
     return {"windows": windows, "samples": spec["samples"], "codes": spec["codes"], "area": spec["area"]}
 
 
+def clipping_kept(copied: dict) -> dict:
+    """The figures of the reports on the raw captures of the later round, as they were copied earlier, for
+    when the reports themselves are not there any more. The owner's one table is not among them."""
+    if not copied.get("windows"):
+        raise tape.MatrixError("the reports named in the matrix are not there, and there is nothing to keep: no figures were copied before")
+    return {key: value for key, value in copied.items() if key != "captures"}
+
+
 def clipping_from_originals(matrix: tape.Matrix) -> dict:
     """The clipping and the levels in the owner's reports on a tape's captures as they were made, with
     nothing else of the reports: one report for each set of the tape's recordings.
@@ -151,7 +159,8 @@ def clipping_from_table(matrix: tape.Matrix, table: Path | None = None) -> dict:
     capture are one playback, not two takes."""
     spec = matrix.raw["clipping"]["captures"]
     low, high = int(spec["range"]["black"]), int(spec["range"]["white"])
-    into = {"SDI": "sdi", "component": "component", "S-Video": "direct"}
+    into = {"SDI": "sdi", "component": "component", "S-Video": "S-Video"}
+    behind = spec.get("table_behind") or {}              # recordings the table is known to be wrong on, and what it says
     percent = lambda code: round((int(code) - low) / (high - low) * 100, 2)
     with Path(table or spec["table"]).open(newline="", encoding="utf-8") as lines:
         found = {line["eval_file"].removesuffix(tape.SUFFIX): line for line in csv.DictReader(lines)}
@@ -162,10 +171,14 @@ def clipping_from_table(matrix: tape.Matrix, table: Path | None = None) -> dict:
 
     def figures(row: tape.Row, line: dict) -> dict:
         said = [("deck", line["deck"], matrix.decks[row.deck]["model"]), ("deck's TBC", line["deck_tbc"], row.deck_tbc),
-                ("connection to the capture card", into.get(line["into_capture_card"]), reach_word(row)),
+                ("connection to the capture card", into.get(line["into_capture_card"]),
+                 behind.get(row.id) or {"direct": "S-Video", "svideo": "S-Video"}.get(reach_word(row), reach_word(row))),
                 ("whole scene", line["full_scene"], "yes"),
                 ("number of frames", line["frames_measured"], str(spec["frames"]))]
         for what, theirs, ours in said:
+            if row.id in behind and what.startswith("connection") and theirs != ours:
+                raise tape.MatrixError(f"{row.file!r}: the table no longer has {ours!r} for the {what} but {theirs!r}. "
+                                       "If that is right, take the recording out of `table_behind` in the matrix")
             if theirs != ours:
                 raise tape.MatrixError(f"{row.file!r}: the table has {theirs!r} for the {what}, and not {ours!r}")
         pile = lambda end: ({"code": int(line[f"stuck_at_{end}_code"]), "share": float(line[f"stuck_at_{end}_pct"])}
@@ -214,8 +227,8 @@ def lost(clip: dict) -> float:
 
 
 def reach_word(row: tape.Row) -> str:
-    """How a recording reached the capture card, in one word: `sdi` or `component` after a processor, and
-    `direct` where the deck was plugged into the card."""
+    """How a recording reached the capture card, in one word: `sdi`, `component` or `svideo` after a processor,
+    and `direct` where the deck was plugged into the card."""
     links = [step.key for step in row.whole if step.kind == "link"]
     return links[-1] if links else "direct"
 
