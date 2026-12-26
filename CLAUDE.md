@@ -459,14 +459,16 @@ Always run from the repo root with the venv's interpreter.
   AG-DS555's noise reduction (`nr0`, `dnr0` and `nd0` all mean off) is filled
   in from them on 15 rows of the home tape's matrix (`as: {nr: "off"}` and
   the shared note `*nr_off`, which the recording's box shows).
-- **Which of the card's analog inputs a capture came in by can be seen in
-  its color.** Between 2.2 and 3.1 MHz the power of Cb and Cr along the
-  lines falls by 13 dB or more in all eight captures whose name has
-  component into the card (two units, both tapes and the chart), and by less
-  than 9 dB in the six checked that came in by S-Video. That is how `sdivdeio` in two
-  names was checked. The home tape's recordings through the Sony MPU-F100A
-  and the STC-100 look like S-Video too, though no name gives a connection:
-  they stay component by the owner's rule until the owner says otherwise.
+- **A capture's color does not show which of the card's analog inputs it
+  came in by.** That was tried on 2026-12-25 and does not hold: the home
+  tape's recordings through the Sony MPU-F100A and the STC-100 look like
+  captures by S-Video, and the owner confirmed the same day that they were
+  component on the last leg (`site/prompt_2026-12-25_answers_6.txt`). By the
+  owner's account the likely reason is that the signal left the deck by
+  S-Video, so its marks were in it before the device made component of it.
+  Take a connection from the name, then from the owner's rule, and never
+  from the picture. (`sdivdeio` in two names is read as S-Video for its
+  letters alone.)
 - **An answer is applied only to what it was asked about.** The owner's
   answers come numbered against a list of questions, some about one tape
   and some about the other. Where an answer is stretched to a case it was

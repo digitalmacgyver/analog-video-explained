@@ -510,11 +510,6 @@ Rulings made while building it, for the author to overturn:
 - Which recordings to show. The switches in `recordings.yml` are a first
   guess from the owner's review of January 2026.
 
-- Whether the Sony MPU-F100A and the DataVideo STC-100 went into the capture
-  card by S-Video in the home tape's recordings. No name gives the
-  connection, and the owner's rule is component. The recordings' color
-  detail is like that of recordings made through the S-Video input.
-
 Waiting on other agents, asked on 2026-12-25 (`CLIPPING_DATA_NEEDED.md` and
 `TEST_PATTERN_DATA_NEEDED.md` in `/wintmp/analog_video/sources/`):
 
@@ -530,6 +525,16 @@ Waiting on other agents, asked on 2026-12-25 (`CLIPPING_DATA_NEEDED.md` and
   and `parse_name`, `parse_marked`, most of `as:` and the lookup by
   `source-history.csv` can go. The ids stay, because the clips' addresses
   are made of them.
+
+Answered on 2026-12-25, sixth round (verbatim in
+`site/prompt_2026-12-25_answers_6.txt`):
+
+- **The Sony MPU-F100A and the DataVideo STC-100** went into the capture card
+  by component in the home tape's recordings, as the site has it. That their
+  color looks like S-Video is most likely from the S-Video leg out of the
+  deck.
+- **Publish twice**: the commits of that day at once, and again when the
+  other agents' clipping and test chart data are here and on the pages.
 
 Answered on 2026-12-25, fifth round (verbatim in
 `site/prompt_2026-12-25_answers_5.txt`):

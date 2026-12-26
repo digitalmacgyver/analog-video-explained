@@ -132,9 +132,7 @@ nr_off: &nr_off "The deck's noise reduction is not in this recording's file name
 # The ES35V's output, where the name of the original capture gives the cable. The owner, 2026-12-25: "For
 # processors with component outputs (ES35V, Sony MPU), trust the filename designation if provided (composite,
 # sv, svideo, component); and presume component if not specified." In two of the names the word is garbled
-# (`svideo es35v sdivdeio direct`). That it stands for svideo was checked on the captures themselves: in every
-# capture whose name has component into the card, fine color detail ends steeply between 2 and 3 MHz, and in
-# these two it slopes away gently, as in the captures made through the card's S-Video input (CLAUDE.md).
+# (`svideo es35v sdivdeio direct`) and is read as svideo.
 es35v_card: &es35v_card "The connection from the Panasonic ES35V to the capture card is from the name of the original capture, which gives S-Video, misspelled."
 
 # When each round of recordings was made, by the first word of its file names.

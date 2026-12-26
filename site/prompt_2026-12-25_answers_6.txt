@@ -1,0 +1,7 @@
+The owner's answer of 2026-12-25 on three recordings of the home tape, and the word to publish, verbatim.
+(The three: the AG-1980 through the Sony MPU-F100A, and through the DataVideo STC-100 with the deck's
+corrector off and on. The question was whether they went into the capture card by S-Video.)
+
+1. Yes, they were component on the last leg, they look like svideo most likely because they went out of the ag1980 on svideo, and then had to be processed on the intermeidate devices into YPbPr - but whatever artifacts would exist from svideo origin would be present in the sony or dvstc100's adc phase before its operations and eventual dac back to compoentn.
+
+Let's push our commits and republish the site now, and then again once the other agents have provided the necessary clipping and test pattern data (in progress now)

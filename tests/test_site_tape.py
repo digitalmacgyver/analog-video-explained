@@ -214,6 +214,7 @@ WRITTEN = ["tools/source_names.py", "tests/test_source_names.py", "site/data/tap
            "tools/sitegen/tapepages.py", "tools/tape_media.py", "site/master_plan.md", "CLAUDE.md", "README.md",
            "tests/test_site_home_clipping.py", "site/prompt_2026-12-25_home_clipping.txt",
            "site/prompt_2026-12-25_answers_4.txt", "site/prompt_2026-12-25_answers_5.txt",
+           "site/prompt_2026-12-25_answers_6.txt",
            "site/prompt_2026-12-25_file_names.txt"]
 
 
